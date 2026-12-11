@@ -1,0 +1,74 @@
+#include "GAM/GAM_types.h"
+#include "GAM/InitEnum.h"
+#include "GAM/Family.h"
+#include "GAM/GAM_globals.h"
+#include "GAM/PlayAnim.h"
+#include "SND/SND.h"
+#include "ERM/CpaError.h"
+#include "MMG/MMG_alloc.h"
+#include "GLI/GLI_globals.h"
+#include "SAI/SAI.h"
+#include <string.h>
+#include "ERM/CpaError.h"
+#include "GAM/ErrGame.h"
+#include "GAM/Macros.h"
+#include "GAM/Actions/StdGame.h"
+#include "GAM/Always.h"
+#include "GAM/ZeMem.h"
+#include "GAM/Actions/SectInfo.h"
+
+/* 0x00438430 */
+void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)
+{
+    PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
+    SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), GAM_g_lSoundObjectTypeAnim);
+
+    if (!fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame) && M_ObjectIsActivable(p_stObject))
+    {
+        fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 0);
+        fn_vStandardGameSetIsDesactivateAtAll(p_stObject->h_StandardGame, 0);
+        M_UnactivateObject(p_stObject);
+    }
+}
+
+/* 0x00438520 */
+void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_ *p_stEngObj)
+{
+    MS_tdxHandleToStandardGame hStdGame = p_stEngObj->h_StandardGame;
+
+    if (hStdGame->otObjectFamilyType != C_InvalidObjectType)
+    {
+        if (hStdGame->otObjectPersonalType >= C_AlwaysObjectType)
+            fn_vKillAlwaysByPersonalType(hStdGame->otObjectPersonalType);
+        else
+            fn_vKillEngineObjectNotAlways(p_stEngObj);
+    }
+    else
+    {
+        Erm_fn_v_UpdateLastError(0x30, g_ucGameModuleId, 0, 0x38, -1, 0xff, 0xff, NULL);
+    }
+}
+
+/* 0x00438570 */
+void __cdecl fn_vInitAllObjectsWhenMapJustLoaded(void)
+{
+    HIE_fn_vInitMatrixStack();
+    fn_vInitAllObjectTree(OTI_MapLoaded, gp_stDynamicWorld);
+    fn_vInitAlwaysModel(OTI_MapLoaded);
+}
+
+/* 0x00438590 */
+void fn_vInitAllObjectsWorld(int eObjIniType)
+{
+    fn_vInitAllObjectTree(eObjIniType, gp_stDynamicWorld);
+    fn_vInitAllObjectTree(eObjIniType, gp_stInactiveDynamicWorld);
+}
+
+/* 0x004386C0 */
+void __cdecl fn_vForceReinitAllObjects(void)
+{
+    HIE_fn_vInitMatrixStack();
+    fn_vInitAllObjectsWorld(OTI_ReinitTheMap);
+    fn_vInitAlwaysModel(OTI_ReinitTheMap);
+    CAM_fn_vReInitCameras();
+}

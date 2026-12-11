@@ -1,0 +1,19 @@
+#ifndef RAYMAN2_HDL_HDL_H
+#define RAYMAN2_HDL_HDL_H
+
+#include "acp_base.h"
+
+typedef struct GEO_tdstGeometricObject_		*ACP_tdxHandleOfObject;
+typedef struct GEO_tdstFaceMapDescriptor_	*ACP_tdxHandleOfFMD;
+typedef struct GLI_tdstMaterial_			*ACP_tdxHandleOfMaterial;
+typedef ACP_tdxIndex						ACP_tdxHandleOfElement;
+typedef struct GEO_tdstSprite_				*ACP_tdxHandleOfSprite;
+
+typedef struct GLD_tdstViewportAttributes_* GLD_tdxHandleToViewportAttributes;
+
+typedef struct GLI_tdstLight_                           *GLI_tdxHandleToLight;
+typedef struct GLI_tdstCamera_                          *GLI_tdxHandleToCamera;
+
+typedef void* DNM_tdxHandleToMecIdentityCard;
+
+#endif

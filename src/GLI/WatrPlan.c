@@ -1,0 +1,10 @@
+#include "GLI/watrplan.h"
+#include "GLI/GLI_globals.h"
+#include <math.h>
+#include "GLI/misc_trivial.h"
+
+/* 0x00415E70 */
+void __cdecl GLI_fn_SinusEffect_vSetAmplitude(MTH3D_tdstVector *_p_stAmpVector)
+{
+    MTH3D_M_vCopyVector(&GLI_M_stSinEffectAmp, _p_stAmpVector);
+}

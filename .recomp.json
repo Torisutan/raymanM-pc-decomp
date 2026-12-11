@@ -1,0 +1,22 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Rayman M",
+  "system": "PC (Windows)",
+  "type": "decomp",
+  "original": {
+    "sha1": "cbe4a1e041b68774a086152063b5ac83b37806fb"
+  },
+  "project": "raymanM-pc-decomp",
+  "status": "in-progress",
+  "targets": ["Windows"],
+  "toolchain": "MSVC 6.0",
+  "approach": "Byte-matching C decompilation of RaymanM.exe, built with Visual C++ 6.0 SP5 + Processor Pack, seeded from the Rayman 2 decomp",
+  "started": "2026-12-11",
+  "maintainers": [
+    { "name": "Torisutan", "link": "https://github.com/Torisutan" }
+  ],
+  "links": [
+    { "label": "Rayman 2 decomp", "url": "https://github.com/Torisutan/rayman2-pc-decomp" }
+  ],
+  "notes": "Same engine as Rayman 2 (CPA / OpenSpace). Functions shared with Rayman 2 are found automatically by recompiling the Rayman 2 decomp's C with Rayman M's compiler; each function is compared byte for byte with the retail RaymanM.exe."
+}

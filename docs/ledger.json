@@ -1,0 +1,1171 @@
+{
+ "0x004010B0": {
+  "name": "GAM_PC_fn_vClearAndFlipDevice",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004010F0": {
+  "name": "GAM_PC_fn_vEngineThreadExit",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00401110": {
+  "name": "GAM_PC_fn_vChooseTheGoodInit",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 61,
+  "verdict": "MISMATCH",
+  "diffs": 6
+ },
+ "0x00401160": {
+  "name": "GAM_PC_fn_bExitEventOrEndOfGame",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00401190": {
+  "name": "GAM_PC_fn_bExitEventOrEndOfOneStep",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00401290": {
+  "name": "GAM_PC_fn_vOpenEngineEvents",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 95,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00401300": {
+  "name": "GAM_PC_fn_bAreBothEventsIdle",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 55,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00401340": {
+  "name": "GAM_PC_fn_vWaitForEitherEngineEvent",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004014E0": {
+  "name": "GAM_PC_fn_vGetAppContext",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00401530": {
+  "name": "GAM_PC_fn_vCreateSyncObjects",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 121,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004015B0": {
+  "name": "GAM_PC_fn_vProbeDisplayBpp",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 67,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00401620": {
+  "name": "GAM_PC_fn_vCreateEngineThread",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004016A0": {
+  "name": "GAM_PC_fn_vKillEngineThreadAfterExit",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004016C0": {
+  "name": "GAM_PC_fn_vResumeEngineThread",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004016F0": {
+  "name": "GAM_PC_fn_vEngineEventControl",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 108,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00401CA0": {
+  "name": "GAM_PC_fn_ulStopEngineAndReleaseDisplay",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00401DB0": {
+  "name": "GAM_PC_fn_vHandleWmPowerBroadcast",
+  "src": "src/GAM/pc_winmain.c",
+  "len": 220,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00402B50": {
+  "name": "Erm_fn_ucInitErrMsg",
+  "src": "src/ERM/CpaError.c",
+  "len": 47,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00402B80": {
+  "name": "Erm_fn_uwCheckError",
+  "src": "src/ERM/CpaError.c",
+  "len": 173,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00402C30": {
+  "name": "Erm_fn_p_stFindstMyLastErrorInfo",
+  "src": "src/ERM/CpaError.c",
+  "len": 86,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00402C90": {
+  "name": "Erm_fn_ClearLastError",
+  "src": "src/ERM/CpaError.c",
+  "len": 243,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00402F60": {
+  "name": "GMT_fn_b_ulIsValid",
+  "src": "src/GMT/cpagmt.c",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00402F90": {
+  "name": "GMT_fn_xTestCollideIdentifierTypeOfGameMaterial",
+  "src": "src/GMT/cpagmt.c",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00402FC0": {
+  "name": "GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial",
+  "src": "src/GMT/cpagmt.c",
+  "len": 52,
+  "verdict": "MISMATCH",
+  "diffs": 44
+ },
+ "0x00403040": {
+  "name": "GMT_fn_xTestCollideMaterialTypeOfIdentifier",
+  "src": "src/GMT/cpagmt.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403060": {
+  "name": "GMT_fn_xMultipleTestCollideIdentifier",
+  "src": "src/GMT/cpagmt.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00407940": {
+  "name": "Mmg_fn_vWriteOverflowCheckKey",
+  "src": "src/MMG/CpaMmg.c",
+  "len": 46,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00407B60": {
+  "name": "Mmg_fn_vDeleteBlock",
+  "src": "src/MMG/CpaMmg.c",
+  "len": 39,
+  "verdict": "MISMATCH",
+  "diffs": 10
+ },
+ "0x00407C50": {
+  "name": "fn_vDynFree",
+  "src": "src/MMG/CpaMmg.c",
+  "len": 39,
+  "verdict": "MISMATCH",
+  "diffs": 8
+ },
+ "0x004080B0": {
+  "name": "Mmg_fn_p_vGiveTheBeginingAddress",
+  "src": "src/MMG/CpaMmg.c",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004080E0": {
+  "name": "Mmg_fn_ucGiveChannelId",
+  "src": "src/MMG/CpaMmg.c",
+  "len": 133,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00408170": {
+  "name": "Mmg_fn_v_SetModeAlloc",
+  "src": "src/MMG/CpaMmg.c",
+  "len": 80,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004081C0": {
+  "name": "Mmg_fn_vFirstInitMmgModule",
+  "src": "src/MMG/CpaMmg.c",
+  "len": 85,
+  "verdict": "MISMATCH",
+  "diffs": 31
+ },
+ "0x00408520": {
+  "name": "SHW_fn_vComputeZofShadowPoint",
+  "src": "src/SHW/ShadDraw.c",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00408E40": {
+  "name": "HIE_fn_vInitMatrixStack",
+  "src": "src/HIE/HieMtStk.c",
+  "len": 40,
+  "verdict": "MISMATCH",
+  "diffs": 1
+ },
+ "0x00408E80": {
+  "name": "HIE_fn_bLoadIdentity",
+  "src": "src/HIE/HieMtStk.c",
+  "len": 40,
+  "verdict": "MISMATCH",
+  "diffs": 4
+ },
+ "0x00408EC0": {
+  "name": "HIE_fn_bPopMatrix",
+  "src": "src/HIE/HieMtStk.c",
+  "len": 26,
+  "verdict": "MISMATCH",
+  "diffs": 6
+ },
+ "0x00408EF0": {
+  "name": "HIE_fn_bStoreMatrix",
+  "src": "src/HIE/HieMtStk.c",
+  "len": 38,
+  "verdict": "MISMATCH",
+  "diffs": 4
+ },
+ "0x00409070": {
+  "name": "HIE_bIntersectSegmentWithSuperObject",
+  "src": "src/HIE/HiePick.c",
+  "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00409CE0": {
+  "name": "HIE_fn_vSendCharacterModulesToViewPort",
+  "src": "src/HIE/HieDraw.c",
+  "len": 221,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040A900": {
+  "name": "HIE_fn_vSetSuperObjectObjectAndType",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040A930": {
+  "name": "SPO_ReinitSuperimposedArray",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 72,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040A980": {
+  "name": "HIE_fn_hGetElementFormFixViewport",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040A9A0": {
+  "name": "HIE_fn_SO_vSetSuperimposedFlag",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 53,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040A9E0": {
+  "name": "HIE_fn_SO_vClearSuperimposedFlag",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 105,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040AAE0": {
+  "name": "HIE_fn_SO_SwitchSuperImposedTab",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 261,
+  "verdict": "MISMATCH",
+  "diffs": 1
+ },
+ "0x0040ABF0": {
+  "name": "HIE_fn_vSetSuperObjectExcluLight",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040AC20": {
+  "name": "HIE_fn_vIsolate",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 86,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040AE00": {
+  "name": "HIE_fn_hGetChildNumber",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040AE20": {
+  "name": "HIE_fn_vInvalidateAllGlobalMatrices",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040AE40": {
+  "name": "HIE_fn_vInvalidateOneGlobalMatrix",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040AE90": {
+  "name": "HIE_fn_vPushMatrix",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 80,
+  "verdict": "MISMATCH",
+  "diffs": 50
+ },
+ "0x0040AF40": {
+  "name": "HIE_fn_vChangeFather",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 220,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040B020": {
+  "name": "HIE_fn_vRefreshHierarchy",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040B050": {
+  "name": "HIE_fn_vInvalidateHierarchy",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040B080": {
+  "name": "HIE_vSetCharactereRLI",
+  "src": "src/HIE/HieDraw.c",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040C170": {
+  "name": "GLI_PC_fn_vSetOverlayDevice",
+  "src": "src/GLI/ui_state.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040CE40": {
+  "name": "GLD_bIsDeviceHandleValid",
+  "src": "src/GLI/DevVpt.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040CF20": {
+  "name": "GLD_bCreateDevice",
+  "src": "src/GLI/DevVpt.c",
+  "len": 250,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040D020": {
+  "name": "GLD_PC_lFindFreeDeviceHandle",
+  "src": "src/GLI/DevVpt.c",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040D510": {
+  "name": "GLD_bWriteToViewportFinished",
+  "src": "src/GLI/DevVpt.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040D540": {
+  "name": "GLD_PC_fn_vRestartFrameTimer",
+  "src": "src/GLI/DevVpt.c",
+  "len": 119,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040D750": {
+  "name": "GLD_bDeleteDevice",
+  "src": "src/GLI/DevVpt.c",
+  "len": 160,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040E910": {
+  "name": "GLI_PC_fn_vParseTexturesMemIni",
+  "src": "src/GLI/misc_trivial.c",
+  "len": 210,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0040EA30": {
+  "name": "GLI_PC_fn_lGetLodLevelFromSize",
+  "src": "src/GLI/texture_lifecycle.c",
+  "len": 161,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00414D50": {
+  "name": "GLI_xGetMaterialAmbientCoef",
+  "src": "src/GLI/Material.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00414DB0": {
+  "name": "GLI_xGetMaterialColor",
+  "src": "src/GLI/Material.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00414E10": {
+  "name": "GLI_xGetMaterialDiffuseCoef",
+  "src": "src/GLI/Material.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00414E60": {
+  "name": "GLI_vSetMaterialAsChromed",
+  "src": "src/GLI/Material.c",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00415120": {
+  "name": "GLI_vRefreshAllCyclingTextures",
+  "src": "src/GLI/Material.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00415E70": {
+  "name": "GLI_fn_SinusEffect_vSetAmplitude",
+  "src": "src/GLI/WatrPlan.c",
+  "len": 19,
+  "verdict": "MISMATCH",
+  "diffs": 7
+ },
+ "0x00416920": {
+  "name": "GLI_hGetRLI",
+  "src": "src/GLI/misc_trivial.c",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00416A00": {
+  "name": "GLI_vResetTableOfActiveLightsForChar",
+  "src": "src/GLI/Light.c",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00416B40": {
+  "name": "GLI_vAddLightToViewport",
+  "src": "src/GLI/Light.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00416B60": {
+  "name": "GLI_vPopLightsInViewport",
+  "src": "src/GLI/Light.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0041CCF0": {
+  "name": "GLI_vDisplayFrame",
+  "src": "src/GLI/u_Draw.c",
+  "len": 102,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00424D10": {
+  "name": "GLI_PC_fn_vReleaseTextureSlotsOfKey",
+  "src": "src/GLI/Cache.c",
+  "len": 52,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00424D50": {
+  "name": "GLI_PC_fn_vResetTextureSlotTables",
+  "src": "src/GLI/Cache.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042F3F0": {
+  "name": "fn_vStdGameAlloc",
+  "src": "src/GAM/Actions/StdGame.c",
+  "len": 114,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042F770": {
+  "name": "fn_vStdGameDesinit",
+  "src": "src/GAM/Actions/StdGame.c",
+  "len": 118,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042F9B0": {
+  "name": "fn_ucStandardGameGetTransparencyZoneMinSO",
+  "src": "src/GAM/Actions/StdGame.c",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042F9D0": {
+  "name": "fn_ucStandardGameGetTransparencyZoneMaxSO",
+  "src": "src/GAM/Actions/StdGame.c",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042FD60": {
+  "name": "fn_p_stGetCurrentZoneSetOfType2",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004300A0": {
+  "name": "fn_vGetAllCharactersInContactWithThisZde",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 176,
+  "verdict": "MISMATCH",
+  "diffs": 121
+ },
+ "0x00430690": {
+  "name": "ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 220,
+  "verdict": "MISMATCH",
+  "diffs": 187
+ },
+ "0x00430750": {
+  "name": "fn_bThisZdeFromOneVsAllZdeFromTwo",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 68,
+  "verdict": "MISMATCH",
+  "diffs": 18
+ },
+ "0x00430790": {
+  "name": "fn_bThisZdeFromOneVsThisZdeFromTwo",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 112,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00430B80": {
+  "name": "fn_bIsCharacterTWODetectedByThisZddOfCharacterOne",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 57,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00430D30": {
+  "name": "fn_vGetAllObjectsInModuleZdd",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 148,
+  "verdict": "MISMATCH",
+  "diffs": 122
+ },
+ "0x00430EF0": {
+  "name": "fn_vGetAllObjectsInZdd",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 150,
+  "verdict": "MISMATCH",
+  "diffs": 61
+ },
+ "0x00430F80": {
+  "name": "fn_hMakeOneObjectFromManyZdx",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004311D0": {
+  "name": "fn_eGetPrivilegedActivationZoneOfCharacter",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 42,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431200": {
+  "name": "fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter",
+  "src": "src/GAM/ZdxStuff.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004312A0": {
+  "name": "fn_xMSLightGetFar",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004316C0": {
+  "name": "fn_vLightAlloc",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 114,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431A80": {
+  "name": "fn_vLightDesinit",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 98,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431B90": {
+  "name": "fn_vMSLightSetTypeOfLight",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431C00": {
+  "name": "fn_vMSLightSetNearFar",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431C30": {
+  "name": "fn_vMSLightSetLittleAlpha",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 65,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431C80": {
+  "name": "fn_vMSLightSetBigAlpha",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 65,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431CD0": {
+  "name": "fn_vMSLightSetColor",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00432470": {
+  "name": "HIE_fn_hGetSuperObjectLight",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 51,
+  "verdict": "MISMATCH",
+  "diffs": 31
+ },
+ "0x00434A50": {
+  "name": "PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy",
+  "src": "src/GAM/PlayAnim/PlayAnim.c",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004354D0": {
+  "name": "PLA_fn_bTestIfEndOfAction",
+  "src": "src/GAM/PlayAnim/PlayAnim.c",
+  "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00435D70": {
+  "name": "fn_v3dDataAlloc",
+  "src": "src/GAM/Actions/3dData.c",
+  "len": 111,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437270": {
+  "name": "fn_vInsertLightInSectorList",
+  "src": "src/GAM/Actions/SectInfo.c",
+  "len": 94,
+  "verdict": "MISMATCH",
+  "diffs": 2
+ },
+ "0x00437710": {
+  "name": "CAM_fn_vAssignCameraToAViewport",
+  "src": "src/GAM/ToolCam.c",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004377E0": {
+  "name": "CAM_fn_bSuperObjectIsACamera",
+  "src": "src/GAM/ToolCam.c",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00438430": {
+  "name": "fn_vDesactiveAnObject",
+  "src": "src/GAM/Objinit.c",
+  "len": 104,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00438520": {
+  "name": "fn_vKillEngineObjectOrAlwaysByPointer",
+  "src": "src/GAM/Objinit.c",
+  "len": 75,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00438570": {
+  "name": "fn_vInitAllObjectsWhenMapJustLoaded",
+  "src": "src/GAM/Objinit.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00438590": {
+  "name": "fn_vInitAllObjectsWorld",
+  "src": "src/GAM/Objinit.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004386C0": {
+  "name": "fn_vForceReinitAllObjects",
+  "src": "src/GAM/Objinit.c",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00438B40": {
+  "name": "fn_vFirstInitObjectTypeStructure",
+  "src": "src/GAM/ObjType.c",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00438C00": {
+  "name": "fn_szFindPersonalTypeNameOfPersonalType",
+  "src": "src/GAM/ObjType.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043B530": {
+  "name": "GAM_PC_fn_p_stFindMapLinkPos",
+  "src": "src/GAM/GAM_levelload.c",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043C8E0": {
+  "name": "TFMT_vInitTextAfficheStructure",
+  "src": "src/GAM/TextFrmt.c",
+  "len": 75,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043C9A0": {
+  "name": "TFMT_ucClearNumberOfCurrentTextAffiche",
+  "src": "src/GAM/TextFrmt.c",
+  "len": 111,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043CA10": {
+  "name": "TFMT_vInitScapingTable",
+  "src": "src/GAM/TextFrmt.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043DF90": {
+  "name": "fn_vReputCharacterSuperObjectAtTheWorld",
+  "src": "src/GAM/GameEng.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043DFB0": {
+  "name": "fn_vRecurseDestructChildLink",
+  "src": "src/GAM/GameEng.c",
+  "len": 118,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043E160": {
+  "name": "fn_vClearDynamicHierarchy",
+  "src": "src/GAM/GameEng.c",
+  "len": 372,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043E2E0": {
+  "name": "fn_vDesinitInactivePerso",
+  "src": "src/GAM/GameEng.c",
+  "len": 159,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043EA10": {
+  "name": "fn_vLastDesinitAlwaysStructure",
+  "src": "src/GAM/Always.c",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043EA90": {
+  "name": "fn_vInitAlwaysModel",
+  "src": "src/GAM/Always.c",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043EAE0": {
+  "name": "fn_ucIsAnAlwaysModel",
+  "src": "src/GAM/Always.c",
+  "len": 50,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00441F40": {
+  "name": "fn_h_GetCurrentDNMIdCard",
+  "src": "src/GAM/ia_dnm.c",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00441F60": {
+  "name": "fn_vTransferSpeedInformationPLA_DNM",
+  "src": "src/GAM/ia_dnm.c",
+  "len": 97,
+  "verdict": "MISMATCH",
+  "diffs": 62
+ },
+ "0x00442940": {
+  "name": "CAM_fn_vLoadCameraConstants",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 343,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00442ED0": {
+  "name": "CAM_fn_vUpdateTargetPosition",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 167,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443070": {
+  "name": "CAM_fn_vCineinfoDesinit",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 98,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443180": {
+  "name": "CAM_fn_vSetCineinfoWorkFromCurrent",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004431B0": {
+  "name": "CAM_fn_vSetCineinfoVisibilityFromCurrent",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004431E0": {
+  "name": "CAM_fn_vSetCineinfoCurrentFromVisibility",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004432A0": {
+  "name": "fn_vCineinfoSetSightAxis",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004432E0": {
+  "name": "fn_vCineinfoSetFirstComplementaryAxis",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443320": {
+  "name": "fn_vCineinfoSetSecondComplementaryAxis",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443350": {
+  "name": "fn_vGetPersoSightAxisSystem",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 126,
+  "verdict": "MISMATCH",
+  "diffs": 88
+ },
+ "0x004434E0": {
+  "name": "CAM_fn_vAverageSpeed",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 323,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443630": {
+  "name": "CAM_fn_vAveragePosition",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 326,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443C70": {
+  "name": "fn_vMSPrtSrcAlloc",
+  "src": "src/GAM/Actions/MSPrtSrc.c",
+  "len": 114,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443E30": {
+  "name": "fn_vMSPrtSrcDesinit",
+  "src": "src/GAM/Actions/MSPrtSrc.c",
+  "len": 98,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444090": {
+  "name": "fn_vMSWayCopyClone",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004444F0": {
+  "name": "fn_vCollSetAlloc",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 114,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444900": {
+  "name": "CS_fn_hGetZdxList",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 72,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444A50": {
+  "name": "fn_vCollSetSetCharacterNoCollisionWithMap",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444A70": {
+  "name": "fn_vCollSetSetCharacterNoCollisionWithProjectile",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444A90": {
+  "name": "fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444AB0": {
+  "name": "fn_vCollSetSetCharacterNoCollisionWithMainCharacter",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444AD0": {
+  "name": "fn_vCollSetSetCharacterNoCollisionWithOtherSectors",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444AF0": {
+  "name": "fn_vCollSetSetCharacterNoCollisionZdeWithProjectile",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444B10": {
+  "name": "fn_bGetCharacterForceCollisionWhenNotMoving",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444B60": {
+  "name": "fn_ucCollSetGetCollComputeFrequencySO",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444D60": {
+  "name": "CS_fn_vSetPrivilegedActivationZoneInCollSet",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 88,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444DC0": {
+  "name": "CS_fn_vSetPrivilegedActivationZone",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 153,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444E60": {
+  "name": "CS_fn_eGetPrivilegedActivationZone",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 72,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444EB0": {
+  "name": "fn_vCollSetInitValueSAI",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444ED0": {
+  "name": "fn_vCollSetFreeInitValueSAI",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444EF0": {
+  "name": "fn_vBrainAlloc",
+  "src": "src/GAM/Actions/Brain.c",
+  "len": 106,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00445680": {
+  "name": "fn_vCopyObjectFromObjectTabletoAnother",
+  "src": "src/GAM/ObjsTbls.c",
+  "len": 64,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004456E0": {
+  "name": "GAM_PC_fn_vCopyArrayOfElts20",
+  "src": "src/GAM/Actions/3dData.c",
+  "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004476B0": {
+  "name": "fn_vTakeControlOfChannel",
+  "src": "src/GAM/ChanList.c",
+  "len": 69,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004478A0": {
+  "name": "fn_vPutMorphElementInChannel",
+  "src": "src/GAM/ChanList.c",
+  "len": 351,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00447A00": {
+  "name": "fn_vRemoveChannelFromMorphList",
+  "src": "src/GAM/ChanList.c",
+  "len": 138,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00447A90": {
+  "name": "fn_hMorphListIndex",
+  "src": "src/GAM/ChanList.c",
+  "len": 46,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00447AC0": {
+  "name": "fn_hGetMorphedObjectInChannel",
+  "src": "src/GAM/ChanList.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00447FE0": {
+  "name": "fn_hIfExistProhibitedState",
+  "src": "src/GAM/STRUCTUR/State.c",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ }
+}

@@ -1,0 +1,84 @@
+#ifndef __GLI_LIGHT_MIRROR_H__
+#define __GLI_LIGHT_MIRROR_H__
+
+#include "GEO/color.h"
+#include "POS/POS_types.h"
+
+#define GLI_C_lParallelLight				1
+#define GLI_C_lSphericalLight				2
+#define GLI_C_lHotSpotLight					3
+#define GLI_C_lAmbientLight					4
+#define GLI_C_lParallelLight_With_Limit		5
+#define GLI_C_lFogLight						6
+
+#define GLI_C_LightMap		0x01
+#define GLI_C_LightPerso	0x02
+
+typedef struct tdstFogParams_
+{
+	MTH_tdxReal		xDepthStart;
+	MTH_tdxReal		xDepthEnd;
+	MTH_tdxReal		xInfinite;
+	MTH_tdxReal		xBlendStart;
+	MTH_tdxReal		xBlendEnd;
+	GEO_tdstColor	stColor;
+} tdstFogParams;
+
+#include "ACP/ACP_types.h"
+extern char GLI_cGlobalFogIsOn;
+
+extern MTH_tdxReal GLI_xFogNear;
+extern MTH_tdxReal GLI_xFogFar;
+extern MTH_tdxReal GLI_xFogInfinite;
+extern MTH_tdxReal GLI_xFogBlendNear;
+extern MTH_tdxReal GLI_xFogBlendFar;
+
+extern GEO_tdstColor	GLI_stFogColor;
+extern ACP_tdxBool	GLI_g_bSaveFog;
+
+extern tdstFogParams	GLI_g_stSaveFog;
+
+struct GLI_tdstLight_;
+void			GLI_xSetLightState ( struct GLI_tdstLight_ *p_stLight , long b_lOnOff ) ;
+void			GLI_xGetLightState ( struct GLI_tdstLight_ *p_stLight , long *pb_lOnOff ) ;
+
+void			GLI_xSetLightColor ( struct GLI_tdstLight_ *p_stLight , struct GEO_tdstColor_ *p_stColor ) ;
+
+void			GLI_xSetLightMatrix ( struct GLI_tdstLight_ *p_stLight , POS_tdstCompletePosition *p_stMatrix ) ;
+
+void			GLI_vSetLightNearFar ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal xNear, MTH_tdxReal xFar ) ;
+void			GLI_vGetLightNearFar ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal *p_xNear, MTH_tdxReal *p_xFar ) ;
+
+void			GLI_vSetLightAlphas ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal xLittleAlpha, MTH_tdxReal xBigAlpha);
+void			GLI_vGetLightAlphas ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal *p_xLittleAlpha, MTH_tdxReal *p_xBigAlpha);
+
+long			GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight );
+void			GLI_vSetLightType (struct GLI_tdstLight_ *p_stLight ,long lNewType);
+
+void			GLI_xGetLightBackgroundColor ( struct GLI_tdstLight_ *p_stLight , struct GEO_tdstColor_ *p_stColor ) ;
+
+unsigned char	GLI_ucGetObjectLighted( struct GLI_tdstLight_ *p_stLight) ;
+void			GLI_vSetObjectLighted( struct GLI_tdstLight_ *p_stLight , unsigned char ucObjectLighted) ;
+
+MTH_tdxReal		GLI_fn_xFogGetNear(struct GLI_tdstLight_ *p_stLight);
+MTH_tdxReal		GLI_fn_xFogGetFar(struct GLI_tdstLight_ *p_stLight);
+MTH_tdxReal		GLI_fn_xFogGetInfinite(struct GLI_tdstLight_ *p_stLight);
+MTH_tdxReal		GLI_fn_xFogGetBlendNear(struct GLI_tdstLight_ *p_stLight);
+MTH_tdxReal		GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_ *p_stLight);
+
+void			GLI_vFogGetColor(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstColor_ *p_stOutColor);
+
+void GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal xBlendEnd, MTH_tdxReal xDepthEnd, MTH_tdxReal xInfinite, GEO_tdstColor *p_stFogColor);
+
+void GLI_vFogOn();
+void GLI_vFogOff();
+
+#include "cpa_expt.h"
+struct GLD_tdstViewportAttributes_;
+extern CPA_EXPORT void GLI_vResetTableOfActiveLightsForChar(char _cValue);
+extern CPA_EXPORT void GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , struct GLI_tdstLight_ *p_stLight );
+
+extern CPA_EXPORT void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned long lNbLightsToPop);
+extern CPA_EXPORT void GLI_vClearListOfLightInViewport (struct GLD_tdstViewportAttributes_ *p_stVpt);
+
+#endif

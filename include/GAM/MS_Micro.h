@@ -1,0 +1,55 @@
+#ifndef RAYMAN2_GAM_MS_MICRO_H
+#define RAYMAN2_GAM_MS_MICRO_H
+
+struct tdstMicro_
+{
+   void *hMicroMatrix;
+   ACP_tdxBool bIsActive;
+};
+
+#include "LST/LstDef2.h"
+
+#undef EXTERN
+#undef extern
+#if !defined(D_Micro_VariableDefine)
+#define EXTERN extern
+#else
+#define EXTERN
+#endif
+
+typedef struct tdstIndexMicros_ * MIC_tdxHandleToMicro;
+
+#if defined(D_Micro_StructureDefine)
+
+LST2_M_DynamicUseListOf(MIC_tdxHandleToMicro);
+
+typedef struct tdstIndexMicrosList_
+{
+ LST2_M_DynamicAnchorDeclaration(MIC_tdxHandleToMicro) hMicrosList;
+} tdstIndexMicrosList;
+
+typedef struct tdstIndexMicros_
+{
+ LST2_M_DynamicElementDeclaration(MIC_tdxHandleToMicro)
+ long lIndex;
+ struct tdstEngineObject_ * hMicroObj;
+} tdstIndexMicros;
+
+#endif
+
+typedef struct tdstMicro_ * MS_tdxHandleToMicro;
+
+#define C_MSMicro_MinVolume   0
+#define C_MSMicro_MaxVolume   127
+
+EXTERN struct tdstIndexMicrosList_ g_stIndexMicrosList;
+
+#include "cpa_expt.h"
+
+extern CPA_EXPORT void fn_vRemoveAllMicros();
+
+extern CPA_EXPORT struct tdstEngineObject_ * fn_p_stGetFirstEngineObjectInMicroList(void);
+
+extern CPA_EXPORT struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex);
+
+#endif

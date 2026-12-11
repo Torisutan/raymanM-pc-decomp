@@ -1,0 +1,60 @@
+#ifndef SND_SOUND3D_H
+#define SND_SOUND3D_H
+
+#include "cpa_expt.h"
+#include "SND/sndtype.h"
+#include "SND/snddef.h"
+#include "SND/sndreal.h"
+
+extern CPA_EXPORT long SND_fn_lSendRequestSound(long indice,long type,SND_tduRefEvt evt,long prio,SND_td_pfn_vSoundCallback proc);
+extern CPA_EXPORT void SND_fn_vKillObjectSound(long indice);
+extern CPA_EXPORT void SND_fn_vKillObjectSound2(long indice,long type);
+extern CPA_EXPORT void SND_fn_vKillAllObjectTypeSound(long type);
+extern CPA_EXPORT void SND_fn_vKillAllObjectSound(void);
+extern CPA_EXPORT void SND_fn_vKillAllObjectButTypeSound(long indice);
+
+extern CPA_EXPORT long SND_fn_lAddVolumeLineSound(void);
+#define SND_fn_lAddObjectTypeSound(ptrfn) SND_fn_lAddObjectTypeSound2(ptrfn,SND_C_LINE_FANTOME)
+extern CPA_EXPORT long SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *ptrfct,long lLine);
+extern CPA_EXPORT long SND_fn_lGetVolumeLineSound(long lLine);
+extern CPA_EXPORT void SND_fn_vSetVolumeLineSound(long lLine,long lNewVolume);
+
+extern CPA_EXPORT void SND_fn_vChangeVolumeSound(long indice,long type,long lNewVolume);
+
+extern CPA_EXPORT void SND_fn_vSynchroSound(void);
+extern CPA_EXPORT int SND_fn_iInitSound(SND_tdstInitStruct *pInitStruct);
+extern CPA_EXPORT int SND_fn_iTestInitSound(void);
+extern CPA_EXPORT void SND_fn_vDesInitSound(void);
+extern CPA_EXPORT void SND_fn_vSetDopplerFactorSound(SndReal factor);
+extern CPA_EXPORT void SND_fn_vPauseSound(void);
+extern CPA_EXPORT void SND_fn_vResumeSound(void);
+
+void SND_pc_fn_vFreeObjectTypeTable(void);
+void SND_pc_fn_vFreeVolumeLines(void);
+void __cdecl SND_pc_fn_vCopyTypeSubTableDefault(long lTypeId);
+
+extern CPA_EXPORT long SND_fn_lCreateMicroSound(void);
+extern CPA_EXPORT void SND_fn_vDestroyMicroSound(long indice);
+extern CPA_EXPORT void SND_fn_vDestroyAllMicroSound(void);
+
+extern CPA_EXPORT SndBool SND_fn_bReleaseDriverSound(void);
+extern CPA_EXPORT SndBool SND_fn_bRestoreDriverSound(void);
+extern CPA_EXPORT void SND_fn_vReleaseDriverSound(void);
+extern CPA_EXPORT void SND_fn_vRestoreDriverSound(void);
+
+extern CPA_EXPORT void SND_fn_vSetStereoSound(SndBool active);
+extern CPA_EXPORT SndBool SND_fn_bGetStereoSound(void);
+extern CPA_EXPORT SndBool SND_fn_bIsMusicPlayingSound(void);
+
+#define SND_C_OBJET_FANTOME -1
+
+#define SND_C_LINE_FANTOME ((long)NULL)
+
+#define SND_C_POS_UNKNOWN -1
+
+#define SND_C_EVT_CALLBACK_FAILED -1
+#define SND_C_EVT_FAILED -2
+
+#define SND_C_NO_DOPPLER (M_IntToRealSnd(0))
+
+#endif

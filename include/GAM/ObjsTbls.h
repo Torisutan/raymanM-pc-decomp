@@ -1,0 +1,52 @@
+#pragma once
+
+#include "MTH/MTH_types.h"
+#include "GAM/GAMLst.h"
+#include "SPO/HieHand.h"
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#define C_wTdO_Undefined        0xffff
+#define C_wTdO_PhysicalObject   0
+#define C_wTdO_Animation        1
+#define C_wTdO_Light            2
+#define C_wTdO_Camera           3
+#define C_wTdO_Mirror           4
+#define C_wTdO_Event            5
+
+#define  C_wObjectTableHasZdd   0x0001
+#define  C_wObjectTableHasZde   0x0002
+
+typedef struct tdstObjectsTableElement_
+{
+    MTH3D_tdstVector *p_stCustomZoom;
+    void             *h_Target;
+    unsigned long     uwChannelNumber;
+    unsigned short    wTypeOfTarget;
+    unsigned char     ucPhoneme;
+    unsigned char     ucIntensity;
+    unsigned char     ucExpression;
+    unsigned char     _pad11[3];
+} tdstObjectsTableElement;
+
+typedef struct tdstObjectsTablesList_
+{
+    LST2_M_StaticElementDeclaration(tdxHandleToObjectsTablesList)
+    tdstObjectsTableElement *d_stObjectsTable;
+    tdstObjectsTableElement *d_stInitObjectsTable;
+    unsigned short           wNumberOfElement;
+    unsigned short           wZDxUsed;
+} tdstObjectsTablesList;
+
+void fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdxHandleToSuperObject p_stSuperObject
+																								 ,unsigned short w_ObjectA ,unsigned short w_ObjectB);
+
+void __cdecl fn_vCopyObjectFromObjectTabletoAnother(tdxHandleToObjectsTablesList _hTargetTable, tdxHandleToObjectsTablesList _hSourceTable, unsigned short _uwTargetObject, unsigned short _uwSourceObject);
+
+unsigned short __cdecl fn_uwGetObjectTableNumberOfelements(tdxHandleToObjectsTablesList _hTargetTable);
+
+#ifdef __cplusplus
+}
+#endif
