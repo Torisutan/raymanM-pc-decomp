@@ -1700,10 +1700,38 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C52A0": {
+  "name": "INO_PC_uwGetHistoricRecordSecondWord",
+  "src": "src/INO/INO.c",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C52D0": {
+  "name": "INO_PC_ulGetHistoricRecordFirstDword",
+  "src": "src/INO/INO.c",
+  "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C5460": {
   "name": "INO_fn_wAddActiveKey",
   "src": "src/INO/INO.c",
   "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C6150": {
+  "name": "INO_PC_fn_vUpdateAxisFlags",
+  "src": "src/INO/INO.c",
+  "len": 109,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C61C0": {
+  "name": "INO_PC_fn_vPushTripleRecord",
+  "src": "src/INO/INO.c",
+  "len": 129,
   "verdict": "EXACT",
   "diffs": 0
  },

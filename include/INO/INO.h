@@ -29,12 +29,12 @@
 #define INO_C_ucKeyToggled      0x01
 
 typedef struct INO_tdstDevCaps_ {
-    unsigned char  ucNbButtons;
-    unsigned long  ulCapsFlags;
+    unsigned char  m_ucNbButtons;
+    unsigned long  m_ulCapsFlags;
 } INO_tdstDevCaps;
 
 typedef struct INO_tdstDevState_ {
-    unsigned char  ucStatus;
+    unsigned char  m_ucStatus;
 } INO_tdstDevState;
 
 typedef struct INO_tdstAxisCaps_ {
@@ -47,15 +47,15 @@ struct INO_tdstDevice_;
 typedef short (*INO_tdfn_wMethod)(struct INO_tdstDevice_ *tdstDevice);
 
 typedef struct INO_tdstDevice_ {
-    unsigned short    uwType;
-    INO_tdstDevCaps  *p_stCaps;
-    INO_tdstDevState *p_stState;
-    unsigned int      ulLastTimeCount;
-    short             wHistoricSize;
-    short             wHistoricHead;
-    short             wRecordNumber;
-    void             *pvHistoric;
-    INO_tdfn_wMethod  pfnRead;
+    unsigned short    m_uwType;
+    INO_tdstDevCaps  *m_p_stCaps;
+    INO_tdstDevState *m_p_stState;
+    unsigned long     m_ulLastTimeCount;
+    short             m_wHistoricSize;
+    short             m_wHistoricHead;
+    short             m_wRecordNumber;
+    void             *m_pvHistoric;
+    INO_tdfn_wMethod  m_pfnRead;
 } INO_tdstDevice;
 
 typedef INO_tdstDevice *INO_tdhDevice;
@@ -67,7 +67,7 @@ typedef struct INO_tdstKeyboardCaps_ {
 } INO_tdstKeyboardCaps;
 
 typedef struct INO_tdstKeyboardState_ {
-    unsigned char  ucStatus;
+    unsigned char m_ucStatus;
     unsigned char  a_ucTabKey[2][256];
     unsigned short wCurrentTab;
     unsigned short wLastKey;
@@ -92,7 +92,7 @@ typedef struct INO_PC_tdstAxisDeviceCaps_ {
 } INO_PC_tdstAxisDeviceCaps;
 
 typedef struct INO_PC_tdstJoyState_ {
-    unsigned char   ucStatus;
+    unsigned char  m_ucStatus;
     unsigned char   aucPad1[3];
     unsigned long   ulButtons;
     unsigned short  uwDirection;
@@ -115,7 +115,7 @@ typedef struct INO_PC_tdstMouseRecord_ {
 struct INO_tdstDevice_;
 typedef struct INO_PC_tdstMouseState_
 {
-    unsigned char   ucStatus;
+    unsigned char  m_ucStatus;
     unsigned char   aucPad1[3];
     unsigned long   ulButtons;
     long            lRawX;
@@ -131,13 +131,13 @@ typedef struct INO_PC_tdstMouseState_
     float           fAxis;
 } INO_PC_tdstMouseState;
 
-#define INO_M_uwType(hDev)       ((hDev)->uwType & 0xFF)
-#define INO_M_uwSubType(hDev)    ((hDev)->uwType)
-#define INO_M_ucNbButtons(hDev)  ((hDev)->p_stCaps->ucNbButtons)
-#define INO_M_wReadDevice(hDev)  ((hDev)->pfnRead(hDev))
-#define INO_M_bIsConnected(hDev) (((hDev)->p_stState->ucStatus & INO_C_ucConnected) != 0)
-#define INO_M_bIsFocused(hDev)   (((hDev)->p_stState->ucStatus & INO_C_ucAcquired) != 0)
-#define INO_M_bDeviceReady(hDev) (((hDev)->p_stState->ucStatus & (INO_C_ucConnected | INO_C_ucAcquired)) \
+#define INO_M_uwType(hDev)       ((hDev)->m_uwType & 0xFF)
+#define INO_M_uwSubType(hDev)    ((hDev)->m_uwType)
+#define INO_M_ucNbButtons(hDev)  ((hDev)->m_p_stCaps->m_ucNbButtons)
+#define INO_M_wReadDevice(hDev)  ((hDev)->m_pfnRead(hDev))
+#define INO_M_bIsConnected(hDev) (((hDev)->m_p_stState->m_ucStatus & INO_C_ucConnected) != 0)
+#define INO_M_bIsFocused(hDev)   (((hDev)->m_p_stState->m_ucStatus & INO_C_ucAcquired) != 0)
+#define INO_M_bDeviceReady(hDev) (((hDev)->m_p_stState->m_ucStatus & (INO_C_ucConnected | INO_C_ucAcquired)) \
                                   == (INO_C_ucConnected | INO_C_ucAcquired))
 
 short __cdecl INO_fn_wInit(HINSTANCE hInstance, HWND hWindow);

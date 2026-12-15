@@ -51,3 +51,83 @@ short __cdecl INO_fn_wAddActiveKey(short wKey)
     }
     return 0;
 }
+
+/* 0x004C52A0 */
+unsigned short __cdecl INO_PC_uwGetHistoricRecordSecondWord(INO_tdstDevice *pDevice, short wHistoryNum)
+{
+    return ((INO_PC_tdstJoyRecord *)pDevice->m_pvHistoric)
+        [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].uwDirection;
+}
+
+/* 0x004C52D0 */
+unsigned long __cdecl INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevice, short wHistoryNum)
+{
+    return ((INO_PC_tdstJoyRecord *)pDevice->m_pvHistoric)
+        [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].ulButtons;
+}
+
+/* 0x004C6150 */
+void __cdecl INO_PC_fn_vUpdateAxisFlags(INO_tdstDevice *pDevice)
+{
+    INO_tdstAxisCaps    *pstAxis;
+    INO_PC_tdstJoyState *pstJoy;
+
+    pstJoy = (INO_PC_tdstJoyState *)pDevice->m_p_stState;
+
+    pstAxis = ((INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps)->a_stAxis;
+    pstJoy->uwDirection = 0;
+    if (pstJoy->a_lAxis[0] < -pstAxis[0].m_lThreshold)
+    {
+        pstJoy->uwDirection = C_ulJoyLeft;
+    }
+    else if (pstJoy->a_lAxis[0] > pstAxis[0].m_lThreshold)
+    {
+        pstJoy->uwDirection = C_ulJoyRight;
+    }
+
+    if (pstJoy->a_lAxis[1] > pstAxis[1].m_lThreshold)
+    {
+        pstJoy->uwDirection |= C_ulJoyDown;
+    }
+    else if (pstJoy->a_lAxis[1] < -pstAxis[1].m_lThreshold)
+    {
+        pstJoy->uwDirection |= C_ulJoyUp;
+    }
+    if (pstJoy->a_lAxis[2] < -pstAxis[2].m_lThreshold)
+    {
+        pstJoy->uwDirection |= C_ulJoyZDown;
+        return;
+    }
+    if (pstJoy->a_lAxis[2] > pstAxis[2].m_lThreshold)
+    {
+        pstJoy->uwDirection |= C_ulJoyZUp;
+    }
+}
+
+/* 0x004C61C0 */
+void __cdecl INO_PC_fn_vPushTripleRecord(INO_tdstDevice *pDevice)
+{
+    short                 wState;
+    INO_PC_tdstJoyRecord *p_stDest;
+    INO_PC_tdstJoyState  *pstJoy;
+
+    wState = pDevice->m_wRecordNumber;
+    pstJoy = (INO_PC_tdstJoyState *)pDevice->m_p_stState;
+    p_stDest = (INO_PC_tdstJoyRecord *)pDevice->m_pvHistoric;
+    if (wState == 0)
+    {
+        p_stDest[0].ulTimeCount = pDevice->m_ulLastTimeCount;
+        p_stDest[0].ulButtons = pstJoy->ulButtons;
+        p_stDest[0].uwDirection = pstJoy->uwDirection;
+        pDevice->m_wRecordNumber = 1;
+        return;
+    }
+    pDevice->m_wHistoricHead = (short)(pDevice->m_wHistoricHead + 1);
+    if (pDevice->m_wHistoricHead == pDevice->m_wHistoricSize)
+        pDevice->m_wHistoricHead = 0;
+    if (wState != pDevice->m_wHistoricSize)
+        pDevice->m_wRecordNumber = (short)(wState + 1);
+    p_stDest[pDevice->m_wHistoricHead].ulTimeCount = pDevice->m_ulLastTimeCount;
+    p_stDest[pDevice->m_wHistoricHead].ulButtons = pstJoy->ulButtons;
+    p_stDest[pDevice->m_wHistoricHead].uwDirection = pstJoy->uwDirection;
+}
