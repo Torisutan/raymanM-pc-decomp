@@ -214,3 +214,22 @@ void CAM_fn_vAveragePosition(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTime
 	if(xCurrentTime)
         MTH3D_M_vDivScalarVector( p_result, p_result, xCurrentTime);
 }
+
+/* 0x00443100 */
+struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hCineInfoGetSuperObjectTargeted(
+    struct tdstInternalStructurCineinfo_ *_hIntCineinfo)
+{
+    return _hIntCineinfo->hSuperObjectTargeted;
+}
+
+/* 0x00443110 */
+unsigned char __cdecl CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo)
+{
+	return (_hIntCineinfo -> cChannel);
+}
+
+/* 0x00443200 */
+void CAM_fn_vSetCineinfoWorkFromVisibility(MS_tdxHandleToCineinfo _hCineinfo)
+{
+	*_hCineinfo->hWork = *_hCineinfo->hVisibility;
+}

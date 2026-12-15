@@ -1,0 +1,72 @@
+#include <stddef.h>
+#include "MTH/MTH_flt.h"
+#include "MTH/MTH_xNeg.h"
+#include "AI/AI_types.h"
+#include "FON/fontext.h"
+#include "GAM/GAM_types.h"
+#include "DNM/DNM_types.h"
+#include "DNM/DNM.h"
+#include "MEC/MEC.h"
+#include "AI/AITools.h"
+#include "PRT/PRT_types.h"
+#include "AI/WPWayPt.h"
+#include "GAM/Actions/cineinfo.h"
+
+/* 0x004E7E10 */
+char *__cdecl fn_szGetStringFromTextOrStringParam(AI_tdstGetSetParam *p_stValue)
+{
+    char *pszString = NULL;
+
+    if (p_stValue->eType == E_vt_String)
+    {
+        pszString = p_stValue->uParam.szString;
+    }
+    else if (p_stValue->eType == E_vt_Text)
+    {
+        pszString = FON_fn_szGetTextPointerForHandle(
+            (FON_tdxHandleOfText)p_stValue->uParam.lValue);
+    }
+
+    return pszString;
+}
+
+/* 0x004E82A0 */
+unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(AI_tdstGetSetParam *p_stParam)
+{
+	unsigned char ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam);
+
+	if (ucIsThereFloat)
+	{
+		long lValue;
+
+		if ((M_GetSetParam_xValue(p_stParam) < MTH_C_MAX_LONG) &&
+			(M_GetSetParam_xValue(p_stParam) > (-MTH_C_MAX_LONG)))
+			lValue = MTH_M_xRealToLong(M_GetSetParam_xValue(p_stParam));
+		else if (M_GetSetParam_xValue(p_stParam) > 0)
+			lValue = MTH_C_MAX_LONG;
+		else
+			lValue =- MTH_C_MAX_LONG;
+
+		M_Full_GetSetParam_Integer(p_stParam, lValue);
+	}
+	return(ucIsThereFloat);
+}
+
+/* 0x004E8310 */
+unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(AI_tdstGetSetParam *p_stParam1,
+                                                         AI_tdstGetSetParam *p_stParam2)
+{
+    unsigned char ucIsThereFloat = (unsigned char)(p_stParam1->eType == E_vt_Float);
+    if (ucIsThereFloat)
+    {
+        if (p_stParam2->eType != E_vt_Float)
+            p_stParam2->uParam.xValue = (float)(long)p_stParam2->uParam.lValue;
+    }
+    else
+    {
+        ucIsThereFloat = (unsigned char)(p_stParam2->eType == E_vt_Float);
+        if (ucIsThereFloat)
+            p_stParam1->uParam.xValue = (float)(long)p_stParam1->uParam.lValue;
+    }
+    return ucIsThereFloat;
+}

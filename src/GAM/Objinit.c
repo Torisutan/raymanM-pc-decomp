@@ -72,3 +72,11 @@ void __cdecl fn_vForceReinitAllObjects(void)
     fn_vInitAlwaysModel(OTI_ReinitTheMap);
     CAM_fn_vReInitCameras();
 }
+
+/* 0x00438840 */
+void __cdecl fn_vInitAllObjectsWhenPlayerDead(void)
+{
+    HIE_fn_vInitMatrixStack();
+    fn_vInitAllObjectsWorld(OTI_PlayerDead);
+    fn_vInitAlwaysModel(OTI_PlayerDead);
+}

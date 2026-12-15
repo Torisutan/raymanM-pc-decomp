@@ -42,3 +42,15 @@ void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsi
         gs_CurrentNumberOfLightInViewport = 0;
     }
 }
+
+/* 0x00416A20 */
+void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
+{
+    GLI_PC_g_aucActiveLightForChar[iNum] = ucState;
+}
+
+/* 0x00416B80 */
+void __cdecl GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
+{
+    gs_CurrentNumberOfLightInViewport = 0;
+}

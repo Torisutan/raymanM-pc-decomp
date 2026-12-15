@@ -170,3 +170,22 @@ BOOL GLD_bDeleteDevice(short hDev)
     g_pstGLDDevices[hDev] = NULL;
     return 1;
 }
+
+/* 0x0040CE70 */
+GLD_tdstViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP)
+{
+    GLD_tdpstDevice p_stDevice = g_pstGLDDevices[hDev];
+    return p_stDevice->pstViewports[hOldVP];
+}
+
+/* 0x0040CE90 */
+GLD_tdstDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev)
+{
+    return g_pstGLDDevices[hDev];
+}
+
+/* 0x0040CEA0 */
+BOOL GLD_bClearDevice(short hDev)
+{
+    return GLD_bClearDeviceWithChoice(*(unsigned long *)&hDev, 3);
+}

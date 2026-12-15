@@ -110,3 +110,15 @@ void Erm_fn_ClearLastError(unsigned long ulChannelId)
 
     }
 }
+
+/* 0x00402B40 */
+void Erm_fn_vSetCallBackForExit(void (*_p_fn_ExitAppliCallBack)(void))
+{
+    p_fn_ExitAppliCallBack = _p_fn_ExitAppliCallBack;
+}
+
+/* 0x00402E90 */
+void Erm_fn_vSetWndHdl4Request(HWND hWin)
+{
+    g_hWndHdl4Request = hWin;
+}

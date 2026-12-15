@@ -264,3 +264,18 @@ void HIE_fn_vInvalidateHierarchy(HIE_tdstSuperObject *_hSprObj)
         HIE_fn_vInvalidateHierarchy(hChild);
     }
 }
+
+/* 0x0040AE70 */
+void HIE_fn_vInitGlobalMatrixFrameCounter(long lValue)
+{
+    if (lValue != HIE_C_lCounterNotValid)
+        HIE_gs_lCurrentFrame = lValue;
+    else
+        HIE_gs_lCurrentFrame = lValue + 1;
+}
+
+/* 0x0040AEF0 */
+void HIE_fn_vPushOnCameraMatrixStack(HIE_tdstSuperObject *_hSprObj)
+{
+    HIE_fn_bPushOnCameraMatrixStack(_hSprObj->hLocalMatrix);
+}

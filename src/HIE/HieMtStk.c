@@ -55,3 +55,10 @@ ACP_tdxBool HIE_fn_bStoreMatrix( void *_hMatrix )
 	HIE_M_vUpdateStack();
 	return 1;
 }
+
+/* 0x00408E20 */
+void HIE_fn_vCreateMatrixStack(void)
+{
+    HIE_g_a_hMatrixStack[0] = GEO_fn_hCreateMatrix();
+    HIE_g_lNbMatrixInStack  = 1;
+}

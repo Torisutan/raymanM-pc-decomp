@@ -111,3 +111,9 @@ void *__cdecl HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject *_hSprObj)
     }
     return NULL;
 }
+
+/* 0x00431280 */
+void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, long lTypeOfLight)
+{
+    GLI_xCreateLight((struct GLI_tdstLight_ **)fn_pp_stMSLightGetLight(h_MSLight), lTypeOfLight);
+}
