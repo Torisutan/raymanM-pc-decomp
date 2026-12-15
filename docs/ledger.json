@@ -1476,6 +1476,34 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004447D0": {
+  "name": "fn_stCollSetGetColliderVector",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 91,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444830": {
+  "name": "fn_xCollSetGetColliderReal",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444880": {
+  "name": "fn_vCollSetSetColliderVector",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004448E0": {
+  "name": "fn_vCollSetSetColliderReal",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00444900": {
   "name": "CS_fn_hGetZdxList",
   "src": "src/GAM/Actions/CollSet.c",
