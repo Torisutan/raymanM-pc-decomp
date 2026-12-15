@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.8274,
+"fuzzyMatchPercent": 3.8323,
 "totalCode": "1097066",
-"matchedCode": "41961",
-"matchedCodePercent": 3.8248,
+"matchedCode": "42015",
+"matchedCodePercent": 3.8298,
 "totalFunctions": 5800,
-"matchedFunctions": 361,
-"matchedFunctionsPercent": 6.2241,
+"matchedFunctions": 362,
+"matchedFunctionsPercent": 6.2414,
 "completeCode": "0",
 "totalUnits": 81,
 "completeUnits": 80
@@ -2116,13 +2116,13 @@
 "name": "src/GLI/DevVpt.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "706",
-"matchedCode": "706",
+"totalCode": "760",
+"matchedCode": "760",
 "matchedCodePercent": 100.0,
-"totalFunctions": 9,
-"matchedFunctions": 9,
+"totalFunctions": 10,
+"matchedFunctions": 10,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "706"
+"completeCode": "760"
 },
 "functions": [
 {
@@ -2178,6 +2178,12 @@
 "size": "160",
 "fuzzyMatchPercent": 100.0,
 "address": "4249424"
+},
+{
+"name": "GLD_bReleaseViewportAndDevice",
+"size": "54",
+"fuzzyMatchPercent": 100.0,
+"address": "4249920"
 }
 ]
 },
@@ -3403,10 +3409,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1054919",
+"totalCode": "1054865",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5438,
+"totalFunctions": 5437,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -4977,12 +4983,6 @@
 "size": "15",
 "fuzzyMatchPercent": 0.0,
 "address": "4249904"
-},
-{
-"name": "FUN_0040d940",
-"size": "54",
-"fuzzyMatchPercent": 0.0,
-"address": "4249920"
 },
 {
 "name": "FUN_0040d980",

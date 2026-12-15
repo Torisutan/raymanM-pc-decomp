@@ -144,6 +144,7 @@ void __cdecl GLD_PC_fn_vRestartFrameTimer(void)
 }
 
 static unsigned long GLD_PC_g_bSwapingDevice;
+static unsigned long GLD_PC_g_bBlockSwaping;
 
 /* 0x0040D750 */
 BOOL GLD_bDeleteDevice(short hDev)
@@ -188,4 +189,14 @@ GLD_tdstDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev)
 BOOL GLD_bClearDevice(short hDev)
 {
     return GLD_bClearDeviceWithChoice(*(unsigned long *)&hDev, 3);
+}
+
+BOOL GLD_bReleaseViewportAndDevice(GLD_tdhDevice hDev, GLD_tdhViewport hVP)
+{
+    GLD_bDeleteViewport(hDev, hVP);
+    GLD_PC_g_bBlockSwaping = 1;
+    while (GLD_PC_g_bSwapingDevice)
+        ;
+    GLD_bDeleteDevice(hDev);
+    return TRUE;
 }

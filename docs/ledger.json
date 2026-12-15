@@ -461,6 +461,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0040D940": {
+  "name": "GLD_bReleaseViewportAndDevice",
+  "src": "src/GLI/DevVpt.c",
+  "len": 54,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0040E910": {
   "name": "GLI_PC_fn_vParseTexturesMemIni",
   "src": "src/GLI/misc_trivial.c",
