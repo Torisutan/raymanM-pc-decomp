@@ -958,6 +958,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00443290": {
+  "name": "fn_p_CineinfoGetSightAxis",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004432A0": {
   "name": "fn_vCineinfoSetSightAxis",
   "src": "src/GAM/Actions/cineinfo.c",
@@ -965,10 +972,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004432D0": {
+  "name": "fn_p_CineinfoGetFirstComplementaryAxis",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004432E0": {
   "name": "fn_vCineinfoSetFirstComplementaryAxis",
   "src": "src/GAM/Actions/cineinfo.c",
   "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443310": {
+  "name": "fn_p_CineinfoGetSecondComplementaryAxis",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1882,6 +1903,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0050C020": {
+  "name": "COL_fn_vExploreRecursiveOctreeWithBox",
+  "src": "src/COL/OctreeGO.c",
+  "len": 292,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0050C150": {
   "name": "COL_fn_vExploreOctreeWithBox",
   "src": "src/COL/OctreeGO.c",
@@ -1893,6 +1921,13 @@
   "name": "COL_fn_vViewAndAddSelectedNode",
   "src": "src/COL/OctreeGO.c",
   "len": 113,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050C200": {
+  "name": "COL_fn_vExploreRecursiveOctreeWithSegment",
+  "src": "src/COL/OctreeGO.c",
+  "len": 343,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2033,6 +2068,13 @@
   "name": "CAM_fn_cNormalHere",
   "src": "src/MEC/DNMCame.c",
   "len": 82,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0052D570": {
+  "name": "MTH_fn_vVectorPlaneProjection",
+  "src": "src/MEC/DNMMTH.c",
+  "len": 256,
   "verdict": "EXACT",
   "diffs": 0
  },

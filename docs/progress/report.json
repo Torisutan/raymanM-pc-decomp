@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.4797,
+"fuzzyMatchPercent": 3.5637,
 "totalCode": "1097066",
-"matchedCode": "38147",
-"matchedCodePercent": 3.4772,
+"matchedCode": "39068",
+"matchedCodePercent": 3.5611,
 "totalFunctions": 5800,
-"matchedFunctions": 336,
-"matchedFunctionsPercent": 5.7931,
+"matchedFunctions": 342,
+"matchedFunctionsPercent": 5.8966,
 "completeCode": "0",
 "totalUnits": 80,
 "completeUnits": 79
@@ -763,15 +763,21 @@
 "name": "src/COL/OctreeGO.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "207",
-"matchedCode": "207",
+"totalCode": "842",
+"matchedCode": "842",
 "matchedCodePercent": 100.0,
-"totalFunctions": 3,
-"matchedFunctions": 3,
+"totalFunctions": 5,
+"matchedFunctions": 5,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "207"
+"completeCode": "842"
 },
 "functions": [
+{
+"name": "COL_fn_vExploreRecursiveOctreeWithBox",
+"size": "292",
+"fuzzyMatchPercent": 100.0,
+"address": "5292064"
+},
 {
 "name": "COL_fn_vExploreOctreeWithBox",
 "size": "47",
@@ -783,6 +789,12 @@
 "size": "113",
 "fuzzyMatchPercent": 100.0,
 "address": "5292416"
+},
+{
+"name": "COL_fn_vExploreRecursiveOctreeWithSegment",
+"size": "343",
+"fuzzyMatchPercent": 100.0,
+"address": "5292544"
 },
 {
 "name": "COL_fn_vExploreOctreeWithSegment",
@@ -1231,13 +1243,13 @@
 "name": "src/GAM/Actions/cineinfo.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1502",
-"matchedCode": "1502",
+"totalCode": "1532",
+"matchedCode": "1532",
 "matchedCodePercent": 100.0,
-"totalFunctions": 14,
-"matchedFunctions": 14,
+"totalFunctions": 17,
+"matchedFunctions": 17,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1502"
+"completeCode": "1532"
 },
 "functions": [
 {
@@ -1295,16 +1307,34 @@
 "address": "4469248"
 },
 {
+"name": "fn_p_CineinfoGetSightAxis",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "4469392"
+},
+{
 "name": "fn_vCineinfoSetSightAxis",
 "size": "35",
 "fuzzyMatchPercent": 100.0,
 "address": "4469408"
 },
 {
+"name": "fn_p_CineinfoGetFirstComplementaryAxis",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "4469456"
+},
+{
 "name": "fn_vCineinfoSetFirstComplementaryAxis",
 "size": "35",
 "fuzzyMatchPercent": 100.0,
 "address": "4469472"
+},
+{
+"name": "fn_p_CineinfoGetSecondComplementaryAxis",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "4469520"
 },
 {
 "name": "fn_vCineinfoSetSecondComplementaryAxis",
@@ -2773,15 +2803,21 @@
 "name": "src/MEC/DNMMTH.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "899",
-"matchedCode": "899",
+"totalCode": "1155",
+"matchedCode": "1155",
 "matchedCodePercent": 100.0,
-"totalFunctions": 2,
-"matchedFunctions": 2,
+"totalFunctions": 3,
+"matchedFunctions": 3,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "899"
+"completeCode": "1155"
 },
 "functions": [
+{
+"name": "MTH_fn_vVectorPlaneProjection",
+"size": "256",
+"fuzzyMatchPercent": 100.0,
+"address": "5428592"
+},
 {
 "name": "MTH_p_stRotationComputeRotationWith2Vectors",
 "size": "521",
@@ -3238,10 +3274,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1058733",
+"totalCode": "1057812",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5463,
+"totalFunctions": 5457,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -9468,24 +9504,6 @@
 "size": "103",
 "fuzzyMatchPercent": 0.0,
 "address": "4469280"
-},
-{
-"name": "FUN_00443290",
-"size": "10",
-"fuzzyMatchPercent": 0.0,
-"address": "4469392"
-},
-{
-"name": "FUN_004432d0",
-"size": "10",
-"fuzzyMatchPercent": 0.0,
-"address": "4469456"
-},
-{
-"name": "FUN_00443310",
-"size": "10",
-"fuzzyMatchPercent": 0.0,
-"address": "4469520"
 },
 {
 "name": "FUN_00443350",
@@ -26186,18 +26204,6 @@
 "address": "5290176"
 },
 {
-"name": "FUN_0050c020",
-"size": "292",
-"fuzzyMatchPercent": 0.0,
-"address": "5292064"
-},
-{
-"name": "FUN_0050c200",
-"size": "343",
-"fuzzyMatchPercent": 0.0,
-"address": "5292544"
-},
-{
 "name": "FUN_0050ca40",
 "size": "6",
 "fuzzyMatchPercent": 0.0,
@@ -28038,12 +28044,6 @@
 "size": "846",
 "fuzzyMatchPercent": 0.0,
 "address": "5427744"
-},
-{
-"name": "FUN_0052d570",
-"size": "256",
-"fuzzyMatchPercent": 0.0,
-"address": "5428592"
 },
 {
 "name": "FUN_0052dae0",

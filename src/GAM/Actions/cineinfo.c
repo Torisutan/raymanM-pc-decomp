@@ -219,3 +219,21 @@ void CAM_fn_vSetCineinfoWorkFromVisibility(MS_tdxHandleToCineinfo _hCineinfo)
 {
 	*_hCineinfo->hWork = *_hCineinfo->hVisibility;
 }
+
+/* 0x00443290 */
+MTH3D_tdstVector *fn_p_CineinfoGetSightAxis(MS_tdxHandleToCineinfo _hCineinfo)
+{
+	return (&(_hCineinfo->stSightAxisSystem.SightAxis));
+}
+
+/* 0x004432D0 */
+MTH3D_tdstVector *fn_p_CineinfoGetFirstComplementaryAxis(MS_tdxHandleToCineinfo _hCineinfo)
+{
+	return (&(_hCineinfo->stSightAxisSystem.FirstComplementaryAxis));
+}
+
+/* 0x00443310 */
+MTH3D_tdstVector *fn_p_CineinfoGetSecondComplementaryAxis(MS_tdxHandleToCineinfo _hCineinfo)
+{
+	return (&(_hCineinfo->stSightAxisSystem.SecondComplementaryAxis));
+}

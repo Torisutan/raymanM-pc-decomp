@@ -49,6 +49,13 @@ void __cdecl COL_fn_vExploreRecursiveOctreeWithBox(COL_tdpstOctreeNode  p_stNode
                                                    COL_tdpstOctreeNode *d_pstSelectedNode,
                                                    ACP_tdxIndex        *p_xNumberOfSelectedNodes);
 
+void __cdecl COL_fn_vExploreRecursiveOctreeWithSegment(COL_tdpstOctreeNode  p_stNodeToBeExplored,
+                                                       MTH3D_tdstVector    *p_stVertexA,
+                                                       MTH3D_tdstVector    *p_stVectAB,
+                                                       COL_tdpstOctreeNode *d_pstSelectedNode,
+                                                       MTH_tdxReal         *d_xSelectedT,
+                                                       ACP_tdxIndex        *p_xNumberOfSelectedNodes);
+
 void __cdecl COL_fn_vExploreOctreeWithBox(COL_tdpstOctree      p_stOctree,
                                           MTH3D_tdstVector    *p_stMinPoint,
                                           MTH3D_tdstVector    *p_stMaxPoint,
