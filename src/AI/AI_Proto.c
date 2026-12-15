@@ -261,3 +261,54 @@ ACP_tdxBool __cdecl fn_bDoReflexPerso(HIE_tdstSuperObject *p_SuperObjPerso)
     else
         return FALSE;
 }
+
+/* 0x004C6790 */
+tdstActionTableEntry *__cdecl fn_p_stSimulateAllocActionTableEntry(
+    char **p_ptr,
+    unsigned char ucActionTableNbEntry)
+{
+    tdstActionTableEntry *p_stActionTableEntry = NULL;
+    p_stActionTableEntry = (tdstActionTableEntry *)(*p_ptr);
+    memset(*p_ptr, 0,
+           ucActionTableNbEntry * sizeof(tdstActionTableEntry));
+    (*p_ptr) += (ucActionTableNbEntry * sizeof(tdstActionTableEntry));
+    return p_stActionTableEntry;
+}
+
+/* 0x004C67D0 */
+tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
+    char **p_ptr,
+    unsigned char ucActionTableNbEntry)
+{
+    tdstActionTable      *p_stActionTable = NULL;
+    tdstActionTableEntry *p_stEntry       = NULL;
+    unsigned char            ucNEntry;
+
+    if (ucActionTableNbEntry != 0)
+    {
+        p_stActionTable = (tdstActionTable *)(*p_ptr);
+        memset(*p_ptr, 0, sizeof(tdstActionTable));
+        (*p_ptr) += sizeof(tdstActionTable);
+    }
+    else
+    {
+        return NULL;
+    }
+
+    p_stActionTable->ucNbEntries = ucActionTableNbEntry;
+    p_stActionTable->p_stEntry =
+        fn_p_stSimulateAllocActionTableEntry(p_ptr, ucActionTableNbEntry);
+
+    p_stActionTable->ucNbEntriesUsed = 0;
+    p_stActionTable->ucCurrentEntry  = 0;
+
+    for (ucNEntry = 0, p_stEntry = p_stActionTable->p_stEntry;
+         ucNEntry < ucActionTableNbEntry;
+         ucNEntry++, p_stEntry++)
+    {
+        p_stEntry->bUseDefaultActionReturn = g_ucUseDefaultActionReturn;
+        p_stEntry->ucNewActionReturn       = g_ucNewActionReturn;
+    }
+
+    return p_stActionTable;
+}

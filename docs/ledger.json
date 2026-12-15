@@ -1791,6 +1791,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C6790": {
+  "name": "fn_p_stSimulateAllocActionTableEntry",
+  "src": "src/AI/AI_Proto.c",
+  "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C67D0": {
+  "name": "fn_p_stSimulateAllocActionTable",
+  "src": "src/AI/AI_Proto.c",
+  "len": 100,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C6840": {
   "name": "fn_p_stSimulateAllocIntelligence",
   "src": "src/AI/AI_Proto.c",
@@ -2155,6 +2169,27 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004EB280": {
+  "name": "fn_ucIntelligenceRulesEngine",
+  "src": "src/AI/Intell.c",
+  "len": 207,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EB350": {
+  "name": "fn_ucIntelligenceScheduleEngine",
+  "src": "src/AI/Intell.c",
+  "len": 151,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EB3F0": {
+  "name": "fn_vComputeScheduleInterrupt",
+  "src": "src/AI/Intell.c",
+  "len": 53,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004EBBC0": {
   "name": "fn_ucSetDsgVar",
   "src": "src/AI/DsgMem.c",
@@ -2243,6 +2278,76 @@
   "name": "fn_vGetUltraOperatorPerso",
   "src": "src/AI/Operator.c",
   "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004ECB10": {
+  "name": "fn_ucIsRuleInActionTable",
+  "src": "src/AI/ActTable.c",
+  "len": 56,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004ECB50": {
+  "name": "fn_ucIsRuleAndNodeInActionTable",
+  "src": "src/AI/ActTable.c",
+  "len": 67,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004ECBA0": {
+  "name": "fn_ucFindPlaceInActionTable",
+  "src": "src/AI/ActTable.c",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004ECBD0": {
+  "name": "fn_vUseCurrentActionTableEntry",
+  "src": "src/AI/ActTable.c",
+  "len": 76,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004ECC20": {
+  "name": "fn_vInitActionTableEntry",
+  "src": "src/AI/ActTable.c",
+  "len": 111,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004ECC90": {
+  "name": "fn_vUnuseCurrentActionTableEntry",
+  "src": "src/AI/ActTable.c",
+  "len": 70,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004ECCE0": {
+  "name": "fn_vUnuseAllRulesWhichHaveGreaterNumRule",
+  "src": "src/AI/ActTable.c",
+  "len": 110,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004ECD50": {
+  "name": "fn_vUnuseAllRulesFromSchedule",
+  "src": "src/AI/ActTable.c",
+  "len": 95,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004ECDB0": {
+  "name": "fn_vInitActionTable",
+  "src": "src/AI/ActTable.c",
+  "len": 79,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004ECE00": {
+  "name": "fn_p_stGetTableAction",
+  "src": "src/AI/ActTable.c",
+  "len": 62,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2439,6 +2544,20 @@
   "name": "fn_p_fn_pGetMetaActionInitFunctionPtr",
   "src": "src/AI/ConvAct.c",
   "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004F2040": {
+  "name": "fn_vSetActionParamlValue",
+  "src": "src/AI/ActParam.c",
+  "len": 69,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004F2090": {
+  "name": "fn_lGetActionParamlValue",
+  "src": "src/AI/ActParam.c",
+  "len": 65,
   "verdict": "EXACT",
   "diffs": 0
  },

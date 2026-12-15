@@ -155,3 +155,99 @@ ACP_tdxBool __cdecl fn_bIntelligenceEngine(HIE_tdstSuperObject *p_SuperObjPerso,
 
     return ReturnValue;
 }
+
+/* 0x004EB280 */
+unsigned char __cdecl fn_ucIntelligenceRulesEngine(HIE_tdstSuperObject *p_SuperObjPerso,
+                                                    AI_tdstIntelligence *p_stIntelligence)
+{
+    char                  cNRule;
+    unsigned char         ucIndTabAction;
+    AI_tdstGetSetParam    stValue;
+    unsigned char         ucReturn;
+    tdstNodeInterpret *p_stTree;
+    char                  cNIntelligenceRule;
+    unsigned char         ucTableNbEntries;
+
+    g_p_stIntelligence = p_stIntelligence;
+    ucIsInSchedule = FALSE;
+
+BeginComport:
+    cNIntelligenceRule = (char)(AI_M_GetNbRules(p_stIntelligence) - 1);
+    ucTableNbEntries   = M_ActionTableNbEntries(p_stIntelligence);
+
+    for (cNRule = 0; cNRule <= cNIntelligenceRule; cNRule++)
+    {
+        g_ucNRule = (unsigned char)(cNRule + 1);
+
+        ucIndTabAction = fn_ucIsRuleInActionTable(p_stIntelligence, g_ucNRule);
+        if (ucIndTabAction < ucTableNbEntries)
+            p_stTree = fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
+        else
+            p_stTree = AI_M_GetNodeInterpretN(AI_M_GetRuleN(p_stIntelligence, cNRule), 0);
+
+        p_stTree = fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stTree, &stValue);
+        ucReturn = (unsigned char)M_GetSetParam_ActionReturnValue(&stValue);
+
+        if (M_TestActionReturn(ucReturn, C_ACTION_ENGINE_STOP))
+            return C_ACTION_ENGINE_STOP;
+
+        if (M_TestActionReturn(ucReturn, C_ACTION_CHANGE_COMPORT))
+        {
+            bSomethingDone = FALSE;
+            goto BeginComport;
+        }
+        if (!M_TestActionReturn(ucReturn, C_TREE_FINISHED))
+            return C_ACTION_ENGINE_CONTINUE;
+
+    }
+    return C_ACTION_ENGINE_CONTINUE;
+}
+
+/* 0x004EB350 */
+unsigned char __cdecl fn_ucIntelligenceScheduleEngine(HIE_tdstSuperObject *p_SuperObjPerso,
+                                                       AI_tdstIntelligence *p_stIntelligence)
+{
+    tdstNodeInterpret *p_stTree;
+    unsigned char         ucIndTabAction;
+    AI_tdstGetSetParam    stValue;
+    unsigned char         ucReturn;
+
+    g_p_stIntelligence = p_stIntelligence;
+    ucIsInSchedule = TRUE;
+
+    p_stTree = AI_M_GetCurrentSchedule(p_stIntelligence);
+    if (p_stTree == NULL)
+        return C_TREE_FINISHED;
+
+    g_ucNRule = 0;
+    ucIndTabAction = fn_ucIsRuleInActionTable(p_stIntelligence, g_ucNRule);
+    if (ucIndTabAction < M_ActionTableNbEntries(p_stIntelligence))
+        p_stTree = fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
+
+    if (M_IsTheEndOfTree(p_stTree))
+        p_stTree = AI_M_GetTreeComportSchedule((AI_tdstComport *)AI_M_GetCurrentComport(p_stIntelligence));
+
+    p_stTree = fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stTree, &stValue);
+    ucReturn = (unsigned char)M_GetSetParam_ActionReturnValue(&stValue);
+
+    if ((!M_TestActionReturn(ucReturn, C_ACTION_CHANGE_COMPORT))
+        && (!M_TestActionReturn(ucReturn, C_ACTION_ENGINE_STOP_RULE)))
+        AI_M_GetCurrentSchedule(p_stIntelligence) = p_stTree;
+
+    return ucReturn;
+}
+
+/* 0x004EB3F0 */
+void __cdecl fn_vComputeScheduleInterrupt(AI_tdstIntelligence *p_stIntelligence)
+{
+    unsigned char ucIndTabAction = fn_ucIsRuleInActionTable(p_stIntelligence, 0);
+
+    if (ucIndTabAction < M_ActionTableNbEntries(p_stIntelligence))
+    {
+
+        AI_M_GetCurrentSchedule(p_stIntelligence) =
+            fn_p_stGetTableAction(p_stIntelligence, ucIndTabAction);
+
+        fn_vUnuseAllRulesFromSchedule(p_stIntelligence);
+    }
+}
