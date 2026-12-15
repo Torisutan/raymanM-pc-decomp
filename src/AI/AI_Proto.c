@@ -48,6 +48,13 @@ void __cdecl fn_vReinitAI(AI_tdstMind *p_stMind)
     }
 }
 
+/* 0x004C66E0 */
+void __cdecl fn_vReinitAIComportWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)
+{
+    eObjIniType = eObjIniType;
+    fn_vReinitAIComport(p_stMind);
+}
+
 /* 0x004C66F0 */
 void __cdecl fn_vReinitAIWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)
 {

@@ -7,7 +7,6 @@ Exit 0 EXACT, 1 differs, 2 error. Without -q a differing function prints an alig
 instruction diff (relocated operands masked on both sides).
 """
 import argparse
-import difflib
 import os
 import sys
 import tempfile
@@ -15,21 +14,6 @@ import tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "lib"))
 import core  # noqa: E402
 
-
-
-def disasm(code, va, masked):
-    out = []
-    for ins in core._cs.disasm(code, va):
-        off = ins.address - va
-        b = bytearray(ins.bytes)
-        for k in range(len(b)):
-            if off + k in masked:
-                b[k] = 0
-        text = "%s %s" % (ins.mnemonic, ins.op_str)
-        if any(off + k in masked for k in range(ins.size)):
-            text = ins.mnemonic + " <reloc>"
-        out.append((off, bytes(b).hex(), text))
-    return out
 
 
 def main():
@@ -62,18 +46,8 @@ def main():
     print("%s %08X len=%d relocs=%d diffs=%d -> %s" % (name, va, len(code), len(relocs), diffs,
                                                        "EXACT" if diffs == 0 else "DIFF"))
     if diffs and not a.q:
-        masked = {o + k for o in relocs for k in range(4)}
-        ours = disasm(code, va, masked)
-        theirs = disasm(pe.read(va, len(code) + 32), va, masked)
-        theirs = [t for t in theirs if t[0] < len(code)]
-        sm = difflib.SequenceMatcher(None, [t[2] for t in ours], [t[2] for t in theirs], autojunk=False)
-        for op, i1, i2, j1, j2 in sm.get_opcodes():
-            if op == "equal":
-                continue
-            for t in ours[i1:i2]:
-                print("  - %04x %-36s ours" % (t[0], t[2]))
-            for t in theirs[j1:j2]:
-                print("  + %04x %-36s retail" % (t[0], t[2]))
+        for side, off, text in core.asm_diff(code, relocs, pe, va):
+            print("  %s %04x %-36s %s" % (side, off, text, "ours" if side == "-" else "retail"))
     sys.exit(0 if diffs == 0 else 1)
 
 

@@ -8,9 +8,10 @@
 #include "MTH/MTH3D.h"
 #include "ERM/CpaError.h"
 #include "SND/SND.h"
-
+#include "MMG/MMG_globals.h"
+#include "GLI/Init_Gli.h"
 #include "GLI/GLD.h"
-
+#include "GLI/Init_Gli_helpers.h"
 #include <mmsystem.h>
 #include <io.h>
 #include <stdio.h>

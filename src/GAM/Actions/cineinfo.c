@@ -237,3 +237,17 @@ MTH3D_tdstVector *fn_p_CineinfoGetSecondComplementaryAxis(MS_tdxHandleToCineinfo
 {
 	return (&(_hCineinfo->stSightAxisSystem.SecondComplementaryAxis));
 }
+
+/* 0x00443350 */
+void fn_vGetPersoSightAxisSystem
+(
+	MS_tdxHandleToCineinfo		_hCineinfo,
+	MTH3D_tdstVector			*_p_stSightAxis,
+	MTH3D_tdstVector			*_p_stFirstComplementaryAxis,
+	MTH3D_tdstVector			*_p_stSecondComplementaryAxis
+)
+{
+	MTH3D_M_vCopyVector(_p_stSightAxis , fn_p_CineinfoGetSightAxis(_hCineinfo));
+	MTH3D_M_vCopyVector(_p_stFirstComplementaryAxis , fn_p_CineinfoGetFirstComplementaryAxis(_hCineinfo));
+	MTH3D_M_vCopyVector(_p_stSecondComplementaryAxis , fn_p_CineinfoGetSecondComplementaryAxis(_hCineinfo));
+}

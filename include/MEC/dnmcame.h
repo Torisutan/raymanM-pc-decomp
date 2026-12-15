@@ -11,4 +11,8 @@
 #define DNM_CAM_C_FixedOrientation				0x0080
 #define DNM_CAM_C_NoCollisionWhenNotMoving		0x0100
 
+MTH_tdxReal CAM_fn_xComputeHorizontalAngle(MTH3D_tdstVector *, MTH3D_tdstVector *, MTH3D_tdstVector *);
+
+MTH_tdxReal CAM_fn_xComputeVerticalAngle(MTH3D_tdstVector *, MTH3D_tdstVector *, MTH3D_tdstVector *);
+
 #endif

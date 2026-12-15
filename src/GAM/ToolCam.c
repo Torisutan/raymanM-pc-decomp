@@ -2,9 +2,9 @@
 #include <string.h>
 #include "GAM/GAM_pc.h"
 #include "GAM/cineinfo.h"
-
+#include "HIE/HIE_types.h"
 #include "POS/POS_types.h"
-
+#include "MTH/MTH_flt.h"
 #include "GLI/Camera.h"
 #include "GLI/Init_Gli_helpers.h"
 #include "GAM/GAM_globals.h"

@@ -34,6 +34,36 @@ char CAM_fn_cIsSectorInCollisionList(HIE_tdxHandleToSuperObject	_hFirstSector, H
 
 struct tdstInternalStructurCineinfo_		gst_Ideal;
 
+/* 0x004F1A40 */
+void CAM_fn_vComputeCineinfoWorkForAPosition(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stPosition)
+{
+
+	MTH3D_tdstVector				stDir;
+	MTH3D_tdstVector				stCamTargetVector;
+	MTH_tdxReal						xAlphaAngle, xThetaAngle;
+	MTH_tdxReal						xNorm;
+
+	CAM_fn_vComputeRefAxis(_p_stStruct, &stDir);
+
+	MTH3D_M_vSubVector(&stCamTargetVector, _p_stPosition, &_p_stStruct->stTargetedPersoPos);
+	xNorm = MTH3D_M_xNormVector(&stCamTargetVector);
+
+	CAM_fn_vComputeAnglesBetweenTwoVectors
+	(
+		_p_stStruct->hCineinfoWork,
+		&stDir,
+		&stCamTargetVector,
+		&xAlphaAngle,
+		&xThetaAngle,
+		&_p_stStruct->stCptPos.stRefAxisZ
+	);
+
+	_p_stStruct->hCineinfoWork->xDistMin = xNorm;
+	_p_stStruct->hCineinfoWork->xDistMax = xNorm;
+	_p_stStruct->hCineinfoWork->xAngleAlpha = xAlphaAngle;
+	_p_stStruct->hCineinfoWork->xAngleTheta = xThetaAngle;
+}
+
 /* 0x004F0A10 */
 MTH_tdxReal	CAM_fnx_ComputePosPound(CAM_tdstUpdateCamera *_pst_Struct, MTH3D_tdstVector *_pst_Dir)
 {

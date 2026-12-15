@@ -20,6 +20,7 @@
 #include "MEC/DNMSurSt.h"
 #include "GAM/PlayAnim.h"
 #include "AI/CAM_Vis.h"
+#include "MEC/dnmcame.h"
 
 /* 0x004DA0B0 */
 void CAM_fn_vSetResetInternalFlag(
@@ -257,4 +258,19 @@ void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVect
 	if (_p_stAxisZ)
 		MTH3D_M_vCopyVector(_p_stAxisZ, &stTmpVector2);
 	MTH3D_M_vNegVector(_p_stAxis, _p_stAxis);
+}
+
+/* 0x004DA810 */
+void CAM_fn_vComputeAnglesBetweenTwoVectors(
+	MS_tdxHandleToInternalCineinfo	_hIntCineInfo,
+	MTH3D_tdstVector				*_p_stSourceVector,
+	MTH3D_tdstVector				*_p_stTargetVector,
+	MTH_tdxReal						*_p_xHorizontalAngle,
+	MTH_tdxReal						*_p_xVerticalAngle,
+	MTH3D_tdstVector				*_p_stRefAxisZ)
+{
+	*_p_xHorizontalAngle = CAM_fn_xComputeHorizontalAngle(_p_stSourceVector, _p_stTargetVector, _p_stRefAxisZ);
+	*_p_xVerticalAngle = CAM_fn_xComputeVerticalAngle(_p_stSourceVector, _p_stTargetVector, _p_stRefAxisZ);
+
+	CAM_fn_vCheckValidityOfComputedAngles(_hIntCineInfo, _p_xHorizontalAngle, _p_xVerticalAngle);
 }

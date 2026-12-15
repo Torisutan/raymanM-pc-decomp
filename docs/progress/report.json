@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.5637,
+"fuzzyMatchPercent": 3.6217,
 "totalCode": "1097066",
-"matchedCode": "39068",
-"matchedCodePercent": 3.5611,
+"matchedCode": "39705",
+"matchedCodePercent": 3.6192,
 "totalFunctions": 5800,
-"matchedFunctions": 342,
-"matchedFunctionsPercent": 5.8966,
+"matchedFunctions": 350,
+"matchedFunctionsPercent": 6.0345,
 "completeCode": "0",
-"totalUnits": 80,
-"completeUnits": 79
+"totalUnits": 81,
+"completeUnits": 80
 },
 "units": [
 {
@@ -76,13 +76,13 @@
 "name": "src/AI/AI_Proto.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "739",
-"matchedCode": "739",
+"totalCode": "751",
+"matchedCode": "751",
 "matchedCodePercent": 100.0,
-"totalFunctions": 9,
-"matchedFunctions": 9,
+"totalFunctions": 10,
+"matchedFunctions": 10,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "739"
+"completeCode": "751"
 },
 "functions": [
 {
@@ -108,6 +108,12 @@
 "size": "26",
 "fuzzyMatchPercent": 100.0,
 "address": "5007040"
+},
+{
+"name": "fn_vReinitAIComportWithFlags",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5007072"
 },
 {
 "name": "fn_vReinitAIWithFlags",
@@ -250,13 +256,13 @@
 "name": "src/AI/CAM_Tool.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1561",
-"matchedCode": "1561",
+"totalCode": "1626",
+"matchedCode": "1626",
 "matchedCodePercent": 100.0,
-"totalFunctions": 9,
-"matchedFunctions": 9,
+"totalFunctions": 10,
+"matchedFunctions": 10,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1561"
+"completeCode": "1626"
 },
 "functions": [
 {
@@ -296,6 +302,12 @@
 "address": "5089168"
 },
 {
+"name": "CAM_fn_vComputeAnglesBetweenTwoVectors",
+"size": "65",
+"fuzzyMatchPercent": 100.0,
+"address": "5089296"
+},
+{
 "name": "CAM_fn_xSetAngleInIntervalPiPi",
 "size": "88",
 "fuzzyMatchPercent": 100.0,
@@ -319,13 +331,13 @@
 "name": "src/AI/CAM_Vis.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1073",
-"matchedCode": "1073",
+"totalCode": "1266",
+"matchedCode": "1266",
 "matchedCodePercent": 100.0,
-"totalFunctions": 6,
-"matchedFunctions": 6,
+"totalFunctions": 7,
+"matchedFunctions": 7,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1073"
+"completeCode": "1266"
 },
 "functions": [
 {
@@ -351,6 +363,12 @@
 "size": "86",
 "fuzzyMatchPercent": 100.0,
 "address": "5182704"
+},
+{
+"name": "CAM_fn_vComputeCineinfoWorkForAPosition",
+"size": "193",
+"fuzzyMatchPercent": 100.0,
+"address": "5184064"
 },
 {
 "name": "CAM_fn_vComputeCineinfoCurrentForAPosition",
@@ -1243,13 +1261,13 @@
 "name": "src/GAM/Actions/cineinfo.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1532",
-"matchedCode": "1532",
+"totalCode": "1620",
+"matchedCode": "1620",
 "matchedCodePercent": 100.0,
-"totalFunctions": 17,
-"matchedFunctions": 17,
+"totalFunctions": 18,
+"matchedFunctions": 18,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1532"
+"completeCode": "1620"
 },
 "functions": [
 {
@@ -1341,6 +1359,12 @@
 "size": "35",
 "fuzzyMatchPercent": 100.0,
 "address": "4469536"
+},
+{
+"name": "fn_vGetPersoSightAxisSystem",
+"size": "88",
+"fuzzyMatchPercent": 100.0,
+"address": "4469584"
 },
 {
 "name": "CAM_fn_vAverageSpeed",
@@ -1564,13 +1588,13 @@
 "name": "src/GAM/Objinit.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "293",
-"matchedCode": "293",
+"totalCode": "421",
+"matchedCode": "421",
 "matchedCodePercent": 100.0,
-"totalFunctions": 6,
-"matchedFunctions": 6,
+"totalFunctions": 7,
+"matchedFunctions": 7,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "293"
+"completeCode": "421"
 },
 "functions": [
 {
@@ -1596,6 +1620,12 @@
 "size": "35",
 "fuzzyMatchPercent": 100.0,
 "address": "4425104"
+},
+{
+"name": "fn_vInitObjectsWhenPlayerChangeSector",
+"size": "128",
+"fuzzyMatchPercent": 100.0,
+"address": "4425280"
 },
 {
 "name": "fn_vForceReinitAllObjects",
@@ -2221,13 +2251,13 @@
 "name": "src/GLI/WatrPlan.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "30",
-"matchedCode": "30",
+"totalCode": "60",
+"matchedCode": "60",
 "matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
+"totalFunctions": 2,
+"matchedFunctions": 2,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "30"
+"completeCode": "60"
 },
 "functions": [
 {
@@ -2235,6 +2265,12 @@
 "size": "30",
 "fuzzyMatchPercent": 100.0,
 "address": "4283952"
+},
+{
+"name": "GLI_fn_SinusEffect_vSetAmplitude",
+"size": "30",
+"fuzzyMatchPercent": 100.0,
+"address": "4284016"
 }
 ]
 },
@@ -2587,13 +2623,13 @@
 "name": "src/INO/u_demo.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "27",
-"matchedCode": "27",
+"totalCode": "108",
+"matchedCode": "108",
 "matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
+"totalFunctions": 2,
+"matchedFunctions": 2,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "27"
+"completeCode": "108"
 },
 "functions": [
 {
@@ -2601,6 +2637,12 @@
 "size": "27",
 "fuzzyMatchPercent": 100.0,
 "address": "5141920"
+},
+{
+"name": "fn_vReinitActors",
+"size": "81",
+"fuzzyMatchPercent": 100.0,
+"address": "5141952"
 }
 ]
 },
@@ -2796,6 +2838,27 @@
 "size": "82",
 "fuzzyMatchPercent": 100.0,
 "address": "5420480"
+}
+]
+},
+{
+"name": "src/MEC/DNMDynam.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "40",
+"matchedCode": "40",
+"matchedCodePercent": 100.0,
+"totalFunctions": 1,
+"matchedFunctions": 1,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "40"
+},
+"functions": [
+{
+"name": "DNM_fn_vChangeIdCard",
+"size": "40",
+"fuzzyMatchPercent": 100.0,
+"address": "5426912"
 }
 ]
 },
@@ -3274,10 +3337,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1057812",
+"totalCode": "1057175",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5457,
+"totalFunctions": 5449,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -5808,12 +5871,6 @@
 "size": "30",
 "fuzzyMatchPercent": 0.0,
 "address": "4283984"
-},
-{
-"name": "FUN_00415e70",
-"size": "30",
-"fuzzyMatchPercent": 0.0,
-"address": "4284016"
 },
 {
 "name": "FUN_004160a0",
@@ -8492,12 +8549,6 @@
 "address": "4425152"
 },
 {
-"name": "FUN_00438640",
-"size": "128",
-"fuzzyMatchPercent": 0.0,
-"address": "4425280"
-},
-{
 "name": "FUN_004386e0",
 "size": "44",
 "fuzzyMatchPercent": 0.0,
@@ -9504,12 +9555,6 @@
 "size": "103",
 "fuzzyMatchPercent": 0.0,
 "address": "4469280"
-},
-{
-"name": "FUN_00443350",
-"size": "88",
-"fuzzyMatchPercent": 0.0,
-"address": "4469584"
 },
 {
 "name": "FUN_004433b0",
@@ -24764,12 +24809,6 @@
 "address": "5006736"
 },
 {
-"name": "FUN_004c66e0",
-"size": "12",
-"fuzzyMatchPercent": 0.0,
-"address": "5007072"
-},
-{
 "name": "FUN_004c6790",
 "size": "61",
 "fuzzyMatchPercent": 0.0,
@@ -25028,12 +25067,6 @@
 "address": "5088208"
 },
 {
-"name": "FUN_004da810",
-"size": "65",
-"fuzzyMatchPercent": 0.0,
-"address": "5089296"
-},
-{
 "name": "FUN_004db180",
 "size": "452",
 "fuzzyMatchPercent": 0.0,
@@ -25152,12 +25185,6 @@
 "size": "35",
 "fuzzyMatchPercent": 0.0,
 "address": "5141520"
-},
-{
-"name": "FUN_004e75c0",
-"size": "81",
-"fuzzyMatchPercent": 0.0,
-"address": "5141952"
 },
 {
 "name": "FUN_004e7e40",
@@ -25674,12 +25701,6 @@
 "size": "158",
 "fuzzyMatchPercent": 0.0,
 "address": "5182544"
-},
-{
-"name": "FUN_004f1a40",
-"size": "193",
-"fuzzyMatchPercent": 0.0,
-"address": "5184064"
 },
 {
 "name": "FUN_004f1b40",
@@ -28002,12 +28023,6 @@
 "size": "620",
 "fuzzyMatchPercent": 0.0,
 "address": "5426288"
-},
-{
-"name": "FUN_0052cee0",
-"size": "40",
-"fuzzyMatchPercent": 0.0,
-"address": "5426912"
 },
 {
 "name": "FUN_0052cf10",

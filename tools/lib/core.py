@@ -160,7 +160,7 @@ def compile_c(src, outdir, extra=(), include=()):
     cmd = [os.path.join(VC6_BIN[0], "CL.EXE")] + CC_FLAGS + list(extra) + ["/Fo" + obj, src]
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
     ok = p.returncode == 0 and os.path.exists(obj)
-    return (obj if ok else None), (p.stdout + p.stderr)[-2000:]
+    return (obj if ok else None), p.stdout + p.stderr
 
 
 def obj_functions(obj):
@@ -187,6 +187,39 @@ def masked_diff(code, relocs, pe, va):
     for off in relocs:
         mask.update(range(off, off + 4))
     return sum(1 for i, (a, b) in enumerate(zip(code, exe)) if i not in mask and a != b)
+
+
+def _disasm(code, va, masked):
+    out = []
+    for ins in _cs.disasm(code, va):
+        off = ins.address - va
+        text = "%s %s" % (ins.mnemonic, ins.op_str)
+        if any(off + k in masked for k in range(ins.size)):
+            text = ins.mnemonic + " <reloc>"
+        out.append((off, text))
+    return out
+
+
+def asm_diff(code, relocs, pe, va):
+    """Aligned instruction diff, ours vs the exe at `va`: [(side '-'|'+', offset, text)], relocations masked."""
+    import difflib
+    masked = {o + k for o in relocs for k in range(4)}
+    ours = _disasm(code, va, masked)
+    theirs = [t for t in _disasm(pe.read(va, len(code) + 32), va, masked) if t[0] < len(code)]
+    sm = difflib.SequenceMatcher(None, [t[1] for t in ours], [t[1] for t in theirs], autojunk=False)
+    out = []
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op != "equal":
+            out += [("-", o, t) for o, t in ours[i1:i2]] + [("+", o, t) for o, t in theirs[j1:j2]]
+    return out
+
+
+def diff_hint(code, relocs, pe, va, n=2):
+    """The first differing instructions, one line: 'ours: a | b  retail: c | d'."""
+    d = asm_diff(code, relocs, pe, va)
+    ours = [t for s, _o, t in d if s == "-"][:n]
+    theirs = [t for s, _o, t in d if s == "+"][:n]
+    return "ours: %s  retail: %s" % (" | ".join(ours) or "-", " | ".join(theirs) or "-")
 
 
 # ---------------------------------------------------------------- C body extraction
@@ -225,10 +258,11 @@ def read_lines(path, a, b):
 
 
 # ---------------------------------------------------------------- measurement (one path for every tool)
-def measure_tu(src, want, pe=None, defs=(), inc=()):
+def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None):
     """Compile `src` once and byte-check each {name: va} in `want` against RaymanM.exe.
 
     Returns ({name: (verdict, diffs, length)}, compiler_log). verdict: EXACT | DIFF | NOSYM | CCERR.
+    `hints` (a dict) receives diff_hint() for each DIFF.
     """
     import tempfile
     pe = pe or PE(RM_EXE)
@@ -245,6 +279,8 @@ def measure_tu(src, want, pe=None, defs=(), inc=()):
             continue
         d = masked_diff(f[0], f[1], pe, va)
         out[name] = ("EXACT" if d == 0 else "DIFF", d, len(f[0]))
+        if d and hints is not None:
+            hints[name] = diff_hint(f[0], f[1], pe, va)
     return out, log
 
 

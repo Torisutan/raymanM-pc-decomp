@@ -1,5 +1,5 @@
 #include "GAM/Actions/cineinfo.h"
-
+#include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
 #include "GAM/GAM_globals.h"
 #include "AI/AI_types.h"

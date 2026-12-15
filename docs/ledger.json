@@ -510,6 +510,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00415E70": {
+  "name": "GLI_fn_SinusEffect_vSetAmplitude",
+  "src": "src/GLI/WatrPlan.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00416920": {
   "name": "GLI_hGetRLI",
   "src": "src/GLI/misc_trivial.c",
@@ -776,6 +783,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00438640": {
+  "name": "fn_vInitObjectsWhenPlayerChangeSector",
+  "src": "src/GAM/Objinit.c",
+  "len": 128,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004386C0": {
   "name": "fn_vForceReinitAllObjects",
   "src": "src/GAM/Objinit.c",
@@ -997,6 +1011,13 @@
   "name": "fn_vCineinfoSetSecondComplementaryAxis",
   "src": "src/GAM/Actions/cineinfo.c",
   "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443350": {
+  "name": "fn_vGetPersoSightAxisSystem",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 88,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1301,6 +1322,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C66E0": {
+  "name": "fn_vReinitAIComportWithFlags",
+  "src": "src/AI/AI_Proto.c",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C66F0": {
   "name": "fn_vReinitAIWithFlags",
   "src": "src/AI/AI_Proto.c",
@@ -1413,6 +1441,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004DA810": {
+  "name": "CAM_fn_vComputeAnglesBetweenTwoVectors",
+  "src": "src/AI/CAM_Tool.c",
+  "len": 65,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004DA860": {
   "name": "CAM_fn_xSetAngleInIntervalPiPi",
   "src": "src/AI/CAM_Tool.c",
@@ -1480,6 +1515,13 @@
   "name": "AI_PC_fn_vReinitAIInDynamicWorlds",
   "src": "src/INO/u_demo.c",
   "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004E75C0": {
+  "name": "fn_vReinitActors",
+  "src": "src/INO/u_demo.c",
+  "len": 81,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1718,6 +1760,13 @@
   "name": "CAM_fn_vComputeFailureVisibility",
   "src": "src/AI/CAM_Vis.c",
   "len": 86,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004F1A40": {
+  "name": "CAM_fn_vComputeCineinfoWorkForAPosition",
+  "src": "src/AI/CAM_Vis.c",
+  "len": 193,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2068,6 +2117,13 @@
   "name": "CAM_fn_cNormalHere",
   "src": "src/MEC/DNMCame.c",
   "len": 82,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0052CEE0": {
+  "name": "DNM_fn_vChangeIdCard",
+  "src": "src/MEC/DNMDynam.c",
+  "len": 40,
   "verdict": "EXACT",
   "diffs": 0
  },

@@ -16,6 +16,7 @@
 #include "GAM/Always.h"
 #include "GAM/ZeMem.h"
 #include "GAM/Actions/SectInfo.h"
+#include "SCT/SectExt.h"
 
 /* 0x00438430 */
 void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)
@@ -79,4 +80,50 @@ void __cdecl fn_vInitAllObjectsWhenPlayerDead(void)
     HIE_fn_vInitMatrixStack();
     fn_vInitAllObjectsWorld(OTI_PlayerDead);
     fn_vInitAlwaysModel(OTI_PlayerDead);
+}
+
+/* 0x00438640 */
+void __cdecl fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject *hCharacter,
+                                           HIE_tdstSuperObject *hCurrentSector,
+                                           HIE_tdstSuperObject *hPreviousSector)
+{
+	long i,j;
+	HIE_tdstSuperObject *hListInActiveSector;
+	HIE_tdstSuperObject *hListInPreviousSector;
+	SECT_tdxHandleOfElementLstActivityInteraction hActivityListInActiveSector;
+	SECT_tdxHandleOfElementLstActivityInteraction hActivityListInPreviousSector;
+	unsigned char bSectorWasAndIsActive;
+
+	SECT_M_ForEachActivityNodeInActivityInteractionList(hCurrentSector,hActivityListInActiveSector,i)
+	{
+		bSectorWasAndIsActive = FALSE;
+		hListInActiveSector = SECT_GetSectorInActivityList(hActivityListInActiveSector);
+		if (hListInActiveSector==hPreviousSector)
+			bSectorWasAndIsActive = TRUE;
+		else
+		{
+			SECT_M_ForEachActivityNodeInActivityInteractionList(hPreviousSector,hActivityListInPreviousSector,j)
+			{
+				hListInPreviousSector = SECT_GetSectorInActivityList(hActivityListInPreviousSector);
+				if (hListInPreviousSector==hListInActiveSector)
+					bSectorWasAndIsActive = TRUE;
+			}
+		}
+		if (bSectorWasAndIsActive == FALSE)
+		{
+			fn_vReInitActorsWhenSectorBecomesActive(hListInActiveSector);
+		}
+	}
+
+	bSectorWasAndIsActive = FALSE;
+	SECT_M_ForEachActivityNodeInActivityInteractionList(hPreviousSector,hActivityListInPreviousSector,j)
+	{
+		hListInPreviousSector = SECT_GetSectorInActivityList(hActivityListInPreviousSector);
+		if (hListInPreviousSector==hCurrentSector)
+			bSectorWasAndIsActive = TRUE;
+	}
+	if (bSectorWasAndIsActive == FALSE)
+	{
+		fn_vReInitActorsWhenSectorBecomesActive(hCurrentSector);
+	}
 }
