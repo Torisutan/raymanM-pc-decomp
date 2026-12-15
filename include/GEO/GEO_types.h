@@ -201,14 +201,7 @@ typedef struct GEO_tdstGeometricObject_ {
     MTH3D_tdstVector     xBoudingSphereCenter;
 } GEO_tdstGeometricObject;
 
-static inline MTH3D_tdstVector *GEO_fn_pGetCenterPointOfBoundingSphere(GEO_tdxHandleToBoundingSphere _h)
-    { return &_h->stCenterPoint; }
-static inline MTH_tdxReal GEO_fn_xGetRadiusOfBoundingSphere(GEO_tdxHandleToBoundingSphere _h)
-    { return _h->xRadius; }
-static inline MTH3D_tdstVector *GEO_fn_pGetMinPointOfParallelBox(GEO_tdxHandleToParallelBox _h)
-    { return &_h->stMinPoint; }
-static inline MTH3D_tdstVector *GEO_fn_pGetMaxPointOfParallelBox(GEO_tdxHandleToParallelBox _h)
-    { return &_h->stMaxPoint; }
+#include "GEO/GeoBdVol.h"
 
 long GEO_lCullingSphere(
     void                   *p_stVpt,

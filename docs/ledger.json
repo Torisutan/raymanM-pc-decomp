@@ -2246,6 +2246,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0050A020": {
+  "name": "GEO_xMergeSpheres",
+  "src": "src/GEO/GeoBdVol.c",
+  "len": 321,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0050A5E0": {
   "name": "INT_fn_vViewAndAddFaceElementInList",
   "src": "src/INT/IntersGO.c",
@@ -2351,6 +2358,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0050E120": {
+  "name": "GEO_vSetZFarTransparencyZone",
+  "src": "src/GEO/Culling.c",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050ED20": {
+  "name": "GEO_xGrowSphereWithPoint",
+  "src": "src/GEO/GeoBdVol.c",
+  "len": 251,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00519810": {
   "name": "AGO_vActivateLogoDisplay",
   "src": "src/AGO/AGO.c",
@@ -2362,6 +2383,20 @@
   "name": "AGO_vCreateTriangle",
   "src": "src/AGO/AGO.c",
   "len": 239,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521A60": {
+  "name": "ISI_ColISIToGEO",
+  "src": "src/ISI/ISI_Func.c",
+  "len": 135,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521AF0": {
+  "name": "ISI_ColGEOToISI",
+  "src": "src/ISI/ISI_Func.c",
+  "len": 259,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2726,6 +2761,13 @@
   "name": "SECT_fn_bIsThisSectorVirtual",
   "src": "src/SCT/Sector.c",
   "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053DF00": {
+  "name": "SECT_fn_vSendDynamicLightsFromWhereIAmToViewport",
+  "src": "src/SCT/Sectdraw.c",
+  "len": 60,
   "verdict": "EXACT",
   "diffs": 0
  },
