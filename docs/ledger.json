@@ -2211,10 +2211,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00508BE0": {
+  "name": "INT_fn_bIntersectSegmentWithSphere",
+  "src": "src/INT/Inters.c",
+  "len": 638,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00508E60": {
   "name": "INT_fn_bDetectIntersectSegmentWithSphere",
   "src": "src/INT/Inters.c",
   "len": 839,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005091B0": {
+  "name": "INT_fn_bIntersectSegmentWithCylinder",
+  "src": "src/INT/Inters.c",
+  "len": 1439,
   "verdict": "EXACT",
   "diffs": 0
  },

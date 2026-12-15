@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 4.158,
+"fuzzyMatchPercent": 4.3473,
 "totalCode": "1097066",
-"matchedCode": "45588",
-"matchedCodePercent": 4.1554,
+"matchedCode": "47665",
+"matchedCodePercent": 4.3448,
 "totalFunctions": 5800,
-"matchedFunctions": 399,
-"matchedFunctionsPercent": 6.8793,
+"matchedFunctions": 401,
+"matchedFunctionsPercent": 6.9138,
 "completeCode": "0",
 "totalUnits": 89,
 "completeUnits": 88
@@ -2998,13 +2998,13 @@
 "name": "src/INT/Inters.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "5939",
-"matchedCode": "5939",
+"totalCode": "8016",
+"matchedCode": "8016",
 "matchedCodePercent": 100.0,
-"totalFunctions": 18,
-"matchedFunctions": 18,
+"totalFunctions": 20,
+"matchedFunctions": 20,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "5939"
+"completeCode": "8016"
 },
 "functions": [
 {
@@ -3104,10 +3104,22 @@
 "address": "5278208"
 },
 {
+"name": "INT_fn_bIntersectSegmentWithSphere",
+"size": "638",
+"fuzzyMatchPercent": 100.0,
+"address": "5278688"
+},
+{
 "name": "INT_fn_bDetectIntersectSegmentWithSphere",
 "size": "839",
 "fuzzyMatchPercent": 100.0,
 "address": "5279328"
+},
+{
+"name": "INT_fn_bIntersectSegmentWithCylinder",
+"size": "1439",
+"fuzzyMatchPercent": 100.0,
+"address": "5280176"
 },
 {
 "name": "INT_fn_xDistancePointToLine",
@@ -3751,10 +3763,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1051292",
+"totalCode": "1049215",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5400,
+"totalFunctions": 5398,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -26187,18 +26199,6 @@
 "size": "338",
 "fuzzyMatchPercent": 0.0,
 "address": "5277088"
-},
-{
-"name": "FUN_00508be0",
-"size": "638",
-"fuzzyMatchPercent": 0.0,
-"address": "5278688"
-},
-{
-"name": "FUN_005091b0",
-"size": "1439",
-"fuzzyMatchPercent": 0.0,
-"address": "5280176"
 },
 {
 "name": "FUN_00509940",
