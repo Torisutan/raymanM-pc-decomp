@@ -706,6 +706,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00431340": {
+  "name": "fn_vMSLightSetOffset",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004316C0": {
   "name": "fn_vLightAlloc",
   "src": "src/GAM/Actions/MSlight.c",
@@ -769,6 +776,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00431DE0": {
+  "name": "fn_vMSLightGetDirection",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00434100": {
   "name": "PLA_fn_vCreateSupObjHeap",
   "src": "src/GAM/PlayAnim/PlayAnim.c",
@@ -808,6 +822,13 @@
   "name": "fn_vSectInfoDesinit",
   "src": "src/GAM/Actions/SectInfo.c",
   "len": 145,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437210": {
+  "name": "fn_vInsertObjectInSectorList",
+  "src": "src/GAM/Actions/SectInfo.c",
+  "len": 93,
   "verdict": "EXACT",
   "diffs": 0
  },

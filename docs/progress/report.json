@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 4.5129,
+"fuzzyMatchPercent": 4.5267,
 "totalCode": "1097066",
-"matchedCode": "49482",
-"matchedCodePercent": 4.5104,
+"matchedCode": "49633",
+"matchedCodePercent": 4.5242,
 "totalFunctions": 5800,
-"matchedFunctions": 424,
-"matchedFunctionsPercent": 7.3103,
+"matchedFunctions": 427,
+"matchedFunctionsPercent": 7.3621,
 "completeCode": "0",
 "totalUnits": 95,
 "completeUnits": 94
@@ -1411,13 +1411,13 @@
 "name": "src/GAM/Actions/MSlight.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "517",
-"matchedCode": "517",
+"totalCode": "575",
+"matchedCode": "575",
 "matchedCodePercent": 100.0,
-"totalFunctions": 11,
-"matchedFunctions": 11,
+"totalFunctions": 13,
+"matchedFunctions": 13,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "517"
+"completeCode": "575"
 },
 "functions": [
 {
@@ -1431,6 +1431,12 @@
 "size": "38",
 "fuzzyMatchPercent": 100.0,
 "address": "4395680"
+},
+{
+"name": "fn_vMSLightSetOffset",
+"size": "26",
+"fuzzyMatchPercent": 100.0,
+"address": "4395840"
 },
 {
 "name": "fn_vLightAlloc",
@@ -1485,6 +1491,12 @@
 "size": "28",
 "fuzzyMatchPercent": 100.0,
 "address": "4398288"
+},
+{
+"name": "fn_vMSLightGetDirection",
+"size": "32",
+"fuzzyMatchPercent": 100.0,
+"address": "4398560"
 }
 ]
 },
@@ -1492,13 +1504,13 @@
 "name": "src/GAM/Actions/SectInfo.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "306",
-"matchedCode": "306",
+"totalCode": "399",
+"matchedCode": "399",
 "matchedCodePercent": 100.0,
-"totalFunctions": 3,
-"matchedFunctions": 3,
+"totalFunctions": 4,
+"matchedFunctions": 4,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "306"
+"completeCode": "399"
 },
 "functions": [
 {
@@ -1512,6 +1524,12 @@
 "size": "145",
 "fuzzyMatchPercent": 100.0,
 "address": "4419824"
+},
+{
+"name": "fn_vInsertObjectInSectorList",
+"size": "93",
+"fuzzyMatchPercent": 100.0,
+"address": "4420112"
 },
 {
 "name": "fn_vRemoveObjectInSectorList",
@@ -3991,10 +4009,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1047398",
+"totalCode": "1047247",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5375,
+"totalFunctions": 5372,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -8321,12 +8339,6 @@
 "address": "4395824"
 },
 {
-"name": "FUN_00431340",
-"size": "26",
-"fuzzyMatchPercent": 0.0,
-"address": "4395840"
-},
-{
 "name": "FUN_00431360",
 "size": "8",
 "fuzzyMatchPercent": 0.0,
@@ -8457,12 +8469,6 @@
 "size": "8",
 "fuzzyMatchPercent": 0.0,
 "address": "4398544"
-},
-{
-"name": "FUN_00431de0",
-"size": "32",
-"fuzzyMatchPercent": 0.0,
-"address": "4398560"
 },
 {
 "name": "FUN_00431e00",
@@ -8931,12 +8937,6 @@
 "size": "125",
 "fuzzyMatchPercent": 0.0,
 "address": "4419984"
-},
-{
-"name": "FUN_00437210",
-"size": "93",
-"fuzzyMatchPercent": 0.0,
-"address": "4420112"
 },
 {
 "name": "FUN_00437270",

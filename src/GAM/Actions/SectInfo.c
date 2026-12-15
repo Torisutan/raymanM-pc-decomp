@@ -60,3 +60,21 @@ void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
         SECT_fn_vIsolateCharListNode(fn_hMSLightGetLightNodeInSector(M_GetMSHandle(hCharacter,MSLight)));
     }
 }
+
+/* 0x00437210 */
+void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter)
+{
+
+    tdstSectInfo * p_stSectInfo;
+
+    p_stSectInfo = M_GetMSHandle(hCharacter,SectInfo);
+    SECT_fn_vIsolateCharListNode(p_stSectInfo->hNodeInSector);
+
+    if( fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hCharacter,StandardGame))!=0 )
+        SECT_fn_vAddHeadCharListNode(hSector,p_stSectInfo->hNodeInSector);
+    else
+        SECT_fn_vAddTailCharListNode(hSector,p_stSectInfo->hNodeInSector);
+
+    if( M_GetMSHandle(hCharacter,MSLight) )
+        fn_vInsertLightInSectorList(hSector,hCharacter);
+}

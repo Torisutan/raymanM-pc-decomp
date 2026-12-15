@@ -118,3 +118,17 @@ void fn_vMSLightSetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight,SECT_tdxHan
 {
    _hMSLight->hLightInSector = _hLightNode;
 }
+
+void fn_vMSLightSetOffset(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal xX,MTH_tdxReal xY,MTH_tdxReal xZ)
+{
+	MTH3D_M_vSetXofVector(&h_MSLight->stOffsetVect,xX);
+	MTH3D_M_vSetYofVector(&h_MSLight->stOffsetVect,xY);
+	MTH3D_M_vSetZofVector(&h_MSLight->stOffsetVect,xZ);
+}
+
+void fn_vMSLightGetDirection(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal *p_xX,MTH_tdxReal *p_xY,MTH_tdxReal *p_xZ)
+{
+	*p_xX=MTH3D_M_xGetXofVector(&h_MSLight->stAngle);
+	*p_xY=MTH3D_M_xGetYofVector(&h_MSLight->stAngle);
+	*p_xZ=MTH3D_M_xGetZofVector(&h_MSLight->stAngle);
+}
