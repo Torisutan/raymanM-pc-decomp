@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.3032,
+"fuzzyMatchPercent": 5.371,
 "totalCode": "1097066",
-"matchedCode": "58152",
-"matchedCodePercent": 5.3007,
+"matchedCode": "58895",
+"matchedCodePercent": 5.3684,
 "totalFunctions": 5800,
-"matchedFunctions": 517,
-"matchedFunctionsPercent": 8.9138,
+"matchedFunctions": 520,
+"matchedFunctionsPercent": 8.9655,
 "completeCode": "0",
-"totalUnits": 104,
-"completeUnits": 103
+"totalUnits": 105,
+"completeUnits": 104
 },
 "units": [
 {
@@ -2329,6 +2329,33 @@
 ]
 },
 {
+"name": "src/GAM/Initeng.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "171",
+"matchedCode": "171",
+"matchedCodePercent": 100.0,
+"totalFunctions": 2,
+"matchedFunctions": 2,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "171"
+},
+"functions": [
+{
+"name": "fn_vInitGameLoop",
+"size": "129",
+"fuzzyMatchPercent": 100.0,
+"address": "4372608"
+},
+{
+"name": "fn_vReinitTheStaticHierarchie",
+"size": "42",
+"fuzzyMatchPercent": 100.0,
+"address": "4374320"
+}
+]
+},
+{
 "name": "src/GAM/Input.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
@@ -2464,13 +2491,13 @@
 "name": "src/GAM/PlayAnim/PlayAnim.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "128",
-"matchedCode": "128",
+"totalCode": "700",
+"matchedCode": "700",
 "matchedCodePercent": 100.0,
-"totalFunctions": 3,
-"matchedFunctions": 3,
+"totalFunctions": 4,
+"matchedFunctions": 4,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "128"
+"completeCode": "700"
 },
 "functions": [
 {
@@ -2484,6 +2511,12 @@
 "size": "58",
 "fuzzyMatchPercent": 100.0,
 "address": "4409936"
+},
+{
+"name": "PLA_fn_stGetAngularSpeedMatrix",
+"size": "572",
+"fuzzyMatchPercent": 100.0,
+"address": "4412048"
 },
 {
 "name": "PLA_fn_bTestIfEndOfAction",
@@ -4684,10 +4717,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1038728",
+"totalCode": "1037985",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5282,
+"totalFunctions": 5279,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -8276,12 +8309,6 @@
 "address": "4372560"
 },
 {
-"name": "FUN_0042b880",
-"size": "129",
-"fuzzyMatchPercent": 0.0,
-"address": "4372608"
-},
-{
 "name": "FUN_0042b910",
 "size": "421",
 "fuzzyMatchPercent": 0.0,
@@ -8310,12 +8337,6 @@
 "size": "390",
 "fuzzyMatchPercent": 0.0,
 "address": "4373920"
-},
-{
-"name": "FUN_0042bf30",
-"size": "42",
-"fuzzyMatchPercent": 0.0,
-"address": "4374320"
 },
 {
 "name": "FUN_0042bf60",
@@ -9282,12 +9303,6 @@
 "size": "543",
 "fuzzyMatchPercent": 0.0,
 "address": "4411504"
-},
-{
-"name": "FUN_00435290",
-"size": "572",
-"fuzzyMatchPercent": 0.0,
-"address": "4412048"
 },
 {
 "name": "FUN_00435540",

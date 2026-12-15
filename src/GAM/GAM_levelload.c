@@ -2,7 +2,7 @@
 #include <string.h>
 #include "GAM/GAM_types.h"
 #include "GAM/GAM_pc.h"
-#include "GAM/A3d.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
 #include "COL/COL_types.h"
 #include "AI/AI_globals.h"
 #include "GAM/GAM_globals.h"
@@ -20,7 +20,6 @@
 #include "GLI/light.h"
 #include "SND/SND.h"
 #include "IPT/IPT.h"
-#include "GAM/a3x_mem.h"
 #include "GLD/GLD_Pub.h"
 #include "GLI/Vpt3D.h"
 #include "GAM/Family.h"

@@ -9,6 +9,10 @@ enum	{ eQX, eQY, eQZ, eQW };
 
 extern	tdxQuater4		a4_xQuater1;
 
+extern	short			GAM_PC_a_wSinTable[8192];
+
+extern	void	fn_v_InitSinTab( void );
+
 extern	unsigned short	fn_uw_IsDiagonale(		tdxMatrix33	_a3a3_xMtx );
 extern	unsigned short	fn_uw_IsOrthogonale(	tdxMatrix33 _a3a3_xMtx );
 extern	unsigned short	fn_uw_IsOrthonormee(	tdxMatrix33 _a3a3_xMtx );
@@ -64,6 +68,10 @@ extern	void			fn_v_MultMatrix(		tdxMatrix33 _a3a3_xMtxR,
 												tdxMatrix33 _a3a3_xMtx1,
 												tdxMatrix33 _a3a3_xMtx2 );
 extern	void			fn_v_InvRotDiaRot(		tdxMatrix33 _a3a3_xMtxD,
+												tdxMatrix33 _a3a3_xMtxS,
+												tdxVector3  _a3_xVecS );
+
+extern	void			fn_v_RotDiaInvRot(		tdxMatrix33 _a3a3_xMtxD,
 												tdxMatrix33 _a3a3_xMtxS,
 												tdxVector3  _a3_xVecS );
 

@@ -2,7 +2,6 @@
 #include "POS/POS_types.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_flt.h"
-#include "GAM/A3d.h"
 #include "GAM/Actions/3dData.h"
 #include "TMP/Tmp_Ext.h"
 #include "GEO/GeoMem.h"
@@ -20,6 +19,7 @@
 #include "RND/RND_Main.h"
 #include "SPO/HieDef.h"
 #include "GAM/Family.h"
+#include "GAM/PlayAnim/Interpol/a3x_intn.h"
 
 /* 0x00434A50 */
 void __cdecl PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(HIE_tdstSuperObject *_hSprObj)
@@ -60,4 +60,35 @@ void __cdecl PLA_fn_vCreateSupObjHeap(void)
 
     PLA_g_d_stSupObjHeap = HIE_fn_p_stCreateSuperObjectTab(__PLA_NB_MAX_SUPOBJ__ + 1);
     g_Randomhandle = 0;
+}
+
+/* 0x00435290 */
+MTH3D_tdstMatrix *__cdecl PLA_fn_stGetAngularSpeedMatrix(HIE_tdstSuperObject *p_stSuperObject, short sLastFrame)
+{
+    MS_tdxHandleTo3dData h_Current3dData;
+    struct tdstState_ *p_stCurrentState;
+    tdstAnim3d *p_stCurrentAnim;
+    static MTH3D_tdstMatrix stSpeedMatrix;
+    int i;
+    ACP_tdxBool bSpeedMatrix = FALSE;
+
+    h_Current3dData = M_GetMSHandle(p_stSuperObject, 3dData);
+    p_stCurrentState = fn_h3dDataGetCurrentState(h_Current3dData);
+    p_stCurrentAnim = p_stCurrentState->p_stAnim;
+
+    if (p_stCurrentAnim != NULL)
+    {
+        MTH3D_tdstMatrix stMatrix;
+
+        MTH3D_M_vSetIdentityMatrix(&stSpeedMatrix);
+        for (i = sLastFrame + 1; i <= fn_uw3dDataGetCurrentFrame(h_Current3dData); i++)
+        {
+            if (fn_p_stGetAngularSpeedMatrix(p_stCurrentAnim, (unsigned short)i, &stMatrix))
+            {
+                MTH3D_M_vMulMatrixMatrix(&stSpeedMatrix, &stSpeedMatrix, &stMatrix);
+                bSpeedMatrix = TRUE;
+            }
+        }
+    }
+    return bSpeedMatrix ? &stSpeedMatrix : NULL;
 }

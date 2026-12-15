@@ -629,6 +629,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0042B880": {
+  "name": "fn_vInitGameLoop",
+  "src": "src/GAM/Initeng.c",
+  "len": 129,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042BF30": {
+  "name": "fn_vReinitTheStaticHierarchie",
+  "src": "src/GAM/Initeng.c",
+  "len": 42,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0042F3F0": {
   "name": "fn_vStdGameAlloc",
   "src": "src/GAM/Actions/StdGame.c",
@@ -871,6 +885,13 @@
   "name": "PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy",
   "src": "src/GAM/PlayAnim/PlayAnim.c",
   "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00435290": {
+  "name": "PLA_fn_stGetAngularSpeedMatrix",
+  "src": "src/GAM/PlayAnim/PlayAnim.c",
+  "len": 572,
   "verdict": "EXACT",
   "diffs": 0
  },
