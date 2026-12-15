@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.454,
+"fuzzyMatchPercent": 3.4797,
 "totalCode": "1097066",
-"matchedCode": "37865",
-"matchedCodePercent": 3.4515,
+"matchedCode": "38147",
+"matchedCodePercent": 3.4772,
 "totalFunctions": 5800,
-"matchedFunctions": 330,
-"matchedFunctionsPercent": 5.6897,
+"matchedFunctions": 336,
+"matchedFunctionsPercent": 5.7931,
 "completeCode": "0",
 "totalUnits": 80,
 "completeUnits": 79
@@ -76,15 +76,27 @@
 "name": "src/AI/AI_Proto.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "665",
-"matchedCode": "665",
+"totalCode": "739",
+"matchedCode": "739",
 "matchedCodePercent": 100.0,
-"totalFunctions": 7,
-"matchedFunctions": 7,
+"totalFunctions": 9,
+"matchedFunctions": 9,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "665"
+"completeCode": "739"
 },
 "functions": [
+{
+"name": "fn_bDoIntelligencePerso",
+"size": "37",
+"fuzzyMatchPercent": 100.0,
+"address": "5005968"
+},
+{
+"name": "fn_bDoReflexPerso",
+"size": "37",
+"fuzzyMatchPercent": 100.0,
+"address": "5006016"
+},
 {
 "name": "fn_vReinitAIComport",
 "size": "55",
@@ -526,13 +538,13 @@
 "name": "src/AI/Operator.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "299",
-"matchedCode": "299",
+"totalCode": "507",
+"matchedCode": "507",
 "matchedCodePercent": 100.0,
-"totalFunctions": 7,
-"matchedFunctions": 7,
+"totalFunctions": 11,
+"matchedFunctions": 11,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "299"
+"completeCode": "507"
 },
 "functions": [
 {
@@ -542,10 +554,34 @@
 "address": "5160992"
 },
 {
+"name": "fn_vOperatorGetDsgVar",
+"size": "37",
+"fuzzyMatchPercent": 100.0,
+"address": "5161152"
+},
+{
 "name": "fn_vOperatorGetField",
 "size": "40",
 "fuzzyMatchPercent": 100.0,
 "address": "5161344"
+},
+{
+"name": "fn_vOperatorSetDsgVar",
+"size": "37",
+"fuzzyMatchPercent": 100.0,
+"address": "5163152"
+},
+{
+"name": "fn_vGetFieldOrDsgVarForAffectOperator",
+"size": "67",
+"fuzzyMatchPercent": 100.0,
+"address": "5163200"
+},
+{
+"name": "fn_vSetFieldOrDsgVarForAffectOperator",
+"size": "67",
+"fuzzyMatchPercent": 100.0,
+"address": "5163280"
 },
 {
 "name": "fn_vOperatorSetField",
@@ -3202,10 +3238,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1059015",
+"totalCode": "1058733",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5469,
+"totalFunctions": 5463,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -24686,18 +24722,6 @@
 "address": "5005936"
 },
 {
-"name": "FUN_004c6290",
-"size": "37",
-"fuzzyMatchPercent": 0.0,
-"address": "5005968"
-},
-{
-"name": "FUN_004c62c0",
-"size": "37",
-"fuzzyMatchPercent": 0.0,
-"address": "5006016"
-},
-{
 "name": "FUN_004c62f0",
 "size": "277",
 "fuzzyMatchPercent": 0.0,
@@ -25314,30 +25338,6 @@
 "size": "15",
 "fuzzyMatchPercent": 0.0,
 "address": "5159984"
-},
-{
-"name": "FUN_004ec0c0",
-"size": "37",
-"fuzzyMatchPercent": 0.0,
-"address": "5161152"
-},
-{
-"name": "FUN_004ec890",
-"size": "37",
-"fuzzyMatchPercent": 0.0,
-"address": "5163152"
-},
-{
-"name": "FUN_004ec8c0",
-"size": "67",
-"fuzzyMatchPercent": 0.0,
-"address": "5163200"
-},
-{
-"name": "FUN_004ec910",
-"size": "67",
-"fuzzyMatchPercent": 0.0,
-"address": "5163280"
 },
 {
 "name": "FUN_004ecb00",

@@ -1252,6 +1252,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C6290": {
+  "name": "fn_bDoIntelligencePerso",
+  "src": "src/AI/AI_Proto.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C62C0": {
+  "name": "fn_bDoReflexPerso",
+  "src": "src/AI/AI_Proto.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C6680": {
   "name": "fn_vReinitAIComport",
   "src": "src/AI/AI_Proto.c",
@@ -1518,10 +1532,38 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004EC0C0": {
+  "name": "fn_vOperatorGetDsgVar",
+  "src": "src/AI/Operator.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004EC180": {
   "name": "fn_vOperatorGetField",
   "src": "src/AI/Operator.c",
   "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EC890": {
+  "name": "fn_vOperatorSetDsgVar",
+  "src": "src/AI/Operator.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EC8C0": {
+  "name": "fn_vGetFieldOrDsgVarForAffectOperator",
+  "src": "src/AI/Operator.c",
+  "len": 67,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EC910": {
+  "name": "fn_vSetFieldOrDsgVarForAffectOperator",
+  "src": "src/AI/Operator.c",
+  "len": 67,
   "verdict": "EXACT",
   "diffs": 0
  },

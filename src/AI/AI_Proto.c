@@ -12,6 +12,7 @@
 #include "SAI/SAI.h"
 #include "MMG/MMG_alloc.h"
 #include "GAM/GAM_types.h"
+#include "AI/Brain.h"
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
 
@@ -226,4 +227,30 @@ void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
             }
         }
     }
+}
+
+/* 0x004C6290 */
+ACP_tdxBool __cdecl fn_bDoIntelligencePerso(HIE_tdstSuperObject *p_SuperObjPerso)
+{
+    AI_tdstMind *p_stPerso = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
+
+    AI_M_SetDoingIntel(p_stPerso, 1);
+
+    if (AI_M_p_stGetIntelligence(p_stPerso) != NULL)
+        return fn_bIntelligenceEngine(p_SuperObjPerso, AI_M_p_stGetIntelligence(p_stPerso));
+    else
+        return FALSE;
+}
+
+/* 0x004C62C0 */
+ACP_tdxBool __cdecl fn_bDoReflexPerso(HIE_tdstSuperObject *p_SuperObjPerso)
+{
+    AI_tdstMind *p_stPerso = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
+
+    AI_M_SetDoingIntel(p_stPerso, 0);
+
+    if (AI_M_p_stGetReflex(p_stPerso) != NULL)
+        return fn_bIntelligenceEngine(p_SuperObjPerso, AI_M_p_stGetReflex(p_stPerso));
+    else
+        return FALSE;
 }

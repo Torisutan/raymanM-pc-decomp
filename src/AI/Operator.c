@@ -21,6 +21,7 @@
 #include "AI/AI_Erm.h"
 #include "AI/StrIntel.h"
 #include "HIE/HieSpObj.h"
+#include "AI/Brain.h"
 
 /* 0x004EC020 */
 tdstNodeInterpret *__cdecl fn_p_stOperatorGetPerso(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, HIE_tdstSuperObject **hSuperObjPersoFound)
@@ -109,5 +110,54 @@ void __cdecl fn_vSetUltraOperatorPerso(HIE_tdstSuperObject *hCurrentSuperObjPers
   else
   {
     g_hCurrentSuperObjPerso=hNewCurrentSuperObjPerso;
+  }
+}
+
+/* 0x004EC0C0 */
+void __cdecl fn_vOperatorGetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
+                                   HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stValue)
+{
+   if (fn_ucGetDsgVar(ucVarId, ucIndex, AI_M_stGetMindOfSuperObj(hSuperObjPerso), p_stValue)==C_INVALID_GET)
+   {
+   }
+}
+
+/* 0x004EC8C0 */
+void __cdecl fn_vGetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperObjPerso,tdeTypeInterpret eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,tdeFieldId eFieldId,AI_tdstGetSetParam *p_stValue)
+{
+	if (eTypeInterpret==E_ti_DsgVarRef)
+	{
+
+        fn_vOperatorGetDsgVar(ucVarId,ucIndex,hSuperObjPerso,p_stValue);
+	}
+	else if (eTypeInterpret==E_ti_Field)
+	{
+
+		fn_vOperatorGetField(eFieldId,hSuperObjPerso,p_stValue);
+	}
+}
+
+/* 0x004EC890 */
+void __cdecl fn_vOperatorSetDsgVar(unsigned char ucVarId, unsigned char ucIndex,
+                                   HIE_tdstSuperObject *hSuperObjPerso, AI_tdstGetSetParam *p_stValue)
+{
+   if (fn_ucSetDsgVar(ucVarId, ucIndex, AI_M_stGetMindOfSuperObj(hSuperObjPerso), p_stValue)==C_INVALID_SET)
+   {
+
+   }
+}
+
+/* 0x004EC910 */
+void __cdecl fn_vSetFieldOrDsgVarForAffectOperator(HIE_tdstSuperObject *hSuperObjPerso,tdeTypeInterpret eTypeInterpret,unsigned char ucVarId,unsigned char ucIndex,tdeFieldId eFieldId,AI_tdstGetSetParam *p_stValue)
+{
+  if (eTypeInterpret==E_ti_DsgVarRef)
+  {
+
+    fn_vOperatorSetDsgVar(ucVarId,ucIndex,hSuperObjPerso,p_stValue);
+  }
+  else if (eTypeInterpret==E_ti_Field)
+  {
+
+	fn_vOperatorSetField(eFieldId,hSuperObjPerso,p_stValue);
   }
 }
