@@ -1609,6 +1609,41 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00445140": {
+  "name": "fn_vDynamAlloc",
+  "src": "src/GAM/Actions/Dynam.c",
+  "len": 129,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00445410": {
+  "name": "fn_vDynamInit",
+  "src": "src/GAM/Actions/Dynam.c",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00445450": {
+  "name": "fn_vDynamDesinit",
+  "src": "src/GAM/Actions/Dynam.c",
+  "len": 128,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004454D0": {
+  "name": "fn_vDynamCopyClone",
+  "src": "src/GAM/Actions/Dynam.c",
+  "len": 262,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004455E0": {
+  "name": "fn_p_stDynamGetDynamicsSO",
+  "src": "src/GAM/Actions/Dynam.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00445680": {
   "name": "fn_vCopyObjectFromObjectTabletoAnother",
   "src": "src/GAM/ObjsTbls.c",

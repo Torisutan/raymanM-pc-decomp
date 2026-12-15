@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.2485,
+"fuzzyMatchPercent": 5.3032,
 "totalCode": "1097066",
-"matchedCode": "57552",
-"matchedCodePercent": 5.246,
+"matchedCode": "58152",
+"matchedCodePercent": 5.3007,
 "totalFunctions": 5800,
-"matchedFunctions": 512,
-"matchedFunctionsPercent": 8.8276,
+"matchedFunctions": 517,
+"matchedFunctionsPercent": 8.9138,
 "completeCode": "0",
-"totalUnits": 103,
-"completeUnits": 102
+"totalUnits": 104,
+"completeUnits": 103
 },
 "units": [
 {
@@ -1446,6 +1446,51 @@
 "size": "32",
 "fuzzyMatchPercent": 100.0,
 "address": "4476624"
+}
+]
+},
+{
+"name": "src/GAM/Actions/Dynam.c",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "600",
+"matchedCode": "600",
+"matchedCodePercent": 100.0,
+"totalFunctions": 5,
+"matchedFunctions": 5,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "600"
+},
+"functions": [
+{
+"name": "fn_vDynamAlloc",
+"size": "129",
+"fuzzyMatchPercent": 100.0,
+"address": "4477248"
+},
+{
+"name": "fn_vDynamInit",
+"size": "51",
+"fuzzyMatchPercent": 100.0,
+"address": "4477968"
+},
+{
+"name": "fn_vDynamDesinit",
+"size": "128",
+"fuzzyMatchPercent": 100.0,
+"address": "4478032"
+},
+{
+"name": "fn_vDynamCopyClone",
+"size": "262",
+"fuzzyMatchPercent": 100.0,
+"address": "4478160"
+},
+{
+"name": "fn_p_stDynamGetDynamicsSO",
+"size": "30",
+"fuzzyMatchPercent": 100.0,
+"address": "4478432"
 }
 ]
 },
@@ -4639,10 +4684,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1039328",
+"totalCode": "1038728",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5287,
+"totalFunctions": 5282,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -10913,12 +10958,6 @@
 "address": "4477232"
 },
 {
-"name": "FUN_00445140",
-"size": "129",
-"fuzzyMatchPercent": 0.0,
-"address": "4477248"
-},
-{
 "name": "FUN_004451d0",
 "size": "39",
 "fuzzyMatchPercent": 0.0,
@@ -10941,30 +10980,6 @@
 "size": "109",
 "fuzzyMatchPercent": 0.0,
 "address": "4477856"
-},
-{
-"name": "FUN_00445410",
-"size": "51",
-"fuzzyMatchPercent": 0.0,
-"address": "4477968"
-},
-{
-"name": "FUN_00445450",
-"size": "128",
-"fuzzyMatchPercent": 0.0,
-"address": "4478032"
-},
-{
-"name": "FUN_004454d0",
-"size": "262",
-"fuzzyMatchPercent": 0.0,
-"address": "4478160"
-},
-{
-"name": "FUN_004455e0",
-"size": "30",
-"fuzzyMatchPercent": 0.0,
-"address": "4478432"
 },
 {
 "name": "FUN_004456c0",

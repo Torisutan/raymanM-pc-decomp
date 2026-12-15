@@ -1,3 +1,5 @@
+#include "GAM/GAM_types.h"
+
 #if !defined(__OBJECTS_H__)
 #define __OBJECTS_H__
 
