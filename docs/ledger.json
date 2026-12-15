@@ -118,6 +118,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00401760": {
+  "name": "GAM_PC_fn_vPostWindowCmd",
+  "src": "src/GAM/GameITF.c",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00401CA0": {
   "name": "GAM_PC_fn_ulStopEngineAndReleaseDisplay",
   "src": "src/GAM/pc_winmain.c",
@@ -2183,6 +2190,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0052DE80": {
+  "name": "MEC_fn_vDeleteUnderGroundWall",
+  "src": "src/MEC/MECTools.c",
+  "len": 349,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0052E200": {
   "name": "MEC_fn_bDetectStep",
   "src": "src/MEC/MECTools.c",
@@ -2425,6 +2439,13 @@
   "name": "TMR_fn_wSetTimerValue",
   "src": "src/TMR/Timer.c",
   "len": 201,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053EB20": {
+  "name": "TMR_fn_wReadTimer",
+  "src": "src/TMR/Timer.c",
+  "len": 408,
   "verdict": "EXACT",
   "diffs": 0
  },

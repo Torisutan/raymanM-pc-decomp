@@ -68,3 +68,24 @@ void GAM_PC_fn_vChooseTheGoodInit(void)
 
     GAM_PC_g_ulPendingCompan = 0;
 }
+
+/* 0x00401760 */
+void GAM_PC_fn_vPostWindowCmd(unsigned short uwCmd)
+{
+
+    switch (uwCmd)
+    {
+        case 0x20:
+            PostMessageA((HWND)(*g_hWnd), WM_QUIT, 0, 0);
+            break;
+        case 0x22:
+            PostMessageA((HWND)(*g_hWnd), WM_USER, 0x22, 0);
+            break;
+        case 0x24:
+            PostMessageA((HWND)(*g_hWnd), WM_USER, C_uiWinCm_RequestMessageBox, 0);
+            break;
+        case 0x25:
+            PostMessageA((HWND)(*g_hWnd), WM_USER, 0x25, 0);
+            break;
+    }
+}

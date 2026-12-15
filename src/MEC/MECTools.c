@@ -240,3 +240,53 @@ HIE_tdstSuperObject *__cdecl MEC_fn_hGetFatherActor (HIE_tdstSuperObject *hSupOb
 	}
 	return hActor;
 }
+
+/* 0x0052DE80 */
+void __cdecl MEC_fn_vDeleteUnderGroundWall ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, DNM_tdstMecObstacle *p_stGroundObstacle )
+{
+	long lCounter;
+	DNM_tdstMecObstacle *p_stTmpObstacle, *p_stGroundEdge;
+	MTH3D_tdstVector *p_stNormal;
+	MTH3D_tdstVector stContact, stVector;
+	MTH_tdxReal xDotProd;
+
+	if (!p_stGroundObstacle) return;
+
+	p_stGroundEdge = NULL;
+	for (lCounter=0; lCounter<lObstacle && !p_stGroundEdge; lCounter++)
+	{
+		p_stTmpObstacle = p_stObstacle+lCounter;
+
+		if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+		{
+			if
+			(
+				MEC_fn_bGroundObstacle (p_stDynamic,p_stTmpObstacle)
+			&&	MEC_fn_bIsEdge (p_stTmpObstacle)
+			&&	MTH_M_bLessEqual(MTH3D_M_xGetZofVector(DNM_M_p_stObstacleGetContact(p_stTmpObstacle)),MTH3D_M_xGetZofVector(DNM_M_p_stObstacleGetContact(p_stGroundObstacle)))
+			)
+			p_stGroundEdge = p_stTmpObstacle;
+		}
+	}
+
+	p_stNormal = DNM_M_p_stObstacleGetNorm (p_stGroundObstacle);
+	MTH3D_M_vCopyVector ( &stContact,DNM_M_p_stObstacleGetContact (p_stGroundEdge ? p_stGroundEdge : p_stGroundObstacle) );
+
+	for (lCounter=0; lCounter<lObstacle; lCounter++)
+	{
+		p_stTmpObstacle = p_stObstacle+lCounter;
+
+		if (MEC_fn_bIsObstacleValid(p_stTmpObstacle))
+		{
+
+			if (MEC_fn_bWallObstacle(p_stDynamic,p_stTmpObstacle))
+			{
+				MTH3D_M_vSubVector ( &stVector, DNM_M_p_stObstacleGetContact(p_stTmpObstacle), &stContact);
+				xDotProd = MTH3D_M_xDotProductVector (&stVector,p_stNormal);
+
+				if ( MTH_M_bLessEqualZero ( xDotProd ) )
+					MEC_fn_vInvalidateObstacle(p_stTmpObstacle);
+			}
+		}
+	}
+}

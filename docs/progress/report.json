@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.6217,
+"fuzzyMatchPercent": 3.6995,
 "totalCode": "1097066",
-"matchedCode": "39705",
-"matchedCodePercent": 3.6192,
+"matchedCode": "40558",
+"matchedCodePercent": 3.697,
 "totalFunctions": 5800,
-"matchedFunctions": 350,
-"matchedFunctionsPercent": 6.0345,
+"matchedFunctions": 353,
+"matchedFunctionsPercent": 6.0862,
 "completeCode": "0",
 "totalUnits": 81,
 "completeUnits": 80
@@ -1528,13 +1528,13 @@
 "name": "src/GAM/GameITF.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "103",
-"matchedCode": "103",
+"totalCode": "215",
+"matchedCode": "215",
 "matchedCodePercent": 100.0,
-"totalFunctions": 3,
-"matchedFunctions": 3,
+"totalFunctions": 4,
+"matchedFunctions": 4,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "103"
+"completeCode": "215"
 },
 "functions": [
 {
@@ -1554,6 +1554,12 @@
 "size": "21",
 "fuzzyMatchPercent": 100.0,
 "address": "4199936"
+},
+{
+"name": "GAM_PC_fn_vPostWindowCmd",
+"size": "112",
+"fuzzyMatchPercent": 100.0,
+"address": "4200288"
 }
 ]
 },
@@ -2920,13 +2926,13 @@
 "name": "src/MEC/MECTools.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1805",
-"matchedCode": "1805",
+"totalCode": "2154",
+"matchedCode": "2154",
 "matchedCodePercent": 100.0,
-"totalFunctions": 11,
-"matchedFunctions": 11,
+"totalFunctions": 12,
+"matchedFunctions": 12,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1805"
+"completeCode": "2154"
 },
 "functions": [
 {
@@ -2958,6 +2964,12 @@
 "size": "415",
 "fuzzyMatchPercent": 100.0,
 "address": "5430496"
+},
+{
+"name": "MEC_fn_vDeleteUnderGroundWall",
+"size": "349",
+"fuzzyMatchPercent": 100.0,
+"address": "5430912"
 },
 {
 "name": "MEC_fn_bDetectStep",
@@ -3253,13 +3265,13 @@
 "name": "src/TMR/Timer.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1729",
-"matchedCode": "1729",
+"totalCode": "2121",
+"matchedCode": "2121",
 "matchedCodePercent": 100.0,
-"totalFunctions": 8,
-"matchedFunctions": 8,
+"totalFunctions": 9,
+"matchedFunctions": 9,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1729"
+"completeCode": "2121"
 },
 "functions": [
 {
@@ -3297,6 +3309,12 @@
 "size": "201",
 "fuzzyMatchPercent": 100.0,
 "address": "5499472"
+},
+{
+"name": "TMR_fn_wReadTimer",
+"size": "392",
+"fuzzyMatchPercent": 100.0,
+"address": "5499680"
 },
 {
 "name": "TMR_fn_wResetTimer",
@@ -3337,10 +3355,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1057175",
+"totalCode": "1056322",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5449,
+"totalFunctions": 5446,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -3453,12 +3471,6 @@
 "size": "56",
 "fuzzyMatchPercent": 0.0,
 "address": "4200032"
-},
-{
-"name": "FUN_00401760",
-"size": "112",
-"fuzzyMatchPercent": 0.0,
-"address": "4200288"
 },
 {
 "name": "FUN_004017f0",
@@ -28085,12 +28097,6 @@
 "address": "5430112"
 },
 {
-"name": "FUN_0052de80",
-"size": "349",
-"fuzzyMatchPercent": 0.0,
-"address": "5430912"
-},
-{
 "name": "FUN_0052dfe0",
 "size": "531",
 "fuzzyMatchPercent": 0.0,
@@ -28857,12 +28863,6 @@
 "size": "83",
 "fuzzyMatchPercent": 0.0,
 "address": "5498272"
-},
-{
-"name": "FUN_0053eb20",
-"size": "392",
-"fuzzyMatchPercent": 0.0,
-"address": "5499680"
 },
 {
 "name": "FUN_0053ee60",

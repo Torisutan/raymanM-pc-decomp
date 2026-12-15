@@ -280,3 +280,64 @@ short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p
 
     return (0);
 }
+
+/* 0x0053EB20 */
+short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCount)
+{
+    short           wTimerState;
+    stTimerCount    stValue;
+
+    if ( TimerLibOk == 0 )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrLibraryNotInitialized, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+    if ( wTimerHandle >= C_uwTimerMaxCount )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidHandle, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+    if ( a_stTimerTab[wTimerHandle].m_wTimerState == C_wTimerUnused )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidHandle, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+    if ( a_stTimerTab[wTimerHandle].m_wTimerType > C_wTimerFrequencyHigh )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidForEventTimer, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+
+    wTimerState = a_stTimerTab[wTimerHandle].m_wTimerState;
+
+    switch ( wTimerState )
+    {
+
+    case C_wTimerRunning:
+        fn_vTimerGetCounter(a_stTimerTab[wTimerHandle].m_wTimerType,p_stTimerCount);
+        stValue.m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart;
+        stValue.m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart;
+        fn_vSubTimerValues((unsigned int *)p_stTimerCount,(unsigned int *)&stValue);
+        break;
+
+    case C_wTimerStop:
+        p_stTimerCount->m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulLowPart;
+        p_stTimerCount->m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulHighPart;
+        stValue.m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart;
+        stValue.m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart;
+        fn_vSubTimerValues((unsigned int *)p_stTimerCount,(unsigned int *)&stValue);
+        break;
+
+    case C_wTimerReady:
+    case C_wTimerPaused:
+        p_stTimerCount->m_ulHighPart = 0;
+        p_stTimerCount->m_ulLowPart = 0;
+        break;
+    }
+
+    stValue.m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulLowPart;
+    stValue.m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulHighPart;
+    fn_vAddTimerValues(p_stTimerCount,&stValue);
+
+    return (0);
+}
