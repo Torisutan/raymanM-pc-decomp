@@ -783,6 +783,48 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00437A80": {
+  "name": "fn_vFirstInitEngineClock",
+  "src": "src/GAM/Clock.c",
+  "len": 47,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437AB0": {
+  "name": "fn_vInitFrameLenght",
+  "src": "src/GAM/Clock.c",
+  "len": 65,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437C70": {
+  "name": "fn_vStopEngineClock",
+  "src": "src/GAM/Clock.c",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437D80": {
+  "name": "fn_vSaveEngineClock",
+  "src": "src/GAM/Clock.c",
+  "len": 83,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437DE0": {
+  "name": "fn_vLoadEngineClock",
+  "src": "src/GAM/Clock.c",
+  "len": 65,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437E30": {
+  "name": "FON_fn_vInitFonts",
+  "src": "src/GAM/fonfont.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00438430": {
   "name": "fn_vDesactiveAnObject",
   "src": "src/GAM/Objinit.c",
@@ -1329,6 +1371,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C3030": {
+  "name": "INO_PC_fn_vShutdown",
+  "src": "src/INO/INO.c",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C5460": {
+  "name": "INO_fn_wAddActiveKey",
+  "src": "src/INO/INO.c",
+  "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C6290": {
   "name": "fn_bDoIntelligencePerso",
   "src": "src/AI/AI_Proto.c",
@@ -1396,6 +1452,48 @@
   "name": "fn_vSimulateMindAllocationFromAnotherMind",
   "src": "src/AI/AI_Proto.c",
   "len": 377,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C7340": {
+  "name": "fn_p_stSetHitPoints",
+  "src": "src/AI/Procedur.c",
+  "len": 82,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C73A0": {
+  "name": "fn_p_stAddHitPoints",
+  "src": "src/AI/Procedur.c",
+  "len": 82,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C7400": {
+  "name": "fn_p_stAddHitPointsMax",
+  "src": "src/AI/Procedur.c",
+  "len": 82,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C7520": {
+  "name": "fn_p_stSubHitPoints",
+  "src": "src/AI/Procedur.c",
+  "len": 82,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C7580": {
+  "name": "fn_p_stSetHitPointsMax",
+  "src": "src/AI/Procedur.c",
+  "len": 82,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C75E0": {
+  "name": "fn_p_stSubHitPointsMax",
+  "src": "src/AI/Procedur.c",
+  "len": 82,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1606,6 +1704,62 @@
   "name": "CAM_fn_vChangeARealParameter",
   "src": "src/AI/CAM_Proc.c",
   "len": 138,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EAD70": {
+  "name": "fn_vSetProcedureActionReturn",
+  "src": "src/AI/Intell.c",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EADE0": {
+  "name": "fn_p_stSwapNextParameter",
+  "src": "src/AI/Intell.c",
+  "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EAE10": {
+  "name": "fn_p_stSwapNextParameter2",
+  "src": "src/AI/Intell.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EAE40": {
+  "name": "fn_p_stSkipThisArgument",
+  "src": "src/AI/Intell.c",
+  "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EB030": {
+  "name": "fn_ucIsThereAnotherCommand",
+  "src": "src/AI/Intell.c",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EB050": {
+  "name": "fn_p_stIntelligenceEvalTreeEngine",
+  "src": "src/AI/Intell.c",
+  "len": 307,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EB190": {
+  "name": "fn_ucGetActionReturn",
+  "src": "src/AI/Intell.c",
+  "len": 101,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EB200": {
+  "name": "fn_bIntelligenceEngine",
+  "src": "src/AI/Intell.c",
+  "len": 123,
   "verdict": "EXACT",
   "diffs": 0
  },

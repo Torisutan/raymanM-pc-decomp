@@ -1,0 +1,98 @@
+#include "GAM/GAM_types.h"
+#include "SCT/Sector.h"
+#include "GAM/Actions/SectInfo.h"
+#include "HIE/HIE_types.h"
+#include "HIE/HieSpObj.h"
+#include "GAM/GAM_globals.h"
+#include "GAM/GAM_pc.h"
+#include "ERM/CpaError.h"
+#include "TMR/TMR.h"
+#include "GLI/Camera.h"
+#include <stdlib.h>
+#include <string.h>
+#include "GAM/GAM_PC_DrawLock.h"
+#include "AI/CAM_Tool.h"
+#include "GAM/ErrGame.h"
+#include "GAM/Macros.h"
+#include "TMR/TimerPrv.h"
+#include "GAM/PlayAnim.h"
+#include "AI/AI_globals.h"
+#include "AI/AI_Proto.h"
+#include "GAM/Objinit.h"
+#include "MEC/MecBase.h"
+#include "GAM/Actions/cineinfo.h"
+#include "SAI/SAI.h"
+#include "FIL/File.h"
+#include "MMG/SNA_reloc.h"
+#include "GLI/GLI_globals.h"
+#include "GLD/Specif/DevVpt.h"
+#include "GLI/GLD.h"
+#include "GLD/GLD_Pub.h"
+#include "GLI/misc_trivial.h"
+#include "GEO/GeoMem.h"
+#include "GAM/ZeMem.h"
+#include "SAI/Sai_main.h"
+#include "MMG/MMG_globals.h"
+#include "GLI/Init_Gli.h"
+#include "GAM/Basic.h"
+#include "FIL/FIL_pc.h"
+#include "FIL/FIL_pc.h"
+#include "GAM/Actions/MSPrtSrc.h"
+#include "TMR/Timer.h"
+
+/* 0x00437A80 */
+void fn_vFirstInitEngineClock(void)
+{
+
+    unsigned long ulTimerFreq;
+
+    TMR_fn_wInitLibrary();
+    GAM_g_sTimerHandle = TMR_fn_wCreateTimer(1);
+    ulTimerFreq        = fn_ulTimerTickPerSecond(1);
+    GAM_g_ulTimerScale = ulTimerFreq / 1000;
+}
+
+/* 0x00437AB0 */
+void __cdecl fn_vInitFrameLenght(void)
+{
+    MTH_tdxReal xTicks;
+
+    xTicks = (MTH_tdxReal)(unsigned long)GLI_PC_g_lTickBudget;
+    GAM_g_xFrameLength = xTicks / (MTH_tdxReal)fn_ulTimerTickPerSecond(1);
+}
+
+/* 0x00437C70 */
+void fn_vStopEngineClock(void)
+{
+    TMR_fn_wStopTimer(GAM_g_sTimerHandle);
+}
+
+/* 0x00437D80 */
+void fn_vSaveEngineClock(void)
+{
+    stTimerCount stCurrent;
+    unsigned long ulDelta;
+
+    TMR_fn_wReadTimer(GAM_g_sTimerHandle, &stCurrent);
+
+    ulDelta = (stCurrent.m_ulHighPart == GAM_g_ulCurrentTimerCountHigh)
+              ? (stCurrent.m_ulLowPart - GAM_g_ulCurrentTimerCountLow)
+              : ((stCurrent.m_ulLowPart > GAM_g_ulCurrentTimerCountLow)
+                     ? (stCurrent.m_ulLowPart - GAM_g_ulCurrentTimerCountLow)
+                     : (stCurrent.m_ulLowPart - GAM_g_ulCurrentTimerCountLow));
+    GAM_g_ulPauseTimeLow  = stCurrent.m_ulLowPart;
+    GAM_g_ulPauseTimeHigh = stCurrent.m_ulHighPart;
+    GAM_g_ulPauseTimeAccumulated = ulDelta / GAM_g_ulTimerScale + GAM_g_ulAccumulatedTime;
+}
+
+/* 0x00437DE0 */
+void fn_vLoadEngineClock(void)
+{
+    GAM_g_ulCurrentTimerCountLow  = GAM_g_ulPauseTimeLow;
+    GAM_g_ulCurrentTimerCountHigh = GAM_g_ulPauseTimeHigh;
+    GAM_g_ulAccumulatedTime       = GAM_g_ulPauseTimeAccumulated;
+
+    TMR_fn_wSetTimerValue(GAM_g_sTimerHandle,
+                          (stTimerCount *)&GAM_g_ulCurrentTimerCountLow);
+    TMR_fn_wStartTimer(GAM_g_sTimerHandle);
+}

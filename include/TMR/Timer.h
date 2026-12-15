@@ -46,4 +46,6 @@ typedef struct _tdstTimer
 #define		C_ulTimerEventOneTime	  0
 #define		C_ulTimerEventPeriodic	1
 
+short __stdcall TMR_fn_wStopTimer( short wTimerHandle );
+
 #endif
