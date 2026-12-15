@@ -74,3 +74,20 @@ long WPG_fn_lGetArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstN
 		return (WPARCLST_fn_lGetCapabilities ( hSrcNode->m_hListOfArc, hDstNode, p_ulCapability ) ) ;
 	return (-1) ;
 }
+
+/* 0x004D91B0 */
+void WPG_fn_vReinitGraph (WP_tdHandleOfGraph hGraph) {
+	int i, j;
+	WP_tdhGraphNode hNode;
+	WP_tdHandleOfArc hElement ;
+
+	if ( hGraph) {
+		LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hNode, i ) {
+      hNode->m_lTypeOfWP = hNode->m_lTypeOfWPInit;
+  		LST2_M_DynamicForEachElementOf(&hNode->m_hListOfArc->m_hArc, hElement, j) {
+        hElement->m_ulCapability = hElement->m_ulCapabilityInit;
+        hElement->m_lWeight      = hElement->m_lWeightInit;
+      }
+    }
+  }
+}

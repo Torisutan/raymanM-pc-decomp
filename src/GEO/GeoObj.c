@@ -41,3 +41,24 @@ void GEO_vGetPointOfObject(
 {
     *p_stPoint = *(hObject->d_stListOfPoints + xIndexOfPoint);
 }
+
+/* 0x0050E040 */
+GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
+    ACP_tdxHandleOfObject hObject,
+    ACP_tdxIndex          xParallelBox)
+{
+    if (xParallelBox < hObject->xNbParallelBoxes)
+        return hObject->d_stListOfParallelBoxes + xParallelBox;
+    return NULL;
+}
+
+/* 0x0050E000 */
+void GEO_vComputeObjectListOfParallelBox(ACP_tdxHandleOfObject hObject)
+{
+    ACP_tdxIndex xIndex;
+    if (hObject->xNbParallelBoxes == 0) return;
+    if (hObject->d_stListOfParallelBoxes == NULL)
+        GEO_vCreateObjectListOfParallelBox(hObject, hObject->xNbParallelBoxes);
+    for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++)
+        GEO_vComputeObjectParallelBox(hObject, xIndex);
+}

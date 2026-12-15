@@ -183,14 +183,12 @@ typedef struct {
 
 typedef struct GEO_tdstGeometricObject_ {
     MTH3D_tdstVector    *d_stListOfPoints;
+
     MTH3D_tdstVector    *d_stListOfPointsNormals;
-    void                *d_hListOfPointsMaterial;
-    void                *d_stListOfPointsReceivedLightIntensity;
+    int d_dfVertexTransparency;
     ACP_tdxIndex        *d_xListOfElementsTypes;
     void               **d_stListOfElements;
-    COL_tdpstOctree      p_stOctree;
     void                *d_stListOfEdges;
-    void                *d_hListOfEdgesMaterial;
     GEO_tdstParallelBox *d_stListOfParallelBoxes;
     unsigned long        ulType;
     ACP_tdxIndex         xNbPoints;

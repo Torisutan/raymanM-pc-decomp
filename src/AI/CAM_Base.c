@@ -6,6 +6,7 @@
 #include "MTH/MTH_xNeg.h"
 #include "AI/CAM_Tool.h"
 #include "GAM/Actions/3dData.h"
+#include "AI/CAM_Vis.h"
 
 char cRefAxisIsAlreadyComputed;
 
@@ -478,4 +479,20 @@ void CAM_fn_vComputeTarget(CAM_tdstUpdateCamera *_p_stStruct)
 		MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook);
 
 	}
+}
+
+void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct)
+{
+    if ((_p_stStruct->hCineinfo->ucVolIAFlags & 2) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000) || _p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)
+        return;
+
+    if (CAM_fn_cCanResetConstraintMoveVisFailure(_p_stStruct, &_p_stStruct->stWantedCameraPos))
+        _p_stStruct->hCineinfo->ucPerIAFlags &= ~8;
+
+    if (_p_stStruct->hCineinfo->ucPerIAFlags & 8)
+        CAM_fn_vConstraintMoveAfterVisFailure(_p_stStruct);
+    else if (_p_stStruct->cHasCutAlpha && !(_p_stStruct->hCineinfoWork->uwIAFlags & 4))
+        CAM_fn_vConstraintMoveCutAngles(_p_stStruct);
+    else
+        _p_stStruct->hCineinfo->cLastCutAngleSens = 0;
 }

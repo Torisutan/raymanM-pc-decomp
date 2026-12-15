@@ -67,3 +67,30 @@ unsigned char __cdecl fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstS
     register MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(hSupObj,StandardGame);
     return (unsigned char)(hStdGame ? fn_ucStandardGameGetTransparencyZoneMax(hStdGame) : C_TRANSPARENCY_ZONE_MAX);
 }
+
+/* 0x0042F820 */
+void __cdecl SAI_pc_fn_vInsertBoolIfType5(MS_tdxHandleToStandardGame h_StdGame)
+{
+
+    if (h_StdGame->eInitFlagWhenDeadOrTaken == 5) {
+        SAI_fn_bInsertBoolInTable(&h_StdGame->ucMiscFlags, 1, (SAI_tdeFlags)0x200);
+    }
+}
+
+/* 0x0042F880 */
+void __cdecl SAI_pc_fn_vRemoveBoolIfType5(MS_tdxHandleToStandardGame h_StdGame)
+{
+
+    if (h_StdGame->eInitFlagWhenDeadOrTaken == 5) {
+        SAI_fn_bRemoveValueFromTable(&h_StdGame->ucMiscFlags, (SAI_tdeFlags)0x200);
+    }
+}
+
+void fn_vStandardGameSetSuperObject(struct tdstStandardGame_* h_StdGame, struct HIE_tdstSuperObject_* h_SuperObject)
+{
+    h_StdGame->h_SuperObject = h_SuperObject;
+    if (h_SuperObject != NULL)
+    {
+        h_SuperObject->hLinkedObject.p_stCharacter->h_3dData->p_stGLIObjectAbsoluteMatrix = h_SuperObject->hGlobalMatrix;
+    }
+}

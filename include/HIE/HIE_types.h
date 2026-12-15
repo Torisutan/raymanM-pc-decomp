@@ -32,9 +32,19 @@ struct HIE_tdstSuperObject_
     long lLastComputeFrame;
     long lDrawModeMask;
     unsigned long ulFlags;
-    void *hBoundingVolume;
-    float fTransparenceLevel;
+    void *hVisualBoundingVolume;
+    void *hCollideBoundingVolume;
     MTH3D_tdstVector stSemiLookAtVector;
+    float fTransparenceLevel;
+    unsigned int ulOutlineColor;
+    int lDisplayPrioriry;
+    int lIL_Status;
+    struct MTH3D_tdstVector_ stIL_AmbientColor;
+    struct MTH3D_tdstVector_ stIL_ParallelDirection;
+    struct MTH3D_tdstVector_ stIL_ParallelColor;
+    unsigned char ucSuperImposedOnWhichViewport;
+    unsigned char bIsSPO;
+    unsigned char xTransition;
 };
 
 #include "SPO/HieDef.h"
@@ -120,10 +130,7 @@ static __inline unsigned long HIE_fn_SO_ulGetFlags(HIE_tdstSuperObject *_hSprObj
 {
     return _hSprObj->ulFlags;
 }
-static __inline void HIE_fn_vSetSuperObjectBoundingVolume(HIE_tdstSuperObject *_hSprObj, void *_hBoundingVolume)
-{
-    _hSprObj->hBoundingVolume = _hBoundingVolume;
-}
+
 static __inline void HIE_fn_SO_vSetFlags(HIE_tdstSuperObject *_hSprObj, unsigned long _ulFlags)
 {
     _hSprObj->ulFlags = _ulFlags;

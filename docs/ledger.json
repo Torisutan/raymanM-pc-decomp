@@ -230,6 +230,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00408010": {
+  "name": "Mmg_fn_vWhereIs",
+  "src": "src/MMG/CpaMmg.c",
+  "len": 156,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004080B0": {
   "name": "Mmg_fn_p_vGiveTheBeginingAddress",
   "src": "src/MMG/CpaMmg.c",
@@ -636,6 +643,27 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0042F820": {
+  "name": "SAI_pc_fn_vInsertBoolIfType5",
+  "src": "src/GAM/Actions/StdGame.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042F880": {
+  "name": "SAI_pc_fn_vRemoveBoolIfType5",
+  "src": "src/GAM/Actions/StdGame.c",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042F940": {
+  "name": "fn_vStandardGameSetSuperObject",
+  "src": "src/GAM/Actions/StdGame.c",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0042F9B0": {
   "name": "fn_ucStandardGameGetTransparencyZoneMinSO",
   "src": "src/GAM/Actions/StdGame.c",
@@ -755,6 +783,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00431BD0": {
+  "name": "fn_vMSLightSetOnOff",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00431C00": {
   "name": "fn_vMSLightSetNearFar",
   "src": "src/GAM/Actions/MSlight.c",
@@ -783,10 +818,45 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00431D40": {
+  "name": "fn_vMSLightSetLocalLight",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431D60": {
+  "name": "fn_vMSLightSetOnlyLocalLight",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431DB0": {
+  "name": "fn_vMSLightSetPulse",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00431DE0": {
   "name": "fn_vMSLightGetDirection",
   "src": "src/GAM/Actions/MSlight.c",
   "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004323E0": {
+  "name": "fn_ucGetNumberOfRLI",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00432410": {
+  "name": "fn_ucGetNumberOfRLIFromCharacter",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 27,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -815,6 +885,13 @@
   "name": "fn_v3dDataAlloc",
   "src": "src/GAM/Actions/3dData.c",
   "len": 111,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00436910": {
+  "name": "fn_vFreeArrayOfElts3d",
+  "src": "src/GAM/Actions/3dData.c",
+  "len": 53,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -906,6 +983,13 @@
   "name": "fn_vDesactiveAnObject",
   "src": "src/GAM/Objinit.c",
   "len": 104,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004384A0": {
+  "name": "fn_vKillEngineObjectNotAlways",
+  "src": "src/GAM/Objinit.c",
+  "len": 124,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1056,6 +1140,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0043F060": {
+  "name": "fn_vKillAllAlways",
+  "src": "src/GAM/Always.c",
+  "len": 150,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043F150": {
+  "name": "fn_vKillAllAlwaysInNonActiveSectors",
+  "src": "src/GAM/Always.c",
+  "len": 124,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0043F3E0": {
   "name": "GAM_PC_fn_vRewindEngineClock",
   "src": "src/GAM/Input.c",
@@ -1074,6 +1172,13 @@
   "name": "fn_hReturnHandleMicroFromIndex",
   "src": "src/GAM/Actions/MS_Micro.c",
   "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043F930": {
+  "name": "fn_vAddMicro",
+  "src": "src/GAM/Actions/MS_Micro.c",
+  "len": 176,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1448,6 +1553,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00444D10": {
+  "name": "CS_fn_ulGetPrivilegedActivationZoneInCollSet",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 72,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00444D60": {
   "name": "CS_fn_vSetPrivilegedActivationZoneInCollSet",
   "src": "src/GAM/Actions/CollSet.c",
@@ -1508,6 +1620,13 @@
   "name": "GAM_PC_fn_vCopyArrayOfElts20",
   "src": "src/GAM/Actions/3dData.c",
   "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00447690": {
+  "name": "fn_vFreeCSOList",
+  "src": "src/GAM/ChanList.c",
+  "len": 30,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1711,6 +1830,13 @@
   "name": "WPG_fn_lAddArcToWayPoint",
   "src": "src/AI/WPgraphe.c",
   "len": 93,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004D91B0": {
+  "name": "WPG_fn_vReinitGraph",
+  "src": "src/AI/WPgraphe.c",
+  "len": 54,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2106,6 +2232,27 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004EDBC0": {
+  "name": "WPARCLST_fn_lGetCapabilities",
+  "src": "src/AI/WParc.c",
+  "len": 49,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EDC00": {
+  "name": "WPARCLST_fn_lChangeWeight",
+  "src": "src/AI/WParc.c",
+  "len": 47,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EDC30": {
+  "name": "WPARCLST_fn_lGetWeight",
+  "src": "src/AI/WParc.c",
+  "len": 49,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004EDCD0": {
   "name": "CAM_fn_vComputeRefAxis",
   "src": "src/AI/CAM_Base.c",
@@ -2183,10 +2330,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004EFAD0": {
+  "name": "CAM_fn_vConstraintMove",
+  "src": "src/AI/CAM_Base.c",
+  "len": 107,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004EFEF0": {
   "name": "CAM_fn_cIsSectorInCollisionList",
   "src": "src/AI/CAM_Vis.c",
   "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EFF20": {
+  "name": "CAM_fn_cSendSegmentInDynamicWorld",
+  "src": "src/AI/CAM_Vis.c",
+  "len": 188,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2435,6 +2596,34 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0050A470": {
+  "name": "GEO_hGetGameMaterialOfIndexedSphere",
+  "src": "src/GEO/Element.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050A4B0": {
+  "name": "GEO_vSetRadiusOfIndexedSphere",
+  "src": "src/GEO/Element.c",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050A580": {
+  "name": "GEO_vGetMinMaxPointOfIndexedAlignedBox",
+  "src": "src/GEO/Element.c",
+  "len": 64,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050A5C0": {
+  "name": "GEO_vGetGameMaterialOfIndexedAlignedBox",
+  "src": "src/GEO/Element.c",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0050A5E0": {
   "name": "INT_fn_vViewAndAddFaceElementInList",
   "src": "src/INT/IntersGO.c",
@@ -2519,6 +2708,41 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0050CC90": {
+  "name": "GEO_vSetIndexedUVOfFaceOfIndexedTriangles",
+  "src": "src/GEO/Element.c",
+  "len": 66,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050CDF0": {
+  "name": "GEO_vGetGameMaterialOfIndexedTriangles",
+  "src": "src/GEO/Element.c",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050D000": {
+  "name": "GEO_vSetCenterPointOfIndexedSphere",
+  "src": "src/GEO/Element.c",
+  "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050D0C0": {
+  "name": "GEO_vSetPointsOfIndexedCone",
+  "src": "src/GEO/Element.c",
+  "len": 63,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050D100": {
+  "name": "GEO_vSetRadiusOfIndexedCone",
+  "src": "src/GEO/Element.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0050D160": {
   "name": "GEO_xComputeNormalWeightedBySurf",
   "src": "src/GEO/GeoObj.c",
@@ -2537,6 +2761,20 @@
   "name": "GEO_vGetPointOfObject",
   "src": "src/GEO/GeoObj.c",
   "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050E000": {
+  "name": "GEO_vComputeObjectListOfParallelBox",
+  "src": "src/GEO/GeoObj.c",
+  "len": 60,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050E040": {
+  "name": "GEO_hGetParallelBox",
+  "src": "src/GEO/GeoObj.c",
+  "len": 31,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2953,10 +3191,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0053BD20": {
+  "name": "SAI_fn_p_vGetTableValuePointerOf",
+  "src": "src/SAI/SAI_Pub.c",
+  "len": 122,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0053BDA0": {
   "name": "SAI_fn_bInsertArrayInTable",
   "src": "src/SAI/SAI_Pub.c",
   "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053BDD0": {
+  "name": "SAI_fn_bInitAllWhen",
+  "src": "src/SAI/SAI_Pub.c",
+  "len": 19,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -3160,6 +3412,34 @@
   "name": "fn_ulTimerEventTickPerSecond",
   "src": "src/TMR/U_timer.c",
   "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00541310": {
+  "name": "fn_ucSubHitPoints",
+  "src": "src/GAM/HitPts.c",
+  "len": 68,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005413D0": {
+  "name": "fn_ucSubHitPointsMax",
+  "src": "src/GAM/HitPts.c",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00541450": {
+  "name": "fn_vSubCapabilities",
+  "src": "src/GAM/Caps.c",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00541470": {
+  "name": "fn_vChangeCapabilities",
+  "src": "src/GAM/Caps.c",
+  "len": 112,
   "verdict": "EXACT",
   "diffs": 0
  }

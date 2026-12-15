@@ -53,11 +53,6 @@ static __inline ACP_tdxBool HIE_fn_SO_bCheckChildren (struct HIE_tdstSuperObject
 	return (ACP_tdxBool)((_hSO->ulFlags & HIE_C_Flag_ulCheckChildren) >> 8);
 }
 
-static __inline void * HIE_fn_hGetSuperObjectBoundingVolume(struct HIE_tdstSuperObject_ *_hSprObj)
-{
-		return (HIE_M_xGetSuperObjectMember(_hSprObj, hBoundingVolume));
-}
-
 #define HIE_fn_SO_bHasZoomInsteadOfScale(_hSO) (HIE_M_xGetSuperObjectMember(_hSO, ulFlags) & HIE_C_Flag_ulZoomInsteadOfScale)
 
 #endif

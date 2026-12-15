@@ -36,3 +36,16 @@ void __cdecl GAM_PC_fn_vCopyArrayOfElts20(tdstObjectsTablesList *p_stList)
     memcpy(p_stList->d_stObjectsTable, p_stList->d_stInitObjectsTable,
            (unsigned int)p_stList->wNumberOfElement * 20);
 }
+
+void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
+{
+    struct tdstElement3d_* p_stElts3d;
+
+    p_stElts3d = h_3dData->stFrame3d.p_stArrayOfElts3d;
+    if (p_stElts3d)
+    {
+        HMU_fn_vFree((void**)&p_stElts3d, 1);
+    }
+    h_3dData->stFrame3d.p_stArrayOfElts3d = NULL;
+    h_3dData->wSizeOfArrayOfElts3d = 0;
+}

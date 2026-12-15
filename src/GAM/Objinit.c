@@ -127,3 +127,27 @@ void __cdecl fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject *hCharact
 		fn_vReInitActorsWhenSectorBecomesActive(hCurrentSector);
 	}
 }
+
+/* 0x004384A0 */
+void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject)
+{
+    PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
+
+    if (!fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame))
+    {
+
+        fn_vStandardGameSetIsDesactivateAtAll(p_stObject->h_StandardGame, 1);
+
+        if (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_NeverBackWhenTaken)
+            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 0);
+        else
+            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 1);
+
+        if (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_Always)
+            fn_vInitOneObject(p_stObject,OTI_Always);
+        else
+            M_UnactivateObject(p_stObject);
+    }
+
+    SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), GAM_g_lSoundObjectTypeAnim);
+}

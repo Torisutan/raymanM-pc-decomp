@@ -248,3 +248,56 @@ char CAM_fn_cCanResetConstraintMoveVisFailure(CAM_tdstUpdateCamera *_p_stStruct,
 
 	return 1;
 }
+
+/* 0x004EFF20 */
+char CAM_fn_cSendSegmentInDynamicWorld
+(
+	MTH3D_tdstVector			*_p_stSource,
+	MTH3D_tdstVector			*_p_stDest,
+	HIE_tdxHandleToSuperObject  _hSector,
+	HIE_tdxHandleToSuperObject  _hCamera
+)
+{
+
+	long								j;
+	SECT_tdxHandleOfElementLstCharacter hCharacterList;
+	HIE_tdxHandleToSuperObject			hTreatCharacter;
+	unsigned char						ucCameraPriority;
+	MTH3D_tdstVector					stTempVector;
+	MS_tdxHandleToCollSet				hCollset;
+	MS_tdxHandleToStandardGame			hStdGame;
+
+	ucCameraPriority = CS_fn_ucGetCharacterPriority(M_GetMSHandle(_hCamera, CollSet));
+	MTH3D_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
+	SECT_M_ForEachCharListInSector(_hSector, hCharacterList, j)
+	{
+		hTreatCharacter = SECT_GetCharacterInList(hCharacterList);
+		hCollset = M_GetMSHandle(hTreatCharacter, CollSet);
+		hStdGame = M_GetMSHandle(hTreatCharacter, StandardGame);
+
+		if ( (hCollset && (CS_fn_ucGetCharacterPriority(hCollset) == ucCameraPriority)) ||
+			 (hStdGame && (fn_ulStandardGameGetCustomBits(hStdGame) & GAM_C_CustBitCameraHit)) )
+
+		{
+
+			{
+
+				if(HIE_M_lGetNumberOfChildren(hTreatCharacter))
+				{
+					if
+					(
+						HIE_bDetectIntersectSegmentWithSuperObject
+						(
+							_p_stSource,
+
+							&stTempVector,
+							hTreatCharacter
+						)
+					)
+						return 1;
+				}
+			}
+		}
+	}
+	return 0;
+}

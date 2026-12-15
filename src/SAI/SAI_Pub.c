@@ -1,5 +1,6 @@
 #include <stddef.h>
 #include "SAI/SAI.h"
+#include "SAI/SAI_Enum.h"
 
 /* 0x0053BC40 */
 unsigned char __cdecl SAI_fn_bInsertBoolInTable(void *_p_vValue, unsigned char ucMask, SAI_tdeFlags _eFlags)
@@ -47,4 +48,49 @@ unsigned char __cdecl SAI_fn_bInsertFloatInTable(void *_p_vValue, SAI_tdeFlags _
 unsigned char __cdecl SAI_fn_bInsertMTHVectorInTable(void *_p_vValue, SAI_tdeFlags _eFlags)
 {
     return SAI_fn_bInsertArrayInTable(_p_vValue, 3 * 4, _eFlags);
+}
+
+/* 0x0053BD20 */
+void *__cdecl SAI_fn_p_vGetTableValuePointerOf(void *_p_vValue, SAI_tdeFlags _eFlags)
+{
+    void *p_vReturn = NULL;
+    SAI_tdxHandleToListEntry hListEntry;
+    SAI_tdeFlags eInternalFlags;
+
+    eInternalFlags = SAI_fn_eVerifyFlags(_eFlags);
+    if ((hListEntry = fn_hSearchAnElementInList(SAI_g_p_stInternalStructure, _p_vValue, eInternalFlags)) != NULL)
+    {
+        switch (hListEntry->eFlags & C_TypesFlags)
+        {
+         case SAI_eType1:
+         case SAI_eType8:
+            p_vReturn = (void *)&hListEntry->uData.ucCharData;
+            break;
+         case SAI_eType16:
+            p_vReturn = (void *)&hListEntry->uData.uwShortData;
+            break;
+         case SAI_eType32:
+            p_vReturn = (void *)&hListEntry->uData.ulLongData;
+            break;
+         case SAI_eType64:
+            p_vReturn = (void *)&hListEntry->uData.i64Long64Data;
+            break;
+         case SAI_eTypePointer:
+            p_vReturn = (void *)&hListEntry->uData.stPointerData.p_vPointer;
+            break;
+         case SAI_eTypeXX:
+            p_vReturn = (void *)hListEntry->uData.stArrayData.p_ucPointer;
+            break;
+         default:
+            p_vReturn = (void *)NULL;
+            break;
+        }
+    }
+    return p_vReturn;
+}
+
+/* 0x0053BDD0 */
+unsigned char __cdecl SAI_fn_bInitAllWhen(SAI_tdeFlags _eUserFlags)
+{
+    return SAI_fn_bInitAllTableWhen(SAI_g_p_stInternalStructure, _eUserFlags);
 }

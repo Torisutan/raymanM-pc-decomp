@@ -78,3 +78,67 @@ unsigned char __cdecl fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngine
 
 	return (unsigned char)(p_stEngineObject->h_StandardGame->ucMiscFlags & GAM_C_Always ? TRUE : FALSE);
 }
+
+void fn_vKillAllAlways()
+{
+
+	unsigned long				i;
+	tdstEngineObject			*p_stEngineObject;
+	HIE_tdxHandleToSuperObject	hSO;
+
+	for (i=0;i<g_stAlways.ulMaxNumberOfAlways;i++)
+	{
+		hSO = HIE_fn_hGetElementFromSuperObjectTab(g_stAlways.d_stAlwaysSuperObject,i);
+		if ( HIE_fn_SO_bIsSuperimposed( hSO ) )
+    {
+			HIE_fn_SO_vClearSuperimposedFlag( hSO );
+
+		  fn_vSectInfoSetCurrentSector(
+			  M_GetMSHandle(hSO,SectInfo),
+			  fn_h_SectInfoGetCurrentSector(M_GetMSHandle(MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode()),SectInfo))
+      );
+		  fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hSO,SectInfo)),hSO);
+    }
+
+		p_stEngineObject=(tdstEngineObject *)HIE_fn_hGetSuperObjectObject( hSO );
+
+		if (p_stEngineObject->h_StandardGame!=NULL)
+			fn_vKillAlwaysByPersonalType(M_ObjectGetPersonalType(p_stEngineObject));
+	}
+}
+
+/* 0x0043F150 */
+void fn_vKillAllAlwaysInNonActiveSectors(void)
+{
+    struct tdstEngineObject_ *p_stAlwaysEngObj;
+    HIE_tdxHandleToSuperObject *p_hGenerator, *p_hLastGenerator;
+    HIE_tdxHandleToSuperObject  hAlwaysSuperObject;
+
+    hAlwaysSuperObject = g_stAlways.d_stAlwaysSuperObject;
+    p_hGenerator       = g_stAlways.d_hAlwaysGenerator;
+    p_hLastGenerator   = p_hGenerator + g_stAlways.ulMaxNumberOfAlways;
+
+    for (; p_hGenerator < p_hLastGenerator; hAlwaysSuperObject++, p_hGenerator++)
+    {
+        p_stAlwaysEngObj =
+            (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(hAlwaysSuperObject);
+
+        if (p_stAlwaysEngObj->h_StandardGame
+            &&
+            (
+              (fn_eStandardGameGetInitFlagWhenOutOfZone(p_stAlwaysEngObj->h_StandardGame)
+                   == OI_WhenGeneratorIsDesactivated
+               && !M_ObjectIsActive(
+                       (struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(*p_hGenerator)))
+              ||
+              ((fn_ulStandardGameGetCustomBits(p_stAlwaysEngObj->h_StandardGame)
+                    & GAM_C_CustBitDestroyWhenAnimEnded)
+               && PLA_fn_bTestIfEndOfAction(hAlwaysSuperObject))
+            ))
+        {
+            fn_vKillEngineObjectOrAlwaysByPointer(p_stAlwaysEngObj);
+        }
+        if (*p_hGenerator == NULL)
+            hAlwaysSuperObject->hNextBrotherDyn = NULL;
+    }
+}

@@ -25,37 +25,26 @@ struct tdstStandardGame_
 	tdObjectType otObjectPersonalType;
 
 	HIE_tdxHandleToSuperObject h_SuperObject;
-
-	enum tdeObjectinitInit_ eInitFlagWhenOutOfZone;
-	enum tdeObjectinitInit_ eInitFlagWhenDeadOrTaken;
-
+    unsigned char eInitFlagWhenOutOfZone;
+    unsigned char eInitFlagWhenDeadOrTaken;
 	unsigned long ulLastTrame;
-
 	unsigned long ubf32Capabilities;
-
 	unsigned char ucTractionFactor;
-
 	unsigned char ucHitPoints ;
 	unsigned char ucHitPointsMax ;
 	unsigned char ucHitPointsMaxMax;
-
 	unsigned long ulCustomBits;
-
+    unsigned int ulAICustomBits;
 	unsigned char ucPlatFormType;
-
 	unsigned char ucMiscFlags;
-
 	unsigned char ucTransparencyZoneMin;
 	unsigned char ucTransparencyZoneMax;
-
     unsigned long ulSaveCustomBits;
-
+    unsigned int ulSaveAICustomBits;
     unsigned char ucSaveHitPoints;
     unsigned char ucSaveHitPointsMax;
     unsigned char ucSaveMiscFlags;
-
     unsigned char ucTooFarLimit;
-
 };
 
 typedef struct tdstStandardGame_ * MS_tdxHandleToStandardGame;

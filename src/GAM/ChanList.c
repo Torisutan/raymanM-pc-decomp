@@ -128,3 +128,14 @@ void *__cdecl fn_hGetMorphedObjectInChannel(CHN_tdxHandleToMorphList hMorphList,
     ACP_tdxIndex xIndex = fn_hMorphListIndex(hMorphList, uwChannel);
     return xIndex != -1 ? MOR_fn_hGetMorphedObject(xIndex) : NULL;
 }
+
+void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
+{
+    struct tdstAChannel_* hArray;
+    hArray = *p_hChannelArray;
+    if (hArray != NULL)
+    {
+        HMU_fn_vFree((void**)&hArray, 1);
+        hArray = NULL;
+    }
+}

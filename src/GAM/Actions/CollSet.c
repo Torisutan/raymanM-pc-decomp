@@ -238,3 +238,19 @@ unsigned char fn_ucCollSetGetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSe
 {
     return (unsigned char)(_hCollSet ? _hCollSet -> ucCollComputeFrequency : 1);
 }
+
+unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet)
+{
+    switch (_ucZoneType)
+    {
+    case 0:
+        return _hCollSet->ulFBZddPriviligedZones;
+    case 3:
+        return _hCollSet->ulFBZdrPriviligedZones;
+    case 2:
+        return _hCollSet->ulFBZdePriviligedZones;
+    case 1:
+        return _hCollSet->ulFBZdmPriviligedZones;
+    }
+    return 0;
+}

@@ -132,3 +132,48 @@ void fn_vMSLightGetDirection(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal *p_xX,M
 	*p_xY=MTH3D_M_xGetYofVector(&h_MSLight->stAngle);
 	*p_xZ=MTH3D_M_xGetZofVector(&h_MSLight->stAngle);
 }
+
+void fn_vMSLightSetOnOff(MS_tdxHandleToMSLight h_MSLight,unsigned char ucOnOff)
+{
+ GLI_xSetLightState(fn_p_stMSLightGetLight(h_MSLight),ucOnOff);
+}
+
+void fn_vMSLightSetPulse(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnOff,MTH_tdxReal xStep,MTH_tdxReal xMaxRange)
+{
+ h_MSLight->bPulsing=bOnOff;
+ h_MSLight->xStepPulse=xStep;
+ h_MSLight->xMaxRangePulse=xMaxRange;
+}
+
+unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
+{
+    if (hMSLight)
+    {
+        *ucIndex1 = hMSLight->ucFirstRLI;
+        *ucIndex2 = hMSLight->ucSecondRLI;
+        *xPercent = (float)hMSLight->ucBlendPercent / 100.0f;
+        return hMSLight->ucNbRLIUse;
+    }
+    return 0;
+}
+
+/* 0x00432410 */
+unsigned char fn_ucGetNumberOfRLIFromCharacter (HIE_tdstSuperObject *hSprObj, unsigned char *p_ucIndex1, unsigned char *p_ucIndex2, MTH_tdxReal *p_xPercent) {
+    unsigned char ucNbRLIUse=0 ;
+
+    if ( hSprObj->ulTypeOfLinkedObject == HIE_C_ulActor ) {
+        ucNbRLIUse = fn_ucGetNumberOfRLI (M_GetMSHandle(hSprObj, MSLight), p_ucIndex1, p_ucIndex2, p_xPercent) ;
+    }
+    return (ucNbRLIUse) ;
+
+}
+
+/* 0x00431D40 */
+void fn_vMSLightSetLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bLocalLight) {
+ h_MSLight->bLocalLight=bLocalLight;
+}
+
+/* 0x00431D60 */
+void fn_vMSLightSetOnlyLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnlyLocalLight) {
+ h_MSLight->bOnlyLocalLight=bOnlyLocalLight;
+}

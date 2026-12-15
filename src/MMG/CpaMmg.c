@@ -110,3 +110,24 @@ char Mmg_fn_b_cIsItEqualToOverflowCheckKey (char * p_cTarget){
 		}
 		return ((char) (p_cScan == p_cTarget+sizeof (C_TypeOfOverflowCheckKeyForBlockWithoutFree)));
 }
+
+/* 0x00408010 */
+void Mmg_fn_vWhereIs (void * p_vPtr, unsigned short *p_uwModuleBlockId, void ** pp_vBeginAdr){
+	unsigned char ucModuleId, ucBlockId;
+    tdstBlockInfoPriv *a_stMyBlockInfo;
+
+	*p_uwModuleBlockId = 0xFFFF;
+	for (ucModuleId=0; (ucModuleId<g_ucErmNbOfModule) && (*p_uwModuleBlockId == 0xFFFF); ucModuleId++){
+        a_stMyBlockInfo = g_a_p_stMmgModuleBlocksInfo[ucModuleId];
+		if (a_stMyBlockInfo != NULL){
+			for (ucBlockId=0; (ucBlockId<g_a_ucBlocksNbInModule[ucModuleId]) && (*p_uwModuleBlockId == 0xFFFF); ucBlockId++, a_stMyBlockInfo++){
+				if ( (a_stMyBlockInfo != NULL) && (a_stMyBlockInfo->p_cBeginBlock != C_p_cBlockNotValidKey)){
+					if ((p_vPtr >= (void *)a_stMyBlockInfo->p_cBeginBlock) && (p_vPtr <= (void *)a_stMyBlockInfo->p_cEndBlock)){
+						*p_uwModuleBlockId = (unsigned short)((ucModuleId<<8) | ucBlockId);
+						*pp_vBeginAdr = (void *)a_stMyBlockInfo->p_cBeginBlock;
+					}
+				}
+			}
+		}
+	}
+}
