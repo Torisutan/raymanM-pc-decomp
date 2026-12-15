@@ -9,19 +9,37 @@
 #define C_cantest_NOTEST_NORMAL			0
 #define C_cantest_TEST_NORMAL			1
 
-struct CAM_tdstUpdateCamera_;
-struct MTH3D_tdstVector_;
+extern struct tdstInternalStructurCineinfo_		gst_Ideal;
 
-extern void			CAM_fn_vForceFailureVisibility(struct CAM_tdstUpdateCamera_ *);
+extern char			CAM_fn_cIsSectorInCollisionList(HIE_tdxHandleToSuperObject, HIE_tdxHandleToSuperObject);
+extern char			CAM_fn_cSendSegmentInDynamicWorld(MTH3D_tdstVector *, MTH3D_tdstVector *, HIE_tdxHandleToSuperObject, HIE_tdxHandleToSuperObject);
+extern char			CAM_fn_cSendSegment(CAM_tdstUpdateCamera *, MTH3D_tdstVector *, MTH3D_tdstVector *);
+extern char			CAM_fn_cSendMultiSegment(CAM_tdstUpdateCamera *, MTH3D_tdstVector *, MTH3D_tdstVector *, MTH_tdxReal, MTH_tdxReal, long);
 
-extern void			CAM_fn_vComputeFailureVisibility(struct CAM_tdstUpdateCamera_ *);
+extern char			CAM_fn_cCameraCantGo(CAM_tdstUpdateCamera *, MTH3D_tdstVector *, MTH3D_tdstVector *);
+extern char			CAM_fn_cCameraCantSee(CAM_tdstUpdateCamera *, MTH3D_tdstVector *, MTH3D_tdstVector *);
+extern char			CAM_fn_cIsWantedPosIncorrect(CAM_tdstUpdateCamera *, MTH3D_tdstVector *, char);
 
-extern void			CAM_fn_vTestBadDistance(struct CAM_tdstUpdateCamera_ *);
+extern MTH_tdxReal	CAM_fnx_ComputePosPound(CAM_tdstUpdateCamera *, MTH3D_tdstVector *);
+extern char			CAM_fnc_IsDirectionCorrect(CAM_tdstUpdateCamera *, MTH3D_tdstVector *, MTH_tdxReal, MTH_tdxReal, char);
+extern void			CAM_fn_vFillVectorArray(CAM_tdstUpdateCamera *,  char);
 
-extern void			CAM_fn_vTestBadVisibility(struct CAM_tdstUpdateCamera_	*);
+extern char			CAM_fn_cFindCorrectPosWithDir(CAM_tdstUpdateCamera *, MTH3D_tdstVector *, MTH3D_tdstVector *, char);
+extern char			CAM_fn_cFindNewGoodIdealPos(CAM_tdstUpdateCamera *, MTH3D_tdstVector *, char);
 
-extern void			CAM_fn_vTestOppositeCollision(struct CAM_tdstUpdateCamera_ *);
+extern void			CAM_fn_vForceFailureVisibility(CAM_tdstUpdateCamera *);
+extern void			CAM_fn_vComputeFailureVisibility(CAM_tdstUpdateCamera *);
 
-extern char			CAM_fn_cCanResetConstraintMoveVisFailure(struct CAM_tdstUpdateCamera_ *, struct MTH3D_tdstVector_ *);
+extern void			CAM_fn_vTestBadDistance(CAM_tdstUpdateCamera *);
+extern void			CAM_fn_vTestBadVisibility(CAM_tdstUpdateCamera	*);
+extern void			CAM_fn_vTestOppositeCollision(CAM_tdstUpdateCamera *);
+
+extern void			CAM_fn_vComputeCineinfoWorkForAPosition(CAM_tdstUpdateCamera *, MTH3D_tdstVector *);
+extern void			CAM_fn_vComputeCineinfoCurrentForAPosition(CAM_tdstUpdateCamera *, MTH3D_tdstVector *);
+extern void			CAM_fn_vMakeAsNewIdealPosition(CAM_tdstUpdateCamera *, MTH3D_tdstVector *);
+
+extern char			CAM_fn_cCanResetConstraintMoveVisFailure(CAM_tdstUpdateCamera *, MTH3D_tdstVector *);
+extern void			CAM_fn_vRestoreNormalState(CAM_tdstUpdateCamera *);
+extern void			CAM_fn_vCheckForABetterPos(CAM_tdstUpdateCamera *);
 
 #endif

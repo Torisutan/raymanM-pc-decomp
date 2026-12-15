@@ -496,3 +496,69 @@ void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct)
     else
         _p_stStruct->hCineinfo->cLastCutAngleSens = 0;
 }
+
+/* 0x004EE6B0 */
+void CAM_fn_vComputeRealWantedPos(CAM_tdstUpdateCamera *_p_stStruct)
+{
+    CAM_tdstUpdateCamera    stTempStruct;
+
+    stTempStruct = *_p_stStruct;
+
+    if(_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_VisibilityCopied)
+    {
+        gst_Ideal = *_p_stStruct->hCineinfoVisibility;
+
+        gst_Ideal.xDistMin = _p_stStruct->hCineinfoWork->xDistMin;
+        gst_Ideal.xDistMax = _p_stStruct->hCineinfoWork->xDistMax;
+    }
+    else
+        gst_Ideal = *_p_stStruct->hCineinfoWork;
+
+    gst_Ideal.uwIAFlags |= C_IAFlags_NoShiftUntilPosReached;
+    stTempStruct.hCineinfoWork = &gst_Ideal;
+    CAM_fn_vComputeMovePosWithDynTheta(&stTempStruct);
+    MTH3D_M_vCopyVector(&_p_stStruct->stRealWantedCameraPos, &stTempStruct.stWantedCameraPos);
+}
+
+/* 0x004EF710 */
+char CAM_fn_cConstraintMoveCutTestAngle(CAM_tdstUpdateCamera *_p_stStruct, MTH_tdxReal _xAngle)
+{
+
+	struct tdstInternalStructurCineinfo_	stTemp;
+	CAM_tdstUpdateCamera					stStruct;
+	char									cMode;
+	MTH3D_tdstVector						stTempVector, stTempVector1;
+
+	stTemp = *_p_stStruct->hCineinfoWork;
+	stTemp.xAngleAlpha = _xAngle;
+	CAM_fn_vInitCameraStructure(_p_stStruct->hSuperObjCamera, &stStruct);
+	stStruct.hCineinfoWork = &stTemp;
+
+	CAM_fn_vComputeReferencePoint(&stStruct);
+	CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+
+	if(cJustBetterPos)
+	{
+		MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->hCineinfo->stLastFailedOrigin, &_p_stStruct->stCurrentCameraPos);
+		MTH3D_M_vSubVector(&stTempVector1, &_p_stStruct->hCineinfo->stLastFailedOrigin, &stStruct.stWantedCameraPos);
+		if(MTH_M_bGreater(MTH3D_M_xNormVector(&stTempVector), MTH3D_M_xNormVector(&stTempVector1)))
+			return 0;
+	}
+
+	cMode = 0;
+	if ((_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_NoShift) &&
+		(_p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal))
+	{
+		cMode = C_mode_MUSTGO|C_mode_MUSTSEE;
+
+		if(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoVisibility)
+			cMode &= ~C_mode_MUSTSEE;
+	}
+
+	if (CAM_fn_cIsWantedPosIncorrect(&stStruct, &stStruct.stWantedCameraPos, cMode))
+		return 0;
+
+	MTH3D_M_vCopyVector(&_p_stStruct->stWantedCameraPos, &stStruct.stWantedCameraPos);
+	MTH3D_M_vCopyVector(&_p_stStruct->stCptPos.stMovePos, &stStruct.stCptPos.stMovePos);
+	return 1;
+}

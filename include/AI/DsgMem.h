@@ -109,10 +109,12 @@ struct AI_tdstDsgVar_
 #include "AI/Array.h"
 
 struct AI_tdstMind_;
-struct AI_tdstGetSetParam_;
+struct tdstGetSetParam_;
 
-unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr,unsigned char ucIndex,enum tdeDsgVarTypeId_ eDsgVarTypeId,struct AI_tdstGetSetParam_ *p_stGetSetParam);
+unsigned long fn_ulSizeOfDsgVar(enum tdeDsgVarTypeId_ eDsgVarTypeId, unsigned char ucNbElt);
 
-unsigned char fn_ucGetDsgVar(unsigned char ucId,unsigned char ucIndex,struct AI_tdstMind_ *p_stPerso,struct AI_tdstGetSetParam_ *p_stGetSetParam);
+unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr,unsigned char ucIndex,enum tdeDsgVarTypeId_ eDsgVarTypeId,struct tdstGetSetParam_ *p_stGetSetParam);
+
+unsigned char fn_ucGetDsgVar(unsigned char ucId,unsigned char ucIndex,struct AI_tdstMind_ *p_stPerso,struct tdstGetSetParam_ *p_stGetSetParam);
 
 #endif

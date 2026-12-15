@@ -251,3 +251,17 @@ void __cdecl fn_vComputeScheduleInterrupt(AI_tdstIntelligence *p_stIntelligence)
         fn_vUnuseAllRulesFromSchedule(p_stIntelligence);
     }
 }
+
+/* 0x004EAC90 */
+tdstNodeInterpret *__cdecl fn_p_stEvalKeyWord(
+    HIE_tdstSuperObject  *p_SuperObjPerso,
+    tdstNodeInterpret *p_stTree,
+    AI_tdstGetSetParam   *p_stValue)
+{
+
+    enum tdeKeyWordId_ eKeyWordId = M_eKeyWordIdInterpret(p_stTree++);
+    tdp_fn_p_stKeyWordFunctionPtr p_fn_p_stKeyWordFunctionPtr =
+        fn_p_fn_pGetKeyWordFunctionPtr(eKeyWordId);
+
+    return p_fn_p_stKeyWordFunctionPtr(p_SuperObjPerso, p_stTree, p_stValue);
+}

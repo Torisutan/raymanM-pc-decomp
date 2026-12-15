@@ -24,4 +24,6 @@
 
 #define E_uwAIWarningEngineGoto ((unsigned short)0x4d)
 
+extern unsigned char g_ucAIModuleId  ;
+
 #endif

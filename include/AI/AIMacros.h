@@ -6,6 +6,11 @@
 
 
 
+void fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum,char *szMsg);
+#define M_AIFatalErrorMsg(FatalErrorNum,szMsg) fn_vOnAIErm_M_UpdateLastError(FatalErrorNum,szMsg)
+#define M_AIFatalError(FatalErrorNum) M_AIFatalErrorMsg(FatalErrorNum,NULL)
+
+
 
 
 #if !defined(U64) && !defined(NITRO)

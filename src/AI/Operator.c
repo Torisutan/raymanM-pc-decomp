@@ -21,7 +21,6 @@
 #include "AI/AI_Erm.h"
 #include "AI/StrIntel.h"
 #include "HIE/HieSpObj.h"
-#include "AI/Brain.h"
 
 /* 0x004EC020 */
 tdstNodeInterpret *__cdecl fn_p_stOperatorGetPerso(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, HIE_tdstSuperObject **hSuperObjPersoFound)

@@ -13,7 +13,6 @@
 #include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
 #include "GAM/InitEnum.h"
-#include "AI/Brain.h"
 
 /* 0x00444EF0 */
 void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)

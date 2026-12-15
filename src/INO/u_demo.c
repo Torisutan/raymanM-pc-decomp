@@ -4,7 +4,6 @@
 #include "AI/AI_globals.h"
 #include "AI/AI_Proto.h"
 #include "SPO/HieExt.h"
-#include "AI/Brain.h"
 
 /* 0x004E75C0 */
 void __cdecl fn_vReinitActors(HIE_tdxHandleToSuperObject hSuperObj)

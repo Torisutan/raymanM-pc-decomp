@@ -12,7 +12,6 @@
 #include "SAI/SAI.h"
 #include "MMG/MMG_alloc.h"
 #include "GAM/GAM_types.h"
-#include "AI/Brain.h"
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
 

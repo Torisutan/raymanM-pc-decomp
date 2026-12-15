@@ -301,3 +301,72 @@ char CAM_fn_cSendSegmentInDynamicWorld
 	}
 	return 0;
 }
+
+/* 0x004F0990 */
+char CAM_fn_cFindCorrectPosWithDir
+(
+	CAM_tdstUpdateCamera	*_p_stStruct,
+	MTH3D_tdstVector		*_p_stDir,
+	MTH3D_tdstVector		*_p_stCompute,
+	char					_cMode
+)
+{
+
+	MTH3D_tdstVector	stTestedPos;
+
+	MTH3D_M_vAddVector(&stTestedPos, _p_stDir, &_p_stStruct->stTargetedPersoPos);
+
+	if(CAM_fn_cIsWantedPosIncorrect(_p_stStruct, &stTestedPos, _cMode))
+		return 0;
+
+	else
+	{
+		MTH3D_M_vCopyVector(_p_stCompute, &stTestedPos);
+		return 1;
+	}
+}
+
+/* 0x004F1450 */
+void CAM_fn_vForceFailureVisibility(CAM_tdstUpdateCamera *_p_stStruct)
+{
+
+	MTH3D_tdstVector	stComputeVector, stTempVector;
+	char				cMode;
+
+	cMode = C_mode_MUSTSEE|C_mode_FAILURE;
+	if(CONSTANT_FORCEBESTPOS)
+		cMode |= C_mode_MORE_CORRECT;
+
+	if(!CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector, cMode))
+		return;
+
+	MTH3D_M_vSubVector(&stTempVector, &stComputeVector, &_p_stStruct->stCurrentCameraPos);
+	_p_stStruct->hCineinfo->eState = CAM_e_State_FailureVisibility;
+
+	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, &stComputeVector);
+}
+
+/* 0x004F1B40 */
+void CAM_fn_vMakeAsNewIdealPosition(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stPosition)
+{
+
+	_p_stStruct->hCineinfo->cLastCutAngleSens = 0;
+
+	CAM_fn_vSetCineinfoVisibilityFromCurrent(_p_stStruct->hCineinfo);
+
+	CAM_fn_vComputeCineinfoCurrentForAPosition(_p_stStruct, _p_stPosition);
+
+	_p_stStruct->hCineinfo->eState = CAM_e_State_GoToComputedOptimal;
+
+	_p_stStruct->hCineinfo->ucPerIAFlags |= C_PerIAFlags_NoShift;
+
+	_p_stStruct->hCineinfoWork->xAngleAlpha = _p_stStruct->hCineinfoCurrent->xAngleAlpha;
+	_p_stStruct->hCineinfoWork->xAngleTheta = _p_stStruct->hCineinfoCurrent->xAngleTheta;
+	_p_stStruct->hCineinfoWork->xDistMin = _p_stStruct->hCineinfoCurrent->xDistMin;
+	_p_stStruct->hCineinfoWork->xDistMax = _p_stStruct->hCineinfoCurrent->xDistMax;
+
+	CAM_fn_vComputeMovePos(_p_stStruct);
+
+	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedOrigin, &_p_stStruct->stCurrentCameraPos);
+	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, _p_stPosition);
+}

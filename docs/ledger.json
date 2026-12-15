@@ -2141,6 +2141,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004E8370": {
+  "name": "fn_vConvertParamToColor",
+  "src": "src/AI/AITools.c",
+  "len": 319,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004E8670": {
   "name": "fn_vReinitComport",
   "src": "src/AI/StrIntel.c",
@@ -2166,6 +2173,13 @@
   "name": "CAM_fn_vChangeARealParameter",
   "src": "src/AI/CAM_Proc.c",
   "len": 138,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EAC90": {
+  "name": "fn_p_stEvalKeyWord",
+  "src": "src/AI/Intell.c",
+  "len": 34,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2337,6 +2351,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004ECB00": {
+  "name": "fn_p_fn_pGetProcedureFunctionPtr",
+  "src": "src/AI/ConvProc.c",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004ECB10": {
   "name": "fn_ucIsRuleInActionTable",
   "src": "src/AI/ActTable.c",
@@ -2477,6 +2498,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004EE6B0": {
+  "name": "CAM_fn_vComputeRealWantedPos",
+  "src": "src/AI/CAM_Base.c",
+  "len": 145,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004EE750": {
   "name": "CAM_fn_cDynChangeTheta",
   "src": "src/AI/CAM_Base.c",
@@ -2512,6 +2540,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004EF710": {
+  "name": "CAM_fn_cConstraintMoveCutTestAngle",
+  "src": "src/AI/CAM_Base.c",
+  "len": 472,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004EF8F0": {
   "name": "CAM_fn_xOppositeAngle",
   "src": "src/AI/CAM_Base.c",
@@ -2540,6 +2575,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004F0990": {
+  "name": "CAM_fn_cFindCorrectPosWithDir",
+  "src": "src/AI/CAM_Vis.c",
+  "len": 121,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004F0A10": {
   "name": "CAM_fnx_ComputePosPound",
   "src": "src/AI/CAM_Vis.c",
@@ -2551,6 +2593,13 @@
   "name": "CAM_fnc_IsDirectionCorrect",
   "src": "src/AI/CAM_Vis.c",
   "len": 318,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004F1450": {
+  "name": "CAM_fn_vForceFailureVisibility",
+  "src": "src/AI/CAM_Vis.c",
+  "len": 158,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2575,6 +2624,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004F1B40": {
+  "name": "CAM_fn_vMakeAsNewIdealPosition",
+  "src": "src/AI/CAM_Vis.c",
+  "len": 168,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004F1BF0": {
   "name": "CAM_fn_cCanResetConstraintMoveVisFailure",
   "src": "src/AI/CAM_Vis.c",
@@ -2586,6 +2642,41 @@
   "name": "CAM_fn_vRestoreNormalState",
   "src": "src/AI/CAM_Vis.c",
   "len": 63,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004F1E30": {
+  "name": "fn_ucGetFunctionUltraOperator",
+  "src": "src/AI/ConvFunc.c",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004F1E40": {
+  "name": "fn_p_fn_pGetFunctionFunctionPtr",
+  "src": "src/AI/ConvFunc.c",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004F1E60": {
+  "name": "fn_ucSetFieldValue",
+  "src": "src/AI/Getset.c",
+  "len": 49,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004F1EC0": {
+  "name": "fn_vGetFieldTypeInteger",
+  "src": "src/AI/Getset.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004F1EE0": {
+  "name": "fn_ucGetFieldValue",
+  "src": "src/AI/Getset.c",
+  "len": 80,
   "verdict": "EXACT",
   "diffs": 0
  },

@@ -7,12 +7,12 @@ LINK 6.00.8447, `-O2 -Gy`).
 
 ## Status
 
-**`RaymanM.exe`**: 5800 game functions (1,097,066 bytes; C++ unwind funclets and import thunks excluded). **520 are byte-exact** (5.37% of the code) and 1 more are written but not yet exact.
+**`RaymanM.exe`**: 5800 game functions (1,097,066 bytes; C++ unwind funclets and import thunks excluded). **533 are byte-exact** (5.52% of the code) and 1 more are written but not yet exact.
 
 | Module | Written | Byte-exact | Exact bytes |
 |---|---:|---:|---:|
 | GAM | 183 | 182 | 12,897 |
-| AI | 120 | 120 | 15,491 |
+| AI | 133 | 133 | 17,102 |
 | MEC | 43 | 43 | 8,932 |
 | GLI | 33 | 33 | 2,067 |
 | INT | 21 | 21 | 8,223 |

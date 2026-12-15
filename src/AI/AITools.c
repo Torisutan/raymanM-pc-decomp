@@ -83,3 +83,45 @@ DNM_tdstReport *fn_pstGetDNMReport(HIE_tdxHandleToSuperObject p_SuperObjPerso)
         return NULL;
     return DNM_M_p_stDynamicsGetReport(p_stDynamics);
 }
+
+/* 0x004E8370 */
+void fn_vConvertParamToColor(struct tdstGetSetParam_ *p_stParam,struct GEO_tdstColor_ *p_stColor)
+{
+	MTH_tdxReal lValue, fValue, fFactor = MTH_M_xConstFloatToReal(0.01f);
+
+	lValue = MTH_M_xLongToReal(M_GetSetParam_RedValue(p_stParam));
+	if (MTH_M_bLess(lValue, MTH_C_ZERO))
+		fValue = MTH_C_ZERO;
+	else if (MTH_M_bGreater(lValue, MTH_M_xLongToReal(100)))
+		fValue = MTH_C_ONE;
+	else
+		fValue = MTH_M_xMul(lValue, fFactor);
+	p_stColor->xR = fValue;
+
+	lValue = MTH_M_xLongToReal(M_GetSetParam_GreenValue(p_stParam));
+	if (MTH_M_bLess(lValue, MTH_C_ZERO))
+		fValue = MTH_C_ZERO;
+	else if (MTH_M_bGreater(lValue, MTH_M_xLongToReal(100)))
+		fValue = MTH_C_ONE;
+	else
+		fValue = MTH_M_xMul(lValue, fFactor);
+	p_stColor->xG = fValue;
+
+	lValue = MTH_M_xLongToReal(M_GetSetParam_BlueValue(p_stParam));
+	if (MTH_M_bLess(lValue, MTH_C_ZERO))
+		fValue = MTH_C_ZERO;
+	else if (MTH_M_bGreater(lValue, MTH_M_xLongToReal(100)))
+		fValue = MTH_C_ONE;
+	else
+		fValue = MTH_M_xMul(lValue, fFactor);
+	p_stColor->xB = fValue;
+
+	lValue = MTH_M_xLongToReal(M_GetSetParam_AlphaValue(p_stParam));
+	if (MTH_M_bLess(lValue, MTH_C_ZERO))
+		fValue = MTH_C_ZERO;
+	else if (MTH_M_bGreater(lValue, MTH_M_xLongToReal(100)))
+		fValue = MTH_C_ONE;
+	else
+		fValue = MTH_M_xMul(lValue, fFactor);
+	p_stColor->xA = fValue;
+}

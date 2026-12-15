@@ -25,6 +25,13 @@ void __cdecl WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode
 long __cdecl WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc,
                                              WP_tdhGraphNode hNode,
                                              unsigned long ulCapability, long lValue);
+
+long __cdecl WPARCLST_fn_lGetCapabilities(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
+                                          unsigned long *p_ulCapability);
+long __cdecl WPARCLST_fn_lChangeWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
+                                       long lWeight);
+long __cdecl WPARCLST_fn_lGetWeight(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
+                                    long *p_lWeight);
 WP_tdHandleOfArc __cdecl WPARC_CreateArc(WP_tdhGraphNode hNode, long lWeight,
                                          unsigned long ulCapability);
 void __cdecl WPARCLST_fn_vDestroy(WP_tdHandleOfListOfArc hList);

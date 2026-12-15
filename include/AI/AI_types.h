@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 #include "ACP/ACP_types.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 #include "HIE/HIE_types.h"
 #include "AI/AI_globals.h"
 
@@ -22,15 +22,8 @@ struct AI_tdstAIModel_;
 struct AI_tdstIntelligence_;
 struct AI_tdstDsgMem_;
 
-typedef struct AI_tdstMind_
-{
-    struct AI_tdstAIModel_      *p_stAIModel;
-    struct AI_tdstIntelligence_ *p_stIntelligence;
-    struct AI_tdstIntelligence_ *p_stReflex;
-    struct AI_tdstDsgMem_       *p_stDsgMem;
-    ACP_tdxBool                  bDoingIntel;
-} AI_tdstMind;
-typedef AI_tdstMind             *AI_tdxHandleToMind;
+#include "AI/AI_Handl.h"
+#include "AI/AI_Struc.h"
 
 struct AI_tdstDsgVar_;
 typedef struct AI_tdstDsgVar_    AI_tdstDsgVar;
@@ -60,7 +53,7 @@ typedef struct AI_tdstIntelligence_
     unsigned long     ulNoComportInit;
 } AI_tdstIntelligence;
 
-extern unsigned char g_ucAIModuleId;
+#include "AI/AI_Erm.h"
 
 #include "MMG/CpaMmg.h"
 
@@ -77,72 +70,19 @@ AI_tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
 
 #include "AI/GSParam.h"
 
-#include "AI/EnumAct.h"
-#include "AI/EnumCond.h"
-#include "AI/EnumKey.h"
-#include "AI/EnumFunc.h"
-#include "AI/EnumOper.h"
-#include "AI/EnumProc.h"
-#include "AI/EnumFild.h"
-
-struct IPT_tdstEntryElement_;
-typedef union tduIdInterpret_
-{
-    enum tdeCondId_               eCondId;
-    enum tdeKeyWordId_            eKeyWordId;
-    enum tdeOperatorId_           eOperatorId;
-    enum tdeFuncId_               eFuncId;
-    enum tdeProcedureId_          eProcedureId;
-    enum tdeFieldId_              eFieldId;
-    enum tdeMetaActionId_         eMetaActionId;
-    struct IPT_tdstEntryElement_ *hInputAction;
-} tduIdInterpret;
-
-typedef struct tdstNodeInterpret_
-{
-
-    union
-    {
-        union tduIdInterpret_        uId;
-        AI_tduGetSetParamForNode     uParam;
-    };
-    unsigned short uwNodeToSkip;
-    unsigned char  ucDepth;
-    unsigned char  eType;
-} tdstNodeInterpret;
+#include "AI/StrIntel.h"
 
 tdstNodeInterpret *__cdecl fn_p_stSkipThisArgument(tdstNodeInterpret *p_stTree);
 
 char *__cdecl fn_szGetStringFromTextOrStringParam(AI_tdstGetSetParam *p_stValue);
 
-#define AI_M_GetTypeInterpret(p_Tree)      ((p_Tree)->eType)
+#include "AI/TypePtr.h"
 
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stEvalTypePtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *, AI_tdstGetSetParam *);
+#include "AI/ConvKey.h"
+#include "AI/ConvCond.h"
 
-typedef struct AI_tdstTypeTable_
-{
-    AI_tdp_fn_p_stEvalTypePtr p_fn_p_stEvalTypePtr;
-} AI_tdstTypeTable;
-
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stKeyWordFunctionPtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *, AI_tdstGetSetParam *);
-
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stConditionFunctionPtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *, long *);
-
-AI_tdp_fn_p_stKeyWordFunctionPtr   __cdecl fn_p_fn_pGetKeyWordFunctionPtr(enum tdeKeyWordId_ eKeyWordId);
-
-unsigned char __cdecl fn_ucGetConditionUltraOperator(enum tdeCondId_ eCondId);
-AI_tdp_fn_p_stConditionFunctionPtr __cdecl fn_p_fn_pGetConditionFunctionPtr(enum tdeCondId_ eCondId);
-
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stFunctionFunctionPtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *, AI_tdstGetSetParam *);
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stOperatorFunctionPtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *, AI_tdstGetSetParam *);
-
-AI_tdp_fn_p_stFunctionFunctionPtr  __cdecl fn_p_fn_pGetFunctionFunctionPtr(enum tdeFuncId_ eFuncId);
-AI_tdp_fn_p_stOperatorFunctionPtr  __cdecl fn_p_fn_pGetOperatorFunctionPtr(enum tdeOperatorId_ eOperatorId);
+#include "AI/ConvFunc.h"
+#include "AI/ConvOper.h"
 
 tdstNodeInterpret *__cdecl fn_p_stEvalKeyWord(
     HIE_tdstSuperObject *p_SuperObjPerso,
@@ -240,8 +180,6 @@ tdstNodeInterpret *__cdecl fn_p_stEvalConstantVector(
 tdstNodeInterpret *__cdecl fn_p_stEvalField(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 
-#define AI_M_ucVarIdInterpret(p_Tree)  ((p_Tree)->uParam.lValue)
-
 tdstNodeInterpret *__cdecl fn_p_stEvalDsgVarRef(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 
@@ -263,145 +201,8 @@ tdstNodeInterpret *__cdecl fn_p_stEvalMetaAction(
 tdstNodeInterpret *__cdecl fn_p_stEvalMacro(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 
-tdstNodeInterpret *__cdecl fn_p_stBooleanCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stComparisonCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stButtonCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stTimeCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stValidityCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_st_HandledCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_st_ActivationCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stZDMCollideWithObstacle(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stReportOnZDMSurfaceCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stReportOnSurfaceCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stZDDCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stZDECondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stIsPersoActive(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stCheckAnimEnd(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stListCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stLightCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stSectorCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stAlw_IsMine(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stHierarchySon(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stNullVector(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stMechanicOption(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stCheckCapabilities(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stCustomBitsCond(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stCollisionWP(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stReportThisPerso(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_st_UserEvent_IsSet(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stMagnetActivated(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-
-tdstNodeInterpret *__cdecl fn_p_stIsCollisionFlag(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-
-tdstNodeInterpret *__cdecl AI_fn_p_stIsOfFamilyOrModel(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-
-tdstNodeInterpret *__cdecl AI_fn_p_stIsJoypadConnected(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl AI_fn_p_stIsKeyJustPressed(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl AI_fn_p_stIsButtonPadJustPressed(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl AI_fn_p_stIsInDemoMode(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stIsInStereoMode(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl fn_p_stIsMusicPlaying(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-tdstNodeInterpret *__cdecl AI_fn_p_stIsSharpnessMax(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-
-tdstNodeInterpret *__cdecl AI_fn_p_stCameraCondition(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-
-tdstNodeInterpret *__cdecl fn_p_stNoActionKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stMeKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stMainActorKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stNoSuperObjectKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stNobodyKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stNowhereKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stEmptyTextKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stCapsNullKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stNoGraphKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(
     tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit);
-tdstNodeInterpret *__cdecl fn_p_stThenKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stElseKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stIfDebug(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stIfNotU64(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stIfKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-tdstNodeInterpret *__cdecl fn_p_stEngineGotoKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-
-tdstNodeInterpret *__cdecl fn_p_stVectorDotOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-
-tdstNodeInterpret *__cdecl fn_p_stVectorOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-
-tdstNodeInterpret *__cdecl fn_p_stScalarOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-
-tdstNodeInterpret *__cdecl fn_p_stDotOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue);
-
-tdstNodeInterpret *__cdecl fn_p_stUltraOperator(
-    HIE_tdstSuperObject *hCurrentSuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-
-tdstNodeInterpret *__cdecl fn_p_stModelCastOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-
-tdstNodeInterpret *__cdecl fn_p_stArrayOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
-
-tdstNodeInterpret *__cdecl fn_p_stAffectOperator(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
 
 tdstNodeInterpret *__cdecl fn_p_stGetPersoAbsolutePosition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, AI_tdstGetSetParam *p_stValue);
@@ -1219,23 +1020,7 @@ tdstNodeInterpret *__cdecl fn_p_stIntelligenceEvalTreeEngine(
 unsigned char __cdecl fn_ucGetActionReturn(AI_tdstGetSetParam *p_stValue, tdstNodeInterpret *p_stTree, unsigned char ucDepth);
 unsigned char __cdecl fn_ucIsThereAnotherCommand(tdstNodeInterpret *p_stTree, unsigned char ucDepth);
 
-typedef tdstNodeInterpret *(__cdecl *AI_tdp_fn_p_stProcedureFunctionPtr)(
-    HIE_tdstSuperObject *, tdstNodeInterpret *);
-
-AI_tdp_fn_p_stProcedureFunctionPtr __cdecl fn_p_fn_pGetProcedureFunctionPtr(enum tdeProcedureId_ eProcedureId);
-
-typedef struct AI_tdstProcedureEntry_
-{
-    AI_tdp_fn_p_stProcedureFunctionPtr p_fn_p_stProcedureFunction;
-    unsigned char                       bUltraProcedureFlag;
-    unsigned char                       _a_ucPad[3];
-} AI_tdstProcedureEntry;
-
-typedef struct AI_tdstFunctionEntry_
-{
-    AI_tdp_fn_p_stFunctionFunctionPtr p_fn_p_stFunctionFunction;
-    unsigned char                     bUltraFunctionFlag;
-} AI_tdstFunctionEntry;
+#include "AI/ConvProc.h"
 
 extern HIE_tdstSuperObject *g_hCurrentSuperObjPerso;
 
@@ -1244,43 +1029,20 @@ void __cdecl fn_vGetUltraOperatorPerso(
     HIE_tdstSuperObject *hCurrentSuperObjPerso,
     HIE_tdstSuperObject **hNewSuperObjPerso);
 
-unsigned char __cdecl fn_ucGetProcedureUltraOperator(enum tdeProcedureId_ eProcId);
-
 unsigned char __cdecl fn_ucChangeComportIntell(
     AI_tdstIntelligence *p_stIntelligence,
     AI_tdstComport      *p_stComport);
 
-typedef struct tdstBrain_
-{
-    AI_tdstMind *p_stMind;
-    void        *hLastCollidedGoThroughMaterial;
-    ACP_tdxBool  bWarnMechanicsFlag;
-} AI_tdstBrain;
-
-typedef AI_tdstBrain *MS_tdxHandleToBrain;
-
-#define AI_M_pstGetMindOfBrain(h_Brain) ((h_Brain)->p_stMind)
-
-#define AI_M_stGetMindOfSuperObj(hSupObj) ((AI_tdstMind *)fn_p_stBrainGetMind(M_GetMSHandle((hSupObj), Brain)))
+#include "GAM/Actions/Brain.h"
 
 ACP_tdxBool __cdecl fn_bIntelligenceEngine(HIE_tdstSuperObject *p_SuperObjPerso,
                                            AI_tdstIntelligence *p_stIntelligence);
-
-unsigned char __cdecl fn_ucGetFunctionUltraOperator(enum tdeFuncId_ eFuncId);
 
 struct tdstNodeInterpret_ *__cdecl fn_p_stOperatorGetPerso(
     HIE_tdstSuperObject *p_SuperObjPerso, struct tdstNodeInterpret_ *p_stTree,
     HIE_tdstSuperObject **hSuperObjPersoFound);
 void __cdecl fn_vSetUltraOperatorPerso(HIE_tdstSuperObject *hCurrentSuperObjPerso,
                                        HIE_tdstSuperObject *hNewCurrentSuperObjPerso);
-
-struct tdstEngineObject_;
-void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject);
-void __cdecl fn_vBrainCopyClone(
-    struct tdstEngineObject_ *p_stObjectDest,
-    struct tdstEngineObject_ *p_stObjectSrc);
-
-extern HIE_tdstSuperObject *SECT_hFatherSector;
 
 extern unsigned long AI_g_ulSpoMask;
 extern unsigned long AI_g_ulOverRideRayTraceSpoMask;
@@ -1317,47 +1079,11 @@ void __cdecl fn_vComputeCollideResult(HIE_tdstSuperObject *hSender);
 #define AI_eFunc_GetFormattedTextInfo 0xDB
 #define AI_eFunc_GetInputEntryName    0xDC
 
-#define M_EvalOneParameter(p_SuperObjPerso,p_stTreeOut,p_stTreeIn,p_stParam) \
-    (p_stTreeOut) = fn_p_stEvalTree( (p_SuperObjPerso), (p_stTreeIn), (p_stParam) );
-#define M_EvalNextParameter(p_stValue) \
-    M_EvalOneParameter(p_SuperObjPerso,p_stTree,p_stTree,(p_stValue))
-
-#define M_EvalNextTwoParameter() \
-    M_EvalNextParameter(&stParam1); \
-    M_EvalNextParameter(&stParam2);
+#include "AI/Intell.h"
 
 #define E_uwAIFatalNotValidFunction ((unsigned short)0x27)
 
-#define M_RealToIntSnd(r) ((r)>>16)
-#define M_GetTypeInterpret(p_Tree)              AI_M_GetTypeInterpret(p_Tree)
-#define M_ucVarIdInterpret(p_Tree)              AI_M_uVarIdInterpret(p_Tree)
-void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg);
-#define M_AIFatalErrorMsg(FatalErrorNum,szMsg) fn_vOnAIErm_M_UpdateLastError(FatalErrorNum,szMsg)
-#define M_AIFatalError(FatalErrorNum) M_AIFatalErrorMsg(FatalErrorNum,NULL)
-#define M_vEvalNextVarId(p_stResultMind, ucResultVarId) \
-{ \
-  HIE_tdstSuperObject *p_stResultOwnerPerso; \
-  if ( M_GetTypeInterpret(p_stTree) == E_ti_Operator )   \
-  { \
-      \
-    p_stTree ++; \
-      \
-    p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso,p_stTree,&p_stResultOwnerPerso); \
-  } \
-  else \
-      \
-    p_stResultOwnerPerso = p_SuperObjPerso; \
-\
-    \
-  p_stResultMind = AI_M_stGetMindOfSuperObj(p_stResultOwnerPerso); \
-    \
-  ucResultVarId = M_ucVarIdInterpret(p_stTree); \
-  p_stTree ++; \
-}
-
-#define M_pstGetMindOfBrain(h_Brain)            fn_p_stBrainGetMind(h_Brain)
-
-#define AI_M_uVarIdInterpret(p_Tree)      ((p_Tree)->uParam.lValue)
+#include "AI/AIMacros.h"
 
 long  __cdecl GAM_PC_fn_lGetSaveSlotId(long lSlotId);
 char *__cdecl GAM_PC_fn_p_szGetSaveSlotNameScore(long lSlotId);

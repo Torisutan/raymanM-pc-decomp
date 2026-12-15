@@ -71,6 +71,8 @@ void fn_vInitDesignerVariablesWithComputedDatas(AI_tdxHandleToMind p_stMind);
 void fn_vReinitAIComport(AI_tdxHandleToMind p_stMind);
 void ReinitDesignerVariables(AI_tdxHandleToMind p_stMind);
 
+void __cdecl AI_PC_fn_vReinitAIInDynamicWorlds(void);
+
 #define AI_C_ActionMalloc  0
 #define AI_C_ActionRealloc 1
 #define AI_C_ActionFree    2
