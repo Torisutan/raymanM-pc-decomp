@@ -53,7 +53,8 @@ typedef struct tdst3dData_
     POS_tdstCompletePosition stGLIObjectMatrix ;
 #endif
 
-    unsigned short              uwCurrentFrame;
+    MTH_tdxReal                 xCurrentFrame;
+
     unsigned char               ucRepeatAnimation;
     unsigned char               ucNextEvent;
     unsigned char               *d_ucEventActivation;

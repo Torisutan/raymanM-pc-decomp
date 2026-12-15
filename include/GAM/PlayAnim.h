@@ -26,9 +26,9 @@ static __inline void fn_v3dDataSetStateInLastFrame(MS_tdxHandleTo3dData h_3dData
 static __inline void fn_v3dDataSetFirstStateOfAction(MS_tdxHandleTo3dData h_3dData, tdxHandleToState h_FirstStateOfAction)
     { h_3dData->h_FirstStateOfAction = h_FirstStateOfAction; }
 static __inline unsigned short fn_uw3dDataGetCurrentFrame(MS_tdxHandleTo3dData h_3dData)
-    { return h_3dData->uwCurrentFrame; }
+    { return (unsigned short)h_3dData->xCurrentFrame; }
 static __inline void fn_v3dDataSetCurrentFrame(MS_tdxHandleTo3dData h_3dData, unsigned short uwCurrentFrame)
-    { h_3dData->uwCurrentFrame = uwCurrentFrame; }
+    { h_3dData->xCurrentFrame = (MTH_tdxReal)uwCurrentFrame; }
 static __inline unsigned short fn_uw3dDataGetForcedFrame(MS_tdxHandleTo3dData h_3dData)
     { return h_3dData->uwForcedFrame; }
 static __inline void fn_v3dDataSetForcedFrame(MS_tdxHandleTo3dData h_3dData, unsigned short uwForcedFrame)

@@ -8,11 +8,19 @@
 #define POS_C_ulRotationMatrixFlag    3
 #define POS_C_ulCompleteMatrixFlag    4
 
+typedef struct POS_stMatrixColumn
+{
+    MTH3D_tdstVector    stVector;
+    MTH_tdxReal         xW;
+} POS_tdstMatrixColumn;
+
 typedef struct POS_tdstCompletePosition_ {
-    unsigned long ulType;
-    MTH3D_tdstVector stTranslationVector;
-    MTH3D_tdstMatrix stRotationMatrix;
-    MTH3D_tdstMatrix stTransformMatrix;
+    unsigned long        ulType;
+    POS_tdstMatrixColumn stCol_0;
+    POS_tdstMatrixColumn stCol_1;
+    POS_tdstMatrixColumn stCol_2;
+    POS_tdstMatrixColumn stTranslationVectorPriv;
+    POS_tdstMatrixColumn stScaleVectorPriv;
 } POS_tdstCompletePosition;
 
 typedef POS_tdstCompletePosition *POS_tdxHandleToPosition;
@@ -67,37 +75,27 @@ void POS_fn_vRotatePositionAroundAxisNoTranslation(POS_tdxHandleToPosition _hPos
 
 static inline MTH3D_tdstVector *POS_fn_p_stGetTranslationVector(POS_tdxHandleToPosition _hMatrix)
 {
-    return &_hMatrix->stTranslationVector;
+    return &_hMatrix->stTranslationVectorPriv.stVector;
 }
 
 static inline MTH3D_tdstVector *POS_fn_vGetTranslationVectorReadOnly(POS_tdxHandleToPosition _hMatrix)
 {
-    return &_hMatrix->stTranslationVector;
-}
-
-static inline MTH3D_tdstMatrix *POS_fn_vGetRotationMatrixReadOnly(POS_tdxHandleToPosition _hMatrix)
-{
-    return &_hMatrix->stRotationMatrix;
-}
-
-static inline MTH3D_tdstMatrix *POS_fn_vGetTransformMatrixReadOnly(POS_tdxHandleToPosition _hMatrix)
-{
-    return &_hMatrix->stTransformMatrix;
+    return &_hMatrix->stTranslationVectorPriv.stVector;
 }
 
 static inline void POS_fn_vGetTransformMatrixCol0(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_Vec)
 {
-    MTH3D_M_vGetColumn0InMatrix(_p_Vec, &_hMatrix->stTransformMatrix);
+    MTH3D_M_vCopyVector(_p_Vec, &_hMatrix->stCol_0.stVector);
 }
 
 static inline void POS_fn_vGetTransformMatrixCol1(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_Vec)
 {
-    MTH3D_M_vGetColumn1InMatrix(_p_Vec, &_hMatrix->stTransformMatrix);
+    MTH3D_M_vCopyVector(_p_Vec, &_hMatrix->stCol_1.stVector);
 }
 
 static inline void POS_fn_vGetTransformMatrixCol2(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_Vec)
 {
-    MTH3D_M_vGetColumn2InMatrix(_p_Vec, &_hMatrix->stTransformMatrix);
+    MTH3D_M_vCopyVector(_p_Vec, &_hMatrix->stCol_2.stVector);
 }
 
 #define POS_fn_ulIsIdentityMatrix(_hMatrix) ((_hMatrix)->ulType == POS_C_ulIdentityMatrixFlag)
