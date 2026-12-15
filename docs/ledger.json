@@ -363,6 +363,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0040AF00": {
+  "name": "HIE_fn_vComputeNewRelativeMatrix",
+  "src": "src/HIE/HieSpObj.c",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0040AF40": {
   "name": "HIE_fn_vChangeFather",
   "src": "src/HIE/HieSpObj.c",
@@ -1084,6 +1091,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00442050": {
+  "name": "fn_vMakeCharacterMechanicallyReact",
+  "src": "src/GAM/ia_dnm.c",
+  "len": 201,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00442940": {
   "name": "CAM_fn_vLoadCameraConstants",
   "src": "src/GAM/Actions/cineinfo.c",
@@ -1193,6 +1207,13 @@
   "name": "fn_vGetPersoSightAxisSystem",
   "src": "src/GAM/Actions/cineinfo.c",
   "len": 88,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004433B0": {
+  "name": "fn_vInitAveragePositionDatasIfNecessary",
+  "src": "src/GAM/Actions/cineinfo.c",
+  "len": 114,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1728,6 +1749,27 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004DA320": {
+  "name": "CAM_fn_bPersoIsTurning",
+  "src": "src/AI/CAM_Tool.c",
+  "len": 95,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004DA380": {
+  "name": "CAM_fn_bPersoOnFace",
+  "src": "src/AI/CAM_Tool.c",
+  "len": 79,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004DA3D0": {
+  "name": "CAM_fn_hGetFather",
+  "src": "src/AI/CAM_Tool.c",
+  "len": 50,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004DA410": {
   "name": "CAM_fn_vComputeProjection",
   "src": "src/AI/CAM_Tool.c",
@@ -1781,6 +1823,13 @@
   "name": "CAM_fn_vGetPersoSightAxis",
   "src": "src/AI/CAM_Tool.c",
   "len": 176,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004DB350": {
+  "name": "CAM_fn_vSendParametersToParsing",
+  "src": "src/AI/CAM_Tool.c",
+  "len": 666,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1844,6 +1893,13 @@
   "name": "fn_szGetStringFromTextOrStringParam",
   "src": "src/AI/AITools.c",
   "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004E8220": {
+  "name": "fn_pstGetDNMReport",
+  "src": "src/AI/AITools.c",
+  "len": 36,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2526,6 +2582,27 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00529A30": {
+  "name": "MEC_vImposeTranslation",
+  "src": "src/MEC/MECBase.c",
+  "len": 119,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00529C10": {
+  "name": "MEC_fn_vImposeActorMatrix",
+  "src": "src/MEC/MECBase.c",
+  "len": 123,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00529FD0": {
+  "name": "DNM_fn_vSetHangingLimit",
+  "src": "src/MEC/MECBase.c",
+  "len": 42,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0052A1A0": {
   "name": "CAM_fn_xComputeHorizontalAngle",
   "src": "src/MEC/DNMCame.c",
@@ -2582,10 +2659,45 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0052CBB0": {
+  "name": "DNM_fn_vDynamicsInitDefault",
+  "src": "src/MEC/DNMDynam.c",
+  "len": 169,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0052CEE0": {
   "name": "DNM_fn_vChangeIdCard",
   "src": "src/MEC/DNMDynam.c",
   "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0052CF10": {
+  "name": "DNM_fn_vDynamicsCopyClone",
+  "src": "src/MEC/DNMDynam.c",
+  "len": 100,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0052CF80": {
+  "name": "MEC_fn_vUpdatePlatform",
+  "src": "src/MEC/MECPfm.c",
+  "len": 99,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0052CFF0": {
+  "name": "MEC_fn_vBasePlatformManagement",
+  "src": "src/MEC/MECPfm.c",
+  "len": 248,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0052D0F0": {
+  "name": "MEC_fn_vSetPlatformLink",
+  "src": "src/MEC/MECPfm.c",
+  "len": 161,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2666,6 +2778,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0052E4D0": {
+  "name": "MEC_fn_vInitMatrix",
+  "src": "src/MEC/MECTools.c",
+  "len": 69,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0052E660": {
   "name": "MEC_fn_vAdjustScaleVector",
   "src": "src/MEC/MECTools.c",
@@ -2687,6 +2806,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0052EFD0": {
+  "name": "MEC_fn_vDeleteHangingObstacle",
+  "src": "src/MEC/MECTools.c",
+  "len": 348,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0052F130": {
   "name": "MEC_fn_vDeleteNullTranslationObstacle",
   "src": "src/MEC/MECTools.c",
@@ -2701,10 +2827,52 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0052F270": {
+  "name": "MEC_fn_vComputeInertiaTranslation",
+  "src": "src/MEC/MECTools.c",
+  "len": 159,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0052F310": {
   "name": "MEC_fn_bMainActor",
   "src": "src/MEC/MECTools.c",
   "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0052F330": {
+  "name": "MEC_fn_bNoMove",
+  "src": "src/MEC/MECTools.c",
+  "len": 170,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00537420": {
+  "name": "MEC_fn_vAddStream",
+  "src": "src/MEC/MECOpt.c",
+  "len": 95,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005374A0": {
+  "name": "MEC_fn_vAdditionnalTranslation",
+  "src": "src/MEC/MECOpt.c",
+  "len": 63,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00538170": {
+  "name": "MEC_fn_vReportCollideActor",
+  "src": "src/MEC/MECCol.c",
+  "len": 152,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005385B0": {
+  "name": "MEC_fn_vFillCollisionReport",
+  "src": "src/MEC/MECCol.c",
+  "len": 255,
   "verdict": "EXACT",
   "diffs": 0
  },

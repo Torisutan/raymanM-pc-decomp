@@ -9,7 +9,7 @@ struct GLI_tdstAligned3DVector_;
 struct GLI_tdst2DUVValues_;
 struct GLD_tdstViewportAttributes_;
 struct GEO_tdstColor;
-struct POS_tdstCompletePosition_;
+struct MAT_tdstTransformation_;
 
 extern void *GLI_g_hConcatTexturesFile;
 
@@ -23,7 +23,7 @@ extern struct GLI_tdstTexture_ *GLI_gs_aDEFTableOfTextureAlreadyRead[1024];
 
 extern unsigned long GLI_gs_aDEFTableOfTextureMemoryChannels[1024];
 
-extern struct POS_tdstCompletePosition_ *GLI_g_p_stCurrentMatrix;
+extern struct MAT_tdstTransformation_ *GLI_g_p_stCurrentMatrix;
 
 extern struct GLI_tdstInternalGlobalValuesFor3dEngine_ *GLI_BIG_GLOBALS;
 

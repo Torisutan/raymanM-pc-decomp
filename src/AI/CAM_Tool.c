@@ -274,3 +274,184 @@ void CAM_fn_vComputeAnglesBetweenTwoVectors(
 
 	CAM_fn_vCheckValidityOfComputedAngles(_hIntCineInfo, _p_xHorizontalAngle, _p_xVerticalAngle);
 }
+
+/* 0x004DA320 */
+ACP_tdxBool CAM_fn_bPersoIsTurning(HIE_tdstSuperObject *_h_SuperObjPerso, MTH_tdxReal *_p_xAngularSpeed)
+{
+
+	MS_tdxHandleToDynam		h_Dynam;
+	DNM_tdstDynamics		*p_stDynamics;
+	DNM_tdstReport			*p_stReport;
+
+	MTH_tdxReal				xAngle;
+
+	if(_p_xAngularSpeed)
+		*_p_xAngularSpeed = MTH_C_ZERO;
+
+    h_Dynam = M_GetMSHandle(_h_SuperObjPerso, Dynam);
+	if(h_Dynam == NULL)
+		return FALSE;
+	p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+    if(p_stDynamics == NULL)
+		return FALSE;
+	p_stReport = DNM_M_p_stDynamicsGetReport(p_stDynamics);
+	if(p_stReport == NULL)
+		return FALSE;
+
+	xAngle = MTH_M_xRotationGetAngle(MTH_M_p_stMoveGetAngular(DNM_M_p_stReportGetAbsoluteCurrSpeed(p_stReport)));
+
+	if(MTH_M_bGreater(xAngle, CAM_C_xMinAngularSpeedTgtPerso))
+	{
+		if(_p_xAngularSpeed)
+			*_p_xAngularSpeed = xAngle;
+		return TRUE;
+	}
+
+	return FALSE;
+}
+
+/* 0x004DA380 */
+ACP_tdxBool CAM_fn_bPersoOnFace(HIE_tdstSuperObject *_h_SuperObjPerso, MTH3D_tdstVector *_p_stNormal)
+{
+
+	MS_tdxHandleToDynam		h_Dynam;
+	DNM_tdstDynamics		*p_stDynamics;
+	DNM_tdstReport			*p_stReport;
+
+    h_Dynam = M_GetMSHandle(_h_SuperObjPerso, Dynam);
+	if(h_Dynam == NULL)
+		return FALSE;
+	p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+    if(p_stDynamics == NULL)
+		return FALSE;
+	p_stReport = DNM_M_p_stDynamicsGetReport(p_stDynamics);
+	if(p_stReport == NULL)
+		return FALSE;
+
+	if(!(p_stReport->m_ulCurrSurfaceState & C_WOT_ulGround))
+		return FALSE;
+
+	MTH3D_M_vCopyVector(_p_stNormal, &p_stReport->m_stGround.m_stNorm);
+	return TRUE;
+}
+
+/* 0x004DA3D0 */
+HIE_tdstSuperObject *CAM_fn_hGetFather(HIE_tdstSuperObject *_h_SuperObjPerso)
+{
+	MS_tdxHandleToDynam			h_Dynam;
+	DNM_tdstDynamics			*p_stDynamics;
+
+	if(_h_SuperObjPerso == NULL)
+		return NULL;
+	h_Dynam = M_GetMSHandle(_h_SuperObjPerso, Dynam);
+	if(h_Dynam == NULL)
+		return NULL;
+	p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+	if(p_stDynamics == NULL)
+		return NULL;
+
+	if (!DNM_M_bDynamicsIsComplexSize(p_stDynamics))
+		return NULL;
+
+	return DNM_M_hDynamicsGetPlatformSO(p_stDynamics);
+}
+
+/* 0x004DB350 */
+void CAM_fn_vSendParametersToParsing(CAM_tdstUpdateCamera *_p_stStruct)
+{
+
+	tdstMACDPID				*p_stMACDPID;
+	DNM_tdstDynamics		*p_stDynamics;
+	MS_tdxHandleToDynam		h_Dynam;
+
+	if((h_Dynam = M_GetMSHandle(_p_stStruct->hSuperObjCamera, Dynam)) == NULL )
+	  return;
+	if((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+	  return;
+	p_stMACDPID = DNM_M_p_stDynamicsGetExternalDatas(p_stDynamics);
+
+	M_xMACDPIDGetCutAngleFactorPos(p_stMACDPID) = CAM_C_xCutAngleFactorPos;
+	M_xMACDPIDGetCutAngleFactorTgt(p_stMACDPID) = CAM_C_xCutAngleFactorTgt;
+
+	M_xMACDPIDSetTheta(p_stMACDPID, _p_stStruct->hCineinfoWork->xAngleTheta);
+
+	MTH3D_M_vCopyVector(M_p_stMACDPIDGetTarget(p_stMACDPID), &_p_stStruct->stCptPos.stTarget);
+	MTH3D_M_vCopyVector(M_p_stMACDPIDGetMovePos(p_stMACDPID), &_p_stStruct->stCptPos.stMovePos);
+
+	M_xMACDPIDGetLinearSpeed(p_stMACDPID) = _p_stStruct->stCptPos.xLinearSpeed;
+	if(MTH_M_bEqual(_p_stStruct->hCineinfoWork->xLinearIncreaseSpeed, MTH_C_ZERO))
+		_p_stStruct->hCineinfoWork->xLinearIncreaseSpeed = MTH_M_xConstFloatToReal(0.001f);
+	M_xMACDPIDGetLinearIncreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xLinearIncreaseSpeed;
+	M_xMACDPIDGetLinearDecreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xLinearDecreaseSpeed;
+
+	M_xMACDPIDGetAngularSpeed(p_stMACDPID) = _p_stStruct->stCptPos.xAngularSpeed;
+	if(MTH_M_bEqual(_p_stStruct->hCineinfoWork->xAngularIncreaseSpeed, MTH_C_ZERO))
+
+		_p_stStruct->hCineinfoWork->xLinearIncreaseSpeed = MTH_M_xConstFloatToReal(0.001f);
+	M_xMACDPIDGetAngularIncreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xAngularIncreaseSpeed;
+	M_xMACDPIDGetAngularDecreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xAngularDecreaseSpeed;
+
+	M_xMACDPIDGetTargetSpeed(p_stMACDPID) = _p_stStruct->stCptPos.xTargetSpeed;
+
+	if(MTH_M_bEqual(_p_stStruct->hCineinfoWork->xAngularIncreaseSpeed, MTH_C_ZERO))
+		_p_stStruct->hCineinfoWork->xTargetIncreaseSpeed = MTH_M_xConstFloatToReal(0.001f);
+	M_xMACDPIDGetTargetIncreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xTargetIncreaseSpeed;
+	M_xMACDPIDGetTargetDecreaseSpeed(p_stMACDPID) = _p_stStruct->hCineinfoWork->xTargetDecreaseSpeed;
+
+	MTH3D_M_vCopyVector(M_p_stMACDPIDGetPosReferencePoint(p_stMACDPID), &_p_stStruct->stTargetedPersoPos);
+
+	MTH3D_M_vCopyVector(M_p_stMACDPIDGetRefAxisZ(p_stMACDPID), &_p_stStruct->stCptPos.stRefAxisZ);
+
+	if(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent)
+	{
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoLinearParsing;
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoAngularParsing;
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoTargetParsing;
+	}
+
+	if(_p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)
+	{
+		MTH3D_M_vNullVector(M_p_stMACDPIDGetPosReferencePoint(p_stMACDPID));
+	}
+
+	if(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed)
+	{
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoAngularParsing;
+		MTH3D_M_vNullVector(M_p_stMACDPIDGetPosReferencePoint(p_stMACDPID));
+	}
+
+	if(_p_stStruct->hCineinfoWork->uwDNMFlags & DNM_CAM_C_FixedOrientation)
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoTargetParsing;
+
+	if(_p_stStruct->hCineinfoWork->uwDNMFlags & DNM_CAM_C_NoLinearParsing)
+	{
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoLinearInertia;
+		M_xMACDPIDGetCutAngleFactorPos(p_stMACDPID) = MTH_C_ONE;
+	}
+
+	if(_p_stStruct->hCineinfoWork->uwDNMFlags & DNM_CAM_C_NoAngularParsing)
+	{
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoAngularInertia;
+		M_xMACDPIDGetCutAngleFactorPos(p_stMACDPID) = MTH_C_ONE;
+	}
+
+	if(_p_stStruct->hCineinfoWork->uwDNMFlags & DNM_CAM_C_NoTargetParsing)
+	{
+		_p_stStruct->hCineinfoWork->uwDNMFlags |= DNM_CAM_C_NoTargetInertia;
+		M_xMACDPIDGetCutAngleFactorTgt(p_stMACDPID) = MTH_C_ONE;
+	}
+
+	M_uwMACDPIDGetFlags(p_stMACDPID) = _p_stStruct->hCineinfoWork->uwDNMFlags;
+
+	if((_p_stStruct->hCineinfoWork->hSuperObjectTargeted) && (_p_stStruct->hCineinfoWork->uwDNMFlags & DNM_CAM_C_NoObstacle))
+	{
+
+		fn_vSectInfoSetCurrentSector(M_GetMSHandle(_p_stStruct->hSuperObjCamera,SectInfo), fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_p_stStruct->hCineinfoWork->hSuperObjectTargeted,SectInfo)));
+
+	}
+
+	if(!(_p_stStruct->cTgtPersoIsMovingAbsolute))
+	{
+		M_xMACDPIDGetCutAngleFactorPos(p_stMACDPID) = M_xMACDPIDGetCutAngleFactorTgt(p_stMACDPID) = MTH_C_ONE;
+	}
+}

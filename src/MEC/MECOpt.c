@@ -1,0 +1,44 @@
+#include "ACP/ACP_types.h"
+#include "DNM/DNM_types.h"
+#include "POS/POS_types.h"
+#include <math.h>
+#include "MTH/MTH_flt.h"
+#include "MTH/MTH3D.h"
+#include "GAM/GAM_types.h"
+#include "MEC/MECTools.h"
+#include "MEC/MECOpt.h"
+
+/* 0x00537420 */
+void __cdecl MEC_fn_vAddStream (
+	DNM_tdstDynamics *p_stDynamic,
+	MTH_tdxReal xDT,
+	ACP_tdxBool bSlide
+)
+{
+	POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
+	MTH3D_tdstVector *p_stCurrentPosition;
+	MTH3D_tdstVector stTranslation;
+
+	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+	hPreviousMatrix = DNM_M_p_stDynamicsGetPreviousMatrix (p_stDynamic);
+
+	MEC_fn_vComputeStream ( &stTranslation, p_stDynamic, xDT, bSlide);
+
+	p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
+	MTH3D_M_vAddVector ( p_stCurrentPosition, p_stCurrentPosition, &stTranslation );
+	(void)hPreviousMatrix;
+}
+
+/* 0x005374A0 */
+void __cdecl MEC_fn_vAdditionnalTranslation ( DNM_tdstDynamics *p_stDynamic )
+{
+	POS_tdxHandleToPosition hCurrentMatrix;
+	MTH3D_tdstVector *p_stTranslation;
+	MTH3D_tdstVector* p_stAdditionnalTranslation;
+
+	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+	p_stAdditionnalTranslation = DNM_M_pDynamicsGetAddTranslation (p_stDynamic);
+
+	p_stTranslation = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
+	MTH3D_M_vAddVector ( p_stTranslation, p_stTranslation, p_stAdditionnalTranslation);
+}

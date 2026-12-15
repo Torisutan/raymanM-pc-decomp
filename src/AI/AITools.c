@@ -70,3 +70,16 @@ unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(AI_tdstGetSetParam *p_s
     }
     return ucIsThereFloat;
 }
+
+/* 0x004E8220 */
+DNM_tdstReport *fn_pstGetDNMReport(HIE_tdxHandleToSuperObject p_SuperObjPerso)
+{
+    MS_tdxHandleToDynam h_Dynam;
+    DNM_tdstDynamics   *p_stDynamics;
+
+    if ((h_Dynam = M_GetMSHandle(p_SuperObjPerso, Dynam)) == NULL)
+        return NULL;
+    if ((p_stDynamics = (DNM_tdstDynamics *)fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+        return NULL;
+    return DNM_M_p_stDynamicsGetReport(p_stDynamics);
+}

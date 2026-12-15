@@ -251,3 +251,28 @@ void fn_vGetPersoSightAxisSystem
 	MTH3D_M_vCopyVector(_p_stFirstComplementaryAxis , fn_p_CineinfoGetFirstComplementaryAxis(_hCineinfo));
 	MTH3D_M_vCopyVector(_p_stSecondComplementaryAxis , fn_p_CineinfoGetSecondComplementaryAxis(_hCineinfo));
 }
+
+/* 0x004433B0 */
+void fn_vInitAveragePositionDatasIfNecessary(MS_tdxHandleToCineinfo	_hCineinfo)
+{
+	unsigned long			ulIndex;
+    MTH_tdxReal             xBaseTime;
+    MTH3D_tdstVector        *p_stVectorPos;
+
+	for ( ulIndex = 0; ulIndex < C_ucNbOfCheckedSpeeds; ulIndex ++ )
+        if(_hCineinfo ->AveragePosition.a_CheckedTime[ulIndex])
+            break;
+
+    if(ulIndex < C_ucNbOfCheckedSpeeds)
+		return;
+
+    p_stVectorPos = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hCineinfo->hWork->hSuperObjectTargeted));
+    xBaseTime     = (MTH_tdxReal)0.03f;
+
+	for ( ulIndex = 0; ulIndex < C_ucNbOfCheckedSpeeds; ulIndex ++ )
+    {
+		_hCineinfo->AveragePosition.a_CheckedTime[ulIndex] = xBaseTime;
+        MTH3D_M_vNullVector(&(_hCineinfo ->AveragePosition.a_CheckedSpeed[ulIndex]));
+        MTH3D_M_vCopyVector(&(_hCineinfo ->AveragePosition.a_CheckedPos[ulIndex]),p_stVectorPos);
+    }
+}

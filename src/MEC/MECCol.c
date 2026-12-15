@@ -48,3 +48,77 @@ void __cdecl MEC_fn_vCrashAnalysis (DNM_tdstDynamics *p_stDynamic, long lObstacl
 		((DNM_M_eObstacleGetType(p_stCeilObstacle) & DNM_ObsType_Mobile) && MEC_fn_bCanCrashActor(p_stCeilObstacle)))
 			DNM_M_vDynamicsSetCrash(p_stDynamic,TRUE);
 }
+
+/* 0x00538170 */
+void __cdecl MEC_fn_vReportCollideActor (HIE_tdstSuperObject *hCollideSupObj, DNM_tdstMecObstacle *p_stCollideObstacle)
+{
+	DNM_tdstDynamics* p_stDynamic;
+	DNM_tdstObstacle* p_stObstacle;
+	MTH3D_tdstVector stVector;
+	HIE_tdstSuperObject *hSupObj;
+
+	hSupObj = (HIE_tdstSuperObject *)DNM_M_p_stObstacleGetObject (p_stCollideObstacle);
+
+	if (hSupObj == NULL) return;
+	hSupObj = MEC_fn_hGetFatherActor (hSupObj);
+
+	p_stDynamic= fn_p_stDynamGetDynamicsSO (hSupObj);
+	if (!p_stDynamic) return;
+
+	if (!DNM_M_bDynamicsIsCollisionReport(p_stDynamic)) return;
+
+	DNM_M_ulReportAddSurfaceState (DNM_M_p_stDynamicsGetReport(p_stDynamic),C_WOT_ulForceMobile);
+
+	p_stObstacle = DNM_M_p_stReportGetCharacter ( DNM_M_p_stDynamicsGetReport(p_stDynamic) );
+	DNM_M_xObstacleSetRate (p_stObstacle,0);
+	MTH3D_M_vNegVector (&stVector,DNM_M_p_stObstacleGetNorm(p_stCollideObstacle));
+	DNM_M_ObstacleSetNorm (p_stObstacle,&stVector);
+	DNM_M_ObstacleSetContact (p_stObstacle,DNM_M_p_stObstacleGetContact(p_stCollideObstacle));
+	DNM_M_p_stObstacleSetObject (p_stObstacle,hCollideSupObj);
+	DNM_M_vObstacleSetCollidedMaterial (p_stObstacle,DNM_M_hObstacleGetMyMaterial(p_stCollideObstacle));
+	DNM_M_vObstacleSetMyMaterial (p_stObstacle,DNM_M_hObstacleGetCollidedMaterial(p_stCollideObstacle));
+}
+
+/* 0x005385B0 */
+void __cdecl MEC_fn_vFillCollisionReport (DNM_tdstDynamics *p_stDynamic)
+{
+	DNM_tdstReport *p_stReport;
+
+	if (!DNM_M_bDynamicsIsCollisionReport(p_stDynamic)) return;
+	if (DNM_M_ulReportGetSurfaceState(&g_stReport)==0) return;
+
+	p_stReport = DNM_M_p_stDynamicsGetReport (p_stDynamic);
+
+	DNM_M_ReportSetObstacle ( p_stReport, DNM_M_p_stReportGetObstacle(&g_stReport) );
+
+	if ( DNM_M_ulReportGetSurfaceState(&g_stReport) & C_WOT_ulMobile )
+	{
+		DNM_M_ulReportAddSurfaceState (p_stReport,C_WOT_ulMobile);
+		DNM_M_ReportSetCharacter ( p_stReport, DNM_M_p_stReportGetCharacter(&g_stReport) );
+	}
+
+	if ( DNM_M_ulReportGetSurfaceState(&g_stReport) & C_WOT_ulWater )
+	{
+		DNM_M_ulReportAddSurfaceState (p_stReport,C_WOT_ulWater);
+		DNM_M_ReportSetWater ( p_stReport, DNM_M_p_stReportGetWater(&g_stReport) );
+	}
+
+	if ( DNM_M_ulReportGetSurfaceState(&g_stReport) & C_WOT_ulGround )
+	{
+		DNM_M_ulReportAddSurfaceState (p_stReport,C_WOT_ulGround);
+		DNM_M_ReportSetGround ( p_stReport, DNM_M_p_stReportGetGround(&g_stReport) );
+	}
+
+	if ( DNM_M_ulReportGetSurfaceState(&g_stReport) & C_WOT_ulWall )
+	{
+		DNM_M_ulReportAddSurfaceState (p_stReport,C_WOT_ulWall);
+		DNM_M_ReportSetWall ( p_stReport, DNM_M_p_stReportGetWall(&g_stReport) );
+	}
+
+	if ( DNM_M_ulReportGetSurfaceState(&g_stReport) & C_WOT_ulCeiling )
+	{
+		DNM_M_ulReportAddSurfaceState (p_stReport,C_WOT_ulCeiling);
+		DNM_M_ReportSetCeil ( p_stReport, DNM_M_p_stReportGetCeil(&g_stReport) );
+	}
+
+}

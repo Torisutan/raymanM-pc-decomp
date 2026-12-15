@@ -3,25 +3,46 @@
 
 #include "MTH/MTH3D.h"
 
-#define POS_C_ulIdentityMatrixFlag    1
-#define POS_C_ulTranslationMatrixFlag 2
-#define POS_C_ulRotationMatrixFlag    3
-#define POS_C_ulCompleteMatrixFlag    4
-
-typedef struct POS_stMatrixColumn
+typedef struct MTH4D_tdstVector_
 {
-    MTH3D_tdstVector    stVector;
-    MTH_tdxReal         xW;
-} POS_tdstMatrixColumn;
+    MTH_tdxReal xX;
+    MTH_tdxReal xY;
+    MTH_tdxReal xZ;
+    MTH_tdxReal xW;
+} MTH4D_tdstVector;
 
-typedef struct POS_tdstCompletePosition_ {
-    unsigned long        ulType;
-    POS_tdstMatrixColumn stCol_0;
-    POS_tdstMatrixColumn stCol_1;
-    POS_tdstMatrixColumn stCol_2;
-    POS_tdstMatrixColumn stTranslationVectorPriv;
-    POS_tdstMatrixColumn stScaleVectorPriv;
-} POS_tdstCompletePosition;
+typedef struct MTH4D_tdstMatrix_
+{
+    MTH4D_tdstVector stCol_0;
+    MTH4D_tdstVector stCol_1;
+    MTH4D_tdstVector stCol_2;
+    MTH4D_tdstVector stCol_3;
+} MTH4D_tdstMatrix;
+
+typedef enum MAT_tdeTranformationType_
+{
+    MAT_eTransform_Uninitialized = 0,
+    MAT_eTransform_Identity = 1,
+    MAT_eTransform_Translation = 2,
+    MAT_eTransform_Zoom = 3,
+    MAT_eTransform_Scale = 4,
+    MAT_eTransform_Rotation = 5,
+    MAT_eTransform_RotationZoom = 6,
+    MAT_eTransform_RotationScale = 7,
+    MAT_eTransform_ComplexRotationScale = 8,
+    MAT_eTransform_Undefined = 9
+} MAT_tdeTranformationType;
+
+typedef struct MAT_tdstTransformation_
+{
+    MAT_tdeTranformationType eType;
+    MTH4D_tdstMatrix         stTransformMatrix;
+    MTH4D_tdstVector         stScaleVector;
+} MAT_tdstTransformation;
+
+typedef MAT_tdstTransformation *MAT_tdxHandleToTransformation;
+
+typedef MAT_tdstTransformation POS_tdstCompletePosition;
 
 typedef POS_tdstCompletePosition *POS_tdxHandleToPosition;
 
@@ -75,30 +96,36 @@ void POS_fn_vRotatePositionAroundAxisNoTranslation(POS_tdxHandleToPosition _hPos
 
 static inline MTH3D_tdstVector *POS_fn_p_stGetTranslationVector(POS_tdxHandleToPosition _hMatrix)
 {
-    return &_hMatrix->stTranslationVectorPriv.stVector;
+    return (MTH3D_tdstVector *)&_hMatrix->stTransformMatrix.stCol_3;
 }
 
 static inline MTH3D_tdstVector *POS_fn_vGetTranslationVectorReadOnly(POS_tdxHandleToPosition _hMatrix)
 {
-    return &_hMatrix->stTranslationVectorPriv.stVector;
+    return (MTH3D_tdstVector *)&_hMatrix->stTransformMatrix.stCol_3;
 }
 
 static inline void POS_fn_vGetTransformMatrixCol0(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_Vec)
 {
-    MTH3D_M_vCopyVector(_p_Vec, &_hMatrix->stCol_0.stVector);
+    _p_Vec->xX = _hMatrix->stTransformMatrix.stCol_0.xX;
+    _p_Vec->xY = _hMatrix->stTransformMatrix.stCol_0.xY;
+    _p_Vec->xZ = _hMatrix->stTransformMatrix.stCol_0.xZ;
 }
 
 static inline void POS_fn_vGetTransformMatrixCol1(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_Vec)
 {
-    MTH3D_M_vCopyVector(_p_Vec, &_hMatrix->stCol_1.stVector);
+    _p_Vec->xX = _hMatrix->stTransformMatrix.stCol_1.xX;
+    _p_Vec->xY = _hMatrix->stTransformMatrix.stCol_1.xY;
+    _p_Vec->xZ = _hMatrix->stTransformMatrix.stCol_1.xZ;
 }
 
 static inline void POS_fn_vGetTransformMatrixCol2(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_Vec)
 {
-    MTH3D_M_vCopyVector(_p_Vec, &_hMatrix->stCol_2.stVector);
+    _p_Vec->xX = _hMatrix->stTransformMatrix.stCol_2.xX;
+    _p_Vec->xY = _hMatrix->stTransformMatrix.stCol_2.xY;
+    _p_Vec->xZ = _hMatrix->stTransformMatrix.stCol_2.xZ;
 }
 
-#define POS_fn_ulIsIdentityMatrix(_hMatrix) ((_hMatrix)->ulType == POS_C_ulIdentityMatrixFlag)
+#define POS_fn_ulIsIdentityMatrix(_hMatrix) ((_hMatrix)->eType == MAT_eTransform_Identity)
 
 static inline void POS_fn_vCopyMatrix(POS_tdxHandleToPosition _hDst, POS_tdxHandleToPosition _hSrc)
 {

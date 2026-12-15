@@ -1,0 +1,108 @@
+#include "ACP/ACP_types.h"
+#include "DNM/DNM_types.h"
+#include "POS/POS_types.h"
+#include "MTH/MTH3D.h"
+#include "HIE/HIE_types.h"
+#include "HIE/HieSpObj.h"
+#include "MEC/MECTools.h"
+#include "MEC/MEC.h"
+#include "MEC/MECPfm.h"
+#include "MEC/DNMSurSt.h"
+#include "GAM/Actions/StdGame.h"
+#include "GAM/GameEng.h"
+#include "SPO/HieExt.h"
+
+/* 0x0052CF80 */
+void __cdecl MEC_fn_vUpdatePlatform (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, POS_tdxHandleToPosition hPreviousReferenceMatrix, POS_tdxHandleToPosition hInvPreviousReferenceMatrix )
+{
+	POS_tdxHandleToPosition hCurrentMatrix;
+	HIE_tdstSuperObject *hChild;
+
+	hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix (p_stDynamic);
+
+	for (hChild = hSupObj->hFirstElementDyn; hChild != (HIE_tdstSuperObject *)0; hChild = hChild->hNextBrotherDyn)
+	{
+		DNM_tdstDynamics* p_stChildDynamic;
+
+		if (hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
+		{
+
+			p_stChildDynamic = fn_p_stDynamGetDynamicsSO (hChild);
+			if (p_stChildDynamic)
+			{
+				void *hIdCard = DNM_M_pDynamicsGetCurrentIdCard (p_stChildDynamic);
+
+				if (hIdCard)
+				{
+					if (DNM_fn_eIdentityCardGetType(hIdCard)==DNM_eBase)
+						MEC_fn_vDynamicComputeAbsoluteMatrix (p_stChildDynamic,hChild,hPreviousReferenceMatrix,hInvPreviousReferenceMatrix,hCurrentMatrix);
+				}
+			}
+		}
+	}
+}
+
+/* 0x0052CFF0 */
+ACP_tdxBool __cdecl MEC_fn_vBasePlatformManagement ( DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj )
+{
+	DNM_tdstMecObstacle* p_stObstacle;
+	HIE_tdstSuperObject *hGeomSuperObject;
+	HIE_tdstSuperObject *hObstacleSuperObject;
+
+	if (!MEC_fn_bIsBaseMechanic(p_stDynamic)) return FALSE;
+
+	if ( DNM_M_ulReportGetSurfaceState (&g_stReport) & C_WOT_ulMobile )
+	{
+		p_stObstacle = DNM_M_p_stReportGetCharacter (&g_stReport);
+
+		hGeomSuperObject = DNM_M_p_stObstacleGetObject (p_stObstacle);
+
+		if (DNM_M_bDynamicsIsGi(p_stDynamic))
+		{
+			if (!MEC_fn_bCeilObstacle(p_stDynamic,p_stObstacle)) return FALSE;
+		}
+		else if (DNM_M_bDynamicsIsClimb(p_stDynamic))
+		{
+			if (!MEC_fn_bWallObstacle(p_stDynamic,p_stObstacle) ) return FALSE;
+		}
+		else if (!MEC_fn_bGroundObstacle (p_stDynamic,p_stObstacle)) return FALSE;
+
+		if (HIE_fn_bIsSuperObjectValid(hGeomSuperObject))
+		{
+
+			hObstacleSuperObject = MEC_fn_hGetFatherActor (hGeomSuperObject);
+
+			if (HIE_fn_bIsSuperObjectValid(hObstacleSuperObject))
+			{
+				if (fn_bStandardGameIsAPlatform(hObstacleSuperObject))
+				{
+					if (fn_bStandardGameIsAPlatform(hSupObj)) return FALSE;
+					if (MEC_fn_bIsPlatform(p_stDynamic))
+					{
+						if (DNM_M_hDynamicsGetPlatformSO(p_stDynamic)==hObstacleSuperObject) return FALSE;
+						MEC_fn_vCutPlatformLink (p_stDynamic,hSupObj);
+						MEC_fn_vSetPlatformLink (p_stDynamic,hSupObj,hObstacleSuperObject);
+						return TRUE;
+					}
+					MEC_fn_vSetPlatformLink (p_stDynamic,hSupObj,hObstacleSuperObject);
+					return TRUE;
+				}
+			}
+		}
+	}
+	if (MEC_fn_bIsPlatform(p_stDynamic))
+	{
+		MEC_fn_vCutPlatformLink (p_stDynamic,hSupObj);
+		return TRUE;
+	}
+	return FALSE;
+}
+
+/* 0x0052D0F0 */
+void __cdecl MEC_fn_vSetPlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, HIE_tdstSuperObject *hFatherSupObj)
+{
+	if (DNM_M_bDynamicsIsLockPlatform (p_stDynamic)) return;
+	DNM_M_vDynamicsSetPlatformSO (p_stDynamic, hFatherSupObj);
+	HIE_M_vIsolate(hSupObj);
+	HIE_fn_vSuperObjectAddTail(hFatherSupObj, hSupObj);
+}

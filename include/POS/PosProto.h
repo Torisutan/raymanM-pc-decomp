@@ -4,5 +4,6 @@
 
 static __inline ACP_tdxBool POS_fn_ulIsNotScaledMatrix(POS_tdstCompletePosition *_hPosition)
 {
-    return (ACP_tdxBool)((_hPosition->ulType <= POS_C_ulRotationMatrixFlag ) ? TRUE : FALSE);
+
+    return (ACP_tdxBool)((_hPosition->eType <= MAT_eTransform_Translation || _hPosition->eType == MAT_eTransform_Rotation) ? TRUE : FALSE);
 }

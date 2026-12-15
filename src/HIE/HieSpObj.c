@@ -225,3 +225,14 @@ void HIE_fn_vPushOnCameraMatrixStack(HIE_tdstSuperObject *_hSprObj)
 {
     HIE_fn_bPushOnCameraMatrixStack(_hSprObj->hLocalMatrix);
 }
+
+/* 0x0040AF00 */
+void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject *_hSprObj)
+{
+    POS_tdstCompletePosition stTemp;
+
+    POS_fn_vInvertMatrix(&stTemp, (POS_tdstCompletePosition *)_hSprObj->hFatherDyn->hGlobalMatrix);
+    POS_fn_vMulMatrixMatrix((POS_tdstCompletePosition *)_hSprObj->hLocalMatrix,
+                            &stTemp,
+                            (POS_tdstCompletePosition *)_hSprObj->hGlobalMatrix);
+}
