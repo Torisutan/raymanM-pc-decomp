@@ -13,6 +13,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00401110": {
+  "name": "GAM_PC_fn_vChooseTheGoodInit",
+  "src": "src/GAM/GameITF.c",
+  "len": 62,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00401160": {
   "name": "GAM_PC_fn_bExitEventOrEndOfGame",
   "src": "src/GAM/pc_winmain.c",
