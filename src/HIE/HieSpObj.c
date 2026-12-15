@@ -105,42 +105,6 @@ void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject *_hSO)
     }
 }
 
-/* 0x0040AAE0 */
-void HIE_fn_SO_SwitchSuperImposedTab(long lParam)
-{
-    int i;
-
-    if (lParam != 0)
-    {
-        if (HIE_g_xFixIndex != 0)
-        {
-            for (i = 0; i < HIE_g_xFixIndex; i++)
-            {
-                HIE_gd_hFixSPOSave[HIE_g_xFixIndexSave++] = HIE_gd_hFixSPO[i];
-                HIE_gd_ucContextOfSPOSave[i] = HIE_g_ucContext;
-            }
-            HIE_g_xFixIndex = 0;
-        }
-        HIE_g_ucContext++;
-        return;
-    }
-
-    HIE_g_ucContext--;
-    if (HIE_g_xFixIndexSave != 0)
-    {
-        HIE_g_xFixIndex = 0;
-        for (; (HIE_g_xFixIndexSave > 0) &&
-               (HIE_gd_ucContextOfSPOSave[HIE_g_xFixIndexSave - 1] == HIE_g_ucContext);
-             HIE_g_xFixIndexSave--)
-        {
-            if (fn_ucStdGameCheckValidity((struct HIE_tdstSuperObject_ *)HIE_gd_hFixSPOSave[HIE_g_xFixIndexSave - 1]) != 0)
-            {
-                HIE_gd_hFixSPO[HIE_g_xFixIndex++] = HIE_gd_hFixSPOSave[HIE_g_xFixIndexSave - 1];
-            }
-        }
-    }
-}
-
 /* 0x0040ABF0 */
 void HIE_fn_vSetSuperObjectExcluLight(HIE_tdstSuperObject *_hSprObj,
                                       unsigned char _bExcluLight)
@@ -202,24 +166,6 @@ void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject *_hSprObj)
 }
 
 #define HIE_g_a_hMatrixStack        (HIE_g_a_hMatrixStack_backing + 1)
-
-/* 0x0040AE90 */
-void HIE_fn_vPushMatrix(HIE_tdstSuperObject *hSprObj)
-{
-    if (HIE_fn_bIsGlobalMatrixValid(hSprObj))
-    {
-        HIE_fn_bStoreMatrix(hSprObj->hGlobalMatrix);
-    }
-    else
-    {
-        POS_fn_vMulMatrixMatrix(
-            (POS_tdstCompletePosition *)hSprObj->hGlobalMatrix,
-            (POS_tdstCompletePosition *)HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack - 1],
-            (POS_tdstCompletePosition *)hSprObj->hLocalMatrix);
-        HIE_fn_bStoreMatrix(hSprObj->hGlobalMatrix);
-        HIE_fn_vValidateGlobalMatrix(hSprObj);
-    }
-}
 
 /* 0x0040AF40 */
 void HIE_fn_vChangeFather(HIE_tdstSuperObject *_hSprObj,

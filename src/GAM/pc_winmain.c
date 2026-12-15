@@ -120,23 +120,6 @@ static void *GAM_PC_g_a4_pfnEngineCallback[4];
 
 static unsigned long GAM_PC_g_ulDebounce30s;
 
-/* 0x00401110 */
-void GAM_PC_fn_vChooseTheGoodInit(void)
-{
-    GAM_PC_g_ulPendingCompan = 1;
-
-    GAM_PC_g_a4_pfnEngineCallback[1] = (void *)SND_PrintUsedStaticMemory;
-    GAM_PC_g_a4_pfnEngineCallback[0] = (void *)SND_PrintUsedStaticMemory;
-    GAM_PC_g_a4_pfnEngineCallback[3] = (void *)SND_PrintUsedStaticMemory;
-    GAM_PC_g_a4_pfnEngineCallback[2] = (void *)SND_PrintUsedStaticMemory;
-
-    GAM_PC_g_ulDebounce30s = timeGetTime();
-
-    fn_vChooseTheGoodInit();
-
-    GAM_PC_g_ulPendingCompan = 0;
-}
-
 static HANDLE GAM_PC_g_hSemDraw, GAM_PC_g_hEventMsgBox, GAM_PC_g_hEventExeFrame,
               GAM_PC_g_hEventExit, GAM_PC_g_hEventIsDead, GAM_PC_g_hEventIsPaused;
 

@@ -98,20 +98,6 @@ void __cdecl fn_vMSLightSetColorRGBA(void *h, float xR, float xG, float xB, floa
     fn_vMSLightSetColor(h, &stColor);
 }
 
-/* 0x00432470 */
-void *__cdecl HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject *_hSprObj)
-{
-    if (_hSprObj->ulTypeOfLinkedObject == HIE_C_ulActor)
-    {
-        void *hMSLight;
-
-        hMSLight = ((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hSprObj))->h_MSLight;
-
-        return (hMSLight && fn_bMSLightGetLocalLight(hMSLight) ? fn_p_stMSLightGetLight(hMSLight) : NULL);
-    }
-    return NULL;
-}
-
 /* 0x00431280 */
 void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, long lTypeOfLight)
 {

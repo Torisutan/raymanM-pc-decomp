@@ -23,25 +23,6 @@
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
 
-/* 0x00407B60 */
-void Mmg_fn_vDeleteBlock (unsigned char ucBlockId, unsigned char ucModuleId, struct tdstBlockInfoPriv_ *p_stMyBlocksInfo)
-{
-    struct tdstBlockInfoPriv_ *p_stMyBlockInfo = p_stMyBlocksInfo+ucBlockId;
-
-    (void)ucModuleId;
-
-    CPA_FREE(p_stMyBlockInfo->p_cBeginBlock);
-    p_stMyBlockInfo->p_cBeginBlock = C_p_cBlockNotValidKey;
-}
-
-/* 0x00407C50 */
-void __cdecl fn_vDynFree(void *pUser, unsigned char ucChannel)
-{
-    Mmg_MEnterCriticalSection();
-    CPA_FREE((uint8_t *)pUser - 4);
-    Mmg_MLeaveCriticalSection();
-}
-
 /* 0x004080B0 */
 void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId)
 {
@@ -98,27 +79,6 @@ void __cdecl Mmg_fn_v_SetModeAlloc(uint8_t ucModuleId,
         (((tdstCurrentModeInfo *)g_p_d_stCurrentModeInfo)[ucChannel]).p_vTdstBlockInfoOrTdstDynInfo =
             (void *)(g_a_p_stMmgModuleBlocksInfo[ucModuleId] + ucNewMode);
     }
-}
-
-/* 0x004081C0 */
-void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
-{
-    unsigned char ucI;
-
-    g_p_d_stCurrentModeInfo =
-        (uint8_t *)CPA_MALLOC((unsigned long)ucMaxNbChannel * 8);
-
-    g_stGeneralChannelInfo.d_stTabChannelInfo =
-        (struct tdstChannelInfo_ *)CPA_MALLOC(ucMaxNbChannel * sizeof (struct tdstChannelInfo_ ));
-
-    for (ucI = 0; ucI < C_ucNbOfMaxModule; ucI++) {
-        g_a_p_stMmgModuleBlocksInfo[ucI] = NULL;
-    }
-
-    g_stGeneralChannelInfo.ucMAxNbChannel = ucMaxNbChannel;
-    g_stGeneralChannelInfo.ucNbchannelUsed = 1;
-
-    Mmg_MCreateCriticalSection();
 }
 
 #define MMG_POOL_GUARD_DWORD 0xe123456eu
