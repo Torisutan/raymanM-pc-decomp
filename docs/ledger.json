@@ -1469,6 +1469,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00444570": {
+  "name": "fn_h_CollSetRealAlloc",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00444900": {
   "name": "CS_fn_hGetZdxList",
   "src": "src/GAM/Actions/CollSet.c",

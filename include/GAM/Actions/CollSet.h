@@ -37,6 +37,7 @@ typedef struct tdstCollSet_
 
 	struct stColliderInfo_
 	{
+		int					a_stColliderActors[2];
 		MTH3D_tdstVector	a_stColliderVectors[C_wCollsetNbCollisionVectors];
 		MTH_tdxReal			a_xColliderReals[C_wCollsetNbCollisionReals];
 		unsigned char		ucColliderType;

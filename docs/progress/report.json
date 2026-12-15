@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 5.5178,
+"fuzzyMatchPercent": 5.5234,
 "totalCode": "1097066",
-"matchedCode": "60506",
-"matchedCodePercent": 5.5153,
+"matchedCode": "60567",
+"matchedCodePercent": 5.5208,
 "totalFunctions": 5800,
-"matchedFunctions": 533,
-"matchedFunctionsPercent": 9.1897,
+"matchedFunctions": 534,
+"matchedFunctionsPercent": 9.2069,
 "completeCode": "0",
 "totalUnits": 108,
 "completeUnits": 107
@@ -1429,13 +1429,13 @@
 "name": "src/GAM/Actions/CollSet.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "873",
-"matchedCode": "873",
+"totalCode": "934",
+"matchedCode": "934",
 "matchedCodePercent": 100.0,
-"totalFunctions": 22,
-"matchedFunctions": 22,
+"totalFunctions": 23,
+"matchedFunctions": 23,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "873"
+"completeCode": "934"
 },
 "functions": [
 {
@@ -1443,6 +1443,12 @@
 "size": "114",
 "fuzzyMatchPercent": 100.0,
 "address": "4474096"
+},
+{
+"name": "fn_h_CollSetRealAlloc",
+"size": "61",
+"fuzzyMatchPercent": 100.0,
+"address": "4474224"
 },
 {
 "name": "CS_fn_hGetZdxList",
@@ -4840,10 +4846,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1036374",
+"totalCode": "1036313",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5266,
+"totalFunctions": 5265,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -10962,12 +10968,6 @@
 "size": "6",
 "fuzzyMatchPercent": 0.0,
 "address": "4474080"
-},
-{
-"name": "FUN_00444570",
-"size": "61",
-"fuzzyMatchPercent": 0.0,
-"address": "4474224"
 },
 {
 "name": "FUN_004445b0",

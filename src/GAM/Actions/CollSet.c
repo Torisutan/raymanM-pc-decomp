@@ -254,3 +254,63 @@ unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneT
     }
     return 0;
 }
+
+/* 0x004447D0 */
+MTH3D_tdstVector fn_stCollSetGetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex)
+{
+	MTH3D_tdstVector stNullVect = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ZERO };
+
+	return ( _wIndex >= 0 && _wIndex < C_wCollsetNbCollisionVectors )
+	? _hCollSet->stColliderInfo.a_stColliderVectors[_wIndex]
+	: stNullVect;
+}
+
+/* 0x00444880 */
+void __cdecl fn_vCollSetSetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex,
+                                              MTH3D_tdstVector *_p_stVector)
+{
+    if (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionVectors)
+        _hCollSet->stColliderInfo.a_stColliderVectors[_wIndex] = *_p_stVector;
+}
+
+/* 0x00444830 */
+MTH_tdxReal fn_xCollSetGetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex)
+{
+	return ( _wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals )
+	? _hCollSet->stColliderInfo.a_xColliderReals[_wIndex]
+	: MTH_C_ZERO;
+}
+
+/* 0x004448E0 */
+void __cdecl fn_vCollSetSetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex, MTH_tdxReal _xReal)
+{
+    if (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals)
+        _hCollSet->stColliderInfo.a_xColliderReals[_wIndex] = _xReal;
+}
+
+struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
+{
+    struct tdstCollSet_* h_CollSet;
+
+    h_CollSet = (struct tdstCollSet_*)HMU_fn_p_vMalloc(sizeof(struct tdstCollSet_), 0);
+
+    h_CollSet->ucCharacterPriority = 0;
+    h_CollSet->hZddList = NULL;
+    h_CollSet->hZdeList = NULL;
+    h_CollSet->hZdmList = NULL;
+    h_CollSet->hZdrList = NULL;
+    h_CollSet->hZddActivationList = NULL;
+    h_CollSet->hZdeActivationList = NULL;
+    h_CollSet->hZdmActivationList = NULL;
+    h_CollSet->hZdrActivationList = NULL;
+
+    h_CollSet->stColliderInfo.ucColliderPriority = 0;
+
+    h_CollSet->ulFBZddPriviligedZones = 0;
+    h_CollSet->ulFBZdePriviligedZones = 0;
+    h_CollSet->ulFBZdmPriviligedZones = 0;
+    h_CollSet->ulFBZdrPriviligedZones = 0;
+    h_CollSet->ucCollComputeFrequency = 1;
+
+    return h_CollSet;
+}
