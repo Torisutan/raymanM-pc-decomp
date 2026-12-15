@@ -1,3 +1,4 @@
+#define D_MSWay_StructureDefine
 #include <string.h>
 #include "AI/WPgraphe.h"
 #include "GAM/MSWay.h"
@@ -5,6 +6,7 @@
 #include "ERM/CpaError.h"
 #include "GAM/GAM_types.h"
 #include "GAM/ErrGame.h"
+#include "GAM/Actions/MSWay.h"
 
 /* 0x00444090 */
 void __cdecl fn_vMSWayCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
@@ -40,4 +42,133 @@ void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeIni
     M_GameFatalError(E_uwGameMiniStructNull);
 
   MSWay_fn_vDesinitPath(hMSWay);
+}
+
+/* 0x004440E0 */
+void MSWay_fn_vDesinitPath(MS_tdxHandleToMSWay hWay)
+{
+  if ( hWay )
+  {
+    if ( hWay->m_hPath )
+    {
+        WPG_fn_vDestroy (hWay->m_hPath) ;
+    }
+    hWay->m_hPath = NULL ;
+    hWay->m_lIndex = -1 ;
+    hWay->m_bIsCircular = 0;
+  }
+}
+
+/* 0x00444110 */
+void MSWay_fn_vSetPath(MS_tdxHandleToMSWay hWay, WP_tdHandleOfGraph hPath, char _bIsCircular)
+{
+  if ( hWay && hPath )
+  {
+    if ( hWay->m_hPath != NULL )
+    {
+        WPG_fn_vDestroy (hWay->m_hPath) ;
+    }
+    hWay->m_hPath = hPath ;
+
+    hWay->m_lIndex = 0 ;
+    hWay->m_bIsCircular = _bIsCircular;
+  }
+}
+
+/* 0x004441D0 */
+long MSWay_fn_lSetCurrentIndexInPath (MS_tdxHandleToMSWay hWay, long _lIndex)
+{
+  long lNbOfElts;
+  if ( hWay != NULL && hWay->m_hPath )
+  {
+    lNbOfElts = LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode);
+    if (hWay->m_bIsCircular)
+    {
+      _lIndex %= lNbOfElts;
+      if (_lIndex<0) _lIndex+=lNbOfElts;
+    }
+    if (_lIndex>=lNbOfElts)
+      _lIndex = lNbOfElts-1;
+    if (_lIndex<0)
+      _lIndex = 0;
+    hWay->m_lIndex = _lIndex ;
+    return (hWay->m_lIndex) ;
+  }
+  return (-1) ;
+}
+
+/* 0x00444210 */
+long MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, void *_hWayPoint)
+{
+  long lNbOfElts;
+  int iIndex;
+  WP_tdhGraphNode hElement;
+
+  if ( _hWay && _hWay->m_hPath )
+  {
+    lNbOfElts = LST2_M_DynamicGetNumberOfElements(&_hWay->m_hPath->m_hListOfNode);
+
+    LST2_M_DynamicForEachElementOf(&_hWay->m_hPath->m_hListOfNode, hElement, iIndex)
+    {
+      if (_hWayPoint == hElement->m_hWayPoint)
+        return ((long)(lNbOfElts - iIndex - 1) );
+    }
+  }
+  return(-1);
+}
+
+/* 0x00444250 */
+long MSWay_fn_lIncrementCurrentIndexInPath (MS_tdxHandleToMSWay hWay, int iStep)
+{
+  long lNbOfElts;
+
+  if (hWay == NULL)
+    return (-1);
+
+  if ( hWay->m_hPath )
+  {
+    lNbOfElts = LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode);
+    if (hWay->m_bIsCircular)
+    {
+      hWay->m_lIndex += iStep;
+      hWay->m_lIndex %= lNbOfElts;
+      if (hWay->m_lIndex<0) hWay->m_lIndex+=lNbOfElts;
+      return (hWay->m_lIndex);
+    }
+    else
+    {
+      if ( (hWay->m_lIndex + iStep >= 0) &&
+        (hWay->m_lIndex + iStep < lNbOfElts ) )
+      {
+        hWay->m_lIndex += iStep  ;
+        return (hWay->m_lIndex) ;
+      }
+    }
+  }
+  return (-1) ;
+}
+
+/* 0x00444170 */
+long MSWay_fn_lGetCurrentIndexInPath (MS_tdxHandleToMSWay hWay)
+{
+  if (hWay && hWay->m_hPath)
+    return (hWay->m_lIndex) ;
+  return (-1) ;
+}
+
+/* 0x00444190 */
+long MSWay_fn_lGetLastIndexInPath (MS_tdxHandleToMSWay hWay)
+{
+  if ( hWay && hWay->m_hPath )
+    return (LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode)-1) ;
+
+  return (-1) ;
+}
+
+/* 0x004441B0 */
+long MSWay_fn_lGetFirstIndexInPath (MS_tdxHandleToMSWay hWay)
+{
+  if ( hWay && hWay->m_hPath )
+    return (0) ;
+  return (-1) ;
 }

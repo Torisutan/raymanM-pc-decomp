@@ -1,3 +1,4 @@
+#define D_SectInfo_StructureDefine
 #include "GAM/GAM_types.h"
 #include "SCT/Sector.h"
 #include "MTH/MTH3D.h"
@@ -8,6 +9,9 @@
 #include "GAM/MSlight.h"
 #include "GAM/Actions/SectInfo.h"
 #include "GAM/ErrGame.h"
+#include "GAM/Actions/MSlight.h"
+#include "GAM/GameEng.h"
+#include "SPO/HieExt.h"
 
 /* 0x00436EA0 */
 void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
@@ -44,5 +48,15 @@ void fn_vSectInfoDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTree
         break;
     default:
         break;
+    }
+}
+
+/* 0x004372D0 */
+void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
+{
+    SECT_fn_vIsolateCharListNode(M_GetMSHandle(hCharacter,SectInfo)->hNodeInSector);
+    if( M_GetMSHandle(hCharacter,MSLight) )
+    {
+        SECT_fn_vIsolateCharListNode(fn_hMSLightGetLightNodeInSector(M_GetMSHandle(hCharacter,MSLight)));
     }
 }

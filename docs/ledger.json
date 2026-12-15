@@ -720,6 +720,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00431B70": {
+  "name": "fn_hMSLightGetLightNodeInSector",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 8,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431B80": {
+  "name": "fn_vMSLightSetLightNodeInSector",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00431B90": {
   "name": "fn_vMSLightSetTypeOfLight",
   "src": "src/GAM/Actions/MSlight.c",
@@ -794,6 +808,13 @@
   "name": "fn_vSectInfoDesinit",
   "src": "src/GAM/Actions/SectInfo.c",
   "len": 145,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004372D0": {
+  "name": "fn_vRemoveObjectInSectorList",
+  "src": "src/GAM/Actions/SectInfo.c",
+  "len": 55,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1021,6 +1042,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0043F910": {
+  "name": "fn_hReturnHandleMicroFromIndex",
+  "src": "src/GAM/Actions/MS_Micro.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043FA70": {
+  "name": "fn_vRemoveAllMicros",
+  "src": "src/GAM/Actions/MS_Micro.c",
+  "len": 131,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00441F40": {
   "name": "fn_h_GetCurrentDNMIdCard",
   "src": "src/GAM/ia_dnm.c",
@@ -1168,6 +1203,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00443EE0": {
+  "name": "fn_vMSSoundInitValueSAI",
+  "src": "src/GAM/Actions/MSSound.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443F00": {
+  "name": "fn_vMSSoundFreeInitValueSAI",
+  "src": "src/GAM/Actions/MSSound.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00443F20": {
   "name": "fn_vMSWayAlloc",
   "src": "src/GAM/Actions/MSWay.c",
@@ -1186,6 +1235,62 @@
   "name": "fn_vMSWayCopyClone",
   "src": "src/GAM/Actions/MSWay.c",
   "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004440E0": {
+  "name": "MSWay_fn_vDesinitPath",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444110": {
+  "name": "MSWay_fn_vSetPath",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 52,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444170": {
+  "name": "MSWay_fn_lGetCurrentIndexInPath",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444190": {
+  "name": "MSWay_fn_lGetLastIndexInPath",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 23,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004441B0": {
+  "name": "MSWay_fn_lGetFirstIndexInPath",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004441D0": {
+  "name": "MSWay_fn_lSetCurrentIndexInPath",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 63,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444210": {
+  "name": "MSWay_fn_lLookForWPInMSWay",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 52,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00444250": {
+  "name": "MSWay_fn_lIncrementCurrentIndexInPath",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 74,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2593,6 +2698,20 @@
   "name": "MTH_fn_vInit",
   "src": "src/MTH/MTH_fopt.c",
   "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053BAF0": {
+  "name": "RND_fn_hReserveANewHandleIndex",
+  "src": "src/RND/RND_Main.c",
+  "len": 63,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053BB30": {
+  "name": "RDN_fn_vSetRandomSeed",
+  "src": "src/RND/RND_Main.c",
+  "len": 42,
   "verdict": "EXACT",
   "diffs": 0
  },

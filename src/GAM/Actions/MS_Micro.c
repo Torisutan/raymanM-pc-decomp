@@ -1,3 +1,4 @@
+#define D_Micro_StructureDefine
 #include <string.h>
 #include "GAM/GAM_types.h"
 #include "SND/SND.h"
@@ -35,4 +36,33 @@ void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeIn
 	default:
      break;
    }
+}
+
+/* 0x0043F910 */
+struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex)
+{
+   MIC_tdxHandleToMicro hMicro;
+   int i;
+
+   LST2_M_DynamicForEachElementOf(&(g_stIndexMicrosList.hMicrosList),hMicro,i)
+   {
+      if( ((tdstIndexMicros*)hMicro)->lIndex == lIndex )
+         return( ((tdstIndexMicros*)hMicro)->hMicroObj );
+   }
+   return NULL;
+}
+
+/* 0x0043FA70 */
+void fn_vRemoveAllMicros()
+{
+   MIC_tdxHandleToMicro hMicro,hNextElement;
+   long lI;
+
+   LST2_M_DynamicForEachMovingElementOf( &g_stIndexMicrosList.hMicrosList,hMicro,hNextElement,lI )
+   {
+      SND_fn_vDestroyMicroSound( hMicro->lIndex );
+      LST2_M_DynamicIsolate( hMicro );
+
+   }
+   LST2_M_DynamicInitAnchor( &g_stIndexMicrosList.hMicrosList );
 }

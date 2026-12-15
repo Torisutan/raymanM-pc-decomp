@@ -1,3 +1,4 @@
+#define D_MSLight_StructureDefine
 #include <string.h>
 #include "GAM/GAM_types.h"
 #include "GAM/GAM_globals.h"
@@ -16,6 +17,8 @@
 #include "GEO/Element.h"
 #include "GLI/Material.h"
 #include "GAM/MSlight.h"
+#include "GAM/ZeMem.h"
+#include "GAM/Actions/MSlight.h"
 
 /* 0x004312A0 */
 MTH_tdxReal __cdecl fn_xMSLightGetFar(void *h)
@@ -102,4 +105,16 @@ void __cdecl fn_vMSLightSetColorRGBA(void *h, float xR, float xG, float xB, floa
 void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, long lTypeOfLight)
 {
     GLI_xCreateLight((struct GLI_tdstLight_ **)fn_pp_stMSLightGetLight(h_MSLight), lTypeOfLight);
+}
+
+/* 0x00431B70 */
+SECT_tdxHandleOfElementLstDNMLights fn_hMSLightGetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight)
+{
+   return _hMSLight->hLightInSector;
+}
+
+/* 0x00431B80 */
+void fn_vMSLightSetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight,SECT_tdxHandleOfElementLstDNMLights _hLightNode)
+{
+   _hMSLight->hLightInSector = _hLightNode;
 }
