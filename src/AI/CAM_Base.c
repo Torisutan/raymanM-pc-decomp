@@ -310,3 +310,75 @@ MTH_tdxReal CAM_fn_xOppositeAngle(CAM_tdstUpdateCamera *_p_stStruct)
 	xNewAngle = CAM_fn_xSetAngleInInterval02Pi(xNewAngle);
 	return xNewAngle;
 }
+
+void CAM_fn_vBoundAngleWithTolerance
+(
+	CAM_tdstUpdateCamera	*_p_stStruct,
+	MTH_tdxReal				*_p_xAngleToBound,
+	MTH_tdxReal				*_p_xCutAngle,
+	MTH_tdxReal				*_p_xDeltaAngle,
+	MTH_tdxReal				_xRequestAngle,
+	MTH_tdxReal				_xTolerance
+)
+{
+
+	MTH_tdxReal	xAngleMin;
+	MTH_tdxReal	xAngleMax;
+	MTH_tdxReal	xDelta;
+	MTH_tdxReal	xNewAngle;
+	BOOL		bInTolerance;
+
+	if (MTH_M_bGreaterEqual(_xTolerance, MTH_C_Pi))
+	{
+		*_p_xCutAngle = *_p_xAngleToBound;
+		return;
+	}
+
+	xNewAngle = _xRequestAngle;
+	if (MTH_M_bGreater(_xTolerance, MTH_C_ZERO))
+	{
+
+		_xTolerance = MTH_M_xAdd(_xTolerance, MTH_C_EpsilonPlus);
+		xAngleMin = MTH_M_xSub(_xRequestAngle, _xTolerance);
+		if (MTH_M_bLessZero(xAngleMin))
+			xAngleMin = MTH_M_xAdd(xAngleMin, MTH_C_2Pi);
+
+		xAngleMax = MTH_M_xAdd(_xRequestAngle, _xTolerance);
+		if (MTH_M_bGreater(xAngleMax, MTH_C_2Pi))
+			xAngleMax = MTH_M_xSub(xAngleMax, MTH_C_2Pi);
+
+		if (MTH_M_bGreater(xAngleMax, xAngleMin))
+			bInTolerance = MTH_M_bInRangeEqual(*_p_xAngleToBound, xAngleMin, xAngleMax);
+		else
+			bInTolerance = !MTH_M_bInRange(*_p_xAngleToBound, xAngleMax, xAngleMin);
+
+		if (!bInTolerance)
+		{
+			xDelta = MTH_M_xSub(*_p_xAngleToBound, _xRequestAngle);
+			xDelta = CAM_fn_xSetAngleInIntervalPiPi(xDelta);
+
+			if (MTH_M_bGreater(xDelta, MTH_C_ZERO))
+				xNewAngle = xAngleMax;
+			else
+				xNewAngle = xAngleMin;
+		}
+		else
+			xNewAngle = *_p_xAngleToBound;
+	}
+
+	xDelta = MTH_M_xSub(xNewAngle, *_p_xAngleToBound);
+	xDelta = CAM_fn_xSetAngleInIntervalPiPi(xDelta);
+	*_p_xDeltaAngle = xDelta;
+	if(MTH_M_bGreaterEqual(MTH_M_xAbs(xDelta), CAM_C_xBaseCutAngle))
+	{
+		if (MTH_M_bGreaterZero(xDelta))
+			*_p_xCutAngle = MTH_M_xAdd(*_p_xAngleToBound, CAM_C_xBaseCutAngle);
+		else
+			*_p_xCutAngle = MTH_M_xSub(*_p_xAngleToBound, CAM_C_xBaseCutAngle);
+		*_p_xCutAngle  = CAM_fn_xSetAngleInInterval02Pi(*_p_xCutAngle);
+	}
+	else
+		*_p_xCutAngle = xNewAngle;
+
+	*_p_xAngleToBound = xNewAngle;
+}

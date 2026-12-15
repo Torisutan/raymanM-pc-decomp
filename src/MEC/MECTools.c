@@ -8,6 +8,8 @@
 #include "GMT/GmtFunct.h"
 #include "MEC/MECDef.h"
 #include "HIE/HieSpObj.h"
+#include "SPO/HieExt.h"
+#include "GAM/Actions/StdGame.h"
 
 /* 0x0052DA00 */
 ACP_tdxBool __cdecl MEC_fn_bWallNormal (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stNormal)
@@ -289,4 +291,21 @@ void __cdecl MEC_fn_vDeleteUnderGroundWall ( long lObstacle, DNM_tdstMecObstacle
 			}
 		}
 	}
+}
+
+ACP_tdxBool MEC_fn_bCanCrashActor (DNM_tdstMecObstacle* p_stCollideObstacle)
+{
+	HIE_tdxHandleToSuperObject hSupObj;
+
+	hSupObj = DNM_M_p_stObstacleGetObject (p_stCollideObstacle);
+	if (!HIE_fn_bIsSuperObjectValid(hSupObj))
+		return FALSE;
+	hSupObj = MEC_fn_hGetFatherActor (hSupObj);
+	return (fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_NO_CRASH_CUSTOM_BIT) != C_ulDNM_NO_CRASH_CUSTOM_BIT;
+}
+
+ACP_tdxBool MEC_fn_bMainActor (HIE_tdxHandleToSuperObject hSupObj)
+{
+
+	return (fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT) == C_ulDNM_RAYMAN_CUSTOM_BIT;
 }

@@ -24,7 +24,7 @@ void  __cdecl fn_vGenFree(void *p_vMmgBlock, unsigned char ucChannel);
 void  __cdecl Mmg_fn_v_SetModeAlloc(uint8_t ucModuleId, uint8_t ucNewMode, unsigned char ucChannel);
 
 void  __cdecl Mmg_fn_vWriteOverflowCheckKey(void *pDst);
-char  __cdecl Mmg_fn_b_cIsItEqualToOverflowCheckKey(const void *pGuard);
+char  __cdecl Mmg_fn_b_cIsItEqualToOverflowCheckKey(char *p_cTarget);
 
 void  __cdecl Mmg_fn_v_InitMmg(unsigned char ucModuleId,
                                unsigned char ucMaxBlocksNb,

@@ -610,3 +610,48 @@ MTH_tdxReal INT_fn_xDistancePointToLine ( MTH3D_tdstVector *p_stPoint,
   return MTH3D_M_xVectorGap ( p_stHit, p_stPoint );
 
 }
+
+ACP_tdxBool INT_fn_bDetectIntersectSegmentWithTriangle ( MTH3D_tdstVector *p_stVertexA,
+                                                         MTH3D_tdstVector *p_stVectAB,
+                                                         MTH3D_tdstVector *p_stVertex1,
+                                                         MTH3D_tdstVector *p_stVertex2,
+                                                         MTH3D_tdstVector *p_stVertex3,
+                                                         MTH3D_tdstVector *p_stNormal,
+                                                         MTH_tdxReal xDPlan )
+{
+  MTH_tdxReal xDotProdPara;
+  MTH_tdxReal xDivid;
+  MTH_tdxReal xT;
+  MTH3D_tdstVector stHit;
+
+#if 1
+	if ( !INT_fn_bFastRejectIntersectSegmentWithTriangle(p_stVertexA, p_stVectAB, p_stVertex1, p_stVertex2, p_stVertex3) )
+		return FALSE;
+#endif
+
+  xDotProdPara = MTH3D_M_xDotProductVector ( p_stNormal, p_stVectAB );
+
+  if ( MTH_M_bLessZero ( xDotProdPara ) )
+  {
+    xDivid = MTH_M_xAdd ( MTH3D_M_xDotProductVector ( p_stNormal, p_stVertexA ), xDPlan );
+
+    xT = MTH_M_xNeg ( MTH_M_xDiv ( xDivid, xDotProdPara ) );
+
+    if ( MTH_M_bInUnitEqual ( xT ) )
+    {
+
+      MTH3D_M_vMulAddVector ( &stHit, xT, p_stVectAB, p_stVertexA );
+
+      return INT_fn_bGetPointInTriangle ( &stHit, p_stVertex1, p_stVertex2, p_stVertex3, p_stNormal );
+    }
+    else
+    {
+
+      return FALSE;
+    }
+  }
+  else
+  {
+    return FALSE;
+  }
+}

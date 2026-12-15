@@ -226,6 +226,9 @@ def diff_hint(code, relocs, pe, va, n=2):
 _DEF = re.compile(r"^[A-Za-z_][\w \t\*\(\),]*?\b(\w+)\s*\([^;]*\)\s*$")
 
 
+_DEF_BRACE = re.compile(r"^(?!typedef|struct|union|enum|extern)[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;{}]*\)\s*\{\s*(?:/\*.*)?$")
+
+
 def c_functions(path):
     """Yield (name, start_line, end_line) for top-level function definitions (column-0 braces)."""
     try:
@@ -248,6 +251,14 @@ def c_functions(path):
                 k += 1
             if m and m.group(1) not in ("if", "while", "for", "switch", "return", "sizeof"):
                 yield m.group(1), j + 2, k + 1
+            i = k + 1
+        elif _DEF_BRACE.match(lines[i]):  # CPA also writes `type name (args){` on one line
+            k = i + 1
+            while k < n and not lines[k].startswith("}"):
+                k += 1
+            name = _DEF_BRACE.match(lines[i]).group(1)
+            if name not in ("if", "while", "for", "switch", "return", "sizeof") and k < n:
+                yield name, i + 1, k + 1
             i = k + 1
         else:
             i += 1

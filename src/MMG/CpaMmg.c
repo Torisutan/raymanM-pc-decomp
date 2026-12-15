@@ -97,3 +97,16 @@ void __cdecl Mmg_fn_vWriteOverflowCheckKey(void *pDst)
         *p_cScan = *p_cSource;
     }
 }
+
+char Mmg_fn_b_cIsItEqualToOverflowCheckKey (char * p_cTarget){
+		char * p_cScan;
+		char * p_cSource;
+		unsigned long ulOverflowCheckKey = C_ulOverflowCheckKey;
+
+		for (p_cScan = p_cTarget, p_cSource = (char*) (&ulOverflowCheckKey);
+				p_cScan < p_cTarget+sizeof (C_TypeOfOverflowCheckKeyForBlockWithoutFree);
+				p_cScan++, p_cSource++){
+			if (*p_cScan != *p_cSource) break;
+		}
+		return ((char) (p_cScan == p_cTarget+sizeof (C_TypeOfOverflowCheckKeyForBlockWithoutFree)));
+}

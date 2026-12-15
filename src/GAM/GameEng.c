@@ -22,6 +22,20 @@
 #include "SCT/SectExt.h"
 #include "GAM/AlwAct.h"
 #include "DNM/DNM_types.h"
+#include "GEO/Culling.h"
+#include "GAM/ToolCam.h"
+#include "GAM/STRUCTUR/Engmode.h"
+#include "MEC/dnmcame.h"
+#include "GAM/PlayAnim/PlayAnim.h"
+#include "GAM/effect.h"
+#include "GAM/Actions/MSPrtSrc.h"
+#include "GAM/Actions/SectInfo.h"
+#include "GAM/Actions/cineinfo.h"
+#include "SHW/ShwFunct.h"
+#include "GAM/GAM_pc.h"
+#include "GLI/Object.h"
+#include "GAM/ErrGame.h"
+#include "SPO/HieExt.h"
 
 /* 0x0043DF90 */
 void __cdecl fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_ *h_SupObject)
@@ -135,4 +149,23 @@ void fn_vDesinitInactivePerso()
 			SND_fn_vKillObjectSound2((long)hCharacter,GAM_g_lSoundObjectTypeAnim);
 		}
 	}
+}
+
+void fn_vDestructAllFatherSonLinks(void)
+{
+	HIE_tdxHandleToSuperObject hChild,hNextChild,hMainCharacter;
+	long xI;
+
+	hMainCharacter = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
+	HIE_M_ForEachMovingChildOf(hMainCharacter,hChild,hNextChild,xI)
+	{
+		if( HIE_fn_ulGetSuperObjectType(hChild)==HIE_C_ulActor )
+		{
+			HIE_fn_vChangeFather(hChild,gp_stDynamicWorld, fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild,StandardGame)));
+		}
+	}
+
+	fn_vRecurseDestructChildLink(gp_stDynamicWorld);
+
+	fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
 }

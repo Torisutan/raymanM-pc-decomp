@@ -341,3 +341,23 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCo
 
     return (0);
 }
+
+void fn_vSubTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
+{
+    if ( stOp1->m_ulHighPart == stOp2->m_ulHighPart )
+    {
+        stOp1->m_ulLowPart -= stOp2->m_ulLowPart;
+        stOp1->m_ulHighPart = 0;
+    }
+    else
+    {
+        if ( stOp1->m_ulLowPart >= stOp2->m_ulLowPart )
+            stOp1->m_ulLowPart -= stOp2->m_ulLowPart;
+        else
+        {
+            stOp1->m_ulLowPart += 0xffffffff - stOp2->m_ulLowPart + 1;
+            stOp1->m_ulHighPart--;
+        }
+        stOp1->m_ulHighPart -= stOp2->m_ulHighPart;
+    }
+}

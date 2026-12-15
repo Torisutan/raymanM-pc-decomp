@@ -223,6 +223,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00407970": {
+  "name": "Mmg_fn_b_cIsItEqualToOverflowCheckKey",
+  "src": "src/MMG/CpaMmg.c",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004080B0": {
   "name": "Mmg_fn_p_vGiveTheBeginingAddress",
   "src": "src/MMG/CpaMmg.c",
@@ -864,6 +871,13 @@
   "name": "fn_vRecurseDestructChildLink",
   "src": "src/GAM/GameEng.c",
   "len": 118,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043E030": {
+  "name": "fn_vDestructAllFatherSonLinks",
+  "src": "src/GAM/GameEng.c",
+  "len": 108,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1693,6 +1707,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004EE2F0": {
+  "name": "CAM_fn_vBoundAngleWithTolerance",
+  "src": "src/AI/CAM_Base.c",
+  "len": 508,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004EE5D0": {
   "name": "CAM_fn_vRotateCameraAxis",
   "src": "src/AI/CAM_Base.c",
@@ -1781,6 +1802,13 @@
   "name": "CAM_fn_vComputeCineinfoCurrentForAPosition",
   "src": "src/AI/CAM_Vis.c",
   "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004F1BF0": {
+  "name": "CAM_fn_cCanResetConstraintMoveVisFailure",
+  "src": "src/AI/CAM_Vis.c",
+  "len": 287,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1914,6 +1942,13 @@
   "name": "INT_fn_bIntersectSegmentWithTriangle2",
   "src": "src/INT/Inters.c",
   "len": 375,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00508880": {
+  "name": "INT_fn_bDetectIntersectSegmentWithTriangle",
+  "src": "src/INT/Inters.c",
+  "len": 293,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2176,6 +2211,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0052DAE0": {
+  "name": "MEC_fn_bCanCrashActor",
+  "src": "src/MEC/MECTools.c",
+  "len": 42,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0052DB90": {
   "name": "MEC_fn_vComputeCollisionTranslation",
   "src": "src/MEC/MECTools.c",
@@ -2236,6 +2278,13 @@
   "name": "MEC_fn_hGetFatherActor",
   "src": "src/MEC/MECTools.c",
   "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0052F310": {
+  "name": "MEC_fn_bMainActor",
+  "src": "src/MEC/MECTools.c",
+  "len": 31,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2404,6 +2453,13 @@
   "name": "fn_vAddTimerValues",
   "src": "src/TMR/Timer.c",
   "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053E5A0": {
+  "name": "fn_vSubTimerValues",
+  "src": "src/TMR/Timer.c",
+  "len": 83,
   "verdict": "EXACT",
   "diffs": 0
  },

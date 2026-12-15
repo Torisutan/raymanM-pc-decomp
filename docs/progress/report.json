@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 3.6995,
+"fuzzyMatchPercent": 3.8274,
 "totalCode": "1097066",
-"matchedCode": "40558",
-"matchedCodePercent": 3.697,
+"matchedCode": "41961",
+"matchedCodePercent": 3.8248,
 "totalFunctions": 5800,
-"matchedFunctions": 353,
-"matchedFunctionsPercent": 6.0862,
+"matchedFunctions": 361,
+"matchedFunctionsPercent": 6.2241,
 "completeCode": "0",
 "totalUnits": 81,
 "completeUnits": 80
@@ -151,13 +151,13 @@
 "name": "src/AI/CAM_Base.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "3994",
-"matchedCode": "3994",
+"totalCode": "4502",
+"matchedCode": "4502",
 "matchedCodePercent": 100.0,
-"totalFunctions": 8,
-"matchedFunctions": 8,
+"totalFunctions": 9,
+"matchedFunctions": 9,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "3994"
+"completeCode": "4502"
 },
 "functions": [
 {
@@ -165,6 +165,12 @@
 "size": "573",
 "fuzzyMatchPercent": 100.0,
 "address": "5168336"
+},
+{
+"name": "CAM_fn_vBoundAngleWithTolerance",
+"size": "508",
+"fuzzyMatchPercent": 100.0,
+"address": "5169904"
 },
 {
 "name": "CAM_fn_vRotateCameraAxis",
@@ -331,13 +337,13 @@
 "name": "src/AI/CAM_Vis.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1266",
-"matchedCode": "1266",
+"totalCode": "1553",
+"matchedCode": "1553",
 "matchedCodePercent": 100.0,
-"totalFunctions": 7,
-"matchedFunctions": 7,
+"totalFunctions": 8,
+"matchedFunctions": 8,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1266"
+"completeCode": "1553"
 },
 "functions": [
 {
@@ -375,6 +381,12 @@
 "size": "35",
 "fuzzyMatchPercent": 100.0,
 "address": "5184272"
+},
+{
+"name": "CAM_fn_cCanResetConstraintMoveVisFailure",
+"size": "287",
+"fuzzyMatchPercent": 100.0,
+"address": "5184496"
 },
 {
 "name": "CAM_fn_vRestoreNormalState",
@@ -1489,13 +1501,13 @@
 "name": "src/GAM/GameEng.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "680",
-"matchedCode": "680",
+"totalCode": "788",
+"matchedCode": "788",
 "matchedCodePercent": 100.0,
-"totalFunctions": 4,
-"matchedFunctions": 4,
+"totalFunctions": 5,
+"matchedFunctions": 5,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "680"
+"completeCode": "788"
 },
 "functions": [
 {
@@ -1509,6 +1521,12 @@
 "size": "118",
 "fuzzyMatchPercent": 100.0,
 "address": "4448176"
+},
+{
+"name": "fn_vDestructAllFatherSonLinks",
+"size": "108",
+"fuzzyMatchPercent": 100.0,
+"address": "4448304"
 },
 {
 "name": "fn_vClearDynamicHierarchy",
@@ -2656,13 +2674,13 @@
 "name": "src/INT/Inters.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "5344",
-"matchedCode": "5344",
+"totalCode": "5637",
+"matchedCode": "5637",
 "matchedCodePercent": 100.0,
-"totalFunctions": 16,
-"matchedFunctions": 16,
+"totalFunctions": 17,
+"matchedFunctions": 17,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "5344"
+"completeCode": "5637"
 },
 "functions": [
 {
@@ -2736,6 +2754,12 @@
 "size": "375",
 "fuzzyMatchPercent": 100.0,
 "address": "5277440"
+},
+{
+"name": "INT_fn_bDetectIntersectSegmentWithTriangle",
+"size": "293",
+"fuzzyMatchPercent": 100.0,
+"address": "5277824"
 },
 {
 "name": "INT_fn_bGetInclusionPointInSphere",
@@ -2926,13 +2950,13 @@
 "name": "src/MEC/MECTools.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2154",
-"matchedCode": "2154",
+"totalCode": "2227",
+"matchedCode": "2227",
 "matchedCodePercent": 100.0,
-"totalFunctions": 12,
-"matchedFunctions": 12,
+"totalFunctions": 14,
+"matchedFunctions": 14,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2154"
+"completeCode": "2227"
 },
 "functions": [
 {
@@ -2952,6 +2976,12 @@
 "size": "73",
 "fuzzyMatchPercent": 100.0,
 "address": "5429904"
+},
+{
+"name": "MEC_fn_bCanCrashActor",
+"size": "42",
+"fuzzyMatchPercent": 100.0,
+"address": "5429984"
 },
 {
 "name": "MEC_fn_vComputeCollisionTranslation",
@@ -3006,6 +3036,12 @@
 "size": "25",
 "fuzzyMatchPercent": 100.0,
 "address": "5435856"
+},
+{
+"name": "MEC_fn_bMainActor",
+"size": "31",
+"fuzzyMatchPercent": 100.0,
+"address": "5436176"
 }
 ]
 },
@@ -3013,13 +3049,13 @@
 "name": "src/MMG/CpaMmg.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "292",
-"matchedCode": "292",
+"totalCode": "343",
+"matchedCode": "343",
 "matchedCodePercent": 100.0,
-"totalFunctions": 4,
-"matchedFunctions": 4,
+"totalFunctions": 5,
+"matchedFunctions": 5,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "292"
+"completeCode": "343"
 },
 "functions": [
 {
@@ -3027,6 +3063,12 @@
 "size": "46",
 "fuzzyMatchPercent": 100.0,
 "address": "4225344"
+},
+{
+"name": "Mmg_fn_b_cIsItEqualToOverflowCheckKey",
+"size": "51",
+"fuzzyMatchPercent": 100.0,
+"address": "4225392"
 },
 {
 "name": "Mmg_fn_p_vGiveTheBeginingAddress",
@@ -3265,13 +3307,13 @@
 "name": "src/TMR/Timer.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2121",
-"matchedCode": "2121",
+"totalCode": "2204",
+"matchedCode": "2204",
 "matchedCodePercent": 100.0,
-"totalFunctions": 9,
-"matchedFunctions": 9,
+"totalFunctions": 10,
+"matchedFunctions": 10,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2121"
+"completeCode": "2204"
 },
 "functions": [
 {
@@ -3279,6 +3321,12 @@
 "size": "37",
 "fuzzyMatchPercent": 100.0,
 "address": "5498224"
+},
+{
+"name": "fn_vSubTimerValues",
+"size": "83",
+"fuzzyMatchPercent": 100.0,
+"address": "5498272"
 },
 {
 "name": "TMR_fn_wInitLibrary",
@@ -3355,10 +3403,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "1056322",
+"totalCode": "1054919",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 5446,
+"totalFunctions": 5438,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -4353,12 +4401,6 @@
 "size": "74",
 "fuzzyMatchPercent": 0.0,
 "address": "4225264"
-},
-{
-"name": "FUN_00407970",
-"size": "51",
-"fuzzyMatchPercent": 0.0,
-"address": "4225392"
 },
 {
 "name": "FUN_004079b0",
@@ -8889,12 +8931,6 @@
 "size": "229",
 "fuzzyMatchPercent": 0.0,
 "address": "4447152"
-},
-{
-"name": "FUN_0043e030",
-"size": "108",
-"fuzzyMatchPercent": 0.0,
-"address": "4448304"
 },
 {
 "name": "FUN_0043e380",
@@ -25607,12 +25643,6 @@
 "address": "5169552"
 },
 {
-"name": "FUN_004ee2f0",
-"size": "508",
-"fuzzyMatchPercent": 0.0,
-"address": "5169904"
-},
-{
 "name": "FUN_004ee4f0",
 "size": "217",
 "fuzzyMatchPercent": 0.0,
@@ -25719,12 +25749,6 @@
 "size": "168",
 "fuzzyMatchPercent": 0.0,
 "address": "5184320"
-},
-{
-"name": "FUN_004f1bf0",
-"size": "287",
-"fuzzyMatchPercent": 0.0,
-"address": "5184496"
 },
 {
 "name": "FUN_004f1d50",
@@ -26025,12 +26049,6 @@
 "size": "338",
 "fuzzyMatchPercent": 0.0,
 "address": "5277088"
-},
-{
-"name": "FUN_00508880",
-"size": "293",
-"fuzzyMatchPercent": 0.0,
-"address": "5277824"
 },
 {
 "name": "FUN_00508be0",
@@ -28073,12 +28091,6 @@
 "address": "5427744"
 },
 {
-"name": "FUN_0052dae0",
-"size": "42",
-"fuzzyMatchPercent": 0.0,
-"address": "5429984"
-},
-{
 "name": "FUN_0052db10",
 "size": "28",
 "fuzzyMatchPercent": 0.0,
@@ -28191,12 +28203,6 @@
 "size": "159",
 "fuzzyMatchPercent": 0.0,
 "address": "5436016"
-},
-{
-"name": "FUN_0052f310",
-"size": "31",
-"fuzzyMatchPercent": 0.0,
-"address": "5436176"
 },
 {
 "name": "FUN_0052f330",
@@ -28857,12 +28863,6 @@
 "size": "320",
 "fuzzyMatchPercent": 0.0,
 "address": "5497904"
-},
-{
-"name": "FUN_0053e5a0",
-"size": "83",
-"fuzzyMatchPercent": 0.0,
-"address": "5498272"
 },
 {
 "name": "FUN_0053ee60",

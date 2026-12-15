@@ -16,6 +16,8 @@
 
 #define C_TypeOfOverflowCheckKeyForBlockWithoutFree unsigned long
 
+#define C_ulOverflowCheckKey				(0XE123456E)
+
 typedef struct tdstInformationHeaderOfBolckWithoutFree_{
         unsigned char ucBoundededHeaderSize;
         unsigned char ucAlignment;

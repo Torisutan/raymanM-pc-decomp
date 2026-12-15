@@ -211,3 +211,40 @@ void CAM_fn_vRestoreNormalState(CAM_tdstUpdateCamera *_p_stStruct)
 
 	CAM_fn_vComputeMovePosWithDynTheta(_p_stStruct);
 }
+
+char CAM_fn_cCanResetConstraintMoveVisFailure(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stWanted)
+{
+
+	MTH3D_tdstVector	stTempVector, stTempVector1;
+	MTH_tdxReal			xNorm, xNorm1;
+
+	if(_p_stStruct->hCineinfo->eState == CAM_e_State_GoToOptimal)
+		return 1;
+
+	if(MTH_M_bGreaterEqual(_p_stStruct->hCineinfo->xCounter4,CAM_C_xTickTimeFindBetterPosIfNoMove))
+		return 1;
+
+	if(!(_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_ConstraintMoveVisFailure))
+		return 1;
+
+	MTH3D_M_vSubVector
+	(
+		&stTempVector,
+		_p_stWanted,
+		&_p_stStruct->hCineinfo->stLastFailedOrigin
+	);
+	xNorm = MTH3D_M_xNormVector(&stTempVector);
+
+	MTH3D_M_vSubVector
+	(
+		&stTempVector1,
+		&_p_stStruct->hCineinfo->stLastFailedWanted,
+		&_p_stStruct->hCineinfo->stLastFailedOrigin
+	);
+	xNorm1 = MTH3D_M_xNormVector(&stTempVector1);
+
+	if(MTH_M_bLessEqual(xNorm, MTH_M_xAdd(xNorm1, MTH_C_Inv2)))
+		return 0;
+
+	return 1;
+}
