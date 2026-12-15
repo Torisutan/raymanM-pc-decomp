@@ -216,6 +216,41 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00403D40": {
+  "name": "IPT_fn_vActivateAllEntryElements",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403D70": {
+  "name": "IPT_PC_fn_vDesactivateAllEntryElements",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404810": {
+  "name": "IPT_fn_bIsEntryActionValid",
+  "src": "src/IPT/IPT_Anal.c",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406FB0": {
+  "name": "IPT_fn_bIsValidated",
+  "src": "src/IPT/IPT_Anal.c",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406FF0": {
+  "name": "IPT_fn_bIsInvalidated",
+  "src": "src/IPT/IPT_Anal.c",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00407940": {
   "name": "Mmg_fn_vWriteOverflowCheckKey",
   "src": "src/MMG/CpaMmg.c",

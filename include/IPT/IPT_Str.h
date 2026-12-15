@@ -52,6 +52,7 @@ typedef struct IPT_tdstEntryElement_
  unsigned long ulNumberOfKeyWordElement;
  struct IPT_tdstKeyWordElement_ *d_stKeyWordElementArray;
 
+ char *p_szActionName;
  char *p_szEntryName;
  signed long lState;
  MTH_tdxReal	xAnalogicValue;
@@ -88,9 +89,9 @@ typedef struct IPT_tdstKeyAndPadDefine_
 #ifdef ACP_PC_RETAIL_LAYOUT
 typedef char IPT_ct_assert_HistoricElement_size[(sizeof(IPT_tdstHistoricElement) == 6) ? 1 : -1];
 typedef char IPT_ct_assert_KeyWordElement_size[(sizeof(IPT_tdstKeyWordElement) == 8) ? 1 : -1];
-typedef char IPT_ct_assert_EntryElement_size[(sizeof(IPT_tdstEntryElement) == 0x18) ? 1 : -1];
-typedef char IPT_ct_assert_lState_off[(offsetof(IPT_tdstEntryElement, lState) == 0x0C) ? 1 : -1];
-typedef char IPT_ct_assert_xAnalog_off[(offsetof(IPT_tdstEntryElement, xAnalogicValue) == 0x10) ? 1 : -1];
+typedef char IPT_ct_assert_EntryElement_size[(sizeof(IPT_tdstEntryElement) == 0x1C) ? 1 : -1];
+typedef char IPT_ct_assert_lState_off[(offsetof(IPT_tdstEntryElement, lState) == 0x10) ? 1 : -1];
+typedef char IPT_ct_assert_xAnalog_off[(offsetof(IPT_tdstEntryElement, xAnalogicValue) == 0x14) ? 1 : -1];
 typedef char IPT_ct_assert_Input_KeyboardType[(offsetof(IPT_tdstInput, ucKeyboardType) == 0x6DE) ? 1 : -1];
 typedef char IPT_ct_assert_Input_EventHistoric[(offsetof(IPT_tdstInput, hEventHistoric) == 0x718) ? 1 : -1];
 typedef char IPT_ct_assert_Input_size[(sizeof(IPT_tdstInput) == 0xB20) ? 1 : -1];
