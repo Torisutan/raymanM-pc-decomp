@@ -382,3 +382,52 @@ void CAM_fn_vBoundAngleWithTolerance
 
 	*_p_xAngleToBound = xNewAngle;
 }
+
+/* 0x004EE4F0 */
+void CAM_fn_vComputeCameraAxisAngles
+(
+	CAM_tdstUpdateCamera	*_p_stStruct,
+	MTH3D_tdstVector		*_p_stCameraAxis,
+	MTH3D_tdstVector		*_p_stCamTargetAxis,
+	MTH_tdxReal				*_p_xHorAngle,
+	MTH_tdxReal				*_p_xVerAngle
+)
+{
+
+	MTH_tdxReal							xTemp, xShiftAlpha, xShiftTheta;
+	MTH_tdxReal							xAngleTheta;
+	MS_tdxHandleToInternalCineinfo		hCineInfoWork;
+
+	hCineInfoWork = _p_stStruct->hCineinfoWork;
+
+	CAM_fn_vComputeAnglesBetweenTwoVectors(hCineInfoWork, _p_stCameraAxis, _p_stCamTargetAxis,
+			_p_xHorAngle, _p_xVerAngle, &_p_stStruct->stCptPos.stRefAxisZ);
+
+	if ((_p_stStruct->hCineinfo->ucPerIAFlags & C_PerIAFlags_NoShift) ||
+		(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoShiftUntilPosReached))
+	{
+		xShiftAlpha = MTH_C_ZERO;
+		xShiftTheta = MTH_C_ZERO;
+	}
+	else
+	{
+		xShiftAlpha = _p_stStruct->hCineinfoWork->xAngleShiftAlpha;
+		xShiftTheta = _p_stStruct->hCineinfoWork->xAngleShiftTheta;
+	}
+
+	_p_stStruct->cHasCutAlpha = 0;
+
+	CAM_fn_vBoundAngleWithTolerance(_p_stStruct, _p_xHorAngle, &_p_stStruct->xAngleAlphaCut,
+			&_p_stStruct->xAngleDeltaAlphaCut, _p_stStruct->hCineinfoWork->xAngleAlpha, xShiftAlpha);
+
+	if(!(MTH_M_bEqual(*_p_xHorAngle, _p_stStruct->xAngleAlphaCut)))
+		_p_stStruct->cHasCutAlpha = 1;
+
+	if(_p_stStruct->hCineinfo->eState == CAM_e_State_GoToComputedOptimal)
+		xAngleTheta = _p_stStruct->hCineinfoCurrent->xAngleTheta;
+	else
+		xAngleTheta = _p_stStruct->hCineinfoWork->xAngleTheta;
+
+	CAM_fn_vBoundAngleWithTolerance(_p_stStruct, _p_xVerAngle, &xTemp, &xTemp,
+					xAngleTheta, xShiftTheta);
+}

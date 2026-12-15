@@ -51,3 +51,13 @@ BOOL PLA_fn_bTestIfEndOfAction(HIE_tdstSuperObject *hSuperObj)
 	}
 	return(FALSE);
 }
+
+static HIE_tdxHandleToSuperObject PLA_g_d_stSupObjHeap;
+
+/* 0x00434100 */
+void __cdecl PLA_fn_vCreateSupObjHeap(void)
+{
+
+    PLA_g_d_stSupObjHeap = HIE_fn_p_stCreateSuperObjectTab(__PLA_NB_MAX_SUPOBJ__ + 1);
+    g_Randomhandle = 0;
+}

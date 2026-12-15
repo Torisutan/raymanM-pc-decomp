@@ -741,6 +741,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00434100": {
+  "name": "PLA_fn_vCreateSupObjHeap",
+  "src": "src/GAM/PlayAnim/PlayAnim.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00434A50": {
   "name": "PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy",
   "src": "src/GAM/PlayAnim/PlayAnim.c",
@@ -1718,6 +1725,13 @@
   "name": "CAM_fn_vBoundAngleWithTolerance",
   "src": "src/AI/CAM_Base.c",
   "len": 508,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EE4F0": {
+  "name": "CAM_fn_vComputeCameraAxisAngles",
+  "src": "src/AI/CAM_Base.c",
+  "len": 217,
   "verdict": "EXACT",
   "diffs": 0
  },
