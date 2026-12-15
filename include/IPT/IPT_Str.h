@@ -41,6 +41,7 @@ union tdu_KeyWordElementUnion_
 typedef struct IPT_tdstKeyWordElement_
 {
  union tdu_KeyWordElementUnion_ u_ElementUnion;
+ union tdu_KeyWordElementUnion_ u_ElementUnionDefault;
 
  unsigned char ucResult;
  unsigned char ucMinCounterInput;
@@ -88,7 +89,7 @@ typedef struct IPT_tdstKeyAndPadDefine_
 
 #ifdef ACP_PC_RETAIL_LAYOUT
 typedef char IPT_ct_assert_HistoricElement_size[(sizeof(IPT_tdstHistoricElement) == 6) ? 1 : -1];
-typedef char IPT_ct_assert_KeyWordElement_size[(sizeof(IPT_tdstKeyWordElement) == 8) ? 1 : -1];
+typedef char IPT_ct_assert_KeyWordElement_size[(sizeof(IPT_tdstKeyWordElement) == 0xC) ? 1 : -1];
 typedef char IPT_ct_assert_EntryElement_size[(sizeof(IPT_tdstEntryElement) == 0x1C) ? 1 : -1];
 typedef char IPT_ct_assert_lState_off[(offsetof(IPT_tdstEntryElement, lState) == 0x10) ? 1 : -1];
 typedef char IPT_ct_assert_xAnalog_off[(offsetof(IPT_tdstEntryElement, xAnalogicValue) == 0x14) ? 1 : -1];

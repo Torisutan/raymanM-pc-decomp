@@ -230,10 +230,31 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00403F90": {
+  "name": "IPT_fn_hSearchElementInOptionWithKeyWord",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 109,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404000": {
+  "name": "IPT_fn_bModifyIPTAction",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 52,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00404810": {
   "name": "IPT_fn_bIsEntryActionValid",
   "src": "src/IPT/IPT_Anal.c",
   "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00405F70": {
+  "name": "IPT_fn_bIsKeyWordValid_Sequence",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 63,
   "verdict": "EXACT",
   "diffs": 0
  },
