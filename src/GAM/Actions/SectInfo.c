@@ -7,3 +7,42 @@
 #include "ERM/CpaError.h"
 #include "GAM/MSlight.h"
 #include "GAM/Actions/SectInfo.h"
+#include "GAM/ErrGame.h"
+
+/* 0x00436EA0 */
+void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
+{
+	if (p_stObject==NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+	if (p_stObject->h_SectInfo!=NULL)
+		M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+	p_stObject->h_SectInfo = fn_h_SectInfoRealAlloc();
+}
+
+/* 0x004370F0 */
+void fn_vSectInfoDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
+{
+	if (p_stObject==NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+	if (p_stObject->h_SectInfo==NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
+
+    switch (eObjectInit)
+    {
+    case OTI_MapLoaded:
+    case OTI_ReinitTheMap:
+    case OTI_LoadSavedGame:
+    case OTI_AlwaysCreated:
+    case OTI_PlayerDead:
+        if (M_GetSuperObject(p_stObject))
+        {
+            fn_vRemoveObjectInSectorList(M_GetSuperObject(p_stObject));
+        }
+        break;
+    default:
+        break;
+    }
+}

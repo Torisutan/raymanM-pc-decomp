@@ -4,6 +4,7 @@
 #include "GEO/GeoMem.h"
 #include "GLI/Init_Gli_helpers.h"
 #include "GLI/GLD.h"
+#include "GLI/Vpt3D.h"
 
 static struct GLI_tdstCamera_ *p_stCamAntiBug;
 
@@ -25,4 +26,34 @@ void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewpo
 		p_stCamAntiBug = p_stCam;
 
 	GLI_xAdjustCameraToViewport2( &stDevAttrib, &stViewAttrib, p_stCam );
+}
+
+/* 0x00410610 */
+void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, GLI_tdstCamera *p_stCam )
+{
+    GLD_tdstViewportAttributes      stViewAttrib;
+    GLI_tdstSpecificAttributesFor3D *p_stSpecAttrib3D;
+
+    if ( !GLD_bGetViewportAttributes( hDevice, hViewport, &stViewAttrib ) )
+        return;
+    p_stSpecAttrib3D = (GLI_tdstSpecificAttributesFor3D *)stViewAttrib.p_vSpecificToXD;
+
+    if ( p_stCam != p_stSpecAttrib3D->p_stCam )
+    {
+        p_stSpecAttrib3D->p_stCam = p_stCam;
+        GLI_xAdjustCameraToViewport ( hDevice, hViewport, p_stCam );
+    }
+}
+
+/* 0x00410660 */
+void __cdecl GLI_xGetViewportCamera(short hDevice, short hViewport, struct GLI_tdstCamera_ **p_stCam)
+{
+    struct GLD_tdstViewportAttributes_ stViewAttrib;
+    GLI_tdstSpecificAttributesFor3D *p_stSpecAttrib3D;
+
+    if ( !GLD_bGetViewportAttributes( hDevice, hViewport, &stViewAttrib ) )
+      return ;
+
+    p_stSpecAttrib3D = (GLI_tdstSpecificAttributesFor3D *)stViewAttrib.p_vSpecificToXD;
+    (*p_stCam) = p_stSpecAttrib3D->p_stCam ;
 }

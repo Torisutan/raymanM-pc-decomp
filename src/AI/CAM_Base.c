@@ -5,6 +5,7 @@
 #include "GAM/ChanList.h"
 #include "MTH/MTH_xNeg.h"
 #include "AI/CAM_Tool.h"
+#include "GAM/Actions/3dData.h"
 
 char cRefAxisIsAlreadyComputed;
 
@@ -430,4 +431,51 @@ void CAM_fn_vComputeCameraAxisAngles
 
 	CAM_fn_vBoundAngleWithTolerance(_p_stStruct, _p_xVerAngle, &xTemp, &xTemp,
 					xAngleTheta, xShiftTheta);
+}
+
+/* 0x004EE190 */
+void CAM_fn_vComputeTarget(CAM_tdstUpdateCamera *_p_stStruct)
+{
+
+	MTH3D_tdstVector			stTempLook;
+    HIE_tdstSuperObject		   *h_Perso;
+	unsigned char				ucChannel;
+	CHN_tdxHandleToChannelArray hChannelList;
+	MS_tdxHandleTo3dData		h3dData;
+
+	if(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed)
+	{
+		MTH3D_M_vCopyVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->hCineinfo->stForceTarget);
+	}
+
+	else if (_p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)
+	{
+		MTH3D_M_vNullVector(&_p_stStruct->stCptPos.stTarget);
+	}
+
+	else if(_p_stStruct->hCineinfoWork->hSecondSuperObjectTargeted)
+	{
+		MTH3D_M_vCopyVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos);
+	}
+
+	else
+	{
+
+		h_Perso = _p_stStruct->hCineinfoWork->hSuperObjectTargeted;
+		if ((ucChannel = CAM_fn_cCineInfoGetChannel(_p_stStruct->hCineinfoWork)) != C_ucUnknownChannel)
+		{
+
+			h3dData = M_GetMSHandle(h_Perso, 3dData);
+			hChannelList = h3dData->hArrayOfChannels;
+			h_Perso = hChannelList ? hChannelList[(unsigned int)(short)ucChannel].hSupObject : NULL;
+		}
+
+		MTH3D_M_vCopyVector(&stTempLook, &_p_stStruct->hCineinfoWork->stShiftTarget);
+
+		POS_fn_vRotateVector(&stTempLook, HIE_fn_hGetSuperObjectGlobalMatrix(h_Perso), &stTempLook);
+		MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook);
+
+		MTH3D_M_vAddVector(&_p_stStruct->stCptPos.stTarget, &_p_stStruct->stTargetedPersoPos, &stTempLook);
+
+	}
 }

@@ -6,6 +6,7 @@
 #include "COL/Inters.h"
 #include "COL/Futil.h"
 #include "COL/Box.h"
+#include "INT/Inters.h"
 
 /* 0x005073F0 */
 ACP_tdxBool
@@ -654,4 +655,52 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithTriangle ( MTH3D_tdstVector *p_stV
   {
     return FALSE;
   }
+}
+
+/* 0x005072C0 */
+ACP_tdxIndex
+INT_fn_xTrinomeResolution(MTH_tdxReal xA, MTH_tdxReal xB, MTH_tdxReal xC,
+                          MTH_tdxReal *p_xT1, MTH_tdxReal *p_xT2)
+{
+    MTH_tdxReal xDelta;
+    MTH_tdxReal xDeltaSqrt;
+    MTH_tdxReal xDiv;
+
+    if (MTH_M_bDifferentZero(xA))
+    {
+        xDelta = MTH_M_xSub(MTH_M_xMul(xB, xB),
+                            MTH_M_xMul(MTH_M_xMul(xC, xA), MTH_C_4));
+        if (MTH_M_bGreaterZero(xDelta))
+        {
+            xDeltaSqrt = MTH_M_xSqrt(xDelta);
+            xB         = MTH_M_xNeg(xB);
+            xDiv       = MTH_M_xDiv(MTH_C_ONE, MTH_M_xAdd(xA, xA));
+            *p_xT1 = MTH_M_xMul(MTH_M_xAdd(xDeltaSqrt, xB), xDiv);
+            *p_xT2 = MTH_M_xMul(MTH_M_xSub(xB, xDeltaSqrt), xDiv);
+            return INT_C_xTwoSolutions;
+        }
+        else if (MTH_M_bLessZero(xDelta))
+        {
+            return INT_C_xNoSolution;
+        }
+        else if (MTH_M_bEqualZero(xDelta))
+        {
+            *p_xT1 = MTH_M_xNeg(MTH_M_xDiv(xB, MTH_M_xAdd(xA, xA)));
+            return INT_C_xOneSolution;
+        }
+    }
+    else
+    {
+        if (MTH_M_bDifferentZero(xB))
+        {
+            *p_xT1 = MTH_M_xNeg(MTH_M_xDiv(xC, xB));
+            return INT_C_xOneSolution;
+        }
+        else
+        {
+            return INT_C_xNoSolution;
+        }
+    }
+
+    return INT_C_xNoSolution;
 }

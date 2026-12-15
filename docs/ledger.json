@@ -489,6 +489,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00410610": {
+  "name": "GLI_xSetViewportCamera",
+  "src": "src/GLI/Camera.c",
+  "len": 66,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00410660": {
+  "name": "GLI_xGetViewportCamera",
+  "src": "src/GLI/Camera.c",
+  "len": 46,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00414D50": {
   "name": "GLI_xGetMaterialAmbientCoef",
   "src": "src/GLI/Material.c",
@@ -769,6 +783,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00436EA0": {
+  "name": "fn_vSectInfoAlloc",
+  "src": "src/GAM/Actions/SectInfo.c",
+  "len": 106,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004370F0": {
+  "name": "fn_vSectInfoDesinit",
+  "src": "src/GAM/Actions/SectInfo.c",
+  "len": 145,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00437710": {
   "name": "CAM_fn_vAssignCameraToAViewport",
   "src": "src/GAM/ToolCam.c",
@@ -979,6 +1007,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0043F3E0": {
+  "name": "GAM_PC_fn_vRewindEngineClock",
+  "src": "src/GAM/Input.c",
+  "len": 83,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043F820": {
+  "name": "fn_vMicroDesinit",
+  "src": "src/GAM/Actions/MS_Micro.c",
+  "len": 98,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00441F40": {
   "name": "fn_h_GetCurrentDNMIdCard",
   "src": "src/GAM/ia_dnm.c",
@@ -1123,6 +1165,20 @@
   "name": "fn_vMSPrtSrcDesinit",
   "src": "src/GAM/Actions/MSPrtSrc.c",
   "len": 98,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443F20": {
+  "name": "fn_vMSWayAlloc",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 106,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00443FB0": {
+  "name": "fn_vMSWayDesinit",
+  "src": "src/GAM/Actions/MSWay.c",
+  "len": 104,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1875,6 +1931,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004EE190": {
+  "name": "CAM_fn_vComputeTarget",
+  "src": "src/AI/CAM_Base.c",
+  "len": 349,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004EE2F0": {
   "name": "CAM_fn_vBoundAngleWithTolerance",
   "src": "src/AI/CAM_Base.c",
@@ -2033,6 +2096,13 @@
   "name": "fn_bIsTypeOfGMT",
   "src": "src/AI/Cond.c",
   "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005072C0": {
+  "name": "INT_fn_xTrinomeResolution",
+  "src": "src/INT/Inters.c",
+  "len": 302,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2530,6 +2600,27 @@
   "name": "SAI_fn_bInsertArrayInTable",
   "src": "src/SAI/SAI_Pub.c",
   "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053BED0": {
+  "name": "SAI_fn_eVerifyFlags",
+  "src": "src/SAI/SAI_Priv.c",
+  "len": 152,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053BF70": {
+  "name": "fn_hSearchAnElementInList",
+  "src": "src/SAI/SAI_Priv.c",
+  "len": 50,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053BFB0": {
+  "name": "SAI_fn_bFreeAnElementFromList",
+  "src": "src/SAI/SAI_Priv.c",
+  "len": 101,
   "verdict": "EXACT",
   "diffs": 0
  },
