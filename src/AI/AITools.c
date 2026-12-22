@@ -1,37 +1,133 @@
 #include <stddef.h>
+#include "acp_base.h"
 #include "MTH/MTH_flt.h"
-#include "MTH/MTH_xNeg.h"
-#include "AI/AI_types.h"
+
+#include "AI.h"
 #include "FON/fontext.h"
-#include "GAM/GAM_types.h"
-#include "DNM/DNM_types.h"
-#include "DNM/DNM.h"
-#include "MEC/MEC.h"
+#include "GAM.h"
+#include "MEC.h"
+#include "MEC/MecBase.h"
+
 #include "AI/AITools.h"
-#include "PRT/PRT_types.h"
+#include "HDL/HDL.h"
+#include "MTH/MTH3D.h"
+#include "MTH/MTH2D.h"
+#include "GEO.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
+#include "POS.h"
+#include "PRT/PrtSrc.h"
+#include "PRT/PrtSyst.h"
+#include "PRT/PointPrt.h"
+#include "PRT/SegmtPrt.h"
+#include "PRT/SprtPrt.h"
+
+#define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
+#undef _WP_D_WAYPOINT_FRIEND_
+
 #include "GAM/Actions/cineinfo.h"
 
 /* 0x004E7E10 */
-char *__cdecl fn_szGetStringFromTextOrStringParam(AI_tdstGetSetParam *p_stValue)
+char *__cdecl fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
 {
-    char *pszString = NULL;
+  char *pszString = NULL;
 
-    if (p_stValue->eType == E_vt_String)
-    {
-        pszString = p_stValue->uParam.szString;
-    }
-    else if (p_stValue->eType == E_vt_Text)
-    {
-        pszString = FON_fn_szGetTextPointerForHandle(
-            (FON_tdxHandleOfText)p_stValue->uParam.lValue);
-    }
+  if ( M_GetSetParam_Type(p_stValue) == E_vt_String )
+  {
+  	pszString = M_GetSetParam_szString(p_stValue);
+  }
+  else if ( M_GetSetParam_Type(p_stValue) == E_vt_Text )
+  {
 
-    return pszString;
+  	pszString = FON_fn_szGetTextPointerForHandle(M_GetSetParam_hText(p_stValue));
+
+  }
+  return pszString;
+}
+
+/* 0x004E8120 */
+MTH_tdxReal __cdecl fn_xComputeDirectionAngle(MTH3D_tdstVector *p_stVector)
+{
+    MTH_tdxReal xRealX, xRealY, xAngle;
+
+    xRealX = MTH3D_M_xGetXofVector(p_stVector);
+    xRealY = MTH3D_M_xGetYofVector(p_stVector);
+
+    if (xRealX) xAngle = MTH_M_xATan(MTH_M_xDiv(xRealY, xRealX));
+    else if (MTH_M_bLess(xRealY, MTH_C_ZERO)) xAngle = MTH_M_xNeg(MTH_C_PiBy2);
+    else xAngle = MTH_C_PiBy2;
+
+    if (MTH_M_bLess(xRealX, MTH_C_ZERO)) xAngle = MTH_M_xAdd(xAngle, MTH_C_Pi);
+    if (MTH_M_bLess(xAngle, MTH_C_ZERO))  xAngle = MTH_M_xAdd(xAngle, MTH_C_2Pi);
+
+    xAngle = MTH_M_xAdd(xAngle, MTH_C_PiBy2);
+    if (MTH_M_bGreater(xAngle, MTH_C_2Pi)) xAngle = MTH_M_xSub(xAngle, MTH_C_2Pi);
+
+    return (xAngle);
+}
+
+/* 0x004E81C0 */
+MTH_tdxReal __cdecl fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowed, MTH_tdxReal xAngleToFollow)
+{
+    MTH_tdxReal xDeltaAngle = MTH_M_xSub(xAngleToFollow, xAngleFollowed);
+
+    if (MTH_M_bGreater(xDeltaAngle, MTH_C_ZERO))
+    {
+        if (MTH_M_bGreater(xDeltaAngle, MTH_C_Pi))
+        {
+            xDeltaAngle = MTH_M_xSub(xDeltaAngle, MTH_C_2Pi);
+        }
+    }
+    else
+    {
+        if (MTH_M_bLess(xDeltaAngle, MTH_M_xNeg(MTH_C_Pi)))
+        {
+            xDeltaAngle = MTH_M_xAdd(xDeltaAngle, MTH_C_2Pi);
+        }
+    }
+    return (xDeltaAngle);
+}
+
+/* 0x004E8220 */
+DNM_tdstReport *fn_pstGetDNMReport(HIE_tdxHandleToSuperObject p_SuperObjPerso)
+{
+    MS_tdxHandleToDynam h_Dynam;
+    DNM_tdstDynamics   *p_stDynamics;
+
+    if ((h_Dynam = M_GetMSHandle(p_SuperObjPerso, Dynam)) == NULL)
+        return NULL;
+    if ((p_stDynamics = (DNM_tdstDynamics *)fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+        return NULL;
+    return DNM_M_p_stDynamicsGetReport(p_stDynamics);
+}
+
+/* 0x004E8250 */
+MTH_tdxReal fn_xRealModuloAround(MTH_tdxReal xFrom,MTH_tdxReal xModulus,MTH_tdxReal xValue)
+{
+
+	xValue=MTH_M_xSub(xValue,xFrom);
+
+	while (MTH_M_bLess(xValue,MTH_C_ZERO))
+	{
+  		xValue=MTH_M_xAdd(xValue,xModulus);
+	}
+
+	while (MTH_M_bGreaterEqual(xValue,xModulus))
+	{
+		xValue=MTH_M_xSub(xValue,xModulus);
+	}
+
+	xValue=MTH_M_xAdd(xValue,xFrom);
+
+	return(xValue);
 }
 
 /* 0x004E82A0 */
-unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(AI_tdstGetSetParam *p_stParam)
+unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam *p_stParam)
 {
 	unsigned char ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam);
 
@@ -53,35 +149,47 @@ unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(AI_tdstGetSetParam *p_stP
 }
 
 /* 0x004E8310 */
-unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(AI_tdstGetSetParam *p_stParam1,
-                                                         AI_tdstGetSetParam *p_stParam2)
+unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam *p_stParam1,
+                                                         tdstGetSetParam *p_stParam2)
 {
-    unsigned char ucIsThereFloat = (unsigned char)(p_stParam1->eType == E_vt_Float);
-    if (ucIsThereFloat)
-    {
-        if (p_stParam2->eType != E_vt_Float)
-            p_stParam2->uParam.xValue = (float)(long)p_stParam2->uParam.lValue;
-    }
-    else
-    {
-        ucIsThereFloat = (unsigned char)(p_stParam2->eType == E_vt_Float);
-        if (ucIsThereFloat)
-            p_stParam1->uParam.xValue = (float)(long)p_stParam1->uParam.lValue;
-    }
-    return ucIsThereFloat;
+	unsigned char ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam1);
+	if (ucIsThereFloat)
+	{
+		if (!M_IsFloatType(p_stParam2))
+		{
+			M_GetSetParam_xValue(p_stParam2) = MTH_M_xLongToReal(M_GetSetParam_lValue(p_stParam2)) ;
+		}
+	}
+	else
+	{
+		ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam2);
+		if (ucIsThereFloat)
+		{
+			M_GetSetParam_xValue(p_stParam1) = MTH_M_xLongToReal(M_GetSetParam_lValue(p_stParam1));
+		}
+	}
+	return(ucIsThereFloat);
 }
 
-/* 0x004E8220 */
-DNM_tdstReport *fn_pstGetDNMReport(HIE_tdxHandleToSuperObject p_SuperObjPerso)
+/* 0x004E8340 */
+unsigned char __cdecl fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MTH_tdxReal xAngle)
 {
+    struct DNM_stDynamics* pstDynamic;
     MS_tdxHandleToDynam h_Dynam;
-    DNM_tdstDynamics   *p_stDynamics;
 
-    if ((h_Dynam = M_GetMSHandle(p_SuperObjPerso, Dynam)) == NULL)
-        return NULL;
-    if ((p_stDynamics = (DNM_tdstDynamics *)fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
-        return NULL;
-    return DNM_M_p_stDynamicsGetReport(p_stDynamics);
+    h_Dynam = M_GetMSHandle(p_SuperObjPerso,Dynam);
+
+    if (h_Dynam)
+    {
+        pstDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+
+        if (pstDynamic)
+        {
+            MEC_vTurnAroundZAxis ( pstDynamic, xAngle );
+            return TRUE;
+        }
+    }
+    return FALSE;
 }
 
 /* 0x004E8370 */
@@ -124,4 +232,14 @@ void fn_vConvertParamToColor(struct tdstGetSetParam_ *p_stParam,struct GEO_tdstC
 	else
 		fValue = MTH_M_xMul(lValue, fFactor);
 	p_stColor->xA = fValue;
+}
+
+/* 0x004E84B0 */
+void fn_vConvertColorToParam(struct GEO_tdstColor_ *p_stColor,struct tdstGetSetParam_ *p_stParam)
+{
+	M_GetSetParam_RedValue(p_stParam)	=(unsigned char) (100*p_stColor->xR);
+	M_GetSetParam_GreenValue(p_stParam)	=(unsigned char) (100*p_stColor->xG);
+	M_GetSetParam_BlueValue(p_stParam)	=(unsigned char) (100*p_stColor->xB);
+	M_GetSetParam_AlphaValue(p_stParam)	=(unsigned char) (100*p_stColor->xA);
+	M_GetSetParam_Type(p_stParam)=E_vt_Color;
 }

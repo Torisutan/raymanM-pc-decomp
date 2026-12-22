@@ -1,5 +1,9 @@
 #include "GAM/Caps.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
+
+#define CAPS_M_hStandardGame(o)   (((struct tdstEngineObject_ *)(o))->h_StandardGame)
+
+#define CAPS_M_ulCapabilities(o)  (CAPS_M_hStandardGame(o)->ubf32Capabilities)
 
 /* 0x00541450 */
 void __cdecl fn_vSubCapabilities(struct tdstEngineObject_ *_p_stObject, unsigned long _ubf32Capabilities)

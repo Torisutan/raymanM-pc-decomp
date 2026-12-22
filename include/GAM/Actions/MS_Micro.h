@@ -58,6 +58,8 @@ extern CPA_EXPORT void fn_vMicroCopyClone(struct tdstEngineObject_ * _p_stObject
 
 extern CPA_EXPORT ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro);
 
+void                fn_vInitMicrosFunction(void);
+
 extern CPA_EXPORT void fn_vRemoveAllMicros();
 
 extern CPA_EXPORT void GAM_fn_vChangeCharacterForMicro(struct HIE_tdstSuperObject_ *);

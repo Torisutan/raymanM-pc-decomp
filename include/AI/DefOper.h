@@ -7,6 +7,7 @@
     M_DEFINE_OPERATOR(eOperator_ScalarMulScalar       ,"*"  ,"Operator_Mul"             ,fn_p_stScalarOperator	,USE_2_REALS_PARAM,USE_REAL_PARAM)
     M_DEFINE_OPERATOR(eOperator_ScalarDivScalar       ,"/"  ,"Operator_Div"             ,fn_p_stScalarOperator	,USE_2_REALS_PARAM,USE_REAL_PARAM)
     M_DEFINE_OPERATOR(eOperator_ScalarUnaryMinus      ,"_"  ,"Operator_UnaryMinus"      ,fn_p_stScalarOperator	,USE_REAL_PARAM,USE_REAL_PARAM)
+    M_DEFINE_OPERATOR(eOperator_ScalarModulo      ,""  ,""      ,fn_p_stScalarOperator	,USE_REAL_PARAM,USE_REAL_PARAM)
 
 	M_DEFINE_OPERATOR(eOperator_PlusAffect      ,"+=" ,"Operator_PlusAffect"      ,fn_p_stAffectOperator   		,USE_ADDR_REAL_PARAM USE_REAL_PARAM,USE_REAL_PARAM)
     M_DEFINE_OPERATOR(eOperator_MinusAffect     ,"-=" ,"Operator_MinusAffect"     ,fn_p_stAffectOperator	    ,USE_ADDR_REAL_PARAM USE_REAL_PARAM,USE_REAL_PARAM)

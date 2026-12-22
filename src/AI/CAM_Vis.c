@@ -1,20 +1,47 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
+
 #include "AI/CAM_Base.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "GAM/Actions/CollSet.h"
 #include "GAM/Actions/StdGame.h"
-#include "HIE/HIE_types.h"
+#include "SPO.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_flt.h"
-#include "AI/AI_globals.h"
+
 #include "MEC/DNMMth.h"
+
 #include "SCT/SectExt.h"
+
+#define M_Trunc(Vector, Type)\
+{\
+	int _iTemp_;\
+	_iTemp_ = MTH_M_xRealToLong(MTH_M_xMul(MTH3D_M_xGet##Type##ofVector(&Vector), MTH_M_xLongToReal(1000)));\
+	MTH3D_M_vSet##Type##ofVector(&Vector, MTH_M_xDiv(MTH_M_xLongToReal(_iTemp_), MTH_M_xLongToReal(1000)));\
+}
+
 #include "GAM/Actions/SectInfo.h"
 #include "GAM/Actions/CollSet.h"
+
 #include "AI/CAM_Vis.h"
+
+#define CAM_C_xEpsilonLastMove  ((MTH_tdxReal)1.0e-4f)
+
 #include "AI/CAM_Tool.h"
+
+struct tdstInternalStructurCineinfo_		gst_Ideal;
+
+char	cCanTestStatic = 1;
+
+unsigned short		guw_NbVectorArrayCpt = 0;
+typedef struct
+{
+	MTH3D_tdstVector	stDir;
+	MTH_tdxReal			xPound;
+} tdst_PosPound;
+tdst_PosPound gast_VectorArrayCpt[256];
+
 #include "MEC/DNMRepor.h"
 
 /* 0x004EFEF0 */
@@ -32,36 +59,119 @@ char CAM_fn_cIsSectorInCollisionList(HIE_tdxHandleToSuperObject	_hFirstSector, H
 	return 0;
 }
 
-struct tdstInternalStructurCineinfo_		gst_Ideal;
-
-/* 0x004F1A40 */
-void CAM_fn_vComputeCineinfoWorkForAPosition(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stPosition)
+/* 0x004EFF20 */
+char CAM_fn_cSendSegmentInDynamicWorld
+(
+	MTH3D_tdstVector			*_p_stSource,
+	MTH3D_tdstVector			*_p_stDest,
+	HIE_tdxHandleToSuperObject  _hSector,
+	HIE_tdxHandleToSuperObject  _hCamera
+)
 {
 
-	MTH3D_tdstVector				stDir;
-	MTH3D_tdstVector				stCamTargetVector;
-	MTH_tdxReal						xAlphaAngle, xThetaAngle;
-	MTH_tdxReal						xNorm;
+	long								j;
+	SECT_tdxHandleOfElementLstCharacter hCharacterList;
+	HIE_tdxHandleToSuperObject			hTreatCharacter;
+	unsigned char						ucCameraPriority;
+	MTH3D_tdstVector					stTempVector;
+	MS_tdxHandleToCollSet				hCollset;
+	MS_tdxHandleToStandardGame			hStdGame;
 
-	CAM_fn_vComputeRefAxis(_p_stStruct, &stDir);
+	ucCameraPriority = CS_fn_ucGetCharacterPriority(M_GetMSHandle(_hCamera, CollSet));
+	MTH3D_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
+	SECT_M_ForEachCharListInSector(_hSector, hCharacterList, j)
+	{
+		hTreatCharacter = SECT_GetCharacterInList(hCharacterList);
+		hCollset = M_GetMSHandle(hTreatCharacter, CollSet);
+		hStdGame = M_GetMSHandle(hTreatCharacter, StandardGame);
 
-	MTH3D_M_vSubVector(&stCamTargetVector, _p_stPosition, &_p_stStruct->stTargetedPersoPos);
-	xNorm = MTH3D_M_xNormVector(&stCamTargetVector);
+		if ( (hCollset && (CS_fn_ucGetCharacterPriority(hCollset) == ucCameraPriority)) ||
+			 (hStdGame && (fn_ulStandardGameGetCustomBits(hStdGame) & GAM_C_CustBitCameraHit)) )
 
-	CAM_fn_vComputeAnglesBetweenTwoVectors
-	(
-		_p_stStruct->hCineinfoWork,
-		&stDir,
-		&stCamTargetVector,
-		&xAlphaAngle,
-		&xThetaAngle,
-		&_p_stStruct->stCptPos.stRefAxisZ
-	);
+		{
 
-	_p_stStruct->hCineinfoWork->xDistMin = xNorm;
-	_p_stStruct->hCineinfoWork->xDistMax = xNorm;
-	_p_stStruct->hCineinfoWork->xAngleAlpha = xAlphaAngle;
-	_p_stStruct->hCineinfoWork->xAngleTheta = xThetaAngle;
+			{
+
+				if(HIE_M_lGetNumberOfChildren(hTreatCharacter))
+				{
+					if
+					(
+						HIE_bDetectIntersectSegmentWithSuperObject
+						(
+							_p_stSource,
+
+							&stTempVector,
+							hTreatCharacter
+						)
+					)
+						return 1;
+				}
+			}
+		}
+	}
+	return 0;
+}
+
+char CAM_fn_cCameraCantGoFailure ( CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stSourcePos, MTH3D_tdstVector *_p_stTargetPos );
+
+/* 0x004F08B0 */
+char CAM_fn_cIsWantedPosIncorrect
+(
+	CAM_tdstUpdateCamera	*_p_stStruct,
+	MTH3D_tdstVector		*_p_stWantedPos,
+	char					_cMode
+)
+{
+
+	MTH3D_tdstVector	stTempVector;
+	char				cCant;
+
+	MTH3D_M_vSubVector(&stTempVector, _p_stWantedPos, &_p_stStruct->stTargetedPersoRealPos);
+	if(MTH_M_bLess(MTH3D_M_xNormVector(&stTempVector), CAM_C_xMinDistPersoToComputePos))
+		return 1;
+
+	if(_cMode & C_mode_MUSTSEE)
+	{
+
+		cCant = ((_cMode & C_mode_FAILURE) ? CAM_fn_cCameraCantGoFailure : CAM_fn_cCameraCantSee) (_p_stStruct, &_p_stStruct->stTargetedPersoRealPos, _p_stWantedPos);
+
+		if(cCant)
+			return 1;
+	}
+
+	if(_cMode & C_mode_MUSTGO)
+	{
+		cCant = CAM_fn_cCameraCantGo(_p_stStruct, &_p_stStruct->stCurrentCameraPos, _p_stWantedPos);
+
+		if(cCant)
+			return 1;
+	}
+
+	return 0;
+}
+
+/* 0x004F0990 */
+char CAM_fn_cFindCorrectPosWithDir
+(
+	CAM_tdstUpdateCamera	*_p_stStruct,
+	MTH3D_tdstVector		*_p_stDir,
+	MTH3D_tdstVector		*_p_stCompute,
+	char					_cMode
+)
+{
+
+	MTH3D_tdstVector	stTestedPos;
+
+	MTH3D_M_vAddVector(&stTestedPos, _p_stDir, &_p_stStruct->stTargetedPersoPos);
+
+	if(CAM_fn_cIsWantedPosIncorrect(_p_stStruct, &stTestedPos, _cMode))
+		return 0;
+
+	else
+	{
+		MTH3D_M_vCopyVector(_p_stCompute, &stTestedPos);
+		return 1;
+	}
 }
 
 /* 0x004F0A10 */
@@ -171,6 +281,141 @@ char CAM_fnc_IsDirectionCorrect
 	return 1;
 }
 
+/* 0x004F0D70 */
+int CAM_fni_ComparePositions(const void *_pv_Elem1, const void *_pv_Elem2)
+{
+
+	MTH_tdxReal		xPound1, xPound2;
+
+	xPound1 = ((tdst_PosPound *) _pv_Elem1)->xPound;
+	xPound2 = ((tdst_PosPound *) _pv_Elem2)->xPound;
+	return (MTH_M_bGreater(xPound2, xPound1)) ? -1 : (MTH_M_bEqual(xPound2, xPound1)) ? 0 : 1;
+}
+
+/* 0x004F0DB0 */
+void CAM_fn_vFillVectorArray(CAM_tdstUpdateCamera *_p_stStruct, char _cMode)
+{
+
+	MTH3D_tdstVector						stAxis, stTempVector, *p_stDir;
+	MTH_tdxReal								xAngle, xBaseAngle, xNormIdeal, xSaveTheta;
+	unsigned long							ulCounter, ulMax, ulAngle;
+	struct tdstInternalStructurCineinfo_	stTemp;
+	CAM_tdstUpdateCamera					stStruct;
+	int										eState;
+
+	CAM_fn_vInitCameraStructure(_p_stStruct->hSuperObjCamera, &stStruct);
+	stStruct.hCineinfoWork = &stTemp;
+	memcpy(&stTemp, &gst_Ideal, sizeof(struct tdstInternalStructurCineinfo_));
+	CAM_fn_vComputeReferencePoint(&stStruct);
+
+	MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->stRealWantedCameraPos, &_p_stStruct->stTargetedPersoPos);
+	xNormIdeal = MTH3D_M_xNormVector(&stTempVector);
+
+	if(!CAM_fn_bPersoOnFace(_p_stStruct->hCineinfoWork->hSuperObjectTargeted, &stAxis))
+	{
+		MTH3D_M_vSetVectorElements(&stAxis, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+	}
+
+	xBaseAngle = (_cMode & C_mode_FAILURE) ? CAM_C_xBaseAngleComputePosFailure : CAM_C_xBaseAngleComputePosNormal;
+
+	ulCounter = 0;
+	ulMax = MTH_M_xRealToLong(MTH_M_xDiv(MTH_C_2Pi, xBaseAngle));
+	xAngle = stTemp.xAngleAlpha;
+
+	eState = stStruct.hCineinfo->eState;
+	stStruct.hCineinfo->eState = CAM_e_State_GoToOptimal;
+
+	xSaveTheta = stTemp.xAngleTheta;
+	for ( ulAngle = 0; ulAngle < ulMax; ulAngle ++ )
+	{
+
+		stTemp.xAngleAlpha = xAngle;
+		stTemp.xAngleAlpha = CAM_fn_xSetAngleInInterval02Pi(stTemp.xAngleAlpha);
+		stTemp.xAngleTheta = xSaveTheta;
+		stStruct.hCineinfoWork->uwIAFlags |= C_IAFlags_NoShiftUntilPosReached;
+		CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+
+		p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+		MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+		gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+		ulCounter++;
+
+		if(!CONSTANT_NODISTVIS)
+		{
+			if(_cMode & C_mode_FAILURE)
+			{
+				p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+				MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+				MTH3D_M_vNormalizeVector(p_stDir, p_stDir);
+				MTH3D_M_vMulScalarVector(p_stDir, MTH_M_xMul(xNormIdeal, MTH_C_Inv2), p_stDir);
+				gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+				ulCounter++;
+				if(_cMode & C_mode_MORE_CORRECT)
+				{
+					p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+					MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+					MTH3D_M_vNormalizeVector(p_stDir, p_stDir);
+					MTH3D_M_vMulScalarVector(p_stDir, MTH_M_xMul(xNormIdeal, MTH_M_xConstFloatToReal(0.33f)), p_stDir);
+					gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+					ulCounter++;
+				}
+			}
+		}
+
+		stTemp.xAngleTheta = MTH_C_ZERO;
+		stStruct.hCineinfoWork->uwIAFlags |= C_IAFlags_NoShiftUntilPosReached;
+		CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+
+		p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+		MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+		gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+		ulCounter++;
+
+		stTemp.xAngleTheta = MTH_C_PiBy4;
+		stStruct.hCineinfoWork->uwIAFlags |= C_IAFlags_NoShiftUntilPosReached;
+		CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+
+		p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+		MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+		gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+		ulCounter++;
+
+		stTemp.xAngleTheta = -MTH_C_PiBy4;
+		stStruct.hCineinfoWork->uwIAFlags |= C_IAFlags_NoShiftUntilPosReached;
+		CAM_fn_vComputeMovePosWithDynTheta(&stStruct);
+
+		p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+		MTH3D_M_vSubVector(p_stDir, &stStruct.stWantedCameraPos, &stStruct.stTargetedPersoPos);
+		gast_VectorArrayCpt[ulCounter].xPound = CAM_fnx_ComputePosPound(_p_stStruct, p_stDir);
+		ulCounter++;
+
+		xAngle += xBaseAngle;
+	}
+	guw_NbVectorArrayCpt = ulCounter;
+
+	stStruct.hCineinfo->eState = eState;
+}
+
+/* 0x004F1450 */
+void CAM_fn_vForceFailureVisibility(CAM_tdstUpdateCamera *_p_stStruct)
+{
+
+	MTH3D_tdstVector	stComputeVector, stTempVector;
+	char				cMode;
+
+	cMode = C_mode_MUSTSEE|C_mode_FAILURE;
+	if(CONSTANT_FORCEBESTPOS)
+		cMode |= C_mode_MORE_CORRECT;
+
+	if(!CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector, cMode))
+		return;
+
+	MTH3D_M_vSubVector(&stTempVector, &stComputeVector, &_p_stStruct->stCurrentCameraPos);
+	_p_stStruct->hCineinfo->eState = CAM_e_State_FailureVisibility;
+
+	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, &stComputeVector);
+}
+
 /* 0x004F14F0 */
 void CAM_fn_vComputeFailureVisibility(CAM_tdstUpdateCamera *_p_stStruct)
 {
@@ -185,6 +430,128 @@ void CAM_fn_vComputeFailureVisibility(CAM_tdstUpdateCamera *_p_stStruct)
 	}
 }
 
+/* 0x004F1550 */
+void CAM_fn_vTestBadDistance(CAM_tdstUpdateCamera *_p_stStruct)
+{
+
+	MTH3D_tdstVector	stTempVector, stComputeVector;
+	char				cMode;
+
+	if
+	(
+		(_p_stStruct->hCineinfo->eState != CAM_e_State_GoToOptimal)
+	&&	(_p_stStruct->hCineinfo->eState != CAM_e_State_GoToComputedOptimal)
+	)
+		return;
+
+	if
+	(
+		(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed)
+	||	(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed)
+	||	(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent)
+	)
+		return;
+
+	MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->stCurrentCameraPos, &_p_stStruct->stTargetedPersoRealPos);
+
+	if
+	(
+		(MTH_M_bGreater(MTH3D_M_xNormVector(&stTempVector), CAM_C_xMinDistPerso))
+	||	(
+			(!(DNM_M_bReportCollision(_p_stStruct->p_stReport)))
+		&&	(!(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_CameraNotMove))
+		)
+	)
+		return;
+
+	if(!CAM_fn_cIsWantedPosIncorrect(_p_stStruct, &_p_stStruct->stWantedCameraPos, C_mode_MUSTGO|C_mode_MUSTSEE))
+		return;
+
+	_p_stStruct->hCineinfo->xCounter1 = MTH_C_ZERO;
+
+	cMode = C_mode_MUSTGO|C_mode_MUSTSEE;
+	if(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoVisibility)
+		cMode &= ~C_mode_MUSTSEE;
+
+	if(!CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector, cMode))
+		CAM_fn_vForceFailureVisibility(_p_stStruct);
+	else
+	{
+		CAM_fn_vMakeAsNewIdealPosition(_p_stStruct, &stComputeVector);
+		_p_stStruct->hCineinfo->ucPerIAFlags |= C_PerIAFlags_ConstraintMoveVisFailure;
+	}
+}
+
+/* 0x004F19B0 */
+void CAM_fn_vTestOppositeCollision(CAM_tdstUpdateCamera *_p_stStruct)
+{
+
+	MTH3D_tdstVector	stCameraMove;
+	char				cMode;
+
+	if
+	(
+		(_p_stStruct->hCineinfo->eState != CAM_e_State_GoToOptimal)
+	&&	(_p_stStruct->hCineinfo->eState != CAM_e_State_GoToComputedOptimal)
+	)
+		return;
+
+	if
+	(
+		(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_TargetIsAlreadyComputed)
+	||	(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed)
+	||	(_p_stStruct->hCineinfo->ucVolIAFlags & C_VolIAFlags_InitJustCopiedInCurrent)
+	)
+		return;
+
+	if (!(DNM_M_bReportCollision(_p_stStruct->p_stReport)))
+		return;
+
+	if(!(DNM_M_bReportIsWall(_p_stStruct->p_stReport)))
+		return;
+
+	_p_stStruct->hCineinfo->xCounter1 = MTH_C_ZERO;
+
+	cMode = C_mode_MUSTGO|C_mode_MUSTSEE;
+	if(_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_NoVisibility)
+		cMode &= ~C_mode_MUSTSEE;
+
+	if(!CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stCameraMove, cMode))
+		CAM_fn_vForceFailureVisibility(_p_stStruct);
+	else
+		CAM_fn_vMakeAsNewIdealPosition(_p_stStruct, &stCameraMove);
+}
+
+/* 0x004F1A40 */
+void CAM_fn_vComputeCineinfoWorkForAPosition(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stPosition)
+{
+
+	MTH3D_tdstVector				stDir;
+	MTH3D_tdstVector				stCamTargetVector;
+	MTH_tdxReal						xAlphaAngle, xThetaAngle;
+	MTH_tdxReal						xNorm;
+
+	CAM_fn_vComputeRefAxis(_p_stStruct, &stDir);
+
+	MTH3D_M_vSubVector(&stCamTargetVector, _p_stPosition, &_p_stStruct->stTargetedPersoPos);
+	xNorm = MTH3D_M_xNormVector(&stCamTargetVector);
+
+	CAM_fn_vComputeAnglesBetweenTwoVectors
+	(
+		_p_stStruct->hCineinfoWork,
+		&stDir,
+		&stCamTargetVector,
+		&xAlphaAngle,
+		&xThetaAngle,
+		&_p_stStruct->stCptPos.stRefAxisZ
+	);
+
+	_p_stStruct->hCineinfoWork->xDistMin = xNorm;
+	_p_stStruct->hCineinfoWork->xDistMax = xNorm;
+	_p_stStruct->hCineinfoWork->xAngleAlpha = xAlphaAngle;
+	_p_stStruct->hCineinfoWork->xAngleTheta = xThetaAngle;
+}
+
 /* 0x004F1B10 */
 void CAM_fn_vComputeCineinfoCurrentForAPosition(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stPosition)
 {
@@ -197,19 +564,29 @@ void CAM_fn_vComputeCineinfoCurrentForAPosition(CAM_tdstUpdateCamera *_p_stStruc
 	_p_stStruct->hCineinfoWork = p_stMemo;
 }
 
-/* 0x004F1D10 */
-void CAM_fn_vRestoreNormalState(CAM_tdstUpdateCamera *_p_stStruct)
+/* 0x004F1B40 */
+void CAM_fn_vMakeAsNewIdealPosition(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stPosition)
 {
 
-	_p_stStruct->hCineinfo->eState = CAM_e_State_GoToOptimal;
+	_p_stStruct->hCineinfo->cLastCutAngleSens = 0;
 
-	CAM_fn_vSetCineinfoCurrentFromVisibility(_p_stStruct->hCineinfo);
-	CAM_fn_vSetCineinfoWorkFromVisibility(_p_stStruct->hCineinfo);
+	CAM_fn_vSetCineinfoVisibilityFromCurrent(_p_stStruct->hCineinfo);
+
+	CAM_fn_vComputeCineinfoCurrentForAPosition(_p_stStruct, _p_stPosition);
+
+	_p_stStruct->hCineinfo->eState = CAM_e_State_GoToComputedOptimal;
 
 	_p_stStruct->hCineinfo->ucPerIAFlags |= C_PerIAFlags_NoShift;
-	_p_stStruct->hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_ConstraintMoveVisFailure;
 
-	CAM_fn_vComputeMovePosWithDynTheta(_p_stStruct);
+	_p_stStruct->hCineinfoWork->xAngleAlpha = _p_stStruct->hCineinfoCurrent->xAngleAlpha;
+	_p_stStruct->hCineinfoWork->xAngleTheta = _p_stStruct->hCineinfoCurrent->xAngleTheta;
+	_p_stStruct->hCineinfoWork->xDistMin = _p_stStruct->hCineinfoCurrent->xDistMin;
+	_p_stStruct->hCineinfoWork->xDistMax = _p_stStruct->hCineinfoCurrent->xDistMax;
+
+	CAM_fn_vComputeMovePos(_p_stStruct);
+
+	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedOrigin, &_p_stStruct->stCurrentCameraPos);
+	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, _p_stPosition);
 }
 
 char CAM_fn_cCanResetConstraintMoveVisFailure(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stWanted)
@@ -249,124 +626,26 @@ char CAM_fn_cCanResetConstraintMoveVisFailure(CAM_tdstUpdateCamera *_p_stStruct,
 	return 1;
 }
 
-/* 0x004EFF20 */
-char CAM_fn_cSendSegmentInDynamicWorld
-(
-	MTH3D_tdstVector			*_p_stSource,
-	MTH3D_tdstVector			*_p_stDest,
-	HIE_tdxHandleToSuperObject  _hSector,
-	HIE_tdxHandleToSuperObject  _hCamera
-)
+/* 0x004F1D10 */
+void CAM_fn_vRestoreNormalState(CAM_tdstUpdateCamera *_p_stStruct)
 {
 
-	long								j;
-	SECT_tdxHandleOfElementLstCharacter hCharacterList;
-	HIE_tdxHandleToSuperObject			hTreatCharacter;
-	unsigned char						ucCameraPriority;
-	MTH3D_tdstVector					stTempVector;
-	MS_tdxHandleToCollSet				hCollset;
-	MS_tdxHandleToStandardGame			hStdGame;
+	_p_stStruct->hCineinfo->eState = CAM_e_State_GoToOptimal;
 
-	ucCameraPriority = CS_fn_ucGetCharacterPriority(M_GetMSHandle(_hCamera, CollSet));
-	MTH3D_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
-	SECT_M_ForEachCharListInSector(_hSector, hCharacterList, j)
-	{
-		hTreatCharacter = SECT_GetCharacterInList(hCharacterList);
-		hCollset = M_GetMSHandle(hTreatCharacter, CollSet);
-		hStdGame = M_GetMSHandle(hTreatCharacter, StandardGame);
-
-		if ( (hCollset && (CS_fn_ucGetCharacterPriority(hCollset) == ucCameraPriority)) ||
-			 (hStdGame && (fn_ulStandardGameGetCustomBits(hStdGame) & GAM_C_CustBitCameraHit)) )
-
-		{
-
-			{
-
-				if(HIE_M_lGetNumberOfChildren(hTreatCharacter))
-				{
-					if
-					(
-						HIE_bDetectIntersectSegmentWithSuperObject
-						(
-							_p_stSource,
-
-							&stTempVector,
-							hTreatCharacter
-						)
-					)
-						return 1;
-				}
-			}
-		}
-	}
-	return 0;
-}
-
-/* 0x004F0990 */
-char CAM_fn_cFindCorrectPosWithDir
-(
-	CAM_tdstUpdateCamera	*_p_stStruct,
-	MTH3D_tdstVector		*_p_stDir,
-	MTH3D_tdstVector		*_p_stCompute,
-	char					_cMode
-)
-{
-
-	MTH3D_tdstVector	stTestedPos;
-
-	MTH3D_M_vAddVector(&stTestedPos, _p_stDir, &_p_stStruct->stTargetedPersoPos);
-
-	if(CAM_fn_cIsWantedPosIncorrect(_p_stStruct, &stTestedPos, _cMode))
-		return 0;
-
-	else
-	{
-		MTH3D_M_vCopyVector(_p_stCompute, &stTestedPos);
-		return 1;
-	}
-}
-
-/* 0x004F1450 */
-void CAM_fn_vForceFailureVisibility(CAM_tdstUpdateCamera *_p_stStruct)
-{
-
-	MTH3D_tdstVector	stComputeVector, stTempVector;
-	char				cMode;
-
-	cMode = C_mode_MUSTSEE|C_mode_FAILURE;
-	if(CONSTANT_FORCEBESTPOS)
-		cMode |= C_mode_MORE_CORRECT;
-
-	if(!CAM_fn_cFindNewGoodIdealPos(_p_stStruct, &stComputeVector, cMode))
-		return;
-
-	MTH3D_M_vSubVector(&stTempVector, &stComputeVector, &_p_stStruct->stCurrentCameraPos);
-	_p_stStruct->hCineinfo->eState = CAM_e_State_FailureVisibility;
-
-	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, &stComputeVector);
-}
-
-/* 0x004F1B40 */
-void CAM_fn_vMakeAsNewIdealPosition(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stPosition)
-{
-
-	_p_stStruct->hCineinfo->cLastCutAngleSens = 0;
-
-	CAM_fn_vSetCineinfoVisibilityFromCurrent(_p_stStruct->hCineinfo);
-
-	CAM_fn_vComputeCineinfoCurrentForAPosition(_p_stStruct, _p_stPosition);
-
-	_p_stStruct->hCineinfo->eState = CAM_e_State_GoToComputedOptimal;
+	CAM_fn_vSetCineinfoCurrentFromVisibility(_p_stStruct->hCineinfo);
+	CAM_fn_vSetCineinfoWorkFromVisibility(_p_stStruct->hCineinfo);
 
 	_p_stStruct->hCineinfo->ucPerIAFlags |= C_PerIAFlags_NoShift;
+	_p_stStruct->hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_ConstraintMoveVisFailure;
 
-	_p_stStruct->hCineinfoWork->xAngleAlpha = _p_stStruct->hCineinfoCurrent->xAngleAlpha;
-	_p_stStruct->hCineinfoWork->xAngleTheta = _p_stStruct->hCineinfoCurrent->xAngleTheta;
-	_p_stStruct->hCineinfoWork->xDistMin = _p_stStruct->hCineinfoCurrent->xDistMin;
-	_p_stStruct->hCineinfoWork->xDistMax = _p_stStruct->hCineinfoCurrent->xDistMax;
+	CAM_fn_vComputeMovePosWithDynTheta(_p_stStruct);
+}
 
-	CAM_fn_vComputeMovePos(_p_stStruct);
-
-	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedOrigin, &_p_stStruct->stCurrentCameraPos);
-	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, _p_stPosition);
+char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos)
+{
+    if (cCanTestStatic)
+    {
+        CAM_fn_vResetArrayOfTransparentSuperObject(_p_stStruct->hCineinfo);
+    }
+    return CAM_fn_cSendMultiSegment(_p_stStruct, _p_stSourcePos, _p_stTargetPos, CAM_g_stCameraConstants.xRayCameraSphereToSee1, CAM_g_stCameraConstants.xRayCameraSphereToSee2, CAM_g_stCameraConstants.xNumRayCameraCanSee, _p_stStruct->hCineinfo);
 }

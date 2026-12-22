@@ -12,73 +12,14 @@ struct GLD_tdstViewportAttributes_;
 extern CPA_EXPORT HIE_tdstSuperObject *SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject *_SECT_hFatherSector,
 																   MTH3D_tdstVector *_p_stAbsolutePosition);
 
-#ifndef CODEWARRIOR
-static
-#endif
-__inline HIE_tdstSuperObject *SECT_GetCharacterInList(SECT_tdxHandleOfElementLstCharacter hCharacterList)
-    { return(hCharacterList->hPointerOfCharacter); }
-
-#ifndef CODEWARRIOR
-static
-#endif
-__inline HIE_tdstSuperObject *SECT_GetSectorInActivityList(SECT_tdxHandleOfElementLstActivityInteraction hActivityList)
-    { return(hActivityList->hPointerOfSectorSO); }
-
-#ifndef CODEWARRIOR
-static
-#endif
-__inline HIE_tdstSuperObject *SECT_GetSectorInGraphicList(SECT_tdxHandleOfElementLstGraphicInteraction hGraphicList)
-    { return(hGraphicList->hPointerOfSectorSO); }
-
-#ifndef CODEWARRIOR
-static
-#endif
-__inline char SCT_fn_wGetModeInGraphicList(SECT_tdxHandleOfElementLstGraphicInteraction hGraphicList)
-    { return(hGraphicList->cDisplayMode); }
-
-#ifndef CODEWARRIOR
-static
-#endif
-__inline HIE_tdstSuperObject *SECT_GetSectorInSoundList(SECT_tdxHandleOfElementLstSoundInteraction hSoundList)
-    { return(hSoundList->hPointerOfSectorSO); }
-
-#ifndef CODEWARRIOR
-static
-#endif
-__inline long SCT_fn_lGetVolumeInSoundList(SECT_tdxHandleOfElementLstSoundInteraction hSoundList)
-    { return(hSoundList->lVolume); }
-
-#ifndef CODEWARRIOR
-static
-#endif
-__inline char SECT_cGetCounterInSector(HIE_tdstSuperObject *_hSector)
-	{ return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->cCounter; }
-
-#ifndef CODEWARRIOR
-static
-#endif
-__inline SECT_tdxHandleOfElementLstCharacter SECT_fn_hGetFirstCharListInSector(HIE_tdstSuperObject *_hSector)
-    { return(LST2_M_DynamicGetFirstElement( &((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfCharacters)); }
-
-#ifndef CODEWARRIOR
-static
-#endif
-__inline SECT_tdxHandleOfElementLstCharacter SECT_fn_hGetNextCharListInSector(SECT_tdxHandleOfElementLstCharacter _hCharList)
-    { return(LST2_M_DynamicGetNextElement( _hCharList)); }
-
-#ifndef CODEWARRIOR
-static
-#endif
-__inline SECT_tdxHandleOfElementLstActivityInteraction SECT_fn_hGetFirstActivityNodeInActivityList(HIE_tdstSuperObject *_hSector)
-    { return(LST2_M_StaticGetFirstElement( &((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSectorsInActivityInteraction)); }
-
-#ifndef CODEWARRIOR
-static
-#endif
-__inline SECT_tdxHandleOfElementLstActivityInteraction SECT_fn_hGetNextActivityNodeInActivityList(SECT_tdxHandleOfElementLstActivityInteraction _hActNode)
-    { return(LST2_M_StaticGetNextElement( _hActNode)); }
-
 extern CPA_EXPORT BOOL SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector);
+
+extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewport(
+	MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
+  struct GLD_tdstViewportAttributes_ *_p_stVpt,
+  HIE_tdstSuperObject *   _hSprObjSector ,
+  long _lDrawMask
+);
 
 extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
 	MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
@@ -89,7 +30,27 @@ extern CPA_EXPORT void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(
 	long _lDrawMask
 );
 
+extern void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
+	struct GLD_tdstViewportAttributes_ *_p_stVpt,
+	HIE_tdstSuperObject *_hSprObjSector
+);
+
+extern CPA_EXPORT void SCT_fn_vTestChangeSectorWithHistory(
+                                                            MTH3D_tdstVector *_p_stBeforeAbsolutePosition,
+                                                            MTH3D_tdstVector *_p_stAfterAbsolutePosition,
+                                                            HIE_tdstSuperObject **_p_hSectorSOWhereIWas
+                                                          );
+
+extern CPA_EXPORT void SCT_fn_vInitMaterialForGoThrough(void);
+
 extern CPA_EXPORT ACP_tdxBool SECT_fn_bIsThisSectorVirtual (HIE_tdstSuperObject *_hSprObjSector);
+
+extern CPA_EXPORT void SECT_fn_vIsolateCharListNode(SECT_tdxHandleOfElementLstCharacter);
+extern CPA_EXPORT void SECT_fn_vAddTailCharListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstCharacter);
+extern CPA_EXPORT void SECT_fn_vAddHeadCharListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstCharacter);
+
+extern CPA_EXPORT void SECT_fn_vIsolateDNMLightsListNode(SECT_tdxHandleOfElementLstDNMLights);
+extern CPA_EXPORT void SECT_fn_vAddTailDNMLightsListNode(HIE_tdxHandleToSuperObject,SECT_tdxHandleOfElementLstDNMLights);
 
 extern CPA_EXPORT SECT_tdxHandleOfElementLstCharacter SECT_fn_hCreateElementLstCharacter(void);
 
@@ -110,26 +71,6 @@ extern CPA_EXPORT void SECT_fn_vGetCenterOfBorder (SECT_tdxHandleOfSectorObject 
 extern CPA_EXPORT char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector);
 
 extern CPA_EXPORT MTH_tdxReal fn_xGetSectorZFar(HIE_tdstSuperObject *_hSprObjSector);
-
-static __inline SECT_tdxHandleOfElementLstGraphicInteraction SECT_fn_hGetFirstGraphicNodeInGraphicList(HIE_tdstSuperObject *_hSector)
-{
-  return(LST2_M_StaticGetFirstElement( &((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSectorsInGraphicInteraction));
-}
-
-static __inline SECT_tdxHandleOfElementLstSoundInteraction SECT_fn_hGetFirstSoundNodeInSoundList(HIE_tdstSuperObject *_hSector)
-{
-  return(LST2_M_StaticGetFirstElement( &((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfSectorsInSoundInteraction));
-}
-
-static __inline SECT_tdxHandleOfElementLstGraphicInteraction SECT_fn_hGetNextGraphicNodeInGraphicList(SECT_tdxHandleOfElementLstGraphicInteraction _GraphicNode)
-{
-  return(LST2_M_StaticGetNextElement( _GraphicNode));
-}
-
-static __inline SECT_tdxHandleOfElementLstSoundInteraction SECT_fn_hGetNextSoundNodeInSoundList(SECT_tdxHandleOfElementLstSoundInteraction _hSoundNode)
-{
-  return(LST2_M_StaticGetNextElement( _hSoundNode));
-}
 
 #ifndef CODEWARRIOR
 static
@@ -161,6 +102,14 @@ static
 __inline int SECT_fn_iGetNumberOfNodesInSoundInteractionList(HIE_tdstSuperObject *hSector)
 {
 	return LST2_M_StaticGetNumberOfElements(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSectorsInSoundInteraction);
+}
+
+#ifndef CODEWARRIOR
+static
+#endif
+__inline int SECT_fn_iGetNumberOfNodesInSoundEventList(HIE_tdxHandleToSuperObject hSector)
+{
+	return LST2_M_StaticGetNumberOfElements(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(hSector))->stListOfSoundEvent);
 }
 
 #define SECT_M_ForEachCharListInSector(_hSector,_hCharList,_i) \
@@ -205,6 +154,15 @@ for														\
 	(_hSoundList)=SECT_fn_hGetFirstSoundNodeInSoundList(_hSector);		\
 	_i>0; 									\
 	_i--,(_hSoundList)=SECT_fn_hGetNextSoundNodeInSoundList(_hSoundList)			\
+)
+
+#define SCT_M_ForEachSoundEventNodeInSoundEventList(_hSector,_hSoundEventList,_i) \
+for														\
+(														\
+	_i=SECT_fn_iGetNumberOfNodesInSoundEventList(_hSector), \
+	(_hSoundEventList)=SCT_fn_hGetFirstSoundEventNodeInSoundEventList(_hSector);		\
+	_i>0; 									\
+	_i--,(_hSoundEventList)=SCT_fn_hGetNextSoundEventNodeInSoundEventList(_hSoundEventList)			\
 )
 
 #endif

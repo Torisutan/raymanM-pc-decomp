@@ -1,0 +1,182 @@
+#include <stddef.h>
+
+#include "AI.h"
+#include "AI/ActConst.h"
+#include "AI/CFast.h"
+#include "AI/ConvAct.h"
+#include "AI/Action.h"
+#include "AI/ProtAct.h"
+#include "AI/ActParam.h"
+#include "AI/Intell.h"
+#include "AI/CAM_Base.h"
+#include "AI/CAM_Tool.h"
+#include "GAM.h"
+#include "POS.h"
+#include "SPO.h"
+#include "MTH/MTH3D.h"
+
+#include "MEC/DNMMth.h"
+
+unsigned long       fn_ulDetermineUsefulDT(void);
+
+/* 0x00505160 */
+void fnv_MoveAToB
+(
+    HIE_tdstSuperObject *p_SuperObjPerso,
+    MTH3D_tdstVector    *_p_stSource,
+    MTH3D_tdstVector    *_p_stDest,
+    MTH3D_tdstVector    *_p_stCurrent,
+    int                  _iTime,
+    int                  _iAccel
+)
+{
+    MTH_tdxReal         xDist, xActDist, xSpeed, xTemp;
+    long                lTime;
+    MTH3D_tdstVector    stTempVector;
+
+    MTH3D_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
+    xDist = MTH3D_M_xNormVector(&stTempVector);
+
+    MTH3D_M_vSubVector(&stTempVector, _p_stCurrent, _p_stSource);
+    xActDist = MTH3D_M_xNormVector(&stTempVector);
+
+    xSpeed = MTH_M_xDiv(xDist, MTH_M_xLongToReal(_iTime));
+
+    lTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - fn_lGetActionParamlValue(5, p_SuperObjPerso);
+
+    if(lTime < _iAccel)
+    {
+        xSpeed = MTH_M_xMul(MTH_M_xDiv(xSpeed, MTH_M_xLongToReal(_iAccel)), lTime);
+    }
+
+    if(lTime > _iTime - _iAccel)
+    {
+        xTemp = MTH_M_xMul(MTH_M_xLongToReal(lTime), -MTH_M_xDiv(xSpeed, MTH_M_xLongToReal(_iAccel)));
+        xSpeed = MTH_M_xAdd(xTemp, MTH_M_xDiv(MTH_M_xMul(MTH_M_xLongToReal(_iTime), xSpeed), MTH_M_xLongToReal(_iAccel)));
+    }
+
+    MTH3D_M_vSubVector(&stTempVector, _p_stDest, _p_stSource);
+    MTH3D_M_vNormalizeVector(&stTempVector, &stTempVector);
+
+    xSpeed = MTH_M_xMul(xSpeed, fn_ulDetermineUsefulDT());
+    MTH3D_M_vMulScalarVector(&stTempVector, xSpeed, &stTempVector);
+    MTH3D_M_vAddVector(_p_stDest, &stTempVector, _p_stCurrent);
+}
+
+/* 0x00505330 */
+void fnv_TurnAWithB
+(
+    HIE_tdstSuperObject *p_SuperObjPerso,
+    MTH3D_tdstVector    *_p_stSource,
+    MTH3D_tdstVector    *_p_stPointAxis,
+    MTH3D_tdstVector    *_p_stAxis,
+    MTH3D_tdstVector    *_p_stCurrent,
+    MTH_tdxReal          _xAngle,
+    int                  _iTime,
+    int                  _iAccel
+)
+{
+    MTH_tdxReal         xActAngle, xSpeed, xTemp;
+    long                lTime;
+    MTH3D_tdstVector    stTempVector, stTempVector1;
+    MTH_tdstRotation    stRotation;
+
+    MTH3D_M_vSubVector(&stTempVector, _p_stCurrent, _p_stPointAxis);
+    CAM_fn_vComputeProjection(&stTempVector, &stTempVector, _p_stAxis);
+    MTH3D_M_vSubVector(&stTempVector1, _p_stSource, _p_stPointAxis);
+    CAM_fn_vComputeProjection(&stTempVector1, &stTempVector1, _p_stAxis);
+
+    xActAngle = CAM_fn_xComputeRotation(&stTempVector1, &stTempVector, NULL);
+
+    xSpeed = MTH_M_xDiv(_xAngle, MTH_M_xLongToReal(_iTime));
+
+    lTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - fn_lGetActionParamlValue(5, p_SuperObjPerso);
+
+    if(lTime < _iAccel)
+    {
+        xSpeed = MTH_M_xMul(MTH_M_xDiv(xSpeed, MTH_M_xLongToReal(_iAccel)), lTime);
+    }
+
+    if(lTime > _iTime - _iAccel)
+    {
+        xTemp = MTH_M_xMul(MTH_M_xLongToReal(lTime), -MTH_M_xDiv(xSpeed, MTH_M_xLongToReal(_iAccel)));
+        xSpeed = MTH_M_xAdd(xTemp, MTH_M_xDiv(MTH_M_xMul(MTH_M_xLongToReal(_iTime), xSpeed), MTH_M_xLongToReal(_iAccel)));
+    }
+
+    MTH3D_M_vCopyVector(&stRotation.m_stAxis, _p_stAxis);
+    xSpeed = MTH_M_xMul(xSpeed, fn_ulDetermineUsefulDT());
+    stRotation.m_xAngle = xSpeed;
+    MTH3D_M_vSubVector(&stTempVector, _p_stCurrent, _p_stPointAxis);
+    MTH_p_stRotationMulVector(&stRotation, &stTempVector, _p_stSource);
+    MTH3D_M_vAddVector(_p_stSource, _p_stSource, _p_stPointAxis);
+}
+
+tducActionReturn fn_ucCamCinePosAMoveTgtBToC(HIE_tdxHandleToSuperObject p_SuperObjPerso)
+{
+
+    MS_tdxHandleToCineinfo	hCineinfo;
+	MTH3D_tdstVector		stTempVector, stTempVector1, stCurrentTarget;
+
+	hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
+#if defined(__DEBUG_AI__)
+	if (hCineinfo == NULL)
+		M_AIFatalError(E_uwAIFatalNotMSCamera);
+#endif
+
+	if
+	(
+		g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >=
+		((unsigned long) fn_lGetActionParamlValue(5, p_SuperObjPerso)+(unsigned long) fn_lGetActionParamlValue(3, p_SuperObjPerso))
+	)
+	{
+		MTH3D_M_vSetVectorElements(&stTempVector1, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+		CAM_fn_vForceCameraTgt(p_SuperObjPerso, fn_p_stGetActionParamp_stVertex(2,p_SuperObjPerso), &stTempVector1);
+
+		M_GetMSHandle(p_SuperObjPerso, StandardGame)->ulCustomBits &= ~0x8000;
+		return C_DefaultMetaActionFinished;
+	}
+
+	MTH3D_M_vCopyVector(&stCurrentTarget, fn_p_stGetActionParamp_stVertex(0,p_SuperObjPerso));
+
+	MTH3D_M_vCopyVector(&stTempVector, fn_p_stGetActionParamp_stVertex(2,p_SuperObjPerso));
+	fnv_MoveAToB
+	(
+		p_SuperObjPerso,
+		fn_p_stGetActionParamp_stVertex(1,p_SuperObjPerso),
+		&stTempVector,
+		&stCurrentTarget,
+		fn_lGetActionParamlValue(3, p_SuperObjPerso),
+		fn_lGetActionParamlValue(4, p_SuperObjPerso)
+	);
+	MTH3D_M_vSetVectorElements(&stTempVector1, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+	CAM_fn_vForceCameraTgt(p_SuperObjPerso, &stTempVector, &stTempVector1);
+
+    fn_vSetActionParamp_stVertex(0, p_SuperObjPerso, &stTempVector);
+
+	return C_DefaultMetaActionNotFinished;
+}
+
+tducActionReturn fn_ucCamCinePosATgtB(HIE_tdxHandleToSuperObject p_SuperObjPerso)
+{
+
+    MS_tdxHandleToCineinfo	hCineinfo;
+
+	hCineinfo = M_GetMSHandle(p_SuperObjPerso, Cineinfo);
+#if defined(__DEBUG_AI__)
+	if (hCineinfo == NULL)
+		M_AIFatalError(E_uwAIFatalNotMSCamera);
+#endif
+
+	if
+	(
+		g_stEngineStructure.stEngineTimer.ulCurrentTimerCount >=
+		((unsigned long) fn_lGetActionParamlValue(3, p_SuperObjPerso)+(unsigned long) fn_lGetActionParamlValue(2, p_SuperObjPerso))
+	)
+	{
+
+		M_GetMSHandle(p_SuperObjPerso, StandardGame)->ulCustomBits &= ~0x8000;
+		return C_DefaultMetaActionFinished;
+	}
+
+	return C_DefaultMetaActionNotFinished;
+}

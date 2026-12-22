@@ -1,15 +1,16 @@
 #ifndef _COL_COLLGOCO_H_
 #define _COL_COLLGOCO_H_
 
-#include "ACP/ACP_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
 #include "MTH/MTH3D.h"
-#include "POS/POS_types.h"
-#include "GEO/GEO_types.h"
-#include "COL/COL_types.h"
+#include "POS.h"
+#include "GEO.h"
+#include "COL/OctreeGO.h"
 
 #define COL_C_xMaxStaticPoints  500
 #define COL_C_xMaxStaticEdges   500
-#define COL_C_xNbVerticesPerBox 8
+#include "COL/Box.h"
 
 #define COL_C_ulDynamicEltWithStaticPts 0x000000F0
 #define COL_C_ulDynamicEdgWithStaticEdg 0x00000100
@@ -33,8 +34,6 @@
 #define COL_C_xLowEdgeEntity    8
 #define COL_C_xNoEntity         99
 #endif
-
-typedef MTH3D_tdstVector COL_tda8st8VerticesBox[COL_C_xNbVerticesPerBox];
 
 typedef struct COL_tdstCollisionCase_
 {
@@ -174,6 +173,11 @@ typedef struct COL_tdstGVForCollision_
     ACP_tdxIndex aDEF_xListOfStaticPt2Edges[COL_C_xMaxStaticEdges];
     void        *aDEF_hListOfStaticMaterialEdges[COL_C_xMaxStaticEdges];
 } COL_tdstGVForCollision;
+
+extern COL_tdstCollisionCase COL_g_stCollisionCase [COL_C_xMaxNumberOfCollisions + 1];
+
+extern COL_tdstGVForCollision COL_g_stGVForCol;
+extern long COL_g_lNbElementsInTable;
 
 void __cdecl COL_fn_vAddInStaticCollisionTable(MTH_tdxReal       _xT,
                                                MTH3D_tdstVector *_p_stTranslation,

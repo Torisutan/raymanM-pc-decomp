@@ -1,6 +1,6 @@
 #pragma once
 
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "GLI/vertex.h"
 #include "GLD/GLD_Pub.h"
 
@@ -48,6 +48,11 @@ void __cdecl GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode);
 void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice, GLD_tdhViewport,
                          struct GLI_tdstCamera_ * ) ;
 
+extern CPA_EXPORT void
+GLI_xAdjustCameraToViewport2 ( GLD_tdstDeviceAttributes *p_stDev,
+                               GLD_tdstViewportAttributes *p_stVpt,
+                               struct GLI_tdstCamera_ *p_stCam ) ;
+
 void __cdecl GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource );
 
 void __cdecl GLI_xGetViewportCamera ( GLD_tdhDevice hDevice,
@@ -57,3 +62,5 @@ void __cdecl GLI_xGetViewportCamera ( GLD_tdhDevice hDevice,
 void GLI_xAdjustCameraToViewport ( short hDevice,
                               short hViewport,
                               struct GLI_tdstCamera_ *p_stCam ) ;
+
+extern CPA_EXPORT void GLI_vGet3DVertexFromScreenPos ( GLD_tdstViewportAttributes *p_stVpt,MTH3D_tdstVector *p_stVertex,MTH_tdxReal xX, MTH_tdxReal xY, MTH_tdxReal xSize ) ;

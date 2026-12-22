@@ -1,18 +1,27 @@
 #include <stddef.h>
-#include "ACP/ACP_types.h"
-#include "HIE/HIE_types.h"
-#include "AI/AI_types.h"
+
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "SPO.h"
+#include "AI.h"
 #include "AI/AI_Proto.h"
 #include "GAM/Actions/Brain.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
+#include "MMG/Specif/PC_DscFile.h"
 #include "GAM/Actions/StdGame.h"
-#include "GAM/GAM_globals.h"
-#include "GMT/GMT_types.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
+
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
 #include "GAM/InitEnum.h"
+
+extern ACP_tdxBool  fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 /* 0x00444EF0 */
 void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
@@ -26,6 +35,8 @@ void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
     p_stObject->h_Brain = fn_h_BrainRealAlloc();
 }
 
+void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain);
+
 /* 0x00444F80 */
 void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain)
 {
@@ -33,4 +44,25 @@ void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain)
     h_Brain->p_stMind = p_stMind;
     h_Brain->hLastCollidedGoThroughMaterial = GMT_C_ulInvalidHandle;
     h_Brain->bWarnMechanicsFlag = 0;
+}
+
+/* 0x004450A0 */
+void __cdecl fn_vBrainDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    if (p_stObject == NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_Brain == NULL)
+        M_GameFatalError(E_uwGameMiniStructNull);
+
+}
+
+/* 0x00445110 */
+void __cdecl fn_vBrainCopyClone(struct tdstEngineObject_ *p_stObjectDest,
+                                   struct tdstEngineObject_ *p_stObjectSrc)
+{
+    AI_tdstMind *hMindSrc, *hMindDest;
+    hMindSrc  = M_pstGetMindOfBrain(p_stObjectSrc->h_Brain);
+    hMindDest = M_pstGetMindOfBrain(p_stObjectDest->h_Brain);
+    fn_vSimulateMindAllocationFromAnotherMind(hMindSrc, hMindDest);
 }

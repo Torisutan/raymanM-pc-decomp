@@ -1,13 +1,12 @@
 #ifndef SND_SNDRES_H
 #define SND_SNDRES_H
 
-#include "acp_base.h"
-
 #include "SND/sndtype.h"
 
 #include "SND/sndlst2.h"
 
-#define SND_C_RES_FANTOME_PTR ((void *)0)
+#define SND_C_RES_FANTOME_PTR NULL
+#define SND_C_RES_FANTOME_ID -1
 
 typedef enum _tdeTypeResource {
     TYPE_INVALID,

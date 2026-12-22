@@ -7,6 +7,7 @@
 
 #include "acp_base.h"
 #include "IPT/IPT_Hdl.h"
+#include "MTH/MTH3D.h"
 
 #if !defined(CPA_EXPORT)
 #if defined(CPA_WANTS_IMPORT)
@@ -44,10 +45,6 @@ extern CPA_EXPORT void IPT_fn_vInitInput(short sHistoricSize);
 
 extern CPA_EXPORT void IPT_fn_vDesinitInput(void);
 extern CPA_EXPORT void IPT_fn_vResetInputEntry(void);
-
-void __cdecl IPT_PC_fn_vCreateMouseDevice(long _lParam);
-
-void __cdecl GAM_PC_fn_vShutdownInputDevices(void);
 
 extern CPA_EXPORT IPT_tdxHandleToEntryElement IPT_fn_hGetEntryActionHandleForOptions(char *_szKeyActionName);
 extern CPA_EXPORT char *IPT_fn_szGetEntryActionName(IPT_tdxHandleToEntryElement hKeyActionHandle);

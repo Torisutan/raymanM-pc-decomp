@@ -1,22 +1,50 @@
-#include "HIE/HIE_types.h"
-#include "POS/POS_types.h"
+#include "SPO.h"
+#include "GMT/GmtVProt.h"
+#include "SPO/HieExt.h"
+#include "HIE/Specif/PC_HieSpObj.h"
+#include "POS.h"
+
 #include <stdlib.h>
 #include <string.h>
-#include "HIE/HIE_globals.h"
-#include "MMG/MMG_alloc.h"
+
 #include "GEO/GeoMem.h"
-#include "GLI/GLI_globals.h"
-#include "SPO/SPO_types.h"
-#include "GLI/GLI_types.h"
-#include "MMG/MMG_alloc.h"
-#include "MMG/MMG_pubaccess.h"
+#include "GLI/Specif/PC_Globals.h"
+
+POS_tdstCompletePosition HIE_g_a_stCameraMatrixStack[HIE_C_lMaxMatrixInStack + 1];
+
+HIE_tdxHandleToSuperObject	gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix] ;
+HIE_tdxHandleToSuperObject	gd_hFixSPOSave[HIE_C_MaxNumberOfSPOInTheFix] ;
+unsigned char gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix] ;
+unsigned char g_ucContext = 0 ;
+
+long HIE_gs_lCurrentFrame;
+
+void *HIE_g_a_hMatrixStack_backing[1 + HIE_C_lMaxMatrixInStack];
+#define HIE_g_a_hMatrixStack        (HIE_g_a_hMatrixStack_backing + 1)
+
+unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_SprObj);
+
+#include "SPO/Specif/HieFunc.h"
+
+#include "GLI.h"
+#include "MMG/CpaMmg.h"
+#include "MMG/ErrMmg.h"
 #include "ERM/CpaError.h"
+
+#include "GEO/GeoMem.h"
+#include <stdlib.h>
+#include <string.h>
 #include "LST/LstDef2.h"
 #include "SPO/HieDef.h"
+
 #include "GLD/GLD_Pub.h"
 #include "GLI/Vpt3D.h"
 #include "SPO/HieMtStk.h"
 
+#undef HIE_fn_bIsSuperObjectValid
+unsigned char __cdecl HIE_fn_bIsSuperObjectValid(HIE_tdstSuperObject *_hSprObj);
+
+#undef HIE_fn_vSetSuperObjectObjectAndType
 /* 0x0040A900 */
 void HIE_fn_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj,
                                          void *_hObj,
@@ -30,27 +58,29 @@ void HIE_fn_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj,
     HIE_M_vSetSuperObjectMember(_hSprObj, hLinkedObject.p_Void, _hObj);
 }
 
+extern ACP_tdxIndex g_xFixIndexSave;
+
 /* 0x0040A930 */
 void SPO_ReinitSuperimposedArray(void)
 {
     short xIndex;
 
-    for (xIndex = 0; xIndex < HIE_g_xFixIndex; xIndex++)
+    for (xIndex = 0; xIndex < g_xFixIndex; xIndex++)
     {
-        HIE_gd_hFixSPO[xIndex]->ulFlags &= ~(HIE_C_Flag_Superimposed | HIE_C_Flag_NotPickable);
+        gd_hFixSPO[xIndex]->ulFlags &= ~(HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
     }
 
-    HIE_g_xFixIndex = 0;
-    HIE_g_ucContext = 0;
-    HIE_g_xFixIndexSave = 0;
+    g_xFixIndex = 0;
+    g_ucContext = 0;
+    g_xFixIndexSave = 0;
 }
 
 /* 0x0040A980 */
 HIE_tdstSuperObject * HIE_fn_hGetElementFormFixViewport(short xIndex)
 {
-    if (xIndex < HIE_g_xFixIndex)
+    if (xIndex < g_xFixIndex)
     {
-        return HIE_gd_hFixSPO[xIndex];
+        return gd_hFixSPO[xIndex];
     }
 
     return NULL;
@@ -59,17 +89,17 @@ HIE_tdstSuperObject * HIE_fn_hGetElementFormFixViewport(short xIndex)
 /* 0x0040A9A0 */
 void HIE_fn_SO_vSetSuperimposedFlag(HIE_tdstSuperObject *_hSO)
 {
-    if ((_hSO->ulFlags & HIE_C_Flag_Superimposed) == HIE_C_Flag_Superimposed)
+    if ((_hSO->ulFlags & HIE_C_Flag_ulSuperimposed) == HIE_C_Flag_ulSuperimposed)
     {
         return;
     }
 
-    _hSO->ulFlags |= (HIE_C_Flag_Superimposed | HIE_C_Flag_NotPickable);
+    _hSO->ulFlags |= (HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
 
-    if (HIE_g_xFixIndex < HIE_C_MaxNumberOfSPOInTheFix)
+    if (g_xFixIndex < HIE_C_MaxNumberOfSPOInTheFix)
     {
-        HIE_gd_hFixSPO[HIE_g_xFixIndex] = _hSO;
-        HIE_g_xFixIndex++;
+        gd_hFixSPO[g_xFixIndex] = _hSO;
+        g_xFixIndex++;
     }
 }
 
@@ -78,29 +108,65 @@ void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject *_hSO)
 {
     short xIndex;
 
-    if ((_hSO->ulFlags & HIE_C_Flag_Superimposed) != HIE_C_Flag_Superimposed)
+    if ((_hSO->ulFlags & HIE_C_Flag_ulSuperimposed) != HIE_C_Flag_ulSuperimposed)
     {
         return;
     }
 
-    _hSO->ulFlags &= ~(HIE_C_Flag_Superimposed | HIE_C_Flag_NotPickable);
+    _hSO->ulFlags &= ~(HIE_C_Flag_ulSuperimposed | HIE_C_Flag_ulNotPickable);
 
-    if (HIE_g_xFixIndex == 0)
+    if (g_xFixIndex == 0)
     {
         return;
     }
 
     for (xIndex = 0; xIndex < HIE_C_MaxNumberOfSPOInTheFix; xIndex++)
     {
-        if (HIE_gd_hFixSPO[xIndex] == _hSO)
+        if (gd_hFixSPO[xIndex] == _hSO)
         {
-            HIE_g_xFixIndex--;
-            if (HIE_g_xFixIndex != 0)
+            g_xFixIndex--;
+            if (g_xFixIndex != 0)
             {
-                HIE_gd_hFixSPO[xIndex] = HIE_gd_hFixSPO[HIE_g_xFixIndex];
+                gd_hFixSPO[xIndex] = gd_hFixSPO[g_xFixIndex];
             }
-            HIE_gd_hFixSPO[HIE_g_xFixIndex] = NULL;
+            gd_hFixSPO[g_xFixIndex] = NULL;
             break;
+        }
+    }
+}
+
+/* 0x0040AAE0 */
+void HIE_fn_SO_SwitchSuperImposedTab(long lParam)
+{
+    int i;
+
+    if (lParam != 0)
+    {
+        if (g_xFixIndex != 0)
+        {
+            for (i = 0; i < g_xFixIndex; i++)
+            {
+                gd_hFixSPOSave[g_xFixIndexSave++] = gd_hFixSPO[i];
+                gd_ucContextOfSPOSave[i] = g_ucContext;
+            }
+            g_xFixIndex = 0;
+        }
+        g_ucContext++;
+        return;
+    }
+
+    g_ucContext--;
+    if (g_xFixIndexSave != 0)
+    {
+        g_xFixIndex = 0;
+        for (; (g_xFixIndexSave > 0) &&
+               (gd_ucContextOfSPOSave[g_xFixIndexSave - 1] == g_ucContext);
+             g_xFixIndexSave--)
+        {
+            if (fn_ucStdGameCheckValidity((struct HIE_tdstSuperObject_ *)gd_hFixSPOSave[g_xFixIndexSave - 1]) != 0)
+            {
+                gd_hFixSPO[g_xFixIndex++] = gd_hFixSPOSave[g_xFixIndexSave - 1];
+            }
         }
     }
 }
@@ -165,7 +231,49 @@ void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject *_hSprObj)
     }
 }
 
-#define HIE_g_a_hMatrixStack        (HIE_g_a_hMatrixStack_backing + 1)
+/* 0x0040AE70 */
+void HIE_fn_vInitGlobalMatrixFrameCounter(long lValue)
+{
+    if (lValue != HIE_C_lCounterNotValid)
+        HIE_gs_lCurrentFrame = lValue;
+    else
+        HIE_gs_lCurrentFrame = lValue + 1;
+}
+
+/* 0x0040AE90 */
+void HIE_fn_vPushMatrix(HIE_tdstSuperObject *hSprObj)
+{
+    if (HIE_fn_bIsGlobalMatrixValid(hSprObj))
+    {
+        HIE_fn_bStoreMatrix(hSprObj->hGlobalMatrix);
+    }
+    else
+    {
+        POS_fn_vMulMatrixMatrix(
+            (POS_tdstCompletePosition *)hSprObj->hGlobalMatrix,
+            (POS_tdstCompletePosition *)HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack - 1],
+            (POS_tdstCompletePosition *)hSprObj->hLocalMatrix);
+        HIE_fn_bStoreMatrix(hSprObj->hGlobalMatrix);
+        HIE_fn_vValidateGlobalMatrix(hSprObj);
+    }
+}
+
+/* 0x0040AEF0 */
+void HIE_fn_vPushOnCameraMatrixStack(HIE_tdstSuperObject *_hSprObj)
+{
+    HIE_fn_bPushOnCameraMatrixStack(_hSprObj->hLocalMatrix);
+}
+
+/* 0x0040AF00 */
+void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject *_hSprObj)
+{
+    POS_tdstCompletePosition stTemp;
+
+    POS_fn_vInvertMatrix(&stTemp, (POS_tdstCompletePosition *)_hSprObj->hFatherDyn->hGlobalMatrix);
+    POS_fn_vMulMatrixMatrix((POS_tdstCompletePosition *)_hSprObj->hLocalMatrix,
+                            &stTemp,
+                            (POS_tdstCompletePosition *)_hSprObj->hGlobalMatrix);
+}
 
 /* 0x0040AF40 */
 void HIE_fn_vChangeFather(HIE_tdstSuperObject *_hSprObj,
@@ -209,30 +317,4 @@ void HIE_fn_vInvalidateHierarchy(HIE_tdstSuperObject *_hSprObj)
     {
         HIE_fn_vInvalidateHierarchy(hChild);
     }
-}
-
-/* 0x0040AE70 */
-void HIE_fn_vInitGlobalMatrixFrameCounter(long lValue)
-{
-    if (lValue != HIE_C_lCounterNotValid)
-        HIE_gs_lCurrentFrame = lValue;
-    else
-        HIE_gs_lCurrentFrame = lValue + 1;
-}
-
-/* 0x0040AEF0 */
-void HIE_fn_vPushOnCameraMatrixStack(HIE_tdstSuperObject *_hSprObj)
-{
-    HIE_fn_bPushOnCameraMatrixStack(_hSprObj->hLocalMatrix);
-}
-
-/* 0x0040AF00 */
-void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject *_hSprObj)
-{
-    POS_tdstCompletePosition stTemp;
-
-    POS_fn_vInvertMatrix(&stTemp, (POS_tdstCompletePosition *)_hSprObj->hFatherDyn->hGlobalMatrix);
-    POS_fn_vMulMatrixMatrix((POS_tdstCompletePosition *)_hSprObj->hLocalMatrix,
-                            &stTemp,
-                            (POS_tdstCompletePosition *)_hSprObj->hGlobalMatrix);
 }

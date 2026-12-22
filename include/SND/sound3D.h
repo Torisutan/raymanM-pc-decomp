@@ -16,6 +16,14 @@ extern CPA_EXPORT void SND_fn_vKillAllObjectButTypeSound(long indice);
 extern CPA_EXPORT long SND_fn_lAddVolumeLineSound(void);
 #define SND_fn_lAddObjectTypeSound(ptrfn) SND_fn_lAddObjectTypeSound2(ptrfn,SND_C_LINE_FANTOME)
 extern CPA_EXPORT long SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *ptrfct,long lLine);
+
+void __cdecl SND_fn_vSetInfoForTypeSound(long type,td_pfn_vCopyString fct);
+
+void __cdecl SND_fn_vGetInfoForObjectSound(long id, long type, char *str, long size_ptr);
+
+void __cdecl SND_fn_vSetRollOffFunctionForTypeSound(long type,td_pfn_bRetRollOffFactor fct);
+
+void __cdecl SND_fn_vSetRetMicroSound(tdstAllRetMicroSound *ptrfct);
 extern CPA_EXPORT long SND_fn_lGetVolumeLineSound(long lLine);
 extern CPA_EXPORT void SND_fn_vSetVolumeLineSound(long lLine,long lNewVolume);
 
@@ -28,10 +36,6 @@ extern CPA_EXPORT void SND_fn_vDesInitSound(void);
 extern CPA_EXPORT void SND_fn_vSetDopplerFactorSound(SndReal factor);
 extern CPA_EXPORT void SND_fn_vPauseSound(void);
 extern CPA_EXPORT void SND_fn_vResumeSound(void);
-
-void SND_pc_fn_vFreeObjectTypeTable(void);
-void SND_pc_fn_vFreeVolumeLines(void);
-void __cdecl SND_pc_fn_vCopyTypeSubTableDefault(long lTypeId);
 
 extern CPA_EXPORT long SND_fn_lCreateMicroSound(void);
 extern CPA_EXPORT void SND_fn_vDestroyMicroSound(long indice);
@@ -46,15 +50,37 @@ extern CPA_EXPORT void SND_fn_vSetStereoSound(SndBool active);
 extern CPA_EXPORT SndBool SND_fn_bGetStereoSound(void);
 extern CPA_EXPORT SndBool SND_fn_bIsMusicPlayingSound(void);
 
+extern CPA_EXPORT SND_tdstBlockEvent* SND_fn_pstGetLastEventForObjectTypeSound(long type);
+
+#define EVT_FANTOME_PTR NULL
 #define SND_C_OBJET_FANTOME -1
 
 #define SND_C_LINE_FANTOME ((long)NULL)
 
 #define SND_C_POS_UNKNOWN -1
 
+#define SND_C_POS_ENDED -2
+
 #define SND_C_EVT_CALLBACK_FAILED -1
 #define SND_C_EVT_FAILED -2
 
 #define SND_C_NO_DOPPLER (M_IntToRealSnd(0))
+
+int __cdecl SND_PC_fn_iSetSequenceNodeByte(tdstBlockResourceMem *pRes, unsigned char ucVolume);
+
+void __cdecl SND_fn_vSetMusicFadeOut(double dValue);
+
+SndBool fn_bIsChannelActive(long key,long indice,long type);
+
+SndVector __cdecl fn_vComputeRelToAbsCoord(SndVector stBase, SndVector stCoef,
+    SndVector stAxisX, SndVector stAxisY, SndVector stAxisZ);
+
+long __cdecl SND_fn_lSendRequestChannelSound(long lPcExtra,long indice,long type,SND_tduRefEvt evt,long prio,void *proc);
+
+void desinit_object_type(void);
+
+void desinit_volume_lines(void);
+
+void __cdecl fn_vSetDefaultRetChannelSound(long lTypeId);
 
 #endif

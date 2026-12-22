@@ -1,6 +1,9 @@
 #ifndef RAYMAN2_MEC_DNMCAME_H
 #define RAYMAN2_MEC_DNMCAME_H
 
+#include "MTH/MTH3D.h"
+#include "SPO/HieHand.h"
+
 #define	DNM_CAM_C_NoLinearParsing				0x0001
 #define DNM_CAM_C_NoLinearInertia				0x0002
 #define DNM_CAM_C_NoAngularParsing				0x0004
@@ -11,8 +14,25 @@
 #define DNM_CAM_C_FixedOrientation				0x0080
 #define DNM_CAM_C_NoCollisionWhenNotMoving		0x0100
 
-MTH_tdxReal CAM_fn_xComputeHorizontalAngle(MTH3D_tdstVector *, MTH3D_tdstVector *, MTH3D_tdstVector *);
+void CAM_fn_vComputeCameraSystemAxis
+(
+	struct DNM_stDynamics		*_p_stDynamics,
+	HIE_tdxHandleToSuperObject	_h_SupObj,
+	MTH3D_tdstVector			*_p_stNewPosition,
+	MTH3D_tdstVector			*_p_stNewTarget,
+	MTH3D_tdstVector			*_p_stAxisX,
+	MTH3D_tdstVector			*_p_stAxisY,
+	MTH3D_tdstVector			*_p_stAxisZ
+);
 
-MTH_tdxReal CAM_fn_xComputeVerticalAngle(MTH3D_tdstVector *, MTH3D_tdstVector *, MTH3D_tdstVector *);
+DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraMechanics(
+    DNM_tdstDynamics *_p_stDynamics,
+    HIE_tdstSuperObject *_hSupObj,
+    DNM_tdstParsingDatas *_p_stParsingDatas,
+    void *_h_MecIdCard,
+    MTH_tdxReal _xDT);
+
+extern MTH_tdxReal	CAM_fn_xComputeHorizontalAngle(MTH3D_tdstVector *, MTH3D_tdstVector *, MTH3D_tdstVector *);
+extern MTH_tdxReal	CAM_fn_xComputeVerticalAngle(MTH3D_tdstVector *, MTH3D_tdstVector *, MTH3D_tdstVector *);
 
 #endif

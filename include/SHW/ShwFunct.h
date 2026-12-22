@@ -8,7 +8,9 @@ extern "C" {
 #include "cpa_expt.h"
 #include "SPO/HieHand.h"
 #include "GLD/GLD_Pub.h"
-struct GLD_tdstViewportAttributes_;
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "MTH/MTH3D.h"
 
 extern CPA_EXPORT void SHW_fn_vDrawShadow( struct GLD_tdstViewportAttributes_ *p_stVpt,
             HIE_tdxHandleToSuperObject hHandleOfCharacter,
@@ -20,8 +22,24 @@ extern CPA_EXPORT void SHW_fn_vInitShadow(GLD_tdhDevice _hGLDDevice);
 
 extern CPA_EXPORT void SHW_fn_vInitShadowCounter(void);
 
+extern CPA_EXPORT void SHW_fn_vSetLevelOfQualityOfShadows(short xQualityOfShadow);
+
+extern CPA_EXPORT ACP_tdxBool SHW_fn_bIntersectShadowSuperObjectLevel1(
+                  MTH3D_tdstVector           *p_stVertexA,
+                  MTH3D_tdstVector           *p_stVertexB,
+                  MTH3D_tdstVector           *p_ststVectAB,
+                  HIE_tdxHandleToSuperObject _hSprObj,
+                  MTH3D_tdstVector           *p_stPickedPoint,
+                  HIE_tdxHandleToSuperObject *p_hPickedSprObj,
+                  ACP_tdxHandleOfObject      *p_hPickedObject,
+                  ACP_tdxIndex               *p_xPickedElement,
+                  ACP_tdxIndex               *p_xPickedFace,
+                  MTH3D_tdstVector           *pstGlobalNormalOfPickedFace,
+                  HIE_tdxHandleToSuperObject hHandleOfCharacter);
+
+void SHW_fn_vReInitShadowForMapChange(void);
 #ifdef __cplusplus
-}
+};
 #endif
 
 #endif

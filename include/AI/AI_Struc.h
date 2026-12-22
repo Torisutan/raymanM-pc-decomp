@@ -5,11 +5,11 @@
 
 typedef struct AI_tdstAIModel_
 {
-    struct AI_tdstScriptAI_    *p_stScriptAIIntell;
-    struct AI_tdstScriptAI_    *p_stScriptAIReflex;
-    struct AI_tdstDsgVar_      *p_stDsgVar;
+    struct tdstScriptAI_    *p_stScriptAIIntell;
+    struct tdstScriptAI_    *p_stScriptAIReflex;
+    struct tdstDsgVar_      *p_stDsgVar;
 #if !defined(U64) && !defined(NITRO)
-    struct AI_tdstListOfMacro_ *p_stListOfMacro;
+    struct tdstListOfMacro_ *p_stListOfMacro;
 #endif
     unsigned char               ucSecondPassDone;
 
@@ -45,14 +45,14 @@ typedef struct AI_tdstAIModel_
 typedef struct AI_tdstMind_
 {
 	struct AI_tdstAIModel_   *p_stAIModel;
-    struct AI_tdstIntelligence_ *p_stIntelligence;
+    struct tdstIntelligence_ *p_stIntelligence;
 
 #if !defined(PRESS_DEMO)
-    struct AI_tdstIntelligence_ *p_stReflex;
-	struct AI_tdstDsgMem_       *p_stDsgMem;
+    struct tdstIntelligence_ *p_stReflex;
+	struct tdstDsgMem_       *p_stDsgMem;
 #else
-	struct AI_tdstDsgMem_       *p_stDsgMem;
-    struct AI_tdstIntelligence_ *p_stReflex;
+	struct tdstDsgMem_       *p_stDsgMem;
+    struct tdstIntelligence_ *p_stReflex;
 #endif
 
 #if defined(__DEBUG_AI__)
@@ -76,7 +76,7 @@ typedef struct AI_tdstMind_
 
 } AI_tdstMind;
 
-#define AI_M_szGetSuperObjectName(p_stSupObj) (fn_szFindPersonalTypeNameOfPersonalType(M_ObjectGetPersonalType(AI_M_pc_GetEngineObject(p_stSupObj))))
+#define AI_M_szGetSuperObjectName(p_stSupObj) (fn_szFindPersonalTypeNameOfPersonalType(M_ObjectGetPersonalType(M_GetEngineObject(p_stSupObj))))
 
 #define AI_M_bGetDoingIntel(p_stMind)                   ((p_stMind)->bDoingIntel)
 #define AI_M_SetDoingIntel(p_stMind, DoingIntel)        ((p_stMind)->bDoingIntel = (DoingIntel))

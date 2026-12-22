@@ -2,13 +2,19 @@
 #define MTH_FLT_H
 
 #include <math.h>
-#include "MTH/MTH_types.h"
+
+#include "MTH/MTH_Real.h"
 
 #pragma intrinsic(sqrt, cos, sin, tan, atan)
 
 #include "MTH/MTH_def.h"
 
+#ifdef MTH_CHECK
+#include "MTH/MTH_fchk.h"
+#else
 #define MTH_M_vCHK(X) {}
+#endif
+
 #include "MTH/MTH_fopt.h"
 
 #define MTH_C_InfinitPlus       (float)  3.402822E38
@@ -450,7 +456,5 @@ long MTH_M_bDifferentZeroOpt( MTH_tdxReal xA )
 
 #define MTH_M_xRadToDeg( X )            \
                 (float) ( ( X ) *( MTH_C_180ByPi ) )
-
-#include "MTH/MTH_Real.h"
 
 #endif

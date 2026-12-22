@@ -1,23 +1,38 @@
-#include <stddef.h>
-#include "MEC/MEC.h"
-#include "MEC/MECTools.h"
-#include "DNM/DNM.h"
-#include "HIE/HIE_types.h"
-#include "MTH/MTH_flt.h"
-#include "MTH/MTH_fx19.h"
-#include "MTH/MTH_xNeg.h"
-#include "MTH/MTH3D.h"
-#include "POS/POS_types.h"
-#include "GMT/GMT_types.h"
-#include "GAM/Collisio.h"
+#include <stdio.h>
+#include <math.h>
 #include "MEC/DNMMth.h"
-#include "GAM/GAM_types.h"
-#include "MEC/dnmcame.h"
-#include "MEC/DNMSurSt.h"
-#include "MEC/macdpid.h"
-#include "MEC/ParsData.h"
-#include "MEC/DNMRepor.h"
-#include "MEC/dnmdynam.h"
+#include "MTH/MTH_flt.h"
+#include "MTH/MTH3D.h"
+
+/* 0x0052D570 */
+void __cdecl MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stPlaneNorm, MTH3D_tdstVector *_p_stProjDirection)
+{
+	MTH3D_tdstVector a_stVector[1];
+	MTH3D_tdstVector *p_stTmp = a_stVector;
+
+	MTH_tdxReal xAlpha;
+	MTH_tdxReal xDotProduct;
+
+	if (_p_stProjDirection != _p_stPlaneNorm)
+		xDotProduct = MTH3D_M_xDotProductVector(_p_stProjDirection, _p_stPlaneNorm);
+	else
+		xDotProduct = MTH_C_ONE;
+
+	if (!MTH_M_bEqualZero(xDotProduct))
+	{
+		xAlpha = MTH_M_xNeg(MTH3D_M_xDotProductVector(_p_stSource, _p_stPlaneNorm));
+
+		xAlpha = MTH_M_xDiv(xAlpha, xDotProduct);
+
+		MTH3D_M_vCopyVector(p_stTmp, _p_stProjDirection);
+		MTH3D_M_vMulScalarVector(p_stTmp, xAlpha, p_stTmp);
+
+		if (_p_stResult != _p_stSource)
+			MTH3D_M_vCopyVector(_p_stResult, _p_stSource);
+
+		MTH3D_M_vAddVector(_p_stResult, _p_stResult, p_stTmp);
+	}
+}
 
 /* 0x0052D670 */
 MTH_tdstRotation * __cdecl MTH_p_stRotationComputeRotationWith2Vectors (MTH_tdstRotation *_p_stResult, MTH3D_tdstVector *_p_stSrcUnitVector, MTH3D_tdstVector *_p_stImaUnitVector)
@@ -83,34 +98,4 @@ MTH3D_tdstVector * __cdecl MTH_p_stRotationMulVector (MTH_tdstRotation *_p_stRot
 	MTH3D_M_vAddVector(_p_stResult, _p_stResult, &stTmp0);
 
 	return _p_stResult;
-}
-
-/* 0x0052D570 */
-void __cdecl MTH_fn_vVectorPlaneProjection (MTH3D_tdstVector *_p_stResult, MTH3D_tdstVector *_p_stSource, MTH3D_tdstVector *_p_stPlaneNorm, MTH3D_tdstVector *_p_stProjDirection)
-{
-	MTH3D_tdstVector a_stVector[1];
-	MTH3D_tdstVector *p_stTmp = a_stVector;
-
-	MTH_tdxReal xAlpha;
-	MTH_tdxReal xDotProduct;
-
-	if (_p_stProjDirection != _p_stPlaneNorm)
-		xDotProduct = MTH3D_M_xDotProductVector(_p_stProjDirection, _p_stPlaneNorm);
-	else
-		xDotProduct = MTH_C_ONE;
-
-	if (!MTH_M_bEqualZero(xDotProduct))
-	{
-		xAlpha = MTH_M_xNeg(MTH3D_M_xDotProductVector(_p_stSource, _p_stPlaneNorm));
-
-		xAlpha = MTH_M_xDiv(xAlpha, xDotProduct);
-
-		MTH3D_M_vCopyVector(p_stTmp, _p_stProjDirection);
-		MTH3D_M_vMulScalarVector(p_stTmp, xAlpha, p_stTmp);
-
-		if (_p_stResult != _p_stSource)
-			MTH3D_M_vCopyVector(_p_stResult, _p_stSource);
-
-		MTH3D_M_vAddVector(_p_stResult, _p_stResult, p_stTmp);
-	}
 }

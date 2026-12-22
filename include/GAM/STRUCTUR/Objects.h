@@ -1,9 +1,40 @@
-#include "GAM/GAM_types.h"
-
 #if !defined(__OBJECTS_H__)
 #define __OBJECTS_H__
 
+#if _MSC_VER >= 1000
+#pragma once
+#endif
+
 #include "GAM/Actions/StdGame.h"
+
+#include "GAM/Actions/AnimFx.h"
+#include "GAM/Actions/Brain.h"
+#include "GAM/Actions/Dynam.h"
+#include "GAM/Actions/cineinfo.h"
+#include "GAM/Actions/CollSet.h"
+#include "GAM/Actions/MSWay.h"
+#include "GAM/Actions/MSlight.h"
+#include "GAM/Actions/SectInfo.h"
+#include "GAM/Actions/MS_Micro.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "MTH/MTH3D.h"
+#include "MTH/MTH2D.h"
+#include "GEO.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
+#include "POS.h"
+#include "PRT/PrtSrc.h"
+#include "PRT/PrtSyst.h"
+#include "PRT/PointPrt.h"
+#include "PRT/SegmtPrt.h"
+#include "PRT/SprtPrt.h"
+#include "GAM/Actions/MSPrtSrc.h"
+#include "GAM/Actions/MSSound.h"
+#include "GAM/Actions/MSMag.h"
 
 typedef struct tdstEngineObject_
 {
@@ -12,38 +43,42 @@ typedef struct tdstEngineObject_
 
  MS_tdxHandleToStandardGame h_StandardGame;
 
- struct tdstDynam_ *h_Dynam;
+ MS_tdxHandleToDynam h_Dynam;
 
- struct tdstBrain_ *h_Brain;
+ MS_tdxHandleToBrain h_Brain;
 
- struct tdstCineinfo_ *h_Cineinfo;
+ MS_tdxHandleToCineinfo h_Cineinfo;
 
- struct tdstCollSet_ *h_CollSet;
+ MS_tdxHandleToCollSet h_CollSet;
 
- struct tdstMSWay_ *h_MSWay;
+ MS_tdxHandleToMSWay h_MSWay;
 
- struct tdstMSLight_ *h_MSLight;
+ MS_tdxHandleToMSLight h_MSLight;
 
- struct tdstSectInfo_ *h_SectInfo;
+ MS_tdxHandleToSectInfo h_SectInfo;
 
- struct tdstMicro_ *h_Micro;
+ MS_tdxHandleToMicro h_Micro;
 #ifndef D_THROW_PRT
 
- struct tdstMSPrtSrc_ *h_MSPrtSrc;
+ MS_tdxHandleToMSPrtSrc h_MSPrtSrc;
 #endif
 
- struct tdstMSSound_ *h_MSSound;
+ MS_tdxHandleToMSSound h_MSSound;
 #ifndef D_THROW_ANIM_EFFECT
 
- struct tdstAnimEffect_ *h_AnimEffect;
+ MS_tdxHandleToAnimEffect h_AnimEffect;
 #endif
 
 #ifndef D_THROW_MGT
 
- struct tdstMSMagnet_ *h_MSMagnet;
+ MS_tdxHandleToMSMagnet h_MSMagnet;
 #endif
 
 } tdstEngineObject;
+
+#if !defined(U64) && !defined(NITRO)
+
+#endif
 
 typedef void (tdfn_vCopyCloneMSFunction)(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc);
 

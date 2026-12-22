@@ -2,8 +2,8 @@
 #define __DNMDYNAM_H__
 
 #include "MTH/MTH3D.h"
-#include "POS/POS_types.h"
-#include "DNM/DNM_types.h"
+#include "POS.h"
+#include "MEC.h"
 #include "MEC/macdpid.h"
 
 #define DNM_C_lObjectType_Solid       0x00000001
@@ -420,5 +420,7 @@ void DNM_fn_vInitBaseMechanic (DNM_tdstDynamics *p_stDynamic);
 #include "HDL/HDL.h"
 
 void DNM_fn_vChangeIdCard (DNM_tdstDynamics *_p_stDynamics,DNM_tdxHandleToMecIdentityCard _hNewIdCard);
+
+void DNM_fn_vDynamicsCopyClone ( DNM_tdstDynamics *_p_stDst, DNM_tdstDynamics *_p_stSrc );
 
 #endif

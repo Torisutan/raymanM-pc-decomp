@@ -1,16 +1,20 @@
-#include "ACP/ACP_types.h"
-#include "DNM/DNM_types.h"
-#include "POS/POS_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "MEC.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
-#include "HIE/HIE_types.h"
+#include "SPO.h"
+#include "SPO/HieExt.h"
 #include "HIE/HieSpObj.h"
 #include "MEC/MECTools.h"
-#include "MEC/MEC.h"
+#include "MEC/MecBase.h"
 #include "MEC/MECPfm.h"
+
 #include "MEC/DNMSurSt.h"
+
 #include "GAM/Actions/StdGame.h"
+
 #include "GAM/GameEng.h"
-#include "SPO/HieExt.h"
 
 /* 0x0052CF80 */
 void __cdecl MEC_fn_vUpdatePlatform (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, POS_tdxHandleToPosition hPreviousReferenceMatrix, POS_tdxHandleToPosition hInvPreviousReferenceMatrix )
@@ -105,4 +109,19 @@ void __cdecl MEC_fn_vSetPlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSup
 	DNM_M_vDynamicsSetPlatformSO (p_stDynamic, hFatherSupObj);
 	HIE_M_vIsolate(hSupObj);
 	HIE_fn_vSuperObjectAddTail(hFatherSupObj, hSupObj);
+}
+
+/* 0x0052D1A0 */
+void __cdecl MEC_fn_vCutPlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj)
+{
+	if (DNM_M_bDynamicsIsLockPlatform (p_stDynamic)) return;
+	HIE_fn_vInvalidateSuperObject (&DNM_M_hDynamicsGetPlatformSO (p_stDynamic));
+	fn_vReputCharacterSuperObjectAtTheWorld (hSupObj);
+}
+
+/* 0x0052D1D0 */
+void __cdecl MEC_fn_vForcePlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, HIE_tdstSuperObject *hFatherSupObj)
+{
+	MEC_fn_vSetPlatformLink ( p_stDynamic, hSupObj, hFatherSupObj);
+	DNM_M_bDynamicsSetLockPlatform (p_stDynamic, TRUE);
 }

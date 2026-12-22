@@ -1,12 +1,13 @@
-#include "GEO/GEO_types.h"
+#include "GEO.h"
+#include "GEO/Specif/PC_GeoBdVol.h"
 #include "GEO/GeoObj.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
-#include "POS/POS_types.h"
-#include "HIE/HIE_types.h"
-#include "MMG/MMG_alloc.h"
+#include "POS.h"
+#include "SPO.h"
+#include "MMG/CpaMmg.h"
 #include "GEO/GeoMem.h"
-#include "GEO/GEO_globals.h"
+#include "GEO/MMGGEO.h"
 #include "GLD/GLD_Pub.h"
 #include "GEO/Culling.h"
 #include "GEO/GeoBdVol.h"
@@ -14,6 +15,8 @@
 #include "POS/PosProto.h"
 #include "HDL/HDL.h"
 #include "GEO/GeoSprit.h"
+
+GMT_tdxHandleToGameMaterial gs_hMaterial = NULL;
 
 /* 0x0050A020 */
 void GEO_xMergeSpheres(

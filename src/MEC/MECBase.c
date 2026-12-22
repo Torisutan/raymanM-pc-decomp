@@ -1,23 +1,56 @@
 #include <stddef.h>
-#include "ACP/ACP_types.h"
-#include "GAM/GAM_types.h"
+
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "GAM.h"
+#include "SPO/HieExt.h"
 #include "GAM/STRUCTUR/Engmode.h"
-#include "MEC/MEC.h"
+#include "MEC/MecBase.h"
 #include "MEC/MECTools.h"
 #include "MEC/MECOpt.h"
 #include "MEC/MECBhv.h"
+#include "MEC/MECCol.h"
 #include "MEC/MECPfm.h"
-#include "DNM/DNM.h"
-#include "DNM/DNM_types.h"
-#include "HIE/HIE_types.h"
+#include "MEC.h"
+#include "SPO.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
-#include "POS/POS_types.h"
+#include "POS.h"
+
 #include "MEC/MECDef.h"
 #include "MEC/DNMSurSt.h"
 #include "MEC/DNMMth.h"
 #include "MEC/mbase.h"
+
+DNM_tdstMecReport g_stReport;
+
+MTH_tdxReal MEC_g_xBaseCoeff = C_xDNM_BASE_COEF;
+MTH_tdxReal MEC_g_xWalkCoeff = C_xDNM_WALK_COEF;
+
+extern long g_lCallCounter;
+extern ACP_tdxBool g_bHighSpeed;
+
+POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
+
+MTH_tdxReal MEC_g_xClimbSpeedLimit = 0.7f;
+
 #include "GAM/Actions/CollSet.h"
+
+/* 0x00529950 */
+void __cdecl MEC_vImposeRotationVector(DNM_tdstDynamics *p_stDynamic,
+                                       MTH3D_tdstVector *p_stX,
+                                       MTH3D_tdstVector *p_stY,
+                                       MTH3D_tdstVector *p_stZ)
+{
+    MTH3D_tdstMatrix *p_stImposeRotationMatrix;
+
+    if (DNM_M_bDynamicsIsInit(p_stDynamic)) return;
+
+    p_stImposeRotationMatrix = DNM_M_p_stDynamicsGetImposeRotationMatrix(p_stDynamic);
+    MTH3D_M_vSetVectorsInMatrix(p_stImposeRotationMatrix, p_stX, p_stY, p_stZ);
+
+    DNM_M_vDynamicsSetImposeRotation(p_stDynamic, 1  );
+}
 
 /* 0x00529A30 */
 void __cdecl MEC_vImposeTranslation(DNM_tdstDynamics *p_stDynamic,

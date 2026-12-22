@@ -1,5 +1,7 @@
 #include "GAM/STRUCTUR/State.h"
 
+tdxHandleToState __cdecl fn_hGetTargetStateInTransition(tdxHandleToTransition h_Transition);
+
 /* 0x00447FE0 */
 long __cdecl fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_TargetState)
 {

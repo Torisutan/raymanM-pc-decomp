@@ -26,4 +26,6 @@ void* SND_CALL SND_fn_pvReAllocSndEx(unsigned char id,void* ptr,unsigned long nb
 
 void  SND_CALL SND_fn_vFreeSndEx(unsigned char id,void* ptr);
 
+void __cdecl SND_PrintUsedStaticMemory(void);
+
 #endif

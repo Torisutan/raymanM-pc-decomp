@@ -14,7 +14,7 @@ typedef long SndRealTwin;
 typedef struct _SND_tdstBlockEvent SND_tdstBlockEvent;
 typedef struct _SndVector SndVector;
 typedef struct _MicroLink MicroLink;
-
+typedef struct _SoundParam SoundParam;
 typedef struct _ExtraSoundParam ExtraSoundParam;
 typedef struct _RollOffParam RollOffParam;
 typedef struct _SwitchParam SwitchParam;
@@ -75,6 +75,10 @@ typedef struct _tdstSndBankDescriptor	tdstSndBankDescriptor;
 typedef struct _tdstSndBankHeader tdstSndBankHeader;
 typedef struct _tdstSndBankHead tdstSndBankHead;
 
+#define tdhSndFile				HANDLE
+
+typedef long tdhSndFileAsync;
+
 union _SND_tduRefEvt{
 	tdxId				Id;
 	SND_tdstBlockEvent	*pstPtr;
@@ -95,6 +99,12 @@ struct _MicroLink{
     long    lId;
     SndBool bLinked;
 };
+
+#ifdef NB_MICRO_MAX
+#define NB_LINK NB_MICRO_MAX
+#else
+#define NB_LINK 8
+#endif
 
 #define C_SOUNDPARAM_NO_POSITION 1
 #define C_SOUNDPARAM_NO_DOPPLER 2
@@ -118,8 +128,27 @@ struct _ExtraSoundParam {
 	SwitchParam		stSwitch;
 };
 
+struct _SoundParam{
+	SndReal     Freq;
+	unsigned char ucVol;
+	unsigned char ucPan;
+	unsigned char ucSpace;
+	unsigned char ucReverb;
+	SndVector   Pos;
+	SndVector   Vit;
+	int         iFlags ;
+	int         iNbLinks;
+	MicroLink   astMicro[NB_LINK];
+	ExtraSoundParam	xExtra;
+} ;
+
 #define C_ROLLOFFPARAM_INFINITE 0x7FFFFFFF
 #define C_ROLLOFFPARAM_DEFAULT 0x7FFFFFFE
+
+#define SND_M_GetExtraParamFromSoundParam(pstSoundParam)	(ExtraSoundParam*)((char*)pstSoundParam+sizeof(SoundParam)-sizeof(ExtraSoundParam)+(pstSoundParam->iNbLinks-NB_LINK)*sizeof(MicroLink))
+
+#define SND_M_lGetSizeOfSoundParamFromNbLink(nb) (sizeof(SoundParam)+(nb-NB_LINK)*sizeof(MicroLink))
+#define SND_M_lGetSizeOfSoundParam( _pObj) (SND_M_lGetSizeOfSoundParamFromNbLink(_pObj->iNbLinks))
 
 struct _MicroParam{
 	SndVector	pos;
@@ -137,7 +166,7 @@ typedef SndBool (*td_pfn_bRetSoundLink)(long obj,long micro);
 typedef void (*td_pfn_vCopyString)(long obj,char* str,long size_str);
 typedef SndBool (*td_pfn_bRetRollOffFactor)(long obj,RollOffParam* rolloff);
 
-typedef void (*td_pc_pfn_vRetSoundAxis)(long obj,SndVector* axis);
+typedef void (*SND_PC_td_pfn_vRetSoundAxis)(long obj,SndVector* axis);
 
 struct _tdstAllRetObjectSound{
 	td_pfn_rRetSoundCoord		X,Y,Z,VX,VY,VZ;
@@ -145,7 +174,7 @@ struct _tdstAllRetObjectSound{
 	td_pfn_vRetSoundExtraCoef	ExtraCoef;
 	td_pfn_lRetSoundSwitch		Switch;
     td_pfn_bRetSoundLink        MicroLink;
-	td_pc_pfn_vRetSoundAxis		pc_AxisX,pc_AxisY,pc_AxisZ;
+	SND_PC_td_pfn_vRetSoundAxis		pc_AxisX,pc_AxisY,pc_AxisZ;
 };
 
 struct _tdstAllRetMicroSound{
@@ -173,5 +202,15 @@ struct _tdstAllRetMicroSound{
 #define C_INIT_OK 3
 #define C_INIT_RUNNING 4
 #define C_INIT_UNCOMPLETED 5
+
+typedef enum{
+    SAMPLE_INVALID,
+    SAMPLE_PCM,
+    SAMPLE_MPEG,
+	SAMPLE_AIFF,
+	SAMPLE_ADPCM,
+	SAMPLE_ADPCM_TO_CONVERT,
+    SAMPLE_FOR_ALIGNEMENT=SND_ENUM_ALIGNEMENT
+} tdeTypeZip;
 
 #endif

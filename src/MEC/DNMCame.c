@@ -1,24 +1,41 @@
+#include "PCS/PCS_Prt.h"
 #include <stddef.h>
-#include "MEC/MEC.h"
+
+#include "MEC/MecBase.h"
 #include "MEC/MECTools.h"
 #include "Safe.h"
-#include "DNM/DNM.h"
-#include "HIE/HIE_types.h"
+#include "MEC.h"
+#include "SPO.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH_fx19.h"
-#include "MTH/MTH_xNeg.h"
 #include "MTH/MTH3D.h"
-#include "POS/POS_types.h"
-#include "GMT/GMT_types.h"
+#include "POS.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
+
+#include "MEC/MECCol.h"
 #include "GAM/Collisio.h"
+
 #include "MEC/DNMMth.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
+
 #include "MEC/dnmcame.h"
+
 #include "MEC/DNMSurSt.h"
+
 #include "MEC/macdpid.h"
 #include "MEC/ParsData.h"
 #include "MEC/DNMRepor.h"
 #include "MEC/dnmdynam.h"
+
+#define	MYH_C_PiMinusPiBy6		   MTH_M_xSub(MTH_C_Pi, MTH_C_PiBy6)
+
+#define CAM_C_MaxDNMNormals 5
 
 /* 0x0052A1A0 */
 MTH_tdxReal CAM_fn_xComputeHorizontalAngle(
@@ -317,4 +334,59 @@ char __cdecl CAM_fn_cNormalHere (MTH3D_tdstVector *_p_stArray, MTH3D_tdstVector 
 			return 1;
 	}
 	return 0;
+}
+
+DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraParsing ( DNM_tdstDynamics *_p_stDynamics, HIE_tdxHandleToSuperObject _h_SupObj, DNM_tdstParsingDatas *_p_stExternData, DNM_tdxHandleToMecIdentityCard _h_MecIdCard, MTH_tdxReal _xDT);
+
+DNM_tdstMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle ( DNM_tdstMecObstacle *_p_stObstacle, DNM_tdstDynamics *_p_stDynamics, DNM_tdstParsingDatas *_p_stExternData, HIE_tdstSuperObject *_hSupObj, MTH3D_tdstVector *_p_stWantedPosition, MTH3D_tdstVector *_p_stNewPosition, MTH_tdxReal _xDT);
+
+DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraUpdate ( DNM_tdstDynamics *_p_stDynamics, DNM_tdstParsingDatas *_p_stExternData, HIE_tdstSuperObject *_h_SupObj, DNM_tdstMecObstacle *_p_stObstacle, MTH3D_tdstVector *_p_stNewPosition, MTH3D_tdstVector *_p_stNewTarget);
+
+/* 0x0052CAC0 */
+DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraMechanics(
+    DNM_tdstDynamics *_p_stDynamics,
+    HIE_tdstSuperObject *_hSupObj,
+    DNM_tdstParsingDatas *_p_stParsingDatas,
+    void *_h_MecIdCard,
+    MTH_tdxReal _xDT)
+{
+	DNM_tdstMecObstacle		stObstacle;
+	MTH3D_tdstVector		stPosition, stTarget, stPosition1;
+
+	DNM_p_stDynamicsCameraParsing(
+		_p_stDynamics,
+		_hSupObj,
+		_p_stParsingDatas,
+		_h_MecIdCard,
+		_xDT
+	);
+
+	MTH3D_M_vCopyVector(&stPosition1, DNM_M_p_stCPDGetPosition(_p_stParsingDatas));
+	if (DNM_p_stObstacleCameraObstacle(
+			&stObstacle,
+			_p_stDynamics,
+			_p_stParsingDatas,
+			_hSupObj,
+			&stPosition1,
+			&stPosition,
+			_xDT
+			) == NULL)
+		return NULL;
+
+	MTH3D_M_vCopyVector(DNM_M_p_stCPDGetPosition(_p_stParsingDatas), &stPosition1);
+
+	MTH3D_M_vCopyVector(&stTarget, DNM_M_p_stCPDGetTarget(_p_stParsingDatas));
+	if (DNM_p_stDynamicsCameraUpdate(
+			_p_stDynamics,
+			_p_stParsingDatas,
+			_hSupObj,
+			&stObstacle,
+			&stPosition,
+			&stTarget
+		) == NULL)
+		return NULL;
+
+	MTH3D_M_vCopyVector(DNM_M_p_stCPDGetTarget(_p_stParsingDatas), &stTarget);
+
+	return _p_stDynamics;
 }

@@ -30,9 +30,19 @@
 
 #define ModifMmgV5_1_0
 
+#if defined(U64) || defined(NITRO)
+	#ifndef FINAL_VERSION
+		#define __DYNAMIC_MALLOC_ALLOWED__
+	#endif
+#else
+	#define __DYNAMIC_MALLOC_ALLOWED__
+#endif
+
 #define C_ulDefaultMaxNbDynamicMalloc (100000)
 
 #define E_ucDynamic (0xFF)
+
+#define C_NoAlignement							1
 
 #define C_BlockWithFreeFlag 0
 #define C_BlockWithoutFreeFlag 1
@@ -46,7 +56,11 @@
 
 #define Mmg_fn_vFree4Ch(p_vMmgBlock, ucChannel) fn_vGenFree (p_vMmgBlock, ucChannel)
 
+#define Mmg_fn_p_vRealloc4Ch(p_vMmgBlock, ulSize, ucChannel) fn_p_vGenRealloc (p_vMmgBlock, ulSize, ucChannel)
+
 #define Mmg_M_UpdateLastError(uwMyErr, szPersonalTxt) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
+
+#define Mmg_M_UpdateLastErrorWithCurrentModeInfo(uwMyErr, szPersonalTxt, ucChannel) Erm_M_UpdateLastError (Mmg, C_ucErmDefaultChannel, uwMyErr, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szPersonalTxt);
 
 #define Mmg_MCreateCriticalSection() InitializeCriticalSection (&g_csMmg)
 #define Mmg_MEnterCriticalSection() EnterCriticalSection (&g_csMmg)
@@ -57,6 +71,11 @@
 #define Mmg_M_InitMmg(ModuleName) Mmg_M_InitMmgV5_1_0(ModuleName, C_ulDefaultMaxNbDynamicMalloc)
 #endif
 #define Mmg_M_InitMmgV5_1_0(ModuleName, ulMaxNbDynamicMalloc) Mmg_fn_v_InitMmg(g_uc##ModuleName##ModuleId, E_uc##ModuleName##MaxBlocksNb, ulMaxNbDynamicMalloc)
+
+#ifdef ModifMmgV5_1_0
+#define Mmg_M_InitBlock(ModuleAbreviation, ucBlockId, ulSize) Mmg_M_InitBlockV5_1_0(ModuleAbreviation, ucBlockId, ulSize, C_ulDefaultMaxNbStaticMalloc)
+#endif
+#define Mmg_M_InitBlockV5_1_0(ModuleAbreviation, ucBlockId, ulSize, ulMaxNbStaticMalloc) Mmg_fn_vInitSpecificBlock (ucBlockId, g_uc##ModuleAbreviation##ModuleId, g_a_p_stMmgModuleBlocksInfo[g_uc##ModuleAbreviation##ModuleId], ulSize, ulMaxNbStaticMalloc, C_NoAlignement, C_BlockWithFreeFlag)
 
 #define Mmg_M_InitSpecificBlock(ModuleAbreviation, ucBlockId, ulSize, ulMaxNbStaticMalloc, ucAlignment, ucMode) Mmg_fn_vInitSpecificBlock (ucBlockId, g_uc##ModuleAbreviation##ModuleId, g_a_p_stMmgModuleBlocksInfo[g_uc##ModuleAbreviation##ModuleId], ulSize, ulMaxNbStaticMalloc, ucAlignment, ucMode)
 
@@ -94,12 +113,25 @@ typedef struct tdstBlockInfo_{
 }tdstBlockInfo;
 
 #include "ERM/CpaError.h"
-extern CPA_EXPORT  struct tdstBlockInfoPriv_ *g_a_p_stMmgModuleBlocksInfo[C_ucNbOfMaxModule];
-extern CPA_EXPORT  unsigned char g_a_ucBlocksNbInModule[C_ucNbOfMaxModule];
+#include "MMG/Specif/PC_CpaMmg.h"
 
-extern CPA_EXPORT tdstGeneralChannelInfo g_stGeneralChannelInfo;
+#undef __CPAMMG_EXTERN
+#ifdef __DeclareGlobalVariableInCpaMmg_h__
+#define __CPAMMG_EXTERN
+#else
+#define __CPAMMG_EXTERN extern
+#endif
+
+__CPAMMG_EXTERN CPA_EXPORT  struct tdstBlockInfoPriv_ *g_a_p_stMmgModuleBlocksInfo[C_ucNbOfMaxModule];
+__CPAMMG_EXTERN CPA_EXPORT  unsigned char g_a_ucBlocksNbInModule[C_ucNbOfMaxModule];
+
+__CPAMMG_EXTERN CPA_EXPORT  struct tdstCurrentModeInfo_ * g_d_stCurrentModeInfo;
+
+__CPAMMG_EXTERN CPA_EXPORT tdstGeneralChannelInfo g_stGeneralChannelInfo;
 
 extern CPA_EXPORT void Mmg_fn_cCheckAlignmentValidity (void);
+
+extern CPA_EXPORT void Mmg_fn_vTestMallocIntegrityAt(void *p_vMemBlock);
 
 extern CPA_EXPORT void Mmg_fn_vInitSpecificBlock (unsigned char ucBlockId, unsigned char ucModuleId, struct tdstBlockInfoPriv_ *p_stMyBlocksInfo, unsigned long ulSize, unsigned long ulMaxNbStaticMalloc, unsigned char ucAlignment, unsigned char ucMode);
 
@@ -107,13 +139,30 @@ extern CPA_EXPORT void Mmg_fn_vFreeBlock (unsigned char ucBlockId, unsigned char
 
 extern CPA_EXPORT void Mmg_fn_vDeleteBlock (unsigned char ucBlockId, unsigned char ucModuleId, struct tdstBlockInfoPriv_ *p_stMyBlocksInfo);
 
+extern CPA_EXPORT void * fn_p_vStaAlloc (unsigned long ulSize, unsigned char ucChannel);
+extern CPA_EXPORT void fn_vStaFree (void *p_vMmgBlock, unsigned char ucChannel);
+extern CPA_EXPORT void * fn_p_vStaRealloc (void *p_vMmgBlock, unsigned long ulSize, unsigned char ucChannel);
+extern CPA_EXPORT void * fn_p_vGenAlloc (unsigned long ulSize, unsigned char ucChannel);
+extern CPA_EXPORT void fn_vGenFree (void *p_vMmgBlock, unsigned char ucChannel);
+extern CPA_EXPORT void * fn_p_vGenRealloc (void *p_vMmgBlock, unsigned long ulSize, unsigned char ucChannel);
+
 extern CPA_EXPORT void Mmg_fn_vWhereIs (void * p_vPtr, unsigned short *p_uwModuleBlockId, void ** pp_vBeginAdr);
+
+extern CPA_EXPORT void * Mmg_fn_p_vGiveTheBeginingAddress (unsigned short uwModuleBlockId);
 
 extern CPA_EXPORT unsigned char Mmg_fn_ucGiveChannelId(unsigned long ulThreadId, unsigned char ucGroupId);
 
+extern CPA_EXPORT void Mmg_fn_vReleaseChannelId(unsigned char ucChannelId);
+
 extern CPA_EXPORT void Mmg_fn_vFirstInitMmgModule (unsigned char ucMAxNbChannel);
 
+extern CPA_EXPORT void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, unsigned long ulMaxNbDynamicMalloc);
+
 extern CPA_EXPORT void Mmg_fn_vStopMmgModule();
+
+extern CPA_EXPORT void Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId, unsigned char ucNewMode, unsigned char ucChannel);
+
+extern CPA_EXPORT void Mmg_fn_v_StopMmg(unsigned char ucModuleId);
 
 extern CPA_EXPORT void Mmg_fn_vGiveInformationBlock(unsigned char ucModuleId, unsigned char ucBlockId, struct tdstBlockInfo_ *p_stMyBlockInfo);
 

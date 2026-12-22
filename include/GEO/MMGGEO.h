@@ -3,10 +3,17 @@
 
 #include <string.h>
 #include "ERM/CpaError.h"
-#include "MMG/MMG_alloc.h"
 #include "MMG/CpaMmg.h"
 #include "GEO/ErrGEO.h"
-#include "GEO/GEO_globals.h"
+
+#undef CPA_EXPORT
+#if defined(CPA_WANTS_IMPORT)
+ #define CPA_EXPORT __declspec(dllimport)
+#elif defined(CPA_WANTS_EXPORT)
+ #define CPA_EXPORT __declspec(dllexport)
+#else
+ #define CPA_EXPORT
+#endif
 
 typedef enum e_ucGEOStaticBlocks_{
 	E_ucGEOBlock1,
@@ -18,6 +25,29 @@ typedef enum e_ucGEOStaticBlocks_{
 
 	E_ucGEOMaxBlocksNb
 } e_ucGEOStaticBlocks;
+
+#undef __MMGGEO_EXTERN
+#ifndef __DeclareGlobalVariableMmgGEO_h__
+#define __MMGGEO_EXTERN extern
+#else
+#define __MMGGEO_EXTERN
+#endif
+
+__MMGGEO_EXTERN CPA_EXPORT  unsigned char g_ucGEOMMemMallocMode
+#if defined(__DeclareGlobalVariableMmgGEO_h__) && !defined(CPA_WANTS_IMPORT)
+= E_ucDynamic
+#endif
+;
+
+__MMGGEO_EXTERN CPA_EXPORT unsigned char GEO_g_bDynamicAllocation;
+
+#ifndef _FIRE_DEADCODE_U64_
+__MMGGEO_EXTERN CPA_EXPORT struct tdstBlockInfo_ GEO_g_stMyBlockInfo;
+#endif
+
+#ifndef _FIRE_DEADCODE_U64_
+__MMGGEO_EXTERN CPA_EXPORT struct tdstBlockInfo_ g_a_stGEOBlocksInfo[E_ucGEOMaxBlocksNb];
+#endif
 
 #define GEO_C_ActionMalloc  0
 #define GEO_C_ActionRealloc 1
@@ -59,6 +89,24 @@ typedef enum e_ucGEOStaticBlocks_{
     }\
     memset((Var),0,ulSize);\
   }\
+}
+
+#define GEO_M_CPAFree( Var ) \
+{\
+  M_GEOInitMem();\
+  if (GEO_g_bDynamicAllocation!=GEO_C_CanNotUseDynamic)\
+  {\
+   Mmg_fn_vGiveInformationBlock(Erm_M_ucGiveModuleId(GEO),(unsigned char)g_ucGEOMMemMallocMode,&GEO_g_stMyBlockInfo);\
+   if ((void*)(Var)<(void*)GEO_g_stMyBlockInfo.p_cBeginBlock||(void*)(Var)>(void*)GEO_g_stMyBlockInfo.p_cEndBlock)\
+    Mmg_M_SetModeAlloc4Ch(GEO,E_ucDynamic,C_ucMmgDefaultChannel);\
+  }\
+  Mmg_fn_vFree4Ch((void*)(Var),C_ucMmgDefaultChannel);\
+  if ( Erm_M_uwCheckError(Mmg, C_ucErmDefaultChannel) )\
+  {\
+		 Erm_M_ClearLastError(C_ucErmDefaultChannel);\
+		 Erm_M_UpdateLastError(GEO, C_ucErmDefaultChannel, E_uwGEOCanNotFree , C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);\
+  }\
+  (Var) = NULL;\
 }
 
 #endif

@@ -1,11 +1,50 @@
-#include "GAM/GAM_types.h"
+#include "GAM.h"
+#include "MMG/Specif/PC_DscFile.h"
+#include "SCT/Specif/PC_Sector.h"
+#include "SHW/ShwFunct.h"
 #include "GLI/Material.h"
 #include "GEO/color.h"
-#include "GMT/GMT_types.h"
+#include "GEO/Culling.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
 #include "GEO/GeoObj.h"
 #include "GEO/Element.h"
+
 #include "GLI/GLD.h"
 #include "SHW/ShwConst.h"
+
+GLD_tdstDeviceAttributes    g_stDevAttrib;
+ACP_tdxHandleOfMaterial     g_hShadowPolygonVisualMaterial;
+GMT_tdxHandleToGameMaterial g_hShadowPolygonGameMaterial;
+GMT_tdxHandleToGameMaterial g_hShadowPolygonGameMaterialInit;
+short                       g_xIndexOfShadow;
+
+ACP_tdxHandleOfObject       p_hHandleOfGeometricShadowObject[SHW_C_xNbMaxOfShadows];
+ACP_tdxHandleOfElement      g_p_hHandleOfElementForShadow[SHW_C_xNbMaxOfShadows];
+
+GLI_tdstTexture             *g_p_stTextureOfTextureShadow;
+
+#include "SCT/Sector.h"
+#include "SCT/SectExt.h"
+#include "GLI/watrplan.h"
+#include "POS.h"
+#include "MTH/MTH3D.h"
+#include "HIE/HieSpObj.h"
+#include "GAM/Actions/StdGame.h"
+#include "GLI/Object.h"
+#include "GLI/GLI_Defn.h"
+#include "GAM/PlayAnim.h"
+#include "SPO/HieExt.h"
+#include "COL/Inters.h"
+
+#define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
+
+#include "AI.h"
 
 /* 0x00408520 */
 MTH_tdxReal SHW_fn_vComputeZofShadowPoint (MTH3D_tdstVector	*_p_stPickedPoint,
@@ -24,3 +63,5 @@ MTH_tdxReal SHW_fn_vComputeZofShadowPoint (MTH3D_tdstVector	*_p_stPickedPoint,
 						)
 		   );
 }
+
+extern unsigned long g_ulSpoMask;

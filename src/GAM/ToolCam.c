@@ -1,15 +1,22 @@
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include <string.h>
-#include "GAM/GAM_pc.h"
-#include "GAM/cineinfo.h"
-#include "HIE/HIE_types.h"
-#include "POS/POS_types.h"
+#include "GAM/Specif/PC_WinMain.h"
+#include "GAM/Actions/cineinfo.h"
+
+#include "SPO.h"
+#include "POS.h"
+
 #include "MTH/MTH_flt.h"
 #include "GLI/Camera.h"
-#include "GLI/Init_Gli_helpers.h"
-#include "GAM/GAM_globals.h"
-#include "GAM/GAM_PC_DrawLock.h"
+#include "GLI/Specif/PC_DisplayMode.h"
+#include "GAM/Specif/PC_DrawLock.h"
+
 #include "GAM/ToolCam.h"
+
+#include "GAM/ZeMem.h"
+#define CAM_p_pGameMallocInHLM(sz)   fnp_vGameMallocInHLM((unsigned int)(sz))
+
+void CAM_fn_vLoadCameraConstants(void);
 
 /* 0x00437710 */
 void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera)

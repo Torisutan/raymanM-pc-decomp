@@ -17,14 +17,15 @@ typedef struct tdstMSWay_
 #define MSWAY_M_hGetMSWayFromEngineObject(_EngineObject)\
  ((_EngineObject)->h_MSWay)
 
+struct WP_tdstWayPoint_;
 long __cdecl MSWay_fn_lGetNumberWayPointInPath(MS_tdxHandleToMSWay hWay);
 long __cdecl MSWay_fn_lGetCurrentIndexInPath(MS_tdxHandleToMSWay hWay);
 long __cdecl MSWay_fn_lGetLastIndexInPath(MS_tdxHandleToMSWay hWay);
 long __cdecl MSWay_fn_lGetFirstIndexInPath(MS_tdxHandleToMSWay hWay);
 long __cdecl MSWay_fn_lSetCurrentIndexInPath(MS_tdxHandleToMSWay hWay, long _lIndex);
 long __cdecl MSWay_fn_lIncrementCurrentIndexInPath(MS_tdxHandleToMSWay hWay, int iStep);
-void *__cdecl MSWay_fn_hGetWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex);
-long  __cdecl MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, void *_hWayPoint);
+struct WP_tdstWayPoint_ * __cdecl MSWay_fn_hGetWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex);
+long  __cdecl MSWay_fn_lLookForWPInMSWay(MS_tdxHandleToMSWay _hWay, struct WP_tdstWayPoint_ * _hWayPoint);
 unsigned long __cdecl MSWay_fn_ulGetCapsForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex);
 long __cdecl MSWay_fn_lGetWeightForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex);
 long __cdecl MSWay_fn_lChangeWeightForNextWayPointOfPath(MS_tdxHandleToMSWay hWay, int iIndex, long lWeight);

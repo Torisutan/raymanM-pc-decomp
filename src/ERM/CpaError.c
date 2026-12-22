@@ -1,6 +1,24 @@
+#ifdef WIN32
 #include <windows.h>
+#endif
+
 #include "ERM/CpaError.h"
+#include "ERM/PrivErm.h"
 #include "GLI/Init_Gli.h"
+#include "GAM/Specif/PC_GameITF.h"
+
+tdstLastErrorInfo g_stErmTheLastErrorInfo[C_ucErmNbOfErrorChannel];
+
+unsigned char g_ucErmNbOfModule = 0;
+void (*p_fn_ExitAppliCallBack)() = NULL;
+
+unsigned char g_ucErmModuleId = 0xFF;
+
+/* 0x00402B40 */
+void Erm_fn_vSetCallBackForExit(void (*_p_fn_ExitAppliCallBack)(void))
+{
+    p_fn_ExitAppliCallBack = _p_fn_ExitAppliCallBack;
+}
 
 /* 0x00402B50 */
 unsigned char Erm_fn_ucInitErrMsg(void)
@@ -49,7 +67,7 @@ unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId, unsigned long ulCha
 }
 
 /* 0x00402C30 */
-ERM_tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned long ulChannelId)
+tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned long ulChannelId)
 {
     unsigned char ucI;
     for (ucI = 0;
@@ -109,16 +127,4 @@ void Erm_fn_ClearLastError(unsigned long ulChannelId)
         Erm_fn_v_PrintErrMsg("Explicit request for clear of the last error.\n But there is no error !", "");
 
     }
-}
-
-/* 0x00402B40 */
-void Erm_fn_vSetCallBackForExit(void (*_p_fn_ExitAppliCallBack)(void))
-{
-    p_fn_ExitAppliCallBack = _p_fn_ExitAppliCallBack;
-}
-
-/* 0x00402E90 */
-void Erm_fn_vSetWndHdl4Request(HWND hWin)
-{
-    g_hWndHdl4Request = hWin;
 }

@@ -2,7 +2,6 @@
 #define SND_SNDRNDOM_H
 
 #include "SND/sndres.h"
-#include "SND/sndparam_pc.h"
 
 long SND_fn_lPlayRandom(tduRefRes num_res,SoundParam* par,long prio,SND_td_pfn_vSoundCallback fn_callback,long par_callback);
 SndBool SND_CALL SND_fn_bSetParamRandom(long voice,SoundParam* par);
@@ -16,5 +15,7 @@ SndBool SND_fn_bLoadResBinaryRandom(tdstBlockResourceDisk *disk,tdstBlockResourc
 SndReal SND_CALL SND_fn_rGetPosRandom(long voice);
 
 tduRefRes SND_fn_tduGetLowestResourceRandom(tduRefRes uHighRes,SoundParam* par,SndBool eval);
+
+int __stdcall SND_PC_fn_iSetNodeByteStd(tdstBlockResourceMem *pRes, unsigned char ucVolume);
 
 #endif

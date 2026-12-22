@@ -7,20 +7,11 @@
 
 #include "SPO/HieHand.h"
 #include "HDL/HDL.h"
-#include "MTH/MTH_types.h"
+#include "MTH/MTH3D.h"
 
 struct DNM_stParsingDatas;
 
-#if !defined(CPA_EXPORT)
-#define CPA_EXPORT
-#endif
-
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
 typedef
 	struct DNM_stDynamics *(* tdpfnDynamicFunction)

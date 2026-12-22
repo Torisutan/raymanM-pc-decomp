@@ -3,16 +3,6 @@
 
 #include "SND/sndtype.h"
 
-typedef enum {
-	SAMPLE_INVALID,
-	SAMPLE_PCM,
-	SAMPLE_MPEG,
-	SAMPLE_AIFF,
-	SAMPLE_ADPCM,
-	SAMPLE_ADPCM_TOCONVERT,
-	SAMPLE_FOR_ALIGNEMENT=0x13245678
-} tdeTypeZip;
-
 struct _tdstTypeSampleDisk {
 	SndBool			bPitchable;
 	SndBool			bVolable;
@@ -63,6 +53,15 @@ struct _tdstTypeSampleMem {
 	unsigned short	uwNbChannels;
 	tdeTypeZip		eZip;
 };
+
+typedef enum _tdeBankState
+{
+        BANK_NOT_LOADED,
+        BANK_LOADED,
+        BANK_LOADING,
+        BANK_WAITING,
+        BANK_TO_BE_LOADED
+} tdeBankState;
 
 struct _tdstSndBankHeader
 {

@@ -23,15 +23,11 @@ typedef struct tdstObjectType_
 } tdstObjectType;
 
 void fn_vFirstInitObjectTypeStructure();
+void fn_vLastDesinitObjectTypeStructure();
 
 char *fn_szFindPersonalTypeNameOfPersonalType(tdObjectType otPersonalType);
 
-#undef EXTERN
-#if !defined(D_GAM_VariableDefine)
-#define EXTERN extern
-#else
-#define EXTERN
-#endif
+#include "GAM/Header.h"
 
 EXTERN tdstObjectType g_stObjectTypes;
 

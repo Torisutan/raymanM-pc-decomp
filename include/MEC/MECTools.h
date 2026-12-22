@@ -1,14 +1,18 @@
 #ifndef _MEC_MECTOOLS_H_
 #define _MEC_MECTOOLS_H_
 
-#include "ACP/ACP_types.h"
-#include "DNM/DNM_types.h"
-#include "POS/POS_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "MEC.h"
+#include "POS.h"
 #include "MTH/MTH_flt.h"
-#include "MTH/MTH_xNeg.h"
 #include "MTH/MTH3D.h"
-#include "GMT/GMT_types.h"
-#include "HIE/HIE_types.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
+#include "SPO.h"
 #include "MEC/MECDef.h"
 #include "COL/CollGOCo.h"
 
@@ -28,6 +32,28 @@ void __cdecl MEC_fn_vAdjustScaleVector (DNM_tdstDynamics *p_stDynamic, MTH3D_tds
 MTH_tdxReal __cdecl MEC_fn_vRoundReal (MTH_tdxReal xReal, MTH_tdxReal xEpsilon);
 void        __cdecl MEC_fn_vRoundVector (MTH3D_tdstVector *p_stVector, MTH_tdxReal xEpsilon);
 
+static __inline ACP_tdxBool MEC_fn_bIsScale (DNM_tdstDynamics *p_stDynamic)
+{
+	return (ACP_tdxBool)(!MTH_M_bEqualWithEpsilon (DNM_M_p_stDynamicsGetScaleX(p_stDynamic), MTH_C_ONE, C_xDNM_MTH_EPSILON)
+		|| !MTH_M_bEqualWithEpsilon (DNM_M_p_stDynamicsGetScaleY(p_stDynamic), MTH_C_ONE, C_xDNM_MTH_EPSILON)
+		|| !MTH_M_bEqualWithEpsilon (DNM_M_p_stDynamicsGetScaleZ(p_stDynamic), MTH_C_ONE, C_xDNM_MTH_EPSILON));
+}
+
+#include "MEC/dnmdynam.h"
+
+static __inline
+void MEC_fn_vComputeSlopeLimit (struct DNM_stDynamics *p_stDynamic)
+{
+	register MTH_tdxReal xSlopeLimit = MTH_M_xSqrt (MTH_M_xDiv (MTH_C_ONE,MTH_M_xAdd(MTH_C_ONE,MTH_M_xSqr(DNM_M_xDynamicsGetSlopeLimit(p_stDynamic)))));
+	DNM_M_vDynamicsSetCosSlope ( p_stDynamic, xSlopeLimit );
+}
+
+static __inline
+void MEC_fn_vRegisterCollisionTranslation (struct DNM_stDynamics *p_stDynamic, POS_tdxHandleToPosition hMatrix)
+{
+	DNM_M_vDynamicsSetCollisionTranslation ( p_stDynamic, POS_fn_p_stGetTranslationVector ( hMatrix ) );
+}
+
 static __inline ACP_tdxBool MEC_fn_bTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat, GMT_tdxMask xTestMask)
 {
     register GMT_tdxHandleToCollideMaterial hCollMat;
@@ -43,6 +69,9 @@ static __inline ACP_tdxBool MEC_fn_bIsNullVector (MTH3D_tdstVector *p_stVector)
 }
 
 void __cdecl MEC_fn_vTranslateMatrixOff (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stMatrixTranslation);
+
+void __cdecl MEC_fn_vUpdateMatrix(DNM_tdstDynamics *p_stDynamic,
+                                  POS_tdxHandleToPosition _hMatrix);
 void __cdecl MEC_fn_vAdjustSpeed (DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT);
 
 static __inline ACP_tdxBool MEC_fn_bTestMaskGameMaterial(GMT_tdxHandleToGameMaterial hGameMat, GMT_tdxMask xTestMask)
@@ -54,14 +83,19 @@ static __inline ACP_tdxBool MEC_fn_bTestMaskGameMaterial(GMT_tdxHandleToGameMate
 static __inline ACP_tdxBool MEC_fn_bIsWater (DNM_tdstMecObstacle *o)
 {
     return (ACP_tdxBool)(
-           MEC_fn_bTypeOfGameMaterial((GMT_tdxHandleToGameMaterial)DNM_M_hObstacleGetCollidedMaterial(o), C_xDNM_WATER_TYPE_GAME_MATERIAL)
-        && MEC_fn_bTypeOfGameMaterial((GMT_tdxHandleToGameMaterial)DNM_M_hObstacleGetMyMaterial(o),       C_xDNM_WATER_TYPE_GAME_MATERIAL));
+           MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(o), C_xDNM_WATER_TYPE_GAME_MATERIAL)
+        && MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetMyMaterial(o), C_xDNM_WATER_TYPE_GAME_MATERIAL));
 }
 
 static __inline MTH_tdxReal MEC_fn_xGroundLimit (DNM_tdstDynamics *p_stDynamic)
 { return DNM_M_xDynamicsGetCosSlope(p_stDynamic); }
 static __inline MTH_tdxReal MEC_fn_xWallLimit (DNM_tdstDynamics *p_stDynamic)
 { return MTH_M_xNeg(DNM_M_xDynamicsGetCosSlope(p_stDynamic)); }
+
+static __inline unsigned char MEC_fn_bIsPlatform(DNM_tdstDynamics *p_stDynamic)
+{
+    return (unsigned char)(DNM_M_hDynamicsGetPlatformSO(p_stDynamic) != NULL);
+}
 
 static __inline MTH_tdxReal MEC_fn_xMaxSlope (DNM_tdstDynamics *p_stDynamic)
 { return DNM_M_xDynamicsGetSlopeLimit(p_stDynamic); }
@@ -85,6 +119,9 @@ void __cdecl MEC_fn_vDeleteClimbBackFace (long lObstacle, DNM_tdstMecObstacle *p
 void __cdecl MEC_fn_vDeleteNullTranslationObstacle (long lObstacle, DNM_tdstMecObstacle *a_stObstacle);
 void __cdecl MEC_fn_vDeleteUnderGroundWall (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, DNM_tdstMecObstacle *p_stGroundObstacle);
 void __cdecl MEC_fn_vDeleteOnGroundBackFace (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector, DNM_tdstMecObstacle *p_stGroundObstacle);
+
+void __cdecl MEC_fn_vDeleteGiBackFace (long lObstacle, DNM_tdstMecObstacle *p_stObstacle,
+                                       DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector);
 void __cdecl MEC_fn_vDeleteWallEdge (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic);
 ACP_tdxBool __cdecl MEC_fn_bDetectStep (DNM_tdstDynamics *p_stDynamic, long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstMecObstacle *p_stGroundObstacle, MTH3D_tdstVector *p_stMoveDirection);
 
@@ -118,10 +155,6 @@ ACP_tdxBool __cdecl MEC_fn_bMainActor (HIE_tdstSuperObject *hSupObj);
 ACP_tdxBool __cdecl MEC_fn_bCanCrashActor (DNM_tdstMecObstacle *p_stCollideObstacle);
 
 MTH_tdxReal MEC_fn_xConvertScale(MTH_tdxReal xValue, ACP_tdxBool _bFrameComp);
-
-#define MEC_C_xFrameNominal   (MTH_C_ONE / 60.0f)
-#define MEC_C_xFrameEpsilon   1.0e-3f
-#define MEC_C_dDecayExp       60.0
 
 void __cdecl MEC_fn_vDeleteBaseBackFace (long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic);
 

@@ -7,7 +7,10 @@
 
 #if defined(U64) || defined(NITRO)
 #include "cpa_std.h"
+#include "ERM/PrivErm.h"
 #endif
+
+#define __MULTI_THREAD_ERROR_MANAGEMENT__
 
 #define C_szErmVersion  "ERM V5.1.0"
 #define C_szErmFullName "Error Manager"
@@ -53,26 +56,28 @@ typedef struct tdstMsgBox_ {
     int          iResult;
 } tdstMsgBox;
 
-typedef struct ERM_tdstLastErrorInfo_ {
-    unsigned short uwLastErr;
-    unsigned char  ucLastFailedModuleId;
-    unsigned char  _pad;
-    unsigned long  ulChannelId;
+typedef struct tdstLastErrorInfo_{
+        unsigned short uwLastErr;
+        unsigned char ucLastFailedModuleId;
+        #ifdef __DEBUG_ERROR__
+        long lDebugData;
+        #endif
+        #ifdef __MULTI_THREAD_ERROR_MANAGEMENT__
+        unsigned long ulChannelId;
+        #endif
+        #ifdef __ERROR_STRINGS__
 
-} ERM_tdstLastErrorInfo;
+        char * szLastErrFileName;
 
-typedef ERM_tdstLastErrorInfo tdstLastErrorInfo;
+        unsigned short uwLastErrLineNumber;
+        #endif
+}tdstLastErrorInfo;
 
 extern unsigned char g_ucErmNbOfModule;
 
-extern ERM_tdstLastErrorInfo g_stErmTheLastErrorInfo[C_ucErmNbOfErrorChannel];
+extern tdstLastErrorInfo g_stErmTheLastErrorInfo[C_ucErmNbOfErrorChannel];
 
 extern unsigned char g_ucErmModuleId  ;
-
-typedef void (*ERM_fn_ExitCallback_t)(void);
-extern ERM_fn_ExitCallback_t p_fn_ExitAppliCallBack;
-
-extern HWND g_hWndHdl4Request;
 
 #define Erm_M_AffectUlChannelId(A, B)       ((A) = (B))
 
@@ -88,16 +93,6 @@ extern HWND g_hWndHdl4Request;
 #define Erm_M_GetModuleInformation(szModuleFullName, ucModuleId) \
     *((char *)(szModuleFullName)) = '\0'
 #define Erm_M_CheckLenOfTxt(szTxt)
-
-#define Erm_M_PrintInfoWindow(szTxt1, szTxt2)
-#define Erm_M_PrintInfoWindowWithPersonalMsg(s1, s2, s3)
-#define Erm_M_CheckLenOfTxtWithoutUpdate(szTxt)
-
-#define Erm_M_PrintTraceClearWindow()
-#define Erm_M_PrintTraceUnUsefullClearWindow()
-#define Erm_M_StopForDebugForTraceClear(szTxt, fn, ln)
-
-#define Erm_M_AnErrorWasRaised()
 
 #define Erm_M_AffectLastErrorInfo(stMyLastErrorInfo, ModuleName, uwErrNum, \
                                   ulMyChannelId, lMyDebugData, ucModuleId, \
@@ -133,6 +128,8 @@ extern HWND g_hWndHdl4Request;
         g_uc##ModuleAbreviation##ModuleId = Erm_fn_ucInitErrMsg(); \
 }
 
+#define Erm_M_ucGiveModuleId(ModuleName) (g_uc##ModuleName##ModuleId)
+
 #define Erm_M_uwCheckError(ModuleName, ulChannelId) Erm_fn_uwCheckError(g_uc## ModuleName ##ModuleId, ulChannelId)
 
 unsigned char Erm_fn_ucInitErrMsg(void);
@@ -140,7 +137,7 @@ unsigned char Erm_fn_ucInitErrMsg(void);
 unsigned short Erm_fn_uwCheckError(unsigned char ucModuleId,
                                    unsigned long ulChannelId);
 
-ERM_tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned long ulChannelId);
+tdstLastErrorInfo *Erm_fn_p_stFindstMyLastErrorInfo(unsigned long ulChannelId);
 
 void Erm_fn_ClearLastError(unsigned long ulChannelId);
 
@@ -166,5 +163,3 @@ void Erm_fn_v_PrintErrMsgWithPersonalMsg(char *p_cTxt1, char *p_cTxt2, char *p_c
 void Erm_fn_v_Printsz(char *szTxt);
 void Erm_fn_v_ClearLogFile(void);
 void Erm_fn_vPrintNameOfAllModules(char *szFileName);
-
-void Erm_fn_vAnErrorWasRaised(void);

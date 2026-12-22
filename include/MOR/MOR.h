@@ -1,6 +1,7 @@
 #pragma once
 
-#include "ACP/ACP_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
 #include "GAM/PlayAnim.h"
 #include "SPO/HieHand.h"
 
@@ -8,32 +9,14 @@
 extern "C" {
 #endif
 
-#define MOR_C_SUSPENDED     2
-#define MOR_C_LOCKED        3
+#define MORPH_STOPATEND                 1
+#define MORPH_WAITATEND					2
+#define MORPH_ROLLBACKATEND				3
+#define MORPH_WAITATEND_ANIM			4
 
-#define MOR_C_MORPH_WAITATEND_ANIM 2
+#define MAX_MORPH_TASKS                50
 
-#define MOR_C_NbMorphTasks 0x32
-
-typedef struct MOR_tdstMorphStruct_
-{
-    unsigned char        bInUse;
-    unsigned char        _pad01[3];
-    HIE_tdstSuperObject *hActorSuperObject;
-    short                xStartIndexInObjectTable;
-    short                xEndIndexInObjectTable;
-    unsigned char        ucMorphType;
-    unsigned char        _pad0d[3];
-    long                 iNbMillisecond;
-    long                 iStart;
-    long                 iEnd;
-    long                 iStep;
-    long                 iCurrent;
-    unsigned short       xChannelIndex;
-    unsigned char        _pad26[2];
-    void                *hOriginalPhysicalObject;
-    void                *p_stMorphPO;
-} MOR_tdstMorphStruct;
+#include "MOR/Specif/morph.h"
 
 ACP_tdxIndex MOR_fn_xPrepareMorph (HIE_tdxHandleToSuperObject _hActorSuperObject ,
                                    ACP_tdxIndex _xStartIndexInObjectTable , ACP_tdxIndex _xEndIndexInObjectTable   ,
@@ -46,32 +29,26 @@ ACP_tdxIndex MOR_fn_xMorphing (HIE_tdxHandleToSuperObject _hActorSuperObject ,
                                ACP_tdxIndex _xStartIndexInObjectTable , ACP_tdxIndex _xEndIndexInObjectTable   ,
 							   int _iRatio , ACP_tdxIndex _xChannelIndex);
 
+void MOR_fn_vCleanMorph (MOR_tdstMorphStruct * _mp);
+
 void MOR_fn_vRemoveAllMorphedObjects (void);
 
 ACP_tdxBool MOR_fn_bIsChannelMorphed (HIE_tdxHandleToSuperObject _hActorSuperObject , unsigned short _xChannelIndex);
 
 void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex);
 
-void *__cdecl MOR_fn_hGetMorphedObject(short _xIndex);
-
-void __cdecl GEO_fn_vMorphAddInMainLoop(void);
-
-void __cdecl MOR_fn_vMorphTo(MOR_tdstMorphStruct *mp);
+PO_tdxHandleToPhysicalObject __cdecl MOR_fn_hGetMorphedObject(short _xIndex);
 
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
     HIE_tdstSuperObject *hSuperObject, void *p_stPhysicalObjectToRemove,
     void *p_stPhysicalObjectToPut);
 
-void __cdecl MOR_fn_vCleanMorphTask(MOR_tdstMorphStruct *mp);
+ACP_tdxHandleOfObject __cdecl MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
 
-void *__cdecl MOR_fn_xCopyGeometricObjectForMorph(struct GEO_tdstGeometricObject_ *_pGeometricObjectToCopy);
-
-void __cdecl MOR_fn_vDeleteGeometricObject(void *_ppGeometricObject);
+void __cdecl MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject);
 
 struct PO_tdstPhysicalObject_;
 void __cdecl MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysicalObject);
-
-void __cdecl MOR_PC_fn_vCleanAllMorphTasks(void);
 
 #ifdef __cplusplus
 }

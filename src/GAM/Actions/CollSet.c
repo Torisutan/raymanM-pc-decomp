@@ -1,5 +1,5 @@
-#include "GAM/GAM_types.h"
-#include "MTH/MTH_types.h"
+#include "GAM.h"
+#include "MTH/MTH3D.h"
 #include "GAM/Actions/CollSet.h"
 #include "ERM/CpaError.h"
 #include "SAI/SAI.h"
@@ -7,7 +7,22 @@
 #include "GAM/Family.h"
 #include "GAM/InitEnum.h"
 #include "GAM/Actions/3dData.h"
+
+#define C_ucCollSet_NO_COLLISION_WITH_MAP                  0x01
+#define C_ucCollSet_NO_COLLISION_WITH_PROJECTILE           0x02
+#define C_ucCollSet_NO_COLLISION_WITH_SECONDARY_CHARACTER  0x04
+#define C_ucCollSet_NO_COLLISION_WITH_MAIN_CHARACTER       0x08
+#define C_ucCollSet_NO_COLLISION_WITH_OTHER_SECTORS        0x20
+#define C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE       0x40
+
+#define C_ucCollSet_FORCE_COLLISION_WHEN_NOT_MOVING 0x10
+
+#define M_GAM_SOGetCollSet(hSO) M_GetMSHandle(hSO, CollSet)
+
+#define CS_M_SAIInitFlags            0x13u
+
 #include "GAM/ZeMem.h"
+
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
@@ -26,8 +41,101 @@ void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
     fn_vCollSetInitValueSAI(p_stObject->h_CollSet);
 }
 
+struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
+{
+    struct tdstCollSet_* h_CollSet;
+
+    h_CollSet = (struct tdstCollSet_*)HMU_fn_p_vMalloc(sizeof(struct tdstCollSet_), 0);
+
+    h_CollSet->ucCharacterPriority = 0;
+    h_CollSet->hZddList = NULL;
+    h_CollSet->hZdeList = NULL;
+    h_CollSet->hZdmList = NULL;
+    h_CollSet->hZdrList = NULL;
+    h_CollSet->hZddActivationList = NULL;
+    h_CollSet->hZdeActivationList = NULL;
+    h_CollSet->hZdmActivationList = NULL;
+    h_CollSet->hZdrActivationList = NULL;
+
+    h_CollSet->stColliderInfo.ucColliderPriority = 0;
+
+    h_CollSet->ulFBZddPriviligedZones = 0;
+    h_CollSet->ulFBZdePriviligedZones = 0;
+    h_CollSet->ulFBZdmPriviligedZones = 0;
+    h_CollSet->ulFBZdrPriviligedZones = 0;
+    h_CollSet->ucCollComputeFrequency = 1;
+
+    return h_CollSet;
+}
+
+/* 0x004446F0 */
+void __cdecl fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+    if (p_stObject == NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_CollSet == NULL)
+        M_GameFatalError(E_uwGameMiniStructNull);
+
+    switch(eObjectInit)
+    {
+    case OTI_ReinitTheMap:
+        break;
+    case OTI_MapLoaded:
+        break;
+    case OTI_AlwaysCreated:
+    case OTI_PlayerDead:
+        break;
+    default:
+        break;
+    }
+}
+
+/* 0x00444760 */
+void __cdecl fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,
+                                      struct tdstEngineObject_ * _p_stObjectSrc)
+{
+
+    memcpy(_p_stObjectDest->h_CollSet,
+           _p_stObjectSrc->h_CollSet,
+           fn_ulCollSetSizeOf() - sizeof(struct stColliderInfo_));
+}
+
+/* 0x004447D0 */
+MTH3D_tdstVector fn_stCollSetGetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex)
+{
+	MTH3D_tdstVector stNullVect = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ZERO };
+
+	return ( _wIndex >= 0 && _wIndex < C_wCollsetNbCollisionVectors )
+	? _hCollSet->stColliderInfo.a_stColliderVectors[_wIndex]
+	: stNullVect;
+}
+
+/* 0x00444830 */
+MTH_tdxReal fn_xCollSetGetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex)
+{
+	return ( _wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals )
+	? _hCollSet->stColliderInfo.a_xColliderReals[_wIndex]
+	: MTH_C_ZERO;
+}
+
+/* 0x00444880 */
+void __cdecl fn_vCollSetSetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex,
+                                              MTH3D_tdstVector *_p_stVector)
+{
+    if (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionVectors)
+        _hCollSet->stColliderInfo.a_stColliderVectors[_wIndex] = *_p_stVector;
+}
+
+/* 0x004448E0 */
+void __cdecl fn_vCollSetSetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex, MTH_tdxReal _xReal)
+{
+    if (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals)
+        _hCollSet->stColliderInfo.a_xColliderReals[_wIndex] = _xReal;
+}
+
 /* 0x00444900 */
-void * __cdecl CS_fn_hGetZdxList(unsigned char ucZoneType, void *hSuperObject)
+ZDX_tdxHandleToZdxList __cdecl CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hSuperObject)
 {
    if( !M_GetMSHandle(hSuperObject,CollSet) )
       return NULL;
@@ -51,7 +159,35 @@ void * __cdecl CS_fn_hGetZdxList(unsigned char ucZoneType, void *hSuperObject)
    }
 }
 
-#define C_ucCollSet_NO_COLLISION_WITH_MAP                  0x01
+/* 0x00444A00 */
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithProjectile (MS_tdxHandleToCollSet _hCollSet)
+{
+    return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_PROJECTILE);
+}
+
+/* 0x00444A10 */
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter (MS_tdxHandleToCollSet _hCollSet)
+{
+    return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_SECONDARY_CHARACTER);
+}
+
+/* 0x00444A20 */
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMainCharacter (MS_tdxHandleToCollSet _hCollSet)
+{
+    return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_MAIN_CHARACTER);
+}
+
+/* 0x00444A30 */
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithOtherSectors (MS_tdxHandleToCollSet _hCollSet)
+{
+    return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_OTHER_SECTORS);
+}
+
+/* 0x00444A40 */
+ACP_tdxBool fn_bCollSetGetCharacterNoCollisionZdeWithProjectile (MS_tdxHandleToCollSet _hCollSet)
+{
+    return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE);
+}
 
 /* 0x00444A50 */
 void fn_vCollSetSetCharacterNoCollisionWithMap (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue)
@@ -60,16 +196,14 @@ void fn_vCollSetSetCharacterNoCollisionWithMap (MS_tdxHandleToCollSet _hCollSet,
             else  _hCollSet->ucCollisionFlag &= ~ C_ucCollSet_NO_COLLISION_WITH_MAP;
 }
 
-#define C_ucCollSet_NO_COLLISION_WITH_PROJECTILE           0x02
-
+#if !defined(_AI_EXCLUDE_NEVER_USED_) && !defined(_FIRE_DEADCODE_U64_)
 /* 0x00444A70 */
 void fn_vCollSetSetCharacterNoCollisionWithProjectile (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue)
 {
     if (_bValue)  _hCollSet->ucCollisionFlag |=   C_ucCollSet_NO_COLLISION_WITH_PROJECTILE;
             else  _hCollSet->ucCollisionFlag &= ~ C_ucCollSet_NO_COLLISION_WITH_PROJECTILE;
 }
-
-#define C_ucCollSet_NO_COLLISION_WITH_SECONDARY_CHARACTER  0x04
+#endif
 
 /* 0x00444A90 */
 void fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue)
@@ -78,16 +212,12 @@ void fn_vCollSetSetCharacterNoCollisionWithSecondaryCharacter (MS_tdxHandleToCol
             else  _hCollSet->ucCollisionFlag &= ~ C_ucCollSet_NO_COLLISION_WITH_SECONDARY_CHARACTER;
 }
 
-#define C_ucCollSet_NO_COLLISION_WITH_MAIN_CHARACTER       0x08
-
 /* 0x00444AB0 */
 void fn_vCollSetSetCharacterNoCollisionWithMainCharacter (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue)
 {
     if (_bValue)  _hCollSet->ucCollisionFlag |=   C_ucCollSet_NO_COLLISION_WITH_MAIN_CHARACTER;
             else  _hCollSet->ucCollisionFlag &= ~ C_ucCollSet_NO_COLLISION_WITH_MAIN_CHARACTER;
 }
-
-#define C_ucCollSet_NO_COLLISION_WITH_OTHER_SECTORS        0x20
 
 /* 0x00444AD0 */
 void fn_vCollSetSetCharacterNoCollisionWithOtherSectors (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue)
@@ -96,16 +226,12 @@ void fn_vCollSetSetCharacterNoCollisionWithOtherSectors (MS_tdxHandleToCollSet _
             else  _hCollSet->ucCollisionFlag &= ~ C_ucCollSet_NO_COLLISION_WITH_OTHER_SECTORS;
 }
 
-#define C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE       0x40
-
 /* 0x00444AF0 */
 void fn_vCollSetSetCharacterNoCollisionZdeWithProjectile (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue)
 {
     if (_bValue)  _hCollSet->ucCollisionFlag |=   C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE;
             else  _hCollSet->ucCollisionFlag &= ~ C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE;
 }
-
-#define C_ucCollSet_FORCE_COLLISION_WHEN_NOT_MOVING 0x10
 
 /* 0x00444B10 */
 ACP_tdxBool fn_bGetCharacterForceCollisionWhenNotMoving (HIE_tdxHandleToSuperObject _hSuperObject)
@@ -115,12 +241,40 @@ ACP_tdxBool fn_bGetCharacterForceCollisionWhenNotMoving (HIE_tdxHandleToSuperObj
     return (ACP_tdxBool) (h_CollSet ? h_CollSet -> ucCollisionFlag & C_ucCollSet_FORCE_COLLISION_WHEN_NOT_MOVING : FALSE);
 }
 
+/* 0x00444B30 */
+void fn_vCollSetSetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet,unsigned char _ucFrequency)
+{
+    _hCollSet -> ucCollComputeFrequency = _ucFrequency;
+}
+
+/* 0x00444B40 */
+unsigned char fn_ucCollSetGetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet)
+{
+    return (unsigned char)(_hCollSet ? _hCollSet -> ucCollComputeFrequency : 1);
+}
+
 /* 0x00444B60 */
 unsigned char fn_ucCollSetGetCollComputeFrequencySO(HIE_tdxHandleToSuperObject hSuperObj)
 {
     MS_tdxHandleToCollSet h_CollSet = hSuperObj ? M_GetMSHandle(hSuperObj,CollSet) : NULL;
 
     return (unsigned char)( h_CollSet ? fn_ucCollSetGetCollComputeFrequency( h_CollSet ) : 1 );
+}
+
+unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet)
+{
+    switch (_ucZoneType)
+    {
+    case 0:
+        return _hCollSet->ulFBZddPriviligedZones;
+    case 3:
+        return _hCollSet->ulFBZdrPriviligedZones;
+    case 2:
+        return _hCollSet->ulFBZdePriviligedZones;
+    case 1:
+        return _hCollSet->ulFBZdmPriviligedZones;
+    }
+    return 0;
 }
 
 /* 0x00444D60 */
@@ -185,8 +339,6 @@ unsigned char __cdecl CS_fn_eGetPrivilegedActivationZone(unsigned char ucZoneTyp
     return 3;
 }
 
-#define CS_M_SAIInitFlags            0x13u
-
 /* 0x00444EB0 */
 void __cdecl fn_vCollSetInitValueSAI(void *hCollSet)
 {
@@ -201,116 +353,4 @@ void __cdecl fn_vCollSetFreeInitValueSAI(void *hCollSet)
 
     SAI_fn_bRemoveValueFromTable((void*)&((MS_tdxHandleToCollSet)hCollSet)->ucCollisionFlag,		CS_M_SAIInitFlags);
     SAI_fn_bRemoveValueFromTable((void*)&((MS_tdxHandleToCollSet)hCollSet)->ucCollComputeFrequency,	CS_M_SAIInitFlags);
-}
-
-/* 0x00444A00 */
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithProjectile (MS_tdxHandleToCollSet _hCollSet)
-{
-    return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_PROJECTILE);
-}
-
-/* 0x00444A10 */
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter (MS_tdxHandleToCollSet _hCollSet)
-{
-    return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_SECONDARY_CHARACTER);
-}
-
-/* 0x00444A20 */
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithMainCharacter (MS_tdxHandleToCollSet _hCollSet)
-{
-    return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_MAIN_CHARACTER);
-}
-
-/* 0x00444A30 */
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithOtherSectors (MS_tdxHandleToCollSet _hCollSet)
-{
-    return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_WITH_OTHER_SECTORS);
-}
-
-/* 0x00444A40 */
-ACP_tdxBool fn_bCollSetGetCharacterNoCollisionZdeWithProjectile (MS_tdxHandleToCollSet _hCollSet)
-{
-    return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE);
-}
-
-/* 0x00444B40 */
-unsigned char fn_ucCollSetGetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet)
-{
-    return (unsigned char)(_hCollSet ? _hCollSet -> ucCollComputeFrequency : 1);
-}
-
-unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet)
-{
-    switch (_ucZoneType)
-    {
-    case 0:
-        return _hCollSet->ulFBZddPriviligedZones;
-    case 3:
-        return _hCollSet->ulFBZdrPriviligedZones;
-    case 2:
-        return _hCollSet->ulFBZdePriviligedZones;
-    case 1:
-        return _hCollSet->ulFBZdmPriviligedZones;
-    }
-    return 0;
-}
-
-/* 0x004447D0 */
-MTH3D_tdstVector fn_stCollSetGetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex)
-{
-	MTH3D_tdstVector stNullVect = { MTH_C_ZERO, MTH_C_ZERO, MTH_C_ZERO };
-
-	return ( _wIndex >= 0 && _wIndex < C_wCollsetNbCollisionVectors )
-	? _hCollSet->stColliderInfo.a_stColliderVectors[_wIndex]
-	: stNullVect;
-}
-
-/* 0x00444880 */
-void __cdecl fn_vCollSetSetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex,
-                                              MTH3D_tdstVector *_p_stVector)
-{
-    if (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionVectors)
-        _hCollSet->stColliderInfo.a_stColliderVectors[_wIndex] = *_p_stVector;
-}
-
-/* 0x00444830 */
-MTH_tdxReal fn_xCollSetGetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex)
-{
-	return ( _wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals )
-	? _hCollSet->stColliderInfo.a_xColliderReals[_wIndex]
-	: MTH_C_ZERO;
-}
-
-/* 0x004448E0 */
-void __cdecl fn_vCollSetSetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _wIndex, MTH_tdxReal _xReal)
-{
-    if (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals)
-        _hCollSet->stColliderInfo.a_xColliderReals[_wIndex] = _xReal;
-}
-
-struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
-{
-    struct tdstCollSet_* h_CollSet;
-
-    h_CollSet = (struct tdstCollSet_*)HMU_fn_p_vMalloc(sizeof(struct tdstCollSet_), 0);
-
-    h_CollSet->ucCharacterPriority = 0;
-    h_CollSet->hZddList = NULL;
-    h_CollSet->hZdeList = NULL;
-    h_CollSet->hZdmList = NULL;
-    h_CollSet->hZdrList = NULL;
-    h_CollSet->hZddActivationList = NULL;
-    h_CollSet->hZdeActivationList = NULL;
-    h_CollSet->hZdmActivationList = NULL;
-    h_CollSet->hZdrActivationList = NULL;
-
-    h_CollSet->stColliderInfo.ucColliderPriority = 0;
-
-    h_CollSet->ulFBZddPriviligedZones = 0;
-    h_CollSet->ulFBZdePriviligedZones = 0;
-    h_CollSet->ulFBZdmPriviligedZones = 0;
-    h_CollSet->ulFBZdrPriviligedZones = 0;
-    h_CollSet->ucCollComputeFrequency = 1;
-
-    return h_CollSet;
 }

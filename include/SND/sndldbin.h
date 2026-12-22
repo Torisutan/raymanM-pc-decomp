@@ -1,6 +1,8 @@
 #ifndef SND_SNDLDBIN_H_
 #define SND_SNDLDBIN_H_
 
+int  SND_CALL SND_fn_iGetNumberOfBanks(void);
+
 int SND_CALL SND_fn_iGetNumberOfEventInBank(int bank);
 
 SndBool SND_CALL SND_fn_bStartLoadBanks(void);
@@ -19,6 +21,6 @@ void SND_CALL SND_fn_vInitBankSnd(char *czPathName);
 
 void SND_CALL SND_fn_vDesInitBankSnd(void);
 
-int  __stdcall SND_fn_bCanSetOptions(void);
+SndBool SND_fn_bInitDataLoadSnd(const char *_szFileTitle);
 
 #endif

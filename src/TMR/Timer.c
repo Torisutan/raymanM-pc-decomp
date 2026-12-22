@@ -1,11 +1,47 @@
-#include "GLI/int64_arithmetic.h"
-#include "TMR/TMR.h"
-#include "ERM/CpaError.h"
-#include "GLI/int64_arithmetic.h"
 #include "acp_base.h"
-#include "GLI/cpu_timer.h"
-#include "TMR/TMR_globals.h"
+#include "ERM/CpaError.h"
+
+#define __DeclareGlobalVariableErrTmr_h__
 #include "TMR/errTmr.h"
+#undef __DeclareGlobalVariableErrTmr_h__
+#include "TMR/TMR.h"
+#include "TMR/Specif/PC_Timer.h"
+
+#ifdef ACP_PC_RETAIL_LAYOUT
+typedef int _tmr_size_check[(sizeof(tdstTimer) == 0x24) ? 1 : -1];
+#endif
+
+#include "TMR/TimerPrv.h"
+
+#include "TMR/Timer.h"
+
+unsigned long a3_ulTimerFrequency[3];
+unsigned long a3_ulEventFrequency[3];
+
+tdstTimer   a_stTimerTab[C_uwTimerMaxCount];
+short       wTimerCount = 0;
+short       TimerLibOk = 0;
+short       TMR_g_wErmOK = 0;
+
+unsigned short TMR_PC_g_bTimerPeriodSet = 0;
+
+unsigned long  TMR_PC_g_ulTimerPeriod;
+
+unsigned char TMR_PC_g_aucCpuVendor[16];
+
+long TMR_PC_g_ulCpuSignature;
+
+#include <string.h>
+#include "ERM/CpaError.h"
+#include "TMR/errTmr.h"
+
+#include <mmsystem.h>
+
+#ifdef WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <mmsystem.h>
+#endif
 
 /* 0x0053E570 */
 void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
@@ -18,6 +54,26 @@ void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
     stOp1->m_ulLowPart = ulTmpValue;
 
     stOp1->m_ulHighPart += stOp2->m_ulHighPart;
+}
+
+void fn_vSubTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
+{
+    if ( stOp1->m_ulHighPart == stOp2->m_ulHighPart )
+    {
+        stOp1->m_ulLowPart -= stOp2->m_ulLowPart;
+        stOp1->m_ulHighPart = 0;
+    }
+    else
+    {
+        if ( stOp1->m_ulLowPart >= stOp2->m_ulLowPart )
+            stOp1->m_ulLowPart -= stOp2->m_ulLowPart;
+        else
+        {
+            stOp1->m_ulLowPart += 0xffffffff - stOp2->m_ulLowPart + 1;
+            stOp1->m_ulHighPart--;
+        }
+        stOp1->m_ulHighPart -= stOp2->m_ulHighPart;
+    }
 }
 
 /* 0x0053E600 */
@@ -222,65 +278,6 @@ short __stdcall TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stVal
     return (0);
 }
 
-/* 0x0053ECC0 */
-short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
-{
-    if ( TimerLibOk == 0 )
-    {
-        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrLibraryNotInitialized, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-        return (C_wTimerError);
-    }
-    if ( wTimerHandle >= C_uwTimerMaxCount )
-    {
-        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidHandle, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-        return (C_wTimerError);
-    }
-    if ( a_stTimerTab[wTimerHandle].m_wTimerState == C_wTimerUnused )
-    {
-        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidHandle, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-        return (C_wTimerError);
-    }
-    if ( a_stTimerTab[wTimerHandle].m_wTimerType > C_wTimerFrequencyHigh )
-    {
-        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidForEventTimer, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-        return (C_wTimerError);
-    }
-
-    a_stTimerTab[wTimerHandle].m_wTimerState = C_wTimerReady;
-
-    a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart = 0;
-    a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart = 0;
-    a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulLowPart = 0;
-    a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulHighPart = 0;
-    a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulLowPart = 0;
-    a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulHighPart = 0;
-
-    return (0);
-}
-
-/* 0x0053EDB0 */
-short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency )
-{
-    if ( TimerLibOk == 0 )
-    {
-        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrLibraryNotInitialized, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-        return (C_wTimerError);
-    }
-    if ( a_stTimerTab[wTimerHandle].m_wTimerState == C_wTimerUnused )
-    {
-        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidHandle, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
-        return (C_wTimerError);
-    }
-
-    if ( a_stTimerTab[wTimerHandle].m_wTimerType <= C_wTimerFrequencyHigh )
-        *p_ulFrequency = a3_ulTimerFrequency[a_stTimerTab[wTimerHandle].m_wTimerType];
-    else
-
-        *p_ulFrequency = a3_ulEventFrequency[a_stTimerTab[wTimerHandle].m_wTimerType - C_wTimerEvent];
-
-    return (0);
-}
-
 /* 0x0053EB20 */
 short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCount)
 {
@@ -342,22 +339,117 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCo
     return (0);
 }
 
-void fn_vSubTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
+/* 0x0053ECC0 */
+short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
 {
-    if ( stOp1->m_ulHighPart == stOp2->m_ulHighPart )
+    if ( TimerLibOk == 0 )
     {
-        stOp1->m_ulLowPart -= stOp2->m_ulLowPart;
-        stOp1->m_ulHighPart = 0;
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrLibraryNotInitialized, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
     }
+    if ( wTimerHandle >= C_uwTimerMaxCount )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidHandle, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+    if ( a_stTimerTab[wTimerHandle].m_wTimerState == C_wTimerUnused )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidHandle, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+    if ( a_stTimerTab[wTimerHandle].m_wTimerType > C_wTimerFrequencyHigh )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidForEventTimer, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+
+    a_stTimerTab[wTimerHandle].m_wTimerState = C_wTimerReady;
+
+    a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart = 0;
+    a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart = 0;
+    a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulLowPart = 0;
+    a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulHighPart = 0;
+    a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulLowPart = 0;
+    a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulHighPart = 0;
+
+    return (0);
+}
+
+/* 0x0053EDB0 */
+short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency )
+{
+    if ( TimerLibOk == 0 )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrLibraryNotInitialized, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+    if ( a_stTimerTab[wTimerHandle].m_wTimerState == C_wTimerUnused )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrInvalidHandle, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+
+    if ( a_stTimerTab[wTimerHandle].m_wTimerType <= C_wTimerFrequencyHigh )
+        *p_ulFrequency = a3_ulTimerFrequency[a_stTimerTab[wTimerHandle].m_wTimerType];
     else
+
+        *p_ulFrequency = a3_ulEventFrequency[a_stTimerTab[wTimerHandle].m_wTimerType - C_wTimerEvent];
+
+    return (0);
+}
+
+/* 0x0053F070 */
+void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
+{
+    typedef MMRESULT (__stdcall *pfn_timeGetDevCaps)(LPTIMECAPS, UINT);
+    typedef MMRESULT (__stdcall *pfn_timeBeginPeriod)(UINT);
+
     {
-        if ( stOp1->m_ulLowPart >= stOp2->m_ulLowPart )
-            stOp1->m_ulLowPart -= stOp2->m_ulLowPart;
-        else
-        {
-            stOp1->m_ulLowPart += 0xffffffff - stOp2->m_ulLowPart + 1;
-            stOp1->m_ulHighPart--;
+        TIMECAPS tc;
+        pfn_timeGetDevCaps  pfn_GetCaps;
+        pfn_timeBeginPeriod pfn_BeginPeriod;
+        unsigned int uChosen;
+
+        if (TMR_PC_g_bTimerPeriodSet != 0) {
+            return;
         }
-        stOp1->m_ulHighPart -= stOp2->m_ulHighPart;
+
+        pfn_GetCaps     = timeGetDevCaps;
+        pfn_BeginPeriod = timeBeginPeriod;
+
+        if (pfn_GetCaps(&tc, sizeof(tc)) != TIMERR_NOERROR) {
+            TMR_PC_g_ulTimerPeriod   = 0;
+            TMR_PC_g_bTimerPeriodSet = 1;
+            return;
+        }
+
+        uChosen = (((tc.wPeriodMin > 1) ? tc.wPeriodMin : 1u) < tc.wPeriodMax)
+                  ? ((tc.wPeriodMin > 1) ? tc.wPeriodMin : 1u)
+                  : tc.wPeriodMax;
+
+        TMR_PC_g_ulTimerPeriod = uChosen;
+        pfn_BeginPeriod(uChosen);
+        TMR_PC_g_bTimerPeriodSet = 1;
     }
+}
+
+/* 0x0053F140 */
+unsigned long __cdecl fn_ulTimerEventTickPerSecond(short channel)
+{
+    unsigned long ulFreq;
+    switch (channel) {
+    case 0:
+        TMR_PC_fn_vSetupTimerPeriod();
+        return 1000ul;
+    case 1:
+        ulFreq = 0;
+        break;
+    case 2:
+        ulFreq = 0;
+        break;
+    default:
+        return 0ul;
+    }
+
+    return ulFreq;
 }

@@ -100,6 +100,10 @@ typedef enum e_uwSndErrNumber_{
 	E_uwSndErrNumber
 } e_uwSndErrNumber;
 
+void SND_fn_vUpdateLastError(unsigned long ulChannelId, unsigned short uwErrNum,
+                             long lDebugData, unsigned char ucOpenInfoWindow,
+                             unsigned char ucStopForDebug, char *message);
+
 #define SND_M_UpdateLastError(ulChannelId,uwErrNum,lDebugData,ucOpenInfoWindow,ucStopForDebug,message)	\
 	SND_fn_vUpdateLastError(ulChannelId, uwErrNum, lDebugData, ucOpenInfoWindow, ucStopForDebug, message)
 
@@ -115,5 +119,7 @@ void SND_CALL SND_fn_vDisplayError(unsigned short uwErrNum,char * message);
 void SND_CALL SND_fn_vDisplayErrorEx(unsigned short uwErrNum,char * message,int flags);
 
 #define SND_M_DisplayError(err_num,message) SND_fn_vDisplayError(err_num,"")
+
+#define SND_M_DisplayErrorEx(err_num,message,flags) SND_fn_vDisplayErrorEx(err_num,"",flags)
 
 #endif

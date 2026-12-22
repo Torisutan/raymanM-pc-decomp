@@ -1,8 +1,9 @@
-#include "GAM/GAM_types.h"
+#include "GAM.h"
+#include "SPO/HieExt.h"
 #include "GAM/Actions/StdGame.h"
-#include "HIE/HIE_types.h"
+#include "SPO.h"
 #include "HIE/HieSpObj.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_flt.h"
 #include "ERM/CpaError.h"
@@ -12,30 +13,60 @@
 #include "GAM/ChanList.h"
 #include "GLI/Material.h"
 #include "GLI/Texture.h"
-#include "GLI/misc_trivial.h"
+#include "GLI.h"
+#include "GLI/send.h"
+#include "GLI/Specif/PC_DevVpt.h"
 #include "GLI/watrplan.h"
 #include "GLI/GLD.h"
+#include "GEO/Culling.h"
 #include "GLI/light.h"
 #include "AGO/AGO.h"
 #include "MOR/MOR.h"
-#include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "SCT/SectExt.h"
 #include "GAM/AlwAct.h"
-#include "DNM/DNM_types.h"
-#include "GEO/Culling.h"
+#include "MEC.h"
 #include "GAM/ToolCam.h"
+#include "GAM/ZdxStuff.h"
+#include "PRF.h"
+
 #include "GAM/STRUCTUR/Engmode.h"
+
 #include "MEC/dnmcame.h"
+
 #include "GAM/PlayAnim/PlayAnim.h"
+
 #include "GAM/effect.h"
 #include "GAM/Actions/MSPrtSrc.h"
+
 #include "GAM/Actions/SectInfo.h"
+
 #include "GAM/Actions/cineinfo.h"
+
+char gc_EraseBackground=1;
+#include <windows.h>
+#include "GAM/Specif/PC_DrawLock.h"
+
 #include "SHW/ShwFunct.h"
-#include "GAM/GAM_pc.h"
+
+#include "GAM/Specif/PC_WinMain.h"
+
 #include "GLI/Object.h"
+
 #include "GAM/ErrGame.h"
-#include "SPO/HieExt.h"
+
+#include "GAM/Macros.h"
+
+#include "GAM/DspFix.h"
+#include "GLI/Specif/PC_UDraw.h"
+
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
+
+void fn_vUpdateDynamicHierarchy(void);
+
+void __cdecl GEO_fn_vMorphAddInMainLoop(void);
+
+extern ACP_tdxBool g_bInGameMenu;
 
 /* 0x0043DF90 */
 void __cdecl fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_ *h_SupObject)
@@ -75,6 +106,50 @@ void fn_vRecurseDestructChildLink(HIE_tdstSuperObject *_hSuperObjRoot)
     }
 }
 
+void fn_vDestructAllFatherSonLinks(void)
+{
+	HIE_tdxHandleToSuperObject hChild,hNextChild,hMainCharacter;
+	long xI;
+
+	hMainCharacter = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
+	HIE_M_ForEachMovingChildOf(hMainCharacter,hChild,hNextChild,xI)
+	{
+		if( HIE_fn_ulGetSuperObjectType(hChild)==HIE_C_ulActor )
+		{
+			HIE_fn_vChangeFather(hChild,gp_stDynamicWorld, fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild,StandardGame)));
+		}
+	}
+
+	fn_vRecurseDestructChildLink(gp_stDynamicWorld);
+
+	fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
+}
+
+/* 0x0043E0A0 */
+long GAM_fn_lGetNbPersoActivableInSector(HIE_tdstSuperObject *hSector)
+{
+	long lNbPerso=0;
+	SECT_tdxHandleOfElementLstCharacter hCharacterList;
+	int i;
+
+	SECT_M_ForEachCharListInSector(hSector,hCharacterList,i) {
+		if( M_ObjectIsActivable((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(SECT_GetCharacterInList(hCharacterList))) )
+			lNbPerso++;
+	}
+
+	return lNbPerso;
+}
+
+/* 0x0043E120 */
+unsigned char __cdecl GAM_fn_bIsCharacterActive(HIE_tdstSuperObject *hSuperObj)
+{
+    return (unsigned char)
+           ( ((HIE_fn_hGetSuperObjectFather(hSuperObj)==gp_stDynamicWorld) ||
+              (HIE_fn_hGetSuperObjectFather(HIE_fn_hGetSuperObjectFather(hSuperObj))==gp_stDynamicWorld))
+             && (fn_bf1StandardGameGetIsActive(M_GetEngineObject(hSuperObj)->h_StandardGame)==1)
+           );
+}
+
 /* 0x0043E160 */
 void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
 {
@@ -91,7 +166,7 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
          hCharacter = hNextCharacter,
          hNextCharacter = HIE_fn_hForceGetSuperObjectNextBrother(hCharacter))
     {
-        if ((hCharacter->ulTypeOfLinkedObject == HIE_C_ulActor) &&
+        if (( HIE_fn_ulGetSuperObjectType(hCharacter)==HIE_C_ulActor ) &&
             !CAM_fn_bSuperObjectIsACamera(hCharacter))
         {
             HIE_fn_vIsolate(hCharacter);
@@ -108,7 +183,7 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
 
     if (_hSOCurrentSector)
     {
-        cCounter = (char)GAM_g_ulEngineTrameNumber;
+        cCounter = (char)g_stEngineStructure.stEngineTimer.ulTrameNumber;
 
         ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSOCurrentSector))->cCounter = cCounter;
 
@@ -117,7 +192,7 @@ void fn_vClearDynamicHierarchy(HIE_tdstSuperObject *_hSOCurrentSector)
              i > 0;
              i--, hActivityList = LST2_M_StaticGetNextElement(hActivityList))
         {
-            hChildSector = hActivityList->hPointerOfSectorSO;
+            hChildSector = SECT_GetSectorInActivityList(hActivityList);
             ((SECT_tdxHandleOfSectorObject)hChildSector->hLinkedObject.p_Void)->cCounter = cCounter;
         }
     }
@@ -136,36 +211,17 @@ void fn_vDesinitInactivePerso()
 			{
 				for (hChild = hCharacter->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
 				{
-					if (hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
+					if (HIE_fn_ulGetSuperObjectType(hChild) == HIE_C_ulActor)
 					{
 						PLA_fn_vDesInitAllChildOfCharacter(hChild,(struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hChild));
 						M_UnactivateObject((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hChild));
-						SND_fn_vKillObjectSound2((long)hChild,GAM_g_lSoundObjectTypeAnim);
+						SND_fn_vKillObjectSound2((long)hChild,g_lSoundObjectTypeAnim);
 					}
 				}
 			}
 			PLA_fn_vDesInitAllChildOfCharacter(hCharacter,(struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter));
 			M_UnactivateObject((struct tdstEngineObject_*)HIE_fn_hGetSuperObjectObject(hCharacter));
-			SND_fn_vKillObjectSound2((long)hCharacter,GAM_g_lSoundObjectTypeAnim);
+			SND_fn_vKillObjectSound2((long)hCharacter,g_lSoundObjectTypeAnim);
 		}
 	}
-}
-
-void fn_vDestructAllFatherSonLinks(void)
-{
-	HIE_tdxHandleToSuperObject hChild,hNextChild,hMainCharacter;
-	long xI;
-
-	hMainCharacter = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
-	HIE_M_ForEachMovingChildOf(hMainCharacter,hChild,hNextChild,xI)
-	{
-		if( HIE_fn_ulGetSuperObjectType(hChild)==HIE_C_ulActor )
-		{
-			HIE_fn_vChangeFather(hChild,gp_stDynamicWorld, fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hChild,StandardGame)));
-		}
-	}
-
-	fn_vRecurseDestructChildLink(gp_stDynamicWorld);
-
-	fn_vRecurseDestructChildLink(gp_stInactiveDynamicWorld);
 }

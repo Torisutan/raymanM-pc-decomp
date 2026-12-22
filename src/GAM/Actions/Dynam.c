@@ -1,20 +1,35 @@
 #include <stddef.h>
 #include <string.h>
-#include "DNM/DNM.h"
-#include "HIE/HIE_types.h"
+
+#include "MEC.h"
+#include "SPO.h"
 #include "MTH/MTH_flt.h"
-#include "MTH/MTH_xNeg.h"
 #include "MTH/MTH3D.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
 #include "GAM/InitEnum.h"
-#include "DNM/DNM_types.h"
-#include "GMT/GMT_types.h"
+
+#define DNM_C_xCloneComplexBytes   0x338
+#define DNM_C_xCloneAdvancedBytes  0x1DC
+#define DNM_C_xCloneBaseBytes      0x154
+#define DNM_C_xCloneReportBytes    sizeof(DNM_tdstReport)
+
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GMT/GmtFunct.h"
 #include "TMP/Tmp_Ext.h"
-#include "GAM/STRUCTUR/Objects.h"
+
+#include "MEC/dnmdynam.h"
+
+#include "GAM.h"
+#include "MEC/dnmdynam.h"
 
 /* 0x00445140 */
 void __cdecl fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject)

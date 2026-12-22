@@ -1,6 +1,7 @@
 #include <string.h>
+#include "acp_base.h"
 #include "MTH/MTH_flt.h"
-#include "AI/AI_types.h"
+#include "AI.h"
 #include "AI/ConvFild.h"
 #include "AI/Getset.h"
 #include "AI/AITools.h"
@@ -18,8 +19,17 @@ unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdstSuperObject 
     return(p_fn_cSetFieldFunction(hSuperObjPerso,p_stGetSetParam));
 }
 
+/* 0x004F1EA0 */
+void __cdecl fn_vGetFieldTypeFloat(tdstGetSetParam *p_stGetSetParam)
+{
+  if (!M_IsFloatType(p_stGetSetParam))
+  {
+	M_Full_GetSetParam_Float(p_stGetSetParam,MTH_M_xLongToReal(M_GetSetParam_lValue(p_stGetSetParam)));
+  }
+}
+
 /* 0x004F1EC0 */
-void __cdecl fn_vGetFieldTypeInteger(AI_tdstGetSetParam *p_stGetSetParam)
+void __cdecl fn_vGetFieldTypeInteger(tdstGetSetParam *p_stGetSetParam)
 {
   if (M_IsFloatType(p_stGetSetParam))
   {

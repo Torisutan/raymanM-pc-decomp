@@ -3,6 +3,4 @@
 
 #include "ISI/ISI_Ext.h"
 
-ACP_tdxIndex ISI_fn_xGetNbLOD(ACP_tdxHandleToRadiosity hRLI);
-
 #endif

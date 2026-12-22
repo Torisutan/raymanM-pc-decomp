@@ -1,0 +1,205 @@
+#include "AI.h"
+#include "AI/ProtProc.h"
+#include "GAM/GameEng.h"
+#include "AI/StrIntel.h"
+#include "AI/EnumType.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
+#include "GAM/Actions/CollSet.h"
+#include "ERM/CpaError.h"
+#include <ctype.h>
+#include <math.h>
+#include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
+#include "MMG/CpaMmg.h"
+#include "AI/GSParam.h"
+#include "GAM.h"
+#include "GAM/Actions/StdGame.h"
+#include "GAM/PlayAnim.h"
+#include "GAM/Actions/cineinfo.h"
+#include "GAM/ToolCam.h"
+#include "AI/CAM_Tool.h"
+#include "GAM/TYPECAM.H"
+#include "SPO.h"
+#include "GAM/Actions/MSMag.h"
+#include "GAM/Actions/MSWay.h"
+#include "GAM/Actions/MSPrtSrc.h"
+#include "GAM/effect.h"
+#include "GAM/Actions/MSSound.h"
+#include "SND/sndtype.h"
+#include "SND/sndreal.h"
+#include "GAM/HitPts.h"
+#include "GAM/Caps.h"
+#include "GLI/Proj.h"
+#include "GLI/light.h"
+#include "GLI/Specif/PC_Globals.h"
+#include "GAM/Micros.h"
+#include "MEC/MECPfm.h"
+#include "AI/WPgraphe.h"
+#include "GAM/Actions/MSlight.h"
+#include "AI/CAM_Tool.h"
+#include "GEO/GeoObj.h"
+#include "MEC/DNMSurSt.h"
+#include "MEC/MECTools.h"
+#include "GMT/GmtFunct.h"
+#include "SCT/Sector.h"
+#include "MTH/MTH_flt.h"
+#if defined(RAYMAN2_LANGUAGE_ONCE)
+#endif
+
+#include "AI/ActTable.h"
+#include "AI/Intell.h"
+
+#include "MEC/MecBase.h"
+
+#include "GAM/Clock.h"
+
+#include "IPT/IPT_Main.h"
+
+#include "IPT/IPT_Def.h"
+#include "GAM/STRUCTUR/State.h"
+#include "GAM/PlayAnim/Anim.h"
+
+#include "AI/AI_Struc.h"
+#include "AI/List.h"
+#include "HIE/HieSpObj.h"
+#include "SPO/HieDef.h"
+#include "GAM/Actions/3dData.h"
+
+#include "AI/AITools.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "MTH/MTH3D.h"
+#include "MTH/MTH2D.h"
+#include "GEO.h"
+#include "POS.h"
+#include "PRT/PrtSrc.h"
+#include "PRT/PrtSyst.h"
+#include "PRT/PointPrt.h"
+#include "PRT/SegmtPrt.h"
+#include "PRT/SprtPrt.h"
+
+#include "AI/CFast.h"
+#define AI_M_ucGetProcedureUltra(eProcedureId)   (a_stProcedureTable[eProcedureId].bUltraProcedureFlag)
+
+#define AI_MAGNET_ON           1
+#define AI_MAGNET_GROWING      2
+#define AI_MAGNET_RECOVERING   3
+
+#include "MGT/MGTProto.h"
+#include "AI/AI_Erm.h"
+#include "AI/AIMacros.h"
+
+#include "GLI/watrplan.h"
+
+#define AI_C_ACTION_CHANGE_COMPORT            8
+
+#include "GAM/PlayAnim/PlayAnim.h"
+#include "MEC.h"
+
+#include "GAM/Objinit.h"
+
+#include "GAM/ia_dnm.h"
+
+#include "GAM/ObjsTbls.h"
+
+#include "GAM/ChanList.h"
+
+#define AI_C_EM_ModeStoppingProgram  2
+
+#include "AI/ActConst.h"
+#define AI_C_VALID_GET  1
+#include "AI/DsgMem.h"
+
+#include "GLI/Material.h"
+
+#include "AGO/AGO_pub.h"
+
+#include "GAM/GamOpt.h"
+
+#include "AI/GSParam.h"
+
+#include "SND/sound3D.h"
+
+#include "GAM/Basic.h"
+
+#include "GAM/Actions/SectInfo.h"
+#include "GLD/GLD_Pub.h"
+
+#include "GEO/Element.h"
+
+#include "AI/AI_Struc.h"
+#include "AI/List.h"
+#include "GAM/PlayAnim.h"
+#include "AI/CAM_Base.h"
+#include "HIE/HieSpObj.h"
+
+#include "ISI/ISI_Ext.h"
+#include "GLI/VisuSet.h"
+#include "GLI/Object.h"
+#include "SPO/HieExt.h"
+
+#include "GAM/TextFrmt.h"
+
+#include "MOR/MOR.h"
+
+#include "GAM/STRUCTUR/Engmode.h"
+
+#include "MEC/dnmdynam.h"
+
+#include "GAM/Micros.h"
+
+#include "SND/sndldbin.h"
+
+#define C_Pad_DefaultXMinCalibration -50
+#define C_Pad_DefaultXMaxCalibration 50
+#define C_Pad_DefaultYMinCalibration -50
+#define C_Pad_DefaultYMaxCalibration 50
+
+#include "MTH/MTH_Real.h"
+
+#include "GAM/Specif/PC_SaveSlot.h"
+#include "GLI/Memory.h"
+
+#include "GAM/STRUCTUR/Engmode.h"
+
+#include "GAM/PlayAnim/PlayAnim.h"
+
+/* 0x004FF950 */
+tdstNodeInterpret *__cdecl fn_p_stStopMorph(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+    enum tdeProcedureId_  eProcId = M_eProcedureIdInterpret(p_stTree-1);
+    tdstGetSetParam    stParam;
+    HIE_tdstSuperObject  *hNewSuperObjPerso;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcId), p_SuperObjPerso, &hNewSuperObjPerso);
+    M_EvalNextParameter(&stParam);
+    MOR_fn_xStopMorph(p_SuperObjPerso, (ACP_tdxIndex)M_GetSetParam_lModuleValue(&stParam));
+    return p_stTree;
+}
+
+/* 0x004FF9A0 */
+tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+    enum tdeCondId_      eCondId = M_eCondIdInterpret(p_stTree - 1);
+    HIE_tdstSuperObject *hNewSuperObjPerso;
+    tdstGetSetParam   stValue;
+
+    fn_vGetUltraOperatorPerso(
+        fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    M_EvalNextParameter(&stValue);
+    *p_lValue = (long)MOR_fn_bIsChannelMorphed(
+                           p_SuperObjPerso, M_GetSetParam_lValue(&stValue));
+
+    return p_stTree;
+}
+
+#include "IPO/IPOHandl.h"
+#include "IPO/IPOFunct.h"
+#include "PO/POProto.h"

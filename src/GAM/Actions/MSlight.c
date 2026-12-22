@@ -1,33 +1,37 @@
 #define D_MSLight_StructureDefine
 #include <string.h>
-#include "GAM/GAM_types.h"
-#include "GAM/GAM_globals.h"
+#include "GAM.h"
 #include "HIE/HieSpObj.h"
-#include "HIE/HIE_types.h"
-#include "POS/POS_types.h"
+#include "SPO.h"
+#include "POS.h"
+#include "GAM/ToolMatr.h"
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_flt.h"
 #include "GEO/GeoObj.h"
 #include "GLI/light.h"
-#include "DNM/DNM.h"
+#include "MEC.h"
 #include "SAI/SAI.h"
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 #include "GEO/Element.h"
 #include "GLI/Material.h"
-#include "GAM/MSlight.h"
+
 #include "GAM/ZeMem.h"
+
 #include "GAM/Actions/MSlight.h"
 
-/* 0x004312A0 */
-MTH_tdxReal __cdecl fn_xMSLightGetFar(void *h)
-{
-    MTH_tdxReal xFar,xNear;
+#define C_Light_SAIInitFlags ((SAI_tdeFlags)0x32)
 
-    GLI_vGetLightNearFar(fn_p_stMSLightGetLight(h), &xNear, &xFar);
-    return xFar;
-}
+#include "GLI/light_st.h"
+
+#include "GEO/color.h"
+
+#include "SCT/SectExt.h"
+
+#include "GLI/Object.h"
+
+static unsigned char g_bShowLight;
 
 /* 0x004316C0 */
 void __cdecl fn_vLightAlloc(struct tdstEngineObject_ *p_stObject)
@@ -57,6 +61,16 @@ void __cdecl fn_vLightDesinit(struct tdstEngineObject_ *p_stObject, int eObjectI
     }
 }
 
+/* 0x00431B70 */
+SECT_tdxHandleOfElementLstDNMLights fn_hMSLightGetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight)
+{
+   return _hMSLight->hLightInSector;
+}
+/* 0x00431B80 */
+void fn_vMSLightSetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight,SECT_tdxHandleOfElementLstDNMLights _hLightNode)
+{
+   _hMSLight->hLightInSector = _hLightNode;
+}
 /* 0x00431B90 */
 void __cdecl fn_vMSLightSetTypeOfLight(void *h, long lTypeOfLight)     { GLI_vSetLightType(fn_p_stMSLightGetLight(h), lTypeOfLight); }
 unsigned char __cdecl fn_ucMSLightGetOnOff(void *h)
@@ -66,12 +80,29 @@ unsigned char __cdecl fn_ucMSLightGetOnOff(void *h)
     return (unsigned char)(unsigned long)h;
 }
 
+void fn_vMSLightSetOnOff(MS_tdxHandleToMSLight h_MSLight,unsigned char ucOnOff)
+{
+ GLI_xSetLightState(fn_p_stMSLightGetLight(h_MSLight),ucOnOff);
+}
+
+/* 0x00431280 */
+void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, long lTypeOfLight)
+{
+    GLI_xCreateLight((struct GLI_tdstLight_ **)fn_pp_stMSLightGetLight(h_MSLight), lTypeOfLight);
+}
+/* 0x004312A0 */
+MTH_tdxReal __cdecl fn_xMSLightGetFar(void *h)
+{
+    MTH_tdxReal xFar,xNear;
+
+    GLI_vGetLightNearFar(fn_p_stMSLightGetLight(h), &xNear, &xFar);
+    return xFar;
+}
 /* 0x00431C00 */
 void __cdecl fn_vMSLightSetNearFar(void *h, MTH_tdxReal xNear, MTH_tdxReal xFar)
 {
     GLI_vSetLightNearFar(fn_p_stMSLightGetLight(h), xNear, xFar);
 }
-
 /* 0x00431C30 */
 void __cdecl fn_vMSLightSetLittleAlpha(void *h, MTH_tdxReal xAlpha)
 {
@@ -79,7 +110,6 @@ void __cdecl fn_vMSLightSetLittleAlpha(void *h, MTH_tdxReal xAlpha)
     GLI_vGetLightAlphas(fn_p_stMSLightGetLight(h), &xLittleIni, &xBigIni);
     GLI_vSetLightAlphas(fn_p_stMSLightGetLight(h), xAlpha, xBigIni);
 }
-
 /* 0x00431C80 */
 void __cdecl fn_vMSLightSetBigAlpha(void *h, MTH_tdxReal xAlpha)
 {
@@ -87,7 +117,6 @@ void __cdecl fn_vMSLightSetBigAlpha(void *h, MTH_tdxReal xAlpha)
     GLI_vGetLightAlphas(fn_p_stMSLightGetLight(h), &xLittleIni, &xBigIni);
     GLI_vSetLightAlphas(fn_p_stMSLightGetLight(h), xLittleIni, xAlpha);
 }
-
 /* 0x00431CD0 */
 void __cdecl fn_vMSLightSetColor(void *h, GEO_tdstColor *p_stColor)   { GLI_xSetLightColor(fn_p_stMSLightGetLight(h), p_stColor); }
 void __cdecl fn_vMSLightSetColorRGBA(void *h, float xR, float xG, float xB, float xA)
@@ -101,22 +130,13 @@ void __cdecl fn_vMSLightSetColorRGBA(void *h, float xR, float xG, float xB, floa
     fn_vMSLightSetColor(h, &stColor);
 }
 
-/* 0x00431280 */
-void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, long lTypeOfLight)
-{
-    GLI_xCreateLight((struct GLI_tdstLight_ **)fn_pp_stMSLightGetLight(h_MSLight), lTypeOfLight);
+/* 0x00431D40 */
+void fn_vMSLightSetLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bLocalLight) {
+ h_MSLight->bLocalLight=bLocalLight;
 }
-
-/* 0x00431B70 */
-SECT_tdxHandleOfElementLstDNMLights fn_hMSLightGetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight)
-{
-   return _hMSLight->hLightInSector;
-}
-
-/* 0x00431B80 */
-void fn_vMSLightSetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight,SECT_tdxHandleOfElementLstDNMLights _hLightNode)
-{
-   _hMSLight->hLightInSector = _hLightNode;
+/* 0x00431D60 */
+void fn_vMSLightSetOnlyLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnlyLocalLight) {
+ h_MSLight->bOnlyLocalLight=bOnlyLocalLight;
 }
 
 void fn_vMSLightSetOffset(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal xX,MTH_tdxReal xY,MTH_tdxReal xZ)
@@ -131,18 +151,6 @@ void fn_vMSLightGetDirection(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal *p_xX,M
 	*p_xX=MTH3D_M_xGetXofVector(&h_MSLight->stAngle);
 	*p_xY=MTH3D_M_xGetYofVector(&h_MSLight->stAngle);
 	*p_xZ=MTH3D_M_xGetZofVector(&h_MSLight->stAngle);
-}
-
-void fn_vMSLightSetOnOff(MS_tdxHandleToMSLight h_MSLight,unsigned char ucOnOff)
-{
- GLI_xSetLightState(fn_p_stMSLightGetLight(h_MSLight),ucOnOff);
-}
-
-void fn_vMSLightSetPulse(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnOff,MTH_tdxReal xStep,MTH_tdxReal xMaxRange)
-{
- h_MSLight->bPulsing=bOnOff;
- h_MSLight->xStepPulse=xStep;
- h_MSLight->xMaxRangePulse=xMaxRange;
 }
 
 unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
@@ -168,12 +176,21 @@ unsigned char fn_ucGetNumberOfRLIFromCharacter (HIE_tdstSuperObject *hSprObj, un
 
 }
 
-/* 0x00431D40 */
-void fn_vMSLightSetLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bLocalLight) {
- h_MSLight->bLocalLight=bLocalLight;
+/* 0x00432430 */
+void __cdecl fn_vMSLightSetRLIParameter(MS_tdxHandleToMSLight hMSLight, long lNbRLI, long lIndex1, long lIndex2, long lPercent)
+{
+    if (hMSLight)
+    {
+        hMSLight->ucNbRLIUse = (unsigned char)lNbRLI;
+        hMSLight->ucFirstRLI = (unsigned char)lIndex1;
+        hMSLight->ucSecondRLI = (unsigned char)lIndex2;
+        hMSLight->ucBlendPercent = (unsigned char)lPercent;
+    }
 }
 
-/* 0x00431D60 */
-void fn_vMSLightSetOnlyLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnlyLocalLight) {
- h_MSLight->bOnlyLocalLight=bOnlyLocalLight;
+void fn_vMSLightSetPulse(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnOff,MTH_tdxReal xStep,MTH_tdxReal xMaxRange)
+{
+ h_MSLight->bPulsing=bOnOff;
+ h_MSLight->xStepPulse=xStep;
+ h_MSLight->xMaxRangePulse=xMaxRange;
 }

@@ -1,16 +1,20 @@
-#include "GAM/GAM_types.h"
-#include "GAM/cineinfo.h"
+#include "GAM.h"
+#include "GAM/Actions/cineinfo.h"
 #include "GAM/ToolCam.h"
-#include "HIE/HIE_types.h"
-#include "POS/POS_types.h"
+#include "SPO.h"
+#include "POS.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH_fx19.h"
-#include "GAM/GAM_globals.h"
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 #include "GAM/InitEnum.h"
 #include "GAM/ZeMem.h"
+
+extern HIE_tdxHandleToSuperObject	g_hOldTargetedPerso;
+
+CAM_tdstCameraConstants CAM_g_stCameraConstants;
+CAM_tdstCameraConstants CAM_g_stCopyCameraConstants;
 
 /* 0x00442940 */
 void CAM_fn_vLoadCameraConstants(void)
@@ -85,6 +89,8 @@ void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo)
     }
 }
 
+void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_ *_hSupObjectCamera);
+
 /* 0x00443070 */
 void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject, int _eObjectInit)
 {
@@ -92,6 +98,27 @@ void CAM_fn_vCineinfoDesinit(struct tdstEngineObject_ *_p_stObject, int _eObject
 		M_GameFatalError(E_uwGameMiniStructObjectNull);
 	if (_p_stObject->h_Cineinfo==NULL)
 		M_GameFatalError(E_uwGameMiniStructNull);
+}
+
+/* 0x004430E0 */
+void __cdecl CAM_fn_vCineinfoCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
+{
+    memcpy(_p_stObjectDest->h_Cineinfo->hInit,
+           _p_stObjectSrc->h_Cineinfo->hInit,
+           sizeof(struct tdstInternalStructurCineinfo_));
+}
+
+/* 0x00443100 */
+struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hCineInfoGetSuperObjectTargeted(
+    struct tdstInternalStructurCineinfo_ *_hIntCineinfo)
+{
+    return _hIntCineinfo->hSuperObjectTargeted;
+}
+
+/* 0x00443110 */
+unsigned char __cdecl CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo)
+{
+	return (_hIntCineinfo -> cChannel);
 }
 
 /* 0x00443180 */
@@ -121,10 +148,28 @@ void CAM_fn_vSetCineinfoCurrentFromVisibility(MS_tdxHandleToCineinfo _hCineinfo)
 	_hCineinfo->ucPerIAFlags &= ~C_PerIAFlags_VisibilityCopied;
 }
 
+/* 0x00443200 */
+void CAM_fn_vSetCineinfoWorkFromVisibility(MS_tdxHandleToCineinfo _hCineinfo)
+{
+	*_hCineinfo->hWork = *_hCineinfo->hVisibility;
+}
+
+/* 0x00443290 */
+MTH3D_tdstVector *fn_p_CineinfoGetSightAxis(MS_tdxHandleToCineinfo _hCineinfo)
+{
+	return (&(_hCineinfo->stSightAxisSystem.SightAxis));
+}
+
 /* 0x004432A0 */
 void fn_vCineinfoSetSightAxis(MS_tdxHandleToCineinfo _hCineinfo,MTH3D_tdstVector *p_stVector)
 {
 	MTH3D_M_vCopyVector(&(_hCineinfo->stSightAxisSystem.SightAxis), p_stVector);
+}
+
+/* 0x004432D0 */
+MTH3D_tdstVector *fn_p_CineinfoGetFirstComplementaryAxis(MS_tdxHandleToCineinfo _hCineinfo)
+{
+	return (&(_hCineinfo->stSightAxisSystem.FirstComplementaryAxis));
 }
 
 /* 0x004432E0 */
@@ -133,10 +178,82 @@ void fn_vCineinfoSetFirstComplementaryAxis(MS_tdxHandleToCineinfo _hCineinfo,MTH
 	MTH3D_M_vCopyVector(&(_hCineinfo->stSightAxisSystem.FirstComplementaryAxis), p_stVector);
 }
 
+/* 0x00443310 */
+MTH3D_tdstVector *fn_p_CineinfoGetSecondComplementaryAxis(MS_tdxHandleToCineinfo _hCineinfo)
+{
+	return (&(_hCineinfo->stSightAxisSystem.SecondComplementaryAxis));
+}
+
 /* 0x00443320 */
 void fn_vCineinfoSetSecondComplementaryAxis(MS_tdxHandleToCineinfo _hCineinfo,MTH3D_tdstVector *p_stVector)
 {
 	MTH3D_M_vCopyVector(&(_hCineinfo->stSightAxisSystem.SecondComplementaryAxis), p_stVector);
+}
+
+/* 0x00443350 */
+void fn_vGetPersoSightAxisSystem
+(
+	MS_tdxHandleToCineinfo		_hCineinfo,
+	MTH3D_tdstVector			*_p_stSightAxis,
+	MTH3D_tdstVector			*_p_stFirstComplementaryAxis,
+	MTH3D_tdstVector			*_p_stSecondComplementaryAxis
+)
+{
+	MTH3D_M_vCopyVector(_p_stSightAxis , fn_p_CineinfoGetSightAxis(_hCineinfo));
+	MTH3D_M_vCopyVector(_p_stFirstComplementaryAxis , fn_p_CineinfoGetFirstComplementaryAxis(_hCineinfo));
+	MTH3D_M_vCopyVector(_p_stSecondComplementaryAxis , fn_p_CineinfoGetSecondComplementaryAxis(_hCineinfo));
+}
+
+/* 0x004433B0 */
+void fn_vInitAveragePositionDatasIfNecessary(MS_tdxHandleToCineinfo	_hCineinfo)
+{
+	unsigned long			ulIndex;
+    MTH_tdxReal             xBaseTime;
+    MTH3D_tdstVector        *p_stVectorPos;
+
+	for ( ulIndex = 0; ulIndex < C_ucNbOfCheckedSpeeds; ulIndex ++ )
+        if(_hCineinfo ->AveragePosition.a_CheckedTime[ulIndex])
+            break;
+
+    if(ulIndex < C_ucNbOfCheckedSpeeds)
+		return;
+
+    p_stVectorPos = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hCineinfo->hWork->hSuperObjectTargeted));
+    xBaseTime     = (MTH_tdxReal)0.03f;
+
+	for ( ulIndex = 0; ulIndex < C_ucNbOfCheckedSpeeds; ulIndex ++ )
+    {
+		_hCineinfo->AveragePosition.a_CheckedTime[ulIndex] = xBaseTime;
+        MTH3D_M_vNullVector(&(_hCineinfo ->AveragePosition.a_CheckedSpeed[ulIndex]));
+        MTH3D_M_vCopyVector(&(_hCineinfo ->AveragePosition.a_CheckedPos[ulIndex]),p_stVectorPos);
+    }
+}
+
+/* 0x00443430 */
+void CAM_fn_vRemindSpeed(MS_tdxHandleToCineinfo	_hCineinfo,MTH_tdstMove *_p_Speed)
+{
+
+    memcpy (_hCineinfo->AveragePosition.a_CheckedSpeed, &_hCineinfo -> AveragePosition.a_CheckedSpeed[1], (C_ucNbOfCheckedSpeeds - 1) * sizeof (MTH3D_tdstVector) );
+
+    MTH3D_M_vCopyVector (&_hCineinfo->AveragePosition.a_CheckedSpeed[C_ucNbOfCheckedSpeeds - 1], MTH_M_p_stMoveGetLinear(_p_Speed));
+}
+
+/* 0x00443470 */
+void CAM_fn_vRemindPos(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdstMove *_p_Pos)
+{
+
+    memcpy (_hCineinfo->AveragePosition.a_CheckedPos, &_hCineinfo->AveragePosition.a_CheckedPos[1], (C_ucNbOfCheckedSpeeds - 1) * sizeof (MTH3D_tdstVector) );
+
+    MTH3D_M_vCopyVector (&_hCineinfo->AveragePosition.a_CheckedPos[C_ucNbOfCheckedSpeeds - 1], MTH_M_p_stMoveGetLinear (_p_Pos));
+}
+
+/* 0x004434B0 */
+void CAM_fn_vRemindTime(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal _dt)
+{
+
+    memcpy (_hCineinfo->AveragePosition.a_CheckedTime, &_hCineinfo->AveragePosition.a_CheckedTime[1] , (C_ucNbOfCheckedSpeeds - 1) * sizeof (MTH_tdxReal));
+
+    _hCineinfo->AveragePosition.a_CheckedTime[C_ucNbOfCheckedSpeeds - 1] = _dt;
 }
 
 /* 0x004434E0 */
@@ -201,78 +318,53 @@ void CAM_fn_vAveragePosition(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTime
         MTH3D_M_vDivScalarVector( p_result, p_result, xCurrentTime);
 }
 
-/* 0x00443100 */
-struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hCineInfoGetSuperObjectTargeted(
-    struct tdstInternalStructurCineinfo_ *_hIntCineinfo)
+#include "acp_base.h"
+#ifdef ACP_PC_RETAIL_LAYOUT
+typedef char CAM_ct_assert_constants_size[(sizeof(CAM_tdstCameraConstants) == 0x80) ? 1 : -1];
+#endif
+
+void CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
-    return _hIntCineinfo->hSuperObjectTargeted;
-}
 
-/* 0x00443110 */
-unsigned char __cdecl CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo)
-{
-	return (_hIntCineinfo -> cChannel);
-}
+	MS_tdxHandleToCineinfo		hCineinfo;
+	HIE_tdxHandleToSuperObject	hTarget;
+	HIE_tdxHandleToSuperObject	hSupObjectCamera;
 
-/* 0x00443200 */
-void CAM_fn_vSetCineinfoWorkFromVisibility(MS_tdxHandleToCineinfo _hCineinfo)
-{
-	*_hCineinfo->hWork = *_hCineinfo->hVisibility;
-}
+	if (_p_stObject == NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
 
-/* 0x00443290 */
-MTH3D_tdstVector *fn_p_CineinfoGetSightAxis(MS_tdxHandleToCineinfo _hCineinfo)
-{
-	return (&(_hCineinfo->stSightAxisSystem.SightAxis));
-}
+	hCineinfo = _p_stObject->h_Cineinfo;
 
-/* 0x004432D0 */
-MTH3D_tdstVector *fn_p_CineinfoGetFirstComplementaryAxis(MS_tdxHandleToCineinfo _hCineinfo)
-{
-	return (&(_hCineinfo->stSightAxisSystem.FirstComplementaryAxis));
-}
+	if (_p_stObject->h_Cineinfo == NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
 
-/* 0x00443310 */
-MTH3D_tdstVector *fn_p_CineinfoGetSecondComplementaryAxis(MS_tdxHandleToCineinfo _hCineinfo)
-{
-	return (&(_hCineinfo->stSightAxisSystem.SecondComplementaryAxis));
-}
+	switch(eObjectInit)
+	{
+		case OTI_AlwaysCreated:
+		case OTI_PlayerDead:
+		case OTI_ReinitTheMap:
 
-/* 0x00443350 */
-void fn_vGetPersoSightAxisSystem
-(
-	MS_tdxHandleToCineinfo		_hCineinfo,
-	MTH3D_tdstVector			*_p_stSightAxis,
-	MTH3D_tdstVector			*_p_stFirstComplementaryAxis,
-	MTH3D_tdstVector			*_p_stSecondComplementaryAxis
-)
-{
-	MTH3D_M_vCopyVector(_p_stSightAxis , fn_p_CineinfoGetSightAxis(_hCineinfo));
-	MTH3D_M_vCopyVector(_p_stFirstComplementaryAxis , fn_p_CineinfoGetFirstComplementaryAxis(_hCineinfo));
-	MTH3D_M_vCopyVector(_p_stSecondComplementaryAxis , fn_p_CineinfoGetSecondComplementaryAxis(_hCineinfo));
-}
+		case OTI_LoadSavedGame:
 
-/* 0x004433B0 */
-void fn_vInitAveragePositionDatasIfNecessary(MS_tdxHandleToCineinfo	_hCineinfo)
-{
-	unsigned long			ulIndex;
-    MTH_tdxReal             xBaseTime;
-    MTH3D_tdstVector        *p_stVectorPos;
+			hTarget = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
+			hCineinfo->hInit->hSuperObjectTargeted = hTarget;
+			CAM_fn_vInitCompleteCineinfo(hCineinfo);
+			break;
 
-	for ( ulIndex = 0; ulIndex < C_ucNbOfCheckedSpeeds; ulIndex ++ )
-        if(_hCineinfo ->AveragePosition.a_CheckedTime[ulIndex])
-            break;
+		case OTI_WhenGameStart:
+			break;
 
-    if(ulIndex < C_ucNbOfCheckedSpeeds)
-		return;
+		case OTI_MapLoaded:
 
-    p_stVectorPos = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hCineinfo->hWork->hSuperObjectTargeted));
-    xBaseTime     = (MTH_tdxReal)0.03f;
+		    hSupObjectCamera = M_GetSuperObject(_p_stObject);
+		 	if (hSupObjectCamera==NULL)
+			   M_GameFatalError(E_uwGameCineInfoSuperObjectNull);
 
-	for ( ulIndex = 0; ulIndex < C_ucNbOfCheckedSpeeds; ulIndex ++ )
-    {
-		_hCineinfo->AveragePosition.a_CheckedTime[ulIndex] = xBaseTime;
-        MTH3D_M_vNullVector(&(_hCineinfo ->AveragePosition.a_CheckedSpeed[ulIndex]));
-        MTH3D_M_vCopyVector(&(_hCineinfo ->AveragePosition.a_CheckedPos[ulIndex]),p_stVectorPos);
-    }
+	 		CAM_fn_vSetCameraInList(hSupObjectCamera);
+
+			hTarget = MC_fn_hGetCharacterInMainCharacterNode( MC_fn_hGetFirstMainCharNode());
+			hCineinfo->hInit->hSuperObjectTargeted = hTarget;
+			CAM_fn_vInitCompleteCineinfo(hCineinfo);
+			break;
+	}
 }

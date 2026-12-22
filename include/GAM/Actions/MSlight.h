@@ -28,7 +28,7 @@ struct tdstMSLight_
 
 typedef struct tdstMSLight_ * MS_tdxHandleToMSLight;
 
-void __cdecl fn_vMSLightSetRLIParameter(void *hMSLight, long lNbRLI, long lIndex1, long lIndex2, long lPercent);
+void __cdecl fn_vMSLightSetRLIParameter(MS_tdxHandleToMSLight hMSLight, long lNbRLI, long lIndex1, long lIndex2, long lPercent);
 
 #include "cpa_expt.h"
 #include "SCT/Sector.h"
@@ -45,11 +45,36 @@ extern CPA_EXPORT void fn_vLightCopyClone(struct tdstEngineObject_ * _p_stObject
 
 extern CPA_EXPORT unsigned char fn_ucMSLightGetOnOff(MS_tdxHandleToMSLight h_MSLight);
 
+void __cdecl fn_vMSLightSetOnOff(void *h_MSLight, unsigned char bOnOff);
+
+extern CPA_EXPORT void fn_vMSCreateLightWithType(MS_tdxHandleToMSLight h_MSLight,long lTypeOfLight);
+
+void __cdecl fn_vMSLightSetTypeOfLight(void *h_MSLight, long lTypeOfLight);
+
+void __cdecl fn_vMSLightSetLittleAlpha(void *h_MSLight, float xAlpha);
+
+void __cdecl fn_vMSLightSetBigAlpha(void *h_MSLight, float xAlpha);
+
+void __cdecl fn_vMSLightSetColorRGBA(void *h_MSLight, float xR, float xG, float xB, float xA);
+
 struct GLI_tdstLight_;
+extern CPA_EXPORT struct GLI_tdstLight_ **fn_pp_stMSLightGetLight(MS_tdxHandleToMSLight h_MSLight);
 extern CPA_EXPORT struct GLI_tdstLight_ *fn_p_stMSLightGetLight(MS_tdxHandleToMSLight h_MSLight);
+extern CPA_EXPORT void fn_vMSLightSetLight(MS_tdxHandleToMSLight h_MSLight,struct GLI_tdstLight_ *p_stLight);
+
+void __cdecl fn_vMSLightSetNearFar(void *h_MSLight, float xNear, float xFar);
+
+void __cdecl fn_vMSLightSetGiroPhare(void *h_MSLight, unsigned char bOnOff, float xStep);
 
 extern CPA_EXPORT unsigned char fn_bMSLightGetGiroPhare(MS_tdxHandleToMSLight h_MSLight);
+
+extern CPA_EXPORT void fn_vMSLightSetGiroAngle(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal xAngle);
+
+void __cdecl fn_vMSLightSetPulse(void *h_MSLight, unsigned char bOnOff, float xStep, float xMaxRange);
 extern CPA_EXPORT unsigned char fn_bMSLightGetPulse(MS_tdxHandleToMSLight h_MSLight);
+
+extern CPA_EXPORT void fn_vMSLightSetOffset(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal xX,MTH_tdxReal xY,MTH_tdxReal xZ);
+extern CPA_EXPORT MTH_tdxReal fn_xMSLightGetOffsetX(MS_tdxHandleToMSLight h_MSLight);
 
 extern CPA_EXPORT SECT_tdxHandleOfElementLstDNMLights fn_hMSLightGetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight);
 extern CPA_EXPORT void fn_vMSLightSetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight,SECT_tdxHandleOfElementLstDNMLights _hLightNode);
@@ -62,6 +87,16 @@ struct HIE_tdstSuperObject_;
 
 extern CPA_EXPORT MTH_tdxReal fn_xComputeAngleOfPerso(struct HIE_tdstSuperObject_ *p_SuperObjPerso);
 
+void __cdecl fn_vUpdateLight(struct HIE_tdstSuperObject_ *hSupObject);
+
+extern CPA_EXPORT struct GEO_tdstGeometricObject_ *fn_pCreateSphere(MTH_tdxReal x,MTH_tdxReal y,MTH_tdxReal z,MTH_tdxReal xRadius);
+extern CPA_EXPORT struct GEO_tdstGeometricObject_ *fn_pCreateCone(MTH_tdxReal x,MTH_tdxReal y,MTH_tdxReal z,MTH_tdxReal xRadius);
+
+void fn_vLightInitValueSAI(MS_tdxHandleToMSLight _hMSLight);
+void fn_vLightFreeInitValueSAI(MS_tdxHandleToMSLight _hMSLight);
+
 extern CPA_EXPORT struct GLI_tdstLight_ *HIE_fn_hGetSuperObjectLight(struct HIE_tdstSuperObject_ *p_SuperObjPerso);
+
+extern CPA_EXPORT unsigned char fn_ucGetNumberOfRLIFromCharacter (struct HIE_tdstSuperObject_ *hSprObj, unsigned char *p_ucIndex1, unsigned char *p_ucIndex2, MTH_tdxReal *p_xPercent) ;
 
 #endif

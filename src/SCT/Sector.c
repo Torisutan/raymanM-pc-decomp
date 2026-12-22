@@ -1,13 +1,18 @@
 #include "SCT/Sector.h"
+#include "SCT/Specif/PC_Sector.h"
 #include "GAM/GameEng.h"
 #include "GLI/watrplan.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "HIE/HieSpObj.h"
 #include "GEO/GeoMem.h"
+
 #include "GLI/GLI_Defn.h"
+
 #include "SCT/SectExt.h"
+
+float SCT_PC_g_xMirrorHeightOffset;
 
 /* 0x0053C3D0 */
 void SECT_fn_vGetMinPointInBorder (SECT_tdxHandleOfSectorObject  _hSector,
@@ -215,4 +220,10 @@ void __cdecl SECT_fn_vAddTailDNMLightsListNode(HIE_tdstSuperObject *hSector,
 ACP_tdxBool SECT_fn_bIsThisSectorVirtual(HIE_tdstSuperObject *_hSprObjSector)
 {
     return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector))->xVirtual;
+}
+
+/* 0x0053C9C0 */
+char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector)
+{
+    return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->cCameraType;
 }

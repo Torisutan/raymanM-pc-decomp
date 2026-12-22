@@ -1,5 +1,7 @@
 #include <string.h>
-#include "AI/AI_types.h"
+
+#include "AI.h"
+#include "AI/Action.h"
 #include "AI/AI_Struc.h"
 #include "AI/AI_Mmg.h"
 #include "AI/AIMacros.h"
@@ -8,12 +10,103 @@
 #include "AI/ActConst.h"
 #include "AI/ActTable.h"
 #include "AI/StrIntel.h"
-#include "AI/DsgVarTable.h"
+#include "AI/ConvVar.h"
 #include "SAI/SAI.h"
-#include "MMG/MMG_alloc.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
+
+unsigned char AI_g_ucMemoryBlockUsed;
+
+#define eDsgVarType_WayPoint        0x08
+#define eDsgVarType_Perso           0x09
+#define eDsgVarType_List            0x0A
+#define eDsgVarType_Vector          0x0B
+#define eDsgVarType_Comport         0x0C
+#define eDsgVarType_Action          0x0D
+#define eDsgVarType_GameMaterial    0x0F
+#define eDsgVarType_PersoArray      0x12
+#define eDsgVarType_VectorArray     0x13
+#define eDsgVarType_FloatArray      0x14
+#define eDsgVarType_IntegerArray    0x15
+#define eDsgVarType_WayPointArray   0x16
+#define eDsgVarType_TextArray       0x17
+
+unsigned char AI_g_ucDynamicAlloc = FALSE;
+
+/* 0x004C6290 */
+ACP_tdxBool __cdecl fn_bDoIntelligencePerso(HIE_tdstSuperObject *p_SuperObjPerso)
+{
+    AI_tdstMind *p_stPerso = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
+
+    AI_M_SetDoingIntel(p_stPerso, 1);
+
+    if (AI_M_p_stGetIntelligence(p_stPerso) != NULL)
+        return fn_bIntelligenceEngine(p_SuperObjPerso, AI_M_p_stGetIntelligence(p_stPerso));
+    else
+        return FALSE;
+}
+
+/* 0x004C62C0 */
+ACP_tdxBool __cdecl fn_bDoReflexPerso(HIE_tdstSuperObject *p_SuperObjPerso)
+{
+    AI_tdstMind *p_stPerso = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
+
+    AI_M_SetDoingIntel(p_stPerso, 0);
+
+    if (AI_M_p_stGetReflex(p_stPerso) != NULL)
+        return fn_bIntelligenceEngine(p_SuperObjPerso, AI_M_p_stGetReflex(p_stPerso));
+    else
+        return FALSE;
+}
+
+/* 0x004C6410 */
+void __cdecl ReinitDesignerVariables(AI_tdstMind *p_stMind)
+{
+    if (p_stMind != NULL)
+    {
+
+        if (p_stMind->p_stDsgMem != NULL)
+        {
+            char         *ptrSrc = NULL;
+            char         *ptrDst = p_stMind->p_stDsgMem->p_cDsgMemBuffer;
+            unsigned char ucVarId;
+
+            if (p_stMind->p_stDsgMem->p_cDsgMemBufferInit == NULL)
+            {
+
+                ptrSrc = AI_M_GetDsgVarModel(p_stMind)->p_cDsgMemDefaultInit;
+            }
+            else
+            {
+
+                ptrSrc = p_stMind->p_stDsgMem->p_cDsgMemBufferInit;
+            }
+
+            for (ucVarId = 0; ucVarId < AI_M_GetDsgVarModel(p_stMind)->ucNbDsgVar; ucVarId++)
+            {
+                unsigned long eDsgVarType = M_GetDsgVarType(p_stMind, ucVarId);
+                tdeObjectTreeInit eFlags  = M_GetDsgVarInitType(p_stMind, ucVarId);
+
+                if (eFlags != OTI_WhenGameStart)
+                {
+
+                    unsigned long ulMyVarOffset = M_GetDsgVarOffset(p_stMind, ucVarId);
+                    unsigned long ulMyVarSize;
+
+                    if (fn_GetDsgVarType(eDsgVarType) == E_vt_Array)
+                    {
+                        tdstArray *p_stArray = (tdstArray *)M_GetDsgVarAddrDefault(p_stMind, ucVarId);
+                        ulMyVarSize = fn_ulSizeOfDsgVar(eDsgVarType, p_stArray->ucMaxSize);
+                    }
+                    else
+                        ulMyVarSize = fn_ulSizeOfDsgVar(eDsgVarType, 0);
+                    memcpy(ptrDst + ulMyVarOffset, ptrSrc + ulMyVarOffset, ulMyVarSize);
+                }
+            }
+        }
+    }
+}
 
 /* 0x004C6680 */
 void __cdecl fn_vReinitAIComport(AI_tdstMind *p_stMind)
@@ -23,7 +116,7 @@ void __cdecl fn_vReinitAIComport(AI_tdstMind *p_stMind)
 
     if (p_stMind != NULL)
     {
-        AI_tdstIntelligence *p_stReflexOrIntelligence;
+        tdstIntelligence *p_stReflexOrIntelligence;
 
         if ((p_stReflexOrIntelligence = AI_M_p_stGetIntelligence(p_stMind)) != NULL)
         {
@@ -54,6 +147,8 @@ void __cdecl fn_vReinitAIComportWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeIn
     fn_vReinitAIComport(p_stMind);
 }
 
+void __cdecl fn_vReinitDesignerVariablesWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType);
+
 /* 0x004C66F0 */
 void __cdecl fn_vReinitAIWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)
 {
@@ -79,13 +174,13 @@ char *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
 }
 
 /* 0x004C6750 */
-AI_tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
-    char **p_ptr, AI_tdstDsgVar **p_p_stDsgVar, unsigned long ulSize)
+tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
+    char **p_ptr, tdstDsgVar **p_p_stDsgVar, unsigned long ulSize)
 {
-    AI_tdstDsgMem *p_stDsgMem = NULL;
-    p_stDsgMem = (AI_tdstDsgMem *)(*p_ptr);
-    memset(*p_ptr, 0, sizeof(AI_tdstDsgMem));
-    (*p_ptr) += sizeof(AI_tdstDsgMem);
+    tdstDsgMem *p_stDsgMem = NULL;
+    p_stDsgMem = (tdstDsgMem *)(*p_ptr);
+    memset(*p_ptr, 0, sizeof(tdstDsgMem));
+    (*p_ptr) += sizeof(tdstDsgMem);
 
     p_stDsgMem->p_p_stDsgVar = p_p_stDsgVar;
     p_stDsgMem->p_cDsgMemBufferInit = NULL;
@@ -93,172 +188,6 @@ AI_tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
     p_stDsgMem->p_cDsgMemBuffer =
         fn_p_cSimulateAllocDsgMemBuffer(p_ptr, ulSize);
     return p_stDsgMem;
-}
-
-/* 0x004C6840 */
-AI_tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
-    char **p_ptr, AI_tdstScriptAI **p_p_stScriptAI,
-    unsigned char ucActionTableNbEntry)
-{
-    AI_tdstIntelligence *p_stIntelligence = NULL;
-
-    if ((*p_p_stScriptAI)->ulNbComport != 0)
-    {
-        p_stIntelligence = (AI_tdstIntelligence *)(*p_ptr);
-        memset(*p_ptr, 0, sizeof(AI_tdstIntelligence));
-        (*p_ptr) += sizeof(AI_tdstIntelligence);
-
-        p_stIntelligence->p_p_stScriptAI = p_p_stScriptAI;
-
-        p_stIntelligence->ulNoComportInit =
-            (*p_p_stScriptAI)->ulNoComportInitDefault;
-
-        p_stIntelligence->p_stActionTable =
-            fn_p_stSimulateAllocActionTable(p_ptr, ucActionTableNbEntry);
-    }
-
-    return p_stIntelligence;
-}
-
-/* 0x004C6890 */
-void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
-                                                       AI_tdstMind *p_stMindDst)
-{
-    if ((p_stMindSrc != NULL) && (p_stMindDst != NULL))
-    {
-        AI_tdstAIModel      *p_stLoadedAIModel;
-        AI_tdstMind         *p_stLoadedMind = p_stMindDst;
-        AI_tdstScriptAI    **p_p_stScriptAI = NULL;
-        AI_tdstIntelligence *p_stIntelligenceOrReflex = NULL;
-
-        char *ptr = (char *)(p_stMindDst + 1);
-
-        p_stLoadedAIModel = AI_M_p_stGetAIModel(p_stMindSrc);
-        AI_M_SetAIModel(p_stLoadedMind, p_stLoadedAIModel);
-
-        p_p_stScriptAI = &AI_M_p_stGetIntelligenceScriptAIModel(p_stLoadedAIModel);
-        if (*p_p_stScriptAI != NULL)
-        {
-            p_stLoadedMind->p_stIntelligence = (struct AI_tdstIntelligence_ *)
-                fn_p_stSimulateAllocIntelligence(&ptr, p_p_stScriptAI,
-                                                    (*p_p_stScriptAI)->ucActionTableNbEntry);
-            p_stIntelligenceOrReflex = (AI_tdstIntelligence *)p_stMindSrc->p_stIntelligence;
-            if (p_stIntelligenceOrReflex != NULL)
-            {
-                p_stLoadedMind->p_stIntelligence->ulNoComportInit =
-                    p_stIntelligenceOrReflex->ulNoComportInit;
-            }
-        }
-        else
-        {
-            p_stLoadedMind->p_stIntelligence = NULL;
-        }
-
-        p_stIntelligenceOrReflex = (AI_tdstIntelligence *)p_stMindSrc->p_stIntelligence;
-        if (p_stIntelligenceOrReflex != NULL)
-        {
-            p_stLoadedMind->p_stIntelligence->ulNoComportInit =
-                p_stIntelligenceOrReflex->ulNoComportInit;
-        }
-
-        p_p_stScriptAI = &AI_M_p_stGetReflexScriptAIModel(p_stLoadedAIModel);
-        if (*p_p_stScriptAI != NULL)
-        {
-            p_stLoadedMind->p_stReflex = (struct AI_tdstIntelligence_ *)
-                fn_p_stSimulateAllocIntelligence(&ptr, p_p_stScriptAI,
-                                                    (*p_p_stScriptAI)->ucActionTableNbEntry);
-
-            p_stIntelligenceOrReflex = (AI_tdstIntelligence *)p_stMindSrc->p_stReflex;
-            if (p_stIntelligenceOrReflex != NULL)
-            {
-                p_stLoadedMind->p_stReflex->ulNoComportInit =
-                    p_stIntelligenceOrReflex->ulNoComportInit;
-            }
-        }
-        else
-        {
-            p_stLoadedMind->p_stReflex = NULL;
-        }
-
-        p_stLoadedMind->p_stDsgMem = NULL;
-        if (AI_M_p_stGetDsgVar(p_stLoadedMind) != NULL)
-        {
-            if (AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize != 0)
-            {
-                p_stLoadedMind->p_stDsgMem =
-                    fn_p_stSimulateAllocDsgMem(&ptr, &AI_M_p_stGetDsgVar(p_stLoadedMind),
-                                                  AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
-                *(p_stLoadedMind->p_stDsgMem->p_p_stDsgVar) = *(p_stMindSrc->p_stDsgMem->p_p_stDsgVar);
-
-                if (p_stMindSrc->p_stDsgMem->p_cDsgMemBufferInit != NULL)
-                {
-                    p_stLoadedMind->p_stDsgMem->p_cDsgMemBufferInit =
-                        fn_p_cSimulateAllocDsgMemBuffer(&ptr, AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
-
-                    memcpy(p_stLoadedMind->p_stDsgMem->p_cDsgMemBufferInit,
-                           p_stMindSrc->p_stDsgMem->p_cDsgMemBufferInit,
-                           AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
-                }
-            }
-        }
-
-        p_stIntelligenceOrReflex = (AI_tdstIntelligence *)p_stLoadedMind->p_stIntelligence;
-        if (p_stIntelligenceOrReflex)
-        {
-            p_stIntelligenceOrReflex->p_stCurrentComport = (void *)p_stIntelligenceOrReflex->ulNoComportInit;
-            p_stIntelligenceOrReflex->p_stPrevComport = p_stIntelligenceOrReflex->p_stCurrentComport;
-        }
-        p_stIntelligenceOrReflex = (AI_tdstIntelligence *)p_stLoadedMind->p_stReflex;
-        if (p_stIntelligenceOrReflex)
-        {
-            p_stIntelligenceOrReflex->p_stCurrentComport = (void *)p_stIntelligenceOrReflex->ulNoComportInit;
-            p_stIntelligenceOrReflex->p_stPrevComport = p_stIntelligenceOrReflex->p_stCurrentComport;
-        }
-        if (p_stLoadedMind->p_stDsgMem != NULL)
-        {
-
-            if (p_stLoadedMind->p_stDsgMem->p_cDsgMemBufferInit == NULL)
-            {
-
-                memcpy(p_stLoadedMind->p_stDsgMem->p_cDsgMemBuffer,
-                       AI_M_p_stGetDsgVar(p_stLoadedMind)->p_cDsgMemDefaultInit,
-                       AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
-            }
-            else
-            {
-
-                memcpy(p_stLoadedMind->p_stDsgMem->p_cDsgMemBuffer,
-                       p_stLoadedMind->p_stDsgMem->p_cDsgMemBufferInit,
-                       AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
-            }
-        }
-    }
-}
-
-/* 0x004C6290 */
-ACP_tdxBool __cdecl fn_bDoIntelligencePerso(HIE_tdstSuperObject *p_SuperObjPerso)
-{
-    AI_tdstMind *p_stPerso = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
-
-    AI_M_SetDoingIntel(p_stPerso, 1);
-
-    if (AI_M_p_stGetIntelligence(p_stPerso) != NULL)
-        return fn_bIntelligenceEngine(p_SuperObjPerso, AI_M_p_stGetIntelligence(p_stPerso));
-    else
-        return FALSE;
-}
-
-/* 0x004C62C0 */
-ACP_tdxBool __cdecl fn_bDoReflexPerso(HIE_tdstSuperObject *p_SuperObjPerso)
-{
-    AI_tdstMind *p_stPerso = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
-
-    AI_M_SetDoingIntel(p_stPerso, 0);
-
-    if (AI_M_p_stGetReflex(p_stPerso) != NULL)
-        return fn_bIntelligenceEngine(p_SuperObjPerso, AI_M_p_stGetReflex(p_stPerso));
-    else
-        return FALSE;
 }
 
 /* 0x004C6790 */
@@ -310,4 +239,144 @@ tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
     }
 
     return p_stActionTable;
+}
+
+/* 0x004C6840 */
+tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
+    char **p_ptr, tdstScriptAI **p_p_stScriptAI,
+    unsigned char ucActionTableNbEntry)
+{
+    tdstIntelligence *p_stIntelligence = NULL;
+
+    if ((*p_p_stScriptAI)->ulNbComport != 0)
+    {
+        p_stIntelligence = (tdstIntelligence *)(*p_ptr);
+        memset(*p_ptr, 0, sizeof(tdstIntelligence));
+        (*p_ptr) += sizeof(tdstIntelligence);
+
+        p_stIntelligence->p_p_stScriptAI = p_p_stScriptAI;
+
+        p_stIntelligence->ulNoComportInit =
+            (*p_p_stScriptAI)->ulNoComportInitDefault;
+
+        p_stIntelligence->p_stActionTable =
+            fn_p_stSimulateAllocActionTable(p_ptr, ucActionTableNbEntry);
+    }
+
+    return p_stIntelligence;
+}
+
+/* 0x004C6890 */
+void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
+                                                       AI_tdstMind *p_stMindDst)
+{
+    if ((p_stMindSrc != NULL) && (p_stMindDst != NULL))
+    {
+        AI_tdstAIModel      *p_stLoadedAIModel;
+        AI_tdstMind         *p_stLoadedMind = p_stMindDst;
+        tdstScriptAI    **p_p_stScriptAI = NULL;
+        tdstIntelligence *p_stIntelligenceOrReflex = NULL;
+
+        char *ptr = (char *)(p_stMindDst + 1);
+
+        p_stLoadedAIModel = AI_M_p_stGetAIModel(p_stMindSrc);
+        AI_M_SetAIModel(p_stLoadedMind, p_stLoadedAIModel);
+
+        p_p_stScriptAI = &AI_M_p_stGetIntelligenceScriptAIModel(p_stLoadedAIModel);
+        if (*p_p_stScriptAI != NULL)
+        {
+            p_stLoadedMind->p_stIntelligence = (struct tdstIntelligence_ *)
+                fn_p_stSimulateAllocIntelligence(&ptr, p_p_stScriptAI,
+                                                    (*p_p_stScriptAI)->ucActionTableNbEntry);
+            p_stIntelligenceOrReflex = (tdstIntelligence *)p_stMindSrc->p_stIntelligence;
+            if (p_stIntelligenceOrReflex != NULL)
+            {
+                p_stLoadedMind->p_stIntelligence->ulNoComportInit =
+                    p_stIntelligenceOrReflex->ulNoComportInit;
+            }
+        }
+        else
+        {
+            p_stLoadedMind->p_stIntelligence = NULL;
+        }
+
+        p_stIntelligenceOrReflex = (tdstIntelligence *)p_stMindSrc->p_stIntelligence;
+        if (p_stIntelligenceOrReflex != NULL)
+        {
+            p_stLoadedMind->p_stIntelligence->ulNoComportInit =
+                p_stIntelligenceOrReflex->ulNoComportInit;
+        }
+
+        p_p_stScriptAI = &AI_M_p_stGetReflexScriptAIModel(p_stLoadedAIModel);
+        if (*p_p_stScriptAI != NULL)
+        {
+            p_stLoadedMind->p_stReflex = (struct tdstIntelligence_ *)
+                fn_p_stSimulateAllocIntelligence(&ptr, p_p_stScriptAI,
+                                                    (*p_p_stScriptAI)->ucActionTableNbEntry);
+
+            p_stIntelligenceOrReflex = (tdstIntelligence *)p_stMindSrc->p_stReflex;
+            if (p_stIntelligenceOrReflex != NULL)
+            {
+                p_stLoadedMind->p_stReflex->ulNoComportInit =
+                    p_stIntelligenceOrReflex->ulNoComportInit;
+            }
+        }
+        else
+        {
+            p_stLoadedMind->p_stReflex = NULL;
+        }
+
+        p_stLoadedMind->p_stDsgMem = NULL;
+        if (AI_M_p_stGetDsgVar(p_stLoadedMind) != NULL)
+        {
+            if (AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize != 0)
+            {
+                p_stLoadedMind->p_stDsgMem =
+                    fn_p_stSimulateAllocDsgMem(&ptr, &AI_M_p_stGetDsgVar(p_stLoadedMind),
+                                                  AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
+                *(p_stLoadedMind->p_stDsgMem->p_p_stDsgVar) = *(p_stMindSrc->p_stDsgMem->p_p_stDsgVar);
+
+                if (p_stMindSrc->p_stDsgMem->p_cDsgMemBufferInit != NULL)
+                {
+                    p_stLoadedMind->p_stDsgMem->p_cDsgMemBufferInit =
+                        fn_p_cSimulateAllocDsgMemBuffer(&ptr, AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
+
+                    memcpy(p_stLoadedMind->p_stDsgMem->p_cDsgMemBufferInit,
+                           p_stMindSrc->p_stDsgMem->p_cDsgMemBufferInit,
+                           AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
+                }
+            }
+        }
+
+        p_stIntelligenceOrReflex = (tdstIntelligence *)p_stLoadedMind->p_stIntelligence;
+        if (p_stIntelligenceOrReflex)
+        {
+            p_stIntelligenceOrReflex->p_stCurrentComport = (void *)p_stIntelligenceOrReflex->ulNoComportInit;
+            p_stIntelligenceOrReflex->p_stPrevComport = p_stIntelligenceOrReflex->p_stCurrentComport;
+        }
+        p_stIntelligenceOrReflex = (tdstIntelligence *)p_stLoadedMind->p_stReflex;
+        if (p_stIntelligenceOrReflex)
+        {
+            p_stIntelligenceOrReflex->p_stCurrentComport = (void *)p_stIntelligenceOrReflex->ulNoComportInit;
+            p_stIntelligenceOrReflex->p_stPrevComport = p_stIntelligenceOrReflex->p_stCurrentComport;
+        }
+        if (p_stLoadedMind->p_stDsgMem != NULL)
+        {
+
+            if (p_stLoadedMind->p_stDsgMem->p_cDsgMemBufferInit == NULL)
+            {
+
+                memcpy(p_stLoadedMind->p_stDsgMem->p_cDsgMemBuffer,
+                       AI_M_p_stGetDsgVar(p_stLoadedMind)->p_cDsgMemDefaultInit,
+                       AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
+            }
+            else
+            {
+
+                memcpy(p_stLoadedMind->p_stDsgMem->p_cDsgMemBuffer,
+                       p_stLoadedMind->p_stDsgMem->p_cDsgMemBufferInit,
+                       AI_M_p_stGetDsgVar(p_stLoadedMind)->ulSize);
+            }
+        }
+    }
 }

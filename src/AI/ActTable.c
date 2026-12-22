@@ -1,9 +1,17 @@
 #include <string.h>
-#include "AI/AI_types.h"
+
+#include "AI.h"
+#include "AI/Action.h"
 #include "AI/ActTable.h"
 
+void __cdecl fn_vInitActionTableEntry(tdstIntelligence *p_stIntelligence, unsigned char ucNEntry,
+                                      unsigned char ucNumRule, tdstNodeInterpret *p_stNode, unsigned char bfUsed);
+
+unsigned char g_ucUseDefaultActionReturn;
+unsigned char g_ucNewActionReturn;
+
 /* 0x004ECB10 */
-unsigned char __cdecl fn_ucIsRuleInActionTable(AI_tdstIntelligence *p_stIntelligence,
+unsigned char __cdecl fn_ucIsRuleInActionTable(tdstIntelligence *p_stIntelligence,
                                                unsigned char ucNumRule)
 {
     unsigned char ucNbEntries = M_ActionTableNbEntries(p_stIntelligence);
@@ -26,7 +34,7 @@ unsigned char __cdecl fn_ucIsRuleInActionTable(AI_tdstIntelligence *p_stIntellig
 }
 
 /* 0x004ECB50 */
-unsigned char __cdecl fn_ucIsRuleAndNodeInActionTable(AI_tdstIntelligence *p_stIntelligence,
+unsigned char __cdecl fn_ucIsRuleAndNodeInActionTable(tdstIntelligence *p_stIntelligence,
                                                       unsigned char ucNumRule,
                                                       tdstNodeInterpret *p_stNode)
 {
@@ -53,7 +61,7 @@ unsigned char __cdecl fn_ucIsRuleAndNodeInActionTable(AI_tdstIntelligence *p_stI
 }
 
 /* 0x004ECBA0 */
-unsigned char __cdecl fn_ucFindPlaceInActionTable(AI_tdstIntelligence *p_stIntelligence)
+unsigned char __cdecl fn_ucFindPlaceInActionTable(tdstIntelligence *p_stIntelligence)
 {
     unsigned char ucCurrentEntry;
     unsigned char ucNbEntries = M_ActionTableNbEntries(p_stIntelligence);
@@ -72,7 +80,7 @@ unsigned char __cdecl fn_ucFindPlaceInActionTable(AI_tdstIntelligence *p_stIntel
 }
 
 /* 0x004ECBD0 */
-void __cdecl fn_vUseCurrentActionTableEntry(AI_tdstIntelligence *p_stIntelligence, unsigned char ucNRule,
+void __cdecl fn_vUseCurrentActionTableEntry(tdstIntelligence *p_stIntelligence, unsigned char ucNRule,
                                             tdstNodeInterpret *p_stNode)
 {
     unsigned char ucCurrentEntry = M_ActionTableCurrentEntry(p_stIntelligence);
@@ -84,7 +92,7 @@ void __cdecl fn_vUseCurrentActionTableEntry(AI_tdstIntelligence *p_stIntelligenc
 }
 
 /* 0x004ECC20 */
-void __cdecl fn_vInitActionTableEntry(AI_tdstIntelligence *p_stIntelligence, unsigned char ucNEntry,
+void __cdecl fn_vInitActionTableEntry(tdstIntelligence *p_stIntelligence, unsigned char ucNEntry,
                                       unsigned char ucNumRule, tdstNodeInterpret *p_stNode,
                                       unsigned char bfUsed)
 {
@@ -97,7 +105,7 @@ void __cdecl fn_vInitActionTableEntry(AI_tdstIntelligence *p_stIntelligence, uns
 }
 
 /* 0x004ECC90 */
-void __cdecl fn_vUnuseCurrentActionTableEntry(AI_tdstIntelligence *p_stIntelligence)
+void __cdecl fn_vUnuseCurrentActionTableEntry(tdstIntelligence *p_stIntelligence)
 {
     unsigned char ucCurrentEntry = M_ActionTableCurrentEntry(p_stIntelligence);
     if (M_ActionTableUseFlag(p_stIntelligence, ucCurrentEntry))
@@ -108,7 +116,7 @@ void __cdecl fn_vUnuseCurrentActionTableEntry(AI_tdstIntelligence *p_stIntellige
 }
 
 /* 0x004ECCE0 */
-void __cdecl fn_vUnuseAllRulesWhichHaveGreaterNumRule(AI_tdstIntelligence *p_stIntelligence,
+void __cdecl fn_vUnuseAllRulesWhichHaveGreaterNumRule(tdstIntelligence *p_stIntelligence,
                                                       unsigned char ucNumRule)
 {
     unsigned char ucNbEntries = M_ActionTableNbEntries(p_stIntelligence);
@@ -133,7 +141,7 @@ void __cdecl fn_vUnuseAllRulesWhichHaveGreaterNumRule(AI_tdstIntelligence *p_stI
 }
 
 /* 0x004ECD50 */
-void __cdecl fn_vUnuseAllRulesFromSchedule(AI_tdstIntelligence *p_stIntelligence)
+void __cdecl fn_vUnuseAllRulesFromSchedule(tdstIntelligence *p_stIntelligence)
 {
     unsigned char ucNbEntries;
 
@@ -161,7 +169,7 @@ void __cdecl fn_vUnuseAllRulesFromSchedule(AI_tdstIntelligence *p_stIntelligence
 }
 
 /* 0x004ECDB0 */
-void fn_vInitActionTable(AI_tdstIntelligence *p_stIntelligence)
+void fn_vInitActionTable(tdstIntelligence *p_stIntelligence)
 {
     unsigned char ucNEntry;
     unsigned char ucNbEntries;
@@ -176,10 +184,10 @@ void fn_vInitActionTable(AI_tdstIntelligence *p_stIntelligence)
 }
 
 /* 0x004ECE00 */
-tdstNodeInterpret *__cdecl fn_p_stGetTableAction(AI_tdstIntelligence *p_stIntelligence,
+tdstNodeInterpret *__cdecl fn_p_stGetTableAction(tdstIntelligence *p_stIntelligence,
                                                     unsigned char ucNEntry)
 {
     g_ucUseDefaultActionReturn = M_ActionTableUseActionReturn(p_stIntelligence, ucNEntry);
     g_ucNewActionReturn        = M_ActionTableNewActionReturn(p_stIntelligence, ucNEntry);
-    return (tdstNodeInterpret *)M_ActionTableNumNode(p_stIntelligence, ucNEntry);
+    return M_ActionTableNumNode(p_stIntelligence, ucNEntry);
 }

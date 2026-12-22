@@ -1,28 +1,48 @@
-#include "GAM/GAM_types.h"
+#include "GAM.h"
+#include "MMG/Specif/PC_DscFile.h"
 #include "GAM/InitEnum.h"
 #include "GAM/Family.h"
-#include "GAM/GAM_globals.h"
+#include "GAM/Micros.h"
 #include "GAM/PlayAnim.h"
 #include "SND/SND.h"
 #include "ERM/CpaError.h"
-#include "MMG/MMG_alloc.h"
-#include "GLI/GLI_globals.h"
+#include "GLI/matstack.h"
 #include "SAI/SAI.h"
 #include <string.h>
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 #include "GAM/Actions/StdGame.h"
+
 #include "GAM/Always.h"
 #include "GAM/ZeMem.h"
 #include "GAM/Actions/SectInfo.h"
+
+#include "GAM/ToolCam.h"
+
+#define HIE_C_ulMaskSuperObjOrNoAction  0x101
+
+#include "SPO/HieExt.h"
+#include "MEC.h"
+
+#include "SPO/HieMtStk.h"
+#include "HIE/HieSpObj.h"
+
+#include "SCT/Sector.h"
+
+#pragma intrinsic(memcpy)
+
 #include "SCT/SectExt.h"
+
+ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
+
+#include "GAM/Actions/3dData.h"
 
 /* 0x00438430 */
 void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)
 {
     PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
-    SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), GAM_g_lSoundObjectTypeAnim);
+    SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
 
     if (!fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame) && M_ObjectIsActivable(p_stObject))
     {
@@ -30,6 +50,30 @@ void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)
         fn_vStandardGameSetIsDesactivateAtAll(p_stObject->h_StandardGame, 0);
         M_UnactivateObject(p_stObject);
     }
+}
+
+/* 0x004384A0 */
+void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject)
+{
+    PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
+
+    if (!fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame))
+    {
+
+        fn_vStandardGameSetIsDesactivateAtAll(p_stObject->h_StandardGame, 1);
+
+        if (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_NeverBackWhenTaken)
+            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 0);
+        else
+            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 1);
+
+        if (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_Always)
+            fn_vInitOneObject(p_stObject,OTI_Always);
+        else
+            M_UnactivateObject(p_stObject);
+    }
+
+    SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
 }
 
 /* 0x00438520 */
@@ -63,23 +107,6 @@ void fn_vInitAllObjectsWorld(int eObjIniType)
 {
     fn_vInitAllObjectTree(eObjIniType, gp_stDynamicWorld);
     fn_vInitAllObjectTree(eObjIniType, gp_stInactiveDynamicWorld);
-}
-
-/* 0x004386C0 */
-void __cdecl fn_vForceReinitAllObjects(void)
-{
-    HIE_fn_vInitMatrixStack();
-    fn_vInitAllObjectsWorld(OTI_ReinitTheMap);
-    fn_vInitAlwaysModel(OTI_ReinitTheMap);
-    CAM_fn_vReInitCameras();
-}
-
-/* 0x00438840 */
-void __cdecl fn_vInitAllObjectsWhenPlayerDead(void)
-{
-    HIE_fn_vInitMatrixStack();
-    fn_vInitAllObjectsWorld(OTI_PlayerDead);
-    fn_vInitAlwaysModel(OTI_PlayerDead);
 }
 
 /* 0x00438640 */
@@ -127,27 +154,24 @@ void __cdecl fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject *hCharact
 		fn_vReInitActorsWhenSectorBecomesActive(hCurrentSector);
 	}
 }
-
-/* 0x004384A0 */
-void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject)
+/* 0x004386C0 */
+void __cdecl fn_vForceReinitAllObjects(void)
 {
-    PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
-
-    if (!fn_bf1StandardGameGetIsDesactivateAtAll(p_stObject->h_StandardGame))
-    {
-
-        fn_vStandardGameSetIsDesactivateAtAll(p_stObject->h_StandardGame, 1);
-
-        if (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_NeverBackWhenTaken)
-            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 0);
-        else
-            fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 1);
-
-        if (fn_eStandardGameGetInitFlagWhenDeadOrTaken(p_stObject->h_StandardGame) == OI_Always)
-            fn_vInitOneObject(p_stObject,OTI_Always);
-        else
-            M_UnactivateObject(p_stObject);
-    }
-
-    SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), GAM_g_lSoundObjectTypeAnim);
+    HIE_fn_vInitMatrixStack();
+    fn_vInitAllObjectsWorld(OTI_ReinitTheMap);
+    fn_vInitAlwaysModel(OTI_ReinitTheMap);
+    CAM_fn_vReInitCameras();
 }
+
+/* 0x00438840 */
+void __cdecl fn_vInitAllObjectsWhenPlayerDead(void)
+{
+    HIE_fn_vInitMatrixStack();
+    fn_vInitAllObjectsWorld(OTI_PlayerDead);
+    fn_vInitAlwaysModel(OTI_PlayerDead);
+}
+
+#include "TEX.H"
+#include "MMG/CpaMmg.h"
+#include "GEO/GeoMem.h"
+#include "AI/AI_Proto.h"

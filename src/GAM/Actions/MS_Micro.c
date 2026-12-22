@@ -1,19 +1,58 @@
 #define D_Micro_StructureDefine
+#define D_Micro_VariableDefine
+
+#include "GAM/STRUCTUR/MemGame.h"
 #include <string.h>
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 #include "SND/SND.h"
-#include "GAM/GAM_globals.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
-#include "DNM/DNM_types.h"
-#include "DNM/DNM.h"
+#include "MEC.h"
 #include "MEC/DNMRepor.h"
 #include "SND/sndreal.h"
+
 #include "GAM/Actions/MS_Micro.h"
 #include "GAM/InitEnum.h"
-#include "GAM/ErrGame.h"
+
+#include "SND/sound3D.h"
+
 #include "ERM/CpaError.h"
+#include "GAM/ErrGame.h"
+#include "GAM/Macros.h"
+
+#include "GAM/ZeMem.h"
+
+void __cdecl fn_vAddMicro(struct tdstEngineObject_ *hEngObj);
+
+/* 0x0043F630 */
+void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
+{
+	MTH3D_tdstVector stI, stJ, stK;
+
+	if (p_stObject==NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+	if (p_stObject->h_Micro!=NULL)
+		M_GameFatalError(E_uwGameMiniStructAllocAlreadyAlloc);
+
+	p_stObject->h_Micro = fn_h_MicroRealAlloc();
+
+	MTH3D_M_vSetVectorElements(&stJ, MTH_C_MinusONE, MTH_C_ZERO, MTH_C_ZERO);
+	MTH3D_M_vSetBaseKVector(&stK);
+	if (p_stObject -> h_Cineinfo != NULL)
+	{
+
+		MTH3D_M_vSetVectorElements(&stI, MTH_C_ZERO, MTH_C_MinusONE, MTH_C_ZERO);
+	}
+	else
+	{
+
+		MTH3D_M_vSetVectorElements(&stI, MTH_C_ZERO, MTH_C_ONE, MTH_C_ZERO);
+	}
+	POS_fn_vSetRotationMatrix(((MS_tdxHandleToMicro)p_stObject->h_Micro)->hMicroMatrix, &stI, &stJ, &stK);
+
+}
 
 /* 0x0043F820 */
 void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
@@ -38,6 +77,13 @@ void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeIn
    }
 }
 
+/* 0x0043F890 */
+void fn_vMicroCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc)
+{
+
+   memcpy(_p_stObjectDest->h_Micro,_p_stObjectSrc->h_Micro,fn_ulMicroSizeOf());
+}
+
 /* 0x0043F910 */
 struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex)
 {
@@ -50,6 +96,18 @@ struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex)
          return( ((tdstIndexMicros*)hMicro)->hMicroObj );
    }
    return NULL;
+}
+
+void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
+{
+    struct tdstIndexMicros_* hMicro;
+
+    hMicro = (struct tdstIndexMicros_*)HMU_fn_p_vMalloc(sizeof(struct tdstIndexMicros_), 0);
+    hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = NULL; hMicro->hFatherDyn = NULL;
+    hMicro->lIndex = SND_fn_lCreateMicroSound();
+    hMicro->hMicroObj = hEngObj;
+    if (hMicro->hNextBrotherDyn != NULL) { hMicro->hNextBrotherDyn->hPrevBrotherDyn = hMicro->hPrevBrotherDyn; } if (hMicro->hPrevBrotherDyn != NULL) { hMicro->hPrevBrotherDyn->hNextBrotherDyn = hMicro->hNextBrotherDyn; } if (hMicro->hFatherDyn != NULL) { hMicro->hFatherDyn->lNumberOfElementsDyn--; if (hMicro->hFatherDyn->hFirstElementDyn == hMicro) { hMicro->hFatherDyn->hFirstElementDyn = hMicro->hNextBrotherDyn; } { struct tdstIndexMicros_** ppLast = &hMicro->hFatherDyn->hLastElementDyn; if (hMicro->hFatherDyn->hLastElementDyn == hMicro) { *ppLast = hMicro->hPrevBrotherDyn; } } } hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = NULL; hMicro->hFatherDyn = NULL; hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = g_stIndexMicrosList.hMicrosList.hLastElementDyn; hMicro->hFatherDyn = &g_stIndexMicrosList.hMicrosList; if (g_stIndexMicrosList.hMicrosList.hFirstElementDyn == NULL) { g_stIndexMicrosList.hMicrosList.hFirstElementDyn = hMicro; } else { g_stIndexMicrosList.hMicrosList.hLastElementDyn->hNextBrotherDyn = hMicro; } g_stIndexMicrosList.hMicrosList.hLastElementDyn = hMicro; g_stIndexMicrosList.hMicrosList.lNumberOfElementsDyn++;
+    hEngObj->h_Micro->bIsActive = 1;
 }
 
 /* 0x0043FA70 */
@@ -65,16 +123,4 @@ void fn_vRemoveAllMicros()
 
    }
    LST2_M_DynamicInitAnchor( &g_stIndexMicrosList.hMicrosList );
-}
-
-void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
-{
-    struct tdstIndexMicros_* hMicro;
-
-    hMicro = (struct tdstIndexMicros_*)HMU_fn_p_vMalloc(sizeof(struct tdstIndexMicros_), 0);
-    hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = NULL; hMicro->hFatherDyn = NULL;
-    hMicro->lIndex = SND_fn_lCreateMicroSound();
-    hMicro->hMicroObj = hEngObj;
-    if (hMicro->hNextBrotherDyn != NULL) { hMicro->hNextBrotherDyn->hPrevBrotherDyn = hMicro->hPrevBrotherDyn; } if (hMicro->hPrevBrotherDyn != NULL) { hMicro->hPrevBrotherDyn->hNextBrotherDyn = hMicro->hNextBrotherDyn; } if (hMicro->hFatherDyn != NULL) { hMicro->hFatherDyn->lNumberOfElementsDyn--; if (hMicro->hFatherDyn->hFirstElementDyn == hMicro) { hMicro->hFatherDyn->hFirstElementDyn = hMicro->hNextBrotherDyn; } { struct tdstIndexMicros_** ppLast = &hMicro->hFatherDyn->hLastElementDyn; if (hMicro->hFatherDyn->hLastElementDyn == hMicro) { *ppLast = hMicro->hPrevBrotherDyn; } } } hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = NULL; hMicro->hFatherDyn = NULL; hMicro->hNextBrotherDyn = NULL; hMicro->hPrevBrotherDyn = g_stIndexMicrosList.hMicrosList.hLastElementDyn; hMicro->hFatherDyn = &g_stIndexMicrosList.hMicrosList; if (g_stIndexMicrosList.hMicrosList.hFirstElementDyn == NULL) { g_stIndexMicrosList.hMicrosList.hFirstElementDyn = hMicro; } else { g_stIndexMicrosList.hMicrosList.hLastElementDyn->hNextBrotherDyn = hMicro; } g_stIndexMicrosList.hMicrosList.hLastElementDyn = hMicro; g_stIndexMicrosList.hMicrosList.lNumberOfElementsDyn++;
-    hEngObj->h_Micro->bIsActive = 1;
 }

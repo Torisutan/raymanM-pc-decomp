@@ -166,11 +166,11 @@ def compile_c(src, outdir, extra=(), include=()):
 def obj_functions(obj):
     """{c_name: (code_bytes, reloc_offsets, [(off, target_sym)])} for every defined function."""
     out = {}
-    data, sections, symbols = objfn._read_coff(obj)
-    for s in symbols:
+    coff = objfn._read_coff(obj)
+    for s in coff[2]:
         if s["sclass"] == 2 and s["secnum"] > 0 and s["typ"] == 0x20:
             try:
-                raw, relocs, _sec = objfn.extract(obj, s["name"])
+                raw, relocs, _sec = objfn.extract(obj, s["name"], coff)
             except (ValueError, StopIteration):
                 continue
             name = s["name"].lstrip("_@").split("@", 1)[0]
@@ -228,6 +228,10 @@ _DEF = re.compile(r"^[A-Za-z_][\w \t\*\(\),]*?\b(\w+)\s*\([^;]*\)\s*$")
 
 _DEF_BRACE = re.compile(r"^(?!typedef|struct|union|enum|extern)[A-Za-z_][\w \t\*]*?\b(\w+)\s*\([^;{}]*\)\s*\{\s*(?:/\*.*)?$")
 
+_HEAD = r"^(?!typedef|struct\s+\w+\s*\{|union|enum|extern|return|else)[A-Za-z_][\w \t\*]*?\b(\w+)\s*"
+_DEF_LINE = re.compile(_HEAD + r"\([^;{}]*\)\s*\{.*\}\s*(?:/\*.*\*/)?\s*$")
+_DEF_OPEN = re.compile(_HEAD + r"\([^;{}()]*,\s*(?:/\*.*\*/)?\s*$")
+
 
 def c_functions(path):
     """Yield (name, start_line, end_line) for top-level function definitions (column-0 braces)."""
@@ -240,7 +244,15 @@ def c_functions(path):
         if lines[i].startswith("{"):
             # walk back over the (possibly multi-line, possibly K&R) declarator
             j, head = i - 1, ""
-            while j >= 0 and j > i - 12 and lines[j].strip() and not lines[j].rstrip().endswith((";", "}")) \
+            if j >= 0 and re.match(r"#\s*endif", lines[j]):  # `#ifdef X / sig A / #else / sig B / #endif / {`
+                k = j - 1
+                while k > i - 12 and k > 0 and not re.match(r"#\s*if", lines[k]):
+                    k -= 1
+                sig = [ln for ln in lines[k + 1:j] if re.match(r"[A-Za-z_][\w \t\*]*\w\s*\(", ln)]
+                if re.match(r"#\s*if", lines[k]) and sig:
+                    j, head = k - 1, sig[-1]
+            plain = not head
+            while plain and j >= 0 and j > i - 12 and lines[j].strip() and not lines[j].rstrip().endswith((";", "}")) \
                     and not lines[j].startswith("#") and not lines[j].strip().startswith(("/*", "*", "//")):
                 head = lines[j].strip() + " " + head
                 j -= 1
@@ -260,6 +272,17 @@ def c_functions(path):
             if name not in ("if", "while", "for", "switch", "return", "sizeof") and k < n:
                 yield name, i + 1, k + 1
             i = k + 1
+        elif _DEF_LINE.match(lines[i]):  # a whole definition on one line
+            yield _DEF_LINE.match(lines[i]).group(1), i + 1, i + 1
+            i += 1
+        elif _DEF_OPEN.match(lines[i]):  # `type name (arg,` ... `arg) {`: the brace ends a continuation line
+            j = next((j for j in range(i + 1, min(i + 9, n)) if re.search(r"[;{}]", lines[j])), None)
+            k = n
+            if j and re.search(r"\)\s*\{\s*$", lines[j]):
+                k = next((k for k in range(j + 1, n) if lines[k].startswith("}")), n)
+            if k < n:
+                yield _DEF_OPEN.match(lines[i]).group(1), i + 1, k + 1
+            i = k + 1 if k < n else i + 1
         else:
             i += 1
 

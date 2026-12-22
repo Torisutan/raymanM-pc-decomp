@@ -1,56 +1,122 @@
-#include "GAM/GAM_pc.h"
+#include "acp_base.h"
+#include "GAM/Specif/PC_WinMain.h"
 #include <pbt.h>
-#include "GAM/GAM_globals.h"
-#include "GAM/GAM_types.h"
-#include "GLI/misc_trivial.h"
+#include "GAM/Specif/PC_Globals.h"
+#include "GAM.h"
+#include "GAM/Specif/PC_GameITF.h"
+#include "GAM/Initeng.h"
+#include "GLI.h"
 #include "GLI/Camera.h"
-#include "POS/POS_types.h"
+#include "POS.h"
 #include "MTH/MTH3D.h"
 #include "ERM/CpaError.h"
 #include "SND/SND.h"
-#include "MMG/MMG_globals.h"
+
+#include "SND/sndmem.h"
+
+#  define GAM_PC_SZ_WNDCLASS  "Rayman2"
+#  define GAM_PC_SZ_WNDTITLE  "Rayman II"
+
+#include "MMG/ErrMmg.h"
+#include "MMG/Specif/PC_Init.h"
+
 #include "GLI/Init_Gli.h"
+
 #include "GLI/GLD.h"
-#include "GLI/Init_Gli_helpers.h"
+
+#include "GLI/Specif/PC_DisplayMode.h"
+#include "r2common.h"
+
+#ifndef USE_SDL
 #include <mmsystem.h>
+#pragma comment(lib, "winmm.lib")
+#endif
+
+#ifdef WIN32
 #include <io.h>
+#endif
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "GLI/ui_state.h"
-#include "SND/sound3D.h"
-#include "GAM/GameEng.h"
-#include "IPT/IPT_Main.h"
-#include "GLD/Specif/DevVpt.h"
-#include "GLD/GLD_Pub.h"
-#include "MMG/CpaMmg.h"
 
-static unsigned long GAM_PC_g_ulDisplayWidth, GAM_PC_g_ulDisplayHeight;
+HINSTANCE GAM_PC_g_hInstance = (HINSTANCE)-1;
 
-/* 0x00401390 */
-void __cdecl GAM_PC_fn_vSetDisplaySize(unsigned long ulWidth,
-                                        unsigned long ulHeight)
-{
-    GAM_PC_g_ulDisplayWidth  = ulWidth;
-    GAM_PC_g_ulDisplayHeight = ulHeight;
-}
+HANDLE GAM_PC_g_hSemDraw, GAM_PC_g_hEventMsgBox, GAM_PC_g_hEventExeFrame,
+       GAM_PC_g_hEventExit, GAM_PC_g_hEventIsDead, GAM_PC_g_hEventIsPaused;
 
-/* 0x00401600 */
-int GAM_PC_fn_bInitDisplayAndSync(void)
-{
-    if (GAM_PC_fn_vProbeDisplayBpp() == 0)
-    {
-        return 0;
-    }
-    GAM_PC_fn_vCreateSyncObjects();
-    return 1;
-}
+#define GAM_PC_SZ_PAUSE_TITLE    "Rayman2 - pause"
+
+HANDLE g_hWnd_storage = (HANDLE)-1;
+
+HANDLE GAM_PC_g_hEngineThread = INVALID_HANDLE_VALUE;
+
+HANDLE GAM_PC_g_hEngineEventExeFrame, GAM_PC_g_hEngineEventExit,
+       GAM_PC_g_hEngineEventIsDead, GAM_PC_g_hEngineEventIsPaused;
+
+unsigned long g_ulDeviceWidth,g_ulDeviceHeight;
+
+unsigned long GAM_g_ulQuitFlag = 0;
+
+unsigned long GAM_PC_g_ulMainThreadId = 0;
+
+static int GAM_PC_g_bDesktopNot16Bpp = 0;
+
+static unsigned long GAM_PC_g_ulPauseFlag = 1;
+static unsigned long GAM_PC_g_ulPausePending = 1;
+
+static unsigned long GAM_PC_g_ulPauseFlagMirror = 0;
+static unsigned long GAM_PC_g_ulDebounce2s = 0;
+static unsigned long GAM_PC_g_ulDebounce30s = 0;
+
+static unsigned long GAM_PC_g_ulHwndGoneFlag = 0;
+
+static unsigned long GAM_PC_g_ulNoPauseThisTime = 0;
 
 static unsigned long GAM_PC_g_ulPendingCompan = 1;
 
-static void *GAM_PC_g_a4_pfnEngineCallback[4];
+unsigned long GAM_PC_g_bDisplayFullScreen;
 
-static unsigned long GAM_PC_g_ulDebounce30s;
+GLI_tdstSpecificAttributesFor3D g_Attributes3D;
+GLD_tdhViewport                 g_hViewport;
+GLD_tdhDevice                   g_hDeviceHandle;
+
+#include "GLI/Specif/PC_Globals.h"
+#include "VIG/Specif/PC_Vignette.h"
+
+#include "SND/sound3D.h"
+
+#include "GAM/GameEng.h"
+
+void *GAM_PC_g_a4_pfnEngineCallback[4];
+
+#include "IPT/IPT_Main.h"
+#include "IPT/Specif/PC_Main.h"
+
+#include "GLD/Specif/DevVpt.h"
+
+#include "GLD/GLD_Pub.h"
+
+#include "MMG/CpaMmg.h"
+
+static unsigned char GAM_PC_gs_ucErmChannelIdB = 0xFF;
+
+char GAM_g_aszCmdLine[260];
+
+/* 0x004010B0 */
+void GAM_PC_fn_vClearAndFlipDevice(void)
+{
+
+    GLD_bClearDevice(g_hDeviceHandle);
+    GLD_bFlipDeviceWithSynchro(g_hDeviceHandle, C_NoSynchro);
+}
+
+/* 0x004010F0 */
+void GAM_PC_fn_vEngineThreadExit(void)
+{
+    GAM_PC_fn_vPostWindowCmd(0x20);
+    SetEvent(GAM_PC_g_hEngineEventIsDead);
+    Sleep(INFINITE);
+}
 
 /* 0x00401110 */
 void GAM_PC_fn_vChooseTheGoodInit(void)
@@ -67,6 +133,169 @@ void GAM_PC_fn_vChooseTheGoodInit(void)
     fn_vChooseTheGoodInit();
 
     GAM_PC_g_ulPendingCompan = 0;
+}
+
+/* 0x00401160 */
+int GAM_PC_fn_bExitEventOrEndOfGame(void)
+{
+
+    if (WaitForSingleObject(GAM_PC_g_hEngineEventExit, 0) == WAIT_OBJECT_0)
+    {
+        return 1;
+    }
+    return GAM_fn_bIsStoppingProgram() & 0xFF;
+}
+
+/* 0x00401190 */
+int GAM_PC_fn_bExitEventOrEndOfOneStep(void)
+{
+
+    if (WaitForSingleObject(GAM_PC_g_hEngineEventExit, 0) == WAIT_OBJECT_0)
+    {
+
+        fn_vChangeEngineMode(EM_ModeStoppingProgram);
+        return 1;
+    }
+    return fn_bEndOfOneStep() & 0xFF;
+}
+
+#include "GAM/engine.h"
+
+void *fn_hGetDrawSemaphore(void);
+
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
+
+GLD_tdhViewport fn_hGetGLDViewport(unsigned long _ulValue);
+
+/* 0x00401290 */
+void GAM_PC_fn_vOpenEngineEvents(void)
+{
+    GAM_PC_g_hEngineEventExeFrame = OpenEventA(EVENT_ALL_ACCESS, TRUE, "EXEFRAMEEVT");
+    GAM_PC_g_hEngineEventExit     = OpenEventA(EVENT_ALL_ACCESS, TRUE, "EXITEVT");
+    GAM_PC_g_hEngineEventIsDead   = OpenEventA(EVENT_ALL_ACCESS, TRUE, "ISDEADEVT");
+    GAM_PC_g_hEngineEventIsPaused = OpenEventA(EVENT_ALL_ACCESS, TRUE, "ISPAUSEDEVT");
+    GAM_g_ulQuitFlag = 1;
+
+}
+
+/* 0x00401300 */
+int __cdecl GAM_PC_fn_bAreBothEventsIdle(void)
+{
+    HANDLE h[2];
+    h[0] = GAM_PC_g_hEngineEventExeFrame;
+    h[1] = GAM_PC_g_hEngineEventExit;
+    return WaitForMultipleObjects(2, h, FALSE, 0) == WAIT_TIMEOUT;
+}
+
+/* 0x00401340 */
+void __cdecl GAM_PC_fn_vWaitForEitherEngineEvent(void)
+{
+
+    HANDLE h[2];
+    h[0] = GAM_PC_g_hEngineEventExeFrame;
+    h[1] = GAM_PC_g_hEngineEventExit;
+    WaitForMultipleObjects(2, h, FALSE, INFINITE);
+}
+
+/* 0x00401390 */
+void __cdecl MAIN_fn_vSetDeviceWidth(unsigned long ulWidth,
+                                        unsigned long ulHeight)
+{
+    g_ulDeviceWidth  = ulWidth;
+    g_ulDeviceHeight = ulHeight;
+}
+
+/* 0x004014E0 */
+void fn_vInitSoundStruct(unsigned long *p_aContext)
+{
+    p_aContext[0] = (unsigned long)(GAM_PC_g_hInstance);
+    p_aContext[1] = (unsigned long)(*g_hWnd);
+    p_aContext[2] = 0;
+}
+
+/* 0x00401530 */
+void GAM_PC_fn_vCreateSyncObjects(void)
+{
+    GAM_PC_g_hSemDraw       = CreateSemaphoreA(NULL, 1, 1, "DRAWSEM");
+    GAM_PC_g_hEventMsgBox   = CreateEventA(NULL, TRUE, FALSE, "MSGBOX");
+    GAM_PC_g_hEventExeFrame = CreateEventA(NULL, TRUE, TRUE,  "EXEFRAMEEVT");
+    GAM_PC_g_hEventExit     = CreateEventA(NULL, TRUE, FALSE, "EXITEVT");
+    GAM_PC_g_hEventIsDead   = CreateEventA(NULL, TRUE, FALSE, "ISDEADEVT");
+    GAM_PC_g_hEventIsPaused = CreateEventA(NULL, TRUE, FALSE, "ISPAUSEDEVT");
+}
+
+/* 0x004015B0 */
+unsigned long GAM_PC_fn_vProbeDisplayBpp(void)
+{
+    HDC hdc = GetDC(NULL);
+    int iPlanes = GetDeviceCaps(hdc, PLANES);
+    int iBits = iPlanes * GetDeviceCaps(hdc, BITSPIXEL);
+    ReleaseDC(NULL, hdc);
+    GAM_PC_g_bDesktopNot16Bpp = (iBits != 16);
+    return 1;
+}
+
+/* 0x00401600 */
+int GAM_PC_fn_bInitDisplayAndSync(void)
+{
+    if (GAM_PC_fn_vProbeDisplayBpp() == 0)
+    {
+        return 0;
+    }
+    GAM_PC_fn_vCreateSyncObjects();
+    return 1;
+}
+
+/* 0x00401620 */
+void GAM_PC_fn_vCreateEngineThread(void)
+{
+    DWORD  ulThreadId;
+    HANDLE hThread;
+
+    hThread = CreateThread(NULL,
+                           0,
+                           GAM_PC_fn_ulEngineThreadProc,
+                           NULL,
+                           0,
+                           &ulThreadId);
+    GAM_PC_g_hEngineThread = hThread;
+    SetThreadPriority(hThread, 0x80);
+}
+
+/* 0x004016A0 */
+void GAM_PC_fn_vKillEngineThreadAfterExit(void)
+{
+    WaitForSingleObject(GAM_PC_g_hEventIsDead, INFINITE);
+    TerminateThread(GAM_PC_g_hEngineThread, 0);
+}
+
+/* 0x004016C0 */
+void GAM_PC_fn_vResumeEngineThread(void)
+{
+    GAM_PC_fn_vEngineEventControl(2);
+    ResumeThread       (GAM_PC_g_hEngineThread);
+    WaitForSingleObject(GAM_PC_g_hEventIsPaused, 200);
+}
+
+/* 0x004016F0 */
+void GAM_PC_fn_vEngineEventControl(unsigned short uwCmd)
+{
+    switch (uwCmd)
+    {
+        case 1:
+            ResetEvent(GAM_PC_g_hEventExeFrame);
+            SetEvent  (GAM_PC_g_hEventExit);
+            break;
+        case 2:
+            ResetEvent(GAM_PC_g_hEventExeFrame);
+            break;
+        case 3:
+            SetEvent  (GAM_PC_g_hEventExeFrame);
+            break;
+        case 4:
+            PulseEvent(GAM_PC_g_hEventExeFrame);
+            break;
+    }
 }
 
 /* 0x00401760 */
@@ -88,4 +317,75 @@ void GAM_PC_fn_vPostWindowCmd(unsigned short uwCmd)
             PostMessageA((HWND)(*g_hWnd), WM_USER, 0x25, 0);
             break;
     }
+}
+
+unsigned long __cdecl GLI_fn_lIsFullScreenMode(void);
+
+unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
+
+unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
+
+long          __cdecl GLI_fn_lChooseDisplayMode(void);
+
+/* 0x00401CA0 */
+unsigned long GAM_PC_fn_ulStopEngineAndReleaseDisplay(void)
+{
+
+    fn_vChangeEngineMode(2);
+
+    GLD_bReleaseViewportAndDevice(g_hDeviceHandle,
+                                  g_hViewport);
+    fn_vDesinitEngineWhenLeaveApplication();
+    return 0;
+}
+
+/* 0x00401DB0 */
+int GAM_PC_fn_vHandleWmPowerBroadcast(WPARAM wParam, LPARAM lParam,
+                                      LRESULT *p_lResult)
+{
+    (void)wParam;
+
+    switch (lParam)
+    {
+        case 0:
+        case 1:
+            *p_lResult = 1;
+            return 1;
+
+        case 2:
+        case 3:
+        case 9:
+        case 10:
+        case PBT_APMOEMEVENT:
+            break;
+
+        case 4:
+        case 5:
+            if (GAM_PC_g_ulPausePending != 0 &&
+                GAM_PC_g_hEngineThread != INVALID_HANDLE_VALUE)
+            {
+                WaitForSingleObject(GAM_PC_g_hSemDraw, INFINITE);
+                SND_fn_vPauseSound();
+                SuspendThread(GAM_PC_g_hEngineThread);
+                ReleaseSemaphore(GAM_PC_g_hSemDraw, 1, NULL);
+            }
+            *p_lResult = 1;
+            return 1;
+
+        case 6:
+        case 7:
+        case 8:
+            if (GAM_PC_g_ulPausePending != 0 &&
+                GAM_PC_g_hEngineThread != INVALID_HANDLE_VALUE)
+            {
+                ResumeThread(GAM_PC_g_hEngineThread);
+                SND_fn_vResumeSound();
+            }
+            *p_lResult = 1;
+            return 1;
+
+        default:
+            *p_lResult = 0x424D5144;
+    }
+    return 1;
 }

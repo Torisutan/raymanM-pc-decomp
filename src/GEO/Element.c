@@ -1,54 +1,17 @@
-#include "GEO/GEO_types.h"
+#include "GEO.h"
 #include "GEO/Element.h"
-#include "GMT/GMT_types.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "HDL/GmtHandl.h"
+#include "MEC/hMecMatC.h"
+#include "GMT/GmtProto.h"
+#include "GMT/GmtStruc.h"
 #include "GMT/GmtFunct.h"
 #include "GEO/GeoMem.h"
 
-/* 0x0050A470 */
-GMT_tdxHandleToGameMaterial GEO_hGetGameMaterialOfIndexedSphere(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfSphere)
-{
-    return ((GEO_tdstElementSpheres *)hObject->d_stListOfElements[hElement])
-        ->d_stListOfSpheres[xNumberOfSphere].hMaterial;
-}
+GEO_tdstElementSpheres *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
 
-/* 0x0050A4B0 */
-void GEO_vSetRadiusOfIndexedSphere(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfSphere,
-    MTH_tdxReal            xRadius)
-{
-    GEO_tdstElementSpheres *p = (GEO_tdstElementSpheres *)hObject->d_stListOfElements[hElement];
-    p->d_stListOfSpheres[xNumberOfSphere].xRadius = xRadius;
-}
-
-/* 0x0050A580 */
-void GEO_vGetMinMaxPointOfIndexedAlignedBox(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfAlignedBox,
-    ACP_tdxIndex          *p_xMinPoint,
-    ACP_tdxIndex          *p_xMaxPoint)
-{
-
-    *p_xMinPoint = ((GEO_tdstElementAlignedBoxes *)hObject->d_stListOfElements[hElement])
-                       ->d_stListOfAlignedBoxes[xNumberOfAlignedBox].xMinPoint;
-    *p_xMaxPoint = ((GEO_tdstElementAlignedBoxes *)hObject->d_stListOfElements[hElement])
-                       ->d_stListOfAlignedBoxes[xNumberOfAlignedBox].xMaxPoint;
-}
-
-/* 0x0050A5C0 */
-GMT_tdxHandleToGameMaterial GEO_vGetGameMaterialOfIndexedAlignedBox(
-    ACP_tdxHandleOfObject  hObject,
-    ACP_tdxHandleOfElement hElement,
-    ACP_tdxIndex           xNumberOfAlignedBox)
-{
-    return ((GEO_tdstElementAlignedBoxes *)hObject->d_stListOfElements[hElement])
-        ->d_stListOfAlignedBoxes[xNumberOfAlignedBox].hMaterial;
-}
+GEO_tdstElementIndexedTriangles *GEO_p_stAllocElementIndexedTriangles( ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV);
 
 /* 0x0050CC90 */
 void GEO_vSetIndexedUVOfFaceOfIndexedTriangles(
@@ -77,6 +40,28 @@ void GEO_vGetGameMaterialOfIndexedTriangles(
     *p_hMaterial = p->hMaterial;
 }
 
+GEO_tdstElementPoints *GEO_p_stAllocElementPoints(ACP_tdxIndex xNumberOfPoints);
+
+/* 0x0050CF60 */
+void GEO_vCreateElementSpheres(
+    ACP_tdxHandleOfObject   hObject,
+    ACP_tdxHandleOfElement *p_hElement,
+    ACP_tdxIndex            xNbSpheres)
+{
+    ACP_tdxIndex xElementToBuild;
+
+    for (xElementToBuild = 0;
+         xElementToBuild < hObject->xNbElements;
+         xElementToBuild++)
+        if (hObject->d_xListOfElementsTypes[xElementToBuild] == GEO_C_xElementNULL)
+            break;
+    if (xElementToBuild == hObject->xNbElements)
+        return;
+    hObject->d_xListOfElementsTypes[xElementToBuild] = GEO_C_xElementSpheres;
+    *p_hElement = xElementToBuild;
+    hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementSpheres(xNbSpheres);
+}
+
 /* 0x0050D000 */
 void GEO_vSetCenterPointOfIndexedSphere(
     ACP_tdxHandleOfObject  hObject,
@@ -86,6 +71,86 @@ void GEO_vSetCenterPointOfIndexedSphere(
 {
     ((GEO_tdstElementSpheres *)hObject->d_stListOfElements[hElement])
         ->d_stListOfSpheres[xNumberOfSphere].xCenterPoint = xIndexOfPoint;
+}
+
+/* 0x0050A4B0 */
+void GEO_vSetRadiusOfIndexedSphere(
+    ACP_tdxHandleOfObject  hObject,
+    ACP_tdxHandleOfElement hElement,
+    ACP_tdxIndex           xNumberOfSphere,
+    MTH_tdxReal            xRadius)
+{
+    GEO_tdstElementSpheres *p = (GEO_tdstElementSpheres *)hObject->d_stListOfElements[hElement];
+    p->d_stListOfSpheres[xNumberOfSphere].xRadius = xRadius;
+}
+
+/* 0x0050D030 */
+void GEO_vSetGameMaterialOfIndexedSphere(
+    ACP_tdxHandleOfObject       hObject,
+    ACP_tdxHandleOfElement      hElement,
+    ACP_tdxIndex                xNumberOfSphere,
+    GMT_tdxHandleToGameMaterial hMaterial)
+{
+    GEO_tdstElementSpheres *p = (GEO_tdstElementSpheres *)hObject->d_stListOfElements[hElement];
+    p->d_stListOfSpheres[xNumberOfSphere].hMaterial = hMaterial;
+}
+
+/* 0x0050A470 */
+GMT_tdxHandleToGameMaterial GEO_hGetGameMaterialOfIndexedSphere(
+    ACP_tdxHandleOfObject  hObject,
+    ACP_tdxHandleOfElement hElement,
+    ACP_tdxIndex           xNumberOfSphere)
+{
+    return ((GEO_tdstElementSpheres *)hObject->d_stListOfElements[hElement])
+        ->d_stListOfSpheres[xNumberOfSphere].hMaterial;
+}
+
+GEO_tdstElementAlignedBoxes *GEO_p_stAllocElementAlignedBoxes(ACP_tdxIndex xNbAlignedBoxes);
+
+/* 0x0050A580 */
+void GEO_vGetMinMaxPointOfIndexedAlignedBox(
+    ACP_tdxHandleOfObject  hObject,
+    ACP_tdxHandleOfElement hElement,
+    ACP_tdxIndex           xNumberOfAlignedBox,
+    ACP_tdxIndex          *p_xMinPoint,
+    ACP_tdxIndex          *p_xMaxPoint)
+{
+
+    *p_xMinPoint = ((GEO_tdstElementAlignedBoxes *)hObject->d_stListOfElements[hElement])
+                       ->d_stListOfAlignedBoxes[xNumberOfAlignedBox].xMinPoint;
+    *p_xMaxPoint = ((GEO_tdstElementAlignedBoxes *)hObject->d_stListOfElements[hElement])
+                       ->d_stListOfAlignedBoxes[xNumberOfAlignedBox].xMaxPoint;
+}
+
+/* 0x0050A5C0 */
+GMT_tdxHandleToGameMaterial GEO_vGetGameMaterialOfIndexedAlignedBox(
+    ACP_tdxHandleOfObject  hObject,
+    ACP_tdxHandleOfElement hElement,
+    ACP_tdxIndex           xNumberOfAlignedBox)
+{
+    return ((GEO_tdstElementAlignedBoxes *)hObject->d_stListOfElements[hElement])
+        ->d_stListOfAlignedBoxes[xNumberOfAlignedBox].hMaterial;
+}
+
+/* 0x0050D060 */
+void GEO_vCreateElementCones(
+    ACP_tdxHandleOfObject   hObject,
+    ACP_tdxHandleOfElement *p_hElement,
+    ACP_tdxIndex            xNbCones)
+{
+    ACP_tdxIndex xElementToBuild;
+
+    for (xElementToBuild = 0;
+         xElementToBuild < hObject->xNbElements;
+         xElementToBuild++)
+        if (hObject->d_xListOfElementsTypes[xElementToBuild] == GEO_C_xElementNULL)
+            break;
+    if (xElementToBuild == hObject->xNbElements)
+        return;
+    hObject->d_xListOfElementsTypes[xElementToBuild] = GEO_C_xElementCones;
+    *p_hElement = xElementToBuild;
+
+    hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementSpheres(xNbCones);
 }
 
 /* 0x0050D0C0 */
@@ -112,4 +177,15 @@ void GEO_vSetRadiusOfIndexedCone(
 {
     GEO_tdstElementCones *p = (GEO_tdstElementCones *)hObject->d_stListOfElements[hElement];
     p->d_stListOfCones[xNumberOfCone].xBaseRadius = xRadius;
+}
+
+/* 0x0050D130 */
+void GEO_vSetGameMaterialOfIndexedCone(
+    ACP_tdxHandleOfObject       hObject,
+    ACP_tdxHandleOfElement      hElement,
+    ACP_tdxIndex                xNumberOfCone,
+    GMT_tdxHandleToGameMaterial hMaterial)
+{
+    GEO_tdstElementCones *p = (GEO_tdstElementCones *)hObject->d_stListOfElements[hElement];
+    p->d_stListOfCones[xNumberOfCone].hMaterial = hMaterial;
 }

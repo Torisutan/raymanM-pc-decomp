@@ -1,28 +1,64 @@
-#include "AI/AI_types.h"
-#include "AI/AI_globals.h"
+#include "AI.h"
+#include "AI/Specif/PC_Procedur.h"
+
 #include <stdlib.h>
-#include "TMR/Struct.h"
-#include "GAM/GAM_types.h"
+
+/* 0x0043F380 */
+void __cdecl fnInvertPad(void)
+{
+    AI_PAD_lCurXValue = -AI_PAD_lCurXValue;
+    AI_PAD_lCurYValue = -AI_PAD_lCurYValue;
+}
+
 #include "TMR/TMR.h"
+#include "GAM.h"
+#include "GAM/PlayAnim.h"
 
 /* 0x0043F3E0 */
-void GAM_PC_fn_vRewindEngineClock(void)
+void fnIncDeltaTime(void)
 {
-    unsigned long ulDelta;
-    stTimerCount  stNow;
+	stTimerCount stRealTimeCountTmp;
+	unsigned long ulDeltaTime;
 
-    TMR_fn_wReadTimer(GAM_g_sTimerHandle, &stNow);
+		TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle,&stRealTimeCountTmp);
 
-    ulDelta = (stNow.m_ulHighPart == GAM_g_ulCurrentTimerCountHigh)
-              ? (stNow.m_ulLowPart - GAM_g_ulCurrentTimerCountLow)
-              : (stNow.m_ulLowPart - GAM_g_ulCurrentTimerCountLow);
-    if (GAM_g_ulCurrentTimerCountLow >= ulDelta)
-    {
-        GAM_g_ulCurrentTimerCountLow = GAM_g_ulCurrentTimerCountLow - ulDelta;
-    }
-    else
-    {
-        GAM_g_ulCurrentTimerCountLow  = GAM_g_ulCurrentTimerCountLow - ulDelta;
-        GAM_g_ulCurrentTimerCountHigh = GAM_g_ulCurrentTimerCountHigh - 1;
-    }
+		if ( stRealTimeCountTmp.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart )
+		{
+			ulDeltaTime = stRealTimeCountTmp.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+		}
+		else
+		{
+			if ( stRealTimeCountTmp.m_ulLowPart >= g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart )
+				ulDeltaTime = stRealTimeCountTmp.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+			else
+			{
+				ulDeltaTime = stRealTimeCountTmp.m_ulLowPart + (0xffffffff - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart + 1);
+			}
+		}
+
+		if ( g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart >= ulDeltaTime )
+				g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart -= ulDeltaTime;
+		else
+		{
+				g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart -= ulDeltaTime;
+
+				g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart--;
+		}
 }
+#include "IPT/IPT.h"
+#include "GAM/PlayAnim/PlayEvts.h"
+#include "GAM/PlayAnim/Specif/PC_Playevts.h"
+#include "GAM/STRUCTUR/Input_s.h"
+
+#include "GAM/STRUCTUR/Engmode.h"
+#include "GAM/Input.h"
+
+unsigned char g_ucDisplayWaypoints = 0;
+
+#define				PRF_C_lMaxNbCheatCodeVariable 4
+#define				CHEAT_CODE0	0
+#define				CHEAT_CODE_DELTA_TIME	1
+#define				CHEAT_CODE_INVERT_PAD	2
+#define				CHEAT_CODE_RANDOM_PAD 3
+
+BOOL				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable] = {FALSE, FALSE, FALSE, FALSE};

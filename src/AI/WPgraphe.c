@@ -1,10 +1,14 @@
-#include "AI/AI_types.h"
+#include "AI.h"
 #include "AI/AI_Proto.h"
 #include "AI/StrIntel.h"
 #include "AI/WParc.h"
 #include "AI/WPgraphe.h"
+#include "AI/AIMacros.h"
 #include "TMP/Tmp_Ext.h"
+
 #include <string.h>
+
+long WPG_fn_lGetArcCapabilities(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long *p_ulCapability);
 
 /* 0x004D8F20 */
 long __cdecl WPG_fn_lAddWayPoint(WP_tdHandleOfGraph _hGraph, WP_tdhWayPoint _hWayPoint, long _lTypeOfWP)
@@ -46,6 +50,84 @@ long __cdecl WPG_fn_lAddArcToWayPoint(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint 
     return (-1);
 }
 
+long WPG_fn_lChangeArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long ulCapability, long lValue);
+
+/* 0x004D9030 */
+long WPG_fn_lChangeLinkCapabilities (WP_tdHandleOfGraph hGraph,
+																     WP_tdhWayPoint hSrcWayPoint,
+																     WP_tdhWayPoint hDstWayPoint,
+																     unsigned long ulCapability, long lValue ) {
+	int i;
+	WP_tdhGraphNode hSrcNode, hDstNode;
+
+	if ( hGraph && hSrcWayPoint && hDstWayPoint ) {
+
+		LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hDstNode, i ) {
+			if ( hDstNode->m_hWayPoint == hDstWayPoint ) {
+				break ;
+			}
+		}
+		if ( hDstNode ) {
+			LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hSrcNode, i ) {
+				if ( hSrcNode->m_hWayPoint == hSrcWayPoint ) {
+					return (WPG_fn_lChangeArcCapabilities ( hSrcNode, hDstNode, ulCapability, lValue) ) ;
+				}
+			}
+		}
+
+	}
+	return (-1) ;
+}
+
+/* 0x004D9090 */
+long WPG_fn_lGetLinkCapabilities (WP_tdHandleOfGraph hGraph,
+															WP_tdhWayPoint hSrcWayPoint,
+															WP_tdhWayPoint hDstWayPoint,
+															unsigned long* p_ulCapability) {
+	int i;
+	WP_tdhGraphNode hSrcNode, hDstNode;
+
+	if ( hGraph && hSrcWayPoint && hDstWayPoint ) {
+
+		LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hDstNode, i ) {
+			if ( hDstNode->m_hWayPoint == hDstWayPoint ) {
+				break ;
+			}
+		}
+		if ( hDstNode ) {
+			LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hSrcNode, i ) {
+				if ( hSrcNode->m_hWayPoint == hSrcWayPoint ) {
+					return (WPG_fn_lGetArcCapabilities ( hSrcNode, hDstNode, p_ulCapability) ) ;
+				}
+			}
+		}
+
+	}
+	return (-1) ;
+
+}
+
+long WPG_fn_lChangeArcWeight (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, long lWeight);
+
+long WPG_fn_lGetArcWeight (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, long *p_lWeight);
+
+/* 0x004D91B0 */
+void WPG_fn_vReinitGraph (WP_tdHandleOfGraph hGraph) {
+	int i, j;
+	WP_tdhGraphNode hNode;
+	WP_tdHandleOfArc hElement ;
+
+	if ( hGraph) {
+		LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hNode, i ) {
+      hNode->m_lTypeOfWP = hNode->m_lTypeOfWPInit;
+  		LST2_M_DynamicForEachElementOf(&hNode->m_hListOfArc->m_hArc, hElement, j) {
+        hElement->m_ulCapability = hElement->m_ulCapabilityInit;
+        hElement->m_lWeight      = hElement->m_lWeightInit;
+      }
+    }
+  }
+}
+
 /* 0x004D9F50 */
 WP_tdhWayPoint WPG_fn_hGetWaypointOfGraph (WP_tdHandleOfGraph hGraph, int iIndex, long* _plTypeOfWP)
 {
@@ -73,21 +155,4 @@ long WPG_fn_lGetArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstN
 	if ( hSrcNode && hDstNode )
 		return (WPARCLST_fn_lGetCapabilities ( hSrcNode->m_hListOfArc, hDstNode, p_ulCapability ) ) ;
 	return (-1) ;
-}
-
-/* 0x004D91B0 */
-void WPG_fn_vReinitGraph (WP_tdHandleOfGraph hGraph) {
-	int i, j;
-	WP_tdhGraphNode hNode;
-	WP_tdHandleOfArc hElement ;
-
-	if ( hGraph) {
-		LST2_M_DynamicForEachElementOf(&hGraph->m_hListOfNode, hNode, i ) {
-      hNode->m_lTypeOfWP = hNode->m_lTypeOfWPInit;
-  		LST2_M_DynamicForEachElementOf(&hNode->m_hListOfArc->m_hArc, hElement, j) {
-        hElement->m_ulCapability = hElement->m_ulCapabilityInit;
-        hElement->m_lWeight      = hElement->m_lWeightInit;
-      }
-    }
-  }
 }

@@ -1,4 +1,5 @@
-#include "GEO/GEO_types.h"
+#include "MEC.h"
+#include "GEO.h"
 #include "GEO/GeoObj.h"
 #include "GEO/Element.h"
 #include "GEO/GeoMem.h"
@@ -6,7 +7,10 @@
 #include "MTH/MTH3D.h"
 #include "GMT/GmtFunct.h"
 #include <string.h>
+#pragma intrinsic(memcpy)
+
 #include "GEO/Fmd.h"
+
 #include "GLI/Material.h"
 
 /* 0x0050D160 */
@@ -42,16 +46,6 @@ void GEO_vGetPointOfObject(
     *p_stPoint = *(hObject->d_stListOfPoints + xIndexOfPoint);
 }
 
-/* 0x0050E040 */
-GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
-    ACP_tdxHandleOfObject hObject,
-    ACP_tdxIndex          xParallelBox)
-{
-    if (xParallelBox < hObject->xNbParallelBoxes)
-        return hObject->d_stListOfParallelBoxes + xParallelBox;
-    return NULL;
-}
-
 /* 0x0050E000 */
 void GEO_vComputeObjectListOfParallelBox(ACP_tdxHandleOfObject hObject)
 {
@@ -62,3 +56,16 @@ void GEO_vComputeObjectListOfParallelBox(ACP_tdxHandleOfObject hObject)
     for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++)
         GEO_vComputeObjectParallelBox(hObject, xIndex);
 }
+
+/* 0x0050E040 */
+GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
+    ACP_tdxHandleOfObject hObject,
+    ACP_tdxIndex          xParallelBox)
+{
+    if (xParallelBox < hObject->xNbParallelBoxes)
+        return hObject->d_stListOfParallelBoxes + xParallelBox;
+    return NULL;
+}
+
+#include "GLI/Vpt3D.h"
+#include "POS/PosProto.h"

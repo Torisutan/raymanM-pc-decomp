@@ -2,6 +2,18 @@
 #include "GAM/PlayAnim.h"
 #include "TMP/Tmp_Ext.h"
 #include "MOR/MOR.h"
+#include "GAM/Specif/PC_ChanList.h"
+
+void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
+{
+    struct tdstAChannel_* hArray;
+    hArray = *p_hChannelArray;
+    if (hArray != NULL)
+    {
+        HMU_fn_vFree((void**)&hArray, 1);
+        hArray = NULL;
+    }
+}
 
 /* 0x004476B0 */
 void __cdecl fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigned short _uwChannel, ACP_tdxBool _bControlled)
@@ -34,6 +46,49 @@ void __cdecl fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigne
         }
     }
 }
+
+/* 0x00447730 */
+void __cdecl fn_vActivateChannel(HIE_tdstSuperObject *_hPerso, unsigned short _uwChannel, ACP_tdxBool _bActivate)
+{
+    MS_tdxHandleTo3dData h_3dData = M_GetMSHandle(_hPerso, 3dData);
+    tdstAChannel *p_stChannel;
+    HIE_tdstSuperObject *hModule;
+
+    unsigned long ulNbChannels;
+    CHN_tdxHandleToChannelArray hChannelArray = fn_h3dDataGetChannelSOList(h_3dData);
+
+    if (hChannelArray == NULL)
+    {
+        return;
+    }
+
+    ulNbChannels = fn_ul3dDataGetNumberOfChannels(h_3dData);
+
+    if (_uwChannel != 0xffff)
+    {
+
+        p_stChannel = &hChannelArray[_uwChannel];
+        p_stChannel->bActiveChannel = _bActivate;
+        hModule = p_stChannel->hZoomSupObject ? p_stChannel->hZoomSupObject : p_stChannel->hSupObject;
+        fn_vUpdateSPOFlagsOfChannelForActivation(hModule, _bActivate);
+    }
+    else
+    {
+
+        unsigned long ulI;
+        for (ulI = 0, p_stChannel = hChannelArray; ulI < ulNbChannels; ulI++, p_stChannel++)
+        {
+            p_stChannel = &hChannelArray[ulI];
+            p_stChannel->bActiveChannel = _bActivate;
+            hModule = p_stChannel->hZoomSupObject ? p_stChannel->hZoomSupObject : p_stChannel->hSupObject;
+            fn_vUpdateSPOFlagsOfChannelForActivation(hModule, _bActivate);
+        }
+    }
+}
+
+static void fn_vFreeMorphListElement(tdstMorphChannelList *p_stMorphList);
+
+tdstMorphChannelList *fn_p_stCreateMorphListElement(void);
 
 /* 0x004478A0 */
 void __cdecl fn_vPutMorphElementInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel, ACP_tdxIndex IndexOfMorphList)
@@ -123,19 +178,13 @@ ACP_tdxIndex __cdecl fn_hMorphListIndex(CHN_tdxHandleToMorphList hMorphList, uns
 }
 
 /* 0x00447AC0 */
-void *__cdecl fn_hGetMorphedObjectInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel)
+PO_tdxHandleToPhysicalObject __cdecl fn_hGetMorphedObjectInChannel(CHN_tdxHandleToMorphList hMorphList, unsigned short uwChannel)
 {
     ACP_tdxIndex xIndex = fn_hMorphListIndex(hMorphList, uwChannel);
     return xIndex != -1 ? MOR_fn_hGetMorphedObject(xIndex) : NULL;
 }
 
-void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
+static void fn_vFreeMorphListElement(tdstMorphChannelList *p_stMorphList)
 {
-    struct tdstAChannel_* hArray;
-    hArray = *p_hChannelArray;
-    if (hArray != NULL)
-    {
-        HMU_fn_vFree((void**)&hArray, 1);
-        hArray = NULL;
-    }
+    TMP_M_Free(p_stMorphList);
 }

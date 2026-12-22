@@ -39,15 +39,23 @@ char szCurrentFileName[CPA_MAX_PATH];
 
 extern tdstGameOptions g_stGameOptions;
 
+extern CPA_EXPORT long fn_lGetNbAvailableSlots();
+
 extern CPA_EXPORT void fn_vSetDefaultGameOptionsFileName(char *_szFileName);
 extern CPA_EXPORT void fn_vSetCurrentGameOptionsFileName(char *_szFileName);
 
+extern CPA_EXPORT unsigned char fn_bSaveCurrentGameOptions(void);
+
 extern CPA_EXPORT unsigned char fn_bLoadCurrentGameOptions(void);
+extern CPA_EXPORT unsigned char fn_bLoadDefaultGameOptions(void);
+extern CPA_EXPORT unsigned char fn_bLoadGameOptions(char *_szFileName);
 
 extern CPA_EXPORT void fn_vValidateAllOption(void);
 extern CPA_EXPORT void fn_vChangeDetailsValue(unsigned long _ulValue);
 extern CPA_EXPORT void fn_vChangeMusicVolumeValue(unsigned long _ulValue);
 extern CPA_EXPORT void fn_vChangeFxVolumeValue(unsigned long _ulValue);
+
+unsigned long __cdecl fn_ulGetTrameNumber(void);
 
 #if defined(__cplusplus)
 }

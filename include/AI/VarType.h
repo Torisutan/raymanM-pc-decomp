@@ -42,12 +42,15 @@ typedef enum tdeVariableType_{
 		E_vt_Text,
 		E_vt_ParticleGenerator,
 		E_vt_GameMaterial,
+		E_vt_VisualMaterial,
 		E_vt_Color,
 		E_vt_Model,
 		E_vt_Array,
 		E_vt_Light,
 		E_vt_Caps,
 		E_vt_Graph,
+		E_vt_SOLinks,
+		E_vt_Cine,
 
 		E_Nb_vt
 

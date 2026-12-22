@@ -1,4 +1,4 @@
-#include "GEO/GEO_types.h"
+#include "GEO.h"
 #include "GEO/GeoObj.h"
 #include "GEO/Element.h"
 #include "GEO/GeoMem.h"
@@ -6,7 +6,10 @@
 #include "MTH/MTH3D.h"
 #include "GMT/GmtFunct.h"
 #include <string.h>
+#pragma intrinsic(memcpy)
+
 #include "GEO/Fmd.h"
+
 #include "GLI/Material.h"
 
 /* 0x005098C0 */

@@ -1,10 +1,14 @@
-#include "ACP/ACP_types.h"
-#include "DNM/DNM_types.h"
-#include "POS/POS_types.h"
+#include "GAM/PlayAnim.h"
+#include "COL/Inters.h"
+#include "acp_base.h"
+#include "HDL/HDL.h"
+#include "MEC.h"
+#include "POS.h"
 #include <math.h>
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
-#include "GAM/GAM_types.h"
+#include "GAM.h"
+
 #include "MEC/MECTools.h"
 #include "MEC/MECOpt.h"
 

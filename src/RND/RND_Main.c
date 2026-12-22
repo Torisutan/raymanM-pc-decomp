@@ -1,13 +1,24 @@
-#define D_RND_Input_StructureDefine
+#ifdef WIN32
 #include <windows.h>
+#endif
 #include <stdlib.h>
 #include <string.h>
-#include "RND/RND.h"
+
 #include "ERM/CpaError.h"
+
+#define D_RND_Input_StructureDefine
+#define D_RND_Input_VariableDefine
+#include "RND/RND.h"
+#undef D_RND_Input_StructureDefine
+#undef D_RND_Input_VariableDefine
 #include "MTH/MTH_flt.h"
-#include "MMG/MMG_alloc.h"
+
 #include "MMG/CpaMmg.h"
-#include "RND/RND_Str.h"
+
+#include "RND/MemRND.h"
+
+#include "GAM.h"
+#include "MMG/Specif/PC_DscFile.h"
 
 /* 0x0053BAF0 */
 RND_tdxHandleToRandomIndex __cdecl RND_fn_hReserveANewHandleIndex(void)

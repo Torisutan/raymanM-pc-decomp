@@ -11,6 +11,4 @@ extern CPA_EXPORT void MGT_fn_vLastDesInitMagnet			( void );
 
 extern CPA_EXPORT void MGT_fn_vTreatMagnets                 ( void );
 
-void __cdecl MGT_fn_vUpdateActivatedMagnetsList(void);
-
 #endif

@@ -1,32 +1,46 @@
 #include "GAM/Always.h"
+#include "GAM/GameEng.h"
+
 #include "GAM/Macros.h"
+
 #include "GAM/InitEnum.h"
-#include "MMG/MMG_globals.h"
+#include "MMG/Specif/PC_Init.h"
 #include "GAM/PlayAnim.h"
-#include "GAM/GAM_PC_session.h"
-#include "GLI/GLI_types.h"
+#include "GAM/TextFrmt.h"
+#include "GAM/Specif/PC_Session.h"
+#include "GLI.h"
 #include "ERM/CpaError.h"
+#include "GAM/ErrGame.h"
 #include <stddef.h>
+
 #include "SPO/HieDef.h"
+
 #include "GAM/Actions/3dData.h"
-#include "AI/AI_types.h"
+
+#include "AI.h"
+
 #include "GAM/Family.h"
+
 #include "SND/SND.h"
 #include "MGT/MGT.h"
 #include "GAM/PlayAnim.h"
 #include "GAM/ChanList.h"
 #include "ERM/CpaError.h"
-#include "GAM/GAM_globals.h"
-#include "DNM/DNM_types.h"
-#include "GAM/GAM_types.h"
+#include "GAM/Micros.h"
+#include "MEC.h"
+
+#include "GAM.h"
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "GAM/Actions/StdGame.h"
 #include "HIE/HieSpObj.h"
 #include "SPO/HieExt.h"
-#include "GAM/MSMag.h"
+#include "GAM/Actions/MSMag.h"
+
 #include "GAM/Actions/SectInfo.h"
 #include "SCT/SectExt.h"
+
 #include "GAM/Always.h"
+ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 /* 0x0043EA10 */
 void fn_vLastDesinitAlwaysStructure(void)
@@ -53,6 +67,13 @@ void __cdecl fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
     }
 }
 
+/* 0x0043EAC0 */
+unsigned char __cdecl fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngineObject)
+{
+
+	return (unsigned char)(p_stEngineObject->h_StandardGame->ucMiscFlags & GAM_C_Always ? TRUE : FALSE);
+}
+
 /* 0x0043EAE0 */
 unsigned char __cdecl fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineObject)
 {
@@ -70,13 +91,6 @@ unsigned char __cdecl fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineO
 	}
 
 	return( FALSE );
-}
-
-/* 0x0043EAC0 */
-unsigned char __cdecl fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngineObject)
-{
-
-	return (unsigned char)(p_stEngineObject->h_StandardGame->ucMiscFlags & GAM_C_Always ? TRUE : FALSE);
 }
 
 void fn_vKillAllAlways()
@@ -105,6 +119,30 @@ void fn_vKillAllAlways()
 		if (p_stEngineObject->h_StandardGame!=NULL)
 			fn_vKillAlwaysByPersonalType(M_ObjectGetPersonalType(p_stEngineObject));
 	}
+}
+
+/* 0x0043F100 */
+unsigned long __cdecl fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject *_hGenerator)
+{
+
+	unsigned long i;
+	unsigned long ulReturn = 0;
+	tdstEngineObject *hAlwaysObject;
+
+	for (i = 0 ; i < g_stAlways.ulMaxNumberOfAlways ; i ++)
+	{
+		hAlwaysObject = HIE_fn_hGetSuperObjectObject(HIE_fn_hGetElementFromSuperObjectTab(g_stAlways.d_stAlwaysSuperObject,i));
+		if
+			(
+			(hAlwaysObject != NULL)
+			&& (hAlwaysObject->h_3dData != NULL)
+			&& (g_stAlways.d_hAlwaysGenerator[i] == _hGenerator)
+			)
+		{
+			ulReturn ++;
+		}
+	}
+	return ulReturn;
 }
 
 /* 0x0043F150 */

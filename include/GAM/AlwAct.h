@@ -1,7 +1,7 @@
 #ifndef RAYMAN2_GAM_ALWACT_H
 #define RAYMAN2_GAM_ALWACT_H
 
-#include "GAM/GAM_types.h"
+#include "GAM.h"
 
 #if defined(D_AlwAct_StructureDefine)
 
@@ -20,6 +20,14 @@ static __inline void fn_vSetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwa
 }
 
 #endif
+
+HIE_tdstSuperObject *fn_hGetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwaysActiveCharacterNode hCharNode);
+
+extern CPA_EXPORT ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterList(HIE_tdxHandleToSuperObject hCharacter);
+
+tdxHandleToAlwaysActiveCharacterNode fn_hGetFirstAlwaysActiveCharNode(void);
+
+tdxHandleToAlwaysActiveCharacterNode fn_hGetNextAlwaysActiveCharNode(tdxHandleToAlwaysActiveCharacterNode hCharNode);
 
 #define M_ForEachAlwaysActiveCharacterNode(_hCharNode,_i) \
 for														\
