@@ -107,6 +107,13 @@ void __cdecl GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst, struct GLI_tdst
     memcpy(p_stLightDst, p_stLightSrc, sizeof(struct GLI_tdstLight_));
 }
 
+extern void MAT_fn_vSetIdentity(MAT_tdstTransformation* p_stMatrix);
+
+void GLI_xSetLightState(struct GLI_tdstLight_* p_stLight, long lOnOff)
+{
+    p_stLight->b_lOnOff = (lOnOff != 0);
+}
+
 void GLI_xGetLightState(struct GLI_tdstLight_ *p_stLight, long *pb_lOnOff)
 {
     *pb_lOnOff = (p_stLight->b_lOnOff != 0);

@@ -2258,6 +2258,27 @@ tdstNodeInterpret *__cdecl fn_p_stSelectResolution(
     return(p_stTree);
 }
 
+extern tdstNodeInterpret *__cdecl fn_p_stSkipLoop(tdstNodeInterpret *p_stTreeInit);
+
+tdstNodeInterpret * __cdecl fn_p_stBreakKeyword(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
+{
+    tdstGetSetParam stValue;
+    long lValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lValue = M_GetSetParam_lValue(&stValue);
+    if (iNumLoop >= 1)
+    {
+        if (lValue > iNumLoop - 1)
+        {
+            lValue = iNumLoop - 1;
+        }
+        p_stTree = fn_p_stSkipLoop(AI_g_a_p_stLoopInit[iNumLoop - lValue - 1]);
+        iNumLoop -= (lValue + 1);
+    }
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stJFFTXTSettings(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     unsigned long ulRed;

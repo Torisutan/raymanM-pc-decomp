@@ -316,3 +316,35 @@ void fn_vDesInitAllSubEvents(HIE_tdstSuperObject *_hCharacter, tdstSubAnimInUse 
         hNewSubAnimInUse->ucNextEvent = 0;
     }
 }
+
+extern HIE_tdstSuperObject* fn_hGetChannelSuperObject(tdst3dData* h_3dData, unsigned short uwChannel);
+extern int g_lSoundObjectTypeAmbiance;
+extern int g_lSoundObjectTypeVoice;
+extern unsigned short g_DEMO_AutoPlay;
+extern int SND_CALL SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
+
+void fn_vPlayLastSubEventsBeforeRestart(HIE_tdstSuperObject* _hCharacter, tdstSubAnimInUse* hNewSubAnimInUse)
+{
+    tdstEvent* p_stEvent;
+    unsigned char ucNumberOfEvents;
+    unsigned char i;
+
+    p_stEvent = fn_p_GetEventsAddress(hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim, 0, 0);
+    if (p_stEvent != NULL)
+    {
+        ucNumberOfEvents = hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucNumberOfEvents;
+        for (i = hNewSubAnimInUse->ucNextEvent; i < ucNumberOfEvents; i++)
+        {
+            if (hNewSubAnimInUse->d_ucEventActivation[i] == 0)
+            {
+                fn_vPlayEvent(&p_stEvent[i], 0, _hCharacter);
+                hNewSubAnimInUse->d_ucEventActivation[i] = GAM_fn_ucGetPeriodOfEvent(&p_stEvent[i]);
+            }
+            else if (hNewSubAnimInUse->d_ucEventActivation[i] != 0xFF)
+            {
+                hNewSubAnimInUse->d_ucEventActivation[i] = hNewSubAnimInUse->d_ucEventActivation[i] - 1;
+            }
+        }
+        hNewSubAnimInUse->ucNextEvent = 0;
+    }
+}

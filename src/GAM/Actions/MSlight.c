@@ -223,6 +223,48 @@ void fn_vMSLightGetDirection(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal *p_xX,M
 	*p_xZ=MTH3D_M_xGetZofVector(&h_MSLight->stAngle);
 }
 
+extern void GEO_vSetVisualMaterialOfIndexedCone(GEO_tdstGeometricObject* hObject, short hElement, short xNumberOfCone, struct GLI_tdstMaterial_* hVisualMaterial);
+extern void MAT_fn_vGetRotationVectors(MAT_tdstTransformation* p_stTransform, MTH3D_tdstVector* p_stVecI, MTH3D_tdstVector* p_stVecJ, MTH3D_tdstVector* p_stVecK);
+extern float atanf(float);
+
+float fn_xComputeAngleOfPerso(HIE_tdstSuperObject* p_SuperObjPerso)
+{
+    MTH3D_tdstVector p_stI;
+    MTH3D_tdstVector p_stJ;
+    MTH3D_tdstVector p_stK;
+    float xAngle;
+    float xSin;
+    float xCos;
+    float xHalfPi = 1.57079632679489661923f;
+
+    MAT_fn_vGetRotationVectors(p_SuperObjPerso->hLocalMatrix, &p_stI, &p_stJ, &p_stK);
+    xCos = p_stI.xX;
+    xSin = p_stI.xY;
+    if ((xCos > 1.175495e-38f) && (xCos < 1.175495e-38f))
+    {
+        xAngle = atanf(xSin / xCos);
+        if (xCos < 0.0f)
+        {
+            xAngle = 3.14159265358979323846f + xAngle; }
+        if (xAngle < 0.0f)
+        {
+            xAngle = 6.28318530717958647692f + xAngle; }
+        else if (!(xAngle < 6.28318530717958647692f))
+        {
+            xAngle = xAngle - 6.28318530717958647692f; }
+    }
+    else
+    {
+        if (xSin >= 0.0f)
+        {
+            xAngle = xHalfPi; }
+        else
+        {
+            xAngle = MTH_M_xNeg(1.57079632679489661923f); }
+    }
+    return xAngle;
+}
+
 unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
 {
     if (hMSLight)

@@ -154,6 +154,22 @@ extern int g_hSuperObjectHit;
 extern void fn_vComputeCollideResult(HIE_tdstSuperObject* hSender);
 extern int bSendData;
 
+tdstNodeInterpret* LNK_fn_p_GetNoCutPoints(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    tdeFuncId eFuncId;
+    HIE_tdstSuperObject* hNewSuperObjPerso;
+    LinkActorType* p_link;
+    unsigned short uwNumber;
+
+    eFuncId = p_stTree[-1].uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    uwNumber = p_link ? p_link->ui_CutPointNb : 0;
+    p_stValue->uParam.ulValue = uwNumber;
+    p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}
+
 tdstNodeInterpret * LNK_fn_SetLaunchSpeed(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
 {
     LinkActorType * p_link;
@@ -192,6 +208,20 @@ tdstNodeInterpret * LNK_fn_SetFlagStraight(HIE_tdstSuperObject * p_SuperObjPerso
         p_link->bStraightLink = stValue.uParam.lValue;
         p_link->xEnergy = p_link->bStraightLink ? 0 : 30;
     }
+    return p_stTree;
+}
+
+tdstNodeInterpret* LNK_fn_SetUnlaunch(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdeProcedureId eProcedureId;
+    HIE_tdstSuperObject* hNewSuperObjPerso;
+    LinkActorType* p_link;
+
+    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    if (p_link)
+        fn_ChangeState(p_link, 2, 1);
     return p_stTree;
 }
 
@@ -274,6 +304,41 @@ tdstNodeInterpret * LNK_fn_SetSendDataRate(HIE_tdstSuperObject * p_SuperObjPerso
         {
             p_link->ulSendDataPeriod = 166;
         }
+    }
+    return p_stTree;
+}
+
+extern unsigned short ui_BCPindexRead;
+extern volatile int agoType;
+extern float agoXParam;
+extern void fn_StateConstructor(LinkActorType* p_link);
+extern void LNK_vCheckCollisionParticle(LinkActorType* p_link);
+extern void LNK_vMoveCutPointAdd(MTH3D_tdstVector* _d, MTH3D_tdstVector* _a, float _k, float _x, float _y, float _z);
+extern void LNK_vMoveCutPointSub(MTH3D_tdstVector* _d, MTH3D_tdstVector* _a, float _k, float _x, float _y, float _z);
+extern void LNK_vMoveCutPointRayCast(LinkActorType* p_link, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned long ulMode);
+extern MTH3D_tdstVector g_stCollideResultPoint;
+extern void LNK_vMoveCutPointCopy(MTH3D_tdstVector* _d, MTH3D_tdstVector* _s);
+extern void LNK_vMoveCutPointSubSub(MTH3D_tdstVector* _d, MTH3D_tdstVector* _a, MTH3D_tdstVector* _b, MTH3D_tdstVector* _c);
+
+tdstNodeInterpret* LNK_fn_SetSendStatusPeriod(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    LinkActorType* p_link;
+    tdeProcedureId eProcedureId;
+    tdstGetSetParam stValue;
+    unsigned int k;
+    HIE_tdstSuperObject* hNewSuperObjPerso;
+
+    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_link = fn_p_SPO2Link(hNewSuperObjPerso);
+    if (p_link)
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+        k = stValue.uParam.ulValue;
+        if (k > 0)
+            p_link->ulSendStatusPeriod = k;
+        else
+            p_link->ulSendStatusPeriod = 2000;
     }
     return p_stTree;
 }

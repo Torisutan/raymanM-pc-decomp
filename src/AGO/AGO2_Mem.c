@@ -8,6 +8,20 @@ extern unsigned int g_AGO2_MEM_NumberOfFreeZones;
 extern AGO2_MEM_FreeZone g_AGO2_MEM_FreeZones[1000];
 extern void AGO2_MEM_Shrink(void);
 
+extern char g_AGO2_Main_Memory[1048576];
+
+char* AGO2_MEM_GetPointerFromHandle(unsigned int Handle)
+{
+    unsigned int i;
+
+    i = 0;
+    while ((i < g_AGO2_MEM_NbOfAllocatedBlocs) && (g_AGO2_MEM_HandleDescriptors[i].Handle != Handle))
+        i++;
+    if (i == g_AGO2_MEM_NbOfAllocatedBlocs)
+        return 0;
+    return (char*)(g_AGO2_MEM_HandleDescriptors[i].Pointer + 16);
+}
+
 void AGO2_MEM_FreeFromHandle(unsigned int Handle)
 {
     unsigned int HandleDescIndex;

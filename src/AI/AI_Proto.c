@@ -19,19 +19,7 @@
 
 unsigned char AI_g_ucMemoryBlockUsed;
 
-#define eDsgVarType_WayPoint        0x08
-#define eDsgVarType_Perso           0x09
-#define eDsgVarType_List            0x0A
-#define eDsgVarType_Vector          0x0B
-#define eDsgVarType_Comport         0x0C
-#define eDsgVarType_Action          0x0D
-#define eDsgVarType_GameMaterial    0x0F
-#define eDsgVarType_PersoArray      0x12
-#define eDsgVarType_VectorArray     0x13
-#define eDsgVarType_FloatArray      0x14
-#define eDsgVarType_IntegerArray    0x15
-#define eDsgVarType_WayPointArray   0x16
-#define eDsgVarType_TextArray       0x17
+#include "AI/EnumVar.h"
 
 unsigned char AI_g_ucDynamicAlloc = FALSE;
 
@@ -75,6 +63,62 @@ ACP_tdxBool __cdecl fn_bDoReflexPerso(HIE_tdstSuperObject *p_SuperObjPerso)
         return fn_bIntelligenceEngine(p_SuperObjPerso, AI_M_p_stGetReflex(p_stPerso));
     else
         return FALSE;
+}
+
+void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind* p_stMind, tdeObjectTreeInit eObjIniType)
+{
+    if (p_stMind != NULL)
+    {
+        if (p_stMind->p_stDsgMem != NULL)
+        {
+            char* ptrSrc = NULL;
+            char* ptrDst = (char*)p_stMind->p_stDsgMem->p_cDsgMemBuffer;
+            unsigned char ucVarId;
+
+            if (p_stMind->p_stDsgMem->p_cDsgMemBufferInit == NULL)
+            {
+                ptrSrc = (char*)p_stMind->p_stAIModel->p_stDsgVar->p_cDsgMemDefaultInit;
+            }
+            else
+            {
+                ptrSrc = (char*)p_stMind->p_stDsgMem->p_cDsgMemBufferInit;
+            }
+
+            for (ucVarId = 0; ucVarId < p_stMind->p_stAIModel->p_stDsgVar->ucNbDsgVar; ucVarId++)
+            {
+                tdeDsgVarTypeId eDsgVarType = (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].eDsgVarTypeId;
+
+                if (eDsgVarType == eDsgVarType_List)
+                {
+                    tdstList* p_stDstList = (tdstList*)(ptrDst + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
+                    tdstList* p_stSrcList = (tdstList*)(ptrSrc + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
+
+                    p_stDstList->p_hTabElt = p_stSrcList->p_hTabElt;
+                    p_stDstList->ucNbElt = 0;
+                    p_stDstList->ucMaxSize = p_stSrcList->ucMaxSize;
+                }
+                else
+                {
+                    tdeObjectTreeInit eFlags = (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].eInitType;
+
+                    if (eObjIniType <= eFlags)
+                    {
+                        unsigned int ulMyVarOffset = (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
+                        unsigned int ulMyVarSize;
+
+                        if (fn_GetDsgVarType(eDsgVarType) == 42)
+                        {
+                            tdstArray* p_stArray = (tdstArray*)((char*)p_stMind->p_stAIModel->p_stDsgVar->p_cDsgMemDefaultInit + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem);
+                            ulMyVarSize = fn_ulSizeOfDsgVar(eDsgVarType, p_stArray->ucMaxSize);
+                        }
+                        else
+                            ulMyVarSize = fn_ulSizeOfDsgVar(eDsgVarType, 0);
+                        memcpy(ptrDst + ulMyVarOffset, ptrSrc + ulMyVarOffset, ulMyVarSize);
+                    }
+                }
+            }
+        }
+    }
 }
 
 /* 0x004C6410 */

@@ -21,6 +21,6 @@ void SND_CALL SND_fn_vInitBankSnd(char *czPathName);
 
 void SND_CALL SND_fn_vDesInitBankSnd(void);
 
-SndBool SND_fn_bInitDataLoadSnd(const char *_szFileTitle);
+SndBool SND_CALL SND_fn_bInitDataLoadSnd(const char *_szFileTitle);
 
 #endif

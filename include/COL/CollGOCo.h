@@ -60,118 +60,68 @@ struct GEO_tdstDoubledIndex_;
 
 typedef struct COL_tdstGVForCollision_
 {
-
-    ACP_tdxBool               bStaticGeomObjHasNoTransformationMatrix;
-    ACP_tdxBool               bDynamicGeomObjHasZoomInsteadOfScale;
-    GEO_tdstGeometricObject  *p_stDynamicGeomObj;
-    POS_tdstCompletePosition *p_stT0DynamicGeomObjMatrix;
-    POS_tdstCompletePosition *p_stT1DynamicGeomObjMatrix;
-    GEO_tdstGeometricObject  *p_stStaticGeomObj;
-    POS_tdstCompletePosition *p_stStaticGeomObjMatrix;
-    unsigned long             ulSelectedCollisionCases;
-    void                     *p_vParameter1;
-    short                     sParameter2;
-
-    POS_tdstCompletePosition  stInvMatrix;
-    POS_tdstCompletePosition  stD2ST0TransformMatrix;
-    POS_tdstCompletePosition  stD2ST1TransformMatrix;
-    POS_tdstCompletePosition  stS2DT0TransformMatrix;
-    POS_tdstCompletePosition  stS2DT1TransformMatrix;
-    MTH_tdxReal               xStaticScale;
-
-    ACP_tdxIndex xDynamicPointIndex;
-    ACP_tdxIndex xStaticPointIndex;
-    ACP_tdxIndex xDynamicEdgeIndex;
-    ACP_tdxIndex xStaticEdgeIndex;
-    ACP_tdxIndex xDynamicElementIndex;
-    ACP_tdxIndex xStaticElementIndex;
-
-    MTH3D_tdstVector                *p_stDynamicPoint;
-    MTH3D_tdstVector                *p_stStaticPoint;
-    struct GEO_tdstDoubledIndex_    *p_stDynamicEdge;
-    struct GEO_tdstDoubledIndex_    *p_stStaticEdge;
-    GEO_tdstElementIndexedTriangles *p_stDynamicElementIndexedTriangles;
-    GEO_tdstElementIndexedTriangles *p_stStaticElementIndexedTriangles;
-    void                            *p_stDynamicElementFaceMapDescriptors;
-    void                            *p_stStaticElementFaceMapDescriptors;
-    GEO_tdstElementSpheres          *p_stDynamicElementSpheres;
-    GEO_tdstElementSpheres          *p_stStaticElementSpheres;
-    GEO_tdstElementAlignedBoxes     *p_stDynamicElementAlignedBoxes;
-    GEO_tdstElementAlignedBoxes     *p_stStaticElementAlignedBoxes;
-
-    ACP_tdxIndex xDynamicIndexedTriangleIndex;
-    ACP_tdxIndex xStaticIndexedTriangleIndex;
-    ACP_tdxIndex xDynamicFaceMapTriangleIndex;
-    ACP_tdxIndex xStaticFaceMapTriangleIndex;
-    ACP_tdxIndex xDynamicIndexedSphereIndex;
-    ACP_tdxIndex xStaticIndexedSphereIndex;
-    ACP_tdxIndex xDynamicIndexedAlignedBoxIndex;
-    ACP_tdxIndex xStaticIndexedAlignedBoxIndex;
-
-    long lBitsFieldOfIndexedSpheresInCollision;
-
-    GEO_tdstIndexedSphere *p_stDynamicIndexedSphere;
-    GEO_tdstIndexedSphere *p_stStaticIndexedSphere;
-    void *p_stDynamicIndexedAlignedBox;
-    void *p_stStaticIndexedAlignedBox;
-
-    MTH3D_tdstVector stDinST0Point;
-    MTH3D_tdstVector stDinST1Point;
-    MTH3D_tdstVector stDinST01Vector;
-    MTH3D_tdstVector stSwapDinST0Point;
-    MTH3D_tdstVector stSinDT0Point;
-    MTH3D_tdstVector stSinDT1Point;
-    MTH3D_tdstVector stSinDT01Vector;
-
-    ACP_tdxIndex      xVertex1Index;
-    ACP_tdxIndex      xVertex2Index;
-    MTH3D_tdstVector *p_stVertex1;
-    MTH3D_tdstVector *p_stVertex2;
-    MTH3D_tdstVector  stEdgeVector;
-
-    MTH3D_tdstVector *p_stDynamicCenter;
-    MTH3D_tdstVector *p_stStaticCenter;
-    MTH_tdxReal       xDynamicRadius;
-    MTH_tdxReal       xSwapRadius;
-    ACP_tdxBool       bUseEnlargeSphere;
-
-    MTH3D_tdstVector *p_stDynamicMinPoint;
-    MTH3D_tdstVector *p_stDynamicMaxPoint;
-    MTH3D_tdstVector *p_stStaticMinPoint;
-    MTH3D_tdstVector *p_stStaticMaxPoint;
-
-    MTH3D_tdstVector stDinST0MaxPoint;
-    MTH3D_tdstVector stDinST1MaxPoint;
-    MTH3D_tdstVector stDinST0MinPoint;
-    MTH3D_tdstVector stDinST1MinPoint;
-
-    COL_tda8st8VerticesBox a8_stDynamic8VBox;
-    COL_tda8st8VerticesBox a8_stStatic8VBox;
-    COL_tda8st8VerticesBox a8_stDinST08VBox;
-    COL_tda8st8VerticesBox a8_stDinST18VBox;
-    COL_tda8st8VerticesBox a8_stDinST01Vect;
-    COL_tda8st8VerticesBox a8_stSinDT08VBox;
-    COL_tda8st8VerticesBox a8_stSinDT18VBox;
-    COL_tda8st8VerticesBox a8_stSinDT01Vect;
-
-    void *hDynamicMaterial;
-    void *hStaticMaterial;
-
-    COL_tdpstOctree     p_stOctree;
-    ACP_tdxIndex        xNumberOfSelectedNodes;
-    COL_tdpstOctreeNode aDEF_pstSelectedNode[COL_C_xMaxSelectedNodes];
-    MTH_tdxReal         aDEF_xSelectedT[COL_C_xMaxSelectedNodes];
-
-    ACP_tdxBool bSurfacicDynamicElement;
-    ACP_tdxBool bDynamicSphereAndPointOnly;
-
-    ACP_tdxIndex xNbStaticPoints;
-    ACP_tdxIndex aDEF_xListOfStaticPoints[COL_C_xMaxStaticPoints];
-
-    ACP_tdxIndex xNbStaticEdges;
-    ACP_tdxIndex aDEF_xListOfStaticPt1Edges[COL_C_xMaxStaticEdges];
-    ACP_tdxIndex aDEF_xListOfStaticPt2Edges[COL_C_xMaxStaticEdges];
-    void        *aDEF_hListOfStaticMaterialEdges[COL_C_xMaxStaticEdges];
+	struct MTH3D_tdstVector_* p_stVertex1;
+	struct MTH3D_tdstVector_ stEdgeVector;
+	struct MTH3D_tdstVector_* p_stVertex2;
+	struct MTH3D_tdstVector_ stDinST0Point;
+	float xDynamicRadius;
+	struct MAT_tdstTransformation_* p_stStaticGeomObjMatrix;
+	struct MTH3D_tdstVector_ stDinST1Point;
+	struct MTH3D_tdstVector_ stDinST01Vector;
+	struct GMT_tdstGameMaterial_* hDynamicMaterial;
+	struct GMT_tdstGameMaterial_* hStaticMaterial;
+	void* p_vParameter1;
+	short sParameter2;
+	struct COL_tdstCollideObject_* p_stStaticColObj;
+	struct COL_tdstElementIndexedTriangles_* p_stStaticElementIndexedTriangles;
+	unsigned int ulSelectedCollisionCases;
+	short xStaticElementIndex;
+	short xStaticIndexedTriangleIndex;
+	struct COL_tdstIndexedSphere_* p_stDynamicIndexedSphere;
+	struct COL_tdstOctree_* p_stOctree;
+	unsigned char bStaticGeomObjHasNoTransformationMatrix;
+	unsigned char bDynamicGeomObjHasZoomInsteadOfScale;
+	struct COL_tdstCollideObject_* p_stDynamicColObj;
+	struct MAT_tdstTransformation_* p_stT0DynamicGeomObjMatrix;
+	struct MAT_tdstTransformation_* p_stT1DynamicGeomObjMatrix;
+	struct MAT_tdstTransformation_ stInvMatrix;
+	struct MAT_tdstTransformation_ stD2ST0TransformMatrix;
+	struct MAT_tdstTransformation_ stD2ST1TransformMatrix;
+	struct MAT_tdstTransformation_ stS2DT0TransformMatrix;
+	struct MAT_tdstTransformation_ stS2DT1TransformMatrix;
+	float xStaticScale;
+	struct COL_tdstElementSpheres_* p_stDynamicElementSpheres;
+	struct COL_tdstElementSpheres_* p_stStaticElementSpheres;
+	int lBitsFieldOfIndexedSpheresInCollision;
+	struct COL_tdstIndexedSphere_* p_stStaticIndexedSphere;
+	struct MTH3D_tdstVector_ stSwapDinST0Point;
+	struct MTH3D_tdstVector_* p_stDynamicCenter;
+	struct MTH3D_tdstVector_* p_stStaticCenter;
+	float xSwapRadius;
+	unsigned char bUseEnlargeSphere;
+	short xNumberOfSelectedNodes;
+	struct COL_tdstOctreeNode_* aDEF_pstSelectedNode[100];
+	float aDEF_xSelectedT[100];
+	struct COL_tdstElementAlignedBoxes_* p_stDynamicElementAlignedBoxes;
+	short xDynamicIndexedAlignedBoxIndex;
+	struct COL_tdstIndexedAlignedBox_* p_stDynamicIndexedAlignedBox;
+	struct MTH3D_tdstVector_* p_stDynamicMinPoint;
+	struct MTH3D_tdstVector_* p_stDynamicMaxPoint;
+	struct MTH3D_tdstVector_ stDinST0MaxPoint;
+	struct MTH3D_tdstVector_ stDinST0MinPoint;
+	struct MTH3D_tdstVector_ stDinST1MaxPoint;
+	struct MTH3D_tdstVector_ stDinST1MinPoint;
+	struct MTH3D_tdstVector_ a8_stDinST08VBox[8];
+	struct MTH3D_tdstVector_ a8_stDinST18VBox[8];
+	struct MTH3D_tdstVector_ a8_stDinST01Vect[8];
+	short xStaticIndexedSphereIndex;
+	struct COL_tdstElementAlignedBoxes_* p_stStaticElementAlignedBoxes;
+	struct COL_tdstIndexedAlignedBox_* p_stStaticIndexedBox;
+	struct MTH3D_tdstVector_* p_stStaticMinPoint;
+	struct MTH3D_tdstVector_* p_stStaticMaxPoint;
+	struct MTH3D_tdstVector_ StaticMinPoint;
+	struct MTH3D_tdstVector_ StaticMaxPoint;
+	struct MTH3D_tdstVector_ a8_stStatic8VBox[8];
 } COL_tdstGVForCollision;
 
 extern COL_tdstCollisionCase COL_g_stCollisionCase [COL_C_xMaxNumberOfCollisions + 1];

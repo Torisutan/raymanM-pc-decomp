@@ -200,6 +200,60 @@ tdstNodeInterpret* fn_p_stChangeTextDefaultColor(HIE_tdstSuperObject* p_SuperObj
     return p_stTree;
 }
 
+tdstNodeInterpret* fn_p_stBatchSetPersoAtModulePosition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    tdeProcedureId eProcedureId = p_stTree[-1].uId.eProcedureId;
+    HIE_tdstSuperObject* hNewSuperObjPerso = p_SuperObjPerso;
+    AI_tdstBatchOrder* p_stBatchOrder;
+    if (AI_gs_uwNbrBatchOrder >= 20)
+        return fn_p_stSwapNextParameter(p_stTree);
+    p_stBatchOrder = &AI_gs_a_stBatchSetPersoTab[AI_gs_uwNbrBatchOrder];
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stBatchOrder->hPersoToMove = hNewSuperObjPerso;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stBatchOrder->u.stPerso.hRefPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
+    if (p_stBatchOrder->u.stPerso.hRefPerso == hNewSuperObjPerso)
+        return fn_p_stSwapNextParameter(p_stTree);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stBatchOrder->u.stPerso.ucRefChannel = stParam.uParam.cValue;
+    if (p_stBatchOrder->u.stPerso.ucRefChannel == 0xff)
+        return fn_p_stSwapNextParameter(p_stTree);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    *(MTH3D_tdstVector*)&p_stBatchOrder->u.stOrientation.xZ = stParam.uParam.stVectorValue;
+    p_stBatchOrder->ucBatchOrderType = 0;
+    AI_gs_uwNbrBatchOrder++;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stBatchSetPersoOrientation(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    tdeProcedureId eProcedureId = p_stTree[-1].uId.eProcedureId;
+    HIE_tdstSuperObject* hNewSuperObjPerso = p_SuperObjPerso;
+    AI_tdstBatchOrder* p_stBatchOrder;
+    float* p_fVector;
+    float xZ;
+    float xY;
+    float xX;
+    if (AI_gs_uwNbrBatchOrder >= 20)
+        return fn_p_stSwapNextParameter(p_stTree);
+    p_stBatchOrder = &AI_gs_a_stBatchSetPersoTab[AI_gs_uwNbrBatchOrder];
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stBatchOrder->hPersoToMove = hNewSuperObjPerso;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stBatchOrder->ucChannel = stParam.uParam.cValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    *(MTH3D_tdstVector*)&p_stBatchOrder->u.stOrientation.xX = stParam.uParam.stVectorValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    *(MTH3D_tdstVector*)&p_stBatchOrder->u.stOrientation.xW = stParam.uParam.stVectorValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stBatchOrder->uwChannel = stParam.uParam.uwValue;
+    p_stBatchOrder->ucBatchOrderType = 1;
+    AI_gs_uwNbrBatchOrder++;
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stBatchSynchroPersoWithPerso(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam;

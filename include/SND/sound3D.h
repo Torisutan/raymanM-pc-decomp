@@ -10,7 +10,7 @@ extern CPA_EXPORT long __stdcall SND_fn_s32SendRequestSound(long indice,long cha
 extern CPA_EXPORT void SND_fn_vKillObjectSound(long indice);
 extern CPA_EXPORT void SND_fn_vKillObjectSound2(long indice,long type);
 extern CPA_EXPORT void SND_fn_vKillAllObjectTypeSound(long type);
-extern CPA_EXPORT void SND_fn_vKillAllObjectSound(void);
+extern CPA_EXPORT void SND_CALL SND_fn_vKillAllObjectSound(void);
 extern CPA_EXPORT void SND_fn_vKillAllObjectButTypeSound(long indice);
 
 extern CPA_EXPORT long SND_fn_lAddVolumeLineSound(void);

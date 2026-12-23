@@ -9,6 +9,7 @@
 #include "MEC/DNMObsta.h"
 #include "POS.h"
 #include "GEO.h"
+#include "COL/CollObj.h"
 #include "MTH/MTH3D.h"
 
 #if defined(__cplusplus)
@@ -52,11 +53,5 @@ extern CPA_EXPORT long COL_fn_lFindNormal (HIE_tdxHandleToSuperObject _hSuperObj
 #endif
 
 #include "POS/PosPubSt.h"
-
-typedef struct COL_tdstBoundingSphere_
-{
-	MTH4D_tdstVector stCenterPoint;
-	float xRadius;
-} COL_tdstBoundingSphere;
 
 #endif

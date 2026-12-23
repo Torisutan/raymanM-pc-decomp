@@ -3,6 +3,11 @@
 
 extern IPT_tdstInput IPT_g_hInputStructure;
 
+void IPT_fn_vGetGlobalVectorForPadNumber(unsigned char ucPadNumber, MTH3D_tdstVector* p_stGlobalVector)
+{
+    *p_stGlobalVector = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.stGlobalVector;
+}
+
 void IPT_fn_vSetHAxisForPadNumber(unsigned char ucPadNumber, short wHorizontalAxis)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.wHorizontalAxis = wHorizontalAxis;
@@ -28,9 +33,19 @@ void IPT_fn_vSetAnalogForceForPadNumber(unsigned char ucPadNumber, float xAnalog
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xAnalogForce = xAnalogForce;
 }
 
+float IPT_fn_xGetAnalogForceForPadNumber(unsigned char ucPadNumber)
+{
+    return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xAnalogForce;
+}
+
 void IPT_fn_vSetTrueAnalogForceForPadNumber(unsigned char ucPadNumber, float xTrueAnalogForce)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xTrueAnalogForce = xTrueAnalogForce;
+}
+
+float IPT_fn_xGetTrueAnalogForceForPadNumber(unsigned char ucPadNumber)
+{
+    return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xTrueAnalogForce;
 }
 
 void IPT_fn_vSetRotationAngleForPadNumber(unsigned char ucPadNumber, float xRotationAngle)
@@ -38,9 +53,19 @@ void IPT_fn_vSetRotationAngleForPadNumber(unsigned char ucPadNumber, float xRota
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xRotationAngle = xRotationAngle;
 }
 
+float IPT_fn_xGetRotationAngleForPadNumber(unsigned char ucPadNumber)
+{
+    return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xRotationAngle;
+}
+
 void IPT_fn_vSetSectorForPadNumber(unsigned char ucPadNumber, int lSector)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.lSector = lSector;
+}
+
+int IPT_fn_xGetSectorForPadNumber(unsigned char ucPadNumber)
+{
+    return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.lSector;
 }
 
 void IPT_fn_vSetKeyAndPadButtonForPadNumber(unsigned char ucPadNumber, unsigned char ucButtonNumber, IPT_tdstEntryElement* hPadButton, IPT_tdstEntryElement* hKeyButton)

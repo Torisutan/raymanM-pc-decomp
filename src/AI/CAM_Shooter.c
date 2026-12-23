@@ -166,7 +166,11 @@ extern int bMovedCameraY;
 extern int lInputAxisZ;
 extern int bMovedX;
 extern int bMovedY;
+extern MTH3D_tdstVector g_stCollideResultPoint;
+extern MTH3D_tdstVector vVectorZ;
+extern MTH3D_tdstVector g_stCollideResultVector;
 extern float xCameraDelayAlign;
+
 extern unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void);
 
 void fn_InitCSH_Common(void)

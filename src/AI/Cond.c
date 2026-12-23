@@ -1024,6 +1024,35 @@ tdstNodeInterpret* fn_p_stAlwaysActiveCond(HIE_tdstSuperObject* p_SuperObjPerso,
     return p_stTree;
 }
 
+extern unsigned char IPT_fn_bIsValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
+extern unsigned char IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
+extern unsigned char IPT_fn_bIsInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
+extern unsigned char IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
+extern int INO_fn_wIsJoyConnected(int JoyNb);
+unsigned char IPT_fn_bIsValidJoystick(long lJoystick);
+
+tdstNodeInterpret* fn_p_stInputCondition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
+{
+    tdeCondId eCondId;
+    int lValue;
+    tdstGetSetParam stParam;
+
+    lValue = 0;
+    eCondId = p_stTree[-1].uId.eCondId;
+    switch (eCondId) {
+    case eCond_IsAnActivePad:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        lValue = IPT_fn_bIsValidJoystick(stParam.uParam.lValue);
+        break;
+    case eCond_IsMultitap:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        lValue = 0;
+        break;
+    }
+    *p_lValue = lValue;
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stSAV2Condition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     tdeCondId eCondId;

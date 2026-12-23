@@ -62,6 +62,7 @@
 #include "GAM/Input.h"
 #include "GAM/ToolCam.h"
 #include "GAM/DspFix.h"
+#include "GLI/Texture.h"
 
 unsigned char fn_bEndOfGame(void)
 {
@@ -83,4 +84,63 @@ unsigned char fn_bEndOfOneStep(void)
         ucReturn = 1;
     }
     return ucReturn;
+}
+
+extern int p_fn_vEngine;
+extern int p_fn_vDisplayAll;
+extern unsigned char g_bFrozenWhenStart;
+extern void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
+extern void SAV2_fn_vUpdateVibrations(void);
+extern int bChangedGamedataDirectory;
+extern struct tdstDataPath_ g_stDataPath;
+extern int strcasecmp(const char* s1, const char* s2);
+extern char szLastFixLoaded[256];
+extern void PLD_fn_vUnLoadFix(void);
+extern void PLD_fn_vLoadFix(void);
+extern void GAM_fn_vLoadTextures(void);
+extern int sceGsSyncPath(int mode, unsigned short timeout);
+extern void ENG_vClearCop0Register24(void);
+extern short fn_hGetGLDDevice(int lValue);
+extern unsigned char ENG_bIsModeDeadLoop(void);
+extern void AI_vBatchProccessOrder(void);
+extern void GLI_vEndOfAI(void);
+extern void SHW_fn_vGlobalInitShadowCounter(void);
+extern unsigned char g_bSectorDisplayPriorityFixed;
+extern unsigned char g_a4_ucSectorDisplayPriority[4];
+extern unsigned char g_ucCurrentViewport;
+extern char GLI_g_AfterEffect;
+extern char GLI_g_StereoVisionMode;
+extern void TakeCareOfCinemascopePS2(void);
+extern void GLI_fn_vEndOfDisplay(void);
+extern void fn_vClearPlayanimTempGeometricObjects(void);
+extern int p_fn_vReadInput;
+extern void DEMO_fn_vCloseFirstInit(void);
+extern void fn_vBbFrameManagement(void);
+
+void fn_vChooseTheGoodDesInit(void)
+{
+    switch (g_stEngineStructure.eEngineMode)
+    {
+    case 2:
+        fn_vDesInitLevelLoop();
+        PLD_fn_vUnLoadFix();
+        fn_vLastDesinitEngine();
+        break;
+
+    case 6:
+
+        fn_vDesInitLevelLoop();
+        fn_vSetLevelName(fn_p_szGetNextLevelName());
+        fn_vChangeEngineMode(5);
+        break;
+
+    case 8:
+        fn_vDesInitDeadLoop();
+        fn_vChangeEngineMode(7);
+        break;
+
+    default:
+        M_GameFatalError(E_uwGameChooseTheGoodDesinitInvalidMode);
+        break;
+    }
 }

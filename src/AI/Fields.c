@@ -163,6 +163,14 @@ unsigned char __cdecl fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjP
 
 #include "IPT/IPT.h"
 
+extern void IPT_fn_vSetGlobalVectorForPadNumber(unsigned char _ucPadNumber, MTH3D_tdstVector *_p_stVector);
+
+unsigned char fn_ucSetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    IPT_fn_vSetGlobalVectorForPadNumber(AI_g_ucLastMarioPadUsed, (MTH3D_tdstVector*)p_stGetSetParam);
+    return 1;
+}
+
 unsigned char fn_ucGetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     p_stGetSetParam->uParam.lValue = IPT_fn_vGetHAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;

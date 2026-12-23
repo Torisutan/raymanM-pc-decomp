@@ -20,6 +20,8 @@
 #include "GAM/GamSave.h"
 #include "GAM/Macros.h"
 #include "TMR/TimerPrv.h"
+#include "GAM/ToolCam.h"
+#include "RND/RND_Main.h"
 
 void fn_vChangeEngineMode(tdeEngineMode eNewMode)
 {
@@ -92,6 +94,21 @@ char* fn_p_szGetFirstLevelName(void)
     return g_stEngineStructure.szFirstLevelName;
 }
 
+extern char* Strchr(char* p_cString, int cChar);
+extern char SAV2_g_LevelNameToSave[20];
+extern void AskForLevelStart(void);
+extern void PS2MC_fn_vStopPrompts(void);
+extern void fn_vSetDoTransition(int bDoTransition);
+extern int g_BlackScreenUntilNextMap;
+extern int strcasecmp(const char* p_cS1, const char* p_cS2);
+extern MAT_tdstTransformation* POS_fn_hCopyMatrix(MAT_tdstTransformation* p_stDst, MAT_tdstTransformation* p_stSrc);
+extern void GAM_fn_vPlaceCameraAfterTeleport(HIE_tdstSuperObject* _hCamera, MAT_tdstTransformation* hGlobalMatrix);
+
+char* fn_p_szGetLevelName(void)
+{
+    return g_stEngineStructure.szLevelName;
+}
+
 int fn_lGetSubMapNumber(void)
 {
     return g_stEngineStructure.lSubMapNumber;
@@ -110,6 +127,11 @@ char* fn_p_szGetNextLevelName(void)
 void fn_vFreeNextLevelName(void)
 {
     g_stEngineStructure.szNextLevelName[0] = 0;
+}
+
+unsigned char fn_bIsNextLevelNameValid(void)
+{
+    return (unsigned char)(g_stEngineStructure.szNextLevelName[0] != 0);
 }
 
 void fn_vSetDisplayFlag(unsigned int ulFlag, unsigned char ucValue)

@@ -11,6 +11,11 @@ extern void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCi
 extern void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns);
 extern void GAM_MultiVP_fn_vInvertOneVP(unsigned char _ucWhat, unsigned char _ucIndex1, unsigned char _ucIndex2);
 
+unsigned char GAM_MultiVP_fn_ucGetMaxNumberOfPlayers(void)
+{
+    return 4;
+}
+
 unsigned char GAM_MultiVP_fn_ucGetNumberOfColumns(void)
 {
     return g_stEngineStructure.ucNumberOfColumnsInMultiMode;

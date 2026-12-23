@@ -40,6 +40,20 @@ void __cdecl fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdG
 
 void __cdecl fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 
+void fn_vStdGameFree(tdstEngineObject* p_stObject)
+{
+    if (!p_stObject) {
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+    }
+    if (!p_stObject->h_StandardGame) {
+        M_GameFatalError(E_uwGameMiniStructNull);
+    }
+
+    fn_vStdGameFreeInitValueSAI(p_stObject->h_StandardGame);
+    if (p_stObject == MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter)
+        fn_vStdGamePlayerFreeInitValueSAI(p_stObject->h_StandardGame);
+}
+
 /* 0x0042F770 */
 void __cdecl fn_vStdGameDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
@@ -183,6 +197,13 @@ void fn_vStandardGameSetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex, f
         float* p_xCustomFloat;
         p_stStandardGame = _hSO->hLinkedObject.p_stCharacter->h_StandardGame; p_xCustomFloat = &p_stStandardGame->a_xCustomFloats[_lIndex]; *p_xCustomFloat = _xValue;
     }
+}
+
+int fn_lStandardGameGetCustomLongSO(HIE_tdstSuperObject* _hSO, long _lIndex)
+{
+    if ((_lIndex < 2) && (_lIndex >= 0))
+        return _hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_lCustomLongs[_lIndex];
+    return 0;
 }
 
 void fn_vStandardGameSetCustomLongSO(HIE_tdstSuperObject* _hSO, long _lIndex, int _lValue)

@@ -136,6 +136,8 @@
 #include "GLI/Memory.h"
 #include "FON/fontext.h"
 #include "SND/sndspace.h"
+#include "GAM/STRUCTUR/Objects.h"
+#include "GAM/Actions/MS_Micro.h"
 
 extern int g_lSoundObjectTypeAmbiance;
 extern int g_lSoundObjectTypeVoice;
@@ -252,6 +254,47 @@ tdstNodeInterpret* fn_p_stSoundProcedureSetVolume(HIE_tdstSuperObject* p_SuperOb
         break;
     default:
         fn_vOnAIErm_M_UpdateLastError(39, 0);
+    }
+
+    return p_stTree;
+}
+
+extern int SND_CALL SND_fn_bRemoveSemaphoreSound(int s32_SemaphoreId);
+extern void SND_fn_vSaveLastTheme(void);
+extern int SND_fn_bGetLastTheme(SND_tduRefEvt* p_RefEvt);
+extern int SND_CALL SND_fn_bLoadBank(char* pch_NameWithoutExt);
+extern int SND_CALL SND_fn_bUnloadBank(char* pIdStr);
+extern int SND_CALL SND_fn_s32AddSemaphoreSound(int s32_SemaphoreId, int s32_SemaphoreSize);
+extern void fn_vMicroSetActivationFlag(tdstEngineObject* hEngObj, struct tdstMicro_* h_MS_Micro, unsigned char _bActive);
+extern void GAM_fn_vSaveBlockEventSlotMemory(SND_tdstBlockEvent* pst_BlockEvent, int s32_Index);
+extern int SND_CALL SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
+
+tdstNodeInterpret* fn_p_stSaveCurrentSoundRequest(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    SND_tduRefEvt u_RefEvt;
+    SND_tdstBlockEvent* pst_BlockEvent;
+    tdeProcedureId eProcedureId;
+    int s32_Index;
+    tdstGetSetParam stParam;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    s32_Index = stParam.uParam.lValue;
+
+    switch (eProcedureId)
+    {
+    case eProc_SaveCurrentRequest:
+        pst_BlockEvent = SND_fn_pstGetLastEventForObjectTypeSound(g_lSoundObjectTypeMusic);
+        GAM_fn_vSaveBlockEventSlotMemory(pst_BlockEvent, s32_Index);
+        break;
+    case eProc_RestoreRequest:
+        u_RefEvt.pstPtr = GAM_p_stGetBlockEventSlotMemory(s32_Index);
+        SND_fn_s32SendRequestSemaphoreSound(-3, -1, -1, g_lSoundObjectTypeMusic, u_RefEvt, 0, 0);
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(40, 0);
+        break;
     }
 
     return p_stTree;

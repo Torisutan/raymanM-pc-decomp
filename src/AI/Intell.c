@@ -31,6 +31,12 @@ unsigned char ucIsInSchedule = FALSE;
 unsigned char g_ucIsInMacro = 0;
 tdstNodeInterpret *g_p_stTreeMacro = NULL;
 
+tdstNodeInterpret* fn_p_stEvalMacro(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    struct tdstMacro_ *p_stMacro = p_stTree->uParam.p_stMacro;
+    return fn_p_stEvalSubRoutine(p_SuperObjPerso, p_stTree, p_stValue, p_stMacro);
+}
+
 tdstNodeInterpret* fn_p_stEvalColor(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.ulValue = p_stTree->uParam.ulValue;

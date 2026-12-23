@@ -164,6 +164,33 @@ void fn_vDeletePersoAtPositionInList(tdstList* p_List, unsigned char ucPosition)
         Erm_M_UpdateLastError(AI, C_ucErmDefaultChannel, E_uwAIFatalPbDeleteInPersoList, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
 }
 
+void fn_vSortListByModel(tdstList* p_stList, AI_tdstAIModel* _p_stModel)
+{
+    HIE_tdstSuperObject* hPerso;
+    unsigned char ucPos;
+    HIE_tdstSuperObject** p_hSupObjElt;
+    unsigned char ucI;
+    unsigned char ucJ;
+
+    ucPos = 0;
+    ucJ = 0;
+    p_hSupObjElt = (HIE_tdstSuperObject**)HMU_fn_p_vMalloc(p_stList->ucNbElt, 1);
+    hPerso = fn_p_stGetPersoInList(p_stList, 0);
+    while (hPerso != NULL)
+    {
+        if ((hPerso->hLinkedObject.p_stCharacter->h_Brain != NULL) && (hPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind->p_stAIModel == _p_stModel))
+            p_hSupObjElt[ucJ++] = hPerso;
+        ucPos++;
+        hPerso = fn_p_stGetPersoInList(p_stList, ucPos);
+    }
+
+    p_stList->ucNbElt = 0;
+    for (ucI = 0; ucI < ucJ; ucI++)
+        fn_vPutInList(p_stList, p_hSupObjElt[ucI]);
+
+    HMU_fn_vFree((void**)&p_hSupObjElt, 1);
+}
+
 void fn_vAddList (tdstList *p_ListA, tdstList *p_ListB)
 {
     unsigned char ucA, ucB, ucSizeA;

@@ -19,6 +19,11 @@ typedef struct COL_tdstElementIndexedTriangles_
 	MTH3D_tdstVector			*d_stListOfFacesNormals;
 	ACP_tdxIndex				xNbFaces;
 	ACP_tdxIndex				xIndexOfParallelBox;
+	GEO_tdstElementIndexedTriangles	*p_stGeometricElementForVisualisation;
+	COL_tdstTripledIndex		*d_stListOfFacesEdges;
+	MTH3D_tdstVector			*d_stListOfEdgesNormals;
+	MTH_tdxReal					*d_xListOfEdgesCoeff;
+	ACP_tdxIndex				xNbEdges;
 } COL_tdstElementIndexedTriangles;
 
 typedef struct COL_tdstIndexedSphere_
@@ -68,6 +73,15 @@ typedef struct COL_tdstCollideObject_
 	MTH_tdxReal					xBoudingSphereRadius;
 	MTH3D_tdstVector			xBoudingSphereCenter;
 } COL_tdstCollideObject;
+
+typedef struct COL_tdstBoundingSphere_
+{
+	MTH3D_tdstVector			stCenterPoint;
+	MTH_tdxReal					xRadius;
+} COL_tdstBoundingSphere;
+
+MTH3D_tdstVector *COL_fn_pGetCenterPointOfBoundingSphere(COL_tdstBoundingSphere *_hBoundingSphere);
+MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(COL_tdstBoundingSphere *_hBoundingSphere);
 
 COL_tdstCollideObject *FUN_00509940(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
 void FUN_005099A0(COL_tdstCollideObject *hObject);

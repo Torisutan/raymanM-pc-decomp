@@ -18,6 +18,9 @@
 #include "GAM/ZeMem.h"
 #include "GAM/Actions/SectInfo.h"
 #include "GAM/MainChar.h"
+#include "MTH/MTH3D.h"
+#include "POS/PosPubSt.h"
+#include "GAM/STRUCTUR/Anim_s.h"
 
 extern unsigned char fn_ucFindFamilyIdOfFamilyType(int otObjectFamilyType);
 extern void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId);
@@ -234,6 +237,24 @@ void __cdecl fn_vForceReinitAllObjects(void)
     fn_vInitAllObjectsWorld(OTI_ReinitTheMap);
     fn_vInitAlwaysModel(OTI_ReinitTheMap);
     CAM_fn_vReInitCameras();
+}
+
+extern void HIE_vChangeFatherAsFirstChild(HIE_tdstSuperObject* hFatherSupObj, HIE_tdstSuperObject* hSupObj);
+extern void HIE_vChangeFatherAsLastChild(HIE_tdstSuperObject* hFatherSupObj, HIE_tdstSuperObject* hSupObj);
+extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector* VectDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* VectA);
+extern tdstFrame3d* fn_p_stGetFrame3d(tdst3dData* h_3dData);
+extern unsigned short g_DEMO_KeybTest;
+extern void MAT_fn_vSetIdentity(MAT_tdstTransformation* _hTransform);
+extern int HIE_g_a_hMatrixStack[50];
+extern unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame);
+
+void fn_vSnifThePlayerIsDead(void)
+{
+    MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCharacterPosition);
+    MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCameraPosition);
+    g_stEngineStructure.bResurection = 0;
+    SND_fn_vKillAllObjectSound();
+    fn_vChangeEngineMode(8);
 }
 
 /* 0x00438840 */

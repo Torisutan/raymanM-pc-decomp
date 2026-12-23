@@ -1,5 +1,6 @@
 #include "CPA_std.h"
 #include "GLD/GLD_Pub.h"
+#include "GAM/Specif/PC/DspFix.h"
 
 extern unsigned int GAM_g_dwClipping_Top;
 extern unsigned int GAM_g_dwClipping_Left;
@@ -9,6 +10,24 @@ extern unsigned int GAM_g_dwOldTop;
 extern unsigned int GAM_g_dwOldLeft;
 extern unsigned int GAM_g_dwOldBottom;
 extern unsigned int GAM_g_dwOldRight;
+
+extern tdstDisplayVignetteDuringPlaying g_stDisplayVignetteDuringPlaying;
+extern void FUN_0040cd40(char *_szName);
+extern void FUN_0040cd50(void);
+
+void fn_vAskToDisplayVignette(char *_szName)
+{
+    if (_szName)
+    {
+        g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette = 1;
+        FUN_0040cd40(_szName);
+    }
+    else
+    {
+        g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette = 0;
+        FUN_0040cd50();
+    }
+}
 
 void GAM_fn_vSetFixClippingCoordinates(int _lTop, int _lLeft, int _lBottom, int _lRight)
 {

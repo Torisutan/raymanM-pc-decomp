@@ -566,3 +566,56 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stGetBestPos(
 
     return(p_stTree);
 }
+
+extern void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _bFlag);
+extern unsigned char CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo);
+
+tdstNodeInterpret* CAM_fn_p_stGetSetMirrorFlag(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    tdeFuncId eFuncId;
+    unsigned char bValue;
+    struct tdstCineinfo_* hCineinfo;
+    HIE_tdstSuperObject* hCamera;
+
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+
+    hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+
+    switch (eFuncId)
+    {
+    case eFunc_Cam_SetMirrorFlag:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        bValue = p_stValue->uParam.ucValue;
+        CAM_fn_vSetMirrorFlag(hCineinfo, bValue);
+        p_stValue->eType = E_vt_Integer; p_stValue->uParam.lValue = (long)bValue;
+
+        p_stValue->uParam.ucValue = bValue; return p_stTree;
+
+    case eFunc_Cam_GetMirrorFlag:
+        bValue = CAM_fn_bGetMirrorFlag(hCineinfo);
+        p_stValue->uParam.lValue = (long)bValue; p_stValue->eType = E_vt_Integer;
+        return p_stTree;
+    }
+
+    return p_stTree;
+}
+
+extern unsigned char CAM_fn_ucGetTransparencyFlag(struct tdstCineinfo_* _hCineinfo);
+
+tdstNodeInterpret* CAM_fn_p_stGetSetTransparencyFlag(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    tdeFuncId eFuncId;
+    long lValue;
+    struct tdstCineinfo_* hCineinfo;
+    HIE_tdstSuperObject* hCamera;
+
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+    hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+
+    lValue = CAM_fn_ucGetTransparencyFlag(hCineinfo);
+    p_stValue->uParam.lValue = lValue; p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}

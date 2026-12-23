@@ -140,6 +140,9 @@ typedef struct	tdstOnlyFrame_ {
 	unsigned short	uwHierarchyNbCouples;
 	unsigned short	uwNumOfFirstHierarchyCouple;
 
+	unsigned short	uwDeformationNb;
+	unsigned short	uwNumOfFirstDeformation;
+
 	unsigned short	uwNumOfSavedFrame;
 
 }	tdstOnlyFrame;
@@ -338,11 +341,11 @@ typedef struct	tdstA3dGENERAL_ {
 	unsigned short	uwNumberOfHierarchies;
 	unsigned short	uwNumberOfNTTO;
 	unsigned short	uwNumberOfSavedFrames;
+	unsigned short	uwNumberOfDeformations;
 
 	unsigned short	uwNumberOfChannels;
 	unsigned short	uwNumberOfFrames;
-	unsigned short	uwNumberOfKeyFrames;
-	unsigned short	uwPCAlign;
+	unsigned long	ulNumberOfKeyFrames;
 	unsigned short	uwNumberOfEvents;
 	unsigned short	uwNumOfFirstPosition;
 
@@ -360,13 +363,12 @@ typedef struct	tdstA3dGENERAL_ {
 	unsigned short	uwNumOfFirstQuaternion;
 	unsigned short	uwNumOfFirstHierarchy;
 	unsigned short	uwNumOfFirstNTTO;
+	unsigned short	uwNumOfFirstDeformation;
 
 	unsigned short	uwNumOfFirstOnlyFrame;
 	unsigned short	uwNumOfFirstChannel;
 	unsigned short	uwNumOfFirstEvent;
 	unsigned short	uwNumOfFirstMorphData;
-
-	unsigned short	uwAlign;
 }	tdstA3dGENERAL;
 
 typedef struct tdstFileMorphData_ {

@@ -14,6 +14,17 @@ typedef union SAV2_tduData_
 	long p_vArray;
 } SAV2_tduData;
 
+typedef enum SAV2_tdeDataType_
+{
+	SAV2_eU8 = 1,
+	SAV2_eU16,
+	SAV2_eU32,
+	SAV2_eFloat,
+	SAV2_eVector,
+	SAV2_eString,
+	SAV2_eNbType
+} SAV2_tdeDataType;
+
 typedef struct SAV2_tdstElement_
 {
 	struct SAV2_tdstElement_ * hNextBrotherDyn;
@@ -37,23 +48,7 @@ typedef struct SAV2_MenuOptionHeader_
 
 typedef struct SAV2_tdstHeader_
 {
-	struct
-	{
-	    unsigned int ulNbCage;
-	    unsigned int ulScore;
-	} aEnvValue[10];
-	unsigned long aForKeyAlgo[4];
-	long EndOfGameIsDone;
-	long MaxIndCurrentEnv;
-	struct SAV2_MenuOptionHeader_ stMenuOptions;
-	unsigned long ulWarnedUserAboutAutoSave;
-	long RevisitMode;
-	long RevisitEnvScore;
-	long RevisitGlobalScore;
-	long RevisitEnvironment;
-	long RevisitOriginEnvironment;
-	char szLevelName[20];
-	char szLevelNameAfterRevisit[20];
+	unsigned long aulData[5];
 } SAV2_tdstHeader;
 
 typedef struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn
