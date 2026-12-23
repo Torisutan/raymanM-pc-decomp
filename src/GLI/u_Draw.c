@@ -66,6 +66,7 @@ MTH_tdxReal GLI_g_fZValueForSprite = MTH_C_ONE;
 #define GLI_SPRITE_MATERIAL_MASK   (GLI_C_lAllIsEnable - GLI_C_lIsTestingBackface - GLI_C_lIsNotGrided)
 
 #include "GAM/Actions/3dData.h"
+#include "GLI/Specif/d3d8.h"
 
 extern unsigned char g_bHasTextureAnimationFinished;
 extern unsigned char g_bTakeCareOfAnimationCoordination;
@@ -107,3 +108,39 @@ void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
 #include "GLI/Texture.h"
 #include "HIE/HieSpObj.h"
 #include "GLI/Specif/PC_UDraw.h"
+
+struct tdstFogParams_;
+extern void FUN_0041D0D0(struct tdstFogParams_ *p_stFog);
+
+void FUN_0041D380(void)
+{
+    GLI_tdstInternalGlobalValuesFor3dEngine *p_stBig = GLI_BIG_GLOBALS;
+
+    if (p_stBig->xFogIsOn && p_stBig->p_stLastComputedFog != p_stBig->p_stActiveFog)
+    {
+        FUN_0041D0D0(p_stBig->p_stActiveFog);
+        p_stBig->p_stLastComputedFog = p_stBig->p_stActiveFog;
+    }
+}
+
+extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
+long GLI_g_lZWriteEnable;
+extern unsigned char GLI_g_ucUnknown5AE861;
+
+void FUN_0041D3C0(void);
+
+long FUN_0041D3F0(void)
+{
+    FUN_0041D3C0();
+    return 1;
+}
+
+void FUN_0041D3C0(void)
+{
+    if (GLI_g_lZWriteEnable != 1)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 14, 1);
+        GLI_g_lZWriteEnable = 1;
+    }
+    GLI_g_ucUnknown5AE861 = 0xFF;
+}

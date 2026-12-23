@@ -103,6 +103,21 @@ struct IDirect3D8Vtbl
 };
 struct IDirect3D8 { struct IDirect3D8Vtbl *lpVtbl; };
 
+typedef struct _D3DCOLORVALUE { float r, g, b, a; } D3DCOLORVALUE;
+typedef struct _D3DVECTOR { float x, y, z; } D3DVECTOR;
+typedef struct _D3DMATERIAL8
+{
+    D3DCOLORVALUE Diffuse, Ambient, Specular, Emissive;
+    float Power;
+} D3DMATERIAL8;
+typedef struct _D3DLIGHT8
+{
+    DWORD Type;
+    D3DCOLORVALUE Diffuse, Specular, Ambient;
+    D3DVECTOR Position, Direction;
+    float Range, Falloff, Attenuation0, Attenuation1, Attenuation2, Theta, Phi;
+} D3DLIGHT8;
+
 struct IDirect3DDevice8Vtbl
 {
     D3D_SLOT(0); D3D_SLOT(1);
@@ -111,8 +126,10 @@ struct IDirect3DDevice8Vtbl
     D3D_SLOT(10); D3D_SLOT(11); D3D_SLOT(12); D3D_SLOT(13); D3D_SLOT(14);
     D3D_METHOD(HRESULT, Present)(IDirect3DDevice8 *, const RECT *, const RECT *, HWND, const RGNDATA *);
     D3D_METHOD(HRESULT, GetBackBuffer)(IDirect3DDevice8 *, UINT, DWORD, IDirect3DSurface8 **);
-    D3D_SLOT(17); D3D_SLOT(18); D3D_SLOT(19); D3D_SLOT(20); D3D_SLOT(21); D3D_SLOT(22); D3D_SLOT(23);
-    D3D_SLOT(24); D3D_SLOT(25);
+    D3D_SLOT(17); D3D_SLOT(18); D3D_SLOT(19); D3D_SLOT(20); D3D_SLOT(21); D3D_SLOT(22);
+    D3D_METHOD(HRESULT, CreateVertexBuffer)(IDirect3DDevice8 *, UINT, DWORD, DWORD, DWORD, IDirect3DVertexBuffer8 **);
+    D3D_METHOD(HRESULT, CreateIndexBuffer)(IDirect3DDevice8 *, UINT, DWORD, D3DFORMAT, DWORD, IDirect3DIndexBuffer8 **);
+    D3D_SLOT(25);
     D3D_METHOD(HRESULT, CreateDepthStencilSurface)(IDirect3DDevice8 *, UINT, UINT, D3DFORMAT, DWORD, IDirect3DSurface8 **);
     D3D_METHOD(HRESULT, CreateImageSurface)(IDirect3DDevice8 *, UINT, UINT, D3DFORMAT, IDirect3DSurface8 **);
     D3D_SLOT(28); D3D_SLOT(29);
@@ -126,15 +143,23 @@ struct IDirect3DDevice8Vtbl
     D3D_METHOD(HRESULT, SetTransform)(IDirect3DDevice8 *, DWORD, const void *);
     D3D_SLOT(38); D3D_SLOT(39);
     D3D_METHOD(HRESULT, SetViewport)(IDirect3DDevice8 *, const D3DVIEWPORT8 *);
-    D3D_SLOT(41); D3D_SLOT(42); D3D_SLOT(43); D3D_SLOT(44); D3D_SLOT(45); D3D_SLOT(46); D3D_SLOT(47); D3D_SLOT(48); D3D_SLOT(49);
+    D3D_SLOT(41);
+    D3D_METHOD(HRESULT, SetMaterial)(IDirect3DDevice8 *, const D3DMATERIAL8 *);
+    D3D_SLOT(43);
+    D3D_METHOD(HRESULT, SetLight)(IDirect3DDevice8 *, DWORD, const D3DLIGHT8 *);
+    D3D_SLOT(45);
+    D3D_METHOD(HRESULT, LightEnable)(IDirect3DDevice8 *, DWORD, BOOL);
+    D3D_SLOT(47); D3D_SLOT(48); D3D_SLOT(49);
     D3D_METHOD(HRESULT, SetRenderState)(IDirect3DDevice8 *, DWORD, DWORD);
     D3D_SLOT(51); D3D_SLOT(52); D3D_SLOT(53); D3D_SLOT(54); D3D_SLOT(55); D3D_SLOT(56); D3D_SLOT(57); D3D_SLOT(58); D3D_SLOT(59); D3D_SLOT(60);
     D3D_METHOD(HRESULT, SetTexture)(IDirect3DDevice8 *, DWORD, IDirect3DTexture8 *);
     D3D_SLOT(62);
     D3D_METHOD(HRESULT, SetTextureStageState)(IDirect3DDevice8 *, DWORD, DWORD, DWORD);
-    D3D_SLOT(64); D3D_SLOT(65); D3D_SLOT(66); D3D_SLOT(67); D3D_SLOT(68); D3D_SLOT(69); D3D_SLOT(70);
+    D3D_SLOT(64); D3D_SLOT(65); D3D_SLOT(66); D3D_SLOT(67); D3D_SLOT(68); D3D_SLOT(69);
+    D3D_METHOD(HRESULT, DrawPrimitive)(IDirect3DDevice8 *, DWORD, UINT, UINT);
     D3D_METHOD(HRESULT, DrawIndexedPrimitive)(IDirect3DDevice8 *, DWORD, UINT, UINT, UINT, UINT);
-    D3D_SLOT(72); D3D_SLOT(73); D3D_SLOT(74); D3D_SLOT(75);
+    D3D_SLOT(72); D3D_SLOT(73); D3D_SLOT(74);
+    D3D_METHOD(HRESULT, CreateVertexShader)(IDirect3DDevice8 *, const DWORD *, const DWORD *, DWORD *, DWORD);
     D3D_METHOD(HRESULT, SetVertexShader)(IDirect3DDevice8 *, DWORD);
     D3D_SLOT(77);
     D3D_METHOD(HRESULT, DeleteVertexShader)(IDirect3DDevice8 *, DWORD);
@@ -169,6 +194,16 @@ struct IDirect3DTexture8Vtbl
 };
 struct IDirect3DTexture8 { struct IDirect3DTexture8Vtbl *lpVtbl; };
 
+typedef struct _D3DVERTEXBUFFER_DESC
+{
+    D3DFORMAT Format;
+    DWORD     Type;
+    DWORD     Usage;
+    DWORD     Pool;
+    UINT      Size;
+    DWORD     FVF;
+} D3DVERTEXBUFFER_DESC;
+
 struct IDirect3DVertexBuffer8Vtbl
 {
     D3D_SLOT(0); D3D_SLOT(1);
@@ -176,6 +211,7 @@ struct IDirect3DVertexBuffer8Vtbl
     D3D_SLOT(3); D3D_SLOT(4); D3D_SLOT(5); D3D_SLOT(6); D3D_SLOT(7); D3D_SLOT(8); D3D_SLOT(9); D3D_SLOT(10);
     D3D_METHOD(HRESULT, Lock)(IDirect3DVertexBuffer8 *, UINT, UINT, BYTE **, DWORD);
     D3D_METHOD(HRESULT, Unlock)(IDirect3DVertexBuffer8 *);
+    D3D_METHOD(HRESULT, GetDesc)(IDirect3DVertexBuffer8 *, D3DVERTEXBUFFER_DESC *);
 };
 struct IDirect3DVertexBuffer8 { struct IDirect3DVertexBuffer8Vtbl *lpVtbl; };
 

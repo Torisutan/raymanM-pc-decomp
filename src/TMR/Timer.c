@@ -729,6 +729,29 @@ void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
 
 
 
+extern unsigned long FUN_0053EEC0(void);
+extern long FUN_0053F280(void);
+
+
+unsigned long fn_ulTimerTickPerSecond(short xType)
+{
+    LARGE_INTEGER stFrequency;
+
+    switch (xType)
+    {
+    case 2:
+        if (FUN_0053F280())
+            return FUN_0053EEC0();
+    case 1:
+        if (QueryPerformanceFrequency(&stFrequency) == TRUE)
+            return stFrequency.LowPart;
+    case 0:
+        TMR_PC_fn_vSetupTimerPeriod();
+        return 1000;
+    }
+    return 0;
+}
+
 /* 0x0053F140 */
 unsigned long __cdecl fn_ulTimerEventTickPerSecond(short channel)
 {

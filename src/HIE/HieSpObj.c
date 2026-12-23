@@ -198,6 +198,47 @@ void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj)
     HIE_M_vIsolate(_hSprObj);
 }
 
+extern void *HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char ucAlign);
+
+HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(long _lSize)
+{
+    HIE_tdstSuperObject *p_stNewSuperObjectTab;
+    HIE_tdstSuperObject *p_stNewSuperObject;
+    long lIndex;
+
+    p_stNewSuperObjectTab = (HIE_tdstSuperObject *)HMU_fn_p_vMalloc(sizeof(HIE_tdstSuperObject) * _lSize, 0);
+    for (p_stNewSuperObject = p_stNewSuperObjectTab, lIndex = 0; lIndex < _lSize; p_stNewSuperObject++, lIndex++)
+    {
+        p_stNewSuperObject->hFirstElementDyn = NULL;
+        p_stNewSuperObject->hLastElementDyn = NULL;
+        p_stNewSuperObject->lNumberOfElementsDyn = 0;
+        p_stNewSuperObject->hNextBrotherDyn = NULL;
+        p_stNewSuperObject->hPrevBrotherDyn = NULL;
+        p_stNewSuperObject->hFatherDyn = NULL;
+        HIE_fn_vSetSuperObjectObjectAndType(p_stNewSuperObject, NULL, 0);
+        p_stNewSuperObject->hVisualBoundingVolume = NULL;
+        p_stNewSuperObject->hCollideBoundingVolume = NULL;
+        p_stNewSuperObject->lDrawModeMask = 0xFFFFFFFF;
+        p_stNewSuperObject->ulFlags = 0;
+        p_stNewSuperObject->hGlobalMatrix = GEO_fn_hCreateMatrix();
+        MAT_fn_vSetIdentity(p_stNewSuperObject->hGlobalMatrix);
+        p_stNewSuperObject->lLastComputeFrame = 0;
+        HIE_fn_vInvalidateOneGlobalMatrix(p_stNewSuperObject);
+        MTH3D_M_vNullVector(&p_stNewSuperObject->stSemiLookAtVector);
+        p_stNewSuperObject->fTransparenceLevel = 255.0f;
+        HIE_fn_vSetSuperObjectExcluLight(p_stNewSuperObject, 0);
+        p_stNewSuperObject->lDisplayPrioriry = 0;
+        p_stNewSuperObject->ulOutlineColor = 0;
+        p_stNewSuperObject->bIsSPO = 0;
+        p_stNewSuperObject->lIL_Status = 0;
+        MTH3D_M_vNullVector(&p_stNewSuperObject->stIL_AmbientColor);
+        MTH3D_M_vNullVector(&p_stNewSuperObject->stIL_ParallelDirection);
+        MTH3D_M_vNullVector(&p_stNewSuperObject->stIL_ParallelColor);
+        p_stNewSuperObject->ucSuperImposedOnWhichViewport = 0;
+    }
+    return p_stNewSuperObjectTab;
+}
+
 extern MAT_tdstTransformation *g_pstMatrix;
 void HIE_fn_vRecUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO)
 {

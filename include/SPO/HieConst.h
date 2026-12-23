@@ -18,6 +18,7 @@ extern "C" {
 #define HIE_C_Flag_ulSemiLookAt					0x00000100
 #define HIE_C_Flag_ulCheckChildren				0x00000200
 #define HIE_C_Flag_ulRenderOnNearPlane			0x00000400
+#define HIE_C_Flag_ulCheckVisibleChildren		0x00000800
 
 #ifndef D_THROW_MGT
 #define HIE_C_Flag_MagnetModification			0x00008000

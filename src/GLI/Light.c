@@ -76,6 +76,45 @@ void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
 
 #include "GLI/light_st.h"
 
+unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, MTH3D_tdstVector *p_stCenter, MTH_tdxReal xRadius)
+{
+    switch (p_stLight->lTypeOfLight)
+    {
+    case GLI_C_lParallelLight:
+    case GLI_C_lAmbientLight:
+        return TRUE;
+
+    case GLI_C_lSphericalLight:
+    case GLI_C_lHotSpotLight:
+    case 7:
+        {
+            MTH3D_tdstVector stDist;
+            MTH3D_tdstVector *p_stPos;
+            MTH_tdxReal xReach;
+
+            p_stPos = ((MTH3D_tdstVector *)&p_stLight->stMatrix.stTransformMatrix.stCol_3);
+            xReach = MTH_M_xAdd(p_stLight->xFar, xRadius);
+            MTH3D_M_vSubVector(&stDist, p_stCenter, p_stPos);
+            return MTH_M_bLess(MTH3D_M_xSqrVector(&stDist), MTH_M_xSqr(xReach));
+        }
+
+    case GLI_C_lParallelLight_With_Limit:
+        {
+            MTH3D_tdstVector stDist;
+            MTH3D_tdstVector *p_stPos;
+            MTH_tdxReal xReach;
+
+            p_stPos = ((MTH3D_tdstVector *)&p_stLight->stMatrix.stTransformMatrix.stCol_3);
+            xReach = MTH_M_xAdd(p_stLight->xRadius, xRadius);
+            MTH3D_M_vSubVector(&stDist, p_stCenter, p_stPos);
+            return MTH_M_bLess(MTH3D_M_xSqrVector(&stDist), MTH_M_xSqr(xReach));
+        }
+
+    default:
+        return TRUE;
+    }
+}
+
 /* 0x00416B40 */
 void __cdecl GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt,
                                      struct GLI_tdstLight_ *p_stLight)
@@ -301,4 +340,44 @@ void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstCol
         p_stColor->xB += p_stLight->stColor.xB;
         break;
     }
+}
+
+void FUN_004176E0(struct GLD_tdstViewportAttributes_ *_p_stVpt, MTH3D_tdstVector *_p_stAmbientColor, MTH3D_tdstVector *_p_stDirection, MTH3D_tdstVector *_p_stColor)
+{
+    static struct GLI_tdstLight_ stAmbientLight;
+    static struct GLI_tdstLight_ stParallelLight;
+
+    stAmbientLight.lTypeOfLight = GLI_C_lAmbientLight;
+    MAT_fn_vSetIdentity(&stAmbientLight.stMatrix);
+    stAmbientLight.b_lOnOff = 1;
+    stAmbientLight.stColor.xR = _p_stAmbientColor->xX;
+    stAmbientLight.stColor.xG = _p_stAmbientColor->xY;
+    stAmbientLight.stColor.xB = _p_stAmbientColor->xZ;
+    stAmbientLight.stColor.xA = 0.0f;
+    stAmbientLight.stZBuffer.p_xZBufferMap = NULL;
+    stAmbientLight.bValid = 1;
+    stAmbientLight.bIsPainting = 0;
+    stAmbientLight.bCreatesShadows = 0;
+    GLI_vSetObjectLighted(&stAmbientLight, 2);
+    if (gs_CurrentNumberOfLightInViewport == C_lMaxLightInViewport)
+        return;
+    gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &stAmbientLight;
+    stParallelLight.lTypeOfLight = GLI_C_lParallelLight;
+    MAT_fn_vSetIdentity(&stParallelLight.stMatrix);
+    stParallelLight.stMatrix.stTransformMatrix.stCol_1.xX = _p_stDirection->xX;
+    stParallelLight.stMatrix.stTransformMatrix.stCol_1.xY = _p_stDirection->xY;
+    stParallelLight.stMatrix.stTransformMatrix.stCol_1.xZ = _p_stDirection->xZ;
+    stParallelLight.b_lOnOff = 1;
+    stParallelLight.stColor.xR = _p_stColor->xX;
+    stParallelLight.stColor.xG = _p_stColor->xY;
+    stParallelLight.stColor.xB = _p_stColor->xZ;
+    stParallelLight.stColor.xA = 0.0f;
+    stParallelLight.stZBuffer.p_xZBufferMap = NULL;
+    stParallelLight.bValid = 1;
+    stParallelLight.bIsPainting = 0;
+    stParallelLight.bCreatesShadows = 0;
+    GLI_vSetObjectLighted(&stParallelLight, 2);
+    if (gs_CurrentNumberOfLightInViewport == C_lMaxLightInViewport)
+        return;
+    gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &stParallelLight;
 }

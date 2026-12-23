@@ -694,7 +694,7 @@ extern GMT_tdxHandleToGameMaterial g_hShadowPolygonGameMaterial;
 extern GLI_tdstTexture             *g_p_stTextureOfTextureShadow;
 
 extern ACP_tdxHandleOfElement      g_p_hHandleOfElementForShadow[SHW_C_xNbMaxOfShadows];
-extern ACP_tdxHandleOfObject       p_hHandleOfGeometricShadowObject[SHW_C_xNbMaxOfShadows];
+extern ACP_tdxHandleOfObject       g_p_hHandleOfGeometricShadowObject[SHW_C_xNbMaxOfShadows];
 #include "SND/sndldbin.h"
 #include "GLI/Specif/PC_Texture.h"
 void __cdecl GAM_PC_fn_vReseedLoadTables(void);

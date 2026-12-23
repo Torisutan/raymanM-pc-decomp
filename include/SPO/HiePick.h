@@ -13,6 +13,7 @@ typedef struct HIE_tdstPickInfo_
 {
   HIE_tdxHandleToSuperObject hSprObject;
   ACP_tdxHandleOfObject hGeoObject;
+  struct COL_tdstCollideObject_ *hCollideObject;
   GLI_tdstPickedObject stPickedObject;
 } HIE_tdstPickInfo;
 
@@ -35,7 +36,8 @@ extern CPA_EXPORT ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject ( MTH3D_
                                              HIE_tdxHandleToSuperObject hSprObj,
                                              MTH3D_tdstVector *_p_stHit,
                                              MTH3D_tdstVector *_p_stNormal,
-											 HIE_tdxHandleToSuperObject *_p_hSprObjHit);
+											 HIE_tdxHandleToSuperObject *_p_hSprObjHit,
+											 struct GMT_tdstCollideMaterial_ **_p_hColMat);
 
 extern ACP_tdxBool HIE_fn_bIsSegmentIntersectedInCameraSector(POS_tdstCompletePosition *p_stMatA,
                                                               POS_tdstCompletePosition *p_stMatB);

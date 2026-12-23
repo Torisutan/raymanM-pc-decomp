@@ -23,7 +23,7 @@ struct GLI_tdstLight_
 {
     char                     b_lOnOff;
     long                     bThisLightIsZBuffered;
-    short                    lTypeOfLight;
+    unsigned short                    lTypeOfLight;
     MTH_tdxReal              xFar;
     MTH_tdxReal              xNear;
     MTH_tdxReal              xLittleAlpha;
