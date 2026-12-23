@@ -114,6 +114,36 @@ char CAM_fn_cSendSegmentInDynamicWorld
 
 char CAM_fn_cCameraCantGoFailure ( CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stSourcePos, MTH3D_tdstVector *_p_stTargetPos );
 
+char CAM_fn_cCameraCantGoFailure
+(
+	CAM_tdstUpdateCamera	*_p_stStruct,
+	MTH3D_tdstVector		*_p_stSourcePos,
+	MTH3D_tdstVector		*_p_stTargetPos
+)
+{
+
+	MTH3D_tdstVector	stTempVector;
+	MTH_tdxReal			xNorm;
+
+	MTH3D_M_vSubVector(&stTempVector, _p_stTargetPos, _p_stSourcePos);
+	xNorm = MTH3D_M_xNormVector(&stTempVector);
+	xNorm = MTH_M_xAdd(xNorm, MTH_M_xConstFloatToReal(0.35f));
+	MTH3D_M_vNormalizeVector(&stTempVector, &stTempVector);
+	MTH3D_M_vMulScalarVector(&stTempVector, xNorm, &stTempVector);
+	MTH3D_M_vAddVector(&stTempVector, &stTempVector, _p_stSourcePos);
+
+	return CAM_fn_cSendMultiSegment
+	(
+		_p_stStruct,
+		_p_stSourcePos,
+		&stTempVector,
+		CAM_C_xRayCameraSphereToGo1,
+		CAM_C_xRayCameraSphereToGo2,
+		CAM_C_xNumRayCameraCanGo,
+		0
+	);
+}
+
 /* 0x004F08B0 */
 char CAM_fn_cIsWantedPosIncorrect
 (
@@ -394,6 +424,77 @@ void CAM_fn_vFillVectorArray(CAM_tdstUpdateCamera *_p_stStruct, char _cMode)
 	guw_NbVectorArrayCpt = ulCounter;
 
 	stStruct.hCineinfo->eState = eState;
+}
+
+/* 0x004F12F0 */
+char CAM_fn_cFindNewGoodIdealPos
+(
+	CAM_tdstUpdateCamera	*_p_stStruct,
+	MTH3D_tdstVector		*_p_stComputeVector,
+	char					_cMode
+)
+{
+
+	unsigned long		ulCounter;
+	MTH3D_tdstVector	stTempVector, *p_stDir;
+	MTH_tdxReal			xPoundRef;
+
+	MTH3D_M_vNullVector(_p_stComputeVector);
+
+	xPoundRef = MTH_C_ZERO;
+	if(_cMode & C_mode_MORE_CORRECT)
+	{
+		if(_cMode & C_mode_FAILURE)
+		{
+			MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->stCurrentCameraPos, &_p_stStruct->stTargetedPersoPos);
+		}
+		else
+		{
+			MTH3D_M_vSubVector(&stTempVector, &_p_stStruct->stWantedCameraPos, &_p_stStruct->stTargetedPersoPos);
+		}
+		xPoundRef = CAM_fnx_ComputePosPound(_p_stStruct, &stTempVector);
+	}
+
+	CAM_fn_vFillVectorArray(_p_stStruct, _cMode);
+
+	qsort
+	(
+		gast_VectorArrayCpt,
+		guw_NbVectorArrayCpt,
+		sizeof(tdst_PosPound),
+		CAM_fni_ComparePositions
+	);
+
+	for ( ulCounter = 0; ulCounter < guw_NbVectorArrayCpt; ulCounter ++ )
+	{
+		p_stDir = &gast_VectorArrayCpt[ulCounter].stDir;
+		if
+		(
+			CAM_fnc_IsDirectionCorrect
+			(
+				_p_stStruct,
+				p_stDir,
+				gast_VectorArrayCpt[ulCounter].xPound,
+				xPoundRef,
+				_cMode
+			)
+			&&
+			CAM_fn_cFindCorrectPosWithDir
+			(
+				_p_stStruct,
+				p_stDir,
+				_p_stComputeVector,
+				_cMode
+			)
+		)
+		{
+			if(ulCounter == 0)
+				return 1;
+			return 2;
+		}
+	}
+
+	return 0;
 }
 
 /* 0x004F1450 */

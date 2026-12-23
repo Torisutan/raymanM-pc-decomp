@@ -71,6 +71,13 @@ void __cdecl fn_vStdGameSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
     }
 }
 
+void __cdecl fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
+{
+    SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPoints, SAI_ePlayerSaveCurrentValue);
+    SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPointsMax, SAI_ePlayerSaveCurrentValue);
+    SAI_fn_bInsertCharInTable((void *)&h_StdGame->ucHitPointsMaxMax, SAI_ePlayerSaveCurrentValue);
+}
+
 /* 0x0042F880 */
 void __cdecl fn_vStdGameFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
@@ -78,6 +85,13 @@ void __cdecl fn_vStdGameFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
     if (h_StdGame->eInitFlagWhenDeadOrTaken == 5) {
         SAI_fn_bRemoveValueFromTable(&h_StdGame->ucMiscFlags, (SAI_tdeFlags)0x200);
     }
+}
+
+void __cdecl fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
+{
+    SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPoints, SAI_ePlayerSaveCurrentValue);
+    SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPointsMax, SAI_ePlayerSaveCurrentValue);
+    SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPointsMaxMax, SAI_ePlayerSaveCurrentValue);
 }
 
 void fn_vSetHitPointsToInitValue(tdstEngineObject* _p_stObject)
@@ -144,4 +158,11 @@ unsigned char __cdecl fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstS
 {
     register MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(hSupObj,StandardGame);
     return (unsigned char)(hStdGame ? fn_ucStandardGameGetTransparencyZoneMax(hStdGame) : C_TRANSPARENCY_ZONE_MAX);
+}
+
+unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_SprObj)
+{
+    if (M_GetMSHandle(_h_SprObj, StandardGame))
+        return (TRUE);
+    return (FALSE);
 }

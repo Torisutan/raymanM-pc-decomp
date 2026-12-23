@@ -33,6 +33,23 @@
 
 static unsigned char g_bShowLight;
 
+void __cdecl fn_vMSLightSetLight(MS_tdxHandleToMSLight h_MSLight, struct GLI_tdstLight_ *p_stLight)
+{
+    h_MSLight->p_stLight = p_stLight;
+}
+
+MTH_tdxReal   __cdecl fn_xMSLightGetGiroStep(MS_tdxHandleToMSLight h_MSLight)                  { return(h_MSLight->xStepGiro); }
+
+void          __cdecl fn_vMSLightSetGiroAngle(MS_tdxHandleToMSLight h_MSLight, MTH_tdxReal xAngle)  { h_MSLight->xGiroAngle=xAngle; }
+
+MTH_tdxReal   __cdecl fn_xMSLightGetGiroAngle(MS_tdxHandleToMSLight h_MSLight)                 { return(h_MSLight->xGiroAngle); }
+
+MTH_tdxReal   __cdecl fn_xMSLightGetPulseStep(MS_tdxHandleToMSLight h_MSLight)                 { return(h_MSLight->xStepPulse); }
+
+void          __cdecl fn_xMSLightSetPulseStep(MS_tdxHandleToMSLight h_MSLight, MTH_tdxReal xStep)  { h_MSLight->xStepPulse=xStep; }
+
+MTH_tdxReal   __cdecl fn_xMSLightGetPulseMaxRange(MS_tdxHandleToMSLight h_MSLight)             { return(h_MSLight->xMaxRangePulse); }
+
 unsigned int fn_ulLightSizeOf(void)
 {
     return 0x40;
@@ -64,6 +81,22 @@ void __cdecl fn_vLightDesinit(struct tdstEngineObject_ *p_stObject, int eObjectI
     {
         M_GameFatalError(E_uwGameMiniStructNull);
     }
+}
+
+void __cdecl fn_vLightCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
+{
+    void *p_stLight;
+    void *hLightInSector;
+
+    p_stLight      = fn_p_stMSLightGetLight(_p_stObjectDest->h_MSLight);
+    hLightInSector = fn_hMSLightGetLightNodeInSector(_p_stObjectDest->h_MSLight);
+
+    memcpy(_p_stObjectDest->h_MSLight, _p_stObjectSrc->h_MSLight, fn_ulLightSizeOf());
+
+    fn_vMSLightSetLight(_p_stObjectDest->h_MSLight, p_stLight);
+    GLI_vCopyLight(fn_p_stMSLightGetLight(_p_stObjectDest->h_MSLight),
+                   fn_p_stMSLightGetLight(_p_stObjectSrc->h_MSLight));
+    fn_vMSLightSetLightNodeInSector(_p_stObjectDest->h_MSLight, hLightInSector);
 }
 
 /* 0x00431B70 */

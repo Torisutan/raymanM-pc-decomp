@@ -137,6 +137,13 @@ void __cdecl INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice);
 
 void __cdecl INO_PC_vSetStoredValue(int lValue);
 
+INO_tdhDevice __cdecl INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize)
+{
+    if (IPT_PC_g_bMouseEnabled != 0)
+        return INO_fn_hCreateDevice(0x12, (short)uwHistoricSize);
+    return (INO_tdhDevice)0;
+}
+
 /* 0x004C4C40 */
 short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice)
 {
@@ -195,6 +202,11 @@ void __cdecl INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice)
         pDevice->m_wRecordNumber = (short)(wState + 1);
     p_stDest[pDevice->m_wHistoricHead].ulTimeCount = pDevice->m_ulLastTimeCount;
     p_stDest[pDevice->m_wHistoricHead].ulButtons = pstMouse->ulButtons;
+}
+
+float __cdecl INO_PC_xGetMouseAxis(INO_tdstDevice *pDevice)
+{
+    return ((INO_PC_tdstMouseState *)pDevice->m_p_stState)->fAxis;
 }
 
 /* 0x004C52A0 */

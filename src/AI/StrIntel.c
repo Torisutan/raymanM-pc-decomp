@@ -11,6 +11,11 @@
 #include "HIE/HieSpObj.h"
 #include "AI/List.h"
 
+void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg)
+{
+    Erm_M_UpdateLastError(AI, C_ucErmDefaultChannel, FatalErrorNum, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szMsg);
+}
+
 /* 0x004E8670 */
 void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence)
 {

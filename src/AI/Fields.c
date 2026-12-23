@@ -56,6 +56,34 @@ unsigned char __cdecl fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject 
 
 #include "GAM/Actions/3dData.h"
 
+unsigned char fn_ucGetFieldShadowScaleX(HIE_tdstSuperObject *hSuperObjPerso, tdstGetSetParam *p_stGetSetParam)
+{
+	M_Full_GetSetParam_Float(p_stGetSetParam, fn_x3dDataGetShadowScaleXFromSO(hSuperObjPerso));
+
+    return(C_VALID_GET);
+}
+
+unsigned char fn_ucSetFieldShadowScaleX(HIE_tdstSuperObject *hSuperObjPerso, tdstGetSetParam *p_stGetSetParam)
+{
+	fn_v3dDataSetShadowScaleXInSO(hSuperObjPerso, M_GetSetParam_xValue(p_stGetSetParam));
+
+    return(C_VALID_SET);
+}
+
+unsigned char fn_ucGetFieldShadowScaleY(HIE_tdstSuperObject *hSuperObjPerso, tdstGetSetParam *p_stGetSetParam)
+{
+	M_Full_GetSetParam_Float(p_stGetSetParam, fn_x3dDataGetShadowScaleYFromSO(hSuperObjPerso));
+
+    return(C_VALID_GET);
+}
+
+unsigned char fn_ucSetFieldShadowScaleY(HIE_tdstSuperObject *hSuperObjPerso, tdstGetSetParam *p_stGetSetParam)
+{
+	fn_v3dDataSetShadowScaleYInSO(hSuperObjPerso, M_GetSetParam_xValue(p_stGetSetParam));
+
+    return(C_VALID_SET);
+}
+
 /* 0x00506DB0 */
 unsigned char __cdecl fn_ucGetFieldPosition(HIE_tdstSuperObject *hSuperObjPerso,
                                             tdstGetSetParam *p_stGetSetParam)
@@ -170,5 +198,13 @@ unsigned char fn_ucSetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam
 unsigned char fn_ucSetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_fn_vSetRotationAngleForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
+    return 1;
+}
+
+extern void IPT_fn_vSetSectorForPadNumber(unsigned char ucPadNumber, int lSector);
+
+unsigned char fn_ucSetFieldPadSector(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    IPT_fn_vSetSectorForPadNumber(AI_g_ucLastMarioPadUsed, *(int*)p_stGetSetParam);
     return 1;
 }

@@ -139,6 +139,47 @@
 #include "IPT/IPT_Str.h"
 #include "COL/CollObj.h"
 
+extern unsigned short AI_gs_uwNbrBatchOrder;
+extern struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
+extern void AI_vCopyVectorF(MTH3D_tdstVector* _pDst, MTH3D_tdstVector* _pSrc);
+extern void AI_vComputeNewRotationMatrix(MAT_tdstTransformation* hMatrix, MTH3D_tdstVector stImposedAxis, MTH3D_tdstVector stProposedAxis, unsigned short uwMode);
+extern void AI_vCopyVectorV(MTH3D_tdstVector* _pDst, MTH3D_tdstVector* _pSrc);
+extern void TXT_ChangeDefaultColor(float xR, float xG, float xB);
+extern void IPT_fn_vSetKeyAndPadButtonForPadNumber(unsigned char ucPadNumber, unsigned char ucButtonNumber, IPT_tdstEntryElement *hPadButton, long lKey);
+
+tdstNodeInterpret* fn_p_stChangeTextDefaultColor(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    float xR;
+    float xG;
+    tdstGetSetParam stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    xR = (float)stParam.uParam.lValue / 255.0f;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    xG = (float)stParam.uParam.lValue / 255.0f;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    TXT_ChangeDefaultColor(xR, xG, (float)stParam.uParam.lValue / 255.0f);
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stInitKeyBoardPadButton(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    unsigned char ucPadNumber;
+    unsigned char ucButtonNumber;
+    IPT_tdstEntryElement* hPadButton;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucPadNumber = (unsigned char)((stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (float)stParam.uParam.lValue);
+    if (ucPadNumber > 15) ucPadNumber = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucButtonNumber = (unsigned char)((stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (float)stParam.uParam.lValue);
+    if (ucButtonNumber > 16) ucButtonNumber = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hPadButton = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    IPT_fn_vSetKeyAndPadButtonForPadNumber(ucPadNumber, ucButtonNumber, hPadButton, stParam.uParam.lValue);
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_st_InputProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     IPT_tdstEntryElement* IPT_xHandle;

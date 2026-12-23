@@ -530,3 +530,43 @@ void __cdecl TFMT_vInitScapingTable(MTH_tdxReal _xValue)
     for (i = 0; i < TFMT_MAX_WIDTHTABLEELMENT; i++)
         TFMT_ga_fLetterSpacing[i] = _xValue;
 }
+
+/* 0x0043CA30 */
+void TFMT_vUpdateSpacingTable ( char *szText ) {
+  char *szCur ;
+  int i ;
+
+  szCur = strtok (szText, ":") ;
+  TFMT_ga_fLetterSpacing[0] = MTH_M_xDiv(MTH_M_xLongToReal(atol ( szCur )), MTH_M_xLongToReal(1000)) ;
+
+  i=1 ;
+  while ( szCur != NULL && i<TFMT_MAX_WIDTHTABLEELMENT ) {
+    szCur = strtok (NULL, ":") ;
+    if ( szCur != NULL ) {
+
+      TFMT_ga_fLetterSpacing[i] = MTH_M_xDiv(MTH_M_xLongToReal(atol ( szCur )), MTH_M_xLongToReal(1000)) ;
+      i++;
+
+      *(szCur-1) = ':' ;
+    }
+  }
+}
+
+/* 0x0043CAB0 */
+void TFMT_vUpdateScaleTable ( char *szText ) {
+  char *szCur ;
+  int i ;
+
+  szCur = strtok (szText, ":") ;
+  TFMT_ga_fLetterScale[0] = MTH_M_xDiv(MTH_M_xLongToReal(atol ( szCur )), MTH_M_xLongToReal(1000)) ;
+  i=1 ;
+  while ( szCur != NULL && i<TFMT_MAX_WIDTHTABLEELMENT ) {
+    szCur = strtok (NULL, ":") ;
+    if ( szCur != NULL ) {
+      TFMT_ga_fLetterScale[i] = MTH_M_xDiv(MTH_M_xLongToReal(atol ( szCur )), MTH_M_xLongToReal(1000)) ;
+    i++;
+      *(szCur-1) = ':' ;
+    }
+  }
+  TFMT_ga_ulNbScale = i ;
+}

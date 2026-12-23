@@ -10,6 +10,17 @@ void __cdecl fnInvertPad(void)
     AI_PAD_lCurYValue = -AI_PAD_lCurYValue;
 }
 
+/* 0x0043F3A0 */
+void __cdecl fnRandomPad(void)
+{
+    float Test;
+
+    Test = (float) (rand() *2);
+    Test /= (float) RAND_MAX;
+    AI_PAD_lCurXValue *= Test;
+    AI_PAD_lCurYValue *= Test;
+}
+
 #include "TMR/TMR.h"
 #include "GAM.h"
 #include "GAM/PlayAnim.h"

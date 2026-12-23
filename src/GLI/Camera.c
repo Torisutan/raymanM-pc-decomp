@@ -10,6 +10,11 @@
 #include "GLI/watrplan.h"
 #include "GLI/Specif/PC_WatrPlan.h"
 
+void __cdecl GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource )
+{
+    memcpy(p_stCamDest, p_stCamSource, sizeof(struct GLI_tdstCamera_));
+}
+
 void GLI_xSetCameraNearFar(GLI_tdstCamera* p_stCam, float xNear, float xFar)
 {
     p_stCam->xNear = 0.25f;
@@ -17,6 +22,18 @@ void GLI_xSetCameraNearFar(GLI_tdstCamera* p_stCam, float xNear, float xFar)
         p_stCam->xFar = 100000.0f;
     else
         p_stCam->xFar = xFar;
+}
+
+void __cdecl GLI_xGetCameraMatrix(GLI_tdstCamera *p_stCam, POS_tdstCompletePosition *p_stMatrix)
+{
+
+    *p_stMatrix = p_stCam -> stMatrix ;
+}
+
+void __cdecl GLI_xSetCameraMatrix(GLI_tdstCamera *p_stCam, POS_tdstCompletePosition *p_stMatrix)
+{
+
+    p_stCam -> stMatrix = *p_stMatrix ;
 }
 
 void GLI_xSetCameraAspectAndRatio(GLI_tdstCamera* p_stCam, float xAlphaX, float xRatio)

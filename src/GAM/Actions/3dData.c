@@ -51,6 +51,12 @@ unsigned long __cdecl fn_ul3dDataSizeOf(void)
 	return(sizeof(struct tdst3dData_));
 }
 
+void __cdecl fn_v3dDataInitValueSAI(MS_tdxHandleTo3dData h_3dData)
+{
+    SAI_fn_bInsertArrayInTable((void *)&h_3dData->stGLIObjectMatrix,
+                               sizeof(POS_tdstCompletePosition), M_3dData_SAIFlags);
+}
+
 void __cdecl fn_v3dDataFreeInitValueSAI(MS_tdxHandleTo3dData h_3dData)
 {
     SAI_fn_bRemoveValueFromTable((void *)&h_3dData->stGLIObjectMatrix, M_3dData_SAIFlags);

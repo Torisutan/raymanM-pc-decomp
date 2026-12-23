@@ -2,6 +2,45 @@
 
 tdxHandleToState __cdecl fn_hGetTargetStateInTransition(tdxHandleToTransition h_Transition);
 
+tdxHandleToState fn_hGetNextStateInState(tdxHandleToState h_State)
+{
+ return(h_State->h_NextState);
+}
+
+DNM_tdxHandleToMecIdentityCard fn_hGetStateMechanicsIdCard(tdxHandleToState h_State)
+{
+ return(h_State->h_LinkedMechanicsIdCard);
+}
+
+unsigned char fn_ucGetStateCustomBits(tdxHandleToState h_State)
+{
+ return(h_State->ucCustomBits);
+}
+
+tdxHandleToState fn_hGetStateToGoInTransition(tdxHandleToTransition h_Transition)
+{
+ return(h_Transition->h_StateToGo);
+}
+
+tdxHandleToState fn_hGetTargetStateInTransition(tdxHandleToTransition h_Transition)
+{
+ return(h_Transition->h_TargetState);
+}
+
+tdxHandleToTransition fn_hIfExistTransitionalWithTargetState(tdxHandleToState  h_State, tdxHandleToState h_TargetState)
+{
+  struct tdstTransition_ *p_stTransition;
+
+	for (p_stTransition = LST2_M_StaticGetFirstElement(&h_State->hForTransitionArray); p_stTransition != NULL; p_stTransition = LST2_M_StaticGetNextElement(p_stTransition))
+	{
+		if	(fn_hGetTargetStateInTransition(p_stTransition) == h_TargetState)
+		{
+			return	p_stTransition;
+		}
+	}
+	return NULL;
+}
+
 /* 0x00447FE0 */
 long __cdecl fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_TargetState)
 {

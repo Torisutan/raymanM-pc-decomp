@@ -65,6 +65,7 @@ typedef enum e_uwAIErrNumber_{
 		E_uwAIFatalBadEntryAIModel,
 		E_uwAIWrongOperatorInLeftAffect,
 		E_uwAIDivisionByZero,
+		E_uwAIFatalUnknown_42,
 		E_uwAIFatalNoDynamics,
 		E_uwAIFatalUnknownButton,
 		E_uwAIFatalReferenceNotLoaded,

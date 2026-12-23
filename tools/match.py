@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Byte-match one function of our C against RaymanM.exe (VC6 SP5+PP, relocations masked).
 
-  python tools/match.py SYM --addr 0x00401234 --src src/IPT/IPT_Main.c [--flags "-O2 -Gy"] [-q]
+  python tools/match.py SYM --addr 0x00401234 --src src/IPT/IPT_Main.c [--flags "-O2 -Gy -MD"] [-q]
 
 Exit 0 EXACT, 1 differs, 2 error. Without -q a differing function prints an aligned
 instruction diff (relocated operands masked on both sides).
@@ -21,7 +21,7 @@ def main():
     ap.add_argument("sym")
     ap.add_argument("--addr", required=True)
     ap.add_argument("--src", required=True)
-    ap.add_argument("--flags", help="replace the default -O2 -Gy")
+    ap.add_argument("--flags", help="replace the default -O2 -Gy -MD")
     ap.add_argument("-I", dest="inc", action="append", default=[], help="extra include dir")
     ap.add_argument("-D", dest="defs", action="append", default=[], help="extra define")
     ap.add_argument("-q", action="store_true")

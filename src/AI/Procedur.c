@@ -840,6 +840,82 @@ tdstNodeInterpret *__cdecl fn_p_stLinkTableProcedure(
     return p_stTree;
 }
 
+/* 0x004C7C80 */
+tdstNodeInterpret *__cdecl fn_p_stBuildObjectTableFromTableAndStringProcedure(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+    tdstGetSetParam    stParam;
+    enum tdeProcedureId_  eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    char                 *pszChar;
+
+    M_EvalNextParameter(&stParam);
+    switch (eProcedureId)
+    {
+    case eProc_BuildObjectTableFromFormattedString:
+    {
+        float         xScreenWidth;
+        long          lStart, lEnd;
+        tdstTfmtStatus stStatus;
+
+        pszChar = fn_szGetStringFromTextOrStringParam(&stParam);
+        M_EvalNextParameter(&stParam);
+        xScreenWidth = M_ReturnParam_xValue(&stParam);
+        M_EvalNextParameter(&stParam);
+        lStart = M_ReturnParam_lValue(&stParam);
+        M_EvalNextParameter(&stParam);
+        lEnd = M_ReturnParam_lValue(&stParam);
+
+        if (lStart < 0)
+            lStart = 0;
+
+        TFMT_wPositionModulesAccordingToText(&stStatus, p_SuperObjPerso, pszChar,
+                                             lStart, lEnd, xScreenWidth, NULL, -1);
+    }
+        return p_stTree;
+
+    case eProc_BuildObjectTableFromTableAndString:
+    {
+			short wNbObjectsInTargetTable = 0, wNbObjectsInSourceTable = 0;
+			short wTargetObject = 0;
+
+			tdxHandleToObjectsTablesList hSourceObjectTable = M_GetSetParam_hObjectTable(&stParam);
+
+			tdxHandleToObjectsTablesList hTargetObjectTable = fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(p_SuperObjPerso,3dData));
+			wNbObjectsInTargetTable = fn_uwGetObjectTableNumberOfelements(hTargetObjectTable);
+			wNbObjectsInSourceTable = fn_uwGetObjectTableNumberOfelements(hSourceObjectTable);
+
+			M_EvalNextParameter(&stParam);
+			pszChar = fn_szGetStringFromTextOrStringParam(&stParam);
+
+			while ( (*pszChar) && (wTargetObject < wNbObjectsInTargetTable) )
+			{
+
+				short wSourceObject = toupper(*pszChar) - ' ';
+				if ( wSourceObject < 0 || wSourceObject >= wNbObjectsInSourceTable )
+					wSourceObject = 0;
+
+				fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, hSourceObjectTable, wTargetObject, wSourceObject);
+
+				pszChar ++;
+				wTargetObject ++;
+			}
+
+			while ( wTargetObject < wNbObjectsInTargetTable )
+			{
+
+				fn_vCopyObjectFromObjectTabletoAnother(hTargetObjectTable, hSourceObjectTable, wTargetObject, 0);
+
+				wTargetObject ++;
+			}
+    }
+        return p_stTree;
+
+    default:
+        break;
+    }
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stModuleControlProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     int lModuleId;
@@ -1031,6 +1107,19 @@ tdstNodeInterpret* fn_p_stNoneProcedure(tdstNodeInterpret* p_stTree, tdstNodeInt
     return p_stTree2;
 }
 
+tdstNodeInterpret* fn_p_stTraceProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stValue;
+    static int s_iActivated;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+
+    if (s_iActivated)
+        printf("trace %d\n", (stValue.eType == E_vt_Float) ? MTH_M_xRealToLong(stValue.uParam.xValue) : stValue.uParam.lValue);
+
+    return p_stTree;
+}
+
 /* 0x004C8780 */
 tdstNodeInterpret *__cdecl fn_p_stChangeComportIntelligenceProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -1191,6 +1280,25 @@ tdstNodeInterpret *__cdecl fn_p_stTurnProcedure(
 }
 
 extern void GAM_fn_vWriteStringInUbiIniFile( char *_szKey, char *_szID, char *_szBuffer );
+
+/* 0x004C90D0 */
+tdstNodeInterpret *__cdecl fn_p_stIntToText(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	tdstGetSetParam stParam;
+	char* pszString;
+	int iValue;
+
+	M_EvalNextParameter(&stParam);
+	pszString = (char *)fn_szGetStringFromTextOrStringParam(&stParam);
+
+	M_EvalNextParameter(&stParam);
+	iValue = M_ReturnParam_lValue (&stParam);
+
+	itoa ( iValue, pszString, 10 );
+
+	return(p_stTree);
+}
 
 /* 0x004C9420 */
 void __cdecl fn_vUpdateSuperObjectAfter3DChanges(
@@ -2105,6 +2213,28 @@ tdstNodeInterpret *__cdecl fn_p_stSelectDriver(
     return(p_stTree);
 }
 
+tdstNodeInterpret *__cdecl fn_p_stSetDefaultFormatCharacter(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	tdstGetSetParam		stParam;
+	MTH_tdxReal			xCharWidth;
+	MTH_tdxReal			xLineHeight;
+	MTH_tdxReal			xCharZoom;
+
+	M_EvalNextParameter( &stParam );
+	xCharWidth = M_GetSetParam_xValue(&stParam );
+
+	M_EvalNextParameter( &stParam );
+	xLineHeight = M_GetSetParam_xValue(&stParam );
+
+	M_EvalNextParameter( &stParam );
+	xCharZoom = M_GetSetParam_xValue(&stParam );
+
+	TFMT_vSetDefaultValuesCharacter(xCharWidth, xLineHeight,  xCharZoom);
+
+	return p_stTree;
+}
+
 /* 0x004D0B40 */
 tdstNodeInterpret *__cdecl fn_p_stSelectResolution(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -2740,6 +2870,61 @@ int fni_CompareFloatLess(const void *_pv_Elem1, const void *_pv_Elem2)
     MTH_tdxReal *p_xElement2 = (MTH_tdxReal *)_pv_Elem2;
 
     return (MTH_M_bLess(*p_xElement2, *p_xElement1)) ? -1 : (MTH_M_bEqual(*p_xElement2, *p_xElement1)) ? 0 : 1;
+}
+
+/* 0x004D2D00 */
+tdstNodeInterpret *__cdecl fn_p_stSortArray(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+  tdstGetSetParam			stParam;
+  tdstArray					*p_stArray;
+  unsigned char				ucVarId;
+  long						lNbElements;
+  long						lType;
+  int (*p_fnCompare)(const void *, const void *);
+
+  ucVarId = (unsigned char) M_ucVarIdInterpret(p_stTree);
+  p_stTree ++;
+  p_stArray = (tdstArray*) M_GetDsgVarAddr(AI_M_stGetMindOfSuperObj(p_SuperObjPerso),ucVarId);
+
+  M_EvalNextParameter(&stParam);
+  lNbElements = M_GetSetParam_lValue(&stParam);
+
+  M_EvalNextParameter(&stParam);
+  lType = M_GetSetParam_lValue(&stParam);
+
+  if (lNbElements > (long)p_stArray->ucMaxSize)
+	lNbElements = (long)p_stArray->ucMaxSize;
+
+  switch(p_stArray->eType)
+  {
+  case 5:
+	  {
+
+		  if (lType)
+			p_fnCompare = fni_CompareIntegerGreater;
+		  else
+			p_fnCompare = fni_CompareIntegerLess;
+		  break;
+	  }
+  case 7:
+	  {
+
+		  if (lType)
+			p_fnCompare = fni_CompareFloatGreater;
+		  else
+			p_fnCompare = fni_CompareFloatLess;
+		  break;
+	  }
+  default :
+	  {
+		  return p_stTree;
+		  break;
+	  }
+  }
+
+  qsort((void *)p_stArray->d_ArrayElement, (int)lNbElements, C_SizeOfArrayElement, p_fnCompare);
+  return p_stTree;
 }
 
 /* 0x004D2DB0 */

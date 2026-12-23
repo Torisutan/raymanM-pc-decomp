@@ -223,6 +223,15 @@ extern CPA_EXPORT void
 POS_fn_vSetTranslationVector ( POS_tdxHandleToPosition _hMatrix ,
 			                    MTH3D_tdstVector *_p_stTrs );
 
+static __inline
+void POS_fn_vSetTranslationVectorInlined( POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_stTrs )
+{
+	if (_hMatrix->eType == MAT_eTransform_Identity)
+		_hMatrix->eType = MAT_eTransform_Translation;
+	MTH3D_M_vCopyVector((MTH3D_tdstVector *)&_hMatrix->stTransformMatrix.stCol_3, _p_stTrs);
+	_hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
+}
+
 extern CPA_EXPORT void
 POS_fn_vGetTranslationVector( POS_tdxHandleToPosition _hMatrix ,
 			                    MTH3D_tdstVector *_p_stTrs );

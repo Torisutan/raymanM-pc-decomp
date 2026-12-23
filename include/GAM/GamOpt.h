@@ -31,10 +31,14 @@ char szCurrentFileName[CPA_MAX_PATH];
 
  unsigned long ulDetails;
  unsigned long ulScreenSize;
+ unsigned long ulPal60;
+ unsigned long ulScreenSizeLoad;
 
- unsigned long ulFxVolume;
- unsigned long ulMusicVolume;
- unsigned long ulVoiceVolume;
+ long s32VolumeSound;
+ long s32VolumeVoice;
+ long s32VolumeMusic;
+ long s32VolumeAmbiance;
+ long s32VolumeMenu;
 } tdstGameOptions;
 
 extern tdstGameOptions g_stGameOptions;

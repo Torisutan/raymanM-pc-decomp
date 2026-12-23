@@ -1,5 +1,7 @@
-#include <stdlib.h>
 #include "HMU/HMU_Priv.h"
+
+extern void *malloc(unsigned int uiSize);
+extern void free(void *p_vBlock);
 
 unsigned char g_ucHMUModuleId = C_ucModuleNotInitialized;
 HMU_tdstMemoryStructure HMU_g_stMemoryStructure;

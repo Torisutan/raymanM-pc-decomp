@@ -130,6 +130,23 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
 
 extern void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
 
+void __cdecl IPT_PC_fn_vCreateMouseDevice(long _lParam)
+{
+    INO_tdhDevice hDevice;
+
+    if (IPT_PC_g_bMouseEnabled != 0 && IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].hDeviceHandle == (void *)0)
+    {
+        hDevice = INO_PC_hCreateMouseDevice(2);
+        if (hDevice != (INO_tdhDevice)0 && INO_M_bIsConnected(hDevice))
+        {
+            IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].hDeviceHandle = hDevice;
+            IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucValideAndActiveDevice = IPT_C_ActivateDevice;
+            ((INO_PC_tdstMouseState *)hDevice->m_p_stState)->p_fnInitMouseState = INO_PC_wInitMouseState;
+            ((INO_PC_tdstMouseState *)hDevice->m_p_stState)->p_fnInitMouseState(hDevice, (short)_lParam);
+        }
+    }
+}
+
 void IPT_fn_vDesinitInput(void)
 {
     int i;
@@ -137,6 +154,24 @@ void IPT_fn_vDesinitInput(void)
     for (i = 0; i < IPT_E_NumberOfDeviceEvent; i++)
         INO_fn_wInvalidateHandle(&IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
     INO_fn_vRelease();
+}
+
+/* 0x00403C70 */
+IPT_tdstEntryElement *__cdecl IPT_PC_fn_p_stFindEntryByName(char *szName)
+{
+    IPT_tdstEntryElement *hFound;
+    unsigned long         ulI;
+
+    hFound = NULL;
+    for (ulI = 0; ulI < IPT_g_hInputStructure.ulNumberOfEntryElement; ulI++)
+    {
+        if (IPT_g_hInputStructure.d_stEntryElementArray[ulI].p_szEntryName != NULL
+            && _stricmp(IPT_g_hInputStructure.d_stEntryElementArray[ulI].p_szEntryName, szName) == 0)
+        {
+            hFound = &IPT_g_hInputStructure.d_stEntryElementArray[ulI];
+        }
+    }
+    return hFound;
 }
 
 /* 0x00403D40 */
@@ -199,6 +234,19 @@ void IPT_fn_vDesactiveJoystickAndPadControl(void)
     }
 }
 
+void IPT_fn_vActiveJoystickControl(void)
+{
+	unsigned long i;
+	for (i=IPT_E_Pad00DeviceEvent;i<=IPT_E_Pad15DeviceEvent;i++)
+	{
+		if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice==IPT_C_ValideDevice)
+		{
+			IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice=IPT_C_ActivateDevice;
+			INO_fn_wActivateDevice((INO_tdhDevice)IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
+		}
+	}
+}
+
 /* 0x00403F90 */
 IPT_tdxHandleToEntryElement __cdecl IPT_fn_hSearchElementInOptionWithKeyWord(signed short _swEntryType, signed short swPadNumber, signed short _swKeyValue)
 {
@@ -259,6 +307,27 @@ unsigned char __cdecl IPT_fn_bModifyIPTAction(IPT_tdstEntryElement *_hElementToC
 #if !defined(_AI_EXCLUDE_NEVER_USED_) && !defined(_FIRE_DEADCODE_U64_)
 #endif
 
+char *__cdecl IPT_fn_szGetStringOf(IPT_tdxHandleToEntryElement hEntry)
+{
+    IPT_tdstKeyWordElement *p_stKeyWord;
+    unsigned short          uwType;
+    unsigned char           ucSelector;
+
+    p_stKeyWord = hEntry->d_stKeyWordElementArray;
+    uwType = (unsigned short)p_stKeyWord->u_ElementUnion.swKeyWord;
+    if (uwType == (unsigned short)IPT_E_KeyWord_KeyPressed)
+    {
+        ucSelector = IPT_g_hInputStructure.ucKeyboardType;
+        p_stKeyWord++;
+        if (ucSelector == 1)
+            return IPT_fn_p_szGetNameOfKeyName((unsigned short)p_stKeyWord->u_ElementUnion.swKey, 0);
+        return IPT_fn_p_szGetNameOfKeyName((unsigned short)p_stKeyWord->u_ElementUnion.swKey, 1);
+    }
+    if (uwType == (unsigned short)IPT_E_KeyWord_JoystickOrPadPressed)
+        return IPT_fn_p_szGetNameOfKeyName((unsigned short)(p_stKeyWord[2].u_ElementUnion.swKey | 0x8000), 0);
+    return NULL;
+}
+
 /* 0x004044B0 */
 char *__cdecl IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned char ucFrenchOrAmerican)
 {
@@ -292,3 +361,12 @@ typedef char IPT_ct_assert_Input_KeyboardType[(offsetof(IPT_tdstInput, ucKeyboar
 typedef char IPT_ct_assert_Input_EventHistoric[(offsetof(IPT_tdstInput, hEventHistoric) == 0x16D0) ? 1 : -1];
 typedef char IPT_ct_assert_Device_size[(sizeof(IPT_tdstDevice) == 0x124) ? 1 : -1];
 #endif
+
+void IPT_fn_vForceFeedBackRunTime(unsigned int ulCurrentTime)
+{
+    unsigned int i;
+    if (ulCurrentTime != 0) {
+        for (i = 1; i < IPT_E_NumberOfDeviceEvent; i++)
+            INO_fn_vForceFeedBackRunTime(ulCurrentTime, IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
+    }
+}

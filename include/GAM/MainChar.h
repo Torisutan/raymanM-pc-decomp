@@ -12,6 +12,10 @@ extern "C"
 {
 #endif
 
+#include "HDL/HDL.h"
+#include "GAM/GAMHandl.h"
+#include "GAM/GAMLst.h"
+
 #if defined(D_MainChar_StructureDefine)
 
 typedef struct tdstNodeMainCharacter_

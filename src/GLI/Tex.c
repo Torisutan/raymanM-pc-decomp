@@ -23,7 +23,8 @@ long g_lTextureMode = 6;
 #include "GEO/MMGGEO.h"
 #include "ERM/CpaError.h"
 #include "GEO/ErrGEO.h"
-#include <string.h>
+
+extern int _stricmp(const char *szString1, const char *szString2);
 
 #include "GAM.h"
 #include "MMG/Specif/PC_DscFile.h"
@@ -58,6 +59,22 @@ void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
         g_lTextureMode = 5;
     else
         g_lTextureMode = 6;
+}
+
+long __cdecl GLI_lGetTextureMode(void)
+{
+    return g_lTextureMode;
+}
+
+void __cdecl GLI_TEX_vSignalCurrentMemoryChannel(unsigned char ucChannel)
+{
+    GLI_gsCurrentMemoryChannel = ucChannel;
+}
+
+void __cdecl GLI_TEX_vKillMemoryChannel(unsigned char ucChannel)
+{
+    GLI_vUnloadTexture();
+    GLI_fn_vUnallocTextureInChannel(ucChannel);
 }
 
 /* 0x0040EA30 */
@@ -133,3 +150,31 @@ long __cdecl GLI_lGetLog2n(long lSize)
 long GLI_gs_lConvertBufferMipMappingSizeInBytes;
 
 #include "GLI/mater_st.h"
+
+void __cdecl GLI_vRealyComputeLod(GLI_tdstTexture *p_stTexture)
+{
+    if ((p_stTexture->uwHeight > 1) && (p_stTexture->uwWidth > 1))
+    {
+        long lLodH = GLI_lGetLog2n(p_stTexture->uwHeight);
+        long lLodW = GLI_lGetLog2n(p_stTexture->uwWidth);
+
+        if (lLodH > lLodW)
+            p_stTexture->lNumberOfLod = GLI_lGetLog2n(p_stTexture->uwHeight) + 1;
+        else
+            p_stTexture->lNumberOfLod = GLI_lGetLog2n(p_stTexture->uwWidth) + 1;
+    }
+}
+
+void __cdecl TEX_fn_vComputeLODForAllTextures(void)
+{
+    long lIdx;
+
+    lIdx = 0;
+    do {
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[lIdx] != GLI_TEXIsUnallocated &&
+            GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]->lNumberOfLod != 0) {
+            GLI_vRealyComputeLod(GLI_gs_aDEFTableOfTextureAlreadyRead[lIdx]);
+        }
+        lIdx++;
+    } while (lIdx < 1024);
+}

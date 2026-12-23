@@ -31,7 +31,6 @@ typedef struct GLI_tdstInternalGlobalValuesFor3dEngine_
     struct GLD_tdstViewportAttributes_ *p_stVpt;
     struct GEO_tdstGeometricObject_ *p_stObj;
     long lDrawModeMask;
-    long lHierachDrawMask;
     long lCurrentDrawMask;
     long GLD_RenderingCounter;
     long lClippingModeMask;
@@ -50,31 +49,21 @@ typedef struct GLI_tdstInternalGlobalValuesFor3dEngine_
     struct GEO_tdstColor_ GLI_stColorsAdd;
     struct GEO_tdstColor_ GLI_stColorsMul;
 
+    void *pvUnknown_5A588;
+    void *pvUnknown_5A58C;
+    void *pvUnknown_5A590;
     POS_tdstCompletePosition *gs_st_CameraMatrix;
     POS_tdstCompletePosition *gs_st_CurrentMatrix;
     POS_tdstCompletePosition gs_st_CurrentMatrixInverted;
     POS_tdstCompletePosition gs_st_CurrentMatrixMultiplyedWithCameraMatrix;
 
-    float fZClipping;
-    float fWClipping;
-    float fXMinClipping;
-    float fXMaxClipping;
-    float fYMinClipping;
-    float fYMaxClipping;
-    struct GLI_tdstTexture_ *p_stCurrentTexture;
     struct GLI_tdstMaterial_ *hCurrentMaterial;
-
     struct GLI_tdstCamera_ *p_stCurrentCamera;
-
     long xWaterPlaneDistance;
     GLI_tdstAligned3DVector stWaterPlanNormale;
     unsigned long ulColorInitForSprite;
-    unsigned long ulSpecularColorForSprite;
-    float fMulU;
-    float fMulV;
-
-    void *p_TheZListe;
-    unsigned long ulCurrentZTable;
+    void *pvUnknown_5A664;
+    float a4_a4_fUnknown_5A668[4][4];
 
     struct tdstFogParams_ *p_stActiveFog;
     struct tdstFogParams_ *p_stLastComputedFog;
@@ -86,6 +75,9 @@ typedef struct GLI_tdstInternalGlobalValuesFor3dEngine_
     long lDisplayMenuIsDetected;
 
     float xGlobalAlpha;
+    long lUnknown_5A6C8;
+    long lUnknown_5A6CC;
+    short wUnknown_5A6D0;
 }
 GLI_tdstInternalGlobalValuesFor3dEngine;
 

@@ -68,6 +68,11 @@ void __cdecl DNM_fn_vDynamicsInitDefault(DNM_tdstDynamics *_p_stDynamic)
 
 #include "HDL/HDL.h"
 
+void DNM_fn_vInitBaseMechanic (DNM_tdstDynamics *p_stDynamic)
+{
+	DNM_fn_vDynamicsInitDefault (p_stDynamic);
+}
+
 /* 0x0052CC70 */
 void __cdecl DNM_fn_vInitDynamic(DNM_tdstDynamics *p_stDynamic, DNM_tdxHandleToMecIdentityCard hIdCard)
 {

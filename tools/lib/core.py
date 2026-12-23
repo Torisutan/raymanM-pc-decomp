@@ -27,7 +27,7 @@ RM_DEFS = ["/Dinline=__inline", "/DWIN32", "/D_DLL_COMPILATION_MODE", "/DRAYMAN2
 # RaymanM.exe Rich header: c2 13.00.9044 (VC6 SP5 + Processor Pack), LINK 6.00.8447.
 VC6 = LOCAL.get("vc6", "")  # Visual C++ 6.0 SP5 + Processor Pack root (holds VC98/ and Common/)
 VC6_BIN = [os.path.join(VC6, "VC98", "Bin"), os.path.join(VC6, "Common", "MSDev98", "Bin")]
-CC_FLAGS = ["/nologo", "/c"] + os.environ.get("RM_CC_FLAGS", "/O2 /Gy").split()  # see docs/toolchain.md
+CC_FLAGS = ["/nologo", "/c"] + os.environ.get("RM_CC_FLAGS", "/O2 /Gy /MD").split()  # see docs/toolchain.md
 
 
 # ---------------------------------------------------------------- PE

@@ -52,7 +52,7 @@ typedef enum e_uwMmgErrNumber_{
 
 	E_uwMmgPbCanNotInitMmg,
 	E_uwMmgPbCanNotUseDynMode,
-	E_uwMmgPbBagMode,
+
 #endif
 #ifdef D_CheckSystemForBlockWithoutFree
 

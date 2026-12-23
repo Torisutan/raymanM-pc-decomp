@@ -147,6 +147,20 @@ void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
 #include "GAM/Micros.h"
 #include "HIE/HieSpObj.h"
 
+HIE_tdstSuperObject *__cdecl fn_h_SectInfoGetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo)
+{
+	return(h_SectInfo->hCurrentSector);
+}
+
+HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCharacter)
+{
+    if (HIE_fn_ulGetSuperObjectType(_hCharacter) != HIE_C_ulActor)
+        return NULL;
+    if (!((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter))->h_SectInfo)
+        return NULL;
+    return fn_h_SectInfoGetCurrentSector(((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter))->h_SectInfo);
+}
+
 /* 0x0043B530 */
 POS_tdstCompletePosition *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
 {

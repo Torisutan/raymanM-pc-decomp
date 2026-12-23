@@ -11,6 +11,10 @@
 #include "AI/AIMacros.h"
 #include "AI/WPWayPt.h"
 #include "AI/Array.h"
+#include "COL/CollObj.h"
+#include "AI/ConvProc.h"
+#include "AI/EnumVar.h"
+#include "AI/WPgraphe.h"
 
 extern void fn_v_TranslateSOL_FromWhere(struct tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector* _p_stCoordinatesAfter, tdeProcedureId _eProcId);
 
@@ -33,6 +37,48 @@ tdstNodeInterpret* fn_p_stSetLocalLightOnOff(HIE_tdstSuperObject* p_SuperObjPers
         fn_vMSLightSetOnOff(hMSLight, bOnOff);
         return p_stTree;
     }
+    return p_stTree;
+}
+
+extern int strcasecmp(const char* s1, const char* s2);
+extern void fn_vSetDistanceWaypointMin(float xDistWP);
+extern void fn_vSetDistanceWaypointMax(float xDistWP);
+extern void HIE_fn_SO_vSetOutLineMode(HIE_tdstSuperObject * _hSO, char bMode, unsigned int ulColor);
+
+tdstNodeInterpret* fn_p_stWPSetRangeValue(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_vSetDistanceWaypointMin(stParam.uParam.xValue);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_vSetDistanceWaypointMax(stParam.uParam.xValue);
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stPlayAutoDemo(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    char* p_cMapName;
+    char* p_cDemoName;
+    char* p_cNextMapName;
+    char szDemoName[0x28];
+    p_cDemoName = p_cMapName = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    DEMO_fn_vSetTestInputDuringDemo((unsigned char)stParam.uParam.ulValue);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_cNextMapName = fn_szGetStringFromTextOrStringParam(&stParam);
+    if (*p_cNextMapName == '*') {
+        DEMO_fn_vSetMapToLoadWhenDemoFinished(fn_p_szGetLevelName());
+    } else {
+        DEMO_fn_vSetMapToLoadWhenDemoFinished(p_cNextMapName);
+    }
+    GAM_fn_vGetRandomMapAndDemoName(&p_cMapName, &p_cDemoName);
+    if (!p_cMapName)
+        return p_stTree;
+    GAM_fn_vAskToChangeLevel(p_cMapName, 1);
+    sprintf(szDemoName, "Demos\\\\%s\\\\%s", p_cMapName, p_cDemoName);
+    DEMO_fn_vAskToLoadDemo(szDemoName);
+    DEMO_fn_vPrepareForRead(2);
     return p_stTree;
 }
 
@@ -60,6 +106,38 @@ tdstNodeInterpret* fn_p_stSetCharacterMaskedForResearch(HIE_tdstSuperObject* p_S
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     hCharacter = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
     fn_vSetCharacterMaskedForResearch(hCharacter);
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stSetOutlineMode(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdeProcedureId eProcedureId;
+    tdstGetSetParam stParam;
+    HIE_tdstSuperObject* hSuperObj;
+    unsigned int ulRed;
+    unsigned int ulGreen;
+    unsigned char bMode;
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    switch (eProcedureId) {
+    case eProc_SetOutlineMode:
+        fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hSuperObj);
+        break;
+    case eProc_SetOutlineModeSPO:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hSuperObj = (HIE_tdstSuperObject*)stParam.uParam.lValue;
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        return p_stTree;
+    }
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    bMode = (unsigned char)stParam.uParam.ulValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ulRed = stParam.uParam.ulValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ulGreen = stParam.uParam.ulValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    HIE_fn_SO_vSetOutLineMode(hSuperObj, bMode, stParam.uParam.ulValue | ((ulRed << 16) | (ulGreen << 8)));
     return p_stTree;
 }
 

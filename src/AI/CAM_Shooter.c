@@ -154,6 +154,51 @@ tdstNodeInterpret* fn_p_GetViewFinderVMT(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
+extern struct CAM_Shooter_ a_stCamShooter[4];
+extern void fn_InitCSH_Common(void);
+extern float xMouseSensitivityFactor[4];
+extern void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs);
+extern int CSH_fn_bIsInComport(AI_tdstMind* p_stMind, tdstComport* p_stComport);
+extern float CSH_MTH_xAbs(float _v);
+extern int bMovedCameraX;
+extern int lInputAxisV;
+extern int bMovedCameraY;
+extern int lInputAxisZ;
+extern int bMovedX;
+extern int bMovedY;
+extern float xCameraDelayAlign;
+extern unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void);
+
+void fn_InitCSH_Common(void)
+{
+    if (GAM_MultiVP_fn_ucGetNumberOfPlayers() == 2)
+    {
+        stCamShooter_CV.xTheta_Init = 0.4f;
+        stCamShooter_CV.xTheta_Init_mario = 0.4f;
+        stCamShooter_CV.xTheta_Init_Climb = 0.6f;
+        stCamShooter_CV.xDistMax_Init = 6.0f;
+        stCamShooter_CV.xDistMax_Init_mario = 7.0f;
+        stCamShooter_CV.xDistMax_Init_Climb = 8.0f;
+        stCamShooter_CV.xDistMax_Init_Swim = 6.0f;
+    }
+    else
+    {
+        stCamShooter_CV.xTheta_Init = 0.2f;
+        stCamShooter_CV.xTheta_Init_mario = 0.27f;
+        stCamShooter_CV.xTheta_Init_Climb = 0.6f;
+        stCamShooter_CV.xDistMax_Init = 8.3f;
+        stCamShooter_CV.xDistMax_Init_mario = 9.0f;
+        stCamShooter_CV.xDistMax_Init_Climb = 12.0f;
+        stCamShooter_CV.xDistMax_Init_Swim = 8.3f;
+    }
+    stCamShooter_CV.xMouseFactorY = xMouseSensitivityFactor[1];
+    stCamShooter_CV.xMouseFactorX = xMouseSensitivityFactor[1];
+    stCamShooter_CV.vViewFinderRedIconUV1.xX = 0.627f; stCamShooter_CV.vViewFinderRedIconUV1.xY = 0.0f; stCamShooter_CV.vViewFinderRedIconUV1.xZ = 0.0f;
+    stCamShooter_CV.vViewFinderRedIconUV2.xX = 0.75f; stCamShooter_CV.vViewFinderRedIconUV2.xY = 0.125f; stCamShooter_CV.vViewFinderRedIconUV2.xZ = 0.0f;
+    stCamShooter_CV.vViewFinderWhiteIconUV1.xX = 0.502f; stCamShooter_CV.vViewFinderWhiteIconUV1.xY = 0.0f; stCamShooter_CV.vViewFinderWhiteIconUV1.xZ = 0.0f;
+    stCamShooter_CV.vViewFinderWhiteIconUV2.xX = 0.625f; stCamShooter_CV.vViewFinderWhiteIconUV2.xY = 0.125f; stCamShooter_CV.vViewFinderWhiteIconUV2.xZ = 0.0f;
+}
+
 void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, tdeProcedureId eProcedureId, int lTypeOfChange, int lChangingMode, MTH3D_tdstVector* p_stValue)
 {
     MTH3D_tdstVector* p_vWorkVectorValue;

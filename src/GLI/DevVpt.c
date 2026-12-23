@@ -172,6 +172,21 @@ long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev)
     return 0;
 }
 
+BOOL GLD_bGetDeviceAttributes(GLD_tdhDevice hDev, GLD_tdpstDeviceAttributes pstDevAttrib)
+{
+    GLD_tdpstDevice p_stDev;
+
+    g_bGLDBlockSwaping = 1;
+    while (g_bGLDSwapInProgress);
+    p_stDev = GLD_pGetDevice(hDev);
+    if (p_stDev == NULL) {
+        return 0;
+    }
+    memcpy(pstDevAttrib, &p_stDev->stDevAttrib, sizeof(GLD_tdstDeviceAttributes));
+    g_bGLDBlockSwaping = 0;
+    return 1;
+}
+
 /* 0x0040D510 */
 BOOL GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
 {
@@ -235,6 +250,23 @@ unsigned long __cdecl GLI_fn_lIsFullScreenMode(void);
 unsigned long __cdecl GLI_fn_lDisplayModeWidth(void);
 
 unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
+
+BOOL GLD_bGiveSpecificAttributesToViewport(GLD_tdhDevice hNotUsed,
+                                                    GLD_tdhViewport hVP,
+                                                    void          *p_vSpecAttrib)
+{
+    GLD_tdhDevice   hDev;
+    GLD_tdhViewport hOldVP;
+    GLD_tdpstViewport pstView;
+
+    hDev = M_GLD_ParentDeviceHandle(hVP);
+
+    hOldVP = M_GLD_OldViewportHandle(hVP);
+    pstView = (GLD_tdpstViewport)GLD_pGetViewport(hDev, hOldVP);
+    pstView->stViewAttrib.p_vSpecificToXD = p_vSpecAttrib;
+
+    return 1;
+}
 
 BOOL GLD_bReleaseViewportAndDevice(GLD_tdhDevice hDev, GLD_tdhViewport hVP)
 {

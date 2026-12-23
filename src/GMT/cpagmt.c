@@ -39,3 +39,22 @@ ACP_tdxBool __cdecl GMT_fn_xTestCollideIdentifierTypeOfGameMaterial(GMT_tdxHandl
         return FALSE;
     return GMT_fn_xTestCollideMaterialTypeOfIdentifier(hCollideMat, _uwType);
 }
+
+GMT_tdxHandleToCollideMaterial __cdecl GMT_fn_hGetCollideMaterial(GMT_tdxHandleToGameMaterial _hGameMat)
+{
+    return GMT_M_hGetCollideMaterial(_hGameMat);
+}
+
+ACP_tdxBool __cdecl GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(GMT_tdxHandleToGameMaterial _hGameMat,
+                                                                          GMT_tdxMask _xType)
+{
+    GMT_tdxHandleToCollideMaterial hCollideMat;
+
+    if (_xType == 0)
+        return TRUE;
+
+    hCollideMat = GMT_fn_hGetCollideMaterial(_hGameMat);
+    if (!hCollideMat || hCollideMat == GMT_C_InvalidCollideMaterial)
+        return FALSE;
+    return GMT_fn_xMultipleTestCollideIdentifier(hCollideMat, _xType);
+}

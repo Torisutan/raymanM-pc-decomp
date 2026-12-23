@@ -412,6 +412,32 @@ void fn_vSetProcedureActionReturn(tducActionReturn ucActionReturn)
     ucProcedureActionReturn = ucActionReturn;
 }
 
+tducActionReturn fn_ucGetProcedureActionReturn(void)
+{
+    return ucProcedureActionReturn;
+}
+
+/* 0x004EAD90 */
+tdstNodeInterpret *__cdecl fn_p_stEvalProcedure(
+    HIE_tdstSuperObject  *p_SuperObjPerso,
+    tdstNodeInterpret *p_stTree,
+    tdstGetSetParam   *p_stValue)
+{
+    tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree);
+    tdp_fn_p_stProcedureFunctionPtr p_fn_p_stProcedureFunctionPtr;
+
+    p_fn_p_stProcedureFunctionPtr = fn_p_fn_pGetProcedureFunctionPtr(eProcedureId);
+
+    fn_vSetProcedureActionReturn(C_ACTION_ENGINE_CONTINUE);
+
+    p_stTree = p_fn_p_stProcedureFunctionPtr(p_SuperObjPerso, ++p_stTree);
+
+    M_Full_GetSetParam_ActionReturn(p_stValue,
+        fn_ucGetProcedureActionReturn() & ~C_ACTION_FINISHED);
+
+    return p_stTree;
+}
+
 /* 0x004EADE0 */
 tdstNodeInterpret *__cdecl fn_p_stSwapNextParameter(tdstNodeInterpret *p_stTree)
 {

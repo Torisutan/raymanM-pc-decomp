@@ -372,6 +372,88 @@ void CAM_fn_vTakeCareOfCameraAltitude(MS_tdxHandleToCineinfo _hCineinfo, MTH3D_t
 		_p_stNewCameraPosition->xZ = _hCineinfo->hWork->xZMin;
 }
 
+void CAM_fn_vComputeMovePos(CAM_tdstUpdateCamera *_p_stStruct)
+{
+
+	MTH3D_tdstVector		stDir;
+	MTH3D_tdstVector		stCamTargetVector;
+	MTH_tdxReal				xNorm;
+	MTH_tdxReal				xDistMin;
+	MTH_tdxReal				xDistMax;
+	MTH_tdxReal				xAlphaAngle, xThetaAngle;
+
+	if (_p_stStruct->hCineinfoWork->uwIAFlags & C_IAFlags_PositionIsAlreadyComputed)
+	{
+		if(cRefAxisIsAlreadyComputed)
+		{
+			MTH3D_M_vNormalizeVector(&_p_stStruct->stCptPos.stRefAxisZ, &_p_stStruct->hCineinfo->stForceRefAxisZ);
+		}
+		else
+		{
+			MTH3D_M_vSetVectorElements(&_p_stStruct->stCptPos.stRefAxisZ, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+		}
+
+		cNoDynChangeTheta = 1;
+
+		MTH3D_M_vCopyVector(&_p_stStruct->stWantedCameraPos, &_p_stStruct->hCineinfo->stForcePosition);
+		MTH3D_M_vSubVector(&_p_stStruct->stCptPos.stMovePos, &_p_stStruct->stWantedCameraPos, &_p_stStruct->stCurrentCameraPos);
+	}
+
+	else if(!_p_stStruct->hCineinfoWork->hSuperObjectTargeted)
+	{
+		if(cRefAxisIsAlreadyComputed)
+		{
+			MTH3D_M_vNormalizeVector(&_p_stStruct->stCptPos.stRefAxisZ, &_p_stStruct->hCineinfo->stForceRefAxisZ);
+		}
+		else
+		{
+			MTH3D_M_vSetVectorElements(&_p_stStruct->stCptPos.stRefAxisZ, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);
+		}
+
+		CAM_fn_vComputeRefAxis(_p_stStruct, &stDir);
+		MTH3D_M_vCopyVector(&_p_stStruct->stWantedCameraPos, &_p_stStruct->stCurrentCameraPos);
+		MTH3D_M_vNullVector(&_p_stStruct->stCptPos.stMovePos);
+	}
+
+	else
+	{
+
+		MTH3D_M_vSubVector(&stCamTargetVector, &_p_stStruct->stCurrentCameraPos, &_p_stStruct->stTargetedPersoPos);
+
+		if ((stCamTargetVector.xX == _p_stStruct->stCptPos.stRefAxisZ.xX) &&
+			(stCamTargetVector.xY == _p_stStruct->stCptPos.stRefAxisZ.xY))
+
+				stCamTargetVector.xX += MTH_C_Inv2;
+
+		CAM_fn_vComputeRefAxis(_p_stStruct, &stDir);
+
+		CAM_fn_vComputeCameraAxisAngles(_p_stStruct, &stDir, &stCamTargetVector, &xAlphaAngle, &xThetaAngle);
+
+		CAM_fn_vRotateCameraAxis(&stDir, xAlphaAngle, xThetaAngle, &_p_stStruct->stCptPos.stRefAxisZ);
+
+		xNorm = MTH3D_M_xSqrVector(&stCamTargetVector);
+
+		xDistMin = _p_stStruct->hCineinfoWork->xDistMin;
+		xDistMax = _p_stStruct->hCineinfoWork->xDistMax;
+
+		if (MTH_M_bLess(xNorm, MTH_M_xSqr(xDistMin)))
+			xNorm = xDistMin;
+		else if (MTH_M_bGreater(xNorm, MTH_M_xSqr(xDistMax)))
+			xNorm = xDistMax;
+		else
+			xNorm = MTH_M_xSqrt(xNorm);
+
+		if (MTH_M_bLessEqual(xNorm,  MTH_M_xConstFloatToReal(0.01f)))
+			xNorm = MTH_M_xConstFloatToReal(0.01f);
+
+		MTH3D_M_vMulScalarVector(&stDir, xNorm, &stDir);
+
+		MTH3D_M_vAddVector(&_p_stStruct->stWantedCameraPos, &_p_stStruct->stTargetedPersoPos, &stDir);
+		CAM_fn_vTakeCareOfCameraAltitude(_p_stStruct->hCineinfo, &_p_stStruct->stWantedCameraPos);
+		MTH3D_M_vSubVector(&_p_stStruct->stCptPos.stMovePos, &_p_stStruct->stWantedCameraPos, &_p_stStruct->stCurrentCameraPos);
+	}
+}
+
 /* 0x004EECD0 */
 void CAM_fn_vComputeMovePosWithDynTheta(CAM_tdstUpdateCamera *_p_stStruct)
 {

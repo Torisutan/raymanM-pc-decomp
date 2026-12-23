@@ -9,6 +9,15 @@
 #include "GAM/PlayAnim.h"
 
 #include "GAM/PlayAnim/PlayAnim.h"
+#include "AI/Specif/AIOption.h"
+#include "AI/AIMacros.h"
+#include "AI/AI_Erm.h"
+#include "AI/Intell.h"
+#include "AI/WPWayPt.h"
+#include "AI/AITools.h"
+#include "AI/Procedur.h"
+#include "AI/EnumProc.h"
+#include "Safe.h"
 
 /* 0x005062D0 */
 unsigned char __cdecl fn_ucExecuteAction(HIE_tdstSuperObject *p_SuperObjPerso)
@@ -25,6 +34,23 @@ unsigned char __cdecl fn_ucExecuteAction(HIE_tdstSuperObject *p_SuperObjPerso)
         return C_DefaultMetaActionFinished;
 
     return C_DefaultMetaActionNotFinished;
+}
+
+tdstNodeInterpret *fn_p_stSpeakAndWaitEndInit(HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+    p_stTree = fn_p_stDefaultActionInit(p_SuperObjPerso,p_stTree);
+	if(fn_bIsDiscussionOver(p_SuperObjPerso))
+	{
+		fn_vStartLipsSynchro(p_SuperObjPerso,fn_p_stGetActionParamhLipsSynchro(0, p_SuperObjPerso));
+	}
+	return p_stTree;
+}
+
+tducActionReturn fn_ucSpeakAndWaitEnd(HIE_tdxHandleToSuperObject p_SuperObjPerso)
+{
+	if(fn_bIsDiscussionOver(p_SuperObjPerso))
+		return C_DefaultMetaActionFinished;
+	return C_DefaultMetaActionNotFinished;
 }
 
 /* 0x00506380 */

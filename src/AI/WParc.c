@@ -1,8 +1,47 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "AI.h"
 #include "AI/AI_Proto.h"
 #include "AI/StrIntel.h"
 #include "AI/WParc.h"
 #include "AI/AIMacros.h"
+
+
+
+void __cdecl WPARCLST_fn_vDestroy(WP_tdHandleOfListOfArc hList)
+{
+    WP_tdHandleOfArc hElement, hNextElement;
+    int i;
+
+    if (hList) {
+        LST2_M_DynamicForEachMovingElementOf(&hList->m_hArc, hElement, hNextElement, i)
+        {
+            LST2_M_DynamicIsolate(hElement);
+            WPARC_fn_vDestroyArc(hElement);
+        }
+
+#line 93 ".\\AIBase\\WParc.c"
+        HMU_fn_vFree((void **)&hList, 1);
+    }
+}
 
 /* 0x004EDA50 */
 void __cdecl WPARCLST_fn_vAdd(WP_tdHandleOfListOfArc hListOfArc, WP_tdhGraphNode hNode,
@@ -68,6 +107,7 @@ long __cdecl WPARCLST_fn_lChangeCapabilities(WP_tdHandleOfListOfArc hListOfArc,
     return (-1);
 }
 
+
 int WPARCLST_fn_lGetCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, unsigned int* p_ulCapability)
 {
     struct WP_tdstArc_* hElement;
@@ -86,6 +126,9 @@ int WPARCLST_fn_lGetCapabilities(struct WP_tdstListOfArc_* hListOfArc, struct WP
     return -1;
 }
 
+
+
+
 int WPARCLST_fn_lChangeWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, int lWeight)
 {
     struct WP_tdstArc_* hElement;
@@ -103,6 +146,9 @@ int WPARCLST_fn_lChangeWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_td
     }
     return -1;
 }
+
+
+
 
 int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstGraphNode_* hNode, int* p_lWeight)
 {

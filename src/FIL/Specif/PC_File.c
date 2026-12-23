@@ -78,6 +78,14 @@ typedef struct
 char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
 #include "FIL/Specif/PC_Ini.h"
 
+void __cdecl FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListElement hFileNameListElement)
+{
+    LST2_M_DynamicIsolate(hFileNameListElement);
+
+    HMU_fn_vFree((void **)&hFileNameListElement->szFileName, 1);
+    HMU_fn_vFree((void **)&hFileNameListElement, 1);
+}
+
 /* 0x0050CA20 */
 void __cdecl fn_vSetEngineDLLPath(char *szDirectory)
 {
@@ -102,4 +110,115 @@ void FIL_fn_vFirstInit(void)
     if (g_ucFILModuleId == C_ucModuleNotInitialized)
         g_ucFILModuleId = Erm_fn_ucInitErrMsg();
     g_stInternalGeneral = 0xff;
+}
+
+/* 0x0044D320 */
+unsigned char __cdecl FIL_fn_bIsFileExist(char *_szFileName)
+{
+    FILE *p_stFile;
+    unsigned char bExists;
+
+    bExists = 0;
+    p_stFile = fopen(_szFileName, "rb");
+    if (p_stFile != NULL) {
+        fclose(p_stFile);
+        bExists = 1;
+    }
+    return bExists;
+}
+
+/* 0x0044D350 */
+unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFileName)
+{
+    char *pcPath;
+    char *pcVar;
+    char cSavedChar2;
+    char cSavedChar3;
+    unsigned char bResult = 1;
+    char szFullPath[260];
+    char szSavedCwd[260];
+
+    while (strchr(_p_szStartPath, '/') != NULL) {
+        *strchr(_p_szStartPath, '/') = '\\';
+    }
+    while (strchr(_p_szFileName, '/') != NULL) {
+        *strchr(_p_szFileName, '/') = '\\';
+    }
+
+#if defined(RAYMAN2_USER_FOLDER)
+
+    if ((_p_szFileName[0] == '\\') || ((_p_szFileName[0] != '\0') && (_p_szFileName[1] == ':'))) {
+        strcpy(szFullPath, _p_szFileName);
+    } else
+#endif
+    if ((_p_szStartPath[strlen(_p_szStartPath) - 1] == '\\') || (_p_szStartPath[0] == '\0')) {
+        sprintf(szFullPath, "%s%s", _p_szStartPath, _p_szFileName);
+    } else {
+        sprintf(szFullPath, "%s\\%s", _p_szStartPath, _p_szFileName);
+    }
+
+    pcPath = strrchr(szFullPath, '\\');
+    *pcPath = '\0';
+
+    if (_access(szFullPath, 0) == -1) {
+
+    *pcPath = '\\';
+    pcPath = szFullPath;
+    _getcwd(szSavedCwd, sizeof(szSavedCwd));
+
+    if ((pcPath[0] != '\0') && (pcPath[1] == ':')) {
+        cSavedChar2 = pcPath[2];
+        pcPath[2] = '\\';
+        cSavedChar3 = pcPath[3];
+        pcPath[3] = '\0';
+        if (_chdir(pcPath) == -1)
+            bResult = 0;
+        pcPath[2] = cSavedChar2;
+        pcPath[3] = cSavedChar3;
+    }
+
+    while (bResult && (pcVar = strchr(pcPath, '\\')) != NULL) {
+        *pcVar = '\0';
+        if (*pcPath != '\0') {
+            if (_chdir(pcPath) == -1) {
+                _mkdir(pcPath);
+                if (_chdir(pcPath) == -1) {
+                    bResult = 0;
+                }
+            }
+
+            pcPath += strlen(pcPath) + 1;
+            *pcVar = '\\';
+        } else {
+
+            _chdir("\\");
+#if defined(RAYMAN2_USER_FOLDER)
+
+            *pcVar = '\\';
+            pcPath = pcVar + 1;
+#endif
+        }
+    }
+
+    if (_chdir(szSavedCwd) == -1) {
+        bResult = 0;
+    }
+    }
+
+    return bResult;
+}
+
+/* 0x0044D530 */
+unsigned long __cdecl FIL_fn_ulGetFileSize(char *szFileName)
+{
+    int iHandle;
+    long lLength = 0;
+
+    iHandle = _open(szFileName, _O_BINARY, _S_IREAD);
+    if (iHandle != -1) {
+        lLength = _filelength(iHandle);
+        _close(iHandle);
+    }
+
+    return (unsigned long)lLength;
 }

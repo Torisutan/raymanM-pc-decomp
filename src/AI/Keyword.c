@@ -94,6 +94,13 @@ tdstNodeInterpret* fn_p_stNoGMTKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tds
     return p_stTree;
 }
 
+tdstNodeInterpret *__cdecl fn_p_stElseKeyWord(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+	p_stTree--;
+	return fn_p_stSkipThenElseParameter(p_stTree, p_stTree);
+}
+
 /* 0x00501BD0 */
 tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit)
 {
@@ -190,4 +197,56 @@ tdstNodeInterpret* fn_p_stEndWhileKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, 
     if (stValue.uParam.lValue) return p_stWhileInfo->Tree;
     iNumWhile--;
     return p_stTree;
+}
+
+tdstNodeInterpret *__cdecl fn_p_stEngineGotoKeyWord(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+	char szForErrorString[200];
+	tdstNodeInterpret *p_stTempTree;
+	long lValue;
+
+	M_EvalNextParameter(p_stValue);
+	lValue = M_ReturnParam_lValue(p_stValue);
+
+	M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
+
+	if (lValue == 0)
+	{
+		sprintf(szForErrorString,"parameter zero in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
+		M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
+	}
+	else
+		if (lValue < 0)
+		{
+			tdstNodeInterpret *p_stBeginTree = M_GetNodeInterpret(M_GetRuleN(g_p_stIntelligence, g_ucNRule));
+			p_stTempTree = p_stTree+lValue;
+			if (p_stTempTree < p_stBeginTree)
+			{
+				sprintf(szForErrorString,"out of interpret tree (negative) in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
+				M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
+			}
+			else
+				return p_stTempTree;
+		}
+		else
+
+		{
+			long i;
+			p_stTempTree = p_stTree;
+			for (i = 0; i < lValue; i++)
+			{
+				if (M_IsTheEndOfTree(p_stTempTree))
+				{
+					sprintf(szForErrorString,"out of interpret tree (positive) in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
+					M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
+					return p_stTree;
+				}
+				else
+					p_stTempTree++;
+			}
+			return p_stTempTree;
+
+		}
+		return(p_stTree);
 }

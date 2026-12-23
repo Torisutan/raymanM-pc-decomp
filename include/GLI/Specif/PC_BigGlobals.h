@@ -2,7 +2,7 @@
 #define GLI_SPECIF_PC_BIGGLOBALS_H
 #include "MTH/MTH3D.h"
 
-#define GLI_C_lMaxVertexPerObject 2500
+#define GLI_C_lMaxVertexPerObject 5000
 
 typedef struct GLI_tdstAligned3DVector_
 {

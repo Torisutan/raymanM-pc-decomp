@@ -76,6 +76,7 @@ typedef struct INO_PC_tdstMouseState_
     short           hGLDDevice;
     unsigned char   aucPad3[2];
     float           fScale;
+    long            a2_lUnknown_28[2];
     float           fPosX;
     float           fPosY;
     short (__cdecl *p_fnInitMouseState)(struct stDevice *pDevice, short hDev);

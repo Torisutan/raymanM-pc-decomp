@@ -487,6 +487,30 @@ unsigned short __cdecl PLA_fn_uwGetNbFrameInCurrAnim(HIE_tdstSuperObject *p_stSu
 }
 
 
+
+BOOL PLA_fn_bTestNewState(HIE_tdstSuperObject *p_stSuperObject,
+                                  tdxHandleToState h_WantedState)
+{
+    MS_tdxHandleTo3dData  h_Current3dData = M_GetMSHandle(p_stSuperObject, 3dData);
+    tdxHandleToTransition h_Transition;
+
+    if (h_WantedState == fn_h3dDataGetFirstStateOfAction(h_Current3dData))
+        return TRUE;
+
+    h_Transition = fn_hIfExistTransitionalWithTargetState(
+                       fn_h3dDataGetWantedState(h_Current3dData), h_WantedState);
+
+    if (h_Transition == NULL)
+    {
+        if (fn_hIfExistProhibitedState(fn_h3dDataGetWantedState(h_Current3dData), h_WantedState))
+            return FALSE;
+        if (fn_h3dDataGetWantedState(h_Current3dData)->ucTransitionStatusFlag == C_ucProhibitedState)
+            return FALSE;
+    }
+
+    return TRUE;
+}
+
 /* 0x00435050 */
 BOOL PLA_fn_bTestCurrentAction(HIE_tdxHandleToSuperObject p_stSuperObject,tdxHandleToState  h_FirstStateOfAction)
 {

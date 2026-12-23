@@ -180,6 +180,16 @@ unsigned char fn_ucGetDsgVarInteger(void *pMyVarAddr,unsigned char ucIndex,tdstG
 	return(C_VALID_GET);
 }
 
+unsigned char fn_ucGetDsgVarGameMaterial(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
+{
+	C_TypeOfGameMaterial hGameMaterial=( (C_TypeOfGameMaterial) ( *((C_TypeOfGameMaterial *)pMyVarAddr) ) );
+	ucIndex=ucIndex;
+	M_Full_GetSetParam_hGameMaterial(p_stGetSetParam,hGameMaterial);
+	if (!GMT_fn_b_ulIsValid(hGameMaterial))
+		return(C_INVALID_GET);
+	return(C_VALID_GET);
+}
+
 /* 0x004EB960 */
 unsigned char fn_ucGetDsgVarArray(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -201,12 +211,30 @@ unsigned char __cdecl fn_ucGetDsgVar(unsigned char ucId, unsigned char ucIndex,
                                 M_GetDsgVarType(p_stMind, ucId), p_stGetSetParam));
 }
 
+/* 0x004EB9F0 */
+unsigned char fn_ucGetDsgVarValue(void *pMyVarAddr,unsigned char ucIndex,tdeDsgVarTypeId eDsgVarTypeId,tdstGetSetParam *p_stGetSetParam)
+{
+	tdp_fn_ucGetDsgVarFunctionPtr p_fn_ucGetDsgVar=fn_p_fn_pGetDsgVarGetFunctionPtr(eDsgVarTypeId);
+	return(p_fn_ucGetDsgVar(pMyVarAddr,ucIndex,p_stGetSetParam));
+}
+
 /* 0x004EBA10 */
 unsigned char fn_ucSetDsgVarFloat(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
   ucIndex=ucIndex;
   *((C_TypeOfFloat *)pMyVarAddr) = (C_TypeOfFloat)  M_ReturnParam_xValue(p_stGetSetParam);
   return(C_VALID_SET);
+}
+
+/* 0x004EBA80 */
+unsigned char fn_ucSetDsgVarComport(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
+{
+   C_TypeOfComport p_stComport = M_GetSetParam_Dsg_Comport(p_stGetSetParam);
+   ucIndex=ucIndex;
+   *((C_TypeOfComport *)pMyVarAddr) = (C_TypeOfComport) p_stComport;
+   if (p_stComport==NULL)
+ 	 return(C_INVALID_SET);
+   return(C_VALID_SET);
 }
 
 /* 0x004EBAA0 */
@@ -226,6 +254,18 @@ unsigned char fn_ucSetDsgVarWayPoint(void *pMyVarAddr,unsigned char ucIndex,tdst
 	*((C_TypeOfWayPoint *)pMyVarAddr) = (C_TypeOfWayPoint) hWayPoint;
 
     return(C_VALID_SET);
+}
+
+unsigned char fn_ucSetDsgVarList(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
+{
+	tdstList *p_SrcList = (tdstList *) M_GetSetParam_Dsg_List(p_stGetSetParam);
+	tdstList *p_TgtList = (tdstList *)pMyVarAddr;
+
+	ucIndex=ucIndex;
+	p_TgtList->ucNbElt = (unsigned char) M_Min(p_SrcList->ucNbElt, p_TgtList->ucMaxSize);
+	memcpy((void*) p_TgtList->p_hTabElt,(void*) p_SrcList->p_hTabElt,p_TgtList->ucNbElt*C_SizeOfPersoInList);
+
+  return(C_VALID_SET);
 }
 
 /* 0x004EBB10 */

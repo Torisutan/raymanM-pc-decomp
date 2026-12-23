@@ -821,6 +821,202 @@ tdstNodeInterpret *__cdecl fn_p_stCode4PersoLePlusProche(
     return(p_stTree);
 }
 
+tdstNodeInterpret *__cdecl fn_p_stWayFunction(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+  enum tdeFuncId_ eFuncId=M_eFuncIdInterpret(p_stTree-1);
+  MS_tdxHandleToMSWay h_MSWay;
+  long lValue, lIndex;
+  long lWeight;
+  unsigned long ulNewCaps;
+
+  HIE_tdxHandleToSuperObject hNewSuperObjPerso;
+  fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+  h_MSWay = M_GetMSHandle(hNewSuperObjPerso, MSWay);
+
+  if ( h_MSWay == NULL) {
+    switch(eFuncId)
+    {
+      case eFunc_ReseauLitWPAIndex :
+        M_Full_GetSetParam_WayPoint(p_stValue, NULL );
+        break;
+      case eFunc_ReseauLitCapaciteLiaisonAIndex :
+        M_Full_GetSetParam_Caps(p_stValue, (unsigned long)0);
+			default : break;
+    }
+    M_Full_GetSetParam_Integer(p_stValue, -1 );
+    return(p_stTree);
+  }
+
+  switch(eFuncId)
+  {
+  case eFunc_ReseauLitIndexCourant:
+    {
+
+      lValue = MSWay_fn_lGetCurrentIndexInPath (h_MSWay) ;
+
+      M_Full_GetSetParam_Integer(p_stValue, lValue );
+      return(p_stTree);
+	  break;
+
+    }
+
+  case eFunc_ReseauForceIndexCourant:
+    {
+      M_EvalNextParameter( p_stValue );
+      lValue = MSWay_fn_lSetCurrentIndexInPath(h_MSWay, M_GetSetParam_lValue(p_stValue) );
+
+      M_Full_GetSetParam_Integer(p_stValue, lValue );
+      return(p_stTree);
+	  break;
+    }
+
+  case eFunc_ReseauLitPremierIndex:
+    {
+      lValue = MSWay_fn_lGetFirstIndexInPath ( h_MSWay ) ;
+
+      M_Full_GetSetParam_Integer(p_stValue, lValue );
+      return(p_stTree);
+	  break;
+    }
+
+  case eFunc_ReseauLitDernierIndex:
+    {
+      lValue = MSWay_fn_lGetLastIndexInPath ( h_MSWay ) ;
+
+      M_Full_GetSetParam_Integer(p_stValue, lValue );
+      return(p_stTree);
+	  break;
+    }
+		case eFunc_ReseauIncrementIndex :
+      {
+
+        M_EvalNextParameter( p_stValue );
+        lValue=MSWay_fn_lIncrementCurrentIndexInPath(h_MSWay, M_GetSetParam_lValue(p_stValue) );
+
+        M_Full_GetSetParam_Integer(p_stValue, lValue );
+        return(p_stTree);
+		break;
+      }
+    case eFunc_ReseauDecrementIndex :
+      {
+
+        M_EvalNextParameter( p_stValue );
+        lValue=MSWay_fn_lIncrementCurrentIndexInPath(h_MSWay, -(M_GetSetParam_lValue(p_stValue)) );
+
+        M_Full_GetSetParam_Integer(p_stValue, lValue );
+        return(p_stTree);
+		break;
+      }
+    case eFunc_ReseauLitWPAIndex :
+      {
+        WP_tdhWayPoint hWayPoint ;
+
+        M_EvalNextParameter( p_stValue );
+        hWayPoint=MSWay_fn_hGetWayPointOfPath(h_MSWay, M_GetSetParam_lValue(p_stValue) );
+
+        M_Full_GetSetParam_WayPoint(p_stValue, hWayPoint );
+        return(p_stTree);
+		break;
+      }
+    case eFunc_ReseauLitCapaciteLiaisonAIndex :
+      {
+
+        M_EvalNextParameter( p_stValue );
+        lIndex = M_GetSetParam_lValue(p_stValue) ;
+
+        ulNewCaps = MSWay_fn_ulGetCapsForNextWayPointOfPath (h_MSWay, lIndex) ;
+
+        M_Full_GetSetParam_Caps(p_stValue, ulNewCaps);
+        return(p_stTree);
+		break;
+      }
+
+    case eFunc_ReseauChangeCapaciteLiaisonAIndex :
+      {
+
+        M_EvalNextParameter( p_stValue );
+        lIndex = M_GetSetParam_lValue(p_stValue) ;
+        M_EvalNextParameter( p_stValue );
+        ulNewCaps = M_GetSetParam_CapsValue( p_stValue);
+        M_EvalNextParameter( p_stValue );
+        lValue = M_GetSetParam_lValue(p_stValue) ;
+
+        lValue = MSWay_fn_lChangeCapsForNextWayPointOfPath (h_MSWay, lIndex, ulNewCaps, lValue) ;
+
+        M_Full_GetSetParam_Integer(p_stValue, lValue);
+        return(p_stTree);
+		break;
+      }
+    case eFunc_ReseauLitPoidsLiaisonAIndex :
+      {
+
+        M_EvalNextParameter( p_stValue );
+        lIndex = M_GetSetParam_lValue(p_stValue) ;
+
+        lWeight = MSWay_fn_lGetWeightForNextWayPointOfPath (h_MSWay, lIndex) ;
+
+        M_Full_GetSetParam_Integer(p_stValue, lWeight);
+        return(p_stTree);
+		break;
+      }
+    case eFunc_ReseauChangePoidsLiaisonAIndex :
+      {
+
+        M_EvalNextParameter( p_stValue );
+        lIndex = M_GetSetParam_lValue(p_stValue) ;
+        M_EvalNextParameter( p_stValue );
+        lWeight = M_GetSetParam_lValue(p_stValue) ;
+
+        lValue = MSWay_fn_lChangeWeightForNextWayPointOfPath (h_MSWay, lIndex, lWeight) ;
+
+        M_Full_GetSetParam_Integer(p_stValue, lValue);
+        return(p_stTree);
+		break;
+      }
+
+    case eFunc_NetworkGetIndexOfWPInMSWay:
+      {
+
+        WP_tdhWayPoint hWayPoint;
+        M_EvalNextParameter( p_stValue );
+        hWayPoint = M_GetSetParam_WayPointValue(p_stValue);
+
+        lValue = MSWay_fn_lLookForWPInMSWay(h_MSWay, hWayPoint);
+
+        M_Full_GetSetParam_Integer(p_stValue, lValue );
+        return(p_stTree);
+		break;
+      }
+
+    case eFunc_NetworkForceWPToCurrent:
+      {
+        long lIndex;
+
+        WP_tdhWayPoint hWayPoint;
+        M_EvalNextParameter( p_stValue );
+        hWayPoint = M_GetSetParam_WayPointValue(p_stValue) ;
+
+        lIndex = MSWay_fn_lLookForWPInMSWay(h_MSWay, hWayPoint);
+        if (lIndex != -1)
+          lValue = MSWay_fn_lSetCurrentIndexInPath(h_MSWay, lIndex );
+        else
+          lValue = -1;
+
+        M_Full_GetSetParam_Integer(p_stValue, lValue );
+        return(p_stTree);
+		break;
+      }
+
+	default:
+		break;
+  }
+
+  M_AIFatalError(E_uwAIFatalNotValidFunction);
+    return p_stTree;
+}
+
 /* 0x004DFAA0 */
 tdstNodeInterpret *__cdecl fn_p_stMiscFuncOnTypeOfWP(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
@@ -1075,6 +1271,18 @@ tdstNodeInterpret *__cdecl fn_p_stDotProduct(
 
 	M_Full_GetSetParam_Float(p_stValue, xReturnValue );
     return p_stTree;
+}
+
+tdstNodeInterpret *__cdecl fn_p_stGetCPUCounter(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+
+	unsigned long		ulValue;
+
+	ulValue = TMR_fn_ulFastGetInternalCounter();
+
+	M_Full_GetSetParam_Integer(p_stValue, ulValue);
+    return(p_stTree);
 }
 
 /* 0x004E0B30 */
@@ -1465,6 +1673,21 @@ tdstNodeInterpret *__cdecl fn_p_stGetLanguageText(
     return(p_stTree);
 }
 
+/* 0x004E39F0 */
+tdstNodeInterpret *__cdecl fn_p_stTextToInt(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+    tdstGetSetParam stParam;
+    char *pszString;
+
+    M_EvalNextParameter(&stParam);
+    pszString = (char *)fn_szGetStringFromTextOrStringParam(&stParam);
+
+    M_Full_GetSetParam_Integer(p_stValue, atoi(pszString));
+
+    return(p_stTree);
+}
+
 /* 0x004E3A40 */
 tdstNodeInterpret *__cdecl fn_p_stGetNbAvailableResolution(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
@@ -1505,6 +1728,43 @@ tdstNodeInterpret *__cdecl fn_p_stGetBrightness(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
     M_Full_GetSetParam_Integer(p_stValue, GLI_fn_lGetBrightness());
+    return(p_stTree);
+}
+
+/* 0x004E3B40 */
+tdstNodeInterpret *__cdecl fn_p_stGetMSSoundValues(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+    HIE_tdstSuperObject  *hPerso;
+    enum tdeFuncId_       eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+    MS_tdxHandleToMSSound hMSSound;
+    unsigned long         ulValue = 0;
+    long                  xSndValue;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hPerso);
+
+    hMSSound = M_GetMSHandle(hPerso, MSSound);
+
+    if (hMSSound)
+    {
+        switch (eFuncId)
+        {
+        case eFunc_GetSaturationDistance:
+            xSndValue = fn_xMSSoundGetSaturationDistance(hMSSound);
+            ulValue = M_RealToIntSnd(xSndValue);
+            break;
+        case eFunc_GetBackgroundDistance:
+            xSndValue = fn_xMSSoundGetBackGroundDistance(hMSSound);
+            ulValue = M_RealToIntSnd(xSndValue);
+            break;
+        default:
+            M_AIFatalError(E_uwAIFatalNotValidFunction);
+            break;
+        }
+    }
+
+    M_Full_GetSetParam_Integer(p_stValue, ulValue);
+
     return(p_stTree);
 }
 

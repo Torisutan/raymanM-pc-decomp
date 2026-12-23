@@ -102,6 +102,11 @@ void __cdecl GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ 
     gs_CurrentNumberOfLightInViewport = 0;
 }
 
+void __cdecl GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst, struct GLI_tdstLight_ *p_stLightSrc)
+{
+    memcpy(p_stLightDst, p_stLightSrc, sizeof(struct GLI_tdstLight_));
+}
+
 void GLI_xGetLightState(struct GLI_tdstLight_ *p_stLight, long *pb_lOnOff)
 {
     *pb_lOnOff = (p_stLight->b_lOnOff != 0);
@@ -192,6 +197,14 @@ void GLI_vGetLightNearFar(struct GLI_tdstLight_* p_stLight, float* p_xNear, floa
 
     *p_xNear = p_stLight->xNear;
     *p_xFar = p_stLight->xFar;
+}
+
+void __cdecl GLI_vSetLightAlphas(struct GLI_tdstLight_ *p_stLight, MTH_tdxReal xLittleAlpha, MTH_tdxReal xBigAlpha)
+{
+    p_stLight->xLittleAlpha = xLittleAlpha;
+    p_stLight->xBigAlpha = xBigAlpha;
+    p_stLight->xLittleTangent = (float)tan(xLittleAlpha * 0.5f);
+    p_stLight->xBigTangent = (float)tan(xBigAlpha    * 0.5f);
 }
 
 void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float* p_xBigAlpha)

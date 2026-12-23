@@ -56,6 +56,11 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject *hCharacter,
     GMT_fn_hGetMechanicsMaterial((GMT_tdxHandleToGameMaterial)(_hGameMat))
 extern COL_tdstCollisionCase *COL_g_stCollisionCaseReal;
 
+ACP_tdxBool fn_bIsGeometricObjectValidForCollision(ACP_tdxHandleOfObject _hGeoObj)
+{
+    return (ACP_tdxBool)(GEO_xGetGeometricObjectNumberOfPoints(_hGeoObj) >= 1);
+}
+
 /* 0x00541640 */
 void fn_vCollideStaticCharacterWithStaticPhysicals(
     HIE_tdstSuperObject      *_hDynamicCharacter,

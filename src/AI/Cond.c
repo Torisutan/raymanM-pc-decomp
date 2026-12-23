@@ -761,6 +761,17 @@ tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
   return(p_stTree);
 }
 
+tdstNodeInterpret *fn_p_stLipsSynchroCondition(HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
+
+    HIE_tdxHandleToSuperObject hNewSuperObjPerso;
+	fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+	*p_lValue = (long)fn_bIsDiscussionOver(hNewSuperObjPerso);
+	return p_stTree;
+}
+
 /* 0x00503C40 */
 unsigned char fn_bPerso1Point1IntersectPerso2Point2(
     HIE_tdstSuperObject *hPerso1, MTH3D_tdstVector *p_stVertex1,
@@ -1437,3 +1448,10 @@ tdstNodeInterpret *__cdecl fn_p_stIsOf(
 #include "AI/ActParam.h"
 #include "AI/CAM_Tool.h"
 #include "MEC/DNMMth.h"
+
+tdstNodeInterpret *__cdecl fn_p_stIsIsShapnessMax(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+	*p_lValue = 1;
+	return(p_stTree);
+}

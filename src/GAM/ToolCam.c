@@ -18,6 +18,14 @@
 
 void CAM_fn_vLoadCameraConstants(void);
 
+HIE_tdstSuperObject *__cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber)
+{
+	tdxHandleToViewportManagement	hViewport;
+
+	hViewport = CAM_fn_p_stGetViewPortManagement(_lViewportNumber);
+	return (hViewport->hCamera);
+}
+
 /* 0x00437710 */
 void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera)
 {

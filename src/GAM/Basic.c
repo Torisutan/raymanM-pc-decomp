@@ -20,9 +20,72 @@
 #include "GAM/GamSave.h"
 #include "GAM/Macros.h"
 #include "TMR/TimerPrv.h"
+
+void fn_vChangeEngineMode(tdeEngineMode eNewMode)
+{
+
+	if (g_stEngineStructure.eEngineMode == EM_ModeInvalid)
+	{
+		M_GameWarningError(E_uwGameChangeEngineModeOldMode);
+	}
+	if (eNewMode == EM_ModeInvalid || eNewMode >= NbTotalEngineMode)
+	{
+		M_GameFatalError(E_uwGameChangeEngineModeNewMode);
+	}
+	g_stEngineStructure.eEngineMode = eNewMode;
+}
+
+/* 0x0042D310 */
+long __cdecl fn_lAToI(char *szString)
+{
+
+    if ((szString[0]<'0'&&szString[0]>'9')&&szString[0]!='+'&&szString[0]!='-')
+    {
+        M_GameFatalError(E_uwGameAToIBadEntry);
+    }
+    return atoi(szString);
+}
+
 #include "SND/sound3D.h"
 #include "AI/AI_Proto.h"
 #include "GAM/MainChar.h"
+#include "GAM/PlayAnim.h"
+#include "AI/Specif/PC_Function.h"
+#include "GAM/Objinit.h"
+#include "MEC/MecBase.h"
+#include "GAM/Actions/cineinfo.h"
+#include "SAI/SAI.h"
+#include "FIL/FIL_Pub.h"
+#include "FIL/Specif/PC_File.h"
+#include "MMG/Specif/PC_SNAReloc.h"
+#include "GLI/Specif/PC_Globals.h"
+#include "GLD/Specif/DevVpt.h"
+#include "GLI/GLD.h"
+#include "GLD/GLD_Pub.h"
+#include "GLI.h"
+#include "GLI/Specif/PC_Texture.h"
+#include "GEO/GeoMem.h"
+#include "GAM/ZeMem.h"
+#include "SAI/Sai_main.h"
+#include "MMG/CpaMmg.h"
+#include "GLI/Init_Gli.h"
+#include "GAM/Specif/PC_GameITF.h"
+#include "FIL/Specif/PC_Ini.h"
+#include "FIL/Specif/PC_Ini.h"
+#include "GAM/Actions/Specif/PC_MSPrtSrc.h"
+
+void GAM_fn_vSetEngineInFixMode(void)
+{
+    GEO_xSelectMemoryChannel(4);
+    GAM_fn_vSetGameMemoryInFix();
+    AI_fn_vAIUseFixMemory();
+    SAI_fn_vSAIUseFixMemory();
+}
+
+void fn_vSetFirstLevelName(char *_szName)
+{
+    strcpy(g_stEngineStructure.szFirstLevelName, _szName);
+}
 
 char* fn_p_szGetFirstLevelName(void)
 {
@@ -32,6 +95,11 @@ char* fn_p_szGetFirstLevelName(void)
 int fn_lGetSubMapNumber(void)
 {
     return g_stEngineStructure.lSubMapNumber;
+}
+
+void fn_vSetNextLevelName(char *_szName)
+{
+    strcpy(g_stEngineStructure.szNextLevelName, _szName);
 }
 
 char* fn_p_szGetNextLevelName(void)

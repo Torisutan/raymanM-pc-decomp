@@ -24,6 +24,32 @@ int MaxMorphTask = -1;
 
 #include "GLI/VisuSet.h"
 
+void MOR_fn_vCleanMorph (MOR_tdstMorphStruct * mp)
+{
+	if( mp -> bInUse == FALSE)
+	{
+		return;
+	}
+
+	memset(mp , 0 , sizeof (MOR_tdstMorphStruct));
+
+	mp -> bInUse = FALSE;
+}
+
+/* 0x0053AB00 */
+void  fn_vLastDeinitMorphTaskList()
+{
+	ACP_tdxIndex i;
+	for(i=0 ; i<=MaxMorphTask ; i++)
+	{
+
+		if(MorphList[i] . bInUse != FALSE )
+		{
+			MOR_fn_vCleanMorph (MorphList + i);
+		}
+	}
+}
+
 /* 0x0053ACA0 */
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
     HIE_tdstSuperObject *hSuperObject, PO_tdstPhysicalObject *p_stPhysicalObjectToRemove,

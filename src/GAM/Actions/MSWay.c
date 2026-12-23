@@ -65,6 +65,12 @@ void __cdecl fn_vMSWayCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struc
     MSWay_fn_vInitPath(_p_stObjectDest->h_MSWay);
 }
 
+void MSWay_fn_vInitPath (MS_tdxHandleToMSWay hWay)
+{
+
+  MSWay_fn_vDesinitPath(hWay);
+}
+
 /* 0x004440E0 */
 void MSWay_fn_vDesinitPath(MS_tdxHandleToMSWay hWay)
 {

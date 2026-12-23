@@ -24,16 +24,17 @@ typedef struct MOR_stMorphStruct_
 	ACP_tdxBool	bInUse;
 	HIE_tdxHandleToSuperObject hActorSuperObject;
 	ACP_tdxIndex               xStartIndexInObjectTable;
-	ACP_tdxIndex               xEndIndexInObjectTable;
-    unsigned char              ucMorphType;
+	ACP_tdxIndex               axEndIndexInObjectTable[10];
+	unsigned char              ucMorphType;
+	unsigned char              ucbMarkedForTermination;
 	int                        iNbMillisecond;
-	int                        iStart;
-	int                        iEnd;
-	int                        iStep;
-	int                        iCurrent;
-	unsigned short             xChannelIndex;
-	PO_tdxHandleToPhysicalObject hOriginalPhysicalObject;
-	PO_tdxHandleToPhysicalObject p_stMorphPO;
+	ACP_tdxIndex               xChannelIndex;
+	unsigned char              ucNbTarget;
+	MTH_tdxReal                axStart[10];
+	MTH_tdxReal                axEnd[10];
+	MTH_tdxReal                axCurrent[10];
+	PO_tdxHandleToPhysicalObject pOriginalPhysicalObject;
+	PO_tdxHandleToPhysicalObject pMorphedPhysicalObject;
 } MOR_tdstMorphStruct;
 
 void MOR_fn_vSaveOriginalPoints(MOR_tdstMorphStruct* _p_stMP,PO_tdxHandleToPhysicalObject _pPhysicalObject);

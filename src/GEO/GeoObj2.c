@@ -195,3 +195,8 @@ void GEO_vComputeObjectParallelBox(
         }
     }
 }
+
+void GEO_xGetFaceMapDescriptorGameMaterial(ACP_tdxHandleOfFMD hFmd, GMT_tdxHandleToGameMaterial *p_hMaterial)
+{
+    *p_hMaterial = hFmd->hMaterial;
+}

@@ -21,6 +21,13 @@ IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 
 long __cdecl IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement);
 
+long __cdecl IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement)
+{
+    if (_hEntryElement != NULL && _hEntryElement->lState == 1)
+        return IPT_C_TRUE;
+    return IPT_C_FALSE;
+}
+
 unsigned char IPT_fn_bIsJustInvalidated(IPT_tdstEntryElement* _hEntryElement)
 {
     return ((_hEntryElement != NULL) && (_hEntryElement->lState == -1)) ?

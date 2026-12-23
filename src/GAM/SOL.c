@@ -97,6 +97,13 @@ int fn_b_ObjectAlreadyTreatedWithSPO(int _iNbOfTreatedObjects, void** _p_a_Treat
     return bAlreadyDone;
 }
 
+void fn_v_SetOneSpoImmediateTeleportation(HIE_tdstSuperObject* _hLinkedSpo, MTH3D_tdstVector* _p_stTranslation)
+{
+    POS_fn_vSetTranslationVectorInlined(_hLinkedSpo->hGlobalMatrix, _p_stTranslation);
+    _hLinkedSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
+    HIE_fn_vComputeNewRelativeMatrix(_hLinkedSpo);
+}
+
 void fn_v_SetRotationMechanicsImmediateTeleportation(DNM_tdstDynamics* _p_stDynamic, HIE_tdstSuperObject* _p_stSpo, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK)
 {
     if (!((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0)) {

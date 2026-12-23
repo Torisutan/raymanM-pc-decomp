@@ -6,6 +6,23 @@
 
 extern unsigned short g_DEMO_KeybTest;
 
+void __cdecl fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsigned long ulNumberOfChannels)
+{
+    unsigned long ulI;
+
+    *p_hChannelArray = (CHN_tdxHandleToChannelArray)TMP_M_p_Malloc(sizeof(tdstAChannel) * ulNumberOfChannels);
+    for (ulI = 0; ulI < ulNumberOfChannels; ulI++)
+    {
+        (*p_hChannelArray)[ulI].hSupObject = NULL;
+        (*p_hChannelArray)[ulI].hZoomSupObject = NULL;
+        (*p_hChannelArray)[ulI].hZoomSupObject = NULL;
+        (*p_hChannelArray)[ulI].p_stNextActiveChannel = NULL;
+        (*p_hChannelArray)[ulI].p_stFatherChannel = NULL;
+        (*p_hChannelArray)[ulI].bActiveChannel = TRUE;
+        (*p_hChannelArray)[ulI].bControlledChannel = FALSE;
+    }
+}
+
 void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
 {
     struct tdstAChannel_* hArray;

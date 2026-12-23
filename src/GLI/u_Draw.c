@@ -76,6 +76,8 @@ extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
 extern void FUN_004159E0(MTH_tdxReal xAlpha);
 
+extern MTH_tdxReal FUN_00415A60(void);
+
 /* 0x0041CCF0 */
 void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
                        MTH3D_tdstVector *pDirection,
@@ -84,7 +86,7 @@ void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
 {
     MTH_tdxReal xSavedAlpha;
 
-    xSavedAlpha = GLI_vGetGlobalAlpha();
+    xSavedAlpha = FUN_00415A60();
     GLI_vSetGlobalAlpha(Transparency);
 
     gs_hDefaultMaterial->stAmbient.xB = 0.0f;

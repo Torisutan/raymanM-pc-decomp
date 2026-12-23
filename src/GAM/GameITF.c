@@ -89,6 +89,72 @@ GLD_tdhDevice                   g_hDeviceHandle;
 
 void *GAM_PC_g_a4_pfnEngineCallback[4];
 
+void GAM_PC_fn_vOpenEngineEventsForwarder(void)
+{
+    GAM_PC_fn_vOpenEngineEvents();
+}
+
+void GAM_PC_fn_vChooseTheGoodDesInit(void)
+{
+    fn_vChooseTheGoodDesInit();
+}
+
+void __cdecl GLI_FatalExitOrSleep(void)
+{
+
+    if (GAM_PC_g_hEngineThread != INVALID_HANDLE_VALUE) {
+        if (GLI_xIsGliInit() != 0) {
+            GLI_vCloseGli();
+        }
+        SND_fn_vReleaseDriverSound();
+        GAM_PC_fn_vPostWindowCmd(0x20);
+        SetEvent(GAM_PC_g_hEngineEventIsDead);
+        Sleep(INFINITE);
+        return;
+    }
+    exit(-2);
+}
+
+unsigned long GAM_PC_fn_ulGetQuitFlag(void)
+{
+    return GAM_g_ulQuitFlag;
+}
+
+char *__cdecl GAM_PC_fn_szGetCmdLine(void)
+{
+    return GAM_g_szCmdLine;
+}
+
+unsigned long GAM_PC_fn_ulGetDisplayWidth(void)
+{
+    return g_ulDeviceWidth;
+}
+
+unsigned long GAM_PC_fn_ulGetDisplayHeight(void)
+{
+    return g_ulDeviceHeight;
+}
+
+void __cdecl GAM_PC_fn_vSetDisplayFullScreen(unsigned long bFullScreen)
+{
+    GAM_PC_g_bDisplayFullScreen = bFullScreen;
+}
+
+void *fn_hGetDrawSemaphore(void)
+{
+    return GAM_PC_g_hSemDraw;
+}
+
+HINSTANCE GAM_PC_fn_hGetAppInstance(void)
+{
+    return GAM_PC_g_hInstance;
+}
+
+void *GAM_fn_hGetWindowHandle(void)
+{
+    return (void *)*g_hWnd;
+}
+
 #include "IPT/IPT_Main.h"
 #include "IPT/Specif/PC_Main.h"
 
@@ -388,4 +454,56 @@ int GAM_PC_fn_vHandleWmPowerBroadcast(WPARAM wParam, LPARAM lParam,
             *p_lResult = 0x424D5144;
     }
     return 1;
+}
+
+/* 0x00402570 */
+BOOL __cdecl fn_bCreateMainDisplayScreen(void)
+{
+
+    GLD_tdstDeviceAttributes stDevAttrib;
+    GLD_tdstViewportAttributes stVpAttrib;
+    RECT           rect;
+
+    if (GLI_PC_bInitDisplayModes() == 0)
+        exit(-1);
+    if (GLI_fn_lChooseDisplayMode() == 0)
+        exit(-1);
+
+    MAIN_fn_vSetDeviceWidth(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
+
+    GAM_PC_fn_vSetDisplayFullScreen(GLI_fn_lIsFullScreenMode());
+
+    GetClientRect((HWND)*g_hWnd, &rect);
+
+    stDevAttrib.bFullScreen         = (GAM_PC_g_ulHwndGoneFlag == 0);
+    stDevAttrib.dwFullScreenModeX   = GAM_PC_fn_ulGetDisplayWidth();
+    stDevAttrib.dwFullScreenModeY   = GAM_PC_fn_ulGetDisplayHeight();
+    stDevAttrib.hFullScreenModeWnd  = (HWND)*g_hWnd;
+    stDevAttrib.hNormalModeWnd      = (HWND)*g_hWnd;
+    stDevAttrib.dwFullScreenModeBpp = C_dwScreenDepth;
+    stDevAttrib.uiTypeDriver        = 10;
+
+    if (GLD_bCreateDevice(&stDevAttrib, &g_hDeviceHandle) == 0)
+        goto fail;
+
+    stVpAttrib.dwClipRightInPerMille  = 1000;
+    stVpAttrib.dwClipBottomInPerMille = 1000;
+    stVpAttrib.dwClipLeftInPerMille   = 0;
+    stVpAttrib.dwClipTopInPerMille    = 0;
+    stVpAttrib.dwWidthInPercent       = 100;
+    stVpAttrib.dwHeightInPercent      = 100;
+    stVpAttrib.iOffsetPosX            = 0;
+    stVpAttrib.iOffsetPosY            = 0;
+
+    if (GLD_bCreateViewport(g_hDeviceHandle, &stVpAttrib, &g_hViewport) == 0
+        || GLD_bGiveSpecificAttributesToViewport(g_hDeviceHandle, g_hViewport, (void *)&g_Attributes3D) == 0)
+        goto fail;
+
+    if (g_Attributes3D.p_stCam != NULL)
+        GLI_xAdjustCameraToViewport(g_hDeviceHandle, g_hViewport, g_Attributes3D.p_stCam);
+
+    return 1;
+
+fail:
+    return 0;
 }

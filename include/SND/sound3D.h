@@ -6,7 +6,7 @@
 #include "SND/snddef.h"
 #include "SND/sndreal.h"
 
-extern CPA_EXPORT long SND_fn_lSendRequestSound(long indice,long type,SND_tduRefEvt evt,long prio,SND_td_pfn_vSoundCallback proc);
+extern CPA_EXPORT long __stdcall SND_fn_s32SendRequestSound(long indice,long channel,long type,SND_tduRefEvt evt,long prio,SND_td_pfn_vSoundCallback proc);
 extern CPA_EXPORT void SND_fn_vKillObjectSound(long indice);
 extern CPA_EXPORT void SND_fn_vKillObjectSound2(long indice,long type);
 extern CPA_EXPORT void SND_fn_vKillAllObjectTypeSound(long type);

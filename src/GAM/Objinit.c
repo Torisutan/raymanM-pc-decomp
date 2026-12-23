@@ -45,6 +45,72 @@ ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 #include "GAM/Actions/3dData.h"
 
+void __cdecl fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
+{
+    HIE_tdstSuperObject *p_stChild;
+    HIE_tdstSuperObject *p_stNextChild;
+
+    p_stChild     = HIE_M_hFirstChild(p_stSuperObject);
+    p_stNextChild = HIE_fn_hForceGetSuperObjectNextBrother(p_stChild);
+    while (p_stChild != NULL)
+    {
+        fn_vDestroyAllHierarchy(p_stChild);
+        p_stChild     = p_stNextChild;
+        p_stNextChild = HIE_fn_hForceGetSuperObjectNextBrother(p_stNextChild);
+    }
+
+    HIE_fn_vIsolate(p_stSuperObject);
+
+	switch (HIE_fn_ulGetSuperObjectType(p_stSuperObject))
+	{
+	case HIE_C_ulActor:
+		if (!fn_ucIsAnAlwaysObject(M_GetEngineObject(p_stSuperObject)))
+		{
+
+			if (fn_bIsInFix(M_GetEngineObject(p_stSuperObject)))
+				fn_vDesinitOneObject(M_GetEngineObject(p_stSuperObject),OTI_MapLoaded);
+			else
+				fn_p_stFreeEngineSuperObject(p_stSuperObject);
+		}
+		break;
+	}
+}
+
+void __cdecl fn_vInitOneObject(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjIniType)
+{
+	long i;
+
+	if (p_stObject->h_3dData==NULL||p_stObject->h_StandardGame==NULL)
+		M_GameFatalError(E_uwGameInitDesinitOneObjectNullPointer);
+
+	if (M_ObjectGetFamilyType(p_stObject)==C_InvalidObjectType)
+		M_GameInformationError(E_uwGameInitOneObjectInvalidObject);
+
+	M_ForAllMiniStructureExceptNULL(p_stObject,i)
+	{
+		g_a_stStructureHandleFunction[i].p_fn_vInitFunction(p_stObject,eObjIniType);
+	}
+	if (eObjIniType==OTI_MapLoaded)
+		fn_vAllSecondPassAreDone(p_stObject->h_StandardGame);
+
+}
+
+void __cdecl fn_vDesinitOneObject(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjIniType)
+{
+	long i;
+
+	if (p_stObject->h_3dData==NULL||p_stObject->h_StandardGame==NULL)
+		M_GameFatalError(E_uwGameInitDesinitOneObjectNullPointer);
+
+	if (M_ObjectGetFamilyType(p_stObject)==C_InvalidObjectType)
+		M_GameInformationError(E_uwGameInitOneObjectInvalidObject);
+
+	M_ForAllMiniStructureExceptNULL(p_stObject,i)
+	{
+		g_a_stStructureHandleFunction[i].p_fn_vDesinitFunction(p_stObject,eObjIniType);
+	}
+}
+
 /* 0x00438430 */
 void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)
 {

@@ -125,3 +125,9 @@ void __cdecl MEC_fn_vForcePlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstS
 	MEC_fn_vSetPlatformLink ( p_stDynamic, hSupObj, hFatherSupObj);
 	DNM_M_bDynamicsSetLockPlatform (p_stDynamic, TRUE);
 }
+
+void __cdecl MEC_fn_vFreePlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj)
+{
+	DNM_M_bDynamicsSetLockPlatform (p_stDynamic, FALSE);
+	MEC_fn_vCutPlatformLink ( p_stDynamic, hSupObj );
+}

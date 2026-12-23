@@ -48,6 +48,7 @@ struct GLI_tdstLight_
     MTH_tdxReal              xIntensity_Min;
     MTH_tdxReal              xIntensity_Max;
     GEO_tdstColor            stBackgroundColor;
+    long                     bCreatesShadows;
 };
 
 #endif

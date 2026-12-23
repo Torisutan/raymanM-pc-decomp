@@ -28,6 +28,7 @@ typedef struct GLI_tdstTexture_
     int            lIncrementIsEnable;
 
     unsigned long  ulChromakeyColorRGBA;
+    unsigned long  ulBlendColorRGBA;
 
     long           lNumberOfLod;
     unsigned long  ulCompressionCounter;

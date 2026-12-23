@@ -13,6 +13,62 @@
 #include "AI/ActTable.h"
 #include "GAM/Family.h"
 
+extern tdstNodeInterpret* g_p_stTreeMacro;
+extern unsigned char g_ucIsInMacro;
+extern HIE_tdstSuperObject* fn_p_stGetPersoInListInline(tdstList* p_List, unsigned char ucPosition);
+
+tdstNodeInterpret* fn_p_stEvalSubRoutine(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue, tdstMacro* p_stMacro)
+{
+    tdstNodeInterpret* p_stTreeTmp;
+    unsigned char ucIndTabAction;
+    tdstNodeInterpret* p_stTreeSave;
+    unsigned char ucActionReturn;
+
+    p_stTreeSave = g_p_stTreeMacro;
+    g_p_stTreeMacro = p_stTree;
+    g_ucIsInMacro++;
+
+    ucIndTabAction = fn_ucIsRuleInActionTable(g_p_stIntelligence, g_ucNRule);
+    if (ucIndTabAction >= g_p_stIntelligence->p_stActionTable->ucNbEntries)
+        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
+    else if (fn_p_stGetTableAction(g_p_stIntelligence, ucIndTabAction) != g_p_stTreeMacro)
+        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
+
+    fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stMacro->p_stCurrentTree->p_stNodeInterpret, p_stValue);
+    ucActionReturn = p_stValue->uParam.ucValue;
+    g_ucIsInMacro--;
+
+    if ((ucActionReturn & 0x10) == 0x10)
+    {
+        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
+        p_stValue->uParam.lValue = 0;
+        p_stValue->eType = 20;
+        g_p_stTreeMacro = p_stTreeSave;
+        return ++p_stTree;
+    }
+
+    if ((ucActionReturn & 8) == 8)
+    {
+        p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stMacro->p_stInitTree->p_stNodeInterpret;
+        g_p_stTreeMacro = p_stTreeSave;
+        return ++p_stTree;
+    }
+
+    ucIndTabAction = fn_ucIsRuleInActionTable(g_p_stIntelligence, g_ucNRule);
+    if (ucIndTabAction < g_p_stIntelligence->p_stActionTable->ucNbEntries)
+    {
+        p_stTreeTmp = fn_p_stGetTableAction(g_p_stIntelligence, ucIndTabAction);
+        if (p_stTreeTmp->eType != 41)
+        {
+            p_stMacro->p_stCurrentTree->p_stNodeInterpret = p_stTreeTmp;
+            fn_vUnuseCurrentActionTableEntry(g_p_stIntelligence);
+            fn_vUseCurrentActionTableEntry(g_p_stIntelligence, g_ucNRule, g_p_stTreeMacro);
+        }
+        g_p_stTreeMacro = p_stTreeSave;
+    }
+    return p_stTree;
+}
+
 void fn_vPutInList (tdstList *p_List, HIE_tdxHandleToSuperObject p_Perso)
 
 {
@@ -22,6 +78,55 @@ void fn_vPutInList (tdstList *p_List, HIE_tdxHandleToSuperObject p_Perso)
     else {
         M_AIFatalError(E_uwAIFatalPersoListFull);
     }
+}
+
+void fn_vInsertPersoAtPositionInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso, unsigned char ucPosition)
+{
+    unsigned char ucI;
+
+    ucPosition = (p_List->ucNbElt + 1 > ucPosition) ? ucPosition : p_List->ucNbElt + 1;
+
+    if (p_List->ucNbElt < p_List->ucMaxSize)
+    {
+        for (ucI = p_List->ucNbElt; ucI > ucPosition; ucI--)
+            p_List->p_hTabElt[ucI] = p_List->p_hTabElt[ucI - 1];
+        p_List->p_hTabElt[ucPosition] = p_Perso;
+        p_List->ucNbElt++;
+    }
+    else
+        fn_vOnAIErm_M_UpdateLastError(14, NULL);
+}
+
+Bool fn_bFindFamilyInList(tdstList *p_List, tdxHandleToFamilyList hFamily)
+{
+    unsigned char ucPosition;
+
+    if (p_List->ucNbElt==0)
+        return 0;
+
+    for (
+      ucPosition=0;
+      (ucPosition < p_List->ucNbElt)
+        && ( fn_h3dDataGetFamily( M_GetMSHandle( p_List->p_hTabElt[ucPosition], 3dData) ) != hFamily );
+      ucPosition++)
+      {};
+    return ((Bool) (ucPosition < p_List->ucNbElt) );
+}
+
+Bool fn_bFindModelInList(tdstList *p_List, AI_tdstAIModel *_p_stModel)
+{
+    unsigned char ucPosition;
+
+    if (p_List->ucNbElt==0)
+        return 0;
+
+    for (
+      ucPosition=0;
+      (ucPosition < p_List->ucNbElt)
+        && ( AI_M_p_stGetAIModel(M_pstGetMindOfBrain(M_GetMSHandle(p_List->p_hTabElt[ucPosition],Brain))) != _p_stModel );
+      ucPosition++)
+      {};
+    return ((Bool) (ucPosition < p_List->ucNbElt) );
 }
 
 char fn_bFindPersoAndDeleteInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso)
@@ -40,6 +145,25 @@ char fn_bFindPersoAndDeleteInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso
         return 1;
     }
     return 0;
+}
+
+void fn_vAddList (tdstList *p_ListA, tdstList *p_ListB)
+{
+    unsigned char ucA, ucB, ucSizeA;
+    HIE_tdxHandleToSuperObject hPerso;
+
+    ucSizeA = p_ListA->ucNbElt;
+    for (ucB = 0; ucB < p_ListB->ucNbElt; ucB++)
+    {
+        hPerso = p_ListB->p_hTabElt[ucB];
+
+        for (ucA = 0; (ucA<ucSizeA) && p_ListA->p_hTabElt[ucA] != hPerso; ucA++) {};
+
+        if (p_ListA->p_hTabElt[ucA] != hPerso)
+        {
+            fn_vPutInList(p_ListA,hPerso);
+        }
+    }
 }
 
 /* 0x004ED4F0 */
