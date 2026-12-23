@@ -137,6 +137,7 @@ tdstNodeInterpret *__cdecl fn_p_stComparisonCondition(
     return(p_stTree);
 }
 
+/* 0x00504A00 */
 tdstNodeInterpret* fn_p_stCheckAnimSmooth(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     HIE_tdstSuperObject* hNewSuperObjPerso;
@@ -163,18 +164,21 @@ tdstNodeInterpret* fn_p_stAJoypadIsConnected(HIE_tdstSuperObject* p_SuperObjPers
     return p_stTree;
 }
 
+/* 0x00504EC0 */
 tdstNodeInterpret* fn_p_stAKeyJustPressed(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     *p_lValue = IPT_fn_bAKeyJustPressed();
     return p_stTree;
 }
 
+/* 0x00504EE0 */
 tdstNodeInterpret* fn_p_stAButtonPadJustPressed(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     *p_lValue = IPT_fn_bAButtonPadJustPressed();
     return p_stTree;
 }
 
+/* 0x00504F00 */
 tdstNodeInterpret* fn_p_stDemoCondition(void* p_unknown, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     *p_lValue = g_stEngineStructure.xDemoMode;
@@ -225,6 +229,7 @@ tdstNodeInterpret* fn_p_stTooFarCondition(HIE_tdstSuperObject* p_SuperObjPerso, 
     return p_stTree;
 }
 
+/* 0x00505050 */
 tdstNodeInterpret* fn_p_stCheckCustomBitSubAnim(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     tdeCondId eCondId;
@@ -246,6 +251,7 @@ tdstNodeInterpret* fn_p_stCheckCustomBitSubAnim(HIE_tdstSuperObject* p_SuperObjP
     }
 }
 
+/* 0x005050E0 */
 tdstNodeInterpret* fn_p_stCheckSAV2LastError(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     tdeCondId eCondId;

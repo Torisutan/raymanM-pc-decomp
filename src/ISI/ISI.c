@@ -58,6 +58,7 @@ void* ISI_fn_hCreateISI(short _xNbISILOD)
     return hISI;
 }
 
+/* 0x005223A0 */
 void ISI_fn_vFreeISI(void* _hISI)
 {
     short xI;
@@ -75,6 +76,7 @@ void ISI_fn_vFreeISI(void* _hISI)
     HMU_fn_vFree((void**)&hCpyISI, 0);
 }
 
+/* 0x00522420 */
 short ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD)
 {
     ISI_tdstISI* hISI;
@@ -88,6 +90,7 @@ struct ISI_tdstColor_* ISI_fn_dGetVertexRLILOD(void* _hISI, short _xNumISILOD)
     return ((ISI_tdstISI*)_hISI)->d_stISILOD[_xNumISILOD].d_stVertexRLI;
 }
 
+/* 0x00522460 */
 int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
 {
     char* pcLOD;

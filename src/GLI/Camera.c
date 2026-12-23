@@ -45,6 +45,7 @@ void __cdecl GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_t
     memcpy(p_stCamDest, p_stCamSource, sizeof(struct GLI_tdstCamera_));
 }
 
+/* 0x00410530 */
 void GLI_xSetCameraNearFar(GLI_tdstCamera* p_stCam, float xNear, float xFar)
 {
     p_stCam->xNear = 0.25f;
@@ -66,6 +67,7 @@ void __cdecl GLI_xSetCameraMatrix(GLI_tdstCamera *p_stCam, POS_tdstCompletePosit
     p_stCam -> stMatrix = *p_stMatrix ;
 }
 
+/* 0x004105A0 */
 void GLI_xSetCameraAspectAndRatio(GLI_tdstCamera* p_stCam, float xAlphaX, float xRatio)
 {
     p_stCam->xAlphaX = xAlphaX;
@@ -73,6 +75,7 @@ void GLI_xSetCameraAspectAndRatio(GLI_tdstCamera* p_stCam, float xAlphaX, float 
     p_stCam->xAlphaY = xAlphaX * xRatio;
 }
 
+/* 0x004105D0 */
 void GLI_xGetCameraAspectAndRatio(GLI_tdstCamera* p_stCam, float* p_xAlphaX, float* p_xRatio)
 {
     *p_xAlphaX = p_stCam->xAlphaX;
@@ -146,6 +149,7 @@ void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewpo
 #include "GLI/Specif/PC_Proj.h"
 #include "GLI/GLI_BigGlobals.h"
 
+/* 0x00410690 */
 void GLI_fn_vSetCameraMirrorMode(GLI_tdstCamera* p_stCam, unsigned char _bMirrorMode)
 {
     p_stCam->bCameraIsMirrored = _bMirrorMode;

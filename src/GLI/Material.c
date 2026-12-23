@@ -341,3 +341,20 @@ unsigned long __cdecl FUN_00415550(ACP_tdxHandleOfMaterial _hVisualMat, long _lI
 {
 	return _hVisualMat->a_stMultiMaterial[_lIndex].c_Operator;
 }
+
+void __cdecl GLI_vSetCurrentAnimatedTextureNumber(ACP_tdxHandleOfMaterial hMaterial, long lTextureNumber)
+{
+    GLI_tdstAnimatedTextureNode *p_Node;
+    long lNumber = 1;
+
+    p_Node = hMaterial->p_stFistAnimatedTExtureNode;
+    while (p_Node && lNumber != lTextureNumber)
+    {
+        lNumber++;
+        p_Node = p_Node->p_stNextDisplayNode;
+    }
+    hMaterial->p_stActualAnimatedTExtureNode = p_Node ? p_Node : hMaterial->p_stFistAnimatedTExtureNode;
+    GLI_xGetMaterialType(hMaterial, &lNumber);
+    GLI_xSetMaterialTexture(hMaterial, hMaterial->p_stActualAnimatedTExtureNode->p_stTexture);
+    GLI_xSetMaterialType(hMaterial, lNumber);
+}

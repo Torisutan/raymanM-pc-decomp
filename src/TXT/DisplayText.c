@@ -41,6 +41,7 @@ unsigned char g_ucNbFontBitmap;
 extern void TXT_ChangeDefaultColor(float xR, float xG, float xB);
 extern void TXT_vInit(void);
 
+/* 0x0053F3F0 */
 void fn_vInitFont(void)
 {
     g_NbFont = 0;
@@ -49,6 +50,7 @@ void fn_vInitFont(void)
     TXT_vInit();
 }
 
+/* 0x0053F440 */
 void TXT_PauseInvIWantToDrawThisStringNumber(int _iStringNumber)
 {
     _JFFTXT_* p;
@@ -146,6 +148,7 @@ void JFFTXT_vAddText(int StringNumber, MTH3D_tdstVector* p_stPosition, unsigned 
     }
 }
 
+/* 0x0053F5A0 */
 void TXT_vSetColor(int StringNumber, unsigned int ulRed, unsigned int ulGreen, unsigned int ulBlue)
 {
     _JFFTXT_* p_stJFFTXT;
@@ -155,6 +158,7 @@ void TXT_vSetColor(int StringNumber, unsigned int ulRed, unsigned int ulGreen, u
     }
 }
 
+/* 0x0053F5D0 */
 void TXT_vSetTransparence(int StringNumber, unsigned int ulTransparence)
 {
     _JFFTXT_* p_stJFFTXT;
@@ -164,6 +168,7 @@ void TXT_vSetTransparence(int StringNumber, unsigned int ulTransparence)
     }
 }
 
+/* 0x0053F5F0 */
 void TXT_vDoFadeIn(int StringNumber)
 {
     _JFFTXT_* p_stJFFTXT;
@@ -174,6 +179,7 @@ void TXT_vDoFadeIn(int StringNumber)
     }
 }
 
+/* 0x0053F610 */
 void TXT_vDoFadeOut(int StringNumber)
 {
     _JFFTXT_* p_stJFFTXT;
@@ -183,6 +189,7 @@ void TXT_vDoFadeOut(int StringNumber)
     }
 }
 
+/* 0x0053F630 */
 void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff)
 {
     _JFFTXT_* p_stJFFTXT;
@@ -195,6 +202,7 @@ void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff)
     }
 }
 
+/* 0x0053F670 */
 void JFFTXT_vExtendText(int StringNumber, int ID, float xParameter)
 {
     _JFFTXT_* p;
@@ -267,6 +275,7 @@ void JFFTXT_vExtendText(int StringNumber, int ID, float xParameter)
     }
 }
 
+/* 0x0053F7C0 */
 void JFFTXT_vModifyCaracter(int StringNumber, int Position, int newcar)
 {
     _JFFTXT_* p;
@@ -309,6 +318,7 @@ void TXT_vInit(void)
     ucInitOnlyOnce = 0;
 }
 
+/* 0x0053FA90 */
 void TXT_ChangeDefaultColor(float xR, float xG, float xB)
 {
     TXT_g_ulDefaultColor = (int)(xR * 255.0f) << 16;

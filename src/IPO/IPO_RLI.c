@@ -53,6 +53,7 @@ unsigned char FUN_005202f0(IPO_tdstInstanciatedPhysicalObject* _hIPO, unsigned c
     return 0;
 }
 
+/* 0x00520410 */
 void IPO_fn_vLevelReInitRLI(void)
 {
     IPO_g_cBlockingTransitions = 1;
@@ -134,11 +135,13 @@ unsigned char IPO_fn_ucGetRLITableIndex(char* _szRLITableName)
     return 0xff;
 }
 
+/* 0x00520520 */
 char IPO_fn_bRLITransitionInProgress(void)
 {
     return IPO_g_cTransitionInProgress;
 }
 
+/* 0x00520530 */
 void IPO_fn_vSetRLITransitionsBlocking(char _cBlocking)
 {
     IPO_g_cBlockingTransitions = _cBlocking;
@@ -366,6 +369,7 @@ void IPO_fn_vInternalComputeRLI(IPO_tdstInstanciatedPhysicalObject* _hIPO, float
     }
 }
 
+/* 0x00520D70 */
 void IPO_fn_vInternalComputeRLI_Add(IPO_tdstInstanciatedPhysicalObject* _hIPO, float _fRatio, float _fPreviousRatio)
 {
     short xNumberOfVerticesToUse;

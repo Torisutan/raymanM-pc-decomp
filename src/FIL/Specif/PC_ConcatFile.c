@@ -536,3 +536,43 @@ long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNum
     }
     return lItemsRead;
 }
+
+void FUN_0044AD70(FIL_tdstGF *p_stGF)
+{
+    if (p_stGF->p_ucBitMap)
+        HMU_fn_vFree(&p_stGF->p_ucBitMap, 1);
+    p_stGF->p_ucBitMap = NULL;
+    p_stGF->ucBytesPerPixel = 0;
+    p_stGF->ucUnknown4 = 0;
+    p_stGF->lUnknown10 = 0;
+    p_stGF->lHeight = 0;
+    p_stGF->lWidth = 0;
+}
+
+extern void FUN_0044B8B0(char *, char *, FIL_tdstGF *);
+extern void FUN_0044ADA0(FIL_tdstGF *);
+
+void FUN_0044B880(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
+{
+    FUN_0044B8B0(p_szPath, p_szFileName, p_stGF);
+    if (p_stGF->p_ucBitMap)
+        FUN_0044ADA0(p_stGF);
+}
+
+extern void FUN_0044C330(char *, char *, FIL_tdstGF *);
+
+void FUN_0044C300(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
+{
+    FUN_0044C330(p_szPath, p_szFileName, p_stGF);
+    if (p_stGF->p_ucBitMap)
+        FUN_0044ADA0(p_stGF);
+}
+
+extern void FUN_0044CFD0(FIL_tdxHandleToConcatFile, char *, char *, FIL_tdstGF *);
+
+void FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(FIL_tdxHandleToConcatFile hConcatFile, char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
+{
+    FUN_0044CFD0(hConcatFile, p_szPath, p_szFileName, p_stGF);
+    if (p_stGF->p_ucBitMap)
+        FUN_0044ADA0(p_stGF);
+}

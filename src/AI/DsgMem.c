@@ -44,6 +44,7 @@ unsigned char fn_ucGetDsgVarPerso(void *pMyVarAddr,unsigned char ucIndex,tdstGet
 	return(C_VALID_GET);
 }
 
+/* 0x004EB6C0 */
 unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, void* p_vValue, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_tdstEntryElement* hEntryElement = *(IPT_tdstEntryElement**)pMyVarAddr;
@@ -279,6 +280,7 @@ unsigned char fn_ucSetDsgVarFloat(void *pMyVarAddr,unsigned char ucIndex,tdstGet
   return(C_VALID_SET);
 }
 
+/* 0x004EBA30 */
 unsigned char fn_ucSetDsgVarPerso(void* pMyVarAddr, unsigned char ucValue, tdstGetSetParam* p_stGetSetParam)
 {
     tdstEngineObject* p_stObject;

@@ -35,17 +35,20 @@ extern HIE_tdstSuperObject* g_hCharacterMaskedForResearch;
 #include "AI/AI_Erm.h"
 extern WP_tdHandleOfGraph WPG_fn_hGetNearestGraph(MTH3D_tdstVector *_p_stPos);
 
+/* 0x004DC6A0 */
 void fn_vInitDistanceAct(void)
 {
     g_DistanceActMin = 0.0f;
     g_DistanceActMax = 0.0f;
 }
 
+/* 0x004DC6C0 */
 void fn_vSetDistanceActMin(float xDistACT)
 {
     g_DistanceActMin = xDistACT;
 }
 
+/* 0x004DC6D0 */
 void fn_vSetDistanceActMax(float xDistACT)
 {
     g_DistanceActMax = xDistACT;
@@ -61,11 +64,13 @@ float FUN_004dc6f0(void)
     return g_DistanceActMax;
 }
 
+/* 0x004DD400 */
 void fn_vInitRecherchePerso(void)
 {
     g_hCharacterMaskedForResearch = NULL;
 }
 
+/* 0x004DD410 */
 void fn_vSetCharacterMaskedForResearch(HIE_tdstSuperObject* hCharacter)
 {
     g_hCharacterMaskedForResearch = hCharacter;

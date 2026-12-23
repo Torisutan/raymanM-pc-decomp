@@ -352,7 +352,7 @@ void __cdecl fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObject
     p_stObject->h_3dData->h_CurrentCineActor = NULL;
 }
 
-
+/* 0x00436610 */
 void fn_v3dDataSetFrameRate(tdst3dData* h_3dData, unsigned char ucFrameRate)
 {
     unsigned char ucFrameRate2;
@@ -388,7 +388,7 @@ void fn_v3dDataSetGlobalAccelerationFactor(MTH_tdxReal xFactor)
     g_xGlobalAccelerationFactor = xFactor;
 }
 
-
+/* 0x00436710 */
 void fn_v3dDataSetBrainComputationFrequency(tdst3dData* h_3dData, unsigned char _ucFrequency)
 {
     h_3dData->ucBrainComputationFrequency = _ucFrequency;
@@ -396,7 +396,7 @@ void fn_v3dDataSetBrainComputationFrequency(tdst3dData* h_3dData, unsigned char 
         h_3dData->cBrainCounter = 0;
 }
 
-
+/* 0x00436740 */
 void fn_v3dDataUpdateBrainCounter(HIE_tdstSuperObject* _hCharacter)
 {
     tdst3dData* h_3dData;
@@ -492,7 +492,7 @@ void fn_vAllocArrayOfElts3d(MS_tdxHandleTo3dData h_3dData, unsigned short _wNumb
 
 
 
-
+/* 0x00436910 */
 void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
 {
     struct tdstElement3d_* p_stElts3d;

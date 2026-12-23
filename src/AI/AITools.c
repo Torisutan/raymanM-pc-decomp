@@ -53,6 +53,7 @@ char *__cdecl fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
   return pszString;
 }
 
+/* 0x004E7E40 */
 void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject* hPerso, MTH3D_tdstVector* p_stVertex)
 {
     COL_tdstBoundingSphere* hBoundingSphere;

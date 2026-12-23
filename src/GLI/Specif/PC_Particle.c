@@ -2,6 +2,8 @@
 #include "GLI.h"
 #include "HMU.h"
 #include <stdlib.h>
+#include "GLI/Material.h"
+#include "GLI/Camera.h"
 
 #define GLI_C_lNbNoiseValues 2052
 
@@ -17,6 +19,13 @@ float *GLI_g_d_xNoise;
 
 float FUN_00429C70(float xValue);
 long FUN_00429C90(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB);
+
+extern unsigned long AGO_g_ulNbLights;
+
+void FUN_00429680(void)
+{
+    AGO_g_ulNbLights = 0;
+}
 
 void FUN_00429B90(void)
 {
@@ -153,4 +162,20 @@ void FUN_0042A2D0(GLI_tdstClipTriangle *p_stTri, GLI_tdstClipVertex *p_stOut, lo
     }
     p_stOut->xU = xV;
     p_stOut->xV = p_stTri->a3_stUV[lA].xV * xInv + p_stTri->a3_stUV[lB].xV * xT;
+}
+
+extern MAT_tdstTransformation GLI_g_stInvertedCameraMatrix;
+extern MTH4D_tdstVector DAT_0080F490, DAT_0080F4A0;
+
+void GLI_vPrepareDisplayingAGOs(GLD_tdstViewportAttributes *_p_stViewport)
+{
+    MAT_fn_vInvert(&GLI_g_stInvertedCameraMatrix, &(*(struct GLI_tdstCamera_ **)_p_stViewport->p_vSpecificToXD)->stMatrix);
+    DAT_0080F4A0.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xX;
+    DAT_0080F4A0.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xY;
+    DAT_0080F4A0.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_0.xZ;
+    DAT_0080F490.xX = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xX;
+    DAT_0080F490.xY = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xY;
+    DAT_0080F490.xZ = GLI_g_stInvertedCameraMatrix.stTransformMatrix.stCol_1.xZ;
+    DAT_0080F490.xW = 0.0f;
+    DAT_0080F4A0.xW = 0.0f;
 }

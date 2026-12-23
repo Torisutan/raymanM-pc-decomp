@@ -103,6 +103,7 @@ tdstNodeInterpret *fn_p_stCode4AirPointsProcedures(HIE_tdstSuperObject *p_SuperO
 	return p_stTree;
 }
 
+/* 0x004D18A0 */
 tdstNodeInterpret* fn_p_stCode4MagicPointsProcedures(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam;
@@ -142,6 +143,7 @@ tdstNodeInterpret* fn_p_stCode4MagicPointsProcedures(HIE_tdstSuperObject* p_Supe
     return p_stTree;
 }
 
+/* 0x004D1AF0 */
 tdstNodeInterpret* fn_p_stSetLocalLightOnOff(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     unsigned char bOnOff;
@@ -479,6 +481,7 @@ tdstNodeInterpret *fn_p_stSetSPOCoordinates(HIE_tdstSuperObject *p_SuperObjPerso
 	return p_stTree;
 }
 
+/* 0x004D4BC0 */
 tdstNodeInterpret* fn_p_stSetSOLCoordinates_SPOParam(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcId;
@@ -498,6 +501,7 @@ tdstNodeInterpret* fn_p_stSetSOLCoordinates_SPOParam(HIE_tdstSuperObject* p_Supe
     return p_stTree;
 }
 
+/* 0x004D4C20 */
 tdstNodeInterpret* fn_p_stSetSOLCoordinates_SOLParam(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcId;
@@ -562,6 +566,7 @@ tdstNodeInterpret *fn_p_stSubAnimProc(HIE_tdstSuperObject *p_SuperObjPerso, tdst
 	return p_stTree;
 }
 
+/* 0x004D4F70 */
 tdstNodeInterpret* fn_p_stSetCharacterMaskedForResearch(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     HIE_tdstSuperObject* hCharacter;
@@ -644,6 +649,7 @@ tdstNodeInterpret *fn_p_stSHWSetDynShadow(HIE_tdstSuperObject *p_SuperObjPerso, 
 	return p_stTree;
 }
 
+/* 0x004D5180 */
 tdstNodeInterpret* fn_p_stPS2SetLanguageProc(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam;
@@ -660,6 +666,7 @@ tdstNodeInterpret* fn_p_stPS2SetLanguageProc(HIE_tdstSuperObject* p_SuperObjPers
     return p_stTree;
 }
 
+/* 0x004D51C0 */
 tdstNodeInterpret* fn_p_stSetDiscreetSpeed(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcedureId;
@@ -681,6 +688,7 @@ tdstNodeInterpret* fn_p_stSetDiscreetSpeed(HIE_tdstSuperObject* p_SuperObjPerso,
     return p_stTree;
 }
 
+/* 0x004D5310 */
 tdstNodeInterpret* fn_p_stCode4InternalLights(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcedureId;

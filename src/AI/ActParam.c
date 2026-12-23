@@ -39,6 +39,7 @@ MTH_tdxReal __cdecl fn_xGetActionParamxValue(unsigned char ucN,
   M_GetActionParam(p_SuperObjPerso, ucN, MTH_M_xLongToReal(0), M_tduGetSetParam_xValue);
 }
 
+/* 0x004F2090 */
 int fn_lGetActionParamlValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso)
 {
     struct tdstActionTable_* p_stActionTable;
@@ -46,6 +47,7 @@ int fn_lGetActionParamlValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_S
     return p_stActionTable->p_stEntry[p_stActionTable->ucCurrentEntry].stActionParam.a_uParam[ucN].lValue;
 }
 
+/* 0x004F2040 */
 void fn_vSetActionParamlValue(unsigned char ucN, struct HIE_tdstSuperObject_* p_SuperObjPerso, int lValue)
 {
     struct tdstActionTable_* p_stActionTable;

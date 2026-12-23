@@ -216,6 +216,7 @@ void GEO_vSetGameMaterialOfIndexedCone(
     p->d_stListOfCones[xNumberOfCone].hMaterial = hMaterial;
 }
 
+/* 0x0050E0F0 */
 float GEO_xGetZFar(void)
 {
     return GEO_g_xZFar;

@@ -394,6 +394,7 @@ tdstNodeInterpret* fn_p_GetViewFinderDistance(HIE_tdstSuperObject* p_SuperObjPer
     return p_stTree;
 }
 
+/* 0x004F92E0 */
 tdstNodeInterpret* fn_p_GetViewFinderVMT(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stValue;
@@ -532,6 +533,7 @@ void fn_InitCSH_Common(void)
     stCamShooter_CV.vViewFinderWhiteIconUV2.xX = 0.625f; stCamShooter_CV.vViewFinderWhiteIconUV2.xY = 0.125f; stCamShooter_CV.vViewFinderWhiteIconUV2.xZ = 0.0f;
 }
 
+/* 0x004F9770 */
 void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, tdeProcedureId eProcedureId, int lTypeOfChange, int lChangingMode, MTH3D_tdstVector* p_stValue)
 {
     MTH3D_tdstVector* p_vWorkVectorValue;
@@ -563,6 +565,7 @@ void fn_ChangeCameraVectorParameter(struct tdstCineinfo_* hCineInfo, tdeProcedur
     CAM_fn_vChangeAVectorParameter(hCineInfo, p_vInitialVectorValue, p_vCurrentVectorValue, p_vVisibilityVectorValue, p_vWorkVectorValue, lTypeOfChange, lChangingMode, p_stValue);
 }
 
+/* 0x004F97E0 */
 void fn_ChangeCameraRealParameter(struct tdstCineinfo_* hCineInfo, tdeProcedureId eProcedureId, int lTypeOfChange, int lChangingMode, float xValue)
 {
     float* p_xWorkValue;

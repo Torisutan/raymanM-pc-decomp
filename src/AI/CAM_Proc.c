@@ -1592,6 +1592,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stCameraMode(
     return (p_stTree);
 }
 
+/* 0x004EA250 */
 tdstNodeInterpret * CAM_fn_p_stCameraSetTransparencyFlag(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
 {
     tdstGetSetParam stValue;

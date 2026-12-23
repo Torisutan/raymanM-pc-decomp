@@ -11,6 +11,7 @@ void FUN_00524360(void)
         g_ucMATModuleId = Erm_fn_ucInitErrMsg();
 }
 
+/* 0x00524380 */
 void MAT_fn_vSetIdentity(MAT_tdstTransformation* _hTransform)
 {
     _hTransform->eType = MAT_eTransform_Identity;

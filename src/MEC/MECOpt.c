@@ -363,6 +363,7 @@ void __cdecl MEC_fn_vAddStream (
 	(void)hPreviousMatrix;
 }
 
+/* 0x00537480 */
 void MEC_fn_vImposeRotation(DNM_tdstDynamics* p_stDynamic)
 {
     MAT_fn_vSetRotationMatrix(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix,

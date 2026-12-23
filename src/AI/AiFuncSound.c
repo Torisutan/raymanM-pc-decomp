@@ -141,6 +141,7 @@ extern int SND_fn_s32GetVolumeLineSound(int s32_LineId);
 
 extern int SND_CALL SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt);
 
+/* 0x005005A0 */
 tdstNodeInterpret* fn_p_stOptionGetHandle(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     (void)p_SuperObjPerso;
@@ -149,6 +150,7 @@ tdstNodeInterpret* fn_p_stOptionGetHandle(HIE_tdstSuperObject* p_SuperObjPerso, 
     return p_stTree;
 }
 
+/* 0x00500660 */
 tdstNodeInterpret* fn_p_stOptionGetTypeVolume(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     int s32_LineId;
@@ -184,6 +186,7 @@ tdstNodeInterpret* fn_p_stOptionGetTypeVolume(HIE_tdstSuperObject* p_SuperObjPer
 
 unsigned char SND_CALL SND_fn_bIsSoundPlayingX(long lHandle);
 
+/* 0x005006D0 */
 tdstNodeInterpret* fn_p_stIsSoundPlaying(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     SND_tduRefEvt u_RefEvt;

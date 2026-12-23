@@ -258,7 +258,7 @@ long MSWay_fn_lIncrementCurrentIndexInPath (MS_tdxHandleToMSWay hWay, int iStep)
 
 
 
-
+/* 0x004442A0 */
 struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, int iIndex)
 {
     int lNbOfElts;

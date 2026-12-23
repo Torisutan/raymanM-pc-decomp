@@ -39,6 +39,7 @@ void SECT_fn_vGetCenterOfBorder (SECT_tdxHandleOfSectorObject _hSector,
     MTH3D_M_vDivScalarVector(_p_stCenter, _p_stCenter, MTH_C_2);
 }
 
+/* 0x0053C480 */
 struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
 {
     struct SECT_tdstListOfDNMLights_* hDNMLightsElement;
@@ -242,6 +243,7 @@ char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector)
     return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->cCameraType;
 }
 
+/* 0x0053C9D0 */
 int SECT_fn_cSetWantedActivity(HIE_tdstSuperObject* _hSectorObject, char _cWantedActivity)
 {
     SECT_tdstSector* hSector;
@@ -270,18 +272,21 @@ int SECT_fn_cSetWantedActivity(HIE_tdstSuperObject* _hSectorObject, char _cWante
     return 1;
 }
 
+/* 0x0053CA30 */
 int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject* _hSectorObject)
 {
     SECT_tdstSector* p_stSectorTemp = _hSectorObject->hLinkedObject.p_stSector;
     return (p_stSectorTemp->cWantedActivity == 1) && (p_stSectorTemp->cCurrentActivity != p_stSectorTemp->cWantedActivity);
 }
 
+/* 0x0053CA60 */
 int SECT_fn_bIsSectorNewlyInactive(HIE_tdstSuperObject* _hSectorObject)
 {
     SECT_tdstSector* p_stSectorTemp = _hSectorObject->hLinkedObject.p_stSector;
     return (p_stSectorTemp->cWantedActivity == 0) && (p_stSectorTemp->cCurrentActivity != p_stSectorTemp->cWantedActivity);
 }
 
+/* 0x0053CA90 */
 HIE_tdstSuperObject* SECT_fn_hResolveSectorNextActivity(HIE_tdstSuperObject* _hSectorObject)
 {
     SECT_tdstSector* hSector;
@@ -302,6 +307,7 @@ HIE_tdstSuperObject* SECT_fn_hResolveSectorNextActivity(HIE_tdstSuperObject* _hS
     return hNextSector;
 }
 
+/* 0x0053CB00 */
 void SECT_fn_vInitActivationSector(HIE_tdstSuperObject* hSectorRoot)
 {
     HIE_tdstSuperObject* hCurrentSector;
@@ -323,16 +329,19 @@ void SECT_fn_vInitActivationSector(HIE_tdstSuperObject* hSectorRoot)
     SECT_fnvInitGlobalsForActivity();
 }
 
+/* 0x0053CB40 */
 float fn_xGetSectorZFar(HIE_tdstSuperObject* _hSprObjSector)
 {
     return ((SECT_tdstSector *)_hSprObjSector->hLinkedObject.p_stSector)->xZFar;
 }
 
+/* 0x0053CB50 */
 MTH3D_tdstVector* SECT_fn_p_stGetMinPointInBorder(SECT_tdstSector* _hSector)
 {
     return &_hSector->stMinMaxPoints[0];
 }
 
+/* 0x0053CB60 */
 MTH3D_tdstVector* SECT_fn_p_stGetMaxPointInBorder(SECT_tdstSector* _hSector)
 {
     return &_hSector->stMinMaxPoints[1];

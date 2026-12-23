@@ -337,6 +337,7 @@ void AGO2_vFirstInitAndRegisterAGO2Types(void)
     g_pAGO2Types[18].pCreationFunction = AGO2_CreateCylinder;
 }
 
+/* 0x0051A830 */
 void AGO2_vDestroyAllParts(void)
 {
     unsigned int Source;
@@ -374,6 +375,7 @@ void AGO2_vDestroyAllParts(void)
     g_ulNumberOfAgos2 -= NumToSkip;
 }
 
+/* 0x0051A8C0 */
 void AGO2_vProcessAllParts(void)
 {
     unsigned int i;
@@ -461,6 +463,7 @@ void AGO2_vDisplayAllParts(GLD_tdstViewportAttributes *_p_stViewport)
     GLI_vSetGlobalAlpha(xAlphaTemp);
 }
 
+/* 0x0051AAD0 */
 AGO2_Part* AGO2_bIsTypeAlreadyExists(unsigned int PartType)
 {
     unsigned int i;
@@ -470,6 +473,7 @@ AGO2_Part* AGO2_bIsTypeAlreadyExists(unsigned int PartType)
     return &g_pAGO2Parts[i];
 }
 
+/* 0x0051AB10 */
 void AGO2_vClearParticlesOfThatType(unsigned int PartType)
 {
     unsigned int i;
@@ -486,6 +490,7 @@ void AGO2_vClearParticlesOfThatType(unsigned int PartType)
     }
 }
 
+/* 0x0051AB40 */
 void AGO2_vClearParticlesOfThatTypeWithChannel(unsigned int PartType, unsigned int Channel)
 {
     unsigned int i;
@@ -499,6 +504,7 @@ void AGO2_vClearParticlesOfThatTypeWithChannel(unsigned int PartType, unsigned i
     }
 }
 
+/* 0x0051AB70 */
 void AGO2_DisplayOrdinarySprite(AGO2_Part* p)
 {
     GLI_vSetGlobalAlpha(p->xTransparency);
@@ -515,6 +521,7 @@ void AGO2_ProcessSimpleParticleWithSpeedAndGravity(AGO2_Part *p)
     { float f = p->Direction.xZ; p->Position.xZ += f * g_fTimeDifference; }
 }
 
+/* 0x0051AC00 */
 void AGO2_FadeNormal(AGO2_Part* p)
 {
     p->xTransparency -= g_fTimeDifference * p->xTransparencySpeed;
@@ -528,6 +535,7 @@ void AGO2_FadeNormal(AGO2_Part* p)
         p->xTransparency = 255.0f;
 }
 
+/* 0x0051AC50 */
 void AGO2_ShrinkNormal(AGO2_Part* p)
 {
     p->xSize[0] -= g_fTimeDifference * p->xShrinkingSpeed;
@@ -620,6 +628,7 @@ unsigned char AGO2_CreateFlow(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D
     return 1;
 }
 
+/* 0x0051AEA0 */
 void AGO2_DisplayFlow(AGO2_Part* p)
 {
     AGO2_FlowParticle* pParticleArray;
@@ -651,6 +660,7 @@ void AGO2_DisplayFlowMotionBlur(AGO2_Part *p)
     }
 }
 
+/* 0x0051AF20 */
 unsigned char AGO2_CreateLightning(unsigned int _unused, AGO2_Part* p)
 {
     p->xTransparencySpeed = 0.0f;
@@ -661,6 +671,7 @@ unsigned char AGO2_CreateLightning(unsigned int _unused, AGO2_Part* p)
     return 1;
 }
 
+/* 0x0051AF50 */
 void AGO2_DisplayLightning(AGO2_Part* p)
 {
     AGO2_Part* pPart;
@@ -784,6 +795,7 @@ void AGO2_ProcessRainParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit(AGO2
     }
 }
 
+/* 0x0051B460 */
 void AGO2_DisplayRainParticleSpriteGroup(AGO2_Part* p)
 {
     AGO2_RainParticle* pParticleArray;
@@ -996,6 +1008,7 @@ unsigned char AGO2_CreateSerialCameraParticleLeaves(unsigned int ulParticleType,
     return 1;
 }
 
+/* 0x0051C750 */
 void AGO2_DisplayLeaves(AGO2_Part* p)
 {
     struct AGO2_LeavesParticle_* pParticleArray;
@@ -1115,6 +1128,7 @@ void AGO2_ProcessBees(AGO2_Part *p)
     }
 }
 
+/* 0x0051CD30 */
 void AGO2_DisplayBees(AGO2_Part* p)
 {
     struct AGO2_FlowParticle_* pParticleArray;
@@ -1203,6 +1217,7 @@ void AGO2_ProcessFire(AGO2_Part *p)
     }
 }
 
+/* 0x0051CF90 */
 void AGO2_FadeFire(AGO2_Part* p)
 {
     AGO2_FlowParticle* p_stFlowParticle;
@@ -1247,6 +1262,7 @@ void AGO2_FadeFire(AGO2_Part* p)
     }
 }
 
+/* 0x0051D030 */
 void AGO2_ShrinkFire(AGO2_Part* p)
 {
     float Value;
@@ -1599,6 +1615,7 @@ void AGO2_DisplayFFWhirl(AGO2_Part *p)
     p->ulType |= 1;
 }
 
+/* 0x0051EA90 */
 void AGO2_DisplayForceField(AGO2_Part* p)
 {
     AGO2_BalloonPart* pParticleArrayOrg;
@@ -1637,6 +1654,7 @@ void AGO2_DisplayForceField(AGO2_Part* p)
     }
 }
 
+/* 0x0051EB40 */
 void AGO2_DisplayBalloon(AGO2_Part* p)
 {
     AGO2_BalloonPart* pParticleArrayOrg;
@@ -1723,6 +1741,7 @@ void DisplayIcePic(AGO2_Part *p, float radius, float smallRadius, MTH3D_tdstVect
     GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, (float *)&SourceVtx2, (float *)&SourceVtx1, (float *)&DestVtx, (float *)&SourceVtx3, 0.0f, 0.0f, 1.0f, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
 }
 
+/* 0x0051EE00 */
 void AGO2_DisplayIce(AGO2_Part* p)
 {
     float radius;
@@ -1929,6 +1948,7 @@ unsigned char AGO2_CreateCylinder(unsigned int ulParticleType, AGO2_Part *p, AGO
     return 1;
 }
 
+/* 0x0051F5F0 */
 void AGO2_ProcessDieAtOnce(AGO2_Part* p)
 {
     p->ulType |= 1;

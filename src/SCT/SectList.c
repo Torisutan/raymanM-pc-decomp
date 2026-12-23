@@ -7,6 +7,7 @@ extern HIE_tdstSuperObject* SECT_g_hActiveSectorList_Tail;
 
 extern unsigned short SECT_g_uwActiveSectorList_NumberOfElements;
 
+/* 0x0053DD80 */
 void SECT_fn_vActivateSector(HIE_tdstSuperObject* _hSectorSO)
 {
     SECT_tdstSector* hSector;
@@ -18,6 +19,7 @@ void SECT_fn_vActivateSector(HIE_tdstSuperObject* _hSectorSO)
     }
 }
 
+/* 0x0053DDA0 */
 void SECT_fn_vRemoveSectorFromList(HIE_tdstSuperObject* _hSectorSO)
 {
     SECT_tdstSector* hSector;
@@ -48,6 +50,7 @@ void SECT_fn_vRemoveSectorFromList(HIE_tdstSuperObject* _hSectorSO)
     }
 }
 
+/* 0x0053DE40 */
 void SECT_fn_vDesactivateSector(HIE_tdstSuperObject* _hSectorSO)
 {
     SECT_tdstSector* p_stSectorTemp;
@@ -59,16 +62,19 @@ void SECT_fn_vDesactivateSector(HIE_tdstSuperObject* _hSectorSO)
     }
 }
 
+/* 0x0053DE60 */
 HIE_tdstSuperObject* SECT_fn_hGetActiveSectorListHead(void)
 {
     return (HIE_tdstSuperObject *)SECT_g_hActiveSectorList_Head;
 }
 
+/* 0x0053DE70 */
 HIE_tdstSuperObject* SECT_fn_hGetActiveSectorListNext(HIE_tdstSuperObject* _hCurrentSO)
 {
     return _hCurrentSO->hLinkedObject.p_stSector->h_NextSectorInList;
 }
 
+/* 0x0053DE80 */
 void SECT_fnvInitGlobalsForActivity(void)
 {
     SECT_g_hActiveSectorList_Head = SECT_g_hActiveSectorList_Tail = 0;

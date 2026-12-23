@@ -790,6 +790,7 @@ void CAM_fn_vConstraintMoveCutAngles(CAM_tdstUpdateCamera *_p_stStruct)
 	_p_stStruct->hCineinfo->cLastCutAngleSens = -2;
 }
 
+/* 0x004EFAD0 */
 void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
     if ((_p_stStruct->hCineinfo->ucVolIAFlags & 2) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000) || _p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)

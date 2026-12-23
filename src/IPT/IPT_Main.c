@@ -563,7 +563,7 @@ void __cdecl IPT_fn_vCreateMouseDevice(long _lParam)
     }
 }
 
-
+/* 0x00403B50 */
 void IPT_fn_vDesinitInput(void)
 {
     int i;
@@ -719,7 +719,7 @@ void __cdecl IPT_fn_vDesactivateAllEntryElements(void)
     }
 }
 
-
+/* 0x00403DA0 */
 void IPT_fn_vActivateEntryElement(IPT_tdstEntryElement* _hEntryElement)
 {
     if (_hEntryElement != NULL)
@@ -729,7 +729,7 @@ void IPT_fn_vActivateEntryElement(IPT_tdstEntryElement* _hEntryElement)
     }
 }
 
-
+/* 0x00403DC0 */
 void IPT_fn_vDesactivateEntryElement(IPT_tdstEntryElement* _hEntryElement)
 {
     if (_hEntryElement != NULL)
@@ -820,7 +820,7 @@ char IPT_fn_cGetValidAsciiKey(char *p_szValideKey)
     return cKey;
 }
 
-
+/* 0x00403F10 */
 void IPT_fn_vDesactiveJoystickAndPadControl(void)
 {
     unsigned int i;

@@ -1503,13 +1503,13 @@ void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, uns
 }
 
 
-
+/* 0x00408270 */
 void Mmg_fn_vDisableAllocationError(void)
 {
     Mmg_g_bAllocationError = 0;
 }
 
-
+/* 0x00408280 */
 void Mmg_fn_vEnableAllocationError(void)
 {
     Mmg_g_bAllocationError = 1;

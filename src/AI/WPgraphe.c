@@ -695,6 +695,12 @@ WP_tdHandleOfGraph __cdecl WPG_fn_lBuildOrderedPath(WP_tdHandleOfGraph hGraph, W
     return (tdhNewPath);
 }
 
+/* 0x004D9F30 */
+WP_tdHandleOfGraph WPG_fn_lBuildRandomPath(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hStartWP, long bIsCircular)
+{
+    return WPG_fn_lBuildOrderedPath(hGraph, hStartWP, bIsCircular, 1);
+}
+
 /* 0x004D9F50 */
 WP_tdhWayPoint WPG_fn_hGetWaypointOfGraph (WP_tdHandleOfGraph hGraph, int iIndex, long* _plTypeOfWP)
 {
@@ -750,6 +756,7 @@ long WPG_fn_lGetArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstN
 	return (-1) ;
 }
 
+/* 0x004DA020 */
 WP_tdstListOfArc* WPG_fn_hGetArcList(WP_tdstGraphNode* hSrcNode)
 {
     if (hSrcNode != NULL) {

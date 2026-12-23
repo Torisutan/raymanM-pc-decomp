@@ -95,6 +95,12 @@ static unsigned char g_bShowLight;
 
 
 
+struct GLI_tdstLight_ **fn_pp_stMSLightGetLight(MS_tdxHandleToMSLight h_MSLight)
+{
+    return &h_MSLight->p_stLight;
+}
+
+
 void __cdecl fn_vMSLightSetLight(MS_tdxHandleToMSLight h_MSLight, struct GLI_tdstLight_ *p_stLight)
 {
     h_MSLight->p_stLight = p_stLight;
@@ -222,7 +228,7 @@ GEO_tdstGeometricObject *__cdecl fn_pCreateCone(MTH_tdxReal xS, MTH_tdxReal yS, 
     return p_stSphere;
 }
 
-
+/* 0x004316B0 */
 unsigned int fn_ulLightSizeOf(void)
 {
     return 0x40;
@@ -473,7 +479,7 @@ void __cdecl fn_vMSLightSetColorRGBA(void *h, float xR, float xG, float xB, floa
 
 
 
-
+/* 0x00431D30 */
 struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->p_stLight;
@@ -484,7 +490,7 @@ void fn_vMSLightSetLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bLoc
  h_MSLight->bLocalLight=bLocalLight;
 }
 
-
+/* 0x00431D50 */
 unsigned char fn_bMSLightGetLocalLight(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bLocalLight;
@@ -502,26 +508,26 @@ void fn_vMSLightSetOffset(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal xX,MTH_tdx
 	MTH3D_M_vSetZofVector(&h_MSLight->stOffsetVect,xZ);
 }
 
-
+/* 0x00431D70 */
 unsigned char fn_bMSLightGetOnlyLocalLight(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bOnlyLocalLight;
 }
 
-
+/* 0x00431D80 */
 void fn_vMSLightSetGiroPhare(struct tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep)
 {
     h_MSLight->bGiroPhare = bOnOff;
     h_MSLight->xStepGiro = xStep;
 }
 
-
+/* 0x00431DA0 */
 unsigned char fn_bMSLightGetGiroPhare(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bGiroPhare;
 }
 
-
+/* 0x00431DD0 */
 unsigned char fn_bMSLightGetPulse(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bPulsing;
@@ -596,7 +602,7 @@ void FUN_004323c0(MTH3D_tdstVector* p_stDest, MTH3D_tdstVector* p_stSrc)
     p_stDest->xZ = p_stSrc->xZ;
 }
 
-
+/* 0x004323E0 */
 unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
 {
     if (hMSLight)
@@ -646,7 +652,7 @@ void fn_vMSLightSetPulse(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnOff,MT
  h_MSLight->xMaxRangePulse=xMaxRange;
 }
 
-
+/* 0x00432470 */
 struct GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject* p_SuperObjPerso)
 {
     struct tdstMSLight_* hMSLight;

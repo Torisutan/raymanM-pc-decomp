@@ -331,6 +331,7 @@ MTH_tdxReal AGO_fGetTimeInSeconds(void)
     return MTH_M_xDiv(MTH_M_xLongToReal(AGO_g_CurrentFrame), MTH_M_xLongToReal(1000));
 }
 
+/* 0x00510130 */
 int AGO_ulGetElderOne(void)
 {
     float fOldestTime;
@@ -566,6 +567,7 @@ void FUN_00510650(void)
     bFirstTime = 0;
 }
 
+/* 0x00510690 */
 void AGO_vSetGauge(int NumeroVp, int NumeroGauge, float* V1, float* V2, float xNiveau, float xTransparency, void* hVisualMaterial1, void* hVisualMaterial2)
 {
     g_TheGauges[NumeroGauge].Coords[0] = V1[0];
@@ -628,6 +630,7 @@ void AddGauge(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *EmptyMat,
     g_TheGauges[i].DestinationViewport = 0xFF;
 }
 
+/* 0x00510780 */
 void AGO_vSetIcon(int NumeroVp, int Num, float* V1, float* V2, float xTransparency, void* Mat)
 {
     if (AGO_bPrevAGOWasExtraParam)
@@ -2180,6 +2183,7 @@ void CreateType6AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirect
     }
 }
 
+/* 0x00514E20 */
 void CreateType13AGO(MTH3D_tdstVector* p_stPosition, MTH3D_tdstVector* p_stDirection, void* hVisualMaterial, float parameter)
 {
     float* p1;

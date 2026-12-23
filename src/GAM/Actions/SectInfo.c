@@ -108,7 +108,7 @@ MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void)
 }
 
 
-
+/* 0x00436F30 */
 void fn_vSectInfoFree(tdstEngineObject* p_stObject)
 {
     p_stObject->h_SectInfo = NULL;

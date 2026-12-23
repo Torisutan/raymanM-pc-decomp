@@ -235,6 +235,7 @@ tdstNodeInterpret* fn_p_stSoundProcedureSendRequest(HIE_tdstSuperObject* p_Super
     return p_stTree;
 }
 
+/* 0x004F3330 */
 tdstNodeInterpret* fn_p_stSoundProcedureChangeVolumeId(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId e_ProcedureId;
@@ -276,6 +277,7 @@ tdstNodeInterpret* fn_p_stSoundProcedureChangeVolumeId(HIE_tdstSuperObject* p_Su
     return p_stTree;
 }
 
+/* 0x004F33C0 */
 tdstNodeInterpret* fn_p_stSoundProcedureStopRequest(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     int s32_TypeId;
@@ -451,6 +453,7 @@ tdstNodeInterpret* fn_p_stSoundProcedure(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
+/* 0x004F3860 */
 tdstNodeInterpret* fn_p_stSoundProcedureChangeVolume(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     int s32_LineId;
@@ -490,6 +493,7 @@ tdstNodeInterpret* fn_p_stSoundProcedureChangeVolume(HIE_tdstSuperObject* p_Supe
     return p_stTree;
 }
 
+/* 0x004F3900 */
 tdstNodeInterpret* fn_p_stSoundProcedureSetVolume(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam st_Param;
@@ -580,6 +584,7 @@ tdstNodeInterpret* fn_p_stSetRollOffDistances(HIE_tdstSuperObject* p_SuperObjPer
     return p_stTree;
 }
 
+/* 0x004F3B90 */
 tdstNodeInterpret* fn_p_stSaveCurrentSoundRequest(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     SND_tduRefEvt u_RefEvt;

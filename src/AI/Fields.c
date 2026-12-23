@@ -31,6 +31,7 @@ extern float IPT_fn_xGetAnalogForceForPadNumber(unsigned char);
 extern float IPT_fn_xGetTrueAnalogForceForPadNumber(unsigned char);
 extern float IPT_fn_xGetRotationAngleForPadNumber(unsigned char);
 
+/* 0x00506CC0 */
 unsigned char fn_ucSetFieldDefaultFunction(void)
 {
     return 0;
@@ -195,36 +196,42 @@ unsigned char fn_ucGetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam* p
     return 1;
 }
 
+/* 0x00507020 */
 unsigned char fn_ucSetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_fn_vSetGlobalVectorForPadNumber(AI_g_ucLastMarioPadUsed, (MTH3D_tdstVector*)p_stGetSetParam);
     return 1;
 }
 
+/* 0x00507040 */
 unsigned char fn_ucGetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     p_stGetSetParam->uParam.lValue = IPT_fn_vGetHAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
 
+/* 0x00507070 */
 unsigned char fn_ucSetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_fn_vSetHAxisForPadNumber(AI_g_ucLastMarioPadUsed, (short)p_stGetSetParam->uParam.lValue);
     return 1;
 }
 
+/* 0x00507090 */
 unsigned char fn_ucGetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     p_stGetSetParam->uParam.lValue = IPT_fn_wGetVAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;
     return 1;
 }
 
+/* 0x005070C0 */
 unsigned char fn_ucSetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_fn_vSetVAxisForPadNumber(AI_g_ucLastMarioPadUsed, (short)p_stGetSetParam->uParam.lValue);
     return 1;
 }
 
+/* 0x005070E0 */
 unsigned char fn_ucGetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed);
@@ -232,12 +239,14 @@ unsigned char fn_ucGetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam* p_
     return 1;
 }
 
+/* 0x00507100 */
 unsigned char fn_ucSetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_fn_vSetAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
     return 1;
 }
 
+/* 0x00507120 */
 unsigned char fn_ucGetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetTrueAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed);
@@ -245,12 +254,14 @@ unsigned char fn_ucGetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam
     return 1;
 }
 
+/* 0x00507140 */
 unsigned char fn_ucSetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_fn_vSetTrueAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
     return 1;
 }
 
+/* 0x00507160 */
 unsigned char fn_ucGetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     *(float*)p_stGetSetParam = IPT_fn_xGetRotationAngleForPadNumber(AI_g_ucLastMarioPadUsed);
@@ -258,6 +269,7 @@ unsigned char fn_ucGetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam* 
     return 1;
 }
 
+/* 0x00507180 */
 unsigned char fn_ucSetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_fn_vSetRotationAngleForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
@@ -268,6 +280,7 @@ extern void IPT_fn_vSetSectorForPadNumber(unsigned char ucPadNumber, int lSector
 
 extern int IPT_fn_xGetSectorForPadNumber(unsigned char ucPadNumber);
 
+/* 0x005071A0 */
 unsigned char fn_ucGetFieldPadSector(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     *(int*)p_stGetSetParam = IPT_fn_xGetSectorForPadNumber(AI_g_ucLastMarioPadUsed);

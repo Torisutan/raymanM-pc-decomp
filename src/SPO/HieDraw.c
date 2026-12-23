@@ -83,6 +83,7 @@ void SHW_fn_vInitShadow(short _hGLDDevice, int bMustAlloc)
     HMU_fn_vSetActualTempMemoryBlock(ucOldHMUTempBloc);
 }
 
+/* 0x0040A7F0 */
 unsigned char HIE_fn_bSendSPOToFixViewport(GLD_tdstViewportAttributes* p_stFixViewportAttr, int _lDrawMask)
 {
     short xI;

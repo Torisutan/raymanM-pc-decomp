@@ -3415,6 +3415,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00415060": {
+  "name": "GLI_vSetCurrentAnimatedTextureNumber",
+  "src": "src/GLI/Material.c",
+  "len": 98,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004150D0": {
   "name": "GLI_vLockAnimatedTexture",
   "src": "src/GLI/Material.c",
@@ -4381,6 +4388,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00424CB0": {
+  "name": "TEX_vSetTextureCyclingMode",
+  "src": "src/GLI/Specif/PC_TextureFormat.c",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00424CC0": {
   "name": "FUN_00424CC0",
   "src": "src/GLI/Specif/PC_TextureFormat.c",
@@ -4479,6 +4493,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00429680": {
+  "name": "FUN_00429680",
+  "src": "src/GLI/Specif/PC_Particle.c",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00429B90": {
   "name": "FUN_00429B90",
   "src": "src/GLI/Specif/PC_Particle.c",
@@ -4570,6 +4591,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0042A4B0": {
+  "name": "PLD_fn_vLoadFix",
+  "src": "src/PLD/pld_call.c",
+  "len": 1256,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0042A9A0": {
   "name": "PLD_fn_vReadAnimationsBanks",
   "src": "src/PLD/pld_call.c",
@@ -4595,6 +4623,13 @@
   "name": "FUN_0042AD30",
   "src": "src/PLD/pld_call.c",
   "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042AD50": {
+  "name": "PLD_fn_vLoadLevel",
+  "src": "src/PLD/pld_call.c",
+  "len": 2085,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -4899,6 +4934,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0042D360": {
+  "name": "FUN_0042D360",
+  "src": "src/GAM/Basic.c",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0042D370": {
   "name": "fn_vSetFirstLevelName",
   "src": "src/GAM/Basic.c",
@@ -5183,6 +5225,13 @@
   "name": "GAM_MultiVP_fn_vInvertOneVP",
   "src": "src/GAM/MultiVP.c",
   "len": 497,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042EBD0": {
+  "name": "GAM_fn_vCreateGameDeviceAndViewPorts",
+  "src": "src/GAM/MultiVP.c",
+  "len": 5,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -5631,6 +5680,13 @@
   "name": "fn_p_stCreateZoneSetEncapsulation",
   "src": "src/GAM/ZdxStuff.c",
   "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00431270": {
+  "name": "fn_pp_stMSLightGetLight",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 8,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -6453,6 +6509,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00436CB0": {
+  "name": "fn_vDisplayFix",
+  "src": "src/GAM/specif/PC/DspFix.c",
+  "len": 238,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00436DA0": {
   "name": "fn_vAskToDisplayVignette",
   "src": "src/GAM/specif/PC/DspFix.c",
@@ -7223,6 +7286,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0043CDF0": {
+  "name": "fn_bObjectTypeVoiceInfo",
+  "src": "src/GAM/Micros.c",
+  "len": 178,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0043CEB0": {
   "name": "GAM_fn_bInitSoundTypes",
   "src": "src/GAM/Micros.c",
@@ -7402,6 +7472,13 @@
   "name": "GAM_fn_lGetNbPersoActivableInSector",
   "src": "src/GAM/GameEng.c",
   "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043E0D0": {
+  "name": "GAM_fn_lGetNbPersoActive",
+  "src": "src/GAM/GameEng.c",
+  "len": 79,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -7650,6 +7727,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0043F620": {
+  "name": "fn_ulMicroSizeOf",
+  "src": "src/GAM/Actions/MS_Micro.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0043F630": {
   "name": "fn_vMicroAlloc",
   "src": "src/GAM/Actions/MS_Micro.c",
@@ -7689,6 +7773,13 @@
   "name": "fn_vMicroCopyClone",
   "src": "src/GAM/Actions/MS_Micro.c",
   "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043F8C0": {
+  "name": "fn_bMicroGetActivationFlag",
+  "src": "src/GAM/Actions/MS_Micro.c",
+  "len": 8,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -8896,6 +8987,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004444E0": {
+  "name": "fn_ulCollSetSizeOf",
+  "src": "src/GAM/Actions/CollSet.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004444F0": {
   "name": "fn_vCollSetAlloc",
   "src": "src/GAM/Actions/CollSet.c",
@@ -9561,6 +9659,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00447F00": {
+  "name": "FUN_00447f00",
+  "src": "src/GAM/State.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00447F10": {
   "name": "fn_vSetAnimInState",
   "src": "src/GAM/State.c",
@@ -10107,6 +10212,34 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0044AD70": {
+  "name": "FUN_0044AD70",
+  "src": "src/FIL/Specif/PC_ConcatFile.c",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0044B880": {
+  "name": "FUN_0044B880",
+  "src": "src/FIL/Specif/PC_ConcatFile.c",
+  "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0044C300": {
+  "name": "FUN_0044C300",
+  "src": "src/FIL/Specif/PC_ConcatFile.c",
+  "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0044CFA0": {
+  "name": "FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture",
+  "src": "src/FIL/Specif/PC_ConcatFile.c",
+  "len": 46,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0044D1A0": {
   "name": "FIL_fn_vFirstInit",
   "src": "src/FIL/Specif/PC_File.c",
@@ -10118,6 +10251,20 @@
   "name": "FIL_fn_hSearchFile",
   "src": "src/FIL/Specif/PC_File.c",
   "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0044D1F0": {
+  "name": "FUN_0044D1F0",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 50,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0044D230": {
+  "name": "FUN_0044D230",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 29,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10184,10 +10331,108 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0045FEC0": {
+  "name": "SND_fn_iDesInitSound",
+  "src": "src/SND/sndactor.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0045FED0": {
   "name": "SND_fn_vGetDefaultRollOff",
-  "src": "src/SND/sndspace.c",
+  "src": "src/SND/sndactor.cpp",
   "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0045FEF0": {
+  "name": "SND_fn_vSetDefaultRollOff",
+  "src": "src/SND/sndactor.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0045FF10": {
+  "name": "SND_fn_lAddObjectTypeSound2",
+  "src": "src/SND/sndactor.cpp",
+  "len": 23,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00460020": {
+  "name": "SND_fn_vKillObjectSound2",
+  "src": "src/SND/sndactor.cpp",
+  "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00460050": {
+  "name": "SND_fn_vKillAllObjectTypeSound",
+  "src": "src/SND/sndactor.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00460070": {
+  "name": "SND_fn_vPauseAllObjectTypeSound",
+  "src": "src/SND/sndactor.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00460090": {
+  "name": "SND_fn_vResumeAllObjectTypeSound",
+  "src": "src/SND/sndactor.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004600B0": {
+  "name": "SND_fn_vPauseSound",
+  "src": "src/SND/sndactor.cpp",
+  "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004600C0": {
+  "name": "SND_fn_vResumeSound",
+  "src": "src/SND/sndactor.cpp",
+  "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004600D0": {
+  "name": "SND_fn_vKillAllObjectSound",
+  "src": "src/SND/sndactor.cpp",
+  "len": 117,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461690": {
+  "name": "FUN_00461690",
+  "src": "src/SND/snd3d.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004616B0": {
+  "name": "SND_fn_hGetCurrentSoundHandle",
+  "src": "src/SND/snd3d.cpp",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004616C0": {
+  "name": "SND_fn_s32AddSemaphoreSound",
+  "src": "src/SND/snd3d.cpp",
+  "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461720": {
+  "name": "SND_fn_bRemoveSemaphoreSound",
+  "src": "src/SND/snd3d.cpp",
+  "len": 76,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10195,6 +10440,139 @@
   "name": "SND_fn_bGetCurrentDirectory",
   "src": "src/SND/sndfile.c",
   "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004636B0": {
+  "name": "SND_fn_s32AddVolumeLineSound",
+  "src": "src/SND/sndslider.cpp",
+  "len": 91,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463710": {
+  "name": "SND_fn_bRemoveVolumeLineSound",
+  "src": "src/SND/sndslider.cpp",
+  "len": 70,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463760": {
+  "name": "SND_fn_vSetVolumeLineSound",
+  "src": "src/SND/sndslider.cpp",
+  "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004637A0": {
+  "name": "SND_fn_s32GetVolumeLineSound",
+  "src": "src/SND/sndslider.cpp",
+  "len": 68,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004637F0": {
+  "name": "SND_fn_lCreateMicroSound",
+  "src": "src/SND/sndslider.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463800": {
+  "name": "SND_fn_vDestroyMicroSound",
+  "src": "src/SND/sndmicro.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463820": {
+  "name": "SND_fn_vSetRetMicroSound",
+  "src": "src/SND/sndmicro.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463900": {
+  "name": "fn_bObjectPosition",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463920": {
+  "name": "fn_bGhostObjectRollOff",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463940": {
+  "name": "fn_bGhostObjectInfo",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00464130": {
+  "name": "CLinkTypeActorCont::mfn_vSetDefaultRolloff",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 143,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004641C0": {
+  "name": "CLinkTypeActorCont::mfn_roGetInstance",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CD90": {
+  "name": "int2dB",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CDC0": {
+  "name": "s32FindIndexOfDbValue",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 47,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CF00": {
+  "name": "fn_s32GetVolumeModifier",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 57,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CF40": {
+  "name": "fn_bSetVolumeModifier",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 54,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D060": {
+  "name": "fn_bGetVolumeLineModifierString",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 68,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D6F0": {
+  "name": "CLinkMicroCont::mfn_bSetMicroInterface",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 154,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D800": {
+  "name": "CLinkMicroCont::mfn_roGetInstance",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 51,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11112,6 +11490,20 @@
   "name": "AI_vBatchProccessOrder",
   "src": "src/AI/Procedu1.c",
   "len": 95,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004CA8A0": {
+  "name": "AI_vProcessSetPersoAtModulePosition",
+  "src": "src/AI/Procedu1.c",
+  "len": 416,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004CAA40": {
+  "name": "AI_vProcessSetPersoOrientation",
+  "src": "src/AI/Procedu1.c",
+  "len": 253,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12102,6 +12494,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004D9F30": {
+  "name": "WPG_fn_lBuildRandomPath",
+  "src": "src/AI/WPgraphe.c",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004D9F50": {
   "name": "WPG_fn_hGetWaypointOfGraph",
   "src": "src/AI/WPgraphe.c",
@@ -13065,6 +13464,13 @@
   "name": "fn_p_st_MultiPlayerFunction",
   "src": "src/AI/Function.c",
   "len": 130,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004E76B0": {
+  "name": "fn_iGetActiveMainActors",
+  "src": "src/AI/Function.c",
+  "len": 104,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -14549,6 +14955,13 @@
   "name": "WPARC_CreateArc",
   "src": "src/AI/WParc.c",
   "len": 54,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004EDCB0": {
+  "name": "WPARC_fn_vDestroyArc",
+  "src": "src/AI/WParc.c",
+  "len": 24,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -17996,6 +18409,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0050DAA0": {
+  "name": "GEO_vInitGeometricObject",
+  "src": "src/GEO/GeoObj.c",
+  "len": 66,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0050DAF0": {
   "name": "GEO_vCreateGeometricObject",
   "src": "src/GEO/GeoObj.c",
@@ -18136,6 +18556,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0050ED10": {
+  "name": "FUN_0050ED10",
+  "src": "src/GEO/Culling.c",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0050ED20": {
   "name": "GEO_xGrowSphereWithPoint",
   "src": "src/GEO/GeoBdVol.c",
@@ -18161,6 +18588,13 @@
   "name": "GEO_hAllocTMPGeometricObject",
   "src": "src/GEO/GeoObj.c",
   "len": 156,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050F220": {
+  "name": "FUN_0050F220",
+  "src": "src/GEO/GeoObj.c",
+  "len": 8,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -20915,6 +21349,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0053DE90": {
+  "name": "FUN_0053DE90",
+  "src": "src/SCT/Sectdraw.c",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053DEA0": {
+  "name": "SECT_fn_vSendDynamicLightsOfASector",
+  "src": "src/SCT/Sectdraw.c",
+  "len": 83,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0053DF00": {
   "name": "SECT_fn_vSendDynamicLightsFromWhereIAmToViewport",
   "src": "src/SCT/Sectdraw.c",
@@ -21230,6 +21678,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00541210": {
+  "name": "GLI_vPrepareDisplayingAGOs",
+  "src": "src/GLI/Specif/PC_Particle.c",
+  "len": 115,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00541290": {
+  "name": "fn_ucGetHitPoints",
+  "src": "src/GAM/HitPts.c",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x005412A0": {
   "name": "fn_vSetHitPointsInit",
   "src": "src/GAM/HitPts.c",
@@ -21304,6 +21766,13 @@
   "name": "fn_vSetCapabilities",
   "src": "src/GAM/Caps.c",
   "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00541430": {
+  "name": "fn_ulGetCapabilities",
+  "src": "src/GAM/Caps.c",
+  "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },

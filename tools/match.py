@@ -36,7 +36,7 @@ def main():
             print(log.strip())
             sys.exit(2)
         fns, consts = core.obj_functions(obj), core.obj_constants(obj)
-    name = a.sym.lstrip("_@").split("@", 1)[0]
+    name = core.fn_name(a.sym)
     if name not in fns:
         print("symbol %s not in obj (have %d functions)" % (name, len(fns)))
         sys.exit(2)

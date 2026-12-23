@@ -87,7 +87,7 @@ void CAM_fn_vLoadCameraConstants(void)
 }
 
 
-
+/* 0x00442AA0 */
 unsigned int CAM_fn_ulCineinfoSizeOf(void)
 {
     return 0x258;
@@ -303,7 +303,7 @@ unsigned char __cdecl CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo 
 }
 
 
-
+/* 0x00443120 */
 unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
 {
     return _hIntCineinfo->bDebugCamera;
@@ -612,7 +612,7 @@ void CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectT
 	}
 }
 
-
+/* 0x00443780 */
 void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, HIE_tdstSuperObject* _hSuperObject)
 {
     _hIntCineinfo->hSuperObjectTargeted = _hSuperObject;
@@ -637,7 +637,7 @@ void FUN_00443790(MS_tdxHandleToCineinfo _hCineinfo)
 	_hCineinfo->xNumberOfTransparentSuperObjectForCamera = 0;
 }
 
-
+/* 0x004437E0 */
 void CAM_fn_vResetArrayOfTransparentSuperObject(struct tdstCineinfo_* _hCineinfo)
 {
     tdstTransparentSuperObjectForCamera* p_stTransparentSuperObjectForCamera;
@@ -671,37 +671,37 @@ void CAM_fn_vRestoreTransparencyOnSuperObject(MS_tdxHandleToCineinfo _hCineinfo)
     }
 }
 
-
+/* 0x00443930 */
 void CAM_fn_vSetTransparencyFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _ucValue)
 {
     _hCineinfo->ucTransparencyFlag = _ucValue;
 }
 
-
+/* 0x00443940 */
 unsigned char CAM_fn_ucGetTransparencyFlag(struct tdstCineinfo_* _hCineinfo)
 {
     return _hCineinfo->ucTransparencyFlag;
 }
 
-
+/* 0x00443950 */
 void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _bFlag)
 {
     _hCineinfo->bCameraIsMirrored = _bFlag;
 }
 
-
+/* 0x00443960 */
 unsigned char CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo)
 {
     return _hCineinfo->bCameraIsMirrored;
 }
 
-
+/* 0x00443970 */
 unsigned char CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo)
 {
     return _hCineinfo->bLightComputation;
 }
 
-
+/* 0x00443980 */
 void CAM_fn_vSetLightComputation(struct tdstCineinfo_* _hCineinfo, unsigned char _bLightComputation)
 {
     _hCineinfo->bLightComputation = _bLightComputation;

@@ -123,76 +123,91 @@ void IPT_fn_vGetAllOutputValueForPadNumber(unsigned char ucPadNumber, MTH3D_tdst
     *p_lSector = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.lSector;
 }
 
+/* 0x00521510 */
 void IPT_fn_vSetGlobalVectorForPadNumber(unsigned char ucPadNumber, MTH3D_tdstVector* p_stGlobalVector)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.stGlobalVector = *p_stGlobalVector;
 }
 
+/* 0x00521540 */
 void IPT_fn_vGetGlobalVectorForPadNumber(unsigned char ucPadNumber, MTH3D_tdstVector* p_stGlobalVector)
 {
     *p_stGlobalVector = IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.stGlobalVector;
 }
 
+/* 0x00521570 */
 void IPT_fn_vSetHAxisForPadNumber(unsigned char ucPadNumber, short wHorizontalAxis)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.wHorizontalAxis = wHorizontalAxis;
 }
 
+/* 0x00521590 */
 short IPT_fn_vGetHAxisForPadNumber(unsigned char ucPadNumber)
 {
     return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.wHorizontalAxis;
 }
 
+/* 0x005215B0 */
 void IPT_fn_vSetVAxisForPadNumber(unsigned char ucPadNumber, short wVerticalAxis)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.wVerticalAxis = wVerticalAxis;
 }
 
+/* 0x005215D0 */
 short IPT_fn_wGetVAxisForPadNumber(unsigned char ucPadNumber)
 {
     return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.wVerticalAxis;
 }
 
+/* 0x005215F0 */
 void IPT_fn_vSetAnalogForceForPadNumber(unsigned char ucPadNumber, float xAnalogForce)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xAnalogForce = xAnalogForce;
 }
 
+/* 0x00521610 */
 float IPT_fn_xGetAnalogForceForPadNumber(unsigned char ucPadNumber)
 {
     return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xAnalogForce;
 }
 
+/* 0x00521630 */
 void IPT_fn_vSetTrueAnalogForceForPadNumber(unsigned char ucPadNumber, float xTrueAnalogForce)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xTrueAnalogForce = xTrueAnalogForce;
 }
 
+/* 0x00521650 */
 float IPT_fn_xGetTrueAnalogForceForPadNumber(unsigned char ucPadNumber)
 {
     return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xTrueAnalogForce;
 }
 
+/* 0x00521670 */
 void IPT_fn_vSetRotationAngleForPadNumber(unsigned char ucPadNumber, float xRotationAngle)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xRotationAngle = xRotationAngle;
 }
 
+/* 0x00521690 */
 float IPT_fn_xGetRotationAngleForPadNumber(unsigned char ucPadNumber)
 {
     return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xRotationAngle;
 }
 
+/* 0x005216B0 */
 void IPT_fn_vSetSectorForPadNumber(unsigned char ucPadNumber, int lSector)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.lSector = lSector;
 }
 
+/* 0x005216D0 */
 int IPT_fn_xGetSectorForPadNumber(unsigned char ucPadNumber)
 {
     return IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.lSector;
 }
 
+/* 0x005216F0 */
 void IPT_fn_vSetKeyAndPadButtonForPadNumber(unsigned char ucPadNumber, unsigned char ucButtonNumber, IPT_tdstEntryElement* hPadButton, IPT_tdstEntryElement* hKeyButton)
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber] = (int)hPadButton;
@@ -222,6 +237,7 @@ unsigned char IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsign
     return (unsigned char)0;
 }
 
+/* 0x005217B0 */
 unsigned char IPT_fn_bIsValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
 {
     IPT_tdstEntryElement* hPadButton;
@@ -233,6 +249,7 @@ unsigned char IPT_fn_bIsValidatedPadButton(unsigned char ucPadNumber, unsigned c
     return (((hPadButton != NULL) && (hPadButton->lState > 0)) || ((p_stEntryElement != NULL) && (p_stEntryElement->lState > 0))) ? (unsigned char)1 : (unsigned char)0;
 }
 
+/* 0x00521800 */
 unsigned char IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
 {
     IPT_tdstEntryElement* hPadButton;
@@ -256,6 +273,7 @@ unsigned char IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsi
     return (unsigned char)0;
 }
 
+/* 0x00521880 */
 unsigned char IPT_fn_bIsInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
 {
     IPT_tdstEntryElement* hPadButton;

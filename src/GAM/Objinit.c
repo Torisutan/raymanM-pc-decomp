@@ -474,7 +474,7 @@ void __cdecl fn_vForceReinitAllObjects(void)
     CAM_fn_vReInitCameras();
 }
 
-
+/* 0x004386E0 */
 void fn_vSnifThePlayerIsDead(void)
 {
     MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCharacterPosition);
@@ -686,7 +686,7 @@ void GAM_fn_vInitFamiliesToLoad(void)
     FUN_00438A10(&GAM_g_stTheListOfFamiliesToLoad);
 }
 
-
+/* 0x00438A90 */
 void GAM_fn_vSetFamilyToLoad(tdstFamily* h_Family)
 {
     unsigned char ucFamilyPermanentId;
@@ -708,7 +708,7 @@ void GAM_fn_vInitActorsToLoad(void)
     FUN_00438A10(&GAM_g_stTheListOfActorsToLoad);
 }
 
-
+/* 0x00438AF0 */
 void GAM_fn_vSetActorToLoad(tdstEngineObject* p_stEngineObject)
 {
     unsigned char ucActorPermanentId;

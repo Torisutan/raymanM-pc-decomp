@@ -163,7 +163,7 @@ Bool fn_bFindModelInList(tdstList *p_List, AI_tdstAIModel *_p_stModel)
     return ((Bool) (ucPosition < p_List->ucNbElt) );
 }
 
-
+/* 0x004ECFF0 */
 char fn_bFindPersoAndDeleteInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso)
 {
     unsigned char ucPosition;
@@ -182,7 +182,7 @@ char fn_bFindPersoAndDeleteInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso
     return 0;
 }
 
-
+/* 0x004ED080 */
 void fn_vDeletePersoAtPositionInList(tdstList* p_List, unsigned char ucPosition)
 {
     unsigned char ucI;
@@ -406,7 +406,7 @@ unsigned char fn_ucAtLeastOnePersoInZde(HIE_tdxHandleToSuperObject p_stPerso, un
 }
 
 
-
+/* 0x004ED6A0 */
 HIE_tdstSuperObject* fn_p_stGetPersoInList(tdstList* p_List, unsigned char ucPosition)
 {
     HIE_tdstSuperObject* pNull;
@@ -455,7 +455,7 @@ struct tdstNodeInterpret_ * fn_p_stListSelect(tdstList * p_List, char b_cInverse
     return (p_stTree);
 }
 
-
+/* 0x004ED780 */
 tdstNodeInterpret* fn_p_stListSort(tdstList* p_List, unsigned char ucWantedNbElt, char b_cIncrease, tdstNodeInterpret* p_stTree)
 {
     HIE_tdstSuperObject** p_p_stPerso;

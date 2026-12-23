@@ -180,13 +180,13 @@ void __cdecl fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdG
     SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPointsMaxMax, SAI_ePlayerSaveCurrentValue);
 }
 
-
+/* 0x0042F8E0 */
 void fn_vSetHitPointsToInitValue(tdstEngineObject* _p_stObject)
 {
     _p_stObject->h_StandardGame->ucHitPoints = _p_stObject->h_StandardGame->ucSaveHitPoints;
 }
 
-
+/* 0x0042F8F0 */
 void fn_vSetHitPointsMaxToInitValue(tdstEngineObject* _p_stObject)
 {
     _p_stObject->h_StandardGame->ucHitPointsMax = _p_stObject->h_StandardGame->ucSaveHitPointsMax;
@@ -209,7 +209,7 @@ struct HIE_tdstSuperObject_ *__cdecl fn_h_StandardGameGetSuperObject(
 }
 
 
-
+/* 0x0042F940 */
 void fn_vStandardGameSetSuperObject(struct tdstStandardGame_* h_StdGame, struct HIE_tdstSuperObject_* h_SuperObject)
 {
     h_StdGame->h_SuperObject = h_SuperObject;
@@ -256,7 +256,7 @@ unsigned char __cdecl fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstS
 }
 
 
-
+/* 0x0042F9F0 */
 float fn_xStandardGameGetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex)
 {
     tdstEngineObject* p_stObject;
@@ -270,7 +270,7 @@ float fn_xStandardGameGetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex)
     else xValue = 0.0f; return xValue;
 }
 
-
+/* 0x0042FA20 */
 void fn_vStandardGameSetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex, float _xValue)
 {
     tdstEngineObject* p_stObject;
@@ -290,7 +290,7 @@ int fn_lStandardGameGetCustomLongSO(HIE_tdstSuperObject* _hSO, long _lIndex)
     return 0;
 }
 
-
+/* 0x0042FA60 */
 void fn_vStandardGameSetCustomLongSO(HIE_tdstSuperObject* _hSO, long _lIndex, int _lValue)
 {
     tdstEngineObject* p_stObject;
@@ -302,7 +302,7 @@ void fn_vStandardGameSetCustomLongSO(HIE_tdstSuperObject* _hSO, long _lIndex, in
     }
 }
 
-
+/* 0x0042FA80 */
 void fn_vStandardGameGetCustomVectorSO(HIE_tdstSuperObject* _hSO, long _lIndex, MTH3D_tdstVector* _p_stVec)
 {
     MTH3D_tdstVector* p_stTmpVec;
@@ -314,7 +314,7 @@ void fn_vStandardGameGetCustomVectorSO(HIE_tdstSuperObject* _hSO, long _lIndex, 
     }
 }
 
-
+/* 0x0042FAC0 */
 void fn_vStandardGameSetCustomVectorSO(HIE_tdstSuperObject* _hSO, long _lIndex, MTH3D_tdstVector* _p_stVec)
 {
     MTH3D_tdstVector* p_stTmpVec;

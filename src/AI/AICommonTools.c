@@ -157,17 +157,20 @@ void fn_GetPersoSighting(MTH3D_tdstVector* p_stVector, HIE_tdstSuperObject* p_Su
     MTH3D_M_vNegVector(p_stVector, p_stVector);
 }
 
+/* 0x00506460 */
 void fn_GetPersoNegativeSighting(MTH3D_tdstVector* p_stDest, HIE_tdstSuperObject* hSuperObjPerso)
 {
     MAT_fn_vGetRotationVectorBaseJ(hSuperObjPerso->hGlobalMatrix, p_stDest);
 }
 
+/* 0x00506480 */
 void fn_GetPersoHorizon(MTH3D_tdstVector* p_stDest, HIE_tdstSuperObject* hSuperObjPerso)
 {
     HIE_fn_vUpdateGlobalMatrix(hSuperObjPerso);
     MAT_fn_vGetRotationVectorBaseI(hSuperObjPerso->hGlobalMatrix, p_stDest);
 }
 
+/* 0x005064A0 */
 void fn_GetPersoBanking(MTH3D_tdstVector* p_stDest, HIE_tdstSuperObject* hSuperObjPerso)
 {
     struct tdstDynam_* h_Dynam;
@@ -196,6 +199,7 @@ void fn_GetPersoBanking(MTH3D_tdstVector* p_stDest, HIE_tdstSuperObject* hSuperO
     MAT_fn_vGetRotationVectors(hGlobalMatrix, &stV1, &stV2, p_stDest);
 }
 
+/* 0x00506510 */
 int fn_bCollideWithGround(HIE_tdstSuperObject* hPerso)
 {
     DNM_tdstReport* p_stDynamReport;

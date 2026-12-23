@@ -36,6 +36,7 @@ void __cdecl fn_vLastDesinitFamilyStructure(void)
     }
 }
 
+/* 0x00438C90 */
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority)
 {
     tdstFamily* p_stThisFamily;

@@ -96,7 +96,7 @@ unsigned char AI_g_ucDynamicAlloc = FALSE;
 
 
 
-
+/* 0x004C6250 */
 AI_tdstMind* fn_pstAllocMind(void)
 {
     extern void* HMU_fn_p_vMalloc(unsigned int u32Size,
@@ -155,7 +155,7 @@ ACP_tdxBool __cdecl fn_bDoReflexPerso(HIE_tdstSuperObject *p_SuperObjPerso)
 }
 
 
-
+/* 0x004C62F0 */
 void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind* p_stMind, tdeObjectTreeInit eObjIniType)
 {
     if (p_stMind != NULL)

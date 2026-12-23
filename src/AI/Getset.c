@@ -8,6 +8,7 @@
 #include "AI/ProtFild.h"
 #include "AI/EnumVar.h"
 
+/* 0x004EB570 */
 unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId eDsgVarTypeId, unsigned char ucNbElt)
 {
     switch (eDsgVarTypeId) {

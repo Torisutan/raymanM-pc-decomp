@@ -487,7 +487,7 @@ void fn_vReinitTheMap(void)
     GLI_fn_vInitInstantFadeIn(4);
 }
 
-
+/* 0x0042BFC0 */
 unsigned char EngineIsFrozen(void)
 {
     return g_stEngineStructure.bEngineFrozen;
@@ -558,7 +558,7 @@ unsigned char EngineIsFrozen(void)
 
 
 
-
+/* 0x0042B880 */
 void fn_vInitGameLoop(void)
 {
     unsigned char ucEngineMode;

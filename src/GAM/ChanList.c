@@ -23,6 +23,7 @@ void __cdecl fn_vInitCSOList(CHN_tdxHandleToChannelArray *p_hChannelArray, unsig
     }
 }
 
+/* 0x00447690 */
 void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
 {
     struct tdstAChannel_* hArray;
@@ -66,6 +67,7 @@ void __cdecl fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigne
     }
 }
 
+/* 0x00447700 */
 void fn_vUpdateSPOFlagsOfChannelForActivation(HIE_tdstSuperObject* _hSOChannel, unsigned char _bActivate)
 {
     unsigned int ulSpoFlags;

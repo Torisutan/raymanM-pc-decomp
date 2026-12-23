@@ -434,6 +434,7 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stGetSectorCameraType(
 	return(p_stTree);
 }
 
+/* 0x005012D0 */
 tdstNodeInterpret* CAM_fn_p_stGetCameraOfViewport(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     tdeFuncId eFuncId;

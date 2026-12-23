@@ -128,6 +128,7 @@ MTH_tdxReal SHW_fn_vComputeZofShadowPoint (MTH3D_tdstVector	*_p_stPickedPoint,
 
 extern unsigned long g_ulSpoMask;
 
+/* 0x00408550 */
 unsigned char SHW_bDidCharacterHaveAShadowLastFrame(HIE_tdstSuperObject* _hHandleOfCharacter)
 {
     int i;

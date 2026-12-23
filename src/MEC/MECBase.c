@@ -96,6 +96,7 @@ void __cdecl MEC_vImposeRotationVector(DNM_tdstDynamics *p_stDynamic,
     DNM_M_vDynamicsSetImposeRotation(p_stDynamic, 1  );
 }
 
+/* 0x005299D0 */
 void MEC_vImposeRelativeRotation(DNM_tdstDynamics* p_stDynamic, MTH3D_tdstMatrix* p_stRotationMatrix)
 {
     MAT_tdstTransformation stTmp;

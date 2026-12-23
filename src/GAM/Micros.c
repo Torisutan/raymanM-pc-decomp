@@ -228,11 +228,13 @@ int fn_bObjectTypeAnimationLink(int objet, int micro)
     return 1;
 }
 
+/* 0x0043D1A0 */
 unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId)
 {
     return 0;
 }
 
+/* 0x0043D1B0 */
 void fn_vRetObjectExtraCoefNull(int s32_Unused, SND_tduRefEvt u_Unused, int* pr_Pitch, int* pr_Pan, int* pr_Vol)
 {
     if (pr_Pitch != NULL)
@@ -243,6 +245,7 @@ void fn_vRetObjectExtraCoefNull(int s32_Unused, SND_tduRefEvt u_Unused, int* pr_
         *pr_Vol = 0x400000;
 }
 
+/* 0x0043D1E0 */
 int fn_bRetObjectLinkBisNull(int s32_ObjectId, int s32_MicroId, int s32_InfoId)
 {
     return 1;
@@ -348,6 +351,7 @@ int fn_s32ObjectTypeAnimationZ(int s32_ObjectId)
     return s32_Answer;
 }
 
+/* 0x0043D370 */
 int fn_s32ObjectTypeAnimationVX(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -359,6 +363,7 @@ int fn_s32ObjectTypeAnimationVX(int s32_ObjectId)
     return s32_Answer;
 }
 
+/* 0x0043D3A0 */
 int fn_s32ObjectTypeAnimationVY(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -370,6 +375,7 @@ int fn_s32ObjectTypeAnimationVY(int s32_ObjectId)
     return s32_Answer;
 }
 
+/* 0x0043D3D0 */
 int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId)
 {
     _stVector st_Answer;
@@ -387,6 +393,7 @@ int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_Mic
     return fn_bObjectTypeAnimationLink(s32_Unused, s32_MicroId);
 }
 
+/* 0x0043D420 */
 int fn_bObjectTypeAnimationRollOff(int s32_ObjectId, int s32_Unused, RollOffParam* pst_RollOff)
 {
     return FUN_0043D440(s32_ObjectId, pst_RollOff);
@@ -421,6 +428,37 @@ int FUN_0043D440(int s32_ObjectId, RollOffParam* pst_RollOff)
             SND_fn_vGetDefaultRollOff(pst_RollOff);
         b_Answer = 1;
     }
+    return b_Answer;
+}
+
+int fn_bObjectTypeVoiceInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size)
+{
+    HIE_tdstSuperObject* h_Actor;
+    tdstEngineObject* pst_Character;
+    char* pch_StringToCat;
+    int b_Answer;
+
+    b_Answer = 0;
+    if (s32_ObjectId != -1)
+    {
+        h_Actor = fn_hGetSuperObjectActorHandle(s32_ObjectId);
+        if (h_Actor != NULL)
+        {
+            pst_Character = h_Actor->hLinkedObject.p_stCharacter;
+            if (strncpy(pch_String, "Lips:", s32_Size) != 0)
+            {
+                if (((HIE_tdstSuperObject*)s32_ObjectId)->ulTypeOfLinkedObject == 2)
+                {
+                    pch_StringToCat = "Always";
+                    if (!fn_ucIsAnAlwaysObject(pst_Character))
+                        pch_StringToCat = "";
+                    b_Answer = strncat(pch_String, pch_StringToCat, s32_Size - strlen(pch_String)) != 0;
+                }
+            }
+        }
+    }
+    else
+        b_Answer = strncpy(pch_String, "Ghost Object", s32_Size) != 0;
     return b_Answer;
 }
 
@@ -461,11 +499,13 @@ int fn_bObjectTypeAnimationInfo(int s32_ObjectId, int s32_Unused, char* pch_Stri
     return b_Answer;
 }
 
+/* 0x0043D590 */
 void GAM_fn_vSaveBlockEventSlotMemory(SND_tdstBlockEvent* pst_BlockEvent, int s32_Index)
 {
     ga_pstBlockEventSlotMemory[s32_Index] = (int)pst_BlockEvent;
 }
 
+/* 0x0043D5A0 */
 SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index)
 {
     return (SND_tdstBlockEvent*)ga_pstBlockEventSlotMemory[s32_Index];
@@ -476,7 +516,6 @@ extern int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId);
 extern int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId);
 extern int fn_bObjectPositionNull(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
 extern int fn_bRetObjectRollOffNull(int s32_ObjectId, int s32_Unused, RollOffParam* pst_RollOff);
-extern int fn_bObjectTypeVoiceInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
 extern long __stdcall SND_fn_s32AddVolumeLineSound(void);
 extern long g_lSoundVolumeLineAmbiance;
 extern long g_lSoundVolumeLineVoices;

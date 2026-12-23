@@ -158,10 +158,25 @@ def compile_c(src, outdir, extra=(), include=(), flags=None):
     env["PATH"] = os.pathsep.join(VC6_BIN + [env.get("PATH", "")])
     env["INCLUDE"] = ";".join(list(include) + [os.path.join(VC6, "VC98", "Include")])
     obj = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0] + ".obj")
-    cmd = [os.path.join(VC6_BIN[0], "CL.EXE")] + (flags or CC_FLAGS) + list(extra) + ["/Fo" + obj, src]
+    cxx = ["-GX"] if src.lower().endswith(".cpp") else []  # retail's C++ has exception frames
+    cmd = [os.path.join(VC6_BIN[0], "CL.EXE")] + (flags or CC_FLAGS) + cxx + list(extra) + ["/Fo" + obj, src]
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
     ok = p.returncode == 0 and os.path.exists(obj)
     return (obj if ok else None), p.stdout + p.stderr
+
+
+def fn_name(sym):
+    """Source name of a linker symbol: `_Foo@4` -> Foo, `?bar@CFoo@@QAEXXZ` -> CFoo::bar, `??0CFoo@@..` -> CFoo::CFoo.
+    Other C++ symbols (operators, templates, statics of a function) keep their decorated name."""
+    if not sym.startswith("?"):
+        return sym.lstrip("_@").split("@", 1)[0]
+    m = re.match(r"\?(\?[01])?((?:\w+@)+)@", sym)
+    if not m:
+        return sym
+    path = m.group(2).split("@")[:-1][::-1]
+    if m.group(1):
+        path.append(("~" if m.group(1) == "?1" else "") + path[-1])
+    return "::".join(path)
 
 
 def obj_functions(obj):
@@ -174,7 +189,9 @@ def obj_functions(obj):
                 raw, relocs, _sec = objfn.extract(obj, s["name"], coff)
             except (ValueError, StopIteration):
                 continue
-            name = s["name"].lstrip("_@").split("@", 1)[0]
+            name = fn_name(s["name"])
+            if name in out:  # overloaded: only the decorated name tells them apart
+                name = s["name"]
             end = max([len(raw.rstrip(b"\x90\xcc"))] + [r["off"] + 4 for r in relocs])
             raw = raw[:end]  # drop /Gy alignment padding
             out[name] = (raw, [r["off"] for r in relocs], [(r["off"], r["target"]) for r in relocs])
@@ -287,7 +304,7 @@ def c_functions(path):
                 head = lines[j].strip() + " " + head
                 j -= 1
             head = re.sub(r"/\*.*?(\*/|$)|//.*", " ", head)
-            m = re.search(r"\b(\w+)\s*\(", head)
+            m = re.search(r"((?:\b\w+::)*~?\b\w+)\s*\(", head)
             k = i + 1  # function bodies close with a column-0 brace (CPA and R2 style)
             while k < n and not lines[k].startswith("}"):
                 k += 1
@@ -327,13 +344,13 @@ def symbol_refs(code, targets, pe, va):
     masked_diff skips these fields, so only comparing them between functions shows a wrong callee or global."""
     out = []
     for off, sym in targets:
-        if off < 1 or sym.startswith(("$", "?", ".", "__real", "__imp_")):  # "?": strings, function statics
+        if off < 1 or sym.startswith(("$", "_$", ".", "__real", "__imp_")) or fn_name(sym).startswith("?"):  # numbered per TU, strings, function statics
             continue
         raw, ours = pe.read(va + off, 4), int.from_bytes(code[off:off + 4], "little", signed=True)
         near = va + off + 4 + int.from_bytes(raw, "little", signed=True)
         branch = code[off - 1] in (0xE8, 0xE9) or (off > 1 and code[off - 2] == 0x0F and 0x80 <= code[off - 1] <= 0x8F)
         addr = near if branch and pe.is_code(near) else int.from_bytes(raw, "little") - ours
-        out.append((sym.lstrip("_@").split("@", 1)[0], addr & 0xFFFFFFFF))
+        out.append((fn_name(sym), addr & 0xFFFFFFFF))
     return out
 
 
@@ -352,7 +369,7 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
         fns, consts = obj_functions(obj), obj_constants(obj)
     out = {}
     for name, va in want.items():
-        f = fns.get(name.lstrip("_@").split("@", 1)[0])
+        f = fns.get(fn_name(name)) or fns.get(name)
         if not f:
             out[name] = ("NOSYM", None, None)
             continue

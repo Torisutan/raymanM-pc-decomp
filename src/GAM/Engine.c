@@ -65,7 +65,7 @@
 #include "GAM/DspFix.h"
 #include "GLI/Texture.h"
 
-
+/* 0x0042CCC0 */
 unsigned char fn_bEndOfGame(void)
 {
     unsigned char ucReturn;
@@ -75,7 +75,7 @@ unsigned char fn_bEndOfGame(void)
     return ucReturn;
 }
 
-
+/* 0x0042CCD0 */
 unsigned char fn_bEndOfOneStep(void)
 {
     unsigned char ucReturn;

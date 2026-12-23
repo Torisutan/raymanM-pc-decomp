@@ -247,6 +247,23 @@ long GAM_fn_lGetNbPersoActivableInSector(HIE_tdstSuperObject *hSector)
 	return lNbPerso;
 }
 
+/* 0x0043E0D0 */
+long GAM_fn_lGetNbPersoActive()
+{
+    HIE_tdstSuperObject *hActiveSector;
+    SECT_tdxHandleOfElementLstActivityInteraction hActivityList;
+    long lNbPerso;
+    int i;
+
+    hActiveSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), SectInfo));
+    lNbPerso = GAM_fn_lGetNbPersoActivableInSector(hActiveSector);
+    for (i = hActiveSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.lNumberOfElementsSLk, hActivityList = hActiveSector->hLinkedObject.p_stSector->stListOfSectorsInActivityInteraction.hFirstElementSLk; i > 0; i--, hActivityList = hActivityList->hNextBrotherSLk)
+    {
+        lNbPerso += GAM_fn_lGetNbPersoActivableInSector(hActivityList->hPointerOfSectorSO);
+    }
+    return lNbPerso;
+}
+
 /* 0x0043E120 */
 unsigned char __cdecl GAM_fn_bIsCharacterActive(HIE_tdstSuperObject *hSuperObj)
 {

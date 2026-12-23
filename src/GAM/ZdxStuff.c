@@ -191,7 +191,7 @@ COL_tdstCollideObject *fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
 }
 
 
-
+/* 0x0042FBF0 */
 GMT_tdstGameMaterial* fn_hIsTypeExistsInGeoObj(COL_tdstCollideObject* _hGeoObj, unsigned short _wMaterialMask)
 {
     short xIndex;
@@ -1251,7 +1251,7 @@ COL_tdstCollideObject *fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType,HI
 }
 
 
-
+/* 0x00431140 */
 void fn_vFirstTimeInitCollisionGeometricObject(void)
 {
     short hElement;

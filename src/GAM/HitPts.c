@@ -2,16 +2,24 @@
 #include "GAM.h"
 #include "GAM/Actions/StdGame.h"
 
+unsigned char fn_ucGetHitPoints(struct tdstEngineObject_ *_p_stObject)
+{
+    return _p_stObject->h_StandardGame->ucHitPoints;
+}
+
+/* 0x005412A0 */
 void fn_vSetHitPointsInit(tdstEngineObject* _p_stObject, unsigned char _ucValue)
 {
     _p_stObject->h_StandardGame->ucSaveHitPoints = _ucValue;
 }
 
+/* 0x005412B0 */
 void fn_vSetHitPoints(tdstEngineObject* _p_stObject, unsigned char _ucValue)
 {
     _p_stObject->h_StandardGame->ucHitPoints = _ucValue;
 }
 
+/* 0x005412C0 */
 void fn_vSetHitPointsToMaxValue(tdstEngineObject* _p_stObject)
 {
     _p_stObject->h_StandardGame->ucHitPoints = _p_stObject->h_StandardGame->ucHitPointsMax;
@@ -38,16 +46,19 @@ unsigned char fn_ucSubHitPoints(struct tdstEngineObject_ *_p_stObject,unsigned c
 	return(fn_ucStandardGameGetHitPoints(_p_stObject->h_StandardGame));
 }
 
+/* 0x00541360 */
 unsigned char fn_ucGetHitPointsMax(tdstEngineObject* _p_stObject)
 {
     return _p_stObject->h_StandardGame->ucHitPointsMax;
 }
 
+/* 0x00541370 */
 void fn_vSetHitPointsMax(tdstEngineObject* _p_stObject, unsigned char _ucValue)
 {
     _p_stObject->h_StandardGame->ucHitPointsMax = _ucValue;
 }
 
+/* 0x00541380 */
 void fn_vSetHitPointsMaxToMaxValue(tdstEngineObject* _p_stObject)
 {
     _p_stObject->h_StandardGame->ucHitPointsMax = _p_stObject->h_StandardGame->ucHitPointsMaxMax;

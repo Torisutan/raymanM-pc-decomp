@@ -129,6 +129,7 @@ void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d
     }
 }
 
+/* 0x00446540 */
 MTH3D_tdstVector* fn_p_stGetLinearSpeedVector(tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame)
 {
     tdstA3dGENERAL* p_stCurrentA3dGENERAL;
@@ -180,6 +181,7 @@ MTH3D_tdstMatrix *__cdecl fn_p_stGetAngularSpeedMatrix(tdstAnim3d *_p_stAnim3d, 
     }
 }
 
+/* 0x00446CD0 */
 tdstCouple* fn_p_stGetHierarchy(tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame, unsigned int* p_ulNewNbCouples)
 {
     tdstOnlyFrame* p_stCurrentOnlyFrame;

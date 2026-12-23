@@ -22,6 +22,11 @@
 #include "GLI.h"
 #include "GLI/Texture.h"
 
+void TEX_vSetTextureCyclingMode(struct GLI_tdstTexture_ *_p_stTexture, unsigned char _ucNewCyclingMode)
+{
+    _p_stTexture->ucCyclingMode = _ucNewCyclingMode;
+}
+
 long __cdecl FUN_00424C50(GLI_tdstTexture *p_stTexture)
 {
     return p_stTexture->uwRealHeight;

@@ -291,6 +291,7 @@ tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
     return(p_stTree);
 }
 
+/* 0x004E3070 */
 tdstNodeInterpret* fn_p_GetCollidedSPO(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     DNM_tdstReport* p_stDynamReport;
@@ -456,18 +457,21 @@ tdstNodeInterpret *__cdecl fn_p_ComputeJumpImpulsion(
     return (p_stTree);
 }
 
+/* 0x004E3950 */
 tdstNodeInterpret* fn_p_stGetDriversAvailable(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.lValue = 0; p_stValue->eType = (tdeVariableType)6;
     return p_stTree;
 }
 
+/* 0x004E3990 */
 tdstNodeInterpret* fn_p_stGetNbLanguages(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.lValue = g_stEngineStructure.ucNbLanguages; p_stValue->eType = (tdeVariableType)6;
     return p_stTree;
 }
 
+/* 0x004E3B20 */
 tdstNodeInterpret* fn_p_stGetVideoOptions(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.lValue = 1;
@@ -475,6 +479,7 @@ tdstNodeInterpret* fn_p_stGetVideoOptions(HIE_tdstSuperObject* p_SuperObjPerso, 
     return p_stTree;
 }
 
+/* 0x004E3C70 */
 tdstNodeInterpret* fn_p_stGetCurrentFrame(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     HIE_tdstSuperObject* hPerso;
@@ -552,6 +557,7 @@ tdstNodeInterpret *__cdecl fn_p_stComputeXor(
     return p_stTree;
 }
 
+/* 0x004E4030 */
 tdstNodeInterpret* fn_p_stComputeNot(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     tdstGetSetParam stParam1;

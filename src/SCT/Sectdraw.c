@@ -44,6 +44,7 @@ extern unsigned short SECT_g_uwActiveSectorList_NumberOfElements;
 
 extern ACP_tdxBool g_bInGameMenu;
 
+/* 0x0053DD10 */
 void SECT_fn_vAddSectorInList(HIE_tdstSuperObject* _hSectorSO)
 {
     SECT_tdstSector* hSector = _hSectorSO->hLinkedObject.p_stSector;
@@ -68,6 +69,31 @@ void SECT_fn_vAddSectorInList(HIE_tdstSuperObject* _hSectorSO)
         hSector->h_NextSectorInList = NULL;
         hSector->ucInList = 1;
         SECT_g_uwActiveSectorList_NumberOfElements++;
+    }
+}
+
+extern long DAT_005BC500;
+
+void FUN_0053DE90(void)
+{
+    DAT_005BC500 = 1;
+}
+
+extern void FUN_00402ea0();
+
+void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, SECT_tdxHandleOfSectorObject _hSectorObject, long _lCullingResult)
+{
+    SECT_tdxHandleOfElementLstDNMLights hElement;
+    SECT_tdxHandleOfElementLstDNMLights hPrev = NULL;
+    unsigned char ucLighted;
+
+    for (hElement = _hSectorObject->stListOfDNMLights.hFirstElementDyn; hElement && hElement != hPrev; hPrev = hElement, hElement = hElement->hNextBrotherDyn)
+    {
+        ucLighted = GLI_ucGetObjectLighted(hElement->hDNMLights);
+        if (ucLighted & 2)
+            GLI_vAddLightToViewport(_p_stVpt, hElement->hDNMLights);
+        if (ucLighted & 4)
+            FUN_00402ea0(hElement->hDNMLights);
     }
 }
 

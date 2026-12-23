@@ -441,6 +441,7 @@ tdstNodeInterpret *__cdecl fn_p_stMiscUltraProcedure(
     return(p_stTree);
 }
 
+/* 0x004C6CB0 */
 tdstNodeInterpret* fn_p_stMiscNoProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     void* hMecIdCard;
@@ -873,6 +874,7 @@ tdstNodeInterpret *__cdecl fn_p_stListZDDZDEProcedure(
     return(p_stTree);
 }
 
+/* 0x004C7780 */
 void fn_vFillListWithAllPersoOfAFamilly(tdstList* _p_stList, HIE_tdstSuperObject* _hFather, tdstFamily* _hFamily)
 {
     HIE_tdstSuperObject* hChild;
@@ -885,6 +887,7 @@ void fn_vFillListWithAllPersoOfAFamilly(tdstList* _p_stList, HIE_tdstSuperObject
         fn_vFillListWithAllPersoOfAFamilly(_p_stList, hChild, _hFamily);
 }
 
+/* 0x004C77D0 */
 void fn_vFillListWithAllPersoOfAModel(tdstList* _p_stList, HIE_tdstSuperObject* _hFather, AI_tdstAIModel* _p_stModel)
 {
     struct tdstBrain_* hBrain;
@@ -902,6 +905,7 @@ void fn_vFillListWithAllPersoOfAModel(tdstList* _p_stList, HIE_tdstSuperObject* 
         fn_vFillListWithAllPersoOfAModel(_p_stList, hChild, _p_stModel);
 }
 
+/* 0x004C7830 */
 tdstNodeInterpret* fn_p_stListProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam1;
@@ -1182,6 +1186,7 @@ tdstNodeInterpret *__cdecl fn_p_stBuildObjectTableFromTableAndStringProcedure(
     return p_stTree;
 }
 
+/* 0x004C7E90 */
 tdstNodeInterpret* fn_p_stModuleControlProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     int lModuleId;
@@ -1540,11 +1545,13 @@ break;
   return p_stTree;
 }
 
+/* 0x004C8710 */
 tdstNodeInterpret* fn_p_stNoneProcedure(tdstNodeInterpret* p_stTree, tdstNodeInterpret* p_stTree2)
 {
     return p_stTree2;
 }
 
+/* 0x004C8720 */
 tdstNodeInterpret* fn_p_stTraceProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stValue;
@@ -4860,6 +4867,7 @@ tdstNodeInterpret * __cdecl fn_p_stBreakKeyword(HIE_tdstSuperObject * p_SuperObj
     return p_stTree;
 }
 
+/* 0x004D6990 */
 tdstNodeInterpret* fn_p_stInGameMenuProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam;
@@ -4920,6 +4928,7 @@ tdstNodeInterpret *__cdecl FUN_004d6a10(HIE_tdstSuperObject *p_SuperObjPerso, td
     return p_stTree;
 }
 
+/* 0x004D7430 */
 tdstNodeInterpret* fn_p_stJFFTXTSettings(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     unsigned long ulRed;
@@ -5130,6 +5139,7 @@ tdstNodeInterpret* fn_p_stVideoProcedure(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
+/* 0x004D7CA0 */
 tdstNodeInterpret* fn_p_stSetVSyncWait(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcedureId;
@@ -5149,6 +5159,7 @@ tdstNodeInterpret* fn_p_stSetVSyncWait(HIE_tdstSuperObject* p_SuperObjPerso, tds
     return p_stTree;
 }
 
+/* 0x004D7CD0 */
 tdstNodeInterpret* fn_p_stBrainActivationProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcedureId;
@@ -5173,6 +5184,7 @@ tdstNodeInterpret* fn_p_stBrainActivationProcedure(HIE_tdstSuperObject* p_SuperO
     return p_stTree;
 }
 
+/* 0x004D7D20 */
 tdstNodeInterpret* fn_p_stDisplaySegment(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcedureId;
@@ -5225,6 +5237,7 @@ tdstNodeInterpret* fn_p_stLoadingLevel(HIE_tdstSuperObject* p_SuperObjPerso, tds
     return p_stTree;
 }
 
+/* 0x004D8510 */
 tdstNodeInterpret* fn_p_stDataPath(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     char* pszChar;
@@ -5246,6 +5259,7 @@ tdstNodeInterpret* fn_p_stDataPath(HIE_tdstSuperObject* p_SuperObjPerso, tdstNod
     return p_stTree;
 }
 
+/* 0x004D8560 */
 tdstNodeInterpret* fn_p_stSetGameMode(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcedureId;
@@ -5263,6 +5277,7 @@ tdstNodeInterpret* fn_p_stSetGameMode(HIE_tdstSuperObject* p_SuperObjPerso, tdst
     return p_stTree;
 }
 
+/* 0x004D85B0 */
 tdstNodeInterpret* fn_p_stDoNotLoadTextures(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcedureId;
@@ -5282,6 +5297,7 @@ tdstNodeInterpret* fn_p_stDoNotLoadTextures(HIE_tdstSuperObject* p_SuperObjPerso
     return p_stTree;
 }
 
+/* 0x004D8AE0 */
 tdstNodeInterpret* fn_p_stSCT_UltraProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     HIE_tdstSuperObject* hNewSuperObjPerso;
@@ -5307,6 +5323,7 @@ tdstNodeInterpret* fn_p_stSCT_UltraProcedure(HIE_tdstSuperObject* p_SuperObjPers
     return p_stTree;
 }
 
+/* 0x004D8B70 */
 tdstNodeInterpret* fn_p_stPortalActivationProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     HIE_tdstSuperObject* hSuperObjectTemp;
@@ -5386,6 +5403,7 @@ tdstNodeInterpret* fn_p_stFFBProcedures(HIE_tdstSuperObject* p_SuperObjPerso, td
     return p_stTree;
 }
 
+/* 0x004D8D80 */
 tdstNodeInterpret* fn_p_stHandleFamilyDynamicLoad(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstFamily* hFamily;
@@ -5407,6 +5425,7 @@ tdstNodeInterpret* fn_p_stHandleFamilyDynamicLoad(HIE_tdstSuperObject* p_SuperOb
     return p_stTree;
 }
 
+/* 0x004D8DC0 */
 tdstNodeInterpret* fn_p_stHandleActorDynamicLoad(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstEngineObject* p_stEngineObject;
@@ -5428,6 +5447,7 @@ tdstNodeInterpret* fn_p_stHandleActorDynamicLoad(HIE_tdstSuperObject* p_SuperObj
     return p_stTree;
 }
 
+/* 0x004D8E00 */
 tdstNodeInterpret* fn_p_stMonitoringStart(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam;

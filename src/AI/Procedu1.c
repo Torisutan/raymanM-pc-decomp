@@ -251,6 +251,7 @@ tdstNodeInterpret *__cdecl fn_p_stCustomBitsProc(
     return p_stTree;
 }
 
+/* 0x004C8BC0 */
 tdstNodeInterpret* fn_p_stCustomValuesProc(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam;
@@ -493,6 +494,7 @@ tdstNodeInterpret* fn_p_stBatchSetPersoOrientation(HIE_tdstSuperObject* p_SuperO
     return p_stTree;
 }
 
+/* 0x004CA7A0 */
 tdstNodeInterpret* fn_p_stBatchSynchroPersoWithPerso(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam;
@@ -537,6 +539,81 @@ void AI_vBatchProccessOrder(void)
         }
     }
     AI_gs_uwNbrBatchOrder = 0;
+}
+
+void AI_vProcessSetPersoAtModulePosition(AI_tdstBatchOrder* p_stBatchOrder)
+{
+    HIE_tdstSuperObject* hPersoToMove;
+    HIE_tdstSuperObject* hChannelSO;
+    HIE_tdstSuperObject* hChild;
+    struct tdstDynam_* h_Dynam;
+    MAT_tdstTransformation* hRefMatrix;
+    MAT_tdstTransformation* hMatrix;
+    MTH3D_tdstVector stTempVector1;
+    MTH3D_tdstVector stTempVector2;
+
+    hChannelSO = fn_hGetSuperObjectInChannel(M_GetMSHandle(p_stBatchOrder->u.stPerso.hRefPerso, 3dData)->hArrayOfChannels, p_stBatchOrder->u.stPerso.ucRefChannel);
+    if (hChannelSO)
+    {
+        hPersoToMove = p_stBatchOrder->hPersoToMove;
+        HIE_fn_vUpdateGlobalMatrix(hChannelSO);
+        HIE_fn_vUpdateGlobalMatrix(hPersoToMove->hFatherDyn);
+        hRefMatrix = hChannelSO->hGlobalMatrix;
+        hMatrix = hPersoToMove->hGlobalMatrix;
+        h_Dynam = M_GetMSHandle(hPersoToMove, Dynam);
+        MAT_fn_vApplyOnVector(&stTempVector1, hRefMatrix, (MTH3D_tdstVector*)&p_stBatchOrder->u.stOrientation.xZ);
+        POS_fn_vGetTranslationVector(hRefMatrix, &stTempVector2);
+        MTH3D_M_vAddVector(&stTempVector1, &stTempVector1, &stTempVector2);
+        if (h_Dynam)
+        {
+            MEC_vInitTranslation(fn_p_stDynamGetDynamics(h_Dynam), hPersoToMove, &stTempVector1);
+            *hMatrix = *hRefMatrix;
+            POS_fn_vSetTranslationVector(hMatrix, &stTempVector1);
+            MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(h_Dynam), hMatrix);
+            HIE_fn_vComputeNewRelativeMatrix(hPersoToMove);
+        }
+        else
+        {
+            *hMatrix = *hRefMatrix;
+            POS_fn_vSetTranslationVector(hMatrix, &stTempVector1);
+            HIE_fn_vComputeNewRelativeMatrix(hPersoToMove);
+        }
+        for (hChild = hPersoToMove->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+            HIE_fn_vInvalidateHierarchy(hChild);
+        HIE_fn_vRefreshHierarchy(hPersoToMove);
+    }
+}
+
+void AI_vProcessSetPersoOrientation(AI_tdstBatchOrder* p_stBatchOrder)
+{
+    HIE_tdstSuperObject* hPerso;
+    HIE_tdstSuperObject* hChild;
+    MTH3D_tdstVector stImposedAxis;
+    MTH3D_tdstVector stProposedAxis;
+    struct tdstDynam_* h_Dynam;
+    MAT_tdstTransformation* hMatrix;
+
+    hPerso = p_stBatchOrder->hPersoToMove;
+    HIE_fn_vUpdateGlobalMatrix(hPerso);
+    h_Dynam = M_GetMSHandle(hPerso, Dynam);
+    hMatrix = hPerso->hGlobalMatrix;
+    if (p_stBatchOrder->ucChannel == 0)
+    {
+        MAT_fn_vApplyOnVector(&stImposedAxis, hMatrix, (MTH3D_tdstVector*)&p_stBatchOrder->u.stOrientation.xX);
+        MAT_fn_vApplyOnVector(&stProposedAxis, hMatrix, (MTH3D_tdstVector*)&p_stBatchOrder->u.stOrientation.xW);
+    }
+    else
+    {
+        stImposedAxis = *(MTH3D_tdstVector*)&p_stBatchOrder->u.stOrientation.xX;
+        stProposedAxis = *(MTH3D_tdstVector*)&p_stBatchOrder->u.stOrientation.xW;
+    }
+    AI_vComputeNewRotationMatrix(hMatrix, stImposedAxis, stProposedAxis, p_stBatchOrder->uwChannel);
+    HIE_fn_vComputeNewRelativeMatrix(hPerso);
+    for (hChild = hPerso->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+        HIE_fn_vInvalidateHierarchy(hChild);
+    HIE_fn_vRefreshHierarchy(hPerso);
+    if (h_Dynam)
+        MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(h_Dynam), hMatrix);
 }
 
 extern void IPT_fn_vSetKeyboardAxesForPadNumber(unsigned char ucPadNumber, IPT_tdstEntryElement* hKeyLeft, IPT_tdstEntryElement* hKeyRight, IPT_tdstEntryElement* hKeyUp, IPT_tdstEntryElement* hKeyDown, IPT_tdstEntryElement* hKeyAction);
@@ -634,6 +711,7 @@ tdstNodeInterpret* fn_p_stChangeGameMaterialZDx(HIE_tdstSuperObject* p_SuperObjP
     return p_stTree;
 }
 
+/* 0x004CDCB0 */
 tdstNodeInterpret* fn_SPO_p_stChangeFlag(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stValue;
@@ -785,6 +863,7 @@ tdstNodeInterpret *fn_p_stSetMaximalValues(HIE_tdstSuperObject *p_SuperObjPerso,
 	return p_stTree;
 }
 
+/* 0x004D07A0 */
 tdstNodeInterpret* fn_p_st_InputProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     IPT_tdstEntryElement* IPT_xHandle;
@@ -844,6 +923,7 @@ tdstNodeInterpret *fn_p_st_PAD2_Procedure(HIE_tdstSuperObject *p_SuperObjPerso, 
 	return p_stTree;
 }
 
+/* 0x004D1060 */
 tdstNodeInterpret* fn_p_stSHWSetShadowMode(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam;

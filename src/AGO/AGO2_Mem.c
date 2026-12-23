@@ -87,6 +87,7 @@ void AGO2_MEM_Shrink(void)
         g_AGO2_MEM_NumberOfFreeZones = 0;
 }
 
+/* 0x00520130 */
 void AGO2_MEM_FreeFromHandle(unsigned int Handle)
 {
     unsigned int HandleDescIndex;

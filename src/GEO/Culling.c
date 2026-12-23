@@ -35,11 +35,13 @@ extern void MAT_fn_vApplyOnVector(MTH3D_tdstVector* _p_stDest, MAT_tdstTransform
 
 long GEO_lMainCullingSphere ( GLD_tdstViewportAttributes *p_stVpt , MTH3D_tdstVector *p_stShereCenter , MTH_tdxReal xRadius, POS_tdstCompletePosition *p_stMatrix, POS_tdstCompletePosition *p_stMatrixW, long _lCullingResult );
 
+/* 0x0050E100 */
 void GEO_vSetZFar(float _xZ)
 {
     GEO_g_xZFar = _xZ;
 }
 
+/* 0x0050E110 */
 float GEO_xGetZFarTransparencyZone(void)
 {
     return GEO_g_xZFarTransparencyZone;
@@ -53,11 +55,13 @@ void GEO_vSetZFarTransparencyZone(MTH_tdxReal _xZ)
         GEO_g_xOoZFarTransparencyZone = MTH_M_xInv( _xZ );
 }
 
+/* 0x0050E150 */
 float GEO_xGetZFarTransparencyLevel(void)
 {
     return GEO_g_xZFarTransparencyLevel;
 }
 
+/* 0x0050E160 */
 void GEO_xReinitZFarTransparencyLevel(void)
 {
     GEO_g_xZFarTransparencyLevel = 1.0f;
@@ -196,6 +200,7 @@ long _lCullingResult
     return _lCullingResult;
 }
 
+/* 0x0050E430 */
 void GEO_fn_vComputeCameraParametersForCulling(GLD_tdstViewportAttributes* p_stVpt, float _xZFar)
 {
     GLI_tdstCamera* hCamera;
@@ -411,6 +416,15 @@ long GEO_lCullingSphere(
         &stCombined, p_stMatrix, _lCullingresult);
 }
 
+extern struct GLI_tdstMaterial_ *DAT_0078A9F8;
+extern void GLI_xCreateMaterial(struct GLI_tdstMaterial_ **);
+
+void FUN_0050ED10(void)
+{
+    GLI_xCreateMaterial(&DAT_0078A9F8);
+}
+
+/* 0x0050F010 */
 void GEO_xInitGEOError(void)
 {
     if (g_ucGEOModuleId == 255)

@@ -3,6 +3,7 @@
 
 extern void GAM_fn_vSetFixClippingCoordinates(int _lTop, int _lLeft, int _lBottom, int _lRight);
 
+/* 0x0040AA50 */
 void HIE_fn_SO_vSetOutLineMode(HIE_tdstSuperObject * _hSO, char bMode, unsigned int ulColor)
 {
     if (bMode != 0)
@@ -16,6 +17,7 @@ void HIE_fn_SO_vSetOutLineMode(HIE_tdstSuperObject * _hSO, char bMode, unsigned 
     _hSO->ulOutlineColor = ulColor;
 }
 
+/* 0x0040AA90 */
 void HIE_fn_SO_SetSuperImposedClipping(HIE_tdstSuperObject* _hSO, int _lTop, int _lLeft, int _lBottom, int _lRight)
 {
     if ((_hSO->ulFlags & 0x20) == 0x20) {
@@ -24,6 +26,7 @@ void HIE_fn_SO_SetSuperImposedClipping(HIE_tdstSuperObject* _hSO, int _lTop, int
     }
 }
 
+/* 0x0040AAD0 */
 void HIE_fn_SO_UnsetSuperImposedClipping(HIE_tdstSuperObject* _hSO)
 {
     _hSO->ulFlags &= ~0x40000;

@@ -170,6 +170,12 @@
 
 
 
+
+unsigned long fn_ulCollSetSizeOf()
+{
+    return sizeof(tdstCollSet);
+}
+
 /* 0x004444F0 */
 void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -187,7 +193,7 @@ void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
     fn_vCollSetInitValueSAI(p_stObject->h_CollSet);
 }
 
-
+/* 0x00444570 */
 struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
 {
     struct tdstCollSet_* h_CollSet;
@@ -305,13 +311,13 @@ void __cdecl fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,
 
 
 
-
+/* 0x00444790 */
 unsigned char fn_ucCollSetGetColliderPriority(tdstCollSet* _hCollSet)
 {
     return _hCollSet->stColliderInfo.ucColliderPriority;
 }
 
-
+/* 0x004447A0 */
 unsigned char fn_ucCollSetGetColliderType(tdstCollSet* _hCollSet)
 {
     return _hCollSet->stColliderInfo.ucColliderType;
@@ -325,19 +331,19 @@ HIE_tdstSuperObject* fn_stCollSetGetColliderActor(struct tdstCollSet_* _hCollSet
     return NULL;
 }
 
-
+/* 0x00444860 */
 void fn_vCollSetSetColliderPriority(tdstCollSet* _hCollSet, unsigned char _ucPri)
 {
     _hCollSet->stColliderInfo.ucColliderPriority = _ucPri;
 }
 
-
+/* 0x00444870 */
 void fn_vCollSetSetColliderType(tdstCollSet* _hCollSet, unsigned char _ucType)
 {
     _hCollSet->stColliderInfo.ucColliderType = _ucType;
 }
 
-
+/* 0x004448C0 */
 void fn_vCollSetSetColliderActor(tdstCollSet* _hCollSet, short _wIndex, HIE_tdstSuperObject* _hActor)
 {
 
@@ -377,19 +383,19 @@ ZDX_tdxHandleToCsaList CS_fn_hGetActivationListInCollSet(unsigned char ucZoneTyp
    }
 }
 
-
+/* 0x004449D0 */
 unsigned char CS_fn_ucGetCharacterPriority(tdstCollSet* _hCollSet)
 {
     return _hCollSet->ucCharacterPriority;
 }
 
-
+/* 0x004449E0 */
 void CS_fn_vSetCharacterPriority(tdstCollSet* hCollSet, unsigned char _ucPriority)
 {
     hCollSet->ucCharacterPriority = _ucPriority;
 }
 
-
+/* 0x004449F0 */
 unsigned char fn_bCollSetGetCharacterNoCollisionWithMap(tdstCollSet* _hCollSet)
 {
     return _hCollSet->ucCollisionFlag & 1;
@@ -727,7 +733,7 @@ ZDX_tdxHandleToZoneSetList fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType
 	return NULL;
 }
 
-
+/* 0x00444D10 */
 unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet)
 {
     switch (_ucZoneType)

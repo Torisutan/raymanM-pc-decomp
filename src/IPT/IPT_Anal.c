@@ -102,6 +102,7 @@ long __cdecl IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement)
     return IPT_C_FALSE;
 }
 
+/* 0x00406FD0 */
 unsigned char IPT_fn_bIsJustInvalidated(IPT_tdstEntryElement* _hEntryElement)
 {
     return ((_hEntryElement != NULL) && (_hEntryElement->lState == -1)) ?
@@ -118,6 +119,7 @@ unsigned long IPT_fn_ulHowManyAbsoluteFrame(IPT_tdstEntryElement *hEntryElement)
     return hEntryElement != NULL ? (hEntryElement->lState >= 0 ? hEntryElement->lState : -hEntryElement->lState) : 0;
 }
 
+/* 0x00407050 */
 float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement)
 {
     if (_hEntryElement != NULL)
@@ -131,6 +133,7 @@ float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement)
 long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement);
 long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement);
 
+/* 0x00406FB0 */
 long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
 {
     if (_hEntryElement != NULL && _hEntryElement->lState > 0)
@@ -138,6 +141,7 @@ long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
     return IPT_C_FALSE;
 }
 
+/* 0x00406FF0 */
 long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
 {
 

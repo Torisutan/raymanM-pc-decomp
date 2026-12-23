@@ -91,6 +91,23 @@ FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned long 
     return hFileNameList;
 }
 
+extern void FUN_0044D740(FIL_tdxHandleToFileNameList, char *, char *, unsigned long);
+
+FIL_tdxHandleToFileNameList FUN_0044D1F0(char *_szFileName, unsigned long ulAttrib)
+{
+    FIL_tdxHandleToFileNameList hFileNameList;
+
+    hFileNameList = (FIL_tdxHandleToFileNameList)HMU_fn_p_vMalloc(sizeof(struct FIL_tdstFileNameList_), 1);
+    LST2_M_DynamicInitAnchor(&hFileNameList->hFileNameListAnchor);
+    FUN_0044D740(hFileNameList, "", _szFileName, ulAttrib);
+    return hFileNameList;
+}
+
+void FUN_0044D230(char *_szFileName, unsigned long ulAttrib, FIL_tdxHandleToFileNameList hFileNameList)
+{
+    FUN_0044D740(hFileNameList, "", _szFileName, ulAttrib);
+}
+
 void FIL_fn_vDestroySearchedFile(FIL_tdxHandleToFileNameList _hFileNameList)
 {
     FIL_tdxHandleToFileNameListElement hElement, hNextElement;

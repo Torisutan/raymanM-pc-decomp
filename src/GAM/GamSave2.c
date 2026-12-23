@@ -156,6 +156,7 @@ unsigned char FUN_00440950(SAV2_tdeDataType eType, tdeVariableType _eIAType)
     return bOk;
 }
 
+/* 0x00440B00 */
 unsigned char SAV2_fn_bIsExist(char* p_szElementName)
 {
     return (SAV2_fn_p_stFindElementByName(p_szElementName) != NULL) ? 1 : 0;
@@ -201,6 +202,7 @@ void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNu
     SAV2_g_stList.SAV2_ListAnchor.lNumberOfElementsDyn++;
 }
 
+/* 0x00440C20 */
 void SAV2_fn_vDeleteAField(char* p_szElementName)
 {
     struct SAV2_tdstElement_* p_stElement;
@@ -224,6 +226,7 @@ void SAV2_fn_vDeleteAllPipeline(void)
     }
 }
 
+/* 0x00440C70 */
 void SAV2_fn_vDeletePipelineElement(char* p_szElementName)
 {
     SAV2_tdstElement* p_stElement;
@@ -232,6 +235,7 @@ void SAV2_fn_vDeletePipelineElement(char* p_szElementName)
         SAV2_fn_vFreeAnElement(p_stElement);
 }
 
+/* 0x00440CF0 */
 void SAV2_fn_vDeleteAllList(void)
 {
     SAV2_tdstElement* p_stNextElement;
@@ -351,11 +355,13 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
     }
 }
 
+/* 0x004411C0 */
 void SAV2_fn_vSetASingleValue(char* p_szElementName, void* p_stParam)
 {
     SAV2_fn_vSetAValueAtIndex(p_szElementName, 0, p_stParam);
 }
 
+/* 0x004411E0 */
 void SAV2_fn_xGetASingleValue(char* p_szElementName, void* p_stParam)
 {
     SAV2_fn_xGetAValueAtIndex(p_szElementName, 0, p_stParam);
@@ -644,6 +650,7 @@ unsigned char SAV2_fn_bActualizeExistingSave(void)
     return 1;
 }
 
+/* 0x00441B20 */
 unsigned char SAV2_fn_ucGetNumberOfExistingSave(void)
 {
     if (SAV2_g_hExistSaveOnDisk)
@@ -672,6 +679,7 @@ char* SAV2_fn_p_szGetSaveNameOfSaveNumber(unsigned char ucNumber)
     return NULL;
 }
 
+/* 0x00441B70 */
 int SAV2_LastError(void)
 {
     return !SAV2_ExitCode;

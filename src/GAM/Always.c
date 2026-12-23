@@ -113,7 +113,7 @@ void fn_vLastDesinitAlwaysStructure(void)
 }
 
 
-
+/* 0x0043EA40 */
 void fn_vKillAllAlwaysModel(void)
 {
     tdstAlwaysModelList* h_AlwaysModelChild;
@@ -176,7 +176,7 @@ unsigned char __cdecl fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineO
 
 
 
-
+/* 0x0043EB20 */
 HIE_tdstSuperObject* fn_p_stDemoAllocateAlways(int otObjectModelType, HIE_tdstSuperObject* p_stFatherSuperObject, HIE_tdstSuperObject* _hGenerator, unsigned short uwAction, MAT_tdstTransformation* p_stMatrix, short wAlwaysNumber)
 {
     g_swAlwaysNumber = wAlwaysNumber;
@@ -369,7 +369,7 @@ unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdstSuperObject * _hAlways, HIE_tds
     return (unsigned char)(fn_hGetAlwaysGenerator(_hAlways) == _hGenerator);
 }
 
-
+/* 0x0043F230 */
 void fn_vClearUnusedAlwaysInDemoMode(void)
 {
     HIE_tdstSuperObject** p_hSuperObject;

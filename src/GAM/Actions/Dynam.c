@@ -226,7 +226,7 @@ void fn_v_DynamicFree(MS_tdxHandleToDynam h_Dynam)
     }
 }
 
-
+/* 0x004453A0 */
 void fn_vDynamFree(tdstEngineObject* p_stObject)
 {
     if (!p_stObject) {

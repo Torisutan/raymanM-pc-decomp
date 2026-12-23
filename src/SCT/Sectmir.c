@@ -114,6 +114,7 @@ void SCT_fn_vFindAllMirrorsInVisibleSector(GLD_tdstViewportAttributes* _p_stVpt,
     }
 }
 
+/* 0x0053CF20 */
 int fn_iZCompare(void* arg1, void* arg2)
 {
     float x;

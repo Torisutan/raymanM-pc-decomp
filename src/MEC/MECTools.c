@@ -98,6 +98,7 @@ int MEC_fn_bDynamicsNeedCollide(DNM_tdstDynamics *p_stDynamic)
     return !MAT_fn_bAreEquivalent(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix);
 }
 
+/* 0x0052DB30 */
 float MEC_fn_xGetSlide(DNM_tdstDynamics* p_stDynamic, DNM_tdstMecObstacle* p_stObstacle)
 {
     float xSlide;
@@ -111,6 +112,7 @@ float MEC_fn_xGetSlide(DNM_tdstDynamics* p_stDynamic, DNM_tdstMecObstacle* p_stO
     return xSlide;
 }
 
+/* 0x0052DB60 */
 float MEC_fn_xGetRebound(DNM_tdstDynamics* p_stDynamic, DNM_tdstMecObstacle* p_stObstacle)
 {
     float xRebound;
@@ -406,6 +408,7 @@ void __cdecl MEC_fn_vInitMatrix (DNM_tdstDynamics *p_stDynamic)
 	POS_fn_vCopyMatrix ( hPreviousMatrix, hCurrentMatrix );
 }
 
+/* 0x0052E520 */
 void MEC_fn_vCorrectMatrix(DNM_tdstDynamics* p_stDynamic, MAT_tdstTransformation* hMatrix)
 {
     MAT_fn_vNormalize(hMatrix);

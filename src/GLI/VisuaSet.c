@@ -227,6 +227,7 @@ ACP_tdxHandleToRadiosity __cdecl GLI_hGetRLI(void *p, unsigned int idx)
 #include "ISI/ISI_Ext.h"
 #include "GLI/Specif/PC_Globals.h"
 
+/* 0x00416940 */
 void* GLI_hComputeBlendRLI(GEO_tdstVisualSet* hVisualSet, unsigned char ucIndex1, unsigned char ucIndex2, short xNumISILOD, float xPercent)
 {
     if ((ucIndex1 < hVisualSet->lNumberOfRLI) && (ucIndex2 < hVisualSet->lNumberOfRLI))

@@ -3623,6 +3623,7 @@ tdstNodeInterpret *__cdecl fn_p_stGetMyAbsolutePosition(
     return(p_stTree);
 }
 
+/* 0x004E4350 */
 tdstNodeInterpret* fn_p_stGetRadiusWP(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     float xReal;
@@ -4007,6 +4008,7 @@ tdstNodeInterpret *__cdecl fn_p_stMathFunctionReal(
     return (p_stTree);
 }
 
+/* 0x004E5D60 */
 tdstNodeInterpret * fn_p_stLocalToGlobal(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree, tdstGetSetParam * p_stValue)
 {
     HIE_tdstSuperObject * hNewSuperObjPerso;
@@ -4019,6 +4021,7 @@ tdstNodeInterpret * fn_p_stLocalToGlobal(HIE_tdstSuperObject * p_SuperObjPerso, 
     return p_stTree;
 }
 
+/* 0x004E5DB0 */
 tdstNodeInterpret * fn_p_stGlobalToLocal(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree, tdstGetSetParam * p_stValue)
 {
     MAT_tdstTransformation stInvertRotation;
@@ -4359,6 +4362,7 @@ tdstNodeInterpret *__cdecl fn_p_stListFunction(
     return(p_stTree);
 }
 
+/* 0x004E6D60 */
 tdstNodeInterpret* fn_p_stGameMaterialFunction(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     unsigned short xMask;
@@ -4667,6 +4671,7 @@ void __cdecl fn_vReinitActors(HIE_tdxHandleToSuperObject hSuperObj)
             fn_vReinitActors(hChild);
 }
 
+/* 0x004E7620 */
 tdstNodeInterpret* fn_p_st_MultiPlayerFunction(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     tdstGetSetParam stParam;
@@ -4692,6 +4697,30 @@ tdstNodeInterpret* fn_p_st_MultiPlayerFunction(HIE_tdstSuperObject* p_SuperObjPe
     }
 
     return p_stTree;
+}
+
+/* 0x004E76B0 */
+int fn_iGetActiveMainActors(HIE_tdstSuperObject **pp_SuperObjArray)
+{
+    struct tdstEngineObject_ *p_stEngObj;
+    int i;
+    HIE_tdstSuperObject *hMainChar;
+    MC_tdxHandleToMainCharacterNode hMCN;
+
+    for (i = 0; i < 4; i++)
+        pp_SuperObjArray[i] = NULL;
+    i = 0;
+    for (hMCN = MC_fn_hGetFirstMainCharNode(); i < 4 && hMCN; hMCN = MC_fn_hGetNextMainCharNode(hMCN))
+    {
+        hMainChar = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
+        if (hMainChar)
+        {
+            p_stEngObj = M_GetEngineObject(hMainChar);
+            if (p_stEngObj && (p_stEngObj->h_StandardGame->ucMiscFlags & 4) == 4)
+                pp_SuperObjArray[i++] = hMainChar;
+        }
+    }
+    return i;
 }
 
 tdstNodeInterpret* fn_p_st_GetActiveMainActors(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
@@ -4733,6 +4762,7 @@ else { if (hS->ulTypeOfLinkedObject != 2) p_stEng = NULL; else p_stEng = hS->hLi
     return p_stTree;
 }
 
+/* 0x004E7810 */
 tdstNodeInterpret* fn_p_st_RLIFunction(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     char* pszString;
@@ -4754,6 +4784,7 @@ tdstNodeInterpret* fn_p_st_RLIFunction(HIE_tdstSuperObject* p_SuperObjPerso, tds
     return p_stTree;
 }
 
+/* 0x004E7860 */
 tdstNodeInterpret* fn_p_st_PAD2_Function(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     MTH3D_tdstVector stVector;
@@ -4803,6 +4834,7 @@ tdstNodeInterpret* fn_p_st_PAD2_Function(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
+/* 0x004E79D0 */
 tdstNodeInterpret* fn_p_st_TXT_Function(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     char* pszString;

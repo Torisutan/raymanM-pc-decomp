@@ -56,26 +56,31 @@ float a64_fSinTable[64];
 
 extern int a3_lSinEffectFreqRLI[3];
 
+/* 0x00415DE0 */
 void GLI_fn_SinusEffect_vSetState(char _cState)
 {
     g_cSinusEffectState = _cState;
 }
 
+/* 0x00415DF0 */
 char GLI_fn_SinusEffect_vGetState(void)
 {
     return g_cSinusEffectState;
 }
 
+/* 0x00415E00 */
 void GLI_fn_SinusEffect_vSetFlag(char _cFlag)
 {
     g_cSinusEffectFlag = _cFlag;
 }
 
+/* 0x00415E10 */
 char GLI_fn_SinusEffect_vGetFlag(void)
 {
     return g_cSinusEffectFlag;
 }
 
+/* 0x00415E20 */
 char GLI_fn_SinusEffect_cIsSecondViewportAffected(void)
 {
     return g_cSinusEffectFlag & 1;
@@ -90,6 +95,7 @@ void __cdecl GLI_fn_SinusEffect_vSetFreq(long _lXFreq, long _lYFreq, long _lZFre
 }
 #include "MTH/MTH3D.h"
 
+/* 0x00415E50 */
 void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq)
 {
     a3_lSinEffectFreqRLI[0] = _lXFreq;
@@ -108,6 +114,7 @@ void __cdecl GLI_fn_SinusEffect_vSetAmplitude(MTH3D_tdstVector *_p_stAmpVector)
 
 static float GLI_PC_xSinusPhaseScale = 1.0f;
 
+/* 0x00415E90 */
 void GLI_vSetSinEffetBase(float xBase)
 {
     GLI_fSinEffectBase = xBase;

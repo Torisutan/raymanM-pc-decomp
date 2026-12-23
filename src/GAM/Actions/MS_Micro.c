@@ -73,6 +73,12 @@ extern int fn_bGetMicroVelocity(int s32_ObjectId, _stVector* pst_Vector);
 extern int fn_bGetMicroNormal(int s32_ObjectId, _stVector* pst_Vector);
 extern int fn_bGetMicroTangent(int s32_ObjectId, _stVector* pst_Vector);
 
+
+unsigned long fn_ulMicroSizeOf()
+{
+    return sizeof(struct tdstMicro_);
+}
+
 /* 0x0043F630 */
 void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -196,6 +202,12 @@ void fn_vMicroCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEn
 
 
 
+ACP_tdxBool fn_bMicroGetActivationFlag(MS_tdxHandleToMicro h_Micro)
+{
+    return h_Micro->bIsActive;
+}
+
+/* 0x0043F8D0 */
 void fn_vMicroSetActivationFlag(tdstEngineObject* hEngObj, struct tdstMicro_* h_MS_Micro, unsigned char _bActive)
 {
     if (_bActive)
@@ -231,7 +243,7 @@ struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex)
 }
 
 
-
+/* 0x0043F930 */
 void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
 {
     struct tdstIndexMicros_* hMicro;
@@ -458,7 +470,7 @@ pst_Vector->f32z = st_Velocity.xZ;
     return b_Answer;
 }
 
-
+/* 0x0043FDB0 */
 int fn_rGetMicroVelocityX(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -470,7 +482,7 @@ int fn_rGetMicroVelocityX(int s32_ObjectId)
     return r_Answer;
 }
 
-
+/* 0x0043FDF0 */
 int fn_rGetMicroVelocityY(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -482,7 +494,7 @@ int fn_rGetMicroVelocityY(int s32_ObjectId)
     return r_Answer;
 }
 
-
+/* 0x0043FE30 */
 int fn_rGetMicroVelocityZ(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -494,7 +506,7 @@ int fn_rGetMicroVelocityZ(int s32_ObjectId)
     return r_Answer;
 }
 
-
+/* 0x0043FF70 */
 int fn_rGetMicroNormalX(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -506,7 +518,7 @@ int fn_rGetMicroNormalX(int s32_ObjectId)
     return r_Answer;
 }
 
-
+/* 0x0043FFB0 */
 int fn_rGetMicroNormalY(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -530,7 +542,7 @@ int fn_rGetMicroNormalZ(int s32_ObjectId)
     return r_Answer;
 }
 
-
+/* 0x00440130 */
 int fn_rGetMicroTangentX(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -542,7 +554,7 @@ int fn_rGetMicroTangentX(int s32_ObjectId)
     return r_Answer;
 }
 
-
+/* 0x00440170 */
 int fn_rGetMicroTangentY(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -555,7 +567,7 @@ int fn_rGetMicroTangentY(int s32_ObjectId)
     return r_Answer;
 }
 
-
+/* 0x004401B0 */
 int fn_rGetMicroTangentZ(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -568,7 +580,7 @@ int fn_rGetMicroTangentZ(int s32_ObjectId)
     return r_Answer;
 }
 
-
+/* 0x004401F0 */
 void GAM_fn_vChangeCharacterForMicro(HIE_tdstSuperObject* _hCharacter)
 {
     g_stIndexMicrosList.hMicrosList.hFirstElementDyn->hMicroObj = _hCharacter->hLinkedObject.p_stCharacter;

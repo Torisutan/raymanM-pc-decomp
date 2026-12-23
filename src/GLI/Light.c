@@ -263,6 +263,7 @@ void GLI_vSetLightNearFar(struct GLI_tdstLight_ *p_stLight, MTH_tdxReal xNear, M
     }
 }
 
+/* 0x00416F80 */
 void GLI_vGetLightNearFar(struct GLI_tdstLight_* p_stLight, float* p_xNear, float* p_xFar)
 {
 
@@ -278,6 +279,7 @@ void __cdecl GLI_vSetLightAlphas(struct GLI_tdstLight_ *p_stLight, MTH_tdxReal x
     p_stLight->xBigTangent = (float)tan(xBigAlpha    * 0.5f);
 }
 
+/* 0x00416FE0 */
 void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float* p_xBigAlpha)
 {
 
@@ -305,11 +307,13 @@ void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObj
     p_stLight->ucObjectLighted = ucObjectLighted;
 }
 
+/* 0x00417070 */
 float GLI_fn_xFogGetInfinite(struct GLI_tdstLight_* p_stLight)
 {
     return p_stLight->xLittleAlpha;
 }
 
+/* 0x00417080 */
 float GLI_fn_xFogGetBlendNear(struct GLI_tdstLight_* p_stLight)
 {
     return p_stLight->xBigAlpha;
@@ -320,6 +324,7 @@ MTH_tdxReal GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_ *p_stLight)
     return p_stLight->xIntensity_Min;
 }
 
+/* 0x00417010 */
 void GLI_vSetLightType(struct GLI_tdstLight_* p_stLight, unsigned short lNewType)
 {
     p_stLight->lTypeOfLight = lNewType;

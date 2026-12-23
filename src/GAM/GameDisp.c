@@ -10,7 +10,7 @@ extern void FUN_00436cb0(unsigned char _ucIndex);
 
 extern unsigned char g_ucDebugCamera;
 
-
+/* 0x00442520 */
 void GAM_fn_vCheckIfDebugCamera(HIE_tdstSuperObject** hCamera)
 {
     if (g_ucDebugCamera != 0)

@@ -440,6 +440,7 @@ MTH3D_tdstVector		*_p_stTargetPos
     );
 }
 
+/* 0x004F0860 */
 char CAM_fn_cCameraCantSee(struct CAM_tdstUpdateCamera_* _p_stStruct, struct MTH3D_tdstVector_* _p_stSourcePos, struct MTH3D_tdstVector_* _p_stTargetPos)
 {
     if (cCanTestStatic)

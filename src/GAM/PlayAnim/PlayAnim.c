@@ -304,7 +304,7 @@ int fn_iCompareMorphData(const tdstMorphData *p_stFirstElement, const tdstMorphD
     return p_stFirstElement->uwFrameNumber > p_stSecondElement->uwFrameNumber;
 }
 
-
+/* 0x00432800 */
 void PLA_fn_vStopCurrentMorphAnim(HIE_tdstSuperObject* p_stSuperObject)
 {
     tdst3dData* h_Current3dData;
@@ -526,7 +526,7 @@ void __cdecl PLA_fn_vCreateAndInitHeaps(void)
     CDAPFN_ENDMARK(PLA_fn_vCreateAndInitHeaps);
 }
 
-
+/* 0x00434190 */
 HIE_tdstSuperObject* PLA_fn_hFindNextFreeSupObj(void)
 {
     HIE_tdstSuperObject* p_stSO_Child;
@@ -1052,7 +1052,7 @@ ACP_tdxBool __cdecl PLA_fn_bSetNewStateWithRandom(HIE_tdstSuperObject *p_stSuper
     return (TRUE);
 }
 
-
+/* 0x00434E10 */
 void PLA_fn_vSetCurrFrame(HIE_tdstSuperObject* p_stSuperObject, short _wFrame)
 {
     int lValue;
@@ -1321,13 +1321,13 @@ BOOL PLA_fn_bTestIfEndOfAction(HIE_tdstSuperObject *hSuperObj)
 
 
 
-
+/* 0x00435500 */
 int PLA_fn_bTestIfEndOfAnim(HIE_tdstSuperObject* p_stSuperObject)
 {
     return p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->ucFlagEndOfAnim != 0;
 }
 
-
+/* 0x00435520 */
 int PLA_fn_bTestIfActorIsInSmoothAnim(HIE_tdstSuperObject* p_stSuperObject)
 {
     tdstState* pState;
@@ -1409,14 +1409,14 @@ void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void)
     }
 }
 
-
+/* 0x00435720 */
 void fn_vClearPlayanimTempGeometricObjects(void)
 {
     gulSwapAllocationIndex = 0;
     gulVectorAllocationIndex = 0;
 }
 
-
+/* 0x00435770 */
 void fn_vGetDeformationInfoForChannel(unsigned int ulChannelNumber, tdstPLA_Deformation * p_stDeformation)
 {
     unsigned int ulIndex;

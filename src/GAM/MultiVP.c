@@ -35,13 +35,13 @@ unsigned char FUN_0042E4B0(void)
     return g_stEngineStructure.ucNumberOfPlayersInMultiMode;
 }
 
-
+/* 0x0042E4C0 */
 unsigned char GAM_MultiVP_fn_ucGetMaxNumberOfPlayers(void)
 {
     return 4;
 }
 
-
+/* 0x0042E4D0 */
 unsigned char GAM_MultiVP_fn_ucGetNumberOfColumns(void)
 {
     return g_stEngineStructure.ucNumberOfColumnsInMultiMode;
@@ -57,7 +57,7 @@ void GAM_MultiVP_fn_vSetNumberOfPlayers(unsigned char _ucNumberOfPlayers, unsign
     GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(g_stEngineStructure.ucNumberOfPlayersInMultiMode, g_stEngineStructure.ucNumberOfColumnsInMultiMode);
 }
 
-
+/* 0x0042E520 */
 void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, HIE_tdstSuperObject* hCameraTargetSO)
 {
     HIE_tdstSuperObject* hSprObjCamera;
@@ -72,7 +72,7 @@ void GAM_MultiVP_fn_vSetPlayerForViewPort(unsigned char _ucViewPortIndex, HIE_td
     g_stEngineStructure.a_hSO_CurrentMainPlayers[_ucViewPortIndex] = (int)hCameraTargetSO;
 }
 
-
+/* 0x0042E570 */
 unsigned char GAM_MultiVP_fn_vGetViewPortFromPlayer(HIE_tdstSuperObject* hCameraTargetSO)
 {
     int i;
@@ -93,7 +93,7 @@ unsigned char GAM_MultiVP_fn_vGetViewPortFromPlayer(HIE_tdstSuperObject* hCamera
     return 0;
 }
 
-
+/* 0x0042E5B0 */
 void GAM_MultiVP_fn_vSetAspectRatio(unsigned char _ucRatio)
 {
     if (_ucRatio != g_stEngineStructure.ucMiniScreenRatioInMultiMode) {
@@ -102,7 +102,7 @@ void GAM_MultiVP_fn_vSetAspectRatio(unsigned char _ucRatio)
     }
 }
 
-
+/* 0x0042E5E0 */
 void GAM_MultiVP_fn_vInvertViewPorts(unsigned char _ucVPIndex1, unsigned char _ucVPIndex2)
 {
     if ((_ucVPIndex1 >= g_stEngineStructure.ucNumberOfPlayersInMultiMode) || (_ucVPIndex2 >= g_stEngineStructure.ucNumberOfPlayersInMultiMode) || (_ucVPIndex1 == _ucVPIndex2))
@@ -206,7 +206,7 @@ void GAM_MultiVP_fn_vAdjustViewPortSizeAndPosition(unsigned char _ucNumberOfPlay
     }
 }
 
-
+/* 0x0042E970 */
 void GAM_MultiVP_fn_vChangeOneVPSizeAndPositionPercent(unsigned char ucVpNum, unsigned int* a2_ulSize, unsigned int* a2_ulPos)
 {
     int iGameOrFix;
@@ -266,6 +266,12 @@ extern void MAT_fn_vSetZRotation(MAT_tdstTransformation *p_stMatrix, float xAngl
 extern void MAT_fn_vSetIdentity(MAT_tdstTransformation *p_stMatrix);
 extern void MAT_fn_vCompose(MAT_tdstTransformation *p_stDst, MAT_tdstTransformation *p_stA, MAT_tdstTransformation *p_stB);
 extern void MAT_fn_vNormalize(MAT_tdstTransformation *p_stMatrix);
+
+
+void GAM_fn_vCreateGameDeviceAndViewPorts(void)
+{
+    FUN_0042E460();
+}
 
 
 void fn_vInitCameraMatrix(GLI_tdstCamera* _p_tdstCamera);
@@ -371,7 +377,7 @@ void GAM_fn_vDestroyGameDeviceAndViewPorts(void)
     FUN_0042EFB0();
 }
 
-
+/* 0x0042EFE0 */
 void fn_vReputGameViewportCamera(void)
 {
     unsigned char uc_ViewPortIndex;
@@ -471,7 +477,7 @@ void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned long _ulMode, 
     GAM_PC_M_bReleaseDrawSemaphore(g_stEngineStructure.hDrawSem);
 }
 
-
+/* 0x0042F330 */
 void GAM_fn_vActualizeAllGameViewportSize(void)
 {
     unsigned char uc_ViewPortIndex;

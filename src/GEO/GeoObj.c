@@ -19,6 +19,7 @@ extern void* GEO_p_stAllocElementIndexedTriangles(short xNbFaces, short xNbEleme
 
 #include "GLI/Material.h"
 
+/* 0x0050CE10 */
 void GEO_vCreateElementIndexedTriangles(GEO_tdstGeometricObject* hObject, short* p_hElement, short xNbFaces, short xNbElementUV, short xNbUVStages)
 {
     short xElementToBuild;
@@ -221,6 +222,21 @@ ACP_tdxHandleOfObject GEO_hAllocGeometricObject(
     return (ACP_tdxHandleOfObject)p_stObjectToCreate;
 }
 
+/* 0x0050DAA0 */
+void GEO_vInitGeometricObject(ACP_tdxHandleOfObject p_stObjectToCreate, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+{
+    ACP_tdxIndex xInitCount;
+
+    for (xInitCount = 0; xInitCount < xNbElements; xInitCount++)
+        p_stObjectToCreate->d_xListOfElementsTypes[xInitCount] = 0;
+    p_stObjectToCreate->xNbParallelBoxes = 0;
+    p_stObjectToCreate->d_stListOfParallelBoxes = NULL;
+    p_stObjectToCreate->ulType = 0;
+    p_stObjectToCreate->d_dfVertexTransparency = 0;
+    p_stObjectToCreate->bUsedForShadowDrawing = 1;
+    p_stObjectToCreate->bUsedForShadowCreating = 1;
+}
+
 void GEO_vCreateGeometricObject(
     ACP_tdxHandleOfObject *p_hObject,
     ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
@@ -339,6 +355,7 @@ GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
 #include "GLI/Vpt3D.h"
 #include "POS/PosProto.h"
 
+/* 0x0050E060 */
 short GEO_xGetParallelBoxIndexOfElement(GEO_tdstGeometricObject* hObject, short xIndexElement)
 {
     switch (hObject->d_xListOfElementsTypes[xIndexElement])
@@ -398,4 +415,9 @@ ACP_tdxHandleOfObject GEO_hAllocTMPGeometricObject(
     p_stObjectToCreate->bIsStatic              = FALSE;
 
     return (ACP_tdxHandleOfObject)p_stObjectToCreate;
+}
+
+unsigned char FUN_0050F220(ACP_tdxHandleOfObject hObject)
+{
+    return (unsigned char)hObject->ulType;
 }

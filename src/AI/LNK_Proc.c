@@ -531,6 +531,7 @@ tdstNodeInterpret* LNK_fn_p_SetGaugeSpeed(HIE_tdstSuperObject* p_SuperObjPerso, 
     return p_stTree;
 }
 
+/* 0x004F5130 */
 tdstNodeInterpret * LNK_fn_SetLaunchSpeed(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
 {
     LinkActorType * p_link;
@@ -553,6 +554,7 @@ tdstNodeInterpret * LNK_fn_SetLaunchSpeed(HIE_tdstSuperObject * p_SuperObjPerso,
     return p_stTree;
 }
 
+/* 0x004F51C0 */
 tdstNodeInterpret * LNK_fn_SetFlagStraight(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
 {
     LinkActorType * p_link;
@@ -746,6 +748,7 @@ void FUN_004F5710(LinkActorType* p_link, LinkState eState, int bInit)
     fn_StateConstructor(p_link);
 }
 
+/* 0x004F5740 */
 void fn_CollisionRayCastLnKProc(LinkActorType* p_link, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned long ulMode)
 {
     MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
@@ -822,6 +825,7 @@ void fn_InsertCutPoint(LinkActorType* p_link, MTH3D_tdstVector* p_vPosition, MTH
     fn_NetSendEvent(p_link, LNE_SetCPSpeed, uc_index, p_vSpeed, 0);
 }
 
+/* 0x004F5B90 */
 void fn_DeleteCutPoint(LinkActorType* p_link, unsigned char uiStart, unsigned char uiEnd)
 {
     unsigned char* p_uiCutPointNb;
@@ -1063,6 +1067,7 @@ void fn_MoveCutPoint(LinkActorType* p_link, unsigned short k)
     }
 }
 
+/* 0x004F6E90 */
 void fn_Mechanics(LinkActorType * p_link)
 {
     unsigned short k;
@@ -1266,6 +1271,7 @@ int fn_CrunchLink(LinkActorType* p_link)
     return 1;
 }
 
+/* 0x004F7A50 */
 tdstNodeInterpret * LNK_fn_SetSendDataRate(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
 {
     LinkActorType * p_link;
@@ -1394,6 +1400,7 @@ void fn_NetReceiveEvents(LinkActorType* p_link)
     }
 }
 
+/* 0x004F7F10 */
 void fn_NetSendEvent(LinkActorType* p_link, LinkNetEventType LNEvent, unsigned char iV, MTH3D_tdstVector* vV, float fV)
 {
     unsigned char k;
@@ -1450,6 +1457,7 @@ void fn_NetSendEvent(LinkActorType* p_link, LinkNetEventType LNEvent, unsigned c
     }
 }
 
+/* 0x004F81C0 */
 HIE_tdstSuperObject* fn_p_Fisher2Fish(HIE_tdstSuperObject* p_Fisher)
 {
     unsigned char k;

@@ -208,6 +208,7 @@ HIE_tdstSuperObject *fn_hSuperObjectGetLastCollidedCharacter(HIE_tdstSuperObject
 	return p_stObjectCollided;
 }
 
+/* 0x00441F20 */
 void InitArrayOfDynamicFunction(DNM_tdstDynamics* (**p_fnDynamicFunction)(DNM_tdstDynamics*, HIE_tdstSuperObject*, DNM_tdstParsingDatas*, void*, float))
 {
     p_fnDynamicFunction[0] = DNM_p_stDynamicsCameraMechanics;

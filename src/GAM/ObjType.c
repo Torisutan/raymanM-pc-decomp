@@ -41,6 +41,7 @@ struct tdstEngineObject_ *fn_p_stFindObjectByItsPersonalType(tdObjectType otPers
  return(p_stEngineObject);
 }
 
+/* 0x00438BC0 */
 unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
 {
     tdstObjectTypeElement* hHandleToObjectTypeElement;
@@ -49,6 +50,7 @@ unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
     return hHandleToObjectTypeElement->ucPermanentId;
 }
 
+/* 0x00438BE0 */
 unsigned char fn_ucFindPersonalIdOfPersonalType(int otType)
 {
     tdstObjectTypeElement* hHandleToObjectTypeElement;

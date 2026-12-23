@@ -29,6 +29,7 @@ void GAM_fn_vAddMovedOneToTable(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _p
         GAM_g_ucNbMovedOnes++;
 }
 
+/* 0x00448F50 */
 unsigned char GAM_fn_bIsMovedOne(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _p_stMove)
 {
     unsigned char i;
@@ -41,6 +42,7 @@ unsigned char GAM_fn_bIsMovedOne(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _
     return 0;
 }
 
+/* 0x00448FC0 */
 void GAM_fn_vReAllocSOL(tdstSuperObjectLinks* _hSOL, unsigned int Increment)
 {
     unsigned int* p_ulNbLinkedObjects;
@@ -74,6 +76,7 @@ void GAM_fn_vReAllocSOL(tdstSuperObjectLinks* _hSOL, unsigned int Increment)
     *p_ulNbLinksAllocated += Increment;
 }
 
+/* 0x00449100 */
 unsigned int GAM_AlreadyReferencedInSOLinks(tdstSuperObjectLinks* _hSOL, void* _pLinkedObj)
 {
     unsigned int ul;
@@ -113,6 +116,7 @@ void GAM_fn_vAddObjetToSOLinks(tdstSuperObjectLinks* _hSOL, void* _pLinkedObj, t
     _hSOL->POS_InitOfLinkedObj[*p_ulNbLinkedObjects - 1] = *p_MatrixInit;
 }
 
+/* 0x00449230 */
 tdstSuperObjectLinks* SOL_SearchSOLFromSPO(HIE_tdstSuperObject* _hSPO)
 {
     tdstSuperObjectLinks* hSOL;
@@ -125,6 +129,7 @@ tdstSuperObjectLinks* SOL_SearchSOLFromSPO(HIE_tdstSuperObject* _hSPO)
     return NULL;
 }
 
+/* 0x00449260 */
 int fn_b_ObjectAlreadyTreatedWithSPO(int _iNbOfTreatedObjects, void** _p_a_TreatedObjects, void* hObject)
 {
     int n_obj;
@@ -207,6 +212,7 @@ void FUN_00449480(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _p_stI, MTH3D_td
     MAT_fn_vSetRotationVectors(_hSpo->hLocalMatrix, _p_stI, _p_stJ, _p_stK);
 }
 
+/* 0x00449490 */
 void fn_v_SetRotationMechanicsImmediateTeleportation(DNM_tdstDynamics* _p_stDynamic, HIE_tdstSuperObject* _p_stSpo, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK)
 {
     if (!((_p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0)) {
@@ -324,6 +330,7 @@ void fn_v_RotateOneWayPointLinkedToOneSPO(WP_tdstWayPoint* _hWP, MAT_tdstTransfo
         _hWP->m_stVertex = stV1;
 }
 
+/* 0x004499C0 */
 void fn_v_RotateMechanicsLinkedToOneSPO(DNM_tdstDynamics* _p_stDynamic, MAT_tdstTransformation* _p_Transformation)
 {
     MAT_tdstTransformation* hCurrentMatrix;
@@ -523,6 +530,7 @@ void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL)
     }
 }
 
+/* 0x00449EE0 */
 void fn_vReinitSOL(struct tdstSuperObjectLinks_* _hSOL)
 {
     fn_vReinitSOLTranslation(_hSOL);

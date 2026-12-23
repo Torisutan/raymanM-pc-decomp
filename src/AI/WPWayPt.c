@@ -34,21 +34,25 @@
 extern float g_DistanceWaypointMin;
 extern float g_DistanceWaypointMax;
 
+/* 0x004E8530 */
 void fn_vSetDistanceWaypointMin(float xDistWP)
 {
     g_DistanceWaypointMin = xDistWP;
 }
 
+/* 0x004E8540 */
 void fn_vSetDistanceWaypointMax(float xDistWP)
 {
     g_DistanceWaypointMax = xDistWP;
 }
 
+/* 0x004E8550 */
 float fn_xGetDistanceWaypointMin(void)
 {
     return g_DistanceWaypointMin;
 }
 
+/* 0x004E8560 */
 float fn_xGetDistanceWaypointMax(void)
 {
     return g_DistanceWaypointMax;
@@ -69,16 +73,19 @@ void WP_fnv_WayPoint_SetVertex(WP_tdhWayPoint _hWayPoint, MTH3D_tdstVector *_pst
     _hWayPoint->m_stVertex = *_pstNewVector;
 }
 
+/* 0x004E85B0 */
 float WP_fnx_WayPoint_GetRadius(WP_tdstWayPoint* _hWayPoint)
 {
     return _hWayPoint->m_xRadius;
 }
 
+/* 0x004E85C0 */
 void WP_fnv_WayPoint_SetRadius(WP_tdstWayPoint* _hWayPoint, float _xNewRadius)
 {
     _hWayPoint->m_xRadius = _xNewRadius;
 }
 
+/* 0x004E85D0 */
 unsigned char WP_fnb_WayPoint_IsDynamic(WP_tdstWayPoint* _hWayPoint)
 {
     return _hWayPoint->m_hSuperObject != 0;

@@ -221,6 +221,7 @@ tdstNodeInterpret *__cdecl fn_p_stBooleanCondition(
 	return(p_stTree);
 }
 
+/* 0x00502E40 */
 tdstNodeInterpret* fn_p_stZDDCondition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     tdstGetSetParam stParam;
@@ -1112,6 +1113,7 @@ tdstNodeInterpret *__cdecl fn_p_stAlw_IsMine(
     return p_stTree;
 }
 
+/* 0x00504040 */
 tdstNodeInterpret* fn_p_stRLITransitionCondition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     tdeCondId eCondId;
@@ -1127,6 +1129,7 @@ tdstNodeInterpret* fn_p_stRLITransitionCondition(HIE_tdstSuperObject* p_SuperObj
     return p_stTree;
 }
 
+/* 0x00504070 */
 tdstNodeInterpret* fn_p_stAlwaysActiveCond(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     tdeCondId eCondId;
@@ -1170,6 +1173,7 @@ tdstNodeInterpret* fn_p_stInputCondition(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
+/* 0x00504170 */
 tdstNodeInterpret* fn_p_stSAV2Condition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     tdeCondId eCondId;
@@ -1190,6 +1194,7 @@ tdstNodeInterpret* fn_p_stSAV2Condition(HIE_tdstSuperObject* p_SuperObjPerso, td
     return p_stTree;
 }
 
+/* 0x005041D0 */
 tdstNodeInterpret* fn_p_stComparisonOfObjectsCondition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     tdstGetSetParam stParam1 = {0};
@@ -1200,6 +1205,7 @@ tdstNodeInterpret* fn_p_stComparisonOfObjectsCondition(HIE_tdstSuperObject* p_Su
     return p_stTree;
 }
 
+/* 0x00504240 */
 tdstNodeInterpret* fn_p_stCineIsPlaying(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     CINE_tdstCine* hCine;

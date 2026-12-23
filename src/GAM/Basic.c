@@ -127,13 +127,21 @@ long __cdecl fn_lAToI(char *szString)
 
 
 
+extern void FUN_005410C0(void);
+
+
+void FUN_0042D360(void)
+{
+    FUN_005410C0();
+}
+
 
 void fn_vSetFirstLevelName(char *_szName)
 {
     strcpy(g_stEngineStructure.szFirstLevelName, _szName);
 }
 
-
+/* 0x0042D390 */
 char* fn_p_szGetFirstLevelName(void)
 {
     return g_stEngineStructure.szFirstLevelName;
@@ -183,7 +191,7 @@ char* fn_p_szGetLevelName(void)
     return g_stEngineStructure.szLevelName;
 }
 
-
+/* 0x0042D440 */
 int fn_lGetSubMapNumber(void)
 {
     return g_stEngineStructure.lSubMapNumber;
@@ -195,13 +203,13 @@ void fn_vSetNextLevelName(char *_szName)
     strcpy(g_stEngineStructure.szNextLevelName, _szName);
 }
 
-
+/* 0x0042D470 */
 char* fn_p_szGetNextLevelName(void)
 {
     return g_stEngineStructure.szNextLevelName;
 }
 
-
+/* 0x0042D480 */
 void fn_vFreeNextLevelName(void)
 {
     g_stEngineStructure.szNextLevelName[0] = 0;
@@ -213,13 +221,13 @@ unsigned char fn_bIsNextLevelNameValid(void)
     return (unsigned char)(g_stEngineStructure.szNextLevelName[0] != 0);
 }
 
-
+/* 0x0042D4A0 */
 void fn_vSetDisplayFlag(unsigned int ulFlag, unsigned char ucValue)
 {
     fn_vSetGLIDisplayFlag(&g_stEngineStructure.ulDisplayMode, ulFlag, ucValue);
 }
 
-
+/* 0x0042D4C0 */
 void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue)
 {
     if (ulFlag == 0)
@@ -458,7 +466,7 @@ unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag)
     return bRet;
 }
 
-
+/* 0x0042DF90 */
 void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
 {
     long lRandomValue;

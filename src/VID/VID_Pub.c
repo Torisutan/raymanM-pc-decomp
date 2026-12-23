@@ -32,7 +32,7 @@ void VID_fn_vSetVideoSoundVolume(unsigned long ulVideoSoundVolume)
     VIDSPE_fn_vSetVideoSoundVolume(ulVideoSoundVolume);
 }
 
-
+/* 0x00541120 */
 void VID_fn_vNextVideoToPlay(char* p_szVideoName, unsigned char bCanBeInterrupt, unsigned char bLoop)
 {
     unsigned int i;
@@ -53,7 +53,7 @@ void VID_fn_vPlayVideoAfterLevel(void)
     VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel = 1;
 }
 
-
+/* 0x00541190 */
 void VID_fn_vPlayVideoIfAskedAfterLevel(void)
 {
     if (VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel != 0)
@@ -63,7 +63,7 @@ void VID_fn_vPlayVideoIfAskedAfterLevel(void)
     }
 }
 
-
+/* 0x005411B0 */
 void VID_fn_vPlayVideoNow(void)
 {
     VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel = 0;
