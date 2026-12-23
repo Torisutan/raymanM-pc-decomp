@@ -73,6 +73,10 @@ typedef struct CINE_tdstCineActor_
 	void * pMusicRequestEnd;
 	void * pAmbianceRequestEnd;
 	struct CINE_tdstCine_ * pCine;
+	void * hChannelLink[3];
+	struct CINE_tdstCineActor_ * hNextBrotherDyn;
+	struct CINE_tdstCineActor_ * hPrevBrotherDyn;
+	struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn * hFatherDyn;
 } CINE_tdstCineActor;
 
 #endif

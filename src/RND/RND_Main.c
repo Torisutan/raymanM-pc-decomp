@@ -22,6 +22,13 @@
 
 extern unsigned int RND_BaseSeed;
 
+void RND_fn_vFirstInitRandom(void)
+{
+    if (g_ucRNDModuleId == 0xFF)
+        g_ucRNDModuleId = Erm_fn_ucInitErrMsg();
+    RND_g_stRandomStructure.hLastUsedIndex = 0;
+}
+
 /* 0x0053BAF0 */
 RND_tdxHandleToRandomIndex __cdecl RND_fn_hReserveANewHandleIndex(void)
 {

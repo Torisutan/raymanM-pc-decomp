@@ -117,6 +117,27 @@ void __cdecl fn_vSetEngineDLLPath(char *szDirectory)
     strcpy(FIL_PATH_BUFFER(1), szDirectory);
 }
 
+char *fn_szGetEngineDLLPath(void)
+{
+    return FIL_PATH_BUFFER(1);
+}
+
+void fn_vSetGameDataPath(char *szDirectory)
+{
+    strcpy(FIL_PATH_BUFFER(0), szDirectory);
+    _strlwr(FIL_PATH_BUFFER(0));
+}
+
+char *fn_szGetGameDataPath(void)
+{
+    return FIL_PATH_BUFFER(0);
+}
+
+void fn_vSetSaveGameDataPath(char *szDirectory)
+{
+    strcpy(FIL_PATH_BUFFER(2), szDirectory);
+}
+
 char *FUN_0050cab0(void)
 {
     static char szDefaultSaveDir[260];
@@ -141,6 +162,36 @@ void FUN_0050CB60(char *p_szPath)
 char *FUN_0050CB80(void)
 {
     return FIL_g_szVideosPath;
+}
+
+void fn_vSetWorldDataPath(char *szDirectory)
+{
+    strcpy(FIL_PATH_BUFFER(3), szDirectory);
+}
+
+void fn_vSetLevelsDataPath(char *szDirectory)
+{
+    strcpy(FIL_PATH_BUFFER(4), szDirectory);
+}
+
+char *fn_szGetLevelsDataPath(void)
+{
+    return FIL_PATH_BUFFER(4);
+}
+
+void fn_vSetVignettesDataPath(char *szDirectory)
+{
+    strcpy(FIL_PATH_BUFFER(8), szDirectory);
+}
+
+char *fn_szGetVignettesDataPath(void)
+{
+    return FIL_PATH_BUFFER(8);
+}
+
+void fn_vSetOptionsDataPath(char *szDirectory)
+{
+    strcpy(FIL_PATH_BUFFER(9), szDirectory);
 }
 
 /* 0x0050CC30 */

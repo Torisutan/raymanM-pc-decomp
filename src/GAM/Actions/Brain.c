@@ -179,3 +179,18 @@ void __cdecl fn_vBrainCopyClone(struct tdstEngineObject_ *p_stObjectDest,
     hMindDest = M_pstGetMindOfBrain(p_stObjectDest->h_Brain);
     fn_vSimulateMindAllocationFromAnotherMind(hMindSrc, hMindDest);
 }
+
+extern unsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);
+extern void GLI_TEX_vKillMemoryChannel(unsigned char ucChannel);
+extern void FUN_0053BE10(void);
+extern void PLD_fn_vUnLoadLevel(void);
+extern void HMU_fn_vSetMemoriesInFixMode(void);
+
+
+void fn_vFreeLevelAllowedMemory(void)
+{
+    GLI_TEX_vKillMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
+    FUN_0053BE10();
+    PLD_fn_vUnLoadLevel();
+    HMU_fn_vSetMemoriesInFixMode();
+}

@@ -59,6 +59,7 @@ typedef struct	tdstStackInfos_ {
 	unsigned long	ulStackPos;
 	unsigned long	ulMaxPos;
 	unsigned long	ulResetPos;
+	unsigned long	ulFamilyPos;
 }	tdstStackInfos;
 
 typedef struct	tdstCuttedAnim_ {

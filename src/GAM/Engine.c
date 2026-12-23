@@ -61,6 +61,7 @@
 #include "GAM/GamSave.h"
 #include "GAM/Input.h"
 #include "GAM/ToolCam.h"
+#include "FIL/Specif/PC_File.h"
 #include "GAM/DspFix.h"
 #include "GLI/Texture.h"
 
@@ -88,36 +89,144 @@ unsigned char fn_bEndOfOneStep(void)
     return ucReturn;
 }
 
-extern int p_fn_vEngine;
-extern int p_fn_vDisplayAll;
-extern unsigned char g_bFrozenWhenStart;
-extern void GLI_fn_vInitInstantFadeIn(unsigned int ulNumberOfFrame);
-extern void SAV2_fn_vUpdateVibrations(void);
-extern int bChangedGamedataDirectory;
-extern struct tdstDataPath_ g_stDataPath;
-extern int strcasecmp(const char* s1, const char* s2);
-extern char szLastFixLoaded[256];
-extern void PLD_fn_vUnLoadFix(void);
+extern GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
+extern void *fn_hGetDrawSemaphore(void);
+extern void FUN_00402EA0();
+extern void FUN_0042BFD0(void);
+extern void VIG_fn_vCloseBigFileVignette(void);
+extern void VIG_fn_vOpenBigFileVignette(char *);
+extern void GLI_fn_vCloseBigFileTextures(void);
+extern void GLI_fn_vOpenBigFileTextures(char *);
+extern char *FUN_0042DBE0(void);
+extern char *FUN_0042DB40(void);
+extern void *FUN_004013E0(void);
+extern void FUN_00403A50(void *, void *, long);
+extern HINSTANCE GAM_PC_fn_hGetAppInstance(void);
+extern void VIG_fn_vFreeVignette(void);
+extern void VIG_fn_vLoadVignetteInStructure(char *);
+extern void VIG_fn_vDisplayVignette(long);
 extern void PLD_fn_vLoadFix(void);
-extern void GAM_fn_vLoadTextures(void);
-extern int sceGsSyncPath(int mode, unsigned short timeout);
-extern void ENG_vClearCop0Register24(void);
-extern short fn_hGetGLDDevice(int lValue);
-extern unsigned char ENG_bIsModeDeadLoop(void);
+extern void fn_vInitDeadLoop(void);
+extern void GAM_fn_vActualizeAllGameViewportSize(void);
+extern long FUN_0049B370(void);
+extern long FUN_0049CE10(void);
+extern void fn_vFirstInitEngine(void);
+extern void fn_vInitGameLoop(void);
+extern void (*p_fn_vEngine)(int);
+extern void (*p_fn_vDisplayAll)(unsigned char);
+extern void (*p_fn_vReadInput)(void);
+extern void fn_vValidateAllOption(void);
+extern void fn_vStartEngineClock(void);
+extern void fn_vSaveEngineClock(void);
+extern void GLI_fn_vInitInstantFadeIn(unsigned int);
+extern unsigned char g_bFrozenWhenStart;
+extern int bChangedGamedataDirectory;
+extern char szLastFixLoaded[];
+extern void FUN_00462810(void);
+extern void IPT_fn_vDesinitInput(void);
+extern void PLD_fn_vUnLoadFix(void);
+extern unsigned char fn_bEndOfGame(void);
+extern void FUN_0049B6A0(void);
 extern void AI_vBatchProccessOrder(void);
-extern void GLI_vEndOfAI(void);
-extern void SHW_fn_vGlobalInitShadowCounter(void);
+extern void FUN_0040FAA0(void);
+extern void fn_vActualizeEngineClock(void);
+extern void SHW_fn_vInitShadowCounter(void);
+extern void fn_vClearPlayanimTempGeometricObjects(void);
+extern void FUN_00439D50(void);
+extern void HIE_fn_vInitMatrixStack(void);
+extern unsigned char HIE_fn_bInitCameraMatrixStack(GLD_tdstViewportAttributes *);
+extern void FUN_00436CB0(unsigned char);
 extern unsigned char g_bSectorDisplayPriorityFixed;
 extern unsigned char g_a4_ucSectorDisplayPriority[4];
 extern unsigned char g_ucCurrentViewport;
-extern char GLI_g_AfterEffect;
-extern char GLI_g_StereoVisionMode;
-extern void TakeCareOfCinemascopePS2(void);
-extern void GLI_fn_vEndOfDisplay(void);
-extern void fn_vClearPlayanimTempGeometricObjects(void);
-extern int p_fn_vReadInput;
-extern void DEMO_fn_vCloseFirstInit(void);
-extern void fn_vBbFrameManagement(void);
+extern void fn_vDisplayAll(unsigned char _ucViewPortIndex);
+
+
+void fn_vChooseTheGoodInit(void)
+{
+    char szFixName[256];
+    char szPath[256];
+    unsigned char bGSClient = 0;
+
+    g_stEngineStructure.ucCurrentImportance = 10;
+    switch (g_stEngineStructure.eEngineMode)
+    {
+    case 10:
+        FUN_0049B370();
+        FUN_00402EA0();
+        FUN_00402EA0("Game communicating with GS Client !");
+        p_fn_vEngine = (void (*)(int))FUN_00402EA0;
+        p_fn_vDisplayAll = (void (*)(unsigned char))FUN_00402EA0;
+        FUN_0049CE10();
+        bGSClient = 1;
+        g_stEngineStructure.eEngineMode = 1;
+    case 1:
+        fn_vFirstInitEngine();
+        if (!bGSClient)
+        {
+            FUN_00402EA0();
+            FUN_0049B370();
+        }
+        fn_vFreeNextLevelName();
+        fn_vChangeEngineMode(3);
+    case 3:
+        GAM_fn_vActualizeAllGameViewportSize();
+        fn_vInitGameLoop();
+        p_fn_vEngine = fn_vEngine;
+        p_fn_vDisplayAll = fn_vDisplayAll;
+        fn_vChangeEngineMode(9);
+        fn_vValidateAllOption();
+        fn_vFreeNextLevelName();
+        fn_vStartEngineClock();
+        if (g_bFrozenWhenStart)
+        {
+            fn_vSaveEngineClock();
+            g_stEngineStructure.bEngineFrozen = 1;
+        }
+        GLI_fn_vInitInstantFadeIn(4);
+        break;
+    case 5:
+        if (bChangedGamedataDirectory)
+        {
+            bChangedGamedataDirectory = 0;
+            sprintf(szPath, "%sBIN/fix.lvl", FIL_PATH_BUFFER(0));
+            if (_stricmp(szLastFixLoaded, szPath))
+            {
+                FUN_00462810();
+                FUN_0042BFD0();
+                IPT_fn_vDesinitInput();
+                PLD_fn_vUnLoadFix();
+                PLD_fn_vLoadFix();
+                FUN_00403A50(GAM_PC_fn_hGetAppInstance(), FUN_004013E0(), 0);
+                GLI_fn_vCloseBigFileTextures();
+                VIG_fn_vCloseBigFileVignette();
+                sprintf(szFixName, "%sBIN\\%s", FIL_PATH_BUFFER(0), FUN_0042DB40());
+                GLI_fn_vOpenBigFileTextures(szFixName);
+                sprintf(szFixName, "%sBIN\\%s", FIL_PATH_BUFFER(0), FUN_0042DBE0());
+                VIG_fn_vOpenBigFileVignette(szFixName);
+                VIG_fn_vFreeVignette();
+                VIG_fn_vLoadVignetteInStructure("UbiSoft.bmp");
+                VIG_fn_vDisplayVignette(1);
+            }
+        }
+        p_fn_vEngine = fn_vEngine;
+        p_fn_vDisplayAll = fn_vDisplayAll;
+        fn_vInitLevelLoop();
+        fn_vChangeEngineMode(9);
+        fn_vValidateAllOption();
+        GLI_fn_vInitInstantFadeIn(4);
+        break;
+    case 7:
+        fn_vInitDeadLoop();
+        fn_vValidateAllOption();
+        fn_vChangeEngineMode(9);
+        GLI_fn_vInitInstantFadeIn(4);
+        break;
+    default:
+        M_GameFatalError(E_uwGameChooseTheGoodInitInvalidMode);
+        break;
+    }
+}
 
 
 void fn_vChooseTheGoodDesInit(void)
@@ -145,5 +254,61 @@ void fn_vChooseTheGoodDesInit(void)
     default:
         M_GameFatalError(E_uwGameChooseTheGoodDesinitInvalidMode);
         break;
+    }
+}
+
+
+void fn_vOneTrame(void)
+{
+    int i;
+    unsigned char uc_ViewPortIndex;
+
+    g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
+    g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
+    FUN_0049B6A0();
+    if (!fn_bEndOfGame())
+    {
+        p_fn_vEngine(0);
+        AI_vBatchProccessOrder();
+        if (g_stEngineStructure.eEngineMode != 2)
+        {
+            if (g_stEngineStructure.eEngineMode != 8)
+            {
+                FUN_0040FAA0();
+                if (!GLD_bFlipDeviceWithSynchro(g_stEngineStructure.hGLDDevice, 254))
+                    M_GameFatalError(E_uwGameCantFlipDevice);
+            }
+            fn_vActualizeEngineClock();
+            SHW_fn_vInitShadowCounter();
+            GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, 0, 3);
+            if (g_bSectorDisplayPriorityFixed)
+            {
+                for (i = 0; i < 4; i++)
+                {
+                    uc_ViewPortIndex = g_a4_ucSectorDisplayPriority[i];
+                    if (uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode)
+                    {
+                        g_ucCurrentViewport = uc_ViewPortIndex;
+                        p_fn_vDisplayAll(uc_ViewPortIndex);
+                    }
+                }
+            }
+            else
+            {
+                for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+                {
+                    g_ucCurrentViewport = uc_ViewPortIndex;
+                    p_fn_vDisplayAll(uc_ViewPortIndex);
+                }
+            }
+            g_ucCurrentViewport = 255;
+            CAM_fn_vActualizeAViewport(4);
+            HIE_fn_vInitMatrixStack();
+            HIE_fn_bInitCameraMatrixStack(&g_stEngineStructure.a_stViewportAttr[4]);
+            FUN_00436CB0(4);
+            fn_vClearPlayanimTempGeometricObjects();
+            p_fn_vReadInput();
+            FUN_00439D50();
+        }
     }
 }

@@ -391,6 +391,30 @@ void fn_vInitAllObjectsWorld(int eObjIniType)
     fn_vInitAllObjectTree(eObjIniType, gp_stInactiveDynamicWorld);
 }
 
+extern unsigned short g_DEMO_KeybTest;
+
+
+void fn_vReInitActorsWhenSectorBecomesActive(HIE_tdstSuperObject *_hSector)
+{
+	SECT_tdxHandleOfElementLstCharacter hCharacterList, hNextCharacterList;
+	tdstEngineObject *p_stTreatObject;
+	long j;
+
+	for (j = LST2_M_DynamicGetNumberOfElements(&((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->stListOfCharacters), hCharacterList = SECT_fn_hGetFirstCharListInSector(_hSector),
+	     hNextCharacterList = hCharacterList ? SECT_fn_hGetNextCharListInSector(hCharacterList) : NULL;
+	     hCharacterList && j;
+	     j--, hCharacterList = hNextCharacterList, hNextCharacterList ? hNextCharacterList = SECT_fn_hGetNextCharListInSector(hNextCharacterList) : NULL)
+	{
+		p_stTreatObject = (tdstEngineObject *)hCharacterList->hPointerOfCharacter->hLinkedObject.p_stCharacter;
+		if (((p_stTreatObject->h_StandardGame->ucMiscFlags & 1) && (p_stTreatObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 0 || p_stTreatObject->h_StandardGame->eInitFlagWhenDeadOrTaken == 1)) ||
+		    (!(p_stTreatObject->h_StandardGame->ucMiscFlags & 1) && p_stTreatObject->h_StandardGame->eInitFlagWhenOutOfZone == 0))
+		{
+			if (!fn_ucIsAnAlwaysObject(p_stTreatObject) && g_DEMO_KeybTest != 2)
+				fn_vInitOneObject(p_stTreatObject, 4);
+		}
+	}
+}
+
 /* 0x00438640 */
 void __cdecl fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject *hCharacter,
                                            HIE_tdstSuperObject *hCurrentSector,
@@ -457,6 +481,53 @@ void fn_vSnifThePlayerIsDead(void)
     MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCameraPosition);
     g_stEngineStructure.bResurection = 0;
     SND_fn_vKillAllObjectSound();
+    fn_vChangeEngineMode(8);
+}
+
+extern long g_lSoundObjectTypeAnim;
+extern long g_lSoundObjectTypeVoice;
+extern void SND_fn_vKillAllObjectTypeSound(long lObjectType);
+
+
+void fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdstSuperObject *_hCharacterPositionOne, HIE_tdstSuperObject *_hCharacterPositionTwo)
+{
+    HIE_tdstSuperObject *hMaincharacter;
+    MAT_tdstTransformation *hGlobalMatrix;
+
+    hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+    g_stEngineStructure.bResurection = 0;
+    if (_hCharacterPositionOne)
+    {
+        if (hMaincharacter)
+        {
+            g_stEngineStructure.stMainCharacterPosition = *(MAT_tdstTransformation *)fn_p_st3dDataGetMatrixInit(((tdstEngineObject *)hMaincharacter->hLinkedObject.p_stCharacter)->h_3dData);
+            hGlobalMatrix = _hCharacterPositionOne->hGlobalMatrix;
+            *(MAT_tdstTransformation *)fn_p_st3dDataGetMatrixInit(((tdstEngineObject *)hMaincharacter->hLinkedObject.p_stCharacter)->h_3dData) = *hGlobalMatrix;
+            g_stEngineStructure.bResurection = 1;
+        }
+    }
+    else if (hMaincharacter)
+    {
+        g_stEngineStructure.stMainCharacterPosition = *(MAT_tdstTransformation *)fn_p_st3dDataGetMatrixInit(((tdstEngineObject *)hMaincharacter->hLinkedObject.p_stCharacter)->h_3dData);
+        g_stEngineStructure.bResurection = 1;
+    }
+    if (_hCharacterPositionTwo)
+    {
+        if (g_stEngineStructure.h_StdCamCaracter)
+        {
+            g_stEngineStructure.stMainCameraPosition = *(MAT_tdstTransformation *)fn_p_st3dDataGetMatrixInit(((tdstEngineObject *)g_stEngineStructure.h_StdCamCaracter->hLinkedObject.p_stCharacter)->h_3dData);
+            hGlobalMatrix = _hCharacterPositionTwo->hGlobalMatrix;
+            *(MAT_tdstTransformation *)fn_p_st3dDataGetMatrixInit(((tdstEngineObject *)g_stEngineStructure.h_StdCamCaracter->hLinkedObject.p_stCharacter)->h_3dData) = *hGlobalMatrix;
+            g_stEngineStructure.bResurection = 1;
+        }
+    }
+    else if (g_stEngineStructure.h_StdCamCaracter)
+    {
+        g_stEngineStructure.stMainCameraPosition = *(MAT_tdstTransformation *)fn_p_st3dDataGetMatrixInit(((tdstEngineObject *)g_stEngineStructure.h_StdCamCaracter->hLinkedObject.p_stCharacter)->h_3dData);
+        g_stEngineStructure.bResurection = 1;
+    }
+    SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeAnim);
+    SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeVoice);
     fn_vChangeEngineMode(8);
 }
 

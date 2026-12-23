@@ -1923,3 +1923,61 @@ void FUN_0041E880(void)
         }
     }
 }
+
+#define GLI_C_lMaxObjectsInList 512
+extern unsigned char DAT_00879BF4;
+extern ACP_tdxHandleOfObject DAT_0087AC00[GLI_C_lMaxObjectsInList];
+extern void *DAT_0087A400[GLI_C_lMaxObjectsInList];
+extern void *DAT_00879C00[GLI_C_lMaxObjectsInList];
+#include "SPO.h"
+#include "HIE/HieSpObj.h"
+extern HIE_tdstSuperObject *SECT_hFatherSector;
+extern void FUN_0050F710(ACP_tdxHandleOfObject hObject, void *p_vUnknown, ACP_tdxHandleOfObject *d_hObjects, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects);
+extern long FUN_004109A0(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, long lPass);
+
+void FUN_0050F7E0(HIE_tdstSuperObject *hSprObj, ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long *p_lNbObjects, long lMaxObjects)
+{
+    HIE_tdstSuperObject *hChild;
+
+    for (hChild = hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+    {
+        if (hChild->ulTypeOfLinkedObject & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror))
+        {
+            d_hRadiosities[*p_lNbObjects] = IPO_fn_hGetRadiosity((IPO_tdxHandleToInstanciatedPhysicalObject)HIE_fn_hGetSuperObjectObject(hChild));
+            FUN_0050F710(GLI_hGetVisualSetGeometricForADistance(PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject((IPO_tdxHandleToInstanciatedPhysicalObject)HIE_fn_hGetSuperObjectObject(hChild))), 0), NULL, d_hObjects, d_pvUnknown, p_lNbObjects, lMaxObjects);
+        }
+        FUN_0050F7E0(hChild, d_hObjects, d_hRadiosities, d_pvUnknown, p_lNbObjects, lMaxObjects);
+    }
+}
+
+void FUN_0042BAC0(long lPass)
+{
+    HIE_tdstSuperObject *hChild;
+    long lNbObjects;
+    long i;
+
+    lNbObjects = 0;
+    if (SECT_hFatherSector == NULL)
+        return;
+    DAT_00879BF4 = 0;
+    for (hChild = SECT_hFatherSector->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+        FUN_0050F7E0(hChild, DAT_0087AC00, DAT_0087A400, DAT_00879C00, &lNbObjects, GLI_C_lMaxObjectsInList);
+    if (lPass == 0)
+    {
+        FUN_004109A0(DAT_0087AC00, DAT_0087A400, DAT_00879C00, lNbObjects, 0);
+        for (i = 0; i < lNbObjects; i++)
+        {
+            if (DAT_00879C00[i] == NULL)
+                FUN_00411FD0(DAT_0087AC00[i], DAT_0087A400[i], DAT_00879C00[i]);
+        }
+    }
+    else
+    {
+        FUN_004109A0(DAT_0087AC00, DAT_0087A400, DAT_00879C00, lNbObjects, 1);
+        for (i = 0; i < lNbObjects; i++)
+        {
+            if (DAT_00879C00[i] != NULL)
+                FUN_00411FD0(DAT_0087AC00[i], DAT_0087A400[i], DAT_00879C00[i]);
+        }
+    }
+}

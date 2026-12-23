@@ -71,3 +71,86 @@ void FUN_00429D00(GLI_tdstParticle *d_stParticle, unsigned long ulNbParticles)
         }
     }
 }
+
+typedef struct GLI_tdstClipVertex_
+{
+    float a4_xPoint[4];
+    float a4_xColor[4];
+    float xU;
+    float xV;
+} GLI_tdstClipVertex;
+
+typedef struct GLI_tdstClipTriangle_
+{
+    float a3_a4_xPoint[3][4];
+    float a3_a4_xColor[3][4];
+    struct
+    {
+        float xU;
+        float xV;
+    } a3_stUV[3];
+} GLI_tdstClipTriangle;
+
+typedef struct GLI_tdstNoiseVertex_
+{
+    float a4_xPoint[4];
+    float a4_xColor[4];
+    unsigned char ucState;
+} GLI_tdstNoiseVertex;
+
+float DAT_006152F4;
+
+void FUN_0042A1C0(GLI_tdstNoiseVertex *p_stOut, GLI_tdstClipVertex *p_stA, GLI_tdstClipVertex *p_stB, float xV)
+{
+    long i;
+    long lIndex;
+    float xT, xInv, xDelta;
+
+    xDelta = p_stB->xV - p_stA->xV;
+    if (xDelta != 0.0f) xT = (xV - p_stA->xV) / xDelta; else xT = 1.0f;
+    xInv = 1.0f - xT;
+    lIndex = FUN_00429BE0(p_stA->xU, xV);
+    if (FUN_00429C70(xInv) < 0.0000001f || FUN_00429C70(xT) < 0.0000001f) p_stOut->ucState = 1; else p_stOut->ucState = 0;
+    for (i = 0; i < 4; i++)
+    {
+        p_stOut->a4_xPoint[i] = p_stA->a4_xPoint[i] * xInv + DAT_006152F4 * GLI_g_d_xNoise[lIndex + i] + p_stB->a4_xPoint[i] * xT;
+        p_stOut->a4_xColor[i] = p_stA->a4_xColor[i] * xInv + p_stB->a4_xColor[i] * xT;
+    }
+}
+
+void FUN_0042A2D0(GLI_tdstClipTriangle *p_stTri, GLI_tdstClipVertex *p_stOut, long lEdge, float xV)
+{
+    unsigned long i;
+    long lA, lB;
+    float xT, xInv;
+
+    if (lEdge == 0)
+    {
+        lA = 0;
+        lB = 1;
+    }
+    else if (lEdge == 1)
+    {
+        lA = 1;
+        lB = 2;
+    }
+    else if (lEdge == 2)
+    {
+        lA = 2;
+        lB = 0;
+    }
+    else
+    {
+        lA = 0;
+        lB = 1;
+    }
+    xT = (xV - p_stTri->a3_stUV[lA].xU) / (p_stTri->a3_stUV[lB].xU - p_stTri->a3_stUV[lA].xU);
+    xInv = 1.0f - xT;
+    for (i = 0; i < 4; i++)
+    {
+        p_stOut->a4_xPoint[i] = p_stTri->a3_a4_xPoint[lA][i] * xInv + p_stTri->a3_a4_xPoint[lB][i] * xT;
+        p_stOut->a4_xColor[i] = p_stTri->a3_a4_xColor[lA][i] * xInv + p_stTri->a3_a4_xColor[lB][i] * xT;
+    }
+    p_stOut->xU = xV;
+    p_stOut->xV = p_stTri->a3_stUV[lA].xV * xInv + p_stTri->a3_stUV[lB].xV * xT;
+}

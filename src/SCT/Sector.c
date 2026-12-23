@@ -337,3 +337,12 @@ MTH3D_tdstVector* SECT_fn_p_stGetMaxPointInBorder(SECT_tdstSector* _hSector)
 {
     return &_hSector->stMinMaxPoints[1];
 }
+
+extern unsigned char DAT_005BC4FC;
+extern unsigned char Erm_fn_ucInitErrMsg(void);
+
+void FUN_0053CB70(void)
+{
+    if (DAT_005BC4FC == 0xFF)
+        DAT_005BC4FC = Erm_fn_ucInitErrMsg();
+}

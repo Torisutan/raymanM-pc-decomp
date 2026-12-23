@@ -62,6 +62,21 @@
 
 
 
+void SAI_fn_vFirstInit(void)
+{
+    if (g_ucSAIModuleId == 0xFF)
+        g_ucSAIModuleId = Erm_fn_ucInitErrMsg();
+    SAI_g_stInternalStructure.p_stFirstEntry = 0;
+    SAI_g_stInternalStructure.p_stLastEntry = 0;
+}
+
+
+void FUN_0053BE10(void)
+{
+    SAI_fn_vIsolateAllListEntryByMemoryLevel(&SAI_g_stInternalStructure, HMU_fn_ucGetLevelNormalMemoryBlock());
+}
+
+
 SAI_tdxHandleToListEntry __cdecl SAI_fn_hCreateAListEntry(void)
 {
     SAI_tdxHandleToListEntry hListEntry;

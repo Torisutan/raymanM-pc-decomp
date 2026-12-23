@@ -9,6 +9,7 @@
 #include "SCT/Sector.h"
 #include "GAM/Actions/SectInfo.h"
 #include "GAM/Micros.h"
+#include "GAM/MainChar.h"
 #include "SCT/SectExt.h"
 #include "GAM/Actions/MS_Micro.h"
 #include "MTH/MTH_Real.h"
@@ -125,6 +126,106 @@ HIE_tdstSuperObject* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
         }
     }
     return h_Answer;
+}
+
+HIE_tdstSuperObject* fn_hGetSuperObjectActorHandle(int s32_ObjectId);
+extern HIE_tdstSuperObject *fn_hMSSoundGetMechaCharacter(MS_tdxHandleToMSSound hMSSound);
+
+int fn_s32ObjectTypeAnimationSwitch(int s32_ObjectId, int s32_InfoId)
+{
+    int s32_Answer;
+    HIE_tdstSuperObject *h_Micro;
+    DNM_tdstDynamics *pst_Dynamics;
+    DNM_tdstReport *pst_Report;
+    DNM_tdstObstacle *pst_Obstacle;
+    unsigned long u32_State;
+    MS_tdxHandleToMSSound h_Sound;
+    struct tdstDynam_ *h_Dynam;
+
+    s32_Answer = 0;
+    if (s32_InfoId != -1 && fn_hGetSuperObjectActorHandle(s32_ObjectId))
+    {
+        if (h_Sound = M_GetMSHandle(((HIE_tdstSuperObject *)s32_ObjectId), MSSound))
+        {
+            h_Micro = fn_hMSSoundGetMechaCharacter(h_Sound);
+            if (h_Micro)
+                s32_ObjectId = (int)h_Micro;
+        }
+        if (h_Dynam = M_GetMSHandle(((HIE_tdstSuperObject *)s32_ObjectId), Dynam))
+        {
+            pst_Dynamics = fn_p_stDynamGetDynamics(h_Dynam);
+            if (pst_Dynamics)
+            {
+                switch (s32_InfoId)
+                {
+                case 1:
+                    pst_Report = pst_Dynamics->m_tdstDynamicsBaseBlock.m_pstReport;
+                    if (pst_Report)
+                    {
+                        u32_State = pst_Report->m_ulCurrSurfaceState;
+                        if (u32_State & 1)
+                            pst_Obstacle = &pst_Report->m_stGround;
+                        else if (u32_State & 0x10)
+                            pst_Obstacle = &pst_Report->m_stCeil;
+                        else if (u32_State & 4)
+                            pst_Obstacle = &pst_Report->m_stWall;
+                        else
+                            pst_Obstacle = NULL;
+                        if (pst_Obstacle && pst_Obstacle->hCollidedMaterial)
+                        {
+                            int s32_Mat = (int)GMT_fn_hGetSoundMaterial(pst_Obstacle->hCollidedMaterial);
+                            if (s32_Mat >= 0)
+                                s32_Answer = s32_Mat;
+                        }
+                    }
+                    break;
+                }
+            }
+        }
+    }
+    return s32_Answer;
+}
+
+int fn_bObjectTypeAnimationLink(int objet, int micro)
+{
+    HIE_tdstSuperObject *hMicroSector;
+    HIE_tdstSuperObject *hMainActor;
+    HIE_tdstSuperObject *hObjectSector;
+    MC_tdxHandleToMainCharacterNode hMCN;
+    SECT_tdxHandleOfElementLstSoundInteraction hSoundList;
+    unsigned long ulI;
+
+    if (((HIE_tdstSuperObject *)objet)->ulTypeOfLinkedObject != HIE_C_ulActor)
+    {
+        HIE_tdstSuperObject *hFather = ((HIE_tdstSuperObject *)objet)->hFatherDyn;
+
+        while (hFather && hFather->ulTypeOfLinkedObject != HIE_C_ulActor)
+            hFather = hFather->hFatherDyn;
+        objet = (int)hFather;
+        if (!objet)
+            return 1;
+    }
+    if (M_GetMSHandle(((HIE_tdstSuperObject *)objet), SectInfo))
+    {
+        hMicroSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(((HIE_tdstSuperObject *)objet), SectInfo));
+        hMainActor = fn_h_StandardGameGetSuperObject(fn_hReturnHandleMicroFromIndex(micro)->h_StandardGame);
+        hMCN = MC_fn_hGetFirstMainCharNode();
+        while (hMCN)
+        {
+            if (((HIE_tdstSuperObject *)objet) == MC_fn_hGetCharacterInMainCharacterNode(hMCN))
+                return 1;
+            hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+        }
+        hObjectSector = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hMainActor, SectInfo));
+        if (hMicroSector == hObjectSector)
+            return 1;
+        SECT_M_ForEachSoundNodeInSoundInteractionList(hObjectSector, hSoundList, ulI)
+        {
+            if (hSoundList->hPointerOfSectorSO == hMicroSector)
+                return hSoundList->lVolume != 0;
+        }
+    }
+    return 1;
 }
 
 unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId)
@@ -368,4 +469,107 @@ void GAM_fn_vSaveBlockEventSlotMemory(SND_tdstBlockEvent* pst_BlockEvent, int s3
 SND_tdstBlockEvent* GAM_p_stGetBlockEventSlotMemory(int s32_Index)
 {
     return (SND_tdstBlockEvent*)ga_pstBlockEventSlotMemory[s32_Index];
+}
+
+extern int fn_s32RetObjectCoordinateNull(int s32_ObjectId);
+extern int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId);
+extern int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId);
+extern int fn_bObjectPositionNull(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
+extern int fn_bRetObjectRollOffNull(int s32_ObjectId, int s32_Unused, RollOffParam* pst_RollOff);
+extern int fn_bObjectTypeVoiceInfo(int s32_ObjectId, int s32_Unused, char* pch_String, int s32_Size);
+extern long __stdcall SND_fn_s32AddVolumeLineSound(void);
+extern long g_lSoundVolumeLineAmbiance;
+extern long g_lSoundVolumeLineVoices;
+extern long g_lSoundVolumeLineMenu;
+extern long g_lSoundObjectTypeVoice;
+extern long g_lSoundObjectTypeAmbiance;
+
+int GAM_fn_bInitSoundTypes(void)
+{
+    tdstAllRetObjectSound st_IObjectTypeAnimation = {
+        (void *)fn_s32ObjectTypeAnimationX,
+        (void *)fn_s32ObjectTypeAnimationY,
+        (void *)fn_s32ObjectTypeAnimationZ,
+        (void *)fn_s32ObjectTypeAnimationVX,
+        (void *)fn_s32ObjectTypeAnimationVY,
+        (void *)fn_s32ObjectTypeAnimationVZ,
+        (void *)fn_u8RetObjectReverbNull,
+        (void *)RetObjetSonoreExtraCoefAnim,
+        (void *)fn_s32ObjectTypeAnimationSwitch,
+        (void *)fn_bObjectTypeAnimationLink,
+        (void *)fn_bObjectTypeAnimationPosition,
+        (void *)fn_bObjectTypeAnimationVelocity,
+        (void *)fn_bObjectTypeAnimationLinkBis,
+        (void *)fn_bObjectTypeAnimationRollOff,
+        (void *)fn_bObjectTypeAnimationInfo
+    };
+    tdstAllRetObjectSound st_IObjectTypeVoice = {
+        (void *)fn_s32ObjectTypeAnimationX,
+        (void *)fn_s32ObjectTypeAnimationY,
+        (void *)fn_s32ObjectTypeAnimationZ,
+        (void *)fn_s32ObjectTypeAnimationVX,
+        (void *)fn_s32ObjectTypeAnimationVY,
+        (void *)fn_s32ObjectTypeAnimationVZ,
+        (void *)fn_u8RetObjectReverbNull,
+        (void *)RetObjetSonoreExtraCoefAnim,
+        (void *)fn_s32ObjectTypeAnimationSwitch,
+        (void *)fn_bObjectTypeAnimationLink,
+        (void *)fn_bObjectTypeAnimationPosition,
+        (void *)fn_bObjectTypeAnimationVelocity,
+        (void *)fn_bObjectTypeAnimationLinkBis,
+        (void *)fn_bObjectTypeAnimationRollOff,
+        (void *)fn_bObjectTypeVoiceInfo
+    };
+    tdstAllRetObjectSound st_IObjectTypeMusic = {
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_u8RetObjectReverbNull,
+        (void *)fn_vRetObjectExtraCoefNull,
+        (void *)fn_s32RetObjectSwitchNull,
+        (void *)fn_bRetObjectLinkNull,
+        (void *)fn_bObjectPositionNull,
+        (void *)fn_bObjectPositionNull,
+        (void *)fn_bRetObjectLinkBisNull,
+        (void *)fn_bRetObjectRollOffNull,
+        (void *)fn_bObjectTypeMusicInfo
+    };
+    tdstAllRetObjectSound st_IObjectTypeAmbiance = {
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_s32RetObjectCoordinateNull,
+        (void *)fn_u8RetObjectReverbNull,
+        (void *)fn_vRetObjectExtraCoefNull,
+        (void *)fn_s32RetObjectSwitchNull,
+        (void *)fn_bRetObjectLinkNull,
+        (void *)fn_bObjectPositionNull,
+        (void *)fn_bObjectPositionNull,
+        (void *)fn_bRetObjectLinkBisNull,
+        (void *)fn_bRetObjectRollOffNull,
+        (void *)fn_bObjectTypeAmbianceInfo
+    };
+
+    g_lSoundVolumeLineSound = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeAnim = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeAnimation, g_lSoundVolumeLineSound);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineSound, 0x7F);
+    g_lSoundVolumeLineVoices = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeVoice = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeVoice, g_lSoundVolumeLineVoices);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineVoices, 0x7F);
+    g_lSoundVolumeLineMusic = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeMusic = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeMusic, g_lSoundVolumeLineMusic);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMusic, 0x7F);
+    g_lSoundVolumeLineMenu = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeMenu = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeMusic, g_lSoundVolumeLineMenu);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, 0x7F);
+    g_lSoundVolumeLineAmbiance = SND_fn_s32AddVolumeLineSound();
+    g_lSoundObjectTypeAmbiance = SND_fn_lAddObjectTypeSound2(&st_IObjectTypeAmbiance, g_lSoundVolumeLineAmbiance);
+    SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineAmbiance, 0x7F);
+    memset(ga_pstBlockEventSlotMemory, 0, sizeof(ga_pstBlockEventSlotMemory));
+    return 1;
 }

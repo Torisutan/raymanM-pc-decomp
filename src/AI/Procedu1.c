@@ -512,6 +512,33 @@ tdstNodeInterpret* fn_p_stBatchSynchroPersoWithPerso(HIE_tdstSuperObject* p_Supe
     return p_stTree;
 }
 
+void AI_vProcessSetPersoAtModulePosition(AI_tdstBatchOrder* p_stBatchOrder);
+void AI_vProcessSetPersoOrientation(AI_tdstBatchOrder* p_stBatchOrder);
+void AI_vProcessSetPersoWithPerso(AI_tdstBatchOrder* p_stBatchOrder);
+
+void AI_vBatchProccessOrder(void)
+{
+    AI_tdstBatchOrder* p_stBatchOrder;
+    unsigned short uwCpt;
+    for (uwCpt = 0; uwCpt < AI_gs_uwNbrBatchOrder; uwCpt++)
+    {
+        p_stBatchOrder = &AI_gs_a_stBatchSetPersoTab[uwCpt];
+        switch (p_stBatchOrder->ucBatchOrderType)
+        {
+        case 0:
+            AI_vProcessSetPersoAtModulePosition(p_stBatchOrder);
+            break;
+        case 1:
+            AI_vProcessSetPersoOrientation(p_stBatchOrder);
+            break;
+        case 2:
+            AI_vProcessSetPersoWithPerso(p_stBatchOrder);
+            break;
+        }
+    }
+    AI_gs_uwNbrBatchOrder = 0;
+}
+
 extern void IPT_fn_vSetKeyboardAxesForPadNumber(unsigned char ucPadNumber, IPT_tdstEntryElement* hKeyLeft, IPT_tdstEntryElement* hKeyRight, IPT_tdstEntryElement* hKeyUp, IPT_tdstEntryElement* hKeyDown, IPT_tdstEntryElement* hKeyAction);
 
 void AI_vProcessSetPersoWithPerso(AI_tdstBatchOrder* p_stBatchOrder)

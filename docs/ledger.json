@@ -4521,6 +4521,181 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0042A1C0": {
+  "name": "FUN_0042A1C0",
+  "src": "src/GLI/Specif/PC_Particle.c",
+  "len": 269,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042A2D0": {
+  "name": "FUN_0042A2D0",
+  "src": "src/GLI/Specif/PC_Particle.c",
+  "len": 167,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042A380": {
+  "name": "FUN_0042A380",
+  "src": "src/PLD/pld_call.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042A3A0": {
+  "name": "FUN_0042A3A0",
+  "src": "src/PLD/pld_call.c",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042A3F0": {
+  "name": "PLD_fn_pcLoadArea",
+  "src": "src/PLD/pld_call.c",
+  "len": 56,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042A430": {
+  "name": "FUN_0042A430",
+  "src": "src/PLD/pld_call.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042A460": {
+  "name": "FUN_0042A460",
+  "src": "src/PLD/pld_call.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042A9A0": {
+  "name": "PLD_fn_vReadAnimationsBanks",
+  "src": "src/PLD/pld_call.c",
+  "len": 433,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042AB60": {
+  "name": "PLD_fn_vClearAnimationsBanks",
+  "src": "src/PLD/pld_call.c",
+  "len": 394,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042ACF0": {
+  "name": "FUN_0042ACF0",
+  "src": "src/PLD/pld_call.c",
+  "len": 54,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042AD30": {
+  "name": "FUN_0042AD30",
+  "src": "src/PLD/pld_call.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B580": {
+  "name": "FUN_0042B580",
+  "src": "src/PLD/pld_call.c",
+  "len": 88,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B5E0": {
+  "name": "PLD_fn_vUnLoadLevelFamilies",
+  "src": "src/PLD/pld_call.c",
+  "len": 91,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B640": {
+  "name": "PLD_fn_vUnLoadLevel",
+  "src": "src/PLD/pld_call.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B660": {
+  "name": "PLD_fn_vUnLoadFix",
+  "src": "src/PLD/pld_call.c",
+  "len": 72,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B6B0": {
+  "name": "PLD_szFixName",
+  "src": "src/PLD/pld_path.c",
+  "len": 16,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B6C0": {
+  "name": "PLD_szLevelName",
+  "src": "src/PLD/pld_path.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B6E0": {
+  "name": "PLD_szTransitionName",
+  "src": "src/PLD/pld_path.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B700": {
+  "name": "PLD_szVertexBufferName",
+  "src": "src/PLD/pld_path.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B720": {
+  "name": "PLD_szAnimationName",
+  "src": "src/PLD/pld_path.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B740": {
+  "name": "FUN_0042B740",
+  "src": "src/PLD/pld_path.c",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B760": {
+  "name": "MNC_fn_pcGetCurrentDirectory",
+  "src": "src/PLD/pld_path.c",
+  "len": 50,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B7A0": {
+  "name": "PLD_szPrependGamedataName",
+  "src": "src/PLD/pld_path.c",
+  "len": 68,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B7F0": {
+  "name": "FUN_0042B7F0",
+  "src": "src/PLD/pld_path.c",
+  "len": 56,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042B830": {
+  "name": "PLD_szLocationFromAreaId",
+  "src": "src/PLD/pld_path.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0042B850": {
   "name": "fn_vLastDesinitEngine",
   "src": "src/GAM/Input.c",
@@ -4532,6 +4707,13 @@
   "name": "fn_vInitGameLoop",
   "src": "src/GAM/Initeng.c",
   "len": 129,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042BAC0": {
+  "name": "FUN_0042BAC0",
+  "src": "src/GLI/Specif/PC_DrawObj.c",
+  "len": 259,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -4584,6 +4766,76 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0042C180": {
+  "name": "FUN_0042C180",
+  "src": "src/GAM/specif/PC/Initeng.c",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042C1C0": {
+  "name": "FUN_0042C1C0",
+  "src": "src/GAM/specif/PC/Initeng.c",
+  "len": 520,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042C3D0": {
+  "name": "FUN_0042C3D0",
+  "src": "src/GAM/specif/PC/Initeng.c",
+  "len": 155,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042C470": {
+  "name": "FUN_0042C470",
+  "src": "src/GAM/specif/PC/Initeng.c",
+  "len": 271,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042C580": {
+  "name": "FUN_0042C580",
+  "src": "src/GAM/specif/PC/Initeng.c",
+  "len": 192,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042C640": {
+  "name": "fn_vFirstInitEngine",
+  "src": "src/GAM/specif/PC/Initeng.c",
+  "len": 337,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042C7A0": {
+  "name": "fn_vInitEngineWhenInitApplication",
+  "src": "src/GAM/specif/PC/Initeng.c",
+  "len": 186,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042C860": {
+  "name": "FUN_0042C860",
+  "src": "src/GAM/specif/PC/Initeng.c",
+  "len": 382,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042C9E0": {
+  "name": "fn_vInitLevelLoop",
+  "src": "src/GAM/specif/PC/Initeng.c",
+  "len": 528,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042CBF0": {
+  "name": "fn_vDesInitLevelLoop",
+  "src": "src/GAM/specif/PC/Initeng.c",
+  "len": 202,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0042CCC0": {
   "name": "fn_bEndOfGame",
   "src": "src/GAM/Engine.c",
@@ -4598,6 +4850,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0042CCF0": {
+  "name": "fn_vChooseTheGoodInit",
+  "src": "src/GAM/Engine.c",
+  "len": 628,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0042CF70": {
   "name": "fn_vChooseTheGoodDesInit",
   "src": "src/GAM/Engine.c",
@@ -4605,10 +4864,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0042CFF0": {
+  "name": "fn_vOneTrame",
+  "src": "src/GAM/Engine.c",
+  "len": 350,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0042D150": {
   "name": "GAM_fn_vCreateListOfLevel",
   "src": "src/GAM/Basic.c",
   "len": 276,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042D270": {
+  "name": "FUN_0042D270",
+  "src": "src/GAM/specif/PC/LoadGame.c",
+  "len": 42,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -4735,6 +5008,48 @@
   "name": "GAM_fn_vGetLoadingLevel",
   "src": "src/GAM/Basic.c",
   "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042D960": {
+  "name": "GAM_fn_vTreatExeParameters",
+  "src": "src/GAM/specif/PC/LoadGame.c",
+  "len": 199,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042DA30": {
+  "name": "FUN_0042DA30",
+  "src": "src/GAM/specif/PC/LoadGame.c",
+  "len": 130,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042DAC0": {
+  "name": "FUN_0042DAC0",
+  "src": "src/GAM/specif/PC/LoadGame.c",
+  "len": 121,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042DB40": {
+  "name": "FUN_0042DB40",
+  "src": "src/GAM/specif/PC/LoadGame.c",
+  "len": 155,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042DBE0": {
+  "name": "FUN_0042DBE0",
+  "src": "src/GAM/specif/PC/LoadGame.c",
+  "len": 155,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042DC80": {
+  "name": "GAM_fn_vReadUbiIniFileForGame",
+  "src": "src/GAM/specif/PC/LoadGame.c",
+  "len": 688,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -6376,6 +6691,62 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00437E60": {
+  "name": "FUN_00437E60",
+  "src": "src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437E90": {
+  "name": "fn_vChangeStorageBank",
+  "src": "src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 183,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437F50": {
+  "name": "fn_v_InitInterpol",
+  "src": "src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437F60": {
+  "name": "FUN_00437F60",
+  "src": "src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437F90": {
+  "name": "FUN_00437F90",
+  "src": "src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 47,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437FC0": {
+  "name": "fn_p_stFindFreeMergeA3dGeneral",
+  "src": "src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 55,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00438000": {
+  "name": "fn_vReleaseMergeA3dGeneral",
+  "src": "src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00438010": {
+  "name": "fn_p_GetA3dGENERALForTransitions",
+  "src": "src/GAM/PlayAnim/Interpol/a3x_mem.c",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00438030": {
   "name": "fn_vDestroyAllHierarchy",
   "src": "src/GAM/Objinit.c",
@@ -6439,6 +6810,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004385C0": {
+  "name": "fn_vReInitActorsWhenSectorBecomesActive",
+  "src": "src/GAM/Objinit.c",
+  "len": 125,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00438640": {
   "name": "fn_vInitObjectsWhenPlayerChangeSector",
   "src": "src/GAM/Objinit.c",
@@ -6457,6 +6835,13 @@
   "name": "fn_vSnifThePlayerIsDead",
   "src": "src/GAM/Objinit.c",
   "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00438710": {
+  "name": "fn_vSnifThePlayerIsDeadWithResurrectionAt",
+  "src": "src/GAM/Objinit.c",
+  "len": 301,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -6607,6 +6992,90 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00438D40": {
+  "name": "fn_sCompressNumber",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 119,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00439C70": {
+  "name": "fn_vDecompressVector",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 84,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00439D00": {
+  "name": "DEMO_fn_vPrepareForReadNow",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00439D30": {
+  "name": "DEMO_fn_vPrepareForRead",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00439E60": {
+  "name": "FUN_00439E60",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00439E80": {
+  "name": "DEMO_fn_vSetTestInputDuringDemo",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00439E90": {
+  "name": "DEMO_fn_vSetMapToLoadWhenDemoFinished",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043AAA0": {
+  "name": "DEMO_fn_vReadAndChangeActivationDesactivation",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 260,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043B110": {
+  "name": "DEMO_p_stFindSO",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043B4F0": {
+  "name": "FUN_0043B4F0",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043B510": {
+  "name": "FUN_0043B510",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043B520": {
+  "name": "DEMO_fn_vDesInitGame",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0043B530": {
   "name": "GAM_fn_hGetSubMapPosition",
   "src": "src/GAM/Actions/SectInfo.c",
@@ -6733,10 +7202,31 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0043CC60": {
+  "name": "fn_s32ObjectTypeAnimationSwitch",
+  "src": "src/GAM/Micros.c",
+  "len": 163,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0043CD10": {
   "name": "fn_hGetSuperObjectActorHandle",
   "src": "src/GAM/Micros.c",
   "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043CD30": {
+  "name": "fn_bObjectTypeAnimationLink",
+  "src": "src/GAM/Micros.c",
+  "len": 190,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0043CEB0": {
+  "name": "GAM_fn_bInitSoundTypes",
+  "src": "src/GAM/Micros.c",
+  "len": 740,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -7692,6 +8182,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00441B80": {
+  "name": "FUN_00441B80",
+  "src": "src/GAM/GamSave2.c",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00441BA0": {
+  "name": "FUN_00441BA0",
+  "src": "src/GAM/GamSave2.c",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00441BD0": {
   "name": "fn_vGetScrollSpeedMatCollided",
   "src": "src/GAM/ia_dnm.c",
@@ -7755,10 +8259,45 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004421A0": {
+  "name": "fn_vFreeLevelAllowedMemory",
+  "src": "src/GAM/Actions/Brain.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004421C0": {
+  "name": "FUN_004421C0",
+  "src": "src/GAM/CineDef.c",
+  "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004421F0": {
+  "name": "CINE_fn_pFindCine",
+  "src": "src/GAM/CineDef.c",
+  "len": 57,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00442230": {
+  "name": "CINE_fn_pResetCineList",
+  "src": "src/GAM/CineDef.c",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00442520": {
   "name": "GAM_fn_vCheckIfDebugCamera",
   "src": "src/GAM/GameDisp.c",
   "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00442540": {
+  "name": "fn_vDisplayAll",
+  "src": "src/GAM/GameDisp.c",
+  "len": 242,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10566,6 +11105,13 @@
   "name": "fn_p_stBatchSynchroPersoWithPerso",
   "src": "src/AI/Procedu1.c",
   "len": 148,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004CA840": {
+  "name": "AI_vBatchProccessOrder",
+  "src": "src/AI/Procedu1.c",
+  "len": 95,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -16757,6 +17303,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x005072A0": {
+  "name": "FUN_005072A0",
+  "src": "src/INT/Inters.c",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x005072C0": {
   "name": "INT_fn_xTrinomeResolution",
   "src": "src/INT/Inters.c",
@@ -17212,6 +17765,34 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0050CA40": {
+  "name": "fn_szGetEngineDLLPath",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050CA50": {
+  "name": "fn_vSetGameDataPath",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050CA80": {
+  "name": "fn_szGetGameDataPath",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050CA90": {
+  "name": "fn_vSetSaveGameDataPath",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0050CAB0": {
   "name": "FUN_0050cab0",
   "src": "src/FIL/Specif/PC_File.c",
@@ -17230,6 +17811,48 @@
   "name": "FUN_0050CB80",
   "src": "src/FIL/Specif/PC_File.c",
   "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050CB90": {
+  "name": "fn_vSetWorldDataPath",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050CBB0": {
+  "name": "fn_vSetLevelsDataPath",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050CBD0": {
+  "name": "fn_szGetLevelsDataPath",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050CBE0": {
+  "name": "fn_vSetVignettesDataPath",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050CC00": {
+  "name": "fn_szGetVignettesDataPath",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050CC10": {
+  "name": "fn_vSetOptionsDataPath",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 22,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -17538,6 +18161,13 @@
   "name": "GEO_hAllocTMPGeometricObject",
   "src": "src/GEO/GeoObj.c",
   "len": 156,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0050F7E0": {
+  "name": "FUN_0050F7E0",
+  "src": "src/GLI/Specif/PC_DrawObj.c",
+  "len": 135,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -18983,6 +19613,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00524360": {
+  "name": "FUN_00524360",
+  "src": "src/Mat/matspscl.c",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00524380": {
   "name": "MAT_fn_vSetIdentity",
   "src": "src/Mat/matspscl.c",
@@ -19760,6 +20397,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00539830": {
+  "name": "MNC_fn_pcUnLoadArea",
+  "src": "src/MNC/load/loadarea.c",
+  "len": 101,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0053A8F0": {
   "name": "MOR_fn_vCleanMorph",
   "src": "src/MOR/u_morph.c",
@@ -19865,6 +20509,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0053BAD0": {
+  "name": "RND_fn_vFirstInitRandom",
+  "src": "src/RND/RND_Main.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0053BAF0": {
   "name": "RND_fn_hReserveANewHandleIndex",
   "src": "src/RND/RND_Main.c",
@@ -19960,6 +20611,20 @@
   "name": "SAI_fn_bInitAllWhen",
   "src": "src/SAI/SAI_Pub.c",
   "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053BDF0": {
+  "name": "SAI_fn_vFirstInit",
+  "src": "src/SAI/SAI_Priv.c",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053BE10": {
+  "name": "FUN_0053BE10",
+  "src": "src/SAI/SAI_Priv.c",
+  "len": 20,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -20163,6 +20828,13 @@
   "name": "SECT_fn_p_stGetMaxPointInBorder",
   "src": "src/SCT/Sector.c",
   "len": 8,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0053CB70": {
+  "name": "FUN_0053CB70",
+  "src": "src/SCT/Sector.c",
+  "len": 20,
   "verdict": "EXACT",
   "diffs": 0
  },

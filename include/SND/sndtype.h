@@ -165,8 +165,6 @@ typedef SND_tdxHandleToSoundInfo (*td_pfn_lRetSoundSwitch)(long obj,long type_sw
 typedef SndBool (*td_pfn_bRetSoundLink)(long obj,long micro);
 typedef void (*td_pfn_vCopyString)(long obj,char* str,long size_str);
 typedef SndBool (*td_pfn_bRetRollOffFactor)(long obj,RollOffParam* rolloff);
-
-typedef void (*SND_PC_td_pfn_vRetSoundAxis)(long obj,SndVector* axis);
 typedef SndBool (*td_pfn_bRetSoundVector)(long obj,SndVector* p_stVector);
 
 struct _tdstAllRetObjectSound{
@@ -175,7 +173,12 @@ struct _tdstAllRetObjectSound{
 	td_pfn_vRetSoundExtraCoef	ExtraCoef;
 	td_pfn_lRetSoundSwitch		Switch;
     td_pfn_bRetSoundLink        MicroLink;
-	SND_PC_td_pfn_vRetSoundAxis		pc_AxisX,pc_AxisY,pc_AxisZ;
+
+	int (*pfnPosition)(int, int, struct _stVector *);
+	int (*pfnVelocity)(int, int, struct _stVector *);
+	int (*pfnMicroLink)(int, int, int);
+	int (*pfnRollOff)(int, int, struct _RollOffParam *);
+	int (*pfnInfo)(int, int, char *, int);
 };
 
 struct _tdstAllRetMicroSound{

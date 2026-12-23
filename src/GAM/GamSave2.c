@@ -676,3 +676,21 @@ int SAV2_LastError(void)
 {
     return !SAV2_ExitCode;
 }
+
+extern unsigned char DAT_005AFF38;
+
+void FUN_00441B80(void)
+{
+    if (DAT_005AFF38 == 0xFF)
+        DAT_005AFF38 = Erm_fn_ucInitErrMsg();
+}
+
+extern short DAT_00879BE8, DAT_00879BEA, DAT_00879BEC, DAT_00879BEE, DAT_005ADB48, DAT_005ADB28;
+
+void FUN_00441BA0(void)
+{
+    DAT_00879BE8 = 1;
+    DAT_00879BEA = DAT_005ADB48;
+    DAT_00879BEC = 2;
+    DAT_00879BEE = DAT_005ADB28;
+}

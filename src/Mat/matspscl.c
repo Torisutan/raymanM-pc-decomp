@@ -3,6 +3,14 @@
 #include "Mat/MatPriv.h"
 #undef OPTIMIZED_FOR_PC_FLOATS_WITH_ASM
 
+extern unsigned char Erm_fn_ucInitErrMsg(void);
+
+void FUN_00524360(void)
+{
+    if (g_ucMATModuleId == 0xFF)
+        g_ucMATModuleId = Erm_fn_ucInitErrMsg();
+}
+
 void MAT_fn_vSetIdentity(MAT_tdstTransformation* _hTransform)
 {
     _hTransform->eType = MAT_eTransform_Identity;
