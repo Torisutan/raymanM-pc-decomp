@@ -63,3 +63,31 @@ long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
         return IPT_C_FALSE;
     return IPT_C_TRUE;
 }
+
+extern unsigned int INO_fn_ulJoyPreviousButtons(struct stDevice* _hDev);
+
+unsigned char IPT_fn_bAButtonPadJustPressed(void)
+{
+    int j;
+    int i;
+    struct stDevice* hPad;
+
+    if (IPT_g_hInputStructure.ucOnePadActivate == 2)
+    {
+        for (i = 2; i < IPT_E_NumberOfDeviceEvent; i++)
+        {
+            j = 12;
+            hPad = IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle;
+            do
+            {
+                if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & *(unsigned int*)((char*)hPad->m_p_stState + 4)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
+                    !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad, 1)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
+                {
+                    return 1;
+                }
+                j++;
+            } while (j <= 43);
+        }
+    }
+    return 0;
+}

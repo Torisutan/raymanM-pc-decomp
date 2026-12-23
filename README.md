@@ -7,24 +7,24 @@ LINK 6.00.8447, `-O2 -Gy`).
 
 ## Status
 
-**`RaymanM.exe`**: 7727 game functions (1,381,381 bytes; C++ unwind funclets, import thunks and the statically linked D3DX8 library excluded). **1787 are byte-exact** (15.02% of the code) and 1 more are written but not yet exact.
+**`RaymanM.exe`**: 7727 game functions (1,380,117 bytes; C++ unwind funclets, import thunks and the statically linked D3DX8 library excluded). **1851 are byte-exact** (16.35% of the code) and 1 more are written but not yet exact.
 
 | Module | Written | Byte-exact | Exact bytes |
 |---|---:|---:|---:|
-| AI | 622 | 622 | 87,993 |
-| GAM | 548 | 547 | 43,247 |
+| AI | 629 | 629 | 89,289 |
+| GAM | 557 | 556 | 44,989 |
 | GLI | 103 | 103 | 4,974 |
+| AGO | 98 | 98 | 24,280 |
 | MEC | 60 | 60 | 11,220 |
-| AGO | 55 | 55 | 9,532 |
-| IPT | 52 | 52 | 2,703 |
+| IPT | 54 | 54 | 2,844 |
 | COL | 49 | 49 | 12,009 |
 | GEO | 41 | 41 | 6,177 |
 | SCT | 30 | 30 | 2,203 |
 | HIE | 29 | 29 | 1,984 |
 | HMU | 24 | 24 | 1,624 |
 | INT | 23 | 23 | 9,269 |
+| FIL | 20 | 20 | 3,464 |
 | INO | 18 | 18 | 1,884 |
-| FIL | 17 | 17 | 3,200 |
 | GMT | 16 | 16 | 322 |
 | MMG | 15 | 15 | 1,367 |
 | SAI | 15 | 15 | 738 |

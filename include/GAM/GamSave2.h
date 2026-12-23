@@ -48,7 +48,9 @@ typedef struct SAV2_MenuOptionHeader_
 
 typedef struct SAV2_tdstHeader_
 {
-	unsigned long aulData[5];
+	char szSaveName[12];
+	unsigned long ulDate;
+	unsigned long ulTime;
 } SAV2_tdstHeader;
 
 typedef struct LST2_tdstAnchorToSAV2_tdxHandleToElementDyn

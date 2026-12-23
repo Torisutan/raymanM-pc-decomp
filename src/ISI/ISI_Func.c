@@ -52,10 +52,10 @@ void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount)
 
     while (pf < pfEnd)
     {
-        *pf++ = (float)*ps++ * 0.00390625f;
-        *pf++ = (float)*ps++ * 0.00390625f;
-        *pf++ = (float)*ps++ * 0.00390625f;
-        *pf++ = (float)*ps++ * 0.00390625f;
+        *pf++ = (float)*ps++ * (1.0f / 255.0f);
+        *pf++ = (float)*ps++ * (1.0f / 255.0f);
+        *pf++ = (float)*ps++ * (1.0f / 255.0f);
+        *pf++ = (float)*ps++ * (1.0f / 255.0f);
     }
 }
 

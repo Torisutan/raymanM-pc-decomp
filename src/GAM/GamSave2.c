@@ -1,30 +1,32 @@
 #include "CPA_std.h"
+#include <stdio.h>
+#include <string.h>
 #include "AI/GSParam.h"
 #include "FIL/FIL_Pub.h"
 #include "GAM/GamSave2.h"
 #include "MMG/CpaMmg.h"
 #include "AI/AITools.h"
-#include <stdio.h>
-#include <string.h>
+#include <windows.h>
+#include "FIL/Specif/PC_Directory.h"
+#include "GAM/GamOpt.h"
 
-extern struct SAV2_tdstElement_* SAV2_fn_p_stFindElementByNameExpanded(char* p_szElementName);
-extern void SAV2_fn_vFreeAnElement(struct SAV2_tdstElement_* p_stElement);
+extern void SAV2_fn_vFreeAnElement(SAV2_tdstElement* p_stElement);
 extern void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
 extern void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
-extern int SAV2_g_hExistSaveOnDisk;
+extern FIL_tdxHandleToFileNameList SAV2_g_hExistSaveOnDisk;
 extern unsigned char SAV2_ExitCode;
-
-extern SAV2_tdeDataType SAV2_fn_eGetType(SAV2_tdstElement* p_stElement);
 extern SAV2_tdeDataType SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType _eIAType);
 extern void FUN_004406e0(void *p_vData);
-
 extern unsigned char g_ucSAV2ModuleId;
 extern unsigned char SAV2_g_ulSizeByType[7];
 extern SAV2_tdstList SAV2_g_stList;
-extern enum SAV2_tdeDataType_ SAV2_fn_eGetType(SAV2_tdstElement* p_stElement);
-extern enum SAV2_tdeDataType_ SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType _eIAType);
 extern void* SAV2_fn_p_vMalloc(unsigned int ulSize);
-extern char* Strchr(char* p_cString, int cChar);
+extern void FUN_004408b0(SAV2_tdstElement *p_stElement, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
+extern unsigned char FUN_004408d0(SAV2_tdstElement *p_stElement);
+extern unsigned char FUN_00440950(SAV2_tdeDataType eType, tdeVariableType _eIAType);
+extern SAV2_tdstElement *FUN_00440970(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
+extern void SAV2_fn_vDeletePipelineElement(char *p_szElementName);
+extern SAV2_tdstElement* SAV2_fn_p_stFindElementByName(char* p_szElementName);
 
 void* SAV2_fn_p_vMalloc(unsigned int ulSize)
 {
@@ -45,12 +47,6 @@ void FUN_004406e0(void *p_vData)
         fn_vGenFree(p_vData, 0);
     }
 }
-
-extern void FUN_004408b0(SAV2_tdstElement *p_stElement, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
-extern unsigned char FUN_004408d0(SAV2_tdstElement *p_stElement);
-extern unsigned char FUN_00440950(SAV2_tdeDataType eType, tdeVariableType _eIAType);
-extern SAV2_tdstElement *FUN_00440970(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
-extern void SAV2_fn_vDeletePipelineElement(char *p_szElementName);
 
 void SAV2_fn_vFindGoodTypeAndOptionsFromString(char* p_szElementOptions, SAV2_tdeDataType* p_ucType, unsigned char* p_bStatic, unsigned char* p_bSave)
 {
@@ -117,12 +113,6 @@ SAV2_tdstElement* SAV2_fn_p_stFindElementByName(char* p_szElementName)
     return NULL;
 }
 
-extern void FUN_004408b0(SAV2_tdstElement *p_stElement, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
-extern unsigned char FUN_004408d0(SAV2_tdstElement *p_stElement);
-extern unsigned char FUN_00440950(SAV2_tdeDataType eType, tdeVariableType _eIAType);
-extern SAV2_tdstElement *FUN_00440970(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
-extern void SAV2_fn_vDeletePipelineElement(char *p_szElementName);
-
 SAV2_tdeDataType SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType _eIAType)
 {
     SAV2_tdeDataType eDataType = 0;
@@ -154,14 +144,14 @@ unsigned char FUN_00440950(SAV2_tdeDataType eType, tdeVariableType _eIAType)
 
 unsigned char SAV2_fn_bIsExist(char* p_szElementName)
 {
-    return (SAV2_fn_p_stFindElementByNameExpanded(p_szElementName) != NULL) ? 1 : 0;
+    return (SAV2_fn_p_stFindElementByName(p_szElementName) != NULL) ? 1 : 0;
 }
 
 void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave)
 {
     SAV2_tdstElement* p_stElement;
 
-    p_stElement = SAV2_fn_p_stFindElementByNameExpanded(p_szElementName);
+    p_stElement = SAV2_fn_p_stFindElementByName(p_szElementName);
     if (p_stElement != NULL)
         SAV2_fn_vFreeAnElement(p_stElement);
 
@@ -200,7 +190,7 @@ void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNu
 void SAV2_fn_vDeleteAField(char* p_szElementName)
 {
     struct SAV2_tdstElement_* p_stElement;
-    p_stElement = SAV2_fn_p_stFindElementByNameExpanded(p_szElementName);
+    p_stElement = SAV2_fn_p_stFindElementByName(p_szElementName);
     if (p_stElement != NULL)
         SAV2_fn_vFreeAnElement(p_stElement);
 }
@@ -223,7 +213,7 @@ void SAV2_fn_vDeleteAllPipeline(void)
 void SAV2_fn_vDeletePipelineElement(char* p_szElementName)
 {
     SAV2_tdstElement* p_stElement;
-    p_stElement = SAV2_fn_p_stFindElementByNameExpanded(p_szElementName);
+    p_stElement = SAV2_fn_p_stFindElementByName(p_szElementName);
     if ((p_stElement != NULL) && ((p_stElement->ucDataInformation & 0x10) == 0))
         SAV2_fn_vFreeAnElement(p_stElement);
 }
@@ -263,7 +253,7 @@ void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumb
     tdstGetSetParam* p_stParamAI = (tdstGetSetParam*)p_stParam;
     SAV2_tdstElement* p_stElement;
 
-    p_stElement = SAV2_fn_p_stFindElementByNameExpanded(p_szElementName);
+    p_stElement = SAV2_fn_p_stFindElementByName(p_szElementName);
     if (p_stElement == NULL)
         return;
 
@@ -372,6 +362,274 @@ void SAV2_fn_vSetValueInPipeline(char* p_szElementName, void* p_stParam)
     SAV2_fn_vSetASingleValue(p_szElementName, p_stParam);
 }
 
+extern char* FUN_0050cab0(void);
+extern void FUN_00440ca0(void);
+extern void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave);
+extern unsigned char SAV2_fn_ucGetNumberOfExistingSave(void);
+
+unsigned char SAV2_fn_bSaveAllOnDisk(char* p_szSaveName)
+{
+    char szPath[260];
+    SYSTEMTIME stTime;
+    SAV2_tdstElement* p_stElement;
+    unsigned char ucTempU8;
+    unsigned char ucElementNumber;
+    FILE* hFile;
+
+    sprintf(szPath, "%s\\%s.sav", FUN_0050cab0(), p_szSaveName);
+    GetLocalTime(&stTime);
+    if (strlen(p_szSaveName) < 10)
+    {
+        FIL_fn_bValidatePath(".", szPath);
+        hFile = fopen(szPath, "wb");
+        if (hFile != NULL)
+        {
+            strcpy(SAV2_g_stList.stListHeader.szSaveName, p_szSaveName);
+            SAV2_g_stList.stListHeader.ulDate = (stTime.wYear * 12 + stTime.wMonth) * 31 + stTime.wDay;
+            SAV2_g_stList.stListHeader.ulTime = ((stTime.wHour * 60 + stTime.wMinute) * 60 + stTime.wSecond) * 1000 + stTime.wMilliseconds;
+            fwrite(&SAV2_g_stList.stListHeader, sizeof(SAV2_tdstHeader), 1, hFile);
+            fwrite(&g_stGameOptions, sizeof(tdstGameOptions), 1, hFile);
+
+            for (p_stElement = SAV2_g_stList.SAV2_ListAnchor.hFirstElementDyn; p_stElement != NULL; p_stElement = p_stElement->hNextBrotherDyn)
+            {
+                if (p_stElement->ucDataInformation & 0x20)
+                {
+                    ucElementNumber = (unsigned char)(strlen((char*)p_stElement->p_szElementName) + 1);
+                    fwrite(&ucElementNumber, 1, 1, hFile);
+                    fwrite((char*)p_stElement->p_szElementName, ucElementNumber, 1, hFile);
+                    fwrite(&p_stElement->ucDataInformation, 1, 1, hFile);
+                    fwrite(&p_stElement->ucNumberOfData, 1, 1, hFile);
+            if (p_stElement->ucNumberOfData == 1)
+            {
+                switch (p_stElement->ucDataInformation & 0x0F)
+                {
+                case SAV2_eU8:
+                    fwrite(&p_stElement->uData.u8Data, 1, 1, hFile);
+                    break;
+                case SAV2_eU16:
+                    fwrite(&p_stElement->uData.u16Data, 2, 1, hFile);
+                    break;
+                case SAV2_eU32:
+                    fwrite(&p_stElement->uData.u32Data, 4, 1, hFile);
+                    break;
+                case SAV2_eFloat:
+                    fwrite(&p_stElement->uData.fFloat, 4, 1, hFile);
+                    break;
+                case SAV2_eVector:
+                    fwrite(p_stElement->uData.p_stVector, sizeof(MTH3D_tdstVector), 1, hFile);
+                    break;
+                case SAV2_eString:
+                    ucElementNumber = (unsigned char)(strlen((char*)p_stElement->uData.p_szString) + 1);
+                    fwrite(&ucElementNumber, 1, 1, hFile);
+                    fwrite((char*)p_stElement->uData.p_szString, ucElementNumber, 1, hFile);
+                    break;
+                }
+            }
+            else
+            {
+                switch (p_stElement->ucDataInformation & 0x0F)
+                {
+                case SAV2_eU8:
+                    fwrite((void*)p_stElement->uData.p_vArray, 1, p_stElement->ucNumberOfData, hFile);
+                    break;
+                case SAV2_eU16:
+                    fwrite((void*)p_stElement->uData.p_vArray, 2, p_stElement->ucNumberOfData, hFile);
+                    break;
+                case SAV2_eU32:
+                    fwrite((void*)p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
+                    break;
+                case SAV2_eFloat:
+                    fwrite((void*)p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
+                    break;
+                case SAV2_eVector:
+                    for (ucTempU8 = 0; ucTempU8 < p_stElement->ucNumberOfData; ucTempU8++)
+                    {
+                        fwrite(((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ucTempU8], sizeof(MTH3D_tdstVector), p_stElement->ucNumberOfData, hFile);
+                    }
+                    break;
+                case SAV2_eString:
+                    for (ucTempU8 = 0; ucTempU8 < p_stElement->ucNumberOfData; ucTempU8++)
+                    {
+                        ucElementNumber = (unsigned char)(strlen(((char**)p_stElement->uData.p_vArray)[ucTempU8]) + 1);
+                        fwrite(&ucElementNumber, 1, 1, hFile);
+                        fwrite(((char**)p_stElement->uData.p_vArray)[ucTempU8], ucElementNumber, 1, hFile);
+                    }
+                    break;
+                }
+            }
+                }
+            }
+
+            ucElementNumber = 0;
+            fwrite(&ucElementNumber, 1, 1, hFile);
+            fclose(hFile);
+            SAV2_ExitCode = 1;
+            return 1;
+        }
+    }
+
+    SAV2_ExitCode = 0;
+    return 0;
+}
+
+unsigned char FUN_00441660(char* p_szSaveName, SAV2_tdstHeader* p_stHeader)
+{
+    char szPath[260];
+    FILE* hFile;
+
+    sprintf(szPath, "%s\\%s.sav", FUN_0050cab0(), p_szSaveName);
+    hFile = fopen(szPath, "rb");
+    if (hFile != NULL)
+    {
+        fread(p_stHeader, sizeof(SAV2_tdstHeader), 1, hFile);
+        fclose(hFile);
+        return 1;
+    }
+
+    return 0;
+}
+
+unsigned char SAV2_fn_bReadAllFromDisk(char* p_szSaveName)
+{
+    char szPath[260];
+    char szElementName[256];
+    unsigned char ucElementNumber;
+    unsigned char ucDataInformation;
+    unsigned char ucTempU8;
+    SAV2_tdstElement* p_stElement;
+    FILE* hFile;
+
+    ucElementNumber = 0;
+    ucDataInformation = 0;
+    ucTempU8 = 0;
+    sprintf(szPath, "%s\\%s.sav", FUN_0050cab0(), p_szSaveName);
+    hFile = fopen(szPath, "rb");
+    if (hFile != NULL)
+    {
+        FUN_00440ca0();
+        fread(&SAV2_g_stList.stListHeader, sizeof(SAV2_tdstHeader), 1, hFile);
+        fread(&g_stGameOptions, sizeof(tdstGameOptions), 1, hFile);
+        fread(&ucElementNumber, 1, 1, hFile);
+        while (ucElementNumber != 0)
+        {
+            fread(szElementName, ucElementNumber, 1, hFile);
+            fread(&ucDataInformation, 1, 1, hFile);
+            fread(&ucTempU8, 1, 1, hFile);
+            SAV2_fn_vDeclareAField(szElementName, ucDataInformation & 0x0F, ucTempU8, 1, 1);
+            p_stElement = SAV2_fn_p_stFindElementByName(szElementName);
+            if (p_stElement->ucNumberOfData == 1)
+            {
+                switch (p_stElement->ucDataInformation & 0x0F)
+                {
+                case SAV2_eU8:
+                    fread(&p_stElement->uData.u8Data, 1, 1, hFile);
+                    break;
+                case SAV2_eU16:
+                    fread(&p_stElement->uData.u16Data, 2, 1, hFile);
+                    break;
+                case SAV2_eU32:
+                    fread(&p_stElement->uData.u32Data, 4, 1, hFile);
+                    break;
+                case SAV2_eFloat:
+                    fread(&p_stElement->uData.fFloat, 4, 1, hFile);
+                    break;
+                case SAV2_eVector:
+                    p_stElement->uData.p_stVector = (MTH3D_tdstVector*)SAV2_fn_p_vMalloc(sizeof(MTH3D_tdstVector));
+                    fread(p_stElement->uData.p_stVector, sizeof(MTH3D_tdstVector), 1, hFile);
+                    break;
+                case SAV2_eString:
+                    fread(&ucElementNumber, 1, 1, hFile);
+                    p_stElement->uData.p_szString = (long)SAV2_fn_p_vMalloc(ucElementNumber);
+                    fread((char*)p_stElement->uData.p_szString, ucElementNumber, 1, hFile);
+                    break;
+                }
+            }
+            else
+            {
+                switch (p_stElement->ucDataInformation & 0x0F)
+                {
+                case SAV2_eU8:
+                    fread((void*)p_stElement->uData.p_vArray, 1, p_stElement->ucNumberOfData, hFile);
+                    break;
+                case SAV2_eU16:
+                    fread((void*)p_stElement->uData.p_vArray, 2, p_stElement->ucNumberOfData, hFile);
+                    break;
+                case SAV2_eU32:
+                    fread((void*)p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
+                    break;
+                case SAV2_eFloat:
+                    fread((void*)p_stElement->uData.p_vArray, 4, p_stElement->ucNumberOfData, hFile);
+                    break;
+                case SAV2_eVector:
+                    for (ucTempU8 = 0; ucTempU8 < p_stElement->ucNumberOfData; ucTempU8++)
+                    {
+                        ((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ucTempU8] = (MTH3D_tdstVector*)SAV2_fn_p_vMalloc(sizeof(MTH3D_tdstVector));
+                        fread(((MTH3D_tdstVector**)p_stElement->uData.p_vArray)[ucTempU8], sizeof(MTH3D_tdstVector), p_stElement->ucNumberOfData, hFile);
+                    }
+                    break;
+                case SAV2_eString:
+                    for (ucTempU8 = 0; ucTempU8 < p_stElement->ucNumberOfData; ucTempU8++)
+                    {
+                        fread(&ucElementNumber, 1, 1, hFile);
+                        ((char**)p_stElement->uData.p_vArray)[ucTempU8] = (char*)SAV2_fn_p_vMalloc(ucElementNumber);
+                        fread(((char**)p_stElement->uData.p_vArray)[ucTempU8], ucElementNumber, 1, hFile);
+                    }
+                    break;
+                }
+            }
+
+            fread(&ucElementNumber, 1, 1, hFile);
+        }
+        fclose(hFile);
+        SAV2_ExitCode = 1;
+        return 1;
+    }
+
+    SAV2_ExitCode = 0;
+    return 0;
+}
+
+unsigned char SAV2_fn_bRemoveSaveFromDisk(char* p_szSaveName)
+{
+    char szPath[260];
+
+    sprintf(szPath, "%s\\%s.sav", FUN_0050cab0(), p_szSaveName);
+    if (_unlink(szPath) == 0)
+    {
+        SAV2_ExitCode = 1;
+        return 1;
+    }
+
+    SAV2_ExitCode = 0;
+    return 0;
+}
+
+void FUN_00441a90(void)
+{
+    if (SAV2_g_hExistSaveOnDisk != NULL)
+        FIL_fn_vDestroySearchedFile(SAV2_g_hExistSaveOnDisk);
+    SAV2_g_hExistSaveOnDisk = NULL;
+}
+
+unsigned char SAV2_fn_bActualizeExistingSave(void)
+{
+    char szPath[260];
+    FIL_tdxHandleToFileNameListElement hElement;
+    long i;
+
+    if (SAV2_g_hExistSaveOnDisk != NULL)
+        FIL_fn_vDestroySearchedFile(SAV2_g_hExistSaveOnDisk);
+
+    sprintf(szPath, "%s\\*.sav", FUN_0050cab0());
+    SAV2_g_hExistSaveOnDisk = FIL_fn_hSearchFile(szPath, FILE_ATTRIBUTE_ARCHIVE);
+    LST2_M_DynamicForEachElementOf(&SAV2_g_hExistSaveOnDisk->hFileNameListAnchor, hElement, i)
+    {
+        *strrchr(hElement->szFileName, '.') = 0;
+    }
+
+    return 1;
+}
+
 unsigned char SAV2_fn_ucGetNumberOfExistingSave(void)
 {
     if (SAV2_g_hExistSaveOnDisk)
@@ -379,6 +637,25 @@ unsigned char SAV2_fn_ucGetNumberOfExistingSave(void)
         return FIL_fn_ulGetNumberOfFiles((FIL_tdstFileNameList*)SAV2_g_hExistSaveOnDisk);
     }
     return 0;
+}
+
+extern char* FUN_0050cab0(void);
+extern void FUN_00440ca0(void);
+extern void SAV2_fn_vDeclareAField(char* p_szElementName, int ucType, unsigned int ulNumberOfElement, unsigned char bStatic, unsigned char bSave);
+extern unsigned char SAV2_fn_ucGetNumberOfExistingSave(void);
+
+char* SAV2_fn_p_szGetSaveNameOfSaveNumber(unsigned char ucNumber)
+{
+    FIL_tdxHandleToFileNameListElement hElement;
+    unsigned long i;
+
+    if (ucNumber < SAV2_fn_ucGetNumberOfExistingSave())
+    {
+        LST2_M_DynamicGetElementNumber(&SAV2_g_hExistSaveOnDisk->hFileNameListAnchor, hElement, ucNumber, i);
+        return hElement->szFileName;
+    }
+
+    return NULL;
 }
 
 int SAV2_LastError(void)

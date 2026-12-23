@@ -41,6 +41,8 @@ unsigned char g_stInternalGeneral;
 unsigned char g_ucFILModuleId = 0xFF;
 
 #include "FIL/Specif/PC_Directory.h"
+#include "FIL/Specif/PC_Directory.h"
+#include <windows.h>
 
 #define FIL_g_szSearchPathPrefix ("")
 
@@ -78,6 +80,29 @@ typedef struct
 char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
 #include "FIL/Specif/PC_Ini.h"
 
+FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned long ulAttrib)
+{
+    FIL_tdxHandleToFileNameList hFileNameList;
+
+    hFileNameList = (FIL_tdxHandleToFileNameList)HMU_fn_p_vMalloc(sizeof(struct FIL_tdstFileNameList_), 1);
+    LST2_M_DynamicInitAnchor(&hFileNameList->hFileNameListAnchor);
+
+    FIL_PC_fn_vSearchOneDirectory(hFileNameList, _szFileName, ulAttrib);
+    return hFileNameList;
+}
+
+void FIL_fn_vDestroySearchedFile(FIL_tdxHandleToFileNameList _hFileNameList)
+{
+    FIL_tdxHandleToFileNameListElement hElement, hNextElement;
+    long i;
+
+    LST2_M_DynamicForEachMovingElementOf(&_hFileNameList->hFileNameListAnchor, hElement, hNextElement, i)
+    {
+        FIL_fn_vDestroyOnElementInFileNameList(hElement);
+    }
+    HMU_fn_vFree(&_hFileNameList, 1);
+}
+
 void __cdecl FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListElement hFileNameListElement)
 {
     LST2_M_DynamicIsolate(hFileNameListElement);
@@ -90,6 +115,20 @@ void __cdecl FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListE
 void __cdecl fn_vSetEngineDLLPath(char *szDirectory)
 {
     strcpy(FIL_PATH_BUFFER(1), szDirectory);
+}
+
+char *FUN_0050cab0(void)
+{
+    static char szDefaultSaveDir[260];
+    static char szSaveDir[260];
+    char szIniFile[260];
+
+    if (szDefaultSaveDir[0] == 0)
+        strcpy(szDefaultSaveDir, "SaveGame");
+    GetWindowsDirectory(szIniFile, sizeof(szIniFile));
+    strcat(szIniFile, "/UbiSoft/Ubi.ini");
+    GetPrivateProfileString("RaymanM", "SaveDir", szDefaultSaveDir, szSaveDir, sizeof(szSaveDir), szIniFile);
+    return szSaveDir;
 }
 
 /* 0x0050CC30 */

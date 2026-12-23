@@ -21,7 +21,7 @@
 #define C_ulDNM_NO_CRASH_CUSTOM_BIT			(0x40)
 #define C_ulDNM_CAN_PUSH_RAYMAN_CUSTOM_BIT	(0x4000000)
 #define C_ulDNM_RAYMAN_CUSTOM_BIT			(0x80000000)
-#define C_ulDNM_RAYMAN_ZDM_RADIUS			MTH_M_xDoubleToReal(0.9)
+#define C_ulDNM_RAYMAN_ZDM_RADIUS			MTH_M_xDoubleToReal(0.7)
 
 #define C_xDNM_CLIMB_COS_ANGLE_LIMIT		MTH_M_xDoubleToReal(0.92718)
 
@@ -49,6 +49,6 @@
 #define C_xDNM_VERTICAL_FALL_LIMIT MTH_M_xDoubleToReal(0.07)
 #define C_xDNM_TILT_SENSIBILITY MTH_M_xDoubleToReal(1)
 #define C_xDNM_CLIMB_BACKFACE_LIMIT MTH_M_xDoubleToReal(0.95)
-#define C_xDNM_ON_GROUND_STEP MTH_M_xDoubleToReal(0.45)
+#define C_xDNM_ON_GROUND_STEP MTH_M_xDoubleToReal(0.3)
 
 #endif

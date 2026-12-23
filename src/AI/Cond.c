@@ -207,6 +207,53 @@ tdstNodeInterpret *__cdecl fn_p_stBooleanCondition(
 	return(p_stTree);
 }
 
+tdstNodeInterpret* fn_p_stZDDCondition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
+{
+    tdstGetSetParam stParam;
+    HIE_tdstSuperObject* hCharacter1;
+    HIE_tdstSuperObject* hCharacter2;
+    tdeCondId eCondId;
+    unsigned char ucChannelNumber;
+    unsigned char ucModuleOrCharacter;
+
+    eCondId = p_stTree[-1].uId.eCondId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hCharacter1 = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    switch (eCondId) {
+    case eCond_CollidePersoZDDNoWithPerso:
+    case eCond_CollideModuleZDDNoWithPerso:
+        ucModuleOrCharacter = (eCondId == eCond_CollidePersoZDDNoWithPerso) ? 0 : 1;
+        ucChannelNumber = stParam.uParam.ucValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
+        if (hCharacter1 != NULL)
+            *p_lValue = fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(hCharacter1, ucModuleOrCharacter, ucChannelNumber, hCharacter2);
+        else
+            *p_lValue = 0;
+        return p_stTree;
+    case eCond_CollidePersoAllZDDWithPerso:
+        hCharacter2 = fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame);
+        if (hCharacter1 != NULL && hCharacter2 != NULL)
+            *p_lValue = fn_bIsCharacterTWODetectedByCharacterOne(hCharacter1, hCharacter2);
+        else
+            *p_lValue = 0;
+        return p_stTree;
+    case eCond_CollidePersoZDDWithAnyPerso:
+    case eCond_CollideModuleZDDWithAnyPerso:
+        ucModuleOrCharacter = (eCondId == eCond_CollidePersoZDDWithAnyPerso) ? 0 : 1;
+        ucChannelNumber = stParam.uParam.ucValue;
+        if (hCharacter1 != NULL)
+            *p_lValue = fn_ucAtLeastOnePersoInZdd(hCharacter1, ucModuleOrCharacter, ucChannelNumber);
+        else
+            *p_lValue = 0;
+        return p_stTree;
+    default:
+        *p_lValue = 0;
+        return p_stTree;
+    }
+}
+
 /* 0x00502FC0 */
 tdstNodeInterpret *__cdecl fn_p_stZDECondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)

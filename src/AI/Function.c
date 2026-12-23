@@ -2361,6 +2361,56 @@ tdstNodeInterpret *__cdecl fn_p_stListFunction(
     return(p_stTree);
 }
 
+tdstNodeInterpret* fn_p_stGameMaterialFunction(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    unsigned short xMask;
+    GMT_tdstCollideMaterial* hMaterialCollide;
+    struct tdstBrain_* hBrain;
+    HIE_tdstSuperObject* hNewSuperObjPerso;
+    DNM_tdstReport* p_stDynamReport;
+    GMT_tdstGameMaterial* hGameMaterial;
+    tdeFuncId eFuncId;
+
+    hGameMaterial = (GMT_tdstGameMaterial*)0xcdcdcdcd;
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    switch (eFuncId)
+    {
+    case eFunc_GetLastTraversedMaterialType:
+    case eFunc_GetLastTraversedMaterial:
+        hBrain = hNewSuperObjPerso->hLinkedObject.p_stCharacter->h_Brain; if (hBrain)
+        {
+            hGameMaterial = hBrain->hLastCollidedGoThroughMaterial;
+            if (GMT_fn_b_ulIsValid(hGameMaterial))
+            {
+                if (eFuncId == eFunc_GetLastTraversedMaterialType)
+                {
+                    hMaterialCollide = GMT_fn_hGetCollideMaterial(hGameMaterial);
+                    xMask = 0;
+                    if ((int)hMaterialCollide != -1)
+                        xMask = GMT_fn_hGetCollideMaterialIdentifier(hMaterialCollide);
+                    p_stValue->uParam.ulValue = xMask; p_stValue->eType = E_vt_Mask;
+                }
+            }
+            else
+            {
+                p_stValue->uParam.lValue = 0;
+            }
+            p_stValue->eType = E_vt_Mask;
+        }
+        return p_stTree;
+    case eFunc_GetCurrentCollidedGMT:
+        p_stDynamReport = fn_pstGetDNMReport(hNewSuperObjPerso); if (p_stDynamReport)
+            hGameMaterial = p_stDynamReport->m_stGround.hCollidedMaterial;
+        break;
+    default:
+        break;
+    }
+    p_stValue->uParam.lValue = (int)hGameMaterial;
+    p_stValue->eType = E_vt_GameMaterial;
+    return p_stTree;
+}
+
 /* 0x004E7020 */
 tdstNodeInterpret *__cdecl fn_p_stColorFunction(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)

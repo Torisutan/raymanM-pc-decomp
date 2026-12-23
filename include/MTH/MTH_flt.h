@@ -19,8 +19,8 @@
 
 #define MTH_C_InfinitPlus       (float)  3.402822E38
 #define MTH_C_InfinitMinus      (float) -3.402822E38
-#define MTH_C_EpsilonPlus       (float)  1.175495E-38
-#define MTH_C_EpsilonMinus      (float) -1.175495E-38
+#define MTH_C_EpsilonPlus       (float)  1.0E-4
+#define MTH_C_EpsilonMinus      (float) -1.0E-4
 
 #define MTH_C_Pi                (float)  3.141592653589793
 #define MTH_C_2Pi               (float)  6.283185307179586

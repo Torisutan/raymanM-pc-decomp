@@ -210,6 +210,18 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
     }
 }
 
+extern void GLI_fnv_CleanAlwaysSO(HIE_tdstSuperObject* h_SuperObject);
+extern void PLA_fn_vCleanMorphTargets(tdstEngineObject* p_stEngineObject);
+extern void MAT_fn_vCompose(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hA, MAT_tdstTransformation* _hB);
+extern HIE_tdstSuperObject *fn_hGetAlwaysGenerator(HIE_tdstSuperObject *_hAlways);
+
+unsigned char fn_ucIsAlwaysGeneratedByMe(HIE_tdstSuperObject * _hAlways, HIE_tdstSuperObject * _hGenerator)
+{
+    if (_hGenerator == NULL)
+        return 0;
+    return (unsigned char)(fn_hGetAlwaysGenerator(_hAlways) == _hGenerator);
+}
+
 void fn_vClearUnusedAlwaysInDemoMode(void)
 {
     HIE_tdstSuperObject** p_hSuperObject;

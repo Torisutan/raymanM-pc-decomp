@@ -92,6 +92,8 @@ void *MMG_PC_g_pvTamperExitC;
 #include "GAM/Family.h"
 #include "GAM/Actions/Brain.h"
 #include "FIL/Specif/PC_File.h"
+#include "GAM/GamSave2.h"
+#include "AI/Array.h"
 
 tdstNodeInterpret *__cdecl fn_p_stSetHitPoints( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
 tdstNodeInterpret *__cdecl fn_p_stAddHitPoints( HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, struct tdstEngineObject_ *p_stObject);
@@ -113,6 +115,11 @@ extern void TXT_vDoFadeOut(int StringNumber);
 extern void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff);
 extern unsigned short GAM_g_uwLoadingLevel;
 extern void fn_vSetUnusedTextures(int bUnused);
+
+extern unsigned char g_bInGameMenu;
+extern unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void);
+extern unsigned char GAM_MultiVP_fn_ucGetNumberOfColumns(void);
+extern void GAM_MultiVP_fn_vSetNumberOfPlayers(unsigned char _ucNumberOfPlayers, unsigned char _ucNumberOfColumns);
 
 #include <windows.h>
 #include <shellapi.h>
@@ -281,6 +288,62 @@ char	TEXT_gc_ViewportFixed = 1;
 #include "GLI/Memory.h"
 
 extern int iNumLoop;
+
+tdstNodeInterpret* fn_p_stMiscNoProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    void* hMecIdCard;
+    DNM_tdstDynamics* p_stDynamics;
+    struct tdstDynam_* h_Dynam;
+    tdstComport* p_stComport;
+    tdstIntelligence* p_stIntelligence;
+    tdeProcedureId eProcedureId;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    switch (eProcedureId)
+    {
+    case eProc_IgnoreTraceFlagForNextPicking:
+        g_ulOverRideRayTraceSpoMask = 0;
+        return p_stTree;
+    case eProc_BreakAI:
+    {
+        AI_tdstMind* p_stMind;
+
+        p_stMind = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+        if (p_stMind->bDoingIntel)
+            p_stIntelligence = p_stMind->p_stIntelligence;
+        else
+            p_stIntelligence = p_stMind->p_stReflex;
+        p_stComport = p_stIntelligence->p_stCurrentComport;
+        fn_vInitActionTable(p_stIntelligence);
+        if (p_stComport->p_stSchedule == NULL)
+            p_stIntelligence->p_stCurrentSchedule = NULL;
+        else
+            p_stIntelligence->p_stCurrentSchedule = p_stComport->p_stSchedule->p_stNodeInterpret;
+        iNumLoop = 0;
+        fn_vSetProcedureActionReturn(11);
+        return p_stTree;
+    }
+    case eProc_ResetDynamicsWithCard:
+        h_Dynam = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Dynam;
+        if (h_Dynam)
+        {
+            p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+            if (p_stDynamics)
+            {
+                hMecIdCard = (void*)fn_h_GetCurrentDNMIdCard(p_SuperObjPerso);
+                if (hMecIdCard)
+                    DNM_fn_vChangeIdCard(p_stDynamics, hMecIdCard);
+            }
+        }
+        return p_stTree;
+    case eProc_PlayerIsDead:
+        fn_vSnifThePlayerIsDead();
+        return p_stTree;
+    }
+
+    return p_stTree;
+}
 
 /* 0x004C6D90 */
 tdstNodeInterpret *__cdecl fn_p_stKillPersoAndClearVariableProcedure(
@@ -2276,6 +2339,37 @@ tdstNodeInterpret * __cdecl fn_p_stBreakKeyword(HIE_tdstSuperObject * p_SuperObj
         p_stTree = fn_p_stSkipLoop(AI_g_a_p_stLoopInit[iNumLoop - lValue - 1]);
         iNumLoop -= (lValue + 1);
     }
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stInGameMenuProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    tdeProcedureId eProcedureId;
+    static unsigned char s_ucPreviousNumberOfColumns;
+    static unsigned char s_ucPreviousNumberOfPlayers;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    switch (eProcedureId)
+    {
+    case eProc_RM640:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.uParam.lValue)
+        {
+            g_bInGameMenu = 1;
+            s_ucPreviousNumberOfPlayers = GAM_MultiVP_fn_ucGetNumberOfPlayers();
+            s_ucPreviousNumberOfColumns = GAM_MultiVP_fn_ucGetNumberOfColumns();
+            GAM_MultiVP_fn_vSetNumberOfPlayers(1, 1);
+        }
+        else
+        {
+            g_bInGameMenu = 0;
+            GAM_MultiVP_fn_vSetNumberOfPlayers(s_ucPreviousNumberOfPlayers, s_ucPreviousNumberOfColumns);
+        }
+        return p_stTree;
+    }
+
     return p_stTree;
 }
 

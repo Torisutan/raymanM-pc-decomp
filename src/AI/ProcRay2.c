@@ -24,6 +24,7 @@
 #include "AI/GSParam.h"
 #include "POS/PosPubSt.h"
 #include "MTH/MTH3D.h"
+#include "SPO/HieExt.h"
 
 extern void fn_v_TranslateSOL_FromWhere(struct tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector* _p_stCoordinatesAfter, tdeProcedureId _eProcId);
 
@@ -124,9 +125,28 @@ tdstNodeInterpret* fn_p_stPlayAutoDemo(HIE_tdstSuperObject* p_SuperObjPerso, tds
     if (!p_cMapName)
         return p_stTree;
     GAM_fn_vAskToChangeLevel(p_cMapName, 1);
-    sprintf(szDemoName, "Demos\\\\%s\\\\%s", p_cMapName, p_cDemoName);
+    sprintf(szDemoName, "Demos\\%s\\%s", p_cMapName, p_cDemoName);
     DEMO_fn_vAskToLoadDemo(szDemoName);
     DEMO_fn_vPrepareForRead(2);
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stSetSOLCoordinates_SPOParam(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdeProcedureId eProcId;
+    tdstGetSetParam stParam;
+    HIE_tdstSuperObject* hSpo;
+    tdstSuperObjectLinks* hSOL;
+    MTH3D_tdstVector* p_stCoordinatesAfter;
+    eProcId = (p_stTree - 1)->uId.eProcedureId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hSpo = (HIE_tdstSuperObject*)stParam.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stCoordinatesAfter = &stParam.uParam.stVectorValue;
+    hSOL = SOL_SearchSOLFromSPO(hSpo);
+    if (!hSOL)
+        return p_stTree;
+    fn_v_TranslateSOL_FromWhere(hSOL, p_stCoordinatesAfter, eProcId);
     return p_stTree;
 }
 

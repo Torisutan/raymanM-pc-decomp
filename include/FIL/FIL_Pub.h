@@ -113,6 +113,7 @@ unsigned long FIL_fn_ulGetFileSize(char *_szFileName);
 unsigned char FIL_fn_bDestroyFileOrDirectory(char *_szFileName);
 FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName,unsigned long ulAttrib);
 
+void FIL_fn_vDestroySearchedFile(FIL_tdxHandleToFileNameList _hFileNameList);
 void FIL_fn_vDestroyOnElementInFileNameList(FIL_tdxHandleToFileNameListElement hFileNameListElement);
 
 unsigned char FIL_fn_bIsFileExist(char *_szFileName);

@@ -273,6 +273,53 @@ tdstNodeInterpret* fn_p_stBatchSynchroPersoWithPerso(HIE_tdstSuperObject* p_Supe
     return p_stTree;
 }
 
+tdstNodeInterpret* fn_SPO_p_stChangeFlag(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stValue;
+    HIE_tdstSuperObject* hSPO;
+    HIE_tdstSuperObject* hSuperObject;
+    int lFlag;
+    int lSet;
+    unsigned int ulFlags;
+    unsigned int ulMask;
+    tdeProcedureId eProcedureId;
+    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    hSPO = (HIE_tdstSuperObject*)stValue.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lFlag = stValue.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    lSet = stValue.uParam.lValue;
+    switch (eProcedureId) {
+    case eProc_SPO_ChangeFlagRecursively:
+        hSuperObject = hSPO->hFirstElementDyn;
+        if (hSuperObject) {
+            ulMask = 1 << lFlag;
+            do {
+                ulFlags = hSuperObject->ulFlags;
+                if (lSet)
+                    ulFlags |= ulMask;
+                else
+                    ulFlags &= ~ulMask;
+                hSuperObject->ulFlags = ulFlags;
+                hSuperObject = hSuperObject->hNextBrotherDyn;
+            } while (hSuperObject);
+        }
+    case eProc_SPO_ChangeFlag:
+        ulFlags = hSPO->ulFlags;
+        ulMask = 1 << lFlag;
+        if (lSet)
+            ulFlags |= ulMask;
+        else
+            ulFlags &= ~ulMask;
+        hSPO->ulFlags = ulFlags;
+        break;
+    default:
+        break;
+    }
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stInitKeyBoardPadButton(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stParam;

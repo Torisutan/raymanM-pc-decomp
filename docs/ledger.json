@@ -790,6 +790,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004070F0": {
+  "name": "IPT_fn_bAButtonPadJustPressed",
+  "src": "src/IPT/IPT_Anal.c",
+  "len": 98,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00407940": {
   "name": "Mmg_fn_vWriteOverflowCheckKey",
   "src": "src/MMG/CpaMmg.c",
@@ -3639,6 +3646,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0043F1D0": {
+  "name": "fn_ucIsAlwaysGeneratedByMe",
+  "src": "src/GAM/Always.c",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0043F230": {
   "name": "fn_vClearUnusedAlwaysInDemoMode",
   "src": "src/GAM/Always.c",
@@ -4003,10 +4017,59 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00441280": {
+  "name": "SAV2_fn_bSaveAllOnDisk",
+  "src": "src/GAM/GamSave2.c",
+  "len": 984,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00441660": {
+  "name": "FUN_00441660",
+  "src": "src/GAM/GamSave2.c",
+  "len": 108,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004416D0": {
+  "name": "SAV2_fn_bReadAllFromDisk",
+  "src": "src/GAM/GamSave2.c",
+  "len": 856,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00441A30": {
+  "name": "SAV2_fn_bRemoveSaveFromDisk",
+  "src": "src/GAM/GamSave2.c",
+  "len": 81,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00441A90": {
+  "name": "FUN_00441a90",
+  "src": "src/GAM/GamSave2.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00441AB0": {
+  "name": "SAV2_fn_bActualizeExistingSave",
+  "src": "src/GAM/GamSave2.c",
+  "len": 111,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00441B20": {
   "name": "SAV2_fn_ucGetNumberOfExistingSave",
   "src": "src/GAM/GamSave2.c",
   "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00441B40": {
+  "name": "SAV2_fn_p_szGetSaveNameOfSaveNumber",
+  "src": "src/GAM/GamSave2.c",
+  "len": 40,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -4983,6 +5046,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00445A50": {
+  "name": "fn_p_GetA3dGENERAL",
+  "src": "src/GAM/PlayAnim/Interpol/a3x_int.c",
+  "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00446540": {
   "name": "fn_p_stGetLinearSpeedVector",
   "src": "src/GAM/PlayAnim/a3x_intn.c",
@@ -5466,6 +5536,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0044D1C0": {
+  "name": "FIL_fn_hSearchFile",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0044D250": {
+  "name": "FIL_fn_vDestroySearchedFile",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 49,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0044D290": {
   "name": "FIL_fn_vDestroyOnElementInFileNameList",
   "src": "src/FIL/Specif/PC_File.c",
@@ -5760,6 +5844,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C6CB0": {
+  "name": "fn_p_stMiscNoProcedure",
+  "src": "src/AI/Procedur.c",
+  "len": 212,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C6D90": {
   "name": "fn_p_stKillPersoAndClearVariableProcedure",
   "src": "src/AI/Procedur.c",
@@ -6044,6 +6135,13 @@
   "name": "fn_p_SetMechanicSpeedVector",
   "src": "src/AI/Procedur.c",
   "len": 561,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004CDCB0": {
+  "name": "fn_SPO_p_stChangeFlag",
+  "src": "src/AI/Procedu1.c",
+  "len": 177,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -6355,6 +6453,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004D4BC0": {
+  "name": "fn_p_stSetSOLCoordinates_SPOParam",
+  "src": "src/AI/ProcRay2.c",
+  "len": 84,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004D4C20": {
   "name": "fn_p_stSetSOLCoordinates_SOLParam",
   "src": "src/AI/ProcRay2.c",
@@ -6485,6 +6590,13 @@
   "name": "fn_p_stBreakKeyword",
   "src": "src/AI/Procedur.c",
   "len": 93,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004D6990": {
+  "name": "fn_p_stInGameMenuProcedure",
+  "src": "src/AI/Procedur.c",
+  "len": 127,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -7220,6 +7332,13 @@
   "name": "fn_p_stListFunction",
   "src": "src/AI/Function.c",
   "len": 170,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004E6D60": {
+  "name": "fn_p_stGameMaterialFunction",
+  "src": "src/AI/Function.c",
+  "len": 229,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -9015,6 +9134,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004F3860": {
+  "name": "fn_p_stSoundProcedureChangeVolume",
+  "src": "src/AI/AiProcSound.c",
+  "len": 156,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004F3900": {
   "name": "fn_p_stSoundProcedureSetVolume",
   "src": "src/AI/AiProcSound.c",
@@ -9453,6 +9579,13 @@
   "name": "fn_p_stBooleanCondition",
   "src": "src/AI/Cond.c",
   "len": 312,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00502E40": {
+  "name": "fn_p_stZDDCondition",
+  "src": "src/AI/Cond.c",
+  "len": 372,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10422,6 +10555,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0050CAB0": {
+  "name": "FUN_0050cab0",
+  "src": "src/FIL/Specif/PC_File.c",
+  "len": 170,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0050CC30": {
   "name": "fn_vComputeTempDataPath",
   "src": "src/FIL/Specif/PC_File.c",
@@ -10702,6 +10842,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x005101D0": {
+  "name": "AGO_vCreatePart",
+  "src": "src/AGO/AGO.c",
+  "len": 967,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x005105A0": {
   "name": "AGO_vDestroyAllParts",
   "src": "src/AGO/AGO.c",
@@ -10730,10 +10877,73 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00510710": {
+  "name": "AddGauge",
+  "src": "src/AGO/AGO.c",
+  "len": 110,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00510780": {
   "name": "AGO_vSetIcon",
   "src": "src/AGO/AGO.c",
   "len": 244,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00510880": {
+  "name": "AddIcone",
+  "src": "src/AGO/AGO.c",
+  "len": 197,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00510950": {
+  "name": "AddIconeWithUVs",
+  "src": "src/AGO/AGO.c",
+  "len": 199,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00510A20": {
+  "name": "FUN_00510a20",
+  "src": "src/AGO/AGO.c",
+  "len": 131,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00510AB0": {
+  "name": "AGO_vDisplayIcones",
+  "src": "src/AGO/AGO.c",
+  "len": 186,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00510B70": {
+  "name": "AGO_vDisplayGAUGES",
+  "src": "src/AGO/AGO.c",
+  "len": 416,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00510D10": {
+  "name": "AGO_fn_vDisplayBitmaps",
+  "src": "src/AGO/AGO.c",
+  "len": 218,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00510DF0": {
+  "name": "AGO_vProcessAllParts",
+  "src": "src/AGO/AGO.c",
+  "len": 1053,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00511210": {
+  "name": "AGO_vReDisplayAllParts",
+  "src": "src/AGO/AGO.c",
+  "len": 333,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10856,6 +11066,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x005196D0": {
+  "name": "AGO_Define_OrthogonalVectors",
+  "src": "src/AGO/AGO.c",
+  "len": 288,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x005197F0": {
   "name": "AGO_vAddLogoPart",
   "src": "src/AGO/AGO.c",
@@ -10895,6 +11112,132 @@
   "name": "AGO_vDisplayTriangles",
   "src": "src/AGO/AGO.c",
   "len": 257,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00519BC0": {
+  "name": "AGO_vClearUnwanted110AGOsForDemos",
+  "src": "src/AGO/AGO.c",
+  "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00519C00": {
+  "name": "FUN_00519c00",
+  "src": "src/AGO/AGO.c",
+  "len": 23,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00519C20": {
+  "name": "FUN_00519c20",
+  "src": "src/AGO/AGO.c",
+  "len": 232,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00519D10": {
+  "name": "FUN_00519d10",
+  "src": "src/AGO/AGO.c",
+  "len": 176,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00519DC0": {
+  "name": "FUN_00519dc0",
+  "src": "src/AGO/AGO.c",
+  "len": 233,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00519EB0": {
+  "name": "LUM_vInit",
+  "src": "src/AGO/AGO.c",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00519ED0": {
+  "name": "LUM_vAddLum",
+  "src": "src/AGO/AGO.c",
+  "len": 110,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00519F40": {
+  "name": "FUN_00519f40",
+  "src": "src/AGO/AGO.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00519F50": {
+  "name": "LUM_TestPosition",
+  "src": "src/AGO/AGO.c",
+  "len": 147,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00519FF0": {
+  "name": "FUN_00519ff0",
+  "src": "src/AGO/AGO.c",
+  "len": 110,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051A060": {
+  "name": "FUN_0051a060",
+  "src": "src/AGO/AGO.c",
+  "len": 93,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051A0C0": {
+  "name": "FUN_0051a0c0",
+  "src": "src/AGO/AGO.c",
+  "len": 275,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051A1E0": {
+  "name": "FUN_0051a1e0",
+  "src": "src/AGO/AGO.c",
+  "len": 68,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051A230": {
+  "name": "FUN_0051a230",
+  "src": "src/AGO/AGO.c",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051A240": {
+  "name": "FUN_0051a240",
+  "src": "src/AGO/AGO2.c",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051A270": {
+  "name": "FUN_0051a270",
+  "src": "src/AGO/AGO2.c",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051A290": {
+  "name": "AGO2_vFirstInitAndRegisterAGO2Types",
+  "src": "src/AGO/AGO2.c",
+  "len": 1035,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051A6A0": {
+  "name": "AGO2_vCreatePart",
+  "src": "src/AGO/AGO2.c",
+  "len": 396,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10940,6 +11283,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0051ABB0": {
+  "name": "AGO2_ProcessSimpleParticleWithSpeedAndGravity",
+  "src": "src/AGO/AGO2.c",
+  "len": 68,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0051AC00": {
   "name": "AGO2_FadeNormal",
   "src": "src/AGO/AGO2.c",
@@ -10954,10 +11304,31 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0051ACA0": {
+  "name": "AGO2_CreateFlow",
+  "src": "src/AGO/AGO2.c",
+  "len": 295,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051ADD0": {
+  "name": "AGO2_ProcessFlow",
+  "src": "src/AGO/AGO2.c",
+  "len": 207,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0051AEA0": {
-  "name": "AGO2_DisplayFlowMotionBlur",
+  "name": "AGO2_DisplayFlow",
   "src": "src/AGO/AGO2.c",
   "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051AEF0": {
+  "name": "AGO2_DisplayFlowMotionBlur",
+  "src": "src/AGO/AGO2.c",
+  "len": 39,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10975,10 +11346,45 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0051AF80": {
+  "name": "AGO2_CreateSerialCameraParticleRain",
+  "src": "src/AGO/AGO2.c",
+  "len": 545,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051B1B0": {
+  "name": "AGO2_ProcessRainParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit",
+  "src": "src/AGO/AGO2.c",
+  "len": 686,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0051B460": {
   "name": "AGO2_DisplayRainParticleSpriteGroup",
   "src": "src/AGO/AGO2.c",
   "len": 77,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051B4B0": {
+  "name": "AGO2_CreateSerialCameraParticleSnow",
+  "src": "src/AGO/AGO2.c",
+  "len": 612,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051B720": {
+  "name": "AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit",
+  "src": "src/AGO/AGO2.c",
+  "len": 770,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051BA30": {
+  "name": "AGO2_CreateSerialCameraParticleLeaves",
+  "src": "src/AGO/AGO2.c",
+  "len": 1382,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10989,10 +11395,38 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0051C7A0": {
+  "name": "AGO2_CreateBees",
+  "src": "src/AGO/AGO2.c",
+  "len": 618,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051CA10": {
+  "name": "AGO2_ProcessBees",
+  "src": "src/AGO/AGO2.c",
+  "len": 785,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0051CD30": {
   "name": "AGO2_DisplayBees",
   "src": "src/AGO/AGO2.c",
   "len": 78,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051CD80": {
+  "name": "AGO2_CreateFire",
+  "src": "src/AGO/AGO2.c",
+  "len": 345,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051CEE0": {
+  "name": "AGO2_ProcessFire",
+  "src": "src/AGO/AGO2.c",
+  "len": 171,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11014,6 +11448,13 @@
   "name": "AGO2_CreateFFRing",
   "src": "src/AGO/AGO2.c",
   "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0051D910": {
+  "name": "AGO2_DisplayFFRing",
+  "src": "src/AGO/AGO2.c",
+  "len": 1066,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11105,6 +11546,13 @@
   "name": "IPO_fn_vInternalComputeRLI_Add",
   "src": "src/IPO/IPO_RLI.c",
   "len": 380,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521510": {
+  "name": "IPT_fn_vSetGlobalVectorForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 43,
   "verdict": "EXACT",
   "diffs": 0
  },

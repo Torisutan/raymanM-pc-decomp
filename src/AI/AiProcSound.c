@@ -147,6 +147,9 @@ extern void GAM_fn_vSetVolumeMusic(int iVolume);
 extern void GAM_fn_vSetVolumeAmbiance(int iVolume);
 extern void GAM_fn_vSetVolumeMenu(int iVolume);
 
+extern int g_lSoundVolumeLineAmbiance;
+extern int g_lSoundVolumeLineMenu;
+
 tdstNodeInterpret* fn_p_stSoundProcedureChangeVolumeId(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId e_ProcedureId;
@@ -221,6 +224,45 @@ tdstNodeInterpret* fn_p_stSoundProcedureStopRequest(HIE_tdstSuperObject* p_Super
 
     SND_fn_vKillAllObjectTypeSound(s32_TypeId);
 
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stSoundProcedureChangeVolume(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    int s32_LineId;
+    int s32_Volume;
+    HIE_tdstSuperObject* h_UltraAbleObject;
+    tdstGetSetParam st_Param;
+    tdeProcedureId e_ProcedureId;
+
+    e_ProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(e_ProcedureId), p_SuperObjPerso, &h_UltraAbleObject);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &st_Param);
+    s32_Volume = st_Param.uParam.lValue;
+
+    switch (e_ProcedureId)
+    {
+    case eProc_ChangeVolumeSound:
+        s32_LineId = g_lSoundVolumeLineSound;
+        break;
+    case eProc_ChangeVolumeVoice:
+        s32_LineId = g_lSoundVolumeLineVoices;
+        break;
+    case eProc_ChangeVolumeMusic:
+        s32_LineId = g_lSoundVolumeLineMusic;
+        break;
+    case eProc_ChangeVolumeAmbiance:
+        s32_LineId = g_lSoundVolumeLineAmbiance;
+        break;
+    case eProc_ChangeVolumeMenuSnd:
+        s32_LineId = g_lSoundVolumeLineMenu;
+        break;
+    default:
+        s32_LineId = -1;
+    }
+
+    SND_fn_vSetVolumeLineSound(s32_LineId, s32_Volume);
     return p_stTree;
 }
 

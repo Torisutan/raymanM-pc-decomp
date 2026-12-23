@@ -181,6 +181,35 @@ def obj_functions(obj):
     return out
 
 
+def obj_constants(obj):
+    """{symbol: bytes} of the pooled float constants (__real@) and string literals (??_C@) an object defines."""
+    data, sections, symbols = objfn._read_coff(obj)
+    out = {}
+    for s in symbols:
+        if s["secnum"] > 0 and s["name"].startswith(("__real@", "??_C@")):
+            sec = sections[s["secnum"] - 1]
+            raw = data[sec["prawdata"]:sec["prawdata"] + sec["rawsize"]] if sec["prawdata"] else bytes(sec["rawsize"])
+            out[s["name"]] = raw[s["value"]:]  # no raw data: "" sits in an uninitialised section
+    return out
+
+
+def constant_diffs(code, targets, consts, pe, va):
+    """Constants an otherwise EXACT function reads with another value than retail: ['ours: 255.0  retail: 150.0'].
+    masked_diff skips their addresses, so a wrong literal would pass without this."""
+    def show(raw, sym):
+        if sym.startswith("__real@"):
+            return repr(struct.unpack("<f" if len(raw) == 4 else "<d", raw)[0])
+        return repr(raw.split(b"\0", 1)[0].decode("latin1"))
+    out = []
+    for off, sym in targets:
+        if sym in consts:
+            addr = struct.unpack("<I", pe.read(va + off, 4))[0] - struct.unpack_from("<I", code, off)[0]
+            theirs = pe.read(addr & 0xFFFFFFFF, len(consts[sym]))
+            if theirs != consts[sym]:
+                out.append("ours: %s  retail: %s" % (show(consts[sym], sym), show(theirs, sym) if theirs else "-"))
+    return out
+
+
 def masked_diff(code, relocs, pe, va):
     """Count differing bytes between obj code (relocation fields masked) and the exe at `va`."""
     exe = pe.read(va, len(code))
@@ -320,7 +349,7 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
         obj, log = compile_c(os.path.abspath(src), tmp, RM_DEFS + list(defs), list(inc) + RM_INCLUDE)
         if not obj:
             return {n: ("CCERR", None, None) for n in want}, log
-        fns = obj_functions(obj)
+        fns, consts = obj_functions(obj), obj_constants(obj)
     out = {}
     for name, va in want.items():
         f = fns.get(name.lstrip("_@").split("@", 1)[0])
@@ -328,7 +357,12 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
             out[name] = ("NOSYM", None, None)
             continue
         d = masked_diff(f[0], f[1], pe, va)
-        out[name] = ("EXACT" if d == 0 else "DIFF", d, len(f[0]))
+        wrong = constant_diffs(f[0], f[2], consts, pe, va) if d == 0 else []
+        out[name] = ("EXACT" if d == 0 and not wrong else "DIFF", d + len(wrong), len(f[0]))
+        if wrong:
+            if hints is not None:
+                hints[name] = "constant " + "; ".join(wrong[:3])
+            continue
         if d == 0 and refs is not None:
             refs += [(s, a, name) for s, a in symbol_refs(f[0], f[2], pe, va)]
         if d and hints is not None:

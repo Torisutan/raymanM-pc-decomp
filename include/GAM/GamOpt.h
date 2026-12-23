@@ -19,16 +19,6 @@ extern "C"
 typedef struct tdstGameOptions_
 {
 
-char szDefaultFileName[CPA_MAX_PATH];
-char szCurrentFileName[CPA_MAX_PATH];
-
- char a_szSlotNames[C_ucNbSaveGameSlots][C_ucSaveGameSlotNameLength + 1];
- unsigned long ulCurrentSlot;
-#if defined(U64) || defined(NITRO)
- char a_cSlotIdOnControllerPak[C_ucNbSaveGameSlots];
- char cNbAvailableSlots;
-#endif
-
  unsigned long ulDetails;
  unsigned long ulScreenSize;
  unsigned long ulPal60;
