@@ -26,6 +26,31 @@ extern "C" long SND_fn_lAddObjectTypeSound2(tdstAllRetObjectSound *pst_IActor, l
     return CLinkTypeActorCont::mfn_roGetInstance().mfn_s32AddActorType(s32_VolId, pst_IActor);
 }
 
+/* 0x0045FF30 */
+void SND_fn_vScanActor(void)
+{
+    CLinkTypeActorCont &ro_TypeActorCont = CLinkTypeActorCont::mfn_roGetInstance();
+    CLinkTypeActorCont::iterator it_Type;
+
+    for (it_Type = ro_TypeActorCont.begin(); it_Type != ro_TypeActorCont.end(); it_Type++)
+    {
+        CLinkTypeActor *po_Type = (*it_Type).second;
+        CLinkTypeActor::iterator it_Actor;
+
+        for (it_Actor = po_Type->begin(); it_Actor != po_Type->end(); it_Actor++)
+        {
+            CLinkActor *poActor = (*it_Actor).second;
+            CLinkActor::iterator it;
+
+            for (it = poActor->begin(); it != poActor->end(); it++)
+            {
+                (*it)->mpoActorObj->fv_vExecCmd(0x44D, NULL);
+                (*it)->mpoActorObj->FUN_004649C0();
+            }
+        }
+    }
+}
+
 /* 0x00460020 */
 extern "C" void SND_fn_vKillObjectSound2(long s32_ObjectId, long s32_TypeId)
 {
@@ -68,7 +93,6 @@ extern "C" void SND_fn_vResumeSound(void)
 
 extern "C" void SND_fn_vSynchroSound(void);
 extern long DAT_00583B40;
-extern void FUN_0045FF30(void);
 
 /* 0x004600D0 */
 extern "C" void __stdcall SND_fn_vKillAllObjectSound(void)
@@ -81,5 +105,5 @@ extern "C" void __stdcall SND_fn_vKillAllObjectSound(void)
     for (i = 0; i < 2 * (DAT_00583B40 + 1); i++)
         SND_fn_vSynchroSound();
     CSoundSemaphoreCont::mfn_roGetInstance().mfn_vDelete();
-    FUN_0045FF30();
+    SND_fn_vScanActor();
 }

@@ -4,23 +4,27 @@
 
 extern double dB[128];
 
-template <class T> class TTypedVar
-{
-public:
-    void f_vValueChanged(void);
-    void FUN_00476770(void);
-    void f_vSetValue(T oValue) { m_oValue = oValue; f_vValueChanged(); }
-    T f_oGetValue(void) { FUN_00476770(); return m_oValue; }
-    char  a32_cUnknown[32];
-    T     m_oValue;
-};
+extern void *FUN_00477A50(void);
 
-class CGlobalVarAccess
+void FUN_0046CD60(char *sz_Buffer, int s32_Value)
 {
-public:
-    static CGlobalVarAccess &fs_roGetInst(void);
-    virtual TTypedVar<float> *fv_poGetVar(const char *sz_Name);
-};
+    if (s32_Value == 0)
+    {
+        sz_Buffer[0] = '0';
+        sz_Buffer[1] = 0;
+    }
+    else
+    {
+        do
+        {
+            *sz_Buffer = (s32_Value & 15) + '0';
+            s32_Value >>= 4;
+            sz_Buffer++;
+        }
+        while (s32_Value);
+        *sz_Buffer = 0;
+    }
+}
 
 /* 0x0046CD90 */
 float int2dB(int s32_volume)
@@ -48,6 +52,25 @@ int s32FindIndexOfDbValue(float x_Value)
         pDb++;
     }
     return s32_Index;
+}
+
+/* 0x0046CDF0 */
+unsigned char fn_bCreateVolumeModifier(const char *sz_Name, float f32x_Volume)
+{
+    unsigned char b_Answer = 0;
+    TTypedVar<float> *po_FloatVar;
+
+    {
+        usnd::sstring o_Name(sz_Name);
+
+        po_FloatVar = CGlobalVarAccess::fs_roGetInst().fv_poUnknown1(o_Name, FUN_00477A50(), 0);
+    }
+    if (po_FloatVar)
+    {
+        b_Answer = 1;
+        po_FloatVar->f_vSetValue(f32x_Volume);
+    }
+    return b_Answer;
 }
 
 /* 0x0046CF00 */
@@ -79,6 +102,20 @@ unsigned char fn_bSetVolumeModifier(const char *sz_Name, int s32_Value)
     return b_Answer;
 }
 
+unsigned char FUN_0046CF80(const char *sz_Name)
+{
+    CGlobalVarAccess &ro_GlobVar = CGlobalVarAccess::fs_roGetInst();
+    unsigned char b_Answer = ro_GlobVar.fv_poGetVar(sz_Name) != NULL;
+
+    if (b_Answer)
+    {
+        usnd::sstring o_Name(sz_Name);
+
+        ro_GlobVar.FUN_0046F430(o_Name);
+    }
+    return b_Answer;
+}
+
 /* 0x0046D060 */
 unsigned char fn_bGetVolumeLineModifierString(int s32_LineId, char *sz_Buffer, int s32_Size)
 {
@@ -89,4 +126,20 @@ unsigned char fn_bGetVolumeLineModifierString(int s32_LineId, char *sz_Buffer, i
     if (bRet)
         sprintf(sz_Buffer, ch_String, s32_LineId);
     return bRet;
+}
+
+unsigned char FUN_0046D0B0(int s32_Value, usnd::sstring &ro_Name, const usnd::sstring &ro_Prefix)
+{
+    char ch_Buffer[256];
+
+    FUN_0046CD60(ch_Buffer, s32_Value);
+    ro_Name = ro_Prefix + usnd::sstring(ch_Buffer);
+    return 1;
+}
+
+unsigned char FUN_0046D310(int s32_Value, usnd::sstring &ro_Name)
+{
+    static usnd::sstring o_Prefix("sound  modifier = ");
+
+    return FUN_0046D0B0(s32_Value, ro_Name, o_Prefix);
 }

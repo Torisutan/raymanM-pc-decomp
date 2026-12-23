@@ -117,7 +117,7 @@ extern void GAM_fn_vActualizeAllGameViewportSize(void);
 extern void TXT_vInit(void);
 extern long g_lSoundObjectTypeMusic;
 extern void GAM_fn_vSaveBlockEventSlotMemory(long, long);
-extern void __stdcall FUN_00461810(long, long, long, long, long, long);
+extern long __stdcall SND_fn_s32SendRequestSound(long indice, long channel, long type, SND_tduRefEvt evt, long prio, SND_td_pfn_vSoundCallback proc);
 extern void IPT_fn_vResetInputEntry(void);
 extern void PLA_fn_vInitHeaps(void);
 extern char GLI_cGlobalFogIsOn;
@@ -404,7 +404,7 @@ void fn_vInitLevelLoop(void)
         if (g_bBeginMapSoundEventFlag)
         {
             GAM_fn_vSaveBlockEventSlotMemory(g_stBeginMapSoundEvent.Id, 0);
-            FUN_00461810(-1, -1, g_lSoundObjectTypeMusic, g_stBeginMapSoundEvent.Id, 0, 0);
+            SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, g_stBeginMapSoundEvent, 0, NULL);
         }
     }
     InitArrayOfDynamicFunction(g_a_pfnDynamicFunction);

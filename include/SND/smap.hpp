@@ -1,0 +1,509 @@
+#ifndef SND_SMAP_HPP
+#define SND_SMAP_HPP
+
+#include <new.h>
+
+extern "C" void *usnd_malloc(unsigned int uiSize);
+extern "C" void usnd_free(void *pvPtr);
+
+namespace usnd
+{
+struct sTreeLink
+{
+    unsigned char m_eColor;
+    sTreeLink    *m_poParent;
+    sTreeLink    *m_poLeft;
+    sTreeLink    *m_poRight;
+};
+
+enum
+{
+    _Red = 0,
+    _Black = 1
+};
+
+inline sTreeLink *_S_minimum(sTreeLink *__x)
+{
+    while (__x->m_poLeft != 0)
+        __x = __x->m_poLeft;
+    return __x;
+}
+
+inline sTreeLink *_S_maximum(sTreeLink *__x)
+{
+    while (__x->m_poRight != 0)
+        __x = __x->m_poRight;
+    return __x;
+}
+
+inline void
+_Rb_tree_rotate_left(sTreeLink* __x, sTreeLink*& __root)
+{
+  sTreeLink* __y = __x->m_poRight;
+  __x->m_poRight = __y->m_poLeft;
+  if (__y->m_poLeft !=0)
+    __y->m_poLeft->m_poParent = __x;
+  __y->m_poParent = __x->m_poParent;
+
+  if (__x == __root)
+    __root = __y;
+  else if (__x == __x->m_poParent->m_poLeft)
+    __x->m_poParent->m_poLeft = __y;
+  else
+    __x->m_poParent->m_poRight = __y;
+  __y->m_poLeft = __x;
+  __x->m_poParent = __y;
+}
+
+inline void
+_Rb_tree_rotate_right(sTreeLink* __x, sTreeLink*& __root)
+{
+  sTreeLink* __y = __x->m_poLeft;
+  __x->m_poLeft = __y->m_poRight;
+  if (__y->m_poRight != 0)
+    __y->m_poRight->m_poParent = __x;
+  __y->m_poParent = __x->m_poParent;
+
+  if (__x == __root)
+    __root = __y;
+  else if (__x == __x->m_poParent->m_poRight)
+    __x->m_poParent->m_poRight = __y;
+  else
+    __x->m_poParent->m_poLeft = __y;
+  __y->m_poRight = __x;
+  __x->m_poParent = __y;
+}
+
+inline void
+_Rb_tree_rebalance(sTreeLink* __x,
+    sTreeLink*& __root)
+{
+  __x->m_eColor = _Red;
+  while (__x != __root && __x->m_poParent->m_eColor == _Red) {
+    if (__x->m_poParent == __x->m_poParent->m_poParent->m_poLeft) {
+      sTreeLink* __y = __x->m_poParent->m_poParent->m_poRight;
+      if (__y && __y->m_eColor == _Red) {
+        __x->m_poParent->m_eColor = _Black;
+        __y->m_eColor = _Black;
+        __x->m_poParent->m_poParent->m_eColor = _Red;
+        __x = __x->m_poParent->m_poParent;
+      }
+      else {
+        if (__x == __x->m_poParent->m_poRight) {
+          __x = __x->m_poParent;
+          _Rb_tree_rotate_left(__x, __root);
+        }
+        __x->m_poParent->m_eColor = _Black;
+        __x->m_poParent->m_poParent->m_eColor = _Red;
+        _Rb_tree_rotate_right(__x->m_poParent->m_poParent, __root);
+      }
+    }
+    else {
+      sTreeLink* __y = __x->m_poParent->m_poParent->m_poLeft;
+      if (__y && __y->m_eColor == _Red) {
+        __x->m_poParent->m_eColor = _Black;
+        __y->m_eColor = _Black;
+        __x->m_poParent->m_poParent->m_eColor = _Red;
+        __x = __x->m_poParent->m_poParent;
+      }
+      else {
+        if (__x == __x->m_poParent->m_poLeft) {
+          __x = __x->m_poParent;
+          _Rb_tree_rotate_right(__x, __root);
+        }
+        __x->m_poParent->m_eColor = _Black;
+        __x->m_poParent->m_poParent->m_eColor = _Red;
+        _Rb_tree_rotate_left(__x->m_poParent->m_poParent, __root);
+      }
+    }
+  }
+  __root->m_eColor = _Black;
+}
+
+inline sTreeLink*
+_Rb_tree_rebalance_for_erase(sTreeLink* __z,
+    sTreeLink*& __root,
+    sTreeLink*& __leftmost,
+    sTreeLink*& __rightmost)
+{
+  sTreeLink* __y = __z;
+  sTreeLink* __x = 0;
+  sTreeLink* __x_parent = 0;
+  if (__y->m_poLeft == 0)
+    __x = __y->m_poRight;
+  else
+    if (__y->m_poRight == 0)
+      __x = __y->m_poLeft;
+    else {
+      __y = __y->m_poRight;
+      while (__y->m_poLeft != 0)
+        __y = __y->m_poLeft;
+      __x = __y->m_poRight;
+    }
+  if (__y != __z) {
+    __z->m_poLeft->m_poParent = __y;
+    __y->m_poLeft = __z->m_poLeft;
+    if (__y != __z->m_poRight) {
+      __x_parent = __y->m_poParent;
+      if (__x) __x->m_poParent = __y->m_poParent;
+      __y->m_poParent->m_poLeft = __x;
+      __y->m_poRight = __z->m_poRight;
+      __z->m_poRight->m_poParent = __y;
+    }
+    else
+      __x_parent = __y;
+    if (__root == __z)
+      __root = __y;
+    else if (__z->m_poParent->m_poLeft == __z)
+      __z->m_poParent->m_poLeft = __y;
+    else
+      __z->m_poParent->m_poRight = __y;
+    __y->m_poParent = __z->m_poParent;
+    unsigned char __c = __y->m_eColor;
+    __y->m_eColor = __z->m_eColor;
+    __z->m_eColor = __c;
+    __y = __z;
+
+  }
+  else {
+    __x_parent = __y->m_poParent;
+    if (__x) __x->m_poParent = __y->m_poParent;
+    if (__root == __z)
+      __root = __x;
+    else
+      if (__z->m_poParent->m_poLeft == __z)
+        __z->m_poParent->m_poLeft = __x;
+      else
+        __z->m_poParent->m_poRight = __x;
+    if (__leftmost == __z)
+      if (__z->m_poRight == 0)
+        __leftmost = __z->m_poParent;
+
+      else
+        __leftmost = _S_minimum(__x);
+    if (__rightmost == __z)
+      if (__z->m_poLeft == 0)
+        __rightmost = __z->m_poParent;
+
+      else
+        __rightmost = _S_maximum(__x);
+  }
+  if (__y->m_eColor != _Red) {
+    while (__x != __root && (__x == 0 || __x->m_eColor == _Black))
+      if (__x == __x_parent->m_poLeft) {
+        sTreeLink* __w = __x_parent->m_poRight;
+        if (__w->m_eColor == _Red) {
+          __w->m_eColor = _Black;
+          __x_parent->m_eColor = _Red;
+          _Rb_tree_rotate_left(__x_parent, __root);
+          __w = __x_parent->m_poRight;
+        }
+        if ((__w->m_poLeft == 0 ||
+             __w->m_poLeft->m_eColor == _Black) &&
+            (__w->m_poRight == 0 ||
+             __w->m_poRight->m_eColor == _Black)) {
+          __w->m_eColor = _Red;
+          __x = __x_parent;
+          __x_parent = __x_parent->m_poParent;
+        } else {
+          if (__w->m_poRight == 0 ||
+              __w->m_poRight->m_eColor == _Black) {
+            if (__w->m_poLeft) __w->m_poLeft->m_eColor = _Black;
+            __w->m_eColor = _Red;
+            _Rb_tree_rotate_right(__w, __root);
+            __w = __x_parent->m_poRight;
+          }
+          __w->m_eColor = __x_parent->m_eColor;
+          __x_parent->m_eColor = _Black;
+          if (__w->m_poRight) __w->m_poRight->m_eColor = _Black;
+          _Rb_tree_rotate_left(__x_parent, __root);
+          break;
+        }
+      } else {
+        sTreeLink* __w = __x_parent->m_poLeft;
+        if (__w->m_eColor == _Red) {
+          __w->m_eColor = _Black;
+          __x_parent->m_eColor = _Red;
+          _Rb_tree_rotate_right(__x_parent, __root);
+          __w = __x_parent->m_poLeft;
+        }
+        if ((__w->m_poRight == 0 ||
+             __w->m_poRight->m_eColor == _Black) &&
+            (__w->m_poLeft == 0 ||
+             __w->m_poLeft->m_eColor == _Black)) {
+          __w->m_eColor = _Red;
+          __x = __x_parent;
+          __x_parent = __x_parent->m_poParent;
+        } else {
+          if (__w->m_poLeft == 0 ||
+              __w->m_poLeft->m_eColor == _Black) {
+            if (__w->m_poRight) __w->m_poRight->m_eColor = _Black;
+            __w->m_eColor = _Red;
+            _Rb_tree_rotate_left(__w, __root);
+            __w = __x_parent->m_poLeft;
+          }
+          __w->m_eColor = __x_parent->m_eColor;
+          __x_parent->m_eColor = _Black;
+          if (__w->m_poLeft) __w->m_poLeft->m_eColor = _Black;
+          _Rb_tree_rotate_right(__x_parent, __root);
+          break;
+        }
+      }
+    if (__x) __x->m_eColor = _Black;
+  }
+  return __y;
+}
+
+struct salloc
+{
+    static void *allocate(unsigned int uiSize) { return usnd_malloc(uiSize); }
+    static void _S_dealloc(void *pvPtr, unsigned int uiSize) { usnd_free(pvPtr); }
+    static void deallocate(void *pvPtr, unsigned int uiSize) { _S_dealloc(pvPtr, uiSize); }
+};
+
+template <class T> struct sallocator
+{
+    sallocator(void) {}
+    sallocator(const sallocator<T> &) {}
+    ~sallocator() {}
+    static T *allocate(unsigned int uiCount) { return (T *)salloc::allocate(uiCount * sizeof(T)); }
+    static void deallocate(T *poPtr, unsigned int uiCount) { salloc::deallocate(poPtr, uiCount * sizeof(T)); }
+};
+
+template <class T> struct less
+{
+    bool operator()(const T &ro_Left, const T &ro_Right) const { return ro_Left < ro_Right; }
+};
+
+template <class T1, class T2> struct spair
+{
+    spair(const T1 &ro_First, const T2 &ro_Second) : first(ro_First), second(ro_Second) {}
+    spair(const spair<T1, T2> &ro_Pair) : first(ro_Pair.first), second(ro_Pair.second) {}
+    T1 first;
+    T2 second;
+};
+
+struct iterator_base
+{
+    void _Inc(void)
+    {
+        if (_Ptr->m_poRight != 0)
+        {
+            _Ptr = _Ptr->m_poRight;
+            while (_Ptr->m_poLeft != 0)
+                _Ptr = _Ptr->m_poLeft;
+        }
+        else
+        {
+            sTreeLink *po_Up = _Ptr->m_poParent;
+            while (_Ptr == po_Up->m_poRight)
+            {
+                _Ptr = po_Up;
+                po_Up = po_Up->m_poParent;
+            }
+            if (_Ptr->m_poRight != po_Up)
+                _Ptr = po_Up;
+        }
+    }
+    void _Dec(void)
+    {
+        if (_Ptr->m_eColor == 0 && _Ptr->m_poParent->m_poParent == _Ptr)
+            _Ptr = _Ptr->m_poRight;
+        else if (_Ptr->m_poLeft != 0)
+        {
+            sTreeLink *po_Down = _Ptr->m_poLeft;
+            while (po_Down->m_poRight != 0)
+                po_Down = po_Down->m_poRight;
+            _Ptr = po_Down;
+        }
+        else
+        {
+            sTreeLink *po_Up = _Ptr->m_poParent;
+            while (_Ptr == po_Up->m_poLeft)
+            {
+                _Ptr = po_Up;
+                po_Up = po_Up->m_poParent;
+            }
+            _Ptr = po_Up;
+        }
+    }
+    sTreeLink *_Ptr;
+};
+
+template <class V> struct sTreeNode : public sTreeLink
+{
+    V m_oValue;
+};
+
+template <class V> struct stree_base
+{
+    stree_base(void) : _HeadLink(0) { _HeadLink = sallocator< sTreeNode<V> >::allocate(1); }
+    ~stree_base() { sallocator< sTreeNode<V> >::deallocate(_HeadLink, 1); }
+    sTreeNode<V> *_HeadLink;
+};
+
+template <class K, class T, class CMP> struct stree : protected stree_base< spair<const K, T> >
+{
+    typedef spair<const K, T> V;
+    typedef sTreeNode<V> Node;
+    struct iterator : public iterator_base
+    {
+        iterator(void) {}
+        iterator(Node *po_Node) { _Ptr = po_Node; }
+        iterator(const iterator &ro_It) { _Ptr = ro_It._Ptr; }
+        V &operator*(void) const { return ((Node *)_Ptr)->m_oValue; }
+        iterator &operator++(void) { _Inc(); return *this; }
+        iterator operator++(int) { iterator o_Old = *this; _Inc(); return o_Old; }
+        iterator &operator--(void) { _Dec(); return *this; }
+        bool operator==(const iterator &ro_It) const { return _Ptr == ro_It._Ptr; }
+        bool operator!=(const iterator &ro_It) const { return _Ptr != ro_It._Ptr; }
+    };
+    stree(const CMP &ro_Pred = CMP()) : _Size(0), key_compare(ro_Pred)
+    {
+        _HeadLink->m_eColor = 0;
+        _HeadLink->m_poParent = 0;
+        _HeadLink->m_poLeft = _HeadLink;
+        _HeadLink->m_poRight = _HeadLink;
+    }
+    ~stree() { clear(); }
+    iterator begin(void) { return (Node *)_HeadLink->m_poLeft; }
+    iterator end(void) { return _HeadLink; }
+    iterator lower_bound(const K &ro_Key)
+    {
+        Node *po_Up = _HeadLink;
+        Node *po_Node = (Node *)_HeadLink->m_poParent;
+        while (po_Node != 0)
+            if (!key_compare(po_Node->m_oValue.first, ro_Key))
+                po_Up = po_Node, po_Node = (Node *)po_Node->m_poLeft;
+            else
+                po_Node = (Node *)po_Node->m_poRight;
+        return iterator(po_Up);
+    }
+    iterator find(const K &ro_Key)
+    {
+        Node *po_Up = _HeadLink;
+        Node *po_Node = (Node *)_HeadLink->m_poParent;
+        while (po_Node != 0)
+            if (!key_compare(po_Node->m_oValue.first, ro_Key))
+                po_Up = po_Node, po_Node = (Node *)po_Node->m_poLeft;
+            else
+                po_Node = (Node *)po_Node->m_poRight;
+        iterator o_It = iterator(po_Up);
+        return (o_It == end() || key_compare(ro_Key, ((Node *)o_It._Ptr)->m_oValue.first)) ? end() : o_It;
+    }
+    void erase(iterator o_It)
+    {
+        _M_destroy_node((Node *)_Rb_tree_rebalance_for_erase(o_It._Ptr, _HeadLink->m_poParent, _HeadLink->m_poLeft, _HeadLink->m_poRight));
+        --_Size;
+    }
+    void _M_put_node(Node *po_Node) { sallocator<Node>::deallocate(po_Node, 1); }
+    void _M_destroy_node(Node *po_Node) { _M_put_node(po_Node); }
+    Node *_M_create_node(const V &ro_Value)
+    {
+        Node *po_Node = sallocator<Node>::allocate(1);
+        try
+        {
+            new (&po_Node->m_oValue) V(ro_Value);
+        }
+        catch (...)
+        {
+            sallocator<Node>::deallocate(po_Node, 1);
+            throw;
+        }
+        return po_Node;
+    }
+    iterator _Insert(sTreeLink *po_X, sTreeLink *po_Y, const V &ro_Value)
+    {
+        Node *po_Child = (Node *)po_X;
+        Node *po_Up = (Node *)po_Y;
+        Node *po_New;
+
+        if (po_Up == _HeadLink || po_Child != 0 || key_compare(ro_Value.first, po_Up->m_oValue.first))
+        {
+            po_New = _M_create_node(ro_Value);
+            po_Up->m_poLeft = po_New;
+            if (po_Up == _HeadLink)
+            {
+                _HeadLink->m_poParent = po_New;
+                _HeadLink->m_poRight = po_New;
+            }
+            else if (po_Up == _HeadLink->m_poLeft)
+                _HeadLink->m_poLeft = po_New;
+        }
+        else
+        {
+            po_New = _M_create_node(ro_Value);
+            po_Up->m_poRight = po_New;
+            if (po_Up == _HeadLink->m_poRight)
+                _HeadLink->m_poRight = po_New;
+        }
+        po_New->m_poParent = po_Up;
+        po_New->m_poLeft = 0;
+        po_New->m_poRight = 0;
+        _Rb_tree_rebalance(po_New, _HeadLink->m_poParent);
+        ++_Size;
+        return iterator(po_New);
+    }
+    spair<iterator, bool> insert(const V &ro_Value)
+    {
+        Node *po_Up = _HeadLink;
+        Node *po_Node = (Node *)_HeadLink->m_poParent;
+        bool bLess = true;
+        while (po_Node != 0)
+        {
+            po_Up = po_Node;
+            bLess = key_compare(ro_Value.first, po_Node->m_oValue.first);
+            po_Node = bLess ? (Node *)po_Node->m_poLeft : (Node *)po_Node->m_poRight;
+        }
+        iterator o_It = iterator(po_Up);
+        if (bLess)
+            if (o_It == begin())
+                return spair<iterator, bool>(_Insert(po_Node, po_Up, ro_Value), true);
+            else
+                --o_It;
+        if (key_compare(((Node *)o_It._Ptr)->m_oValue.first, ro_Value.first))
+            return spair<iterator, bool>(_Insert(po_Node, po_Up, ro_Value), true);
+        return spair<iterator, bool>(o_It, false);
+    }
+    void _Erase(Node *po_Node)
+    {
+        while (po_Node != 0)
+        {
+            _Erase((Node *)po_Node->m_poRight);
+            Node *po_Left = (Node *)po_Node->m_poLeft;
+            _M_destroy_node(po_Node);
+            po_Node = po_Left;
+        }
+    }
+    void clear(void)
+    {
+        if (_Size != 0)
+        {
+            _Erase((Node *)_HeadLink->m_poParent);
+            _HeadLink->m_poLeft = _HeadLink;
+            _HeadLink->m_poParent = 0;
+            _HeadLink->m_poRight = _HeadLink;
+            _Size = 0;
+        }
+    }
+    unsigned int size(void) const { return _Size; }
+    unsigned int _Size;
+    CMP          key_compare;
+};
+
+template <class K, class T, class CMP> struct smap
+{
+    typedef stree<K, T, CMP> _Imp;
+    typedef typename _Imp::iterator iterator;
+    iterator begin(void) { return _Tr.begin(); }
+    iterator end(void) { return _Tr.end(); }
+    unsigned int size(void) const { return _Tr.size(); }
+    void clear(void) { _Tr.clear(); }
+    iterator find(const K &ro_Key) { return _Tr.find(ro_Key); }
+    void erase(iterator o_It) { _Tr.erase(o_It); }
+    spair<iterator, bool> insert(const spair<const K, T> &ro_Value) { return _Tr.insert(ro_Value); }
+    _Imp _Tr;
+};
+}
+
+#endif

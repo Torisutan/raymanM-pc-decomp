@@ -1,0 +1,139 @@
+#ifndef SND_SSTRING_HPP
+#define SND_SSTRING_HPP
+
+#include <string.h>
+#include "SND/smap.hpp"
+
+namespace usnd
+{
+inline char *_S_copy(const char *czFirst, const char *czLast, char *czResult)
+{
+    memmove(czResult, czFirst, czLast - czFirst);
+    return czResult + (czLast - czFirst);
+}
+
+template <class T, class A> struct sstring_base
+{
+    T *_M_start;
+    T *_M_finish;
+    T *_M_end_of_storage;
+
+    static T *_S_allocate(size_t uiCount) { return uiCount == 0 ? 0 : A::allocate(uiCount); }
+    static void _S_deallocate(T *poPtr, size_t uiCount)
+    {
+        if (poPtr != 0 && uiCount != 0)
+            A::deallocate(poPtr, uiCount);
+    }
+    size_t max_size(void) const { return (size_t)-1 / sizeof(T) - 1; }
+    void _M_allocate_block(size_t uiSize)
+    {
+        if (uiSize <= max_size())
+        {
+            _M_start = _S_allocate(uiSize);
+            _M_finish = _M_start;
+            _M_end_of_storage = _M_start + uiSize;
+        }
+        else
+            _M_throw_length_error();
+    }
+    void _M_deallocate_block(void) { _S_deallocate(_M_start, _M_end_of_storage - _M_start); }
+    sstring_base(const A &ro_Alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
+    sstring_base(const A &ro_Alloc, size_t uiSize) : _M_start(0), _M_finish(0), _M_end_of_storage(0) { _M_allocate_block(uiSize); }
+    ~sstring_base() { _M_deallocate_block(); }
+    void _M_throw_length_error(void) const;
+};
+
+template <class T, class A> struct sbasic_string : public sstring_base<T, A>
+{
+    explicit sbasic_string(const A &ro_Alloc = A()) : sstring_base<T, A>(ro_Alloc, 8) { _M_terminate_string(); }
+    sbasic_string(const T *czString, const A &ro_Alloc = A()) : sstring_base<T, A>(ro_Alloc) { _M_range_initialize(czString, czString + strlen(czString)); }
+    sbasic_string(const sbasic_string &ro_String) : sstring_base<T, A>(ro_String.get_allocator()) { _M_range_initialize(ro_String._M_start, ro_String._M_finish); }
+    ~sbasic_string() {}
+    A get_allocator(void) const { return A(); }
+    T *begin(void) const { return _M_start; }
+    T *end(void) const { return _M_finish; }
+    size_t size(void) const { return _M_finish - _M_start; }
+    const T *c_str(void) const { return _M_start; }
+    void _M_construct_null(T *p_oPos)
+    {
+        try
+        {
+            *p_oPos = 0;
+        }
+        catch (...)
+        {
+            throw;
+        }
+    }
+    void _M_terminate_string(void)
+    {
+        try
+        {
+            _M_construct_null(_M_finish);
+        }
+        catch (...)
+        {
+            throw;
+        }
+    }
+    void _M_range_initialize(const T *czFirst, const T *czLast)
+    {
+        size_t uiSize = czLast - czFirst;
+
+        _M_allocate_block(uiSize + 1);
+        _M_finish = _S_copy(czFirst, czLast, _M_start);
+        _M_terminate_string();
+    }
+    sbasic_string &operator=(const sbasic_string &ro_String)
+    {
+        if (&ro_String != this)
+            assign(ro_String._M_start, ro_String._M_finish);
+        return *this;
+    }
+    sbasic_string &assign(const T *czFirst, const T *czLast)
+    {
+        size_t uiSize = czLast - czFirst;
+
+        if (uiSize <= size())
+        {
+            memcpy(_M_start, czFirst, uiSize);
+            erase(_M_start + uiSize, _M_finish);
+        }
+        else
+        {
+            memcpy(_M_start, czFirst, size());
+            append(czFirst + size(), czLast);
+        }
+        return *this;
+    }
+    T *erase(T *czFirst, T *czLast)
+    {
+        if (czFirst != czLast)
+        {
+            memmove(czFirst, czLast, (_M_finish - czLast) + 1);
+            _M_finish += czFirst - czLast;
+        }
+        return czFirst;
+    }
+    sbasic_string &append(const T *czFirst, const T *czLast);
+};
+
+template <class T, class A> inline sbasic_string<T, A> operator+(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
+{
+    sbasic_string<T, A> o_Result(ro_Left);
+
+    o_Result.append(ro_Right._M_start, ro_Right._M_finish);
+    return o_Result;
+}
+
+struct sstring : public sbasic_string<char, sallocator<char> >
+{
+    typedef sbasic_string<char, sallocator<char> > Base;
+    sstring(void) {}
+    sstring(const char *czString) : Base(czString) {}
+    sstring(const Base &ro_String) : Base(ro_String) {}
+    sstring &operator=(const Base &ro_String) { Base::operator=(ro_String); return *this; }
+};
+}
+
+#endif

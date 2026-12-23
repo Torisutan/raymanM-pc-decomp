@@ -10359,6 +10359,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0045FF30": {
+  "name": "SND_fn_vScanActor",
+  "src": "src/SND/sndactor.cpp",
+  "len": 147,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0045FFD0": {
+  "name": "usnd::iterator_base::_Inc",
+  "src": "src/SND/sndcsoundsemaphore.cpp",
+  "len": 67,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00460020": {
   "name": "SND_fn_vKillObjectSound2",
   "src": "src/SND/sndactor.cpp",
@@ -10408,6 +10422,41 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00460150": {
+  "name": "CSoundSemaphoreCont::CSoundSemaphoreCont",
+  "src": "src/SND/sndcsoundsemaphorecont.cpp",
+  "len": 63,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00460960": {
+  "name": "usnd::iterator_base::_Dec",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 74,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00460FB0": {
+  "name": "?_M_terminate_string@?$sbasic_string@DU?$sallocator@D@usnd@@@usnd@@QAEXXZ",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461570": {
+  "name": "usnd::_Rb_tree_rotate_left",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 74,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004615C0": {
+  "name": "usnd::_Rb_tree_rotate_right",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 74,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00461690": {
   "name": "FUN_00461690",
   "src": "src/SND/snd3d.cpp",
@@ -10436,10 +10485,87 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00461770": {
+  "name": "SND_fn_s32SendRequestSemaphoreSound",
+  "src": "src/SND/snd3d.cpp",
+  "len": 150,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461810": {
+  "name": "SND_fn_s32SendRequestSound",
+  "src": "src/SND/snd3d.cpp",
+  "len": 288,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461930": {
+  "name": "SND_fn_bReaffectChannelSound",
+  "src": "src/SND/snd3d.cpp",
+  "len": 79,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461980": {
+  "name": "SND_fn_s32GetSoundHandleState",
+  "src": "src/SND/snd3d.cpp",
+  "len": 239,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461A70": {
+  "name": "SND_fn_bIsSoundPlaying",
+  "src": "src/SND/snd3d.cpp",
+  "len": 365,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461BE0": {
+  "name": "SND_fn_vStopSoundFromHandle",
+  "src": "src/SND/snd3d.cpp",
+  "len": 280,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461D00": {
+  "name": "SND_fn_vPauseSoundFromHandle",
+  "src": "src/SND/snd3d.cpp",
+  "len": 280,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461E20": {
+  "name": "SND_fn_vResumeSoundFromHandle",
+  "src": "src/SND/snd3d.cpp",
+  "len": 280,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461F40": {
+  "name": "SND_fn_vSynchroSound",
+  "src": "src/SND/snd3d.cpp",
+  "len": 132,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00462A00": {
   "name": "SND_fn_bGetCurrentDirectory",
   "src": "src/SND/sndfile.c",
   "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463070": {
+  "name": "?_M_range_initialize@?$sbasic_string@DU?$sallocator@D@usnd@@@usnd@@QAEXPBD0@Z",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 108,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004635A0": {
+  "name": "?erase@?$sbasic_string@DU?$sallocator@D@usnd@@@usnd@@QAEPADPAD0@Z",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 54,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10513,6 +10639,48 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00463990": {
+  "name": "CLinkTypeActorCont::CLinkTypeActorCont",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 127,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463AA0": {
+  "name": "CLinkTypeActorCont::mfn_poGetActorTypeFromId",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 81,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463D80": {
+  "name": "usnd::_Rb_tree_rebalance",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 430,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463F30": {
+  "name": "CLinkTypeActorCont::mfn_bExecuteActorType",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 316,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00464070": {
+  "name": "CLinkTypeActorCont::FUN_00464070",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 75,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004640C0": {
+  "name": "CLinkTypeActorCont::FUN_004640C0",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 100,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00464130": {
   "name": "CLinkTypeActorCont::mfn_vSetDefaultRolloff",
   "src": "src/SND/sndclinktypeactorcont.cpp",
@@ -10524,6 +10692,300 @@
   "name": "CLinkTypeActorCont::mfn_roGetInstance",
   "src": "src/SND/sndclinktypeactorcont.cpp",
   "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00464210": {
+  "name": "CLinkTypeActorCont::~CLinkTypeActorCont",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 141,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004642A0": {
+  "name": "?_Erase@?$stree@HPAVCLinkTypeActor@@U?$less@H@usnd@@@usnd@@QAEXPAU?$sTreeNode@U?$spair@$$CBHPAVCLinkTypeActor@@@usnd@@@2@@Z",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004642D0": {
+  "name": "?find@?$stree@HPAVCSoundSemaphoreInfo@@U?$less@H@usnd@@@usnd@@QAE?AUiterator@12@ABH@Z",
+  "src": "src/SND/sndcsoundsemaphore.cpp",
+  "len": 96,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00465430": {
+  "name": "?_M_construct_null@?$sbasic_string@DU?$sallocator@D@usnd@@@usnd@@QAEXPAD@Z",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00465B70": {
+  "name": "CLinkTypeActor::CLinkTypeActor",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 234,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00465C80": {
+  "name": "CLinkTypeActor::~CLinkTypeActor",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 148,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00465DB0": {
+  "name": "CLinkTypeActor::mfn_poGetActorFromIdInTypeActorInstance",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004660C0": {
+  "name": "usnd::_Rb_tree_rebalance_for_erase",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 959,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00466480": {
+  "name": "CLinkTypeActor::FUN_00466480",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00466730": {
+  "name": "CLinkTypeActor::FUN_00466730",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 75,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00466780": {
+  "name": "?_Erase@?$stree@HPAVCLinkActor@@U?$less@H@usnd@@@usnd@@QAEXPAU?$sTreeNode@U?$spair@$$CBHPAVCLinkActor@@@usnd@@@2@@Z",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004667E0": {
+  "name": "?_Insert@?$stree@HPAVCLinkMicro@@U?$less@H@usnd@@@usnd@@QAE?AUiterator@12@PAUsTreeLink@2@0ABU?$spair@$$CBHPAVCLinkMicro@@@2@@Z",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 442,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004669A0": {
+  "name": "CSoundSemaphoreCont::~CSoundSemaphoreCont",
+  "src": "src/SND/sndcsoundsemaphorecont.cpp",
+  "len": 206,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00466B00": {
+  "name": "CSoundSemaphoreCont::mfn_vDelete",
+  "src": "src/SND/sndcsoundsemaphorecont.cpp",
+  "len": 100,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00466B70": {
+  "name": "CSoundSemaphoreCont::mfn_poAddSoundSemaphore",
+  "src": "src/SND/sndcsoundsemaphorecont.cpp",
+  "len": 414,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00466D10": {
+  "name": "CSoundSemaphoreCont::mfn_bSynchroSoundSemaphore",
+  "src": "src/SND/sndcsoundsemaphorecont.cpp",
+  "len": 299,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00466E40": {
+  "name": "CSoundSemaphoreCont::mfn_bRemoveSoundSemaphore",
+  "src": "src/SND/sndcsoundsemaphorecont.cpp",
+  "len": 112,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00466EB0": {
+  "name": "?_Erase@?$stree@HPAVCSoundSemaphore@@U?$less@H@usnd@@@usnd@@QAEXPAU?$sTreeNode@U?$spair@$$CBHPAVCSoundSemaphore@@@usnd@@@2@@Z",
+  "src": "src/SND/sndcsoundsemaphorecont.cpp",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00467560": {
+  "name": "CExtraEventActor::~CExtraEventActor",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 131,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004675F0": {
+  "name": "FUN_004675F0",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 111,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00467660": {
+  "name": "CExtraEventActor::mfn_bApplyRollOff",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 130,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004676F0": {
+  "name": "CExtraEventActor::mfn_bApplySectorActivation",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 182,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004677B0": {
+  "name": "CExtraEventActor::mfn_bApplyAllParams",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 186,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00467870": {
+  "name": "CExtraEventActor::mfn_bApplyPositionAndVelocity",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 399,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00467E90": {
+  "name": "CExtraEventActor::mfn_bExecute",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 228,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00467F80": {
+  "name": "??0?$slist_base@H@usnd@@QAE@ABU?$sallocator@H@1@@Z",
+  "src": "src/SND/sndclinkactor.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046AC30": {
+  "name": "?_M_allocate_block@?$sstring_base@DU?$sallocator@D@usnd@@@usnd@@QAEXI@Z",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 70,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C3A0": {
+  "name": "CSoundSemaphore::CSoundSemaphore",
+  "src": "src/SND/sndcsoundsemaphore.cpp",
+  "len": 77,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C3F0": {
+  "name": "CSoundSemaphore::~CSoundSemaphore",
+  "src": "src/SND/sndcsoundsemaphore.cpp",
+  "len": 248,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C580": {
+  "name": "CSoundSemaphore::mfn_bAddSoundRequest",
+  "src": "src/SND/sndcsoundsemaphore.cpp",
+  "len": 356,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C6F0": {
+  "name": "CSoundSemaphore::FUN_0046C6F0",
+  "src": "src/SND/sndcsoundsemaphore.cpp",
+  "len": 98,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C760": {
+  "name": "?_Erase@?$stree@HPAVCSoundSemaphoreInfo@@U?$less@H@usnd@@@usnd@@QAEXPAU?$sTreeNode@U?$spair@$$CBHPAVCSoundSemaphoreInfo@@@usnd@@@2@@Z",
+  "src": "src/SND/sndcsoundsemaphore.cpp",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C790": {
+  "name": "CLinkActor::~CLinkActor",
+  "src": "src/SND/sndclinkactor.cpp",
+  "len": 196,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C860": {
+  "name": "CLinkActor::mfn_poGetExtraEventActorInstance",
+  "src": "src/SND/sndclinkactor.cpp",
+  "len": 64,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CB00": {
+  "name": "CLinkActor::mfn_bExecuteActorInstance",
+  "src": "src/SND/sndclinkactor.cpp",
+  "len": 302,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CC30": {
+  "name": "CLinkActor::FUN_0046CC30",
+  "src": "src/SND/sndclinkactor.cpp",
+  "len": 75,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CC80": {
+  "name": "CLinkActor::mfn_bSynchroniseActorInstance",
+  "src": "src/SND/sndclinkactor.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CCC0": {
+  "name": "??0CBoolRefParam@@QAE@PAH@Z",
+  "src": "src/SND/sndcboolrefparam.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CCE0": {
+  "name": "CBoolRefParam::CBoolRefParam",
+  "src": "src/SND/sndcboolrefparam.cpp",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CD00": {
+  "name": "CBoolRefParam::f_vSetValue",
+  "src": "src/SND/sndcboolrefparam.cpp",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CD30": {
+  "name": "CBoolRefParam::f_bGetValue",
+  "src": "src/SND/sndcboolrefparam.cpp",
+  "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CD60": {
+  "name": "FUN_0046CD60",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 45,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10541,6 +11003,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046CDF0": {
+  "name": "fn_bCreateVolumeModifier",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 224,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046CED0": {
+  "name": "usnd::_S_copy",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046CF00": {
   "name": "fn_s32GetVolumeModifier",
   "src": "src/SND/sndvolume.cpp",
@@ -10555,10 +11031,52 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046CF80": {
+  "name": "FUN_0046CF80",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 221,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046D060": {
   "name": "fn_bGetVolumeLineModifierString",
   "src": "src/SND/sndvolume.cpp",
   "len": 68,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D0B0": {
+  "name": "FUN_0046D0B0",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 337,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D310": {
+  "name": "FUN_0046D310",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 72,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D3D0": {
+  "name": "CLinkMicroCont::CLinkMicroCont",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 156,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D470": {
+  "name": "CLinkMicroCont::mfn_s32AddMicroInstance",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 459,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D640": {
+  "name": "CLinkMicroCont::mfn_bRemoveMicroInstance",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 170,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10569,10 +11087,108 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046D790": {
+  "name": "CLinkMicroCont::mfn_bSynchroMicroInstance",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 100,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046D800": {
   "name": "CLinkMicroCont::mfn_roGetInstance",
   "src": "src/SND/sndclinkmicrocont.cpp",
   "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D850": {
+  "name": "CLinkMicroCont::~CLinkMicroCont",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 141,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D8E0": {
+  "name": "?_Erase@?$stree@HPAVCLinkMicro@@U?$less@H@usnd@@@usnd@@QAEXPAU?$sTreeNode@U?$spair@$$CBHPAVCLinkMicro@@@usnd@@@2@@Z",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D910": {
+  "name": "CLinkCallbackResObjCont::FUN_0046D910",
+  "src": "src/SND/sndclinkcallbackresobjcont.cpp",
+  "len": 192,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D9D0": {
+  "name": "CLinkCallbackResObjCont::mfn_bSynchroCallbackInstance",
+  "src": "src/SND/sndclinkcallbackresobjcont.cpp",
+  "len": 86,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046ED60": {
+  "name": "?insert@?$slist@H@usnd@@QAE?AUiterator@12@U312@ABH@Z",
+  "src": "src/SND/sndcsoundsemaphorecont.cpp",
+  "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046F8B0": {
+  "name": "?_M_create_node@?$stree@HPAVCLinkMicro@@U?$less@H@usnd@@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBHPAVCLinkMicro@@@usnd@@@2@ABU?$spair@$$CBHPAVCLinkMicro@@@2@@Z",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471A50": {
+  "name": "?_M_create_node@?$slist@H@usnd@@QAEPAU?$sListNode@H@2@ABH@Z",
+  "src": "src/SND/sndclinkactor.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004723B0": {
+  "name": "usnd::sstring::~sstring",
+  "src": "src/SND/snd3d.cpp",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047B330": {
+  "name": "CLinkCallbackResObj::CLinkCallbackResObj",
+  "src": "src/SND/sndclinkcallbackresobj.cpp",
+  "len": 52,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047B370": {
+  "name": "CLinkCallbackResObj::~CLinkCallbackResObj",
+  "src": "src/SND/sndclinkcallbackresobj.cpp",
+  "len": 23,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047B390": {
+  "name": "CLinkCallbackResObj::mfn_bSynchroCallbackResObj",
+  "src": "src/SND/sndclinkcallbackresobj.cpp",
+  "len": 188,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00484880": {
+  "name": "usnd::salloc::_S_dealloc",
+  "src": "src/SND/sndclinkmicrocont.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00494BF0": {
+  "name": "??1?$slist@PAVCResObj@@@usnd@@QAE@XZ",
+  "src": "src/SND/snd3d.cpp",
+  "len": 54,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -21969,6 +22585,20 @@
   "name": "COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes",
   "src": "src/COL/CsSphElt.c",
   "len": 537,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00575010": {
+  "name": "?begin@?$stree@HPAVCLinkTypeActor@@U?$less@H@usnd@@@usnd@@QAE?AUiterator@12@XZ",
+  "src": "src/SND/snd3d.cpp",
+  "len": 14,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00576900": {
+  "name": "?end@?$slist@H@usnd@@QAE?AUiterator@12@XZ",
+  "src": "src/SND/sndclinkactor.cpp",
+  "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  }

@@ -7,7 +7,7 @@ LINK 6.00.8447, `-O2 -Gy`).
 
 ## Status
 
-**`RaymanM.exe`**: 7449 game functions (1,309,320 bytes; C++ unwind funclets, import thunks and the statically linked D3DX8 and IJG JPEG libraries excluded). **3119 are byte-exact** (40.99% of the code) and 1 more are written but not yet exact.
+**`RaymanM.exe`**: 7449 game functions (1,309,320 bytes; C++ unwind funclets, import thunks and the statically linked D3DX8 and IJG JPEG libraries excluded). **3209 are byte-exact** (42.01% of the code) and 1 more are written but not yet exact.
 
 | Module | Written | Byte-exact | Exact bytes |
 |---|---:|---:|---:|
@@ -16,6 +16,7 @@ LINK 6.00.8447, `-O2 -Gy`).
 | GLI | 308 | 308 | 40,987 |
 | IPT | 175 | 175 | 16,835 |
 | AGO | 128 | 128 | 54,559 |
+| SND | 125 | 125 | 14,927 |
 | MEC | 95 | 95 | 33,874 |
 | INO | 62 | 62 | 12,421 |
 | GEO | 51 | 51 | 9,905 |
@@ -23,7 +24,6 @@ LINK 6.00.8447, `-O2 -Gy`).
 | HIE | 46 | 46 | 9,037 |
 | FIL | 42 | 42 | 4,871 |
 | SCT | 40 | 40 | 4,496 |
-| SND | 35 | 35 | 1,605 |
 | INT | 30 | 30 | 15,732 |
 | Mat | 28 | 28 | 11,474 |
 | PLD | 25 | 25 | 5,125 |
@@ -47,7 +47,7 @@ LINK 6.00.8447, `-O2 -Gy`).
 | GliGlou | 2 | 2 | 31 |
 | PIC | 1 | 1 | 259 |
 
-_Generated on 2026-12-23._
+_Generated on 2026-12-24._
 
 Progress is also published as an objdiff report (`docs/progress/report.json`) for
 [recomp.fyi](https://recomp.fyi).

@@ -46,7 +46,7 @@ extern long FUN_0049B500(char *szText1, char *szText2, long l3);
 extern long FUN_0049B470(long l1);
 extern long FUN_0049B5D0(long l1, char *szText, char *szResult);
 extern long FUN_0049B590(void);
-extern long __stdcall FUN_00461980(HIE_tdstSuperObject *hPerso, long lType, long l3);
+extern long __stdcall SND_fn_s32GetSoundHandleState(HIE_tdstSuperObject *hPerso, long lType, long l3);
 extern long DAT_005B012C, DAT_005B0130, DAT_005B0134, DAT_005B0138, DAT_005B013C;
 
 tdstNodeInterpret *FUN_00500AD0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
@@ -128,7 +128,7 @@ tdstNodeInterpret *FUN_005005C0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 		break;
 	}
 	M_EvalNextParameter(&stParam);
-	M_Full_GetSetParam_Integer(p_stValue, FUN_00461980(p_SuperObjPerso, lType, M_GetSetParam_lValue(&stParam)));
+	M_Full_GetSetParam_Integer(p_stValue, SND_fn_s32GetSoundHandleState(p_SuperObjPerso, lType, M_GetSetParam_lValue(&stParam)));
 	return p_stTree;
 }
 
