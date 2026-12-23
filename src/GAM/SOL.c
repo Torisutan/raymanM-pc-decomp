@@ -7,6 +7,7 @@
 #include "MEC/dnmdynam.h"
 #include "GAM/Actions/StdGame.h"
 #include "GAM/SOL.h"
+#include "AI/WPWayPt.h"
 
 extern void MAT_fn_vSetRotationVectors(MAT_tdstTransformation*, MTH3D_tdstVector*, MTH3D_tdstVector*, MTH3D_tdstVector*);
 extern unsigned char GAM_g_ucNbMovedOnes;
@@ -16,6 +17,16 @@ extern void MAT_fn_vCompose(MAT_tdstTransformation*, MAT_tdstTransformation*, MA
 extern void MAT_fn_vNormalize(MAT_tdstTransformation*);
 extern void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL);
 extern void fn_vReinitSOLRotation(struct tdstSuperObjectLinks_* _hSOL);
+
+extern void MAT_M_vCopyMatrix(MAT_tdstTransformation* _hDst, MAT_tdstTransformation* _hSrc);
+extern void MAT_fn_vGetRotationVectors(MAT_tdstTransformation*, MTH3D_tdstVector*, MTH3D_tdstVector*, MTH3D_tdstVector*);
+
+void GAM_fn_vAddMovedOneToTable(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _p_stMove)
+{
+        GAM_a_hSolTableOfMovedOnesInTrame[GAM_g_ucNbMovedOnes] = (int)_hSpo;
+        MTH3D_M_vCopyVector(&GAM_a_stSolTableOfMoves[GAM_g_ucNbMovedOnes], _p_stMove);
+        GAM_g_ucNbMovedOnes++;
+}
 
 unsigned char GAM_fn_bIsMovedOne(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _p_stMove)
 {
@@ -70,6 +81,35 @@ unsigned int GAM_AlreadyReferencedInSOLinks(tdstSuperObjectLinks* _hSOL, void* _
             return ul + 1;
     }
     return 0;
+}
+
+void GAM_fn_vAddObjetToSOLinks(tdstSuperObjectLinks* _hSOL, void* _pLinkedObj, tdeSOL_ObjType _eType, MAT_tdstTransformation* p_MatrixInit, tdeSOL_ObjPersistence _ePersistence)
+{
+    unsigned int* p_ulNbLinkedObjects;
+
+    p_ulNbLinkedObjects = &_hSOL->ulNbLinkedObjects;
+    if (GAM_AlreadyReferencedInSOLinks(_hSOL, _pLinkedObj))
+        return;
+
+    switch (_ePersistence)
+    {
+    case eSOL_Persistent:
+        GAM_fn_vReAllocSOL(_hSOL, 1);
+        break;
+    case eSOL_NonPersistent:
+        if (_hSOL->ulNbLinkedObjects < _hSOL->ulNbLinksAllocated) {
+            (*p_ulNbLinkedObjects)++;
+            break;
+        }
+        return;
+    default:
+        return;
+    }
+
+    (*(void***)&_hSOL->LinkedObj)[*p_ulNbLinkedObjects - 1] = _pLinkedObj;
+    _hSOL->eTypeOfLinkedObj[*p_ulNbLinkedObjects - 1] = _eType;
+    _hSOL->ePersistenceOfLinkedObj[*p_ulNbLinkedObjects - 1] = _ePersistence;
+    _hSOL->POS_InitOfLinkedObj[*p_ulNbLinkedObjects - 1] = *p_MatrixInit;
 }
 
 tdstSuperObjectLinks* SOL_SearchSOLFromSPO(HIE_tdstSuperObject* _hSPO)

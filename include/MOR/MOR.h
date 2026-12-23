@@ -19,8 +19,8 @@ extern "C" {
 #include "MOR/Specif/morph.h"
 
 ACP_tdxIndex MOR_fn_xPrepareMorph (HIE_tdxHandleToSuperObject _hActorSuperObject ,
-                                   ACP_tdxIndex _xStartIndexInObjectTable , ACP_tdxIndex _xEndIndexInObjectTable   ,
-								   int _iNbMillisecond , int _iStart , int _iEnd ,
+                                   ACP_tdxIndex _xStartIndexInObjectTable , ACP_tdxIndex *_axEndIndexInObjectTable ,
+                                   unsigned char _ucNbTarget , int _iNbMillisecond , float *_axStart , float *_axEnd ,
                                    unsigned char _ucMorphType , ACP_tdxIndex _xChannelIndex);
 
 ACP_tdxIndex MOR_fn_xStopMorph    (HIE_tdxHandleToSuperObject _hActorSuperObject , unsigned short _xChannelNumber);

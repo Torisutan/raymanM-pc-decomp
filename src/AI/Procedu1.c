@@ -139,6 +139,7 @@
 #include "POS/PosPubSt.h"
 #include "IPT/IPT_Str.h"
 #include "COL/CollObj.h"
+#include "GAM/ZdxStuff.h"
 
 extern unsigned short AI_gs_uwNbrBatchOrder;
 extern struct AI_tdstBatchOrder_ AI_gs_a_stBatchSetPersoTab[20];
@@ -273,6 +274,31 @@ tdstNodeInterpret* fn_p_stBatchSynchroPersoWithPerso(HIE_tdstSuperObject* p_Supe
     return p_stTree;
 }
 
+extern void IPT_fn_vSetKeyboardAxesForPadNumber(unsigned char ucPadNumber, IPT_tdstEntryElement* hKeyLeft, IPT_tdstEntryElement* hKeyRight, IPT_tdstEntryElement* hKeyUp, IPT_tdstEntryElement* hKeyDown, IPT_tdstEntryElement* hKeyAction);
+
+tdstNodeInterpret* fn_p_stChangeGameMaterialZDx(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    HIE_tdstSuperObject* hPerso;
+    int lZoneNumber;
+    tdeProcedureId eProcedureId;
+    eProcedureId = p_stTree[-1].uId.eProcedureId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lZoneNumber = stParam.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    switch (eProcedureId) {
+    case eProc_ChangeGameMaterialZDE:
+        fn_hGetGeometricZdxOfTypeAtIndex(2, (unsigned short)(lZoneNumber - 1), hPerso);
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(0x28, 0);
+        break;
+    }
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_SPO_p_stChangeFlag(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stValue;
@@ -317,6 +343,30 @@ tdstNodeInterpret* fn_SPO_p_stChangeFlag(HIE_tdstSuperObject* p_SuperObjPerso, t
     default:
         break;
     }
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stInitKeyBoardDirections(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    unsigned char ucPadNumber;
+    IPT_tdstEntryElement* hKeyUp;
+    IPT_tdstEntryElement* hKeyDown;
+    IPT_tdstEntryElement* hKeyLeft;
+    IPT_tdstEntryElement* hKeyRight;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucPadNumber = (unsigned char)((stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (float)stParam.uParam.lValue);
+    if (ucPadNumber > 15) ucPadNumber = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hKeyUp = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hKeyDown = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hKeyLeft = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hKeyRight = (IPT_tdstEntryElement*)stParam.uParam.lValue;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    IPT_fn_vSetKeyboardAxesForPadNumber(ucPadNumber, hKeyLeft, hKeyRight, hKeyUp, hKeyDown, (IPT_tdstEntryElement*)stParam.uParam.lValue);
     return p_stTree;
 }
 

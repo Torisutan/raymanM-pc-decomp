@@ -132,6 +132,40 @@ void __cdecl fn_vTransferSpeedInformationPLA_DNM(HIE_tdstSuperObject *p_SuperObj
         MEC_vImposeRelativeRotation(p_stDynamics, p_MthRotationMatrix);
 }
 
+extern void FUN_004E8510(void);
+extern void fn_vInitDistanceAct(void);
+extern void fn_vInitRecherchePerso(void);
+
+void __cdecl fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj)
+{
+    AI_tdstMind         *p_stMind;
+    MS_tdxHandleToBrain  h_Brain;
+
+    fn_v3dDataUpdateBrainCounter(p_stSuperObj);
+
+    if (!fn_b3dDataCanComputeBrain(p_stSuperObj))
+        return;
+    if ((h_Brain = M_GetMSHandle(p_stSuperObj, Brain)) == NULL)
+        return;
+    if ((p_stMind = M_pstGetMindOfBrain(h_Brain)) == NULL)
+        return;
+
+    fn_v3dDataUpdateMainBrainCounter(M_GetMSHandle(p_stSuperObj, 3dData));
+    gcGlobAleat = (char)fn_uw3dDataGetMainBrainCounter(M_GetMSHandle(p_stSuperObj, 3dData));
+
+    FUN_004E8510();
+    fn_vInitDistanceAct();
+    fn_vInitRecherchePerso();
+
+    if (!fn_bDoReflexPerso(p_stSuperObj))
+    {
+
+        if ((h_Brain = M_GetMSHandle(p_stSuperObj, Brain)) != NULL)
+            if ((p_stMind = M_pstGetMindOfBrain(h_Brain)) != NULL)
+                fn_bDoIntelligencePerso(p_stSuperObj);
+    }
+}
+
 /* 0x00442050 */
 void __cdecl fn_vMakeCharacterMechanicallyReact(HIE_tdstSuperObject *p_stSuperObj)
 {

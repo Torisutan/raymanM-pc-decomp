@@ -22,6 +22,8 @@
 #include "AI/VarType.h"
 #include "AI/AITools.h"
 #include "AI/FuncRay2.h"
+#include "GAM/TextFrmt.h"
+#include "MEC/dnmdynam.h"
 
 extern float g_DistanceActMin;
 extern float g_DistanceActMax;
@@ -52,4 +54,32 @@ void fn_vInitRecherchePerso(void)
 void fn_vSetCharacterMaskedForResearch(HIE_tdstSuperObject* hCharacter)
 {
     g_hCharacterMaskedForResearch = hCharacter;
+}
+
+extern void MAT_M_vSetTranslation(MAT_tdstTransformation* h, MTH3D_tdstVector* v);
+extern HIE_tdstSuperObject* fn_hGetNearestActorInSectorWithAnyCustombit(HIE_tdstSuperObject* _hMe, HIE_tdstSuperObject* _hSector, unsigned int _ulFilterCustomBits, tdeFuncId _eFuncId);
+
+tdstNodeInterpret* fn_p_stCINEGetGenerateEvent(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    tdeFuncId eFuncId;
+    int lLastEvent;
+    char* p_szString;
+    tdstGetSetParam stParam;
+    CINE_tdstCine* hCine;
+    eFuncId = *((tdeFuncId*)p_stTree - 2);
+    if (eFuncId == eFunc_CINEGetGenerateEvent) {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        p_szString = fn_szGetStringFromTextOrStringParam(&stParam);
+        hCine = CINE_fn_pFindCine(p_szString);
+        if (hCine != NULL) {
+            lLastEvent = hCine->lGenerateEvent;
+            hCine->lGenerateEvent = 0;
+        } else
+            lLastEvent = 0;
+        p_stValue->uParam.lValue = lLastEvent; p_stValue->eType = (tdeVariableType)6;
+        return p_stTree;
+    } else {
+        fn_vOnAIErm_M_UpdateLastError(39, NULL);
+    }
+    return p_stTree;
 }

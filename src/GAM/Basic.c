@@ -76,14 +76,6 @@ long __cdecl fn_lAToI(char *szString)
 #include "FIL/Specif/PC_Ini.h"
 #include "GAM/Actions/Specif/PC_MSPrtSrc.h"
 
-void GAM_fn_vSetEngineInFixMode(void)
-{
-    GEO_xSelectMemoryChannel(4);
-    GAM_fn_vSetGameMemoryInFix();
-    AI_fn_vAIUseFixMemory();
-    SAI_fn_vSAIUseFixMemory();
-}
-
 void fn_vSetFirstLevelName(char *_szName)
 {
     strcpy(g_stEngineStructure.szFirstLevelName, _szName);
@@ -190,6 +182,27 @@ void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, uns
         else
             *p_DisplayMode &= ~0x400000;
     }
+}
+
+extern long GAM_gs_tdeLoadingMode;
+extern void HMU_fn_vSetMemoriesInFixMode(void);
+extern void HMU_fn_vSetMemoriesInLevelMode(void);
+extern unsigned char HMU_fn_ucGetFixNormalMemoryBlock(void);
+extern unsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);
+extern void GLI_vSignalCurrentMemoryChannel(unsigned char ucChannel);
+
+void GAM_fn_vSetEngineInFixMode(void)
+{
+    GAM_gs_tdeLoadingMode = 0;
+    HMU_fn_vSetMemoriesInFixMode();
+    GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock());
+}
+
+void GAM_fn_vSetEngineInLevelMode(void)
+{
+    GAM_gs_tdeLoadingMode = 1;
+    HMU_fn_vSetMemoriesInLevelMode();
+    GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
 }
 
 void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)

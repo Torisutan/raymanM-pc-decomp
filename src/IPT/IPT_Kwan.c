@@ -328,6 +328,111 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_SequencePadEnd(IPT_tdstKeyWordEleme
     return (ucReturn);
 }
 
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxePosition(IPT_tdstKeyWordElement *_hKeyWordElement)
+{
+    unsigned char ucReturn = IPT_C_FALSE;
+    INO_tdstDevice *hDevice;
+    long lAxis;
+    float dfPosition = MTH_C_ZERO;
+    INO_PC_tdstMouseState *p_stMouse;
+
+    if (IPT_PC_g_bMouseEnabled == 0)
+    {
+        IPT_g_hNextParameter = _hKeyWordElement + 4;
+        return IPT_C_FALSE;
+    }
+
+    hDevice = IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].hDeviceHandle;
+
+    IPT_g_hNextParameter = _hKeyWordElement + 1;
+    lAxis = IPT_g_hNextParameter->u_ElementUnion.swJoyAction;
+
+    IPT_g_hNextParameter++;
+    IPT_g_hNextParameter++;
+
+    if (IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucValideAndActiveDevice == IPT_C_ActivateDevice)
+    {
+        switch (lAxis)
+        {
+            case 0:
+                p_stMouse = (INO_PC_tdstMouseState *)hDevice->m_p_stState;
+                dfPosition = p_stMouse->fPosX;
+                if ((float)p_stMouse->lRawX * (1.0f / 255.0f) != MTH_C_ZERO)
+                    ucReturn = IPT_C_TRUE;
+                break;
+            case 1:
+                p_stMouse = (INO_PC_tdstMouseState *)hDevice->m_p_stState;
+                dfPosition = p_stMouse->fPosY;
+                if ((float)p_stMouse->lRawY * (1.0f / 255.0f) != MTH_C_ZERO)
+                    ucReturn = IPT_C_TRUE;
+                break;
+        }
+    }
+
+    IPT_g_h_ActualEntryInput->xAnalogicValue = dfPosition * IPT_KW_xJoyAxisScale;
+
+    IPT_g_hNextParameter++;
+
+    return ucReturn;
+}
+
+unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseAxeValue(IPT_tdstKeyWordElement *_hKeyWordElement)
+{
+    unsigned char ucReturn;
+    INO_tdstDevice *hDevice;
+    long lAxis, lMinValue, lMaxValue;
+    float dfPosition = MTH_C_ZERO, dfTest;
+    long lTest;
+    INO_PC_tdstMouseState *p_stMouse;
+
+    if (IPT_PC_g_bMouseEnabled == 0)
+    {
+        IPT_g_hNextParameter = _hKeyWordElement + 4;
+        return IPT_C_FALSE;
+    }
+
+    hDevice = IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].hDeviceHandle;
+
+    IPT_g_hNextParameter = _hKeyWordElement + 1;
+    lAxis = IPT_g_hNextParameter->u_ElementUnion.swJoyAction;
+
+    IPT_g_hNextParameter++;
+    lMinValue = IPT_g_hNextParameter->u_ElementUnion.swJoyValueMin;
+
+    IPT_g_hNextParameter++;
+    lMaxValue = IPT_g_hNextParameter->u_ElementUnion.swJoyValueMax;
+
+    if (IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucValideAndActiveDevice == IPT_C_ActivateDevice)
+    {
+        switch (lAxis)
+        {
+            case 0:
+                p_stMouse = (INO_PC_tdstMouseState *)hDevice->m_p_stState;
+                dfPosition = (float)p_stMouse->lRawX * (1.0f / 255.0f);
+                break;
+            case 1:
+                p_stMouse = (INO_PC_tdstMouseState *)hDevice->m_p_stState;
+                dfPosition = (float)p_stMouse->lRawY * (1.0f / 255.0f);
+                break;
+            case 2:
+                p_stMouse = (INO_PC_tdstMouseState *)hDevice->m_p_stState;
+                dfPosition = (float)p_stMouse->lRawZ * (1.0f / 255.0f);
+                break;
+        }
+    }
+
+    dfTest = dfPosition * IPT_KW_xJoyAxisScale;
+    lTest = (long)dfTest;
+    ucReturn = (lTest >= lMinValue && lTest <= lMaxValue) ? IPT_C_TRUE : IPT_C_FALSE;
+
+    if (ucReturn == IPT_C_TRUE)
+        IPT_g_h_ActualEntryInput->xAnalogicValue = dfTest;
+
+    IPT_g_hNextParameter++;
+
+    return ucReturn;
+}
+
 /* 0x00406340 */
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustPressed(IPT_tdstKeyWordElement *_hKeyWordElement)
 {

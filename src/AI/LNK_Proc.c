@@ -154,6 +154,43 @@ extern int g_hSuperObjectHit;
 extern void fn_vComputeCollideResult(HIE_tdstSuperObject* hSender);
 extern int bSendData;
 
+extern unsigned short ui_BCPindexRead;
+extern int agoType;
+
+tdstNodeInterpret* LNK_fn_p_InitAll(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    int k;
+
+    for (k = 0; k < 8; k++) {
+        linkStructure[k].p_GhostLinkSPO = 0;
+        linkStructure[k].p_LinkSPO = 0;
+        linkStructure[k].iLinkID = -1;
+    }
+    ui_BCPindexWrite = 0;
+    ui_BCPindexRead = 0;
+    for (k = 0; k < 1000; k++) {
+        a_NetBuffer[k].Time = 30000000;
+    }
+    agoType = 21;
+    vNullVector.xX = 0; vNullVector.xY = 0; vNullVector.xZ = 0;
+    return p_stTree;
+}
+
+extern float agoXParam;
+
+tdstNodeInterpret* LNK_fn_p_SetAgo(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stValue;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    agoType = stValue.uParam.lValue;
+    if (agoType < 0) agoType = 0;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    agoXParam = stValue.uParam.xValue;
+
+    return p_stTree;
+}
+
 tdstNodeInterpret* LNK_fn_p_GetNoCutPoints(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     tdeFuncId eFuncId;
@@ -309,7 +346,7 @@ tdstNodeInterpret * LNK_fn_SetSendDataRate(HIE_tdstSuperObject * p_SuperObjPerso
 }
 
 extern unsigned short ui_BCPindexRead;
-extern volatile int agoType;
+extern int agoType;
 extern float agoXParam;
 extern void fn_StateConstructor(LinkActorType* p_link);
 extern void LNK_vCheckCollisionParticle(LinkActorType* p_link);

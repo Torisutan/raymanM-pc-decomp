@@ -73,7 +73,7 @@ extern float PS2_dl_cosf(float val);
 extern float PS2_dl_sinf(float val);
 extern float AGO2_g_pfCosTable[512];
 extern float fabsf(float x);
-extern void GLI_vDrawWorldTwoTrianglesWithUVs(GLD_tdstViewportAttributes* p_stViewport, float* p1, float* p2, float* p3, float* p4, float* p5, float* p6, float U1, float V1, float U2, float V2, float U3, float V3, float U4, float V4, struct GLI_tdstMaterial_* pMaterial);
+extern void GLI_vDrawWorldTwoTrianglesWithUVs(GLD_tdstViewportAttributes* p_stViewport, float* p1, float* p2, float* p3, float U1, float V1, float U2, float V2, float* p4, float* p5, float* p6, float U3, float V3, float U4, float V4, struct GLI_tdstMaterial_* pMaterial);
 extern unsigned int g_AGO2_MEM_NbOfAllocatedBlocs;
 extern unsigned int g_AGO2_MEM_NumberOfFreeZones;
 extern AGO2_MEM_FreeZone g_AGO2_MEM_FreeZones[1000];
@@ -394,6 +394,71 @@ void AGO2_vProcessAllParts(void)
         if (p->pSizingFunction)
             p->pSizingFunction(p);
     }
+}
+
+void AGO2_vDisplayAllParts(GLD_tdstViewportAttributes *_p_stViewport)
+{
+    unsigned int i;
+    unsigned int j;
+    AGO2_Part *p;
+    float xAlphaTemp;
+    unsigned int BaseID;
+    void *pCurrentMaterial;
+    unsigned int NextMaterialIndex;
+    unsigned int DisplayPending;
+    unsigned int SkipThisOne;
+
+    g_AGO2_p_stViewport = (int)_p_stViewport;
+    xAlphaTemp = GLI_vGetGlobalAlpha();
+    memset(g_pAGO2TypesDisplayed, 0, sizeof(g_pAGO2TypesDisplayed));
+    for (i = 0; i < g_ulNumberOfAgos2; i++)
+        g_pAGO2Parts[i].InternalHasBeenDisplayed = 0;
+    while (1)
+    {
+        for (i = 0; i < g_ulNumberOfAgos2 && g_pAGO2TypesDisplayed[g_pAGO2Parts[i].ulBaseID] == 1; i++);
+        if (i >= g_ulNumberOfAgos2)
+            break;
+        BaseID = g_pAGO2Parts[i].ulBaseID;
+        g_pAGO2TypesDisplayed[BaseID] = 1;
+        do
+        {
+            pCurrentMaterial = NULL;
+            DisplayPending = 0;
+            NextMaterialIndex = g_ulNumberOfAgos2;
+            for (j = i; j < g_ulNumberOfAgos2; j++)
+            {
+                p = &g_pAGO2Parts[j];
+                if (p->ulBaseID == BaseID && !p->InternalHasBeenDisplayed)
+                {
+                    SkipThisOne = 0;
+                    if (!DisplayPending)
+                    {
+                        if (g_pAGO2Types[BaseID].pStartDisplayFunction)
+                            g_pAGO2Types[BaseID].pStartDisplayFunction(_p_stViewport);
+                        DisplayPending = 1;
+                        pCurrentMaterial = (void *)p->pMaterial1;
+                    }
+                    else if ((void *)p->pMaterial1 != pCurrentMaterial)
+                    {
+                        NextMaterialIndex = j;
+                        SkipThisOne = 1;
+                    }
+                    g_AGO_AnimTimeScale = p->fAnimTimeScale;
+                    if (!SkipThisOne)
+                    {
+                        if (p->pDisplayFnct)
+                            p->pDisplayFnct(p);
+                        p->InternalHasBeenDisplayed = 1;
+                    }
+                }
+            }
+            if (DisplayPending && g_pAGO2Types[BaseID].pEndDisplayFunction)
+                g_pAGO2Types[BaseID].pEndDisplayFunction(_p_stViewport);
+        } while (NextMaterialIndex != g_ulNumberOfAgos2);
+    }
+    GLI_vEndWorldSprites();
+    g_AGO_AnimTimeScale = 1.0f;
+    GLI_vSetGlobalAlpha(xAlphaTemp);
 }
 
 AGO2_Part* AGO2_bIsTypeAlreadyExists(unsigned int PartType)
@@ -1196,6 +1261,118 @@ void AGO2_ShrinkFire(AGO2_Part* p)
         p->ulType |= 1;
 }
 
+extern void GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector *pPosition, struct GLI_tdstMaterial_ *pMaterial, float SizeX, float SizeY, float U1, float V1, float U2, float V2, GLD_tdstViewportAttributes *p_stViewport, unsigned int AnimTime);
+
+void AGO2_DisplayFireWall(AGO2_Part *p)
+{
+    MTH3D_tdstVector pdir;
+    MTH3D_tdstVector v1;
+    MTH3D_tdstVector Vertical;
+    MTH3D_tdstVector stStart;
+    MTH3D_tdstVector stEnd;
+    int i;
+    int CurrentAnim;
+    int y;
+    float U1;
+    float V1;
+    float TimeDif;
+    float U2;
+    float V2;
+
+    MTH3D_M_vSubVector(&pdir, (MTH3D_tdstVector *)&p->Direction, (MTH3D_tdstVector *)&p->Position);
+    MTH3D_M_vNormalizeVector(&pdir, &pdir);
+    MTH3D_M_vSetVectorElements(&Vertical, 0.0f, 0.0f, 1.0f);
+    MTH3D_M_vCrossProductVector(&v1, &Vertical, &pdir);
+    MTH3D_M_vMulScalarVector(&pdir, 10.0f, &pdir);
+    MTH3D_M_vSubVector(&stStart, (MTH3D_tdstVector *)&p->Position, &pdir);
+    MTH3D_M_vAddVector(&stEnd, (MTH3D_tdstVector *)&p->Position, &pdir);
+    {
+        MTH3D_tdstVector stStep;
+        MTH3D_tdstVector Pos;
+
+        MTH3D_M_vSubVector(&stStep, &stEnd, &stStart);
+        MTH3D_M_vMulScalarVector(&stStep, 0.1f, &stStep);
+        TimeDif = 0.0f;
+        Pos.xX = stStep.xX * TimeDif + stStart.xX;
+        Pos.xY = stStep.xY * TimeDif + stStart.xY;
+        Pos.xZ = stStep.xZ * TimeDif + stStart.xZ + 1.0f;
+        TimeDif = g_ffFrameTime - (float)p->AnimTime;
+        TimeDif = TimeDif * 0.83333331f;
+        TimeDif = TimeDif - (float)(long)TimeDif;
+        CurrentAnim = (long)(TimeDif * 16.0f);
+        for (i = 0; i < 10; i++)
+        {
+            y = CurrentAnim >> 2;
+            U1 = (float)(CurrentAnim - (y << 2)) / 4.0f;
+            V1 = (float)y / 4.0f;
+            GLI_vSetGlobalAlpha(AGO2_M_xRand(127.0f, 255.0f));
+            U2 = U1 + 0.25f;
+            V2 = V1 + 0.25f;
+            GLI_vDrawWorldSpriteWithUVsOpt(&Pos, (struct GLI_tdstMaterial_ *)p->pMaterial1, 1.0f, 2.0f, U1, V1, U2, V2, (GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, p->AnimTime);
+            CurrentAnim += i + 10;
+            while (CurrentAnim >= 16)
+                CurrentAnim -= 16;
+            MTH3D_M_vAddVector(&Pos, &Pos, &stStep);
+        }
+    }
+    p->ulType |= 1;
+}
+
+void AGO2_DisplayFireWall2(AGO2_Part *p)
+{
+    MTH3D_tdstVector pdir;
+    MTH3D_tdstVector v1;
+    MTH3D_tdstVector Vertical;
+    MTH3D_tdstVector stStart;
+    MTH3D_tdstVector stEnd;
+    int i;
+    int CurrentAnim;
+    int y;
+    float U1;
+    float V1;
+    float TimeDif;
+    float U2;
+    float V2;
+
+    MTH3D_M_vSubVector(&pdir, (MTH3D_tdstVector *)&p->Direction, (MTH3D_tdstVector *)&p->Position);
+    MTH3D_M_vNormalizeVector(&pdir, &pdir);
+    MTH3D_M_vSetVectorElements(&Vertical, 0.0f, 0.0f, 1.0f);
+    MTH3D_M_vCrossProductVector(&v1, &Vertical, &pdir);
+    MTH3D_M_vMulScalarVector(&pdir, 10.0f, &pdir);
+    MTH3D_M_vSubVector(&stStart, (MTH3D_tdstVector *)&p->Position, &pdir);
+    MTH3D_M_vAddVector(&stEnd, (MTH3D_tdstVector *)&p->Position, &pdir);
+    {
+        MTH3D_tdstVector stStep;
+        MTH3D_tdstVector Pos;
+
+        MTH3D_M_vSubVector(&stStep, &stEnd, &stStart);
+        MTH3D_M_vMulScalarVector(&stStep, 0.033333335f, &stStep);
+        TimeDif = 0.0f;
+        Pos.xX = stStep.xX * TimeDif + stStart.xX;
+        Pos.xY = stStep.xY * TimeDif + stStart.xY;
+        Pos.xZ = stStep.xZ * TimeDif + stStart.xZ + 2.0f;
+        TimeDif = g_ffFrameTime - (float)p->AnimTime;
+        TimeDif = TimeDif * 1.3333334f;
+        TimeDif = TimeDif - (float)(long)TimeDif;
+        CurrentAnim = (long)(TimeDif * 16.0f);
+        for (i = 0; i < 30; i++)
+        {
+            y = CurrentAnim >> 2;
+            U1 = (float)(CurrentAnim - (y << 2)) / 4.0f;
+            V1 = (float)y / 4.0f;
+            GLI_vSetGlobalAlpha(255.0f);
+            U2 = U1 + 0.25f;
+            V2 = V1 + 0.25f;
+            GLI_vDrawWorldSpriteWithUVsOpt(&Pos, (struct GLI_tdstMaterial_ *)p->pMaterial1, 3.0f, 3.0f, U1, V1, U2, V2, (GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, p->AnimTime);
+            CurrentAnim += i + 10;
+            while (CurrentAnim >= 16)
+                CurrentAnim -= 16;
+            MTH3D_M_vAddVector(&Pos, &Pos, &stStep);
+        }
+    }
+    p->ulType |= 1;
+}
+
 unsigned char AGO2_CreateFFRing(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pParam1, void *pParam2, float xParam1, float xParam2, float xParam3, float xParam4, HIE_tdstSuperObject *hSuperObject, unsigned int ulChannel)
 {
     p->xSize[0] = xParam1;
@@ -1300,6 +1477,128 @@ void AGO2_DisplayFFRing(AGO2_Part *p)
     p->ulType |= 1;
 }
 
+extern void FUN_0051ec00(MTH3D_tdstVector *p_stDest, MTH3D_tdstVector *p_stSource);
+extern void GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector *pPosition, struct GLI_tdstMaterial_ *pMaterial, float SizeX, float SizeY, float U1, float V1, float U2, float V2, GLD_tdstViewportAttributes *p_stViewport, unsigned int AnimTime);
+
+void AGO2_DisplayFFWhirl(AGO2_Part *p)
+{
+    int i;
+    int j;
+    float p1b[3];
+    float p1h[3];
+    float p2b[3];
+    float p2h[3];
+    float cos1;
+    float sin1;
+    float CurrentHeight;
+    float DiameterMul;
+    float AlphaVal;
+    float CurrentAngle;
+
+    p->Direction.xX *= 0.5f;
+    CurrentHeight = 0.0f;
+    AlphaVal = 255.0f;
+    CurrentAngle = g_ffFrameTime * -30.75f;
+    for (j = 0; (float)j < 5.0f; j++)
+    {
+        cos1 = (float)(cos(CurrentAngle) * 0.25);
+        sin1 = (float)(sin(CurrentAngle) * 0.25);
+        for (i = 0; (float)i < 12.0f; i++)
+        {
+            p1b[0] = cos1 * p->Direction.xY + p->Position.xX;
+            p1b[1] = sin1 * p->Direction.xY + p->Position.xY;
+            p1b[2] = CurrentHeight + p->Position.xZ + 3.3f;
+            p1h[0] = cos1 * p->Direction.xY + p->Position.xX;
+            p1h[1] = sin1 * p->Direction.xY + p->Position.xY;
+            p1h[2] = CurrentHeight + p->Position.xZ;
+            CurrentAngle += 0.52359879f;
+            cos1 = (float)(cos(CurrentAngle) * 0.25);
+            sin1 = (float)(sin(CurrentAngle) * 0.25);
+            CurrentHeight += 0.2f;
+            p2b[0] = cos1 * p->Direction.xY + p->Position.xX;
+            p2b[1] = sin1 * p->Direction.xY + p->Position.xY;
+            p2b[2] = CurrentHeight + p->Position.xZ + 3.3f;
+            p2h[0] = cos1 * p->Direction.xY + p->Position.xX;
+            p2h[1] = sin1 * p->Direction.xY + p->Position.xY;
+            p2h[2] = CurrentHeight + p->Position.xZ;
+            GLI_vSetGlobalAlpha(AlphaVal);
+            AlphaVal -= 5.0f;
+            if (AlphaVal <= 0.0f)
+                AlphaVal = 0.0f;
+            GLI_vDrawWorldQuadOpt((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, p2b, p1b, p1h, p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        }
+    }
+    CurrentHeight = 0.0f;
+    AlphaVal = 255.0f;
+    CurrentAngle = g_ffFrameTime * 12.55f;
+    DiameterMul = 1.0f;
+    for (j = 0; (float)j < 5.0f; j++)
+    {
+        cos1 = (float)(cos(CurrentAngle) * DiameterMul * 0.25);
+        sin1 = (float)(sin(CurrentAngle) * DiameterMul * 0.25);
+        for (i = 0; (float)i < 12.0f; i++)
+        {
+            p1b[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p1b[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p1b[2] = CurrentHeight + p->Position.xZ + 3.2f;
+            p1h[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p1h[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p1h[2] = CurrentHeight + p->Position.xZ;
+            CurrentAngle += 0.52359879f;
+            cos1 = (float)(cos(CurrentAngle) * DiameterMul * 0.25);
+            sin1 = (float)(sin(CurrentAngle) * DiameterMul * 0.25);
+            CurrentHeight += 0.15f;
+            DiameterMul += 0.013f;
+            p2b[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p2b[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p2b[2] = CurrentHeight + p->Position.xZ + 3.2f;
+            p2h[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p2h[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p2h[2] = CurrentHeight + p->Position.xZ;
+            GLI_vSetGlobalAlpha(AlphaVal);
+            AlphaVal -= 4.5f;
+            if (AlphaVal <= 0.0f)
+                AlphaVal = 0.0f;
+            GLI_vDrawWorldQuadOpt((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, p2b, p1b, p1h, p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        }
+    }
+    CurrentHeight = 0.0f;
+    AlphaVal = 255.0f;
+    CurrentAngle = g_ffFrameTime * 20.55f;
+    DiameterMul = 1.0f;
+    for (j = 0; (float)j < 5.0f; j++)
+    {
+        cos1 = (float)(cos(CurrentAngle) * DiameterMul * 0.25);
+        sin1 = (float)(sin(CurrentAngle) * DiameterMul * 0.25);
+        for (i = 0; (float)i < 12.0f; i++)
+        {
+            p1b[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p1b[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p1b[2] = CurrentHeight + p->Position.xZ + 3.2f;
+            p1h[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p1h[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p1h[2] = CurrentHeight + p->Position.xZ;
+            CurrentAngle += 0.52359879f;
+            cos1 = (float)(cos(CurrentAngle) * DiameterMul * 0.25);
+            sin1 = (float)(sin(CurrentAngle) * DiameterMul * 0.25);
+            CurrentHeight += 0.175f;
+            DiameterMul += 0.01f;
+            p2b[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p2b[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p2b[2] = CurrentHeight + p->Position.xZ + 3.2f;
+            p2h[0] = sin1 * p->Direction.xY + p->Position.xX;
+            p2h[1] = cos1 * p->Direction.xY + p->Position.xY;
+            p2h[2] = CurrentHeight + p->Position.xZ;
+            GLI_vSetGlobalAlpha(AlphaVal);
+            AlphaVal -= 4.0f;
+            if (AlphaVal <= 0.0f)
+                AlphaVal = 0.0f;
+            GLI_vDrawWorldQuadOpt((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, p2b, p1b, p1h, p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        }
+    }
+    p->ulType |= 1;
+}
+
 void AGO2_DisplayForceField(AGO2_Part* p)
 {
     AGO2_BalloonPart* pParticleArrayOrg;
@@ -1382,6 +1681,48 @@ unsigned char AGO2_CreateIce(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D 
     return 1;
 }
 
+void FUN_0051ec00(MTH3D_tdstVector *p_stDest, MTH3D_tdstVector *p_stSource)
+{
+    float x;
+    MTH3D_tdstVector stTemp;
+
+    x = p_stSource->xX;
+    stTemp.xY = p_stSource->xY * 0.53186071f + p_stSource->xZ * 0.84683186f;
+    stTemp.xZ = p_stSource->xZ * 0.53186071f - p_stSource->xY * 0.84683186f;
+    p_stDest->xX = x * -0.4441306f - stTemp.xZ * 0.89596206f;
+    p_stDest->xY = stTemp.xY;
+    p_stDest->xZ = x * 0.89596206f - stTemp.xZ * -0.4441306f;
+}
+
+void DisplayIcePic(AGO2_Part *p, float radius, float smallRadius, MTH3D_tdstVector *Temp1, MTH3D_tdstVector *Temp2, MTH3D_tdstVector *Temp3)
+{
+    MTH3D_tdstVector DestVtx;
+    MTH3D_tdstVector SourceVtx1;
+    MTH3D_tdstVector SourceVtx2;
+    MTH3D_tdstVector SourceVtx3;
+    MTH3D_tdstVector R1;
+    MTH3D_tdstVector R2;
+    MTH3D_tdstVector R3;
+
+    FUN_0051ec00(&R1, Temp1);
+    FUN_0051ec00(&R2, Temp2);
+    FUN_0051ec00(&R3, Temp3);
+    SourceVtx1.xX = p->Position.xX - R2.xX * smallRadius - R3.xX * smallRadius;
+    SourceVtx1.xY = p->Position.xY - R2.xY * smallRadius - R3.xY * smallRadius;
+    SourceVtx1.xZ = p->Position.xZ - R2.xZ * smallRadius - R3.xZ * smallRadius;
+    SourceVtx2.xX = p->Position.xX - R2.xX * smallRadius + R3.xX * smallRadius;
+    SourceVtx2.xY = p->Position.xY - R2.xY * smallRadius + R3.xY * smallRadius;
+    SourceVtx2.xZ = p->Position.xZ - R2.xZ * smallRadius + R3.xZ * smallRadius;
+    SourceVtx3.xX = p->Position.xX + R2.xX * smallRadius;
+    SourceVtx3.xY = p->Position.xY + R2.xY * smallRadius;
+    SourceVtx3.xZ = p->Position.xZ + R2.xZ * smallRadius;
+    DestVtx.xX = p->Position.xX + R1.xX * radius;
+    DestVtx.xY = p->Position.xY + R1.xY * radius;
+    DestVtx.xZ = p->Position.xZ + R1.xZ * radius;
+    GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, (float *)&SourceVtx1, (float *)&SourceVtx2, (float *)&SourceVtx3, (float *)&DestVtx, 0.0f, 0.0f, 1.0f, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+    GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, (float *)&SourceVtx2, (float *)&SourceVtx1, (float *)&DestVtx, (float *)&SourceVtx3, 0.0f, 0.0f, 1.0f, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+}
+
 void AGO2_DisplayIce(AGO2_Part* p)
 {
     float radius;
@@ -1440,6 +1781,145 @@ void AGO2_DisplayIce(AGO2_Part* p)
     MTH3D_M_vSetVectorElements(&Temp1, -0.707f, -0.707f, -0.707f);
     AGO_Define_OrthogonalVectors(&Temp1, &Temp2, &Temp3);
     DisplayIcePic(p, radius, smallRadius, &Temp1, &Temp2, &Temp3);
+}
+
+void AGO2_ProcessForceField(AGO2_Part *p)
+{
+    AGO2_BalloonPart *pParticleArray;
+    unsigned int i;
+    unsigned int j;
+    int FoundOneValidParticle;
+    MTH3D_tdstVector CenteredPoints[4];
+    float cos1;
+    float sin1;
+    float x;
+    float y;
+
+    pParticleArray = (AGO2_BalloonPart *)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    FoundOneValidParticle = 0;
+    if (pParticleArray == NULL)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        p->ulType |= 1;
+        return;
+    }
+    for (i = 0; i < p->GroupNumber; pParticleArray++, i++)
+    {
+        pParticleArray->fTransparency -= pParticleArray->fTransparencySpeed * g_fTimeDifference;
+        cos1 = (float)cos(pParticleArray->f_GSpeed * g_fTimeDifference);
+        sin1 = (float)sin(pParticleArray->f_GSpeed * g_fTimeDifference);
+        if (pParticleArray->fTransparency > 0.0f)
+        {
+            FoundOneValidParticle = 1;
+            for (j = 0; j < 4; j++)
+            {
+                CenteredPoints[j].xX = pParticleArray->Points[j].xX - p->Position.xX;
+                CenteredPoints[j].xY = pParticleArray->Points[j].xY - p->Position.xY;
+                CenteredPoints[j].xZ = pParticleArray->Points[j].xZ - p->Position.xZ;
+                x = CenteredPoints[j].xX * cos1 + CenteredPoints[j].xY * sin1;
+                y = CenteredPoints[j].xY * cos1 - CenteredPoints[j].xX * sin1;
+                CenteredPoints[j].xX = x;
+                CenteredPoints[j].xY = y;
+            }
+            for (j = 0; j < 4; j++)
+            {
+                pParticleArray->Points[j].xX = CenteredPoints[j].xX + p->Position.xX;
+                pParticleArray->Points[j].xY = CenteredPoints[j].xY + p->Position.xY;
+                pParticleArray->Points[j].xZ = CenteredPoints[j].xZ + p->Position.xZ;
+            }
+        }
+    }
+    if (!FoundOneValidParticle)
+        p->ulType |= 1;
+}
+
+unsigned char AGO2_CreateForceField(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
+{
+    unsigned int i;
+    unsigned int NumberOfParticlesCreated;
+    AGO2_BalloonPart *pParticleArray;
+    AGO2_BalloonPart *pParticleArrayOrg;
+    float AngleNumSteps;
+    float ZStep;
+    float AngleStep;
+    float delta;
+    float cos1;
+    float sin1;
+    float cos2;
+    float sin2;
+    float z;
+    float z2;
+    float SqrtOneMinusSquaredZ;
+    float SqrtOneMinusSquaredZ2;
+
+    p->GroupNumber = ParticleNumber;
+    p->hGroup = AGO2_MEM_Alloc(ParticleNumber * sizeof(AGO2_BalloonPart));
+    if (p->hGroup == 0)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return 0;
+    }
+    pParticleArrayOrg = (AGO2_BalloonPart *)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (pParticleArrayOrg == NULL)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return 0;
+    }
+    NumberOfParticlesCreated = 0;
+    pParticleArray = pParticleArrayOrg;
+    AngleNumSteps = Direction->xZ;
+    ZStep = (25.0f - AngleNumSteps) * 0.02f;
+    if (ZStep < 0.1f)
+        ZStep = 0.1f;
+    AngleStep = 6.2831855f / AngleNumSteps;
+    for (z = -0.9f; z < 0.8f; z += ZStep)
+    {
+        z2 = z + ZStep;
+        delta = 0.0f;
+        SqrtOneMinusSquaredZ = (float)sqrt(1.0f - z * z);
+        SqrtOneMinusSquaredZ2 = (float)sqrt(1.0f - z2 * z2);
+        for (i = 0; (float)i < AngleNumSteps; delta += AngleStep, i++)
+        {
+            if (NumberOfParticlesCreated < p->GroupNumber)
+            {
+                cos1 = (float)cos(delta);
+                sin1 = (float)sin(delta);
+                cos2 = (float)cos(delta + AngleStep);
+                sin2 = (float)sin(delta + AngleStep);
+                pParticleArray->Points[0].xX = cos1 * SqrtOneMinusSquaredZ * xParam1 + p->Position.xX;
+                pParticleArray->Points[0].xY = sin1 * SqrtOneMinusSquaredZ * xParam1 + p->Position.xY;
+                pParticleArray->Points[0].xZ = z * xParam1 + p->Position.xZ;
+                pParticleArray->Points[1].xX = cos2 * SqrtOneMinusSquaredZ * xParam1 + p->Position.xX;
+                pParticleArray->Points[1].xY = sin2 * SqrtOneMinusSquaredZ * xParam1 + p->Position.xY;
+                pParticleArray->Points[1].xZ = z * xParam1 + p->Position.xZ;
+                pParticleArray->Points[2].xX = cos2 * SqrtOneMinusSquaredZ2 * xParam1 + p->Position.xX;
+                pParticleArray->Points[2].xY = sin2 * SqrtOneMinusSquaredZ2 * xParam1 + p->Position.xY;
+                pParticleArray->Points[2].xZ = z2 * xParam1 + p->Position.xZ;
+                pParticleArray->Points[3].xX = cos1 * SqrtOneMinusSquaredZ2 * xParam1 + p->Position.xX;
+                pParticleArray->Points[3].xY = sin1 * SqrtOneMinusSquaredZ2 * xParam1 + p->Position.xY;
+                pParticleArray->Points[3].xZ = z2 * xParam1 + p->Position.xZ;
+                { float f = pParticleArray->Points[0].xX; pParticleArray->CenterPosition.xX = (f + pParticleArray->Points[1].xX) * 0.5f; }
+                { float f = pParticleArray->Points[0].xY; pParticleArray->CenterPosition.xY = (f + pParticleArray->Points[1].xY) * 0.5f; }
+                { float f = pParticleArray->Points[0].xZ; pParticleArray->CenterPosition.xZ = (f + pParticleArray->Points[2].xZ) * 0.5f; }
+                pParticleArray->VertexUVs[0][0] = (cos1 + 1.0f) * 0.5f;
+                pParticleArray->VertexUVs[0][1] = (z + 1.0f) * 0.5f;
+                pParticleArray->VertexUVs[1][0] = (cos2 + 1.0f) * 0.5f;
+                pParticleArray->VertexUVs[1][1] = (z2 + 1.0f) * 0.5f;
+                pParticleArray->RotationAngles.xX = AGO2_M_xRand(-30.0f, 30.0f);
+                pParticleArray->RotationAngles.xY = AGO2_M_xRand(-30.0f, 30.0f);
+                pParticleArray->RotationAngles.xZ = AGO2_M_xRand(-30.0f, 30.0f);
+                pParticleArray->fTransparency = xParam2;
+                pParticleArray->fTransparencySpeed = xParam3;
+                pParticleArray->HasBeenDisplayed = 0;
+                pParticleArray->f_GSpeed = xParam4;
+                pParticleArray++;
+                NumberOfParticlesCreated++;
+            }
+        }
+    }
+    p->GroupNumber = NumberOfParticlesCreated;
+    return 1;
 }
 
 unsigned char AGO2_CreateCylinder(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pParam1, void *pParam2, float xParam1, float xParam2, float xParam3, float xParam4, HIE_tdstSuperObject *hSuperObject, unsigned int ulChannel)

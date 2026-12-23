@@ -2415,6 +2415,49 @@ tdstNodeInterpret* fn_p_stJFFTXTSettings(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
+extern void IPO_fn_vSetChangeOfRLITable(unsigned char _ucIndex, unsigned int _ulDuration, unsigned char _bSmooth);
+extern void IPO_fn_vSetAddRLITable(unsigned char _ucIndex, unsigned int _ulDuration, float _fRatio);
+extern void IPO_fn_vSetRLITransitionsBlocking(char _cBlocking);
+
+tdstNodeInterpret* fn_p_stRLIProcedure2(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdeProcedureId eProcedureId;
+    unsigned int ulDuration;
+    unsigned char ucValue;
+    unsigned char ucSmooth;
+    tdstGetSetParam stParam;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    switch (eProcedureId)
+    {
+    case eProc_TransitionRLI:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucValue = (stParam.eType == E_vt_Float) ? (unsigned char)MTH_M_xRealToLong(stParam.uParam.xValue) : (unsigned char)stParam.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ulDuration = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uParam.xValue) : stParam.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucSmooth = (stParam.eType == E_vt_Float) ? (unsigned char)MTH_M_xRealToLong(stParam.uParam.xValue) : (unsigned char)stParam.uParam.lValue;
+        IPO_fn_vSetChangeOfRLITable(ucValue, ulDuration, ucSmooth);
+        return p_stTree;
+    case eProc_AddRLI:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucValue = (stParam.eType == E_vt_Float) ? (unsigned char)MTH_M_xRealToLong(stParam.uParam.xValue) : (unsigned char)stParam.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ulDuration = (stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uParam.xValue) : stParam.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        IPO_fn_vSetAddRLITable(ucValue, ulDuration, (stParam.eType == E_vt_Float) ? stParam.uParam.xValue : (float)stParam.uParam.lValue);
+        return p_stTree;
+    case eProc_BlockingRLITransitions:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucValue = (stParam.eType == E_vt_Float) ? (unsigned char)MTH_M_xRealToLong(stParam.uParam.xValue) : (unsigned char)stParam.uParam.lValue;
+        IPO_fn_vSetRLITransitionsBlocking(ucValue);
+        return p_stTree;
+    }
+
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stSetVSyncWait(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcedureId;
@@ -2474,6 +2517,39 @@ tdstNodeInterpret* fn_p_stDisplaySegment(HIE_tdstSuperObject* p_SuperObjPerso, t
         return p_stTree;
     }
 
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stLoadingLevel(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    tdeProcedureId eProcedureId;
+    char cLevel;
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    if (eProcedureId != eProc_SetLoadingLevel) return p_stTree;
+    else
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+
+        cLevel = (stParam.eType == E_vt_Float) ? (char)MTH_M_xRealToLong(stParam.uParam.xValue) : (char)stParam.uParam.lValue;
+
+        switch (cLevel)
+        {
+        case 1:
+            GAM_fn_vSetLoadingLevel("S");
+            break;
+
+        case 2:
+            GAM_fn_vSetLoadingLevel("M");
+            break;
+
+        default:
+            GAM_fn_vSetLoadingLevel(NULL);
+
+        }
+
+    }
     return p_stTree;
 }
 

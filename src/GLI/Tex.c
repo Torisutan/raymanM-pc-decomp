@@ -178,3 +178,13 @@ void __cdecl TEX_fn_vComputeLODForAllTextures(void)
         lIdx++;
     } while (lIdx < 1024);
 }
+
+extern void FUN_0040F250(long lNumber, long lTextureMode, int bReload);
+
+void __cdecl GLI_vDownLoadTexture(int bReload)
+{
+    GLI_vAllocLoadingBloc();
+    GLI_g_ulNumberOfLoadedTexture = 0;
+    FUN_0040F250(0, GLI_lGetTextureMode(), bReload);
+    GLI_vUnAllocLoadingBloc();
+}

@@ -225,3 +225,33 @@ void fn_vDesinitInactivePerso()
 		}
 	}
 }
+
+void __cdecl fn_vSendBackGroundColor(HIE_tdstSuperObject *_hSprObjSector)
+{
+	ACP_tdxIndex							xI;
+	SECT_tdxHandleOfSectorObject			hSectorObject;
+	SECT_tdxHandleOfElementLstStaticLights	hStaticLightsElement;
+
+	hSectorObject=(SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+
+	LST2_M_StaticForEachElementOf
+		(
+		&(hSectorObject->stListOfStaticLights),
+		hStaticLightsElement,
+		xI
+		)
+	{
+		if ((ACP_tdxIndex)GLI_lGetLightType(hStaticLightsElement->hStaticLights) == GLI_C_lFogLight)
+		{
+			struct GEO_tdstColor_	stColor;
+			GLI_xGetLightBackgroundColor(hStaticLightsElement->hStaticLights, &stColor);
+			GLD_bSetBackgroundColorForDevice(
+				fn_hGetGLDDevice(0),
+				RGB(
+				(char)(MTH_M_xRealToLong(MTH_M_xMul(stColor.xR, MTH_M_xLongToReal(255)))),
+				(char)(MTH_M_xRealToLong(MTH_M_xMul(stColor.xG, MTH_M_xLongToReal(255)))),
+				(char)(MTH_M_xRealToLong(MTH_M_xMul(stColor.xB, MTH_M_xLongToReal(255))))));
+			break;
+		}
+	}
+}

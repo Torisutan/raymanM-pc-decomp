@@ -167,3 +167,23 @@ int WPARCLST_fn_lGetWeight(struct WP_tdstListOfArc_* hListOfArc, struct WP_tdstG
     }
     return -1;
 }
+
+
+WP_tdHandleOfArc __cdecl WPARC_CreateArc(WP_tdhGraphNode hNode, long lWeight,
+                                         unsigned long ulCapability)
+{
+    WP_tdHandleOfArc hNewArc;
+
+#line 284 ".\\AIBase\\WParc.c"
+    hNewArc = (WP_tdHandleOfArc)HMU_fn_p_vMalloc(sizeof(WP_tdstWayArc), 1);
+
+    if (hNewArc != NULL) {
+        LST2_M_DynamicInitElement(hNewArc);
+        hNewArc->m_hNode = hNode;
+        hNewArc->m_ulCapabilityInit = ulCapability;
+        hNewArc->m_ulCapability = ulCapability;
+        hNewArc->m_lWeightInit = lWeight;
+        hNewArc->m_lWeight = lWeight;
+    }
+    return (hNewArc);
+}

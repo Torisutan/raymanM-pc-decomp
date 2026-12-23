@@ -53,6 +53,39 @@ void IPO_fn_vLevelReInitRLI(void)
     IPO_fn_vReInitIPO((HIE_tdstSuperObject*)gp_stActualWorld);
 }
 
+extern void IPO_fn_vSetRadiosityFromIndex(IPO_tdstInstanciatedPhysicalObject* _hInstanciatedPhysicalObject, char _cRadiosityIndex);
+extern long IPO_g_ucNumberOfRLITables;
+extern char* IPO_g_a_szAdditionnalRLITables[10];
+extern int strcasecmp(const char*, const char*);
+extern void IPO_fn_vUpdateAllIPOAfterTransition(HIE_tdstSuperObject* _hSO);
+extern int ISI_fn_dGetVertexRLILODLightMapU(void*, short);
+extern ISI_tdstColor IPO_g_tdstBlack;
+
+void IPO_fn_vReInitIPO(HIE_tdstSuperObject* _hSO)
+{
+    IPO_tdstInstanciatedPhysicalObject* hIPO;
+    HIE_tdstSuperObject* hChild;
+
+    for (hChild = _hSO->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+    {
+        IPO_fn_vReInitIPO(hChild);
+    }
+
+    if (_hSO->ulTypeOfLinkedObject == 0x20)
+    {
+        hIPO = _hSO->hLinkedObject.p_stInstanciatedPhysicalObject;
+
+        if (hIPO->hReceivedLightIntensity)
+        {
+            IPO_fn_vSetRadiosityFromIndex(hIPO, 0);
+            hIPO->fLastRatioUsed = 0.0f;
+            hIPO->ulLastTransitionID = -1;
+        }
+
+        GLI_vResetVertexColorsForIPO(hIPO);
+    }
+}
+
 char IPO_fn_bRLITransitionInProgress(void)
 {
     return IPO_g_cTransitionInProgress;
@@ -61,6 +94,50 @@ char IPO_fn_bRLITransitionInProgress(void)
 void IPO_fn_vSetRLITransitionsBlocking(char _cBlocking)
 {
     IPO_g_cBlockingTransitions = _cBlocking;
+}
+
+void IPO_fn_vFrameEndForRLITables(void)
+{
+    char cMustEndTransition;
+
+    if (IPO_g_cTransitionInProgress)
+    {
+        cMustEndTransition = 0;
+        if (IPO_g_cChangeMode == 1)
+        {
+            if (IPO_g_fCurrentGlobalRatio >= 1.0f)
+            {
+                IPO_g_ucCurrentRadiosityIndex = IPO_g_ucNextRadiosityIndex;
+                if (IPO_g_ucCurrentRadiosityIndex == IPO_g_ucRadiosityIndexToReach)
+                {
+                    cMustEndTransition = 1;
+                }
+                else
+                {
+                    IPO_g_fCurrentGlobalRatio = 0.0f;
+                    IPO_g_fCurrentIncrementRatio = 0.0f;
+                    IPO_g_ucNextRadiosityIndex = (unsigned char)((IPO_g_ucCurrentRadiosityIndex + 1) % (unsigned char)IPO_g_ucNumberOfRLITables);
+                }
+            }
+        }
+        else if (IPO_g_cChangeMode == 2)
+        {
+            cMustEndTransition = (IPO_g_fAddWantedRatio > 0.0f && IPO_g_fCurrentGlobalRatio >= IPO_g_fAddWantedRatio) || (IPO_g_fAddWantedRatio < 0.0f && IPO_g_fCurrentGlobalRatio <= IPO_g_fAddWantedRatio);
+        }
+        else
+        {
+            cMustEndTransition = 1;
+        }
+        if (cMustEndTransition)
+        {
+            IPO_g_fPreviousGlobalRatio = IPO_g_fCurrentGlobalRatio;
+            IPO_fn_vUpdateAllIPOAfterTransition(gp_stActualWorld);
+            IPO_g_cChangeMode = 0;
+            IPO_g_fCurrentIncrementRatio = 0.0f;
+            IPO_g_fCurrentGlobalRatio = 0.0f;
+            IPO_g_cTransitionInProgress = 0;
+        }
+    }
 }
 
 void IPO_fn_vInternalComputeRLI_Add(IPO_tdstInstanciatedPhysicalObject* _hIPO, float _fRatio, float _fPreviousRatio)

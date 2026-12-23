@@ -129,6 +129,18 @@ void GEO_xComputeObjectNormals(GEO_tdstGeometricObject *p_stObj)
     }
 }
 
+extern ACP_tdxHandleOfObject GEO_hAllocGeometricObject(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+extern void GEO_vInitGeometricObject(ACP_tdxHandleOfObject p_stObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements);
+
+void GEO_vCreateGeometricObject(
+    ACP_tdxHandleOfObject *p_hObject,
+    ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+{
+    *p_hObject = GEO_hAllocGeometricObject(xNbPoints, xNbElements);
+    GEO_vInitGeometricObject((GEO_tdstGeometricObject *)*p_hObject, xNbPoints, xNbElements);
+    (*p_hObject)->xNbEdges = 0;
+}
+
 /* 0x0050DB20 */
 void GEO_vSetPointOfObject(
     ACP_tdxHandleOfObject hObject,

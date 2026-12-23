@@ -113,6 +113,19 @@ SND_tduRefEvt g_stBeginMapSoundEvent;
 
 extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
 
+extern void AGO_vInit(void);
+extern void GLI_fn_vDoCompleteFadeOut(long lNbFrames);
+extern void fn_vDestructAllFatherSonLinks(void);
+extern void fn_vKillAllAlways(void);
+
+void fn_vDesInitDeadLoop(void)
+{
+    GLI_fn_vDoCompleteFadeOut(4);
+    fn_vDestructAllFatherSonLinks();
+    fn_vKillAllAlways();
+    AGO_vInit();
+}
+
 unsigned char EngineIsFrozen(void)
 {
     return g_stEngineStructure.bEngineFrozen;

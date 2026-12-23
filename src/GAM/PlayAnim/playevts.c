@@ -15,6 +15,8 @@
 
 #include "SND/SND.h"
 #include "SND/sound3D.h"
+#include "HIE/HieSpObj.h"
+#include "SND/sndtype.h"
 
 /* 0x00448060 */
 void fn_vInitAllEvents(HIE_tdstSuperObject *p_stSuperObject, unsigned short uwFirstFrame)
@@ -322,6 +324,32 @@ extern int g_lSoundObjectTypeAmbiance;
 extern int g_lSoundObjectTypeVoice;
 extern unsigned short g_DEMO_AutoPlay;
 extern int SND_CALL SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
+
+void fn_vPlaySubEventsSinceLastOneNoLoop(HIE_tdstSuperObject* _hCharacter, tdstSubAnimInUse* hNewSubAnimInUse)
+{
+    tdstEvent* p_stEvent;
+    unsigned char ucNumberOfEvents;
+
+    p_stEvent = fn_p_GetEventsAddress(hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim, 0, 0);
+    if (p_stEvent != NULL)
+    {
+        ucNumberOfEvents = hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucNumberOfEvents;
+        while ((unsigned char)hNewSubAnimInUse->ucNextEvent != ucNumberOfEvents &&
+               (float)(unsigned int)p_stEvent[hNewSubAnimInUse->ucNextEvent].uwFrameNumber <= hNewSubAnimInUse->xFrameNumber)
+        {
+            if (hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] == 0)
+            {
+                fn_vPlayEvent(&p_stEvent[hNewSubAnimInUse->ucNextEvent], 0, _hCharacter);
+                hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] = GAM_fn_ucGetPeriodOfEvent(&p_stEvent[hNewSubAnimInUse->ucNextEvent]);
+            }
+            else if (hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] != 0xFF)
+            {
+                hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] = hNewSubAnimInUse->d_ucEventActivation[hNewSubAnimInUse->ucNextEvent] - 1;
+            }
+            hNewSubAnimInUse->ucNextEvent = (signed char)(hNewSubAnimInUse->ucNextEvent + 1);
+        }
+    }
+}
 
 void fn_vPlayLastSubEventsBeforeRestart(HIE_tdstSuperObject* _hCharacter, tdstSubAnimInUse* hNewSubAnimInUse)
 {

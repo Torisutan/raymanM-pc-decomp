@@ -95,6 +95,19 @@ int IPT_PC_g_bMouseEnabled = 0;
 
 void __cdecl INO_PC_fn_vReleaseDirectInput(void);
 
+extern void FUN_004C2E30(long lError);
+
+short __cdecl INO_PC_bIsInited(void)
+{
+    if (INO_PC_g_bInited == 0)
+    {
+        FUN_004C2E30(4);
+        return 0;
+    }
+
+    return 1;
+}
+
 /* 0x004C3030 */
 void __cdecl INO_fn_vRelease(void)
 {
@@ -177,6 +190,22 @@ short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice)
         (lInput) = (long)INO_PC_M_xRangedRandom(lMin, lMax);                                \
     else if (ucDraw > 122)                                                                  \
         (lInput) = 0;
+
+short __cdecl INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice)
+{
+    INO_PC_tdstMouseState *pstMouse;
+    unsigned char          ucDraw;
+
+    pstMouse = (INO_PC_tdstMouseState *)pDevice->m_p_stState;
+    pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAccessError) | INO_C_ucAcquired);
+
+    INO_PC_M_vDemoInput(pstMouse->lRawX, -63, 63)
+    INO_PC_M_vDemoInput(pstMouse->lRawY, -63, 63)
+    INO_PC_M_vDemoInput(pstMouse->lRawZ, -63, 63)
+    INO_PC_M_vDemoInput(pstMouse->ulButtons, 0, 255)
+
+    return 1;
+}
 
 /* 0x004C5220 */
 void __cdecl INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice)

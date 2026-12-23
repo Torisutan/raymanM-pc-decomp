@@ -25,6 +25,7 @@
 #include "POS/PosPubSt.h"
 #include "MTH/MTH3D.h"
 #include "SPO/HieExt.h"
+#include "GAM/ZdxStuff.h"
 
 extern void fn_v_TranslateSOL_FromWhere(struct tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector* _p_stCoordinatesAfter, tdeProcedureId _eProcId);
 
@@ -101,6 +102,46 @@ tdstNodeInterpret* fn_p_stWPSetRangeValue(HIE_tdstSuperObject* p_SuperObjPerso, 
     fn_vSetDistanceWaypointMin(stParam.uParam.xValue);
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     fn_vSetDistanceWaypointMax(stParam.uParam.xValue);
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stSetZDxSize(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    int lZoneNumber;
+    COL_tdstCollideObject* hGeoObj;
+    tdeProcedureId eProcedureId;
+    HIE_tdstSuperObject* hNewSuperObjPerso;
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    lZoneNumber = stParam.uParam.lValue;
+    switch (eProcedureId) {
+    case eProc_SetZDMSizeSphere:
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(1, (unsigned short)(lZoneNumber - 1), hNewSuperObjPerso);
+        break;
+    case eProc_SetZDDSizeCone:
+        hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(0, (unsigned short)(lZoneNumber - 1), hNewSuperObjPerso);
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(40, 0);
+        return p_stTree;
+    }
+    if (hGeoObj) {
+        switch (eProcedureId) {
+        case eProc_SetZDMSizeSphere:
+            if (*hGeoObj->d_xListOfElementsTypes == 7) {
+                p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+                { float xRadius = stParam.uParam.xValue; COL_vSetRadiusOfIndexedSphere(hGeoObj, 0, 0, xRadius); }
+            }
+            return p_stTree;
+        case eProc_SetZDDSizeCone:
+            fn_vOnAIErm_M_UpdateLastError(39, 0);
+            return p_stTree;
+        default:
+            break;
+        }
+    }
     return p_stTree;
 }
 

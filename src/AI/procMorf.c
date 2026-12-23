@@ -168,6 +168,38 @@
 
 #include "GAM/PlayAnim/PlayAnim.h"
 
+tdstNodeInterpret* fn_p_stPrepareMorph(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stValue[5];
+    tdeProcedureId eProcedureId;
+    float xEnd;
+    float xStart;
+    HIE_tdstSuperObject* hNewSuperObjPerso;
+    short xEndIndexInObjectTable;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue[0]);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue[1]);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue[2]);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue[3]);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue[4]);
+
+    xEndIndexInObjectTable = stValue[1].uParam.wValue;
+
+    xStart = 0.0f;
+    xEnd = 1.0f;
+
+    if (MOR_fn_xPrepareMorph(p_SuperObjPerso, stValue[0].uParam.wValue, &xEndIndexInObjectTable, 1, stValue[2].uParam.lValue, &xStart, &xEnd, stValue[3].uParam.cValue, stValue[4].uParam.wValue) == -1)
+    {
+        Erm_M_UpdateLastError(AI, C_ucErmDefaultChannel, E_uwAIWarningScriptError, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucNeverStopForDebug, "Morphing requires two objects with the same number of points"); Erm_M_ClearLastError(C_ucErmDefaultChannel);
+    }
+
+    return p_stTree;
+}
+
 /* 0x004FF950 */
 tdstNodeInterpret *__cdecl fn_p_stStopMorph(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)

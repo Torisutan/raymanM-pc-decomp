@@ -2890,3 +2890,48 @@ tdstNodeInterpret* fn_p_st_TXT_Function(HIE_tdstSuperObject* p_SuperObjPerso, td
 
     return p_stTree;
 }
+
+extern float acosf(float x);
+extern unsigned int IPT_fn_ulGetUniqueValueForHandle(IPT_tdstEntryElement* _hElement);
+extern void IPT_fn_vGetJoystickAxesForPadNumber2(unsigned char ucPadNumber, IPT_tdstEntryElement** p_hJoyAxeX, IPT_tdstEntryElement** p_hJoyAxeY);
+extern float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement);
+extern void IPT_fn_vGetJoystickAxesForPadNumber(unsigned char ucPadNumber, IPT_tdstEntryElement** p_hJoyAxeX, IPT_tdstEntryElement** p_hJoyAxeY);
+extern unsigned char IPT_fn_ucGetFirstValidJoystick(void);
+extern void MAT_fn_vSetIdentity(MAT_tdstTransformation* _hMatrix);
+extern void MAT_M_vSetTranslation(MTH4D_tdstVector* p_stDest, MTH3D_tdstVector* p_stSrc);
+extern int fn_iGetActiveMainActors(HIE_tdstSuperObject** pp_SuperObjArray);
+extern void SAV2_fn_xGetASingleValue(char* p_szElementName, void* p_stParam);
+extern void SAV2_fn_vDeletePipelineElement(char* p_szElementName);
+extern void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
+extern unsigned char SAV2_fn_ucGetNumberOfExistingSave(void);
+extern signed char IPT_fn_cPreCreateConstantFFBEffect(unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
+extern signed char IPT_fn_cCreateAndLaunchConstantFFBEffect(unsigned int ulCurrentTime, unsigned char ucPadNumber, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
+extern signed char IPT_fn_cStopFFBEffectWithFade(unsigned int ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber, float xFadeOutStopValue, float xFadeOutTime);
+extern short fn_wBbDeclareVariable2Monitor(void* p_pvVar, int lType, char* szName, int lFlag);
+
+tdstNodeInterpret* fn_p_stMonitoringSetVariable(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    HIE_tdstSuperObject* p_stResultOwnerPerso;
+    long lChannel;
+    char* szVarName;
+    tdstGetSetParam stValue;
+    AI_tdstMind* p_stMind;
+    unsigned char ucVarId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    szVarName = fn_szGetStringFromTextOrStringParam(&stValue);
+    if (p_stTree->eType == 2)
+    {
+        p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &p_stResultOwnerPerso);
+    }
+    else
+    {
+        p_stResultOwnerPerso = p_SuperObjPerso;
+    }
+    p_stMind = p_stResultOwnerPerso->hLinkedObject.p_stCharacter->h_Brain->p_stMind;
+    ucVarId = p_stTree->uParam.ucValue;
+    lChannel = fn_wBbDeclareVariable2Monitor((void*)(p_stMind->p_stDsgMem->p_cDsgMemBuffer + (*p_stMind->p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem), 4, szVarName, 1);
+    p_stValue->uParam.lValue = lChannel;
+    p_stValue->eType = (tdeVariableType)6;
+    return p_stTree + 1;
+}

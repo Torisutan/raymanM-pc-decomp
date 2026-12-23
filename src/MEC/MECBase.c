@@ -39,6 +39,43 @@ MTH_tdxReal MEC_g_xClimbSpeedLimit = 0.7f;
 extern void MAT_fn_vInitTransformationAndType(MAT_tdstTransformation* _hTransform, MAT_tdeTranformationType _eType, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK, MTH3D_tdstVector* _p_stTranslation);
 extern void MAT_fn_vCompose(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hA, MAT_tdstTransformation* _hB);
 
+long MEC_fn_lComputeCall(DNM_tdstDynamics *p_stDynamic,
+                                HIE_tdstSuperObject *hSupObj,
+                                MTH_tdxReal xDT, MTH_tdxReal xCoef)
+{
+    long lNbFrame, lCall;
+    POS_tdxHandleToPosition hPreviousMatrix, hCurrentMatrix;
+    MTH3D_tdstVector *p_stPreviousPosition, *p_stCurrentPosition;
+    MTH3D_tdstVector stVector;
+
+    hCurrentMatrix       = DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic);
+    hPreviousMatrix      = DNM_M_p_stDynamicsGetPreviousMatrix(p_stDynamic);
+    p_stPreviousPosition = POS_fn_p_stGetTranslationVector(hPreviousMatrix);
+    p_stCurrentPosition  = POS_fn_p_stGetTranslationVector(hCurrentMatrix);
+
+    MTH3D_M_vSubVector(&stVector, p_stCurrentPosition, p_stPreviousPosition);
+
+    if ((fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT)
+            == C_ulDNM_RAYMAN_CUSTOM_BIT)
+    {
+        lCall = MTH_M_xRealToLong(MTH_M_xAdd(
+                    MTH_M_xMul(MTH_M_xDiv(MTH3D_M_xNormVector(&stVector),
+                                          C_ulDNM_RAYMAN_ZDM_RADIUS),
+                               xCoef),
+                    MTH_C_ONE));
+    }
+    else
+    {
+
+        lNbFrame = MTH_M_xRealToLong(ceil(MTH_M_xDiv(xDT, M_xGetFrameLength(g_stEngineStructure.stEngineTimer))));
+        lCall = 1;
+        if (lNbFrame > 4 && MTH_M_bGreater(MTH3D_M_xNormVector(&stVector), MTH_C_Inv2))
+            lCall = 2;
+    }
+
+    return lCall;
+}
+
 /* 0x00529950 */
 void __cdecl MEC_vImposeRotationVector(DNM_tdstDynamics *p_stDynamic,
                                        MTH3D_tdstVector *p_stX,

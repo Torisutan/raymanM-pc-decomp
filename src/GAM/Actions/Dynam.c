@@ -115,6 +115,23 @@ void __cdecl fn_v_DynamicAlloc(MS_tdxHandleToDynam h_Dynam, eDynamicSize eSize,
     DNM_M_vDynamicsSetCollisionReport ( p_stDynamic, bCollision );
 }
 
+void fn_v_DynamicFree(MS_tdxHandleToDynam h_Dynam)
+{
+    DNM_tdstDynamics* p_stDynamic;
+
+    p_stDynamic = fn_p_stDynamGetDynamics(h_Dynam);
+    if (p_stDynamic != NULL)
+    {
+        if (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x40000)
+        {
+            if (p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x4000)
+                HMU_fn_vFree((void**)&p_stDynamic->m_tdstDynamicsBaseBlock.m_pstReport, 1);
+            HMU_fn_vFree((void**)&p_stDynamic, 1);
+        }
+        fn_vDynamSetDynamics(h_Dynam, NULL);
+    }
+}
+
 void fn_vDynamFree(tdstEngineObject* p_stObject)
 {
     if (!p_stObject) {

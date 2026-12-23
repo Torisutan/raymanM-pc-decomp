@@ -165,6 +165,17 @@ unsigned char __cdecl fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjP
 
 extern void IPT_fn_vSetGlobalVectorForPadNumber(unsigned char _ucPadNumber, MTH3D_tdstVector *_p_stVector);
 
+extern void IPT_fn_vGetGlobalVectorForPadNumber(unsigned char ucPadNumber, MTH3D_tdstVector* p_stGlobalVector);
+
+unsigned char fn_ucGetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    union { MTH3D_tdstVector stVector; unsigned int a3_ulWord[3]; } uVector;
+
+    IPT_fn_vGetGlobalVectorForPadNumber(AI_g_ucLastMarioPadUsed, &uVector.stVector);
+    ((unsigned int*)p_stGetSetParam)[0] = uVector.a3_ulWord[0]; ((unsigned int*)p_stGetSetParam)[1] = uVector.a3_ulWord[1]; ((unsigned int*)p_stGetSetParam)[2] = uVector.a3_ulWord[2]; p_stGetSetParam->eType = E_vt_Vector;
+    return 1;
+}
+
 unsigned char fn_ucSetFieldPadGlobalVector(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_fn_vSetGlobalVectorForPadNumber(AI_g_ucLastMarioPadUsed, (MTH3D_tdstVector*)p_stGetSetParam);

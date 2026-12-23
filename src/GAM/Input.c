@@ -2,6 +2,38 @@
 #include "AI/Specif/PC_Procedur.h"
 
 #include <stdlib.h>
+#include "mth/mth3d.h"
+#include "gam/actions/collset.h"
+#include "erm/cpaerror.h"
+#include "sai/sai.h"
+#include "gam/zdxstuff.h"
+#include "gam/family.h"
+#include "gam/initenum.h"
+#include "gam/actions/3ddata.h"
+#include "gam/zemem.h"
+#include "gam/errgame.h"
+#include "gam/macros.h"
+#include "IPT/IPT_Main.h"
+
+extern void FUN_0040E530(void);
+
+void fn_vLastDesinitEngine(void)
+{
+    GAM_fn_vSetEngineInFixMode();
+
+    GAM_fn_vDestroyGameDeviceAndViewPorts();
+
+    IPT_fn_vDesinitInput();
+
+    SND_fn_bDesInitDataLoadSnd();
+    FUN_0040E530();
+    SND_fn_iDesInitSound();
+
+    fn_vLastDesinitFamilyStructure();
+
+    DEMO_fn_vDesInitGame();
+
+}
 
 /* 0x0043F380 */
 void __cdecl fnInvertPad(void)

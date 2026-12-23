@@ -155,6 +155,59 @@ void *GAM_fn_hGetWindowHandle(void)
     return (void *)*g_hWnd;
 }
 
+void GAM_PC_fn_vSignalEngineAndPostQuit(void)
+{
+
+    unsigned long *p_ulPausePending = &GAM_PC_g_ulPausePending;
+
+    DWORD ulWait;
+
+    *p_ulPausePending = 0;
+    GAM_PC_fn_vEngineEventControl(1);
+    ulWait = WaitForSingleObject(GAM_PC_g_hEventIsDead, 0);
+    if (ulWait == WAIT_OBJECT_0)
+    {
+        PostMessageA((HWND)(*g_hWnd), WM_QUIT, 0, 0);
+    }
+}
+
+extern void __cdecl MAIN_fn_vSetDeviceWidth(unsigned long ulWidth, unsigned long ulHeight);
+
+void GAM_PC_fn_vResumeAfterFocusReturn(void)
+{
+
+    int iInitialPoll;
+    int iIdle;
+
+    if (GLI_xIsGliInit() == 0 || GAM_PC_g_ulPauseFlag == 0
+        || GAM_PC_g_ulPausePending == 0)
+    {
+        return;
+    }
+
+    iInitialPoll = GAM_PC_fn_bAreBothEventsIdle();
+    if (iInitialPoll == 0)
+    {
+        GAM_PC_fn_vResumeEngineThread();
+        for (iIdle = GAM_PC_fn_bAreBothEventsIdle(); iIdle == 0; iIdle = GAM_PC_fn_bAreBothEventsIdle())
+        {
+
+        }
+    }
+
+    if (WaitForSingleObject(GAM_PC_g_hSemDraw, 500) == WAIT_OBJECT_0)
+    {
+        GLI_PC_fn_bApplyDeferredMode();
+        MAIN_fn_vSetDeviceWidth(GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight());
+        ReleaseSemaphore(GAM_PC_g_hSemDraw, 1, NULL);
+    }
+
+    if (iInitialPoll == 0)
+    {
+        GAM_PC_fn_vEngineEventControl(3);
+    }
+}
+
 #include "IPT/IPT_Main.h"
 #include "IPT/Specif/PC_Main.h"
 

@@ -92,6 +92,44 @@ unsigned char __cdecl SAI_fn_bFreeAnElementFromList(
     return bFound;
 }
 
+unsigned char SAI_fn_bRestoreAnElementFromList(SAI_tdstListEntry* hListEntry)
+{
+    unsigned char bReturn;
+
+    bReturn = 1;
+
+    switch (hListEntry->eFlags & 0xFC00)
+    {
+    case 0x8000:
+        *((signed char*)hListEntry->p_vDataPointer) &= ~hListEntry->uData.stBooleanData.ucCharData;
+        *((signed char*)hListEntry->p_vDataPointer) |= hListEntry->uData.stBooleanData.ucCharData;
+        break;
+    case 0x1000:
+        *((unsigned char*)hListEntry->p_vDataPointer) = hListEntry->uData.ucCharData;
+        break;
+    case 0x2000:
+        *((unsigned short*)hListEntry->p_vDataPointer) = hListEntry->uData.uwShortData;
+        break;
+    case 0x3000:
+        *((unsigned int*)hListEntry->p_vDataPointer) = hListEntry->uData.ulLongData;
+        break;
+    case 0x4000:
+        *((tdLong64*)hListEntry->p_vDataPointer) = hListEntry->uData.i64Long64Data;
+        break;
+    case 0x7000:
+        *((int*)hListEntry->p_vDataPointer) = hListEntry->uData.stPointerData.p_vPointer;
+        break;
+    case 0x5000:
+        memcpy((void*)hListEntry->p_vDataPointer, (void*)hListEntry->uData.stArrayData.p_ucPointer, hListEntry->uData.stArrayData.ulArraySize);
+        break;
+    default:
+        bReturn = 0;
+        break;
+    }
+
+    return bReturn;
+}
+
 /* 0x0053C380 */
 unsigned char __cdecl SAI_fn_bInitAllTableWhen(
     SAI_tdstInternalStructure *p_stInternalStructure, SAI_tdeFlags eUserFlags)
