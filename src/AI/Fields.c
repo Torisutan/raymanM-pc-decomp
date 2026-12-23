@@ -27,6 +27,10 @@ extern void IPT_fn_vSetAnalogForceForPadNumber(unsigned char, float);
 extern void IPT_fn_vSetTrueAnalogForceForPadNumber(unsigned char, float);
 extern void IPT_fn_vSetRotationAngleForPadNumber(unsigned char, float);
 
+extern float IPT_fn_xGetAnalogForceForPadNumber(unsigned char);
+extern float IPT_fn_xGetTrueAnalogForceForPadNumber(unsigned char);
+extern float IPT_fn_xGetRotationAngleForPadNumber(unsigned char);
+
 unsigned char fn_ucSetFieldDefaultFunction(void)
 {
     return 0;
@@ -183,15 +187,36 @@ unsigned char fn_ucSetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam* p
     return 1;
 }
 
+unsigned char fn_ucGetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    *(float*)p_stGetSetParam = IPT_fn_xGetAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed);
+    p_stGetSetParam->eType = E_vt_Float;
+    return 1;
+}
+
 unsigned char fn_ucSetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_fn_vSetAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
     return 1;
 }
 
+unsigned char fn_ucGetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    *(float*)p_stGetSetParam = IPT_fn_xGetTrueAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed);
+    p_stGetSetParam->eType = E_vt_Float;
+    return 1;
+}
+
 unsigned char fn_ucSetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {
     IPT_fn_vSetTrueAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
+    return 1;
+}
+
+unsigned char fn_ucGetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    *(float*)p_stGetSetParam = IPT_fn_xGetRotationAngleForPadNumber(AI_g_ucLastMarioPadUsed);
+    p_stGetSetParam->eType = E_vt_Float;
     return 1;
 }
 
@@ -202,6 +227,15 @@ unsigned char fn_ucSetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam* 
 }
 
 extern void IPT_fn_vSetSectorForPadNumber(unsigned char ucPadNumber, int lSector);
+
+extern int IPT_fn_xGetSectorForPadNumber(unsigned char ucPadNumber);
+
+unsigned char fn_ucGetFieldPadSector(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    *(int*)p_stGetSetParam = IPT_fn_xGetSectorForPadNumber(AI_g_ucLastMarioPadUsed);
+    p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}
 
 unsigned char fn_ucSetFieldPadSector(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
 {

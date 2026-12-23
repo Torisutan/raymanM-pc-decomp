@@ -2,6 +2,19 @@
 #include "GMT/GmtProto.h"
 #include "HMU.h"
 
+GMT_tdstGameMaterial* GMT_fn_hCreateFor3DOS(void)
+{
+    GMT_tdstGameMaterial* hGameMat;
+
+    hGameMat = (GMT_tdstGameMaterial*)HMU_fn_p_vMalloc(sizeof(GMT_tdstGameMaterial), 0);
+    if (hGameMat != NULL) {
+        hGameMat->hSoundMaterial = -1;
+        hGameMat->hCollideMaterial = GMT_C_InvalidCollideMaterial;
+        return hGameMat;
+    }
+    return NULL;
+}
+
 void GMT_fn_vCopyFor3DOS(GMT_tdstGameMaterial* hDst, GMT_tdstGameMaterial* hSrc)
 {
     hDst->hSoundMaterial = hSrc->hSoundMaterial;

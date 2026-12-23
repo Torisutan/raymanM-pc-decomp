@@ -26,6 +26,37 @@
 
 static BOOL bNotCreateDefaultMaterial = TRUE;
 
+extern HIE_tdstSuperObject* SECT_g_hActiveSectorList_Tail;
+extern HIE_tdstSuperObject* SECT_g_hActiveSectorList_Head;
+extern unsigned short SECT_g_uwActiveSectorList_NumberOfElements;
+
+void SECT_fn_vAddSectorInList(HIE_tdstSuperObject* _hSectorSO)
+{
+    SECT_tdstSector* hSector = _hSectorSO->hLinkedObject.p_stSector;
+
+    if (!hSector->ucInList)
+    {
+
+        if (SECT_g_hActiveSectorList_Tail)
+        {
+
+            SECT_g_hActiveSectorList_Tail->hLinkedObject.p_stSector->h_NextSectorInList = _hSectorSO;
+            hSector->h_PreviousSectorInList = SECT_g_hActiveSectorList_Tail;
+
+            SECT_g_hActiveSectorList_Tail = _hSectorSO;
+        }
+        else
+        {
+            SECT_g_hActiveSectorList_Head = SECT_g_hActiveSectorList_Tail = _hSectorSO;
+            hSector->h_PreviousSectorInList = NULL;
+        }
+
+        hSector->h_NextSectorInList = NULL;
+        hSector->ucInList = 1;
+        SECT_g_uwActiveSectorList_NumberOfElements++;
+    }
+}
+
 /* 0x0053DF00 */
 void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
 	struct GLD_tdstViewportAttributes_ *_p_stVpt,

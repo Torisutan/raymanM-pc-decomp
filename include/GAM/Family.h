@@ -28,6 +28,8 @@ typedef struct tdstFamilyList_
 
  unsigned char ucOptimized;
 
+ unsigned char ucStorageBank;
+ unsigned char ucProperties;
 } tdstFamily;
 
 #include "GAM/STRUCTUR/StdObjSt.h"

@@ -63,4 +63,62 @@ typedef struct AGO2_MEM_FreeZone_
 	unsigned long Size;
 } AGO2_MEM_FreeZone;
 
+typedef struct AGO2_RainParticle_
+{
+	struct AGO_V4D_ Position;
+	struct AGO_V4D_ Direction;
+	float xTransparency;
+	unsigned long Flags;
+	unsigned long Pads[2];
+} AGO2_RainParticle;
+
+typedef struct AGO2_BalloonPart_
+{
+	MTH3D_tdstVector CenterPosition;
+	MTH3D_tdstVector Points[4];
+	MTH3D_tdstVector RotationAngles;
+	MTH3D_tdstVector Direction;
+	float VertexUVs[2][2];
+	float fTransparency;
+	float fTransparencySpeed;
+	unsigned long HasBeenDisplayed;
+	float f_GSpeed;
+} AGO2_BalloonPart;
+
+typedef struct AGO2_FlowParticle_
+{
+	struct AGO_V4D_ Position;
+	struct AGO_V4D_ Direction;
+	float xTransparency;
+	unsigned long Flags;
+	unsigned long Pads[2];
+	struct AGO_V4D_ PreviousPosition;
+} AGO2_FlowParticle;
+
+typedef struct AGO2_LeavesParticle_
+{
+	struct AGO_V4D_ Position;
+	struct AGO_V4D_ Direction;
+	struct AGO_V4D_ StillPosition;
+	struct AGO_V4D_ V1;
+	struct AGO_V4D_ V2;
+	struct AGO_V4D_ UsedV1;
+	struct AGO_V4D_ UsedV2;
+	struct AGO_V4D_ Parameters;
+	float xTransparency;
+	unsigned long Flags;
+	float Pads[2];
+} AGO2_LeavesParticle;
+
+typedef struct AGO2_BeeParticle_
+{
+	struct AGO_V4D_ Position;
+	struct AGO_V4D_ Direction;
+	float xTransparency;
+	unsigned long Flags;
+	long Pads[2];
+	struct AGO_V4D_ PreviousPosition;
+	struct AGO_V4D_ Parameters;
+} AGO2_BeeParticle;
+
 #endif

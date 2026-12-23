@@ -96,6 +96,14 @@ typedef struct SECT_tdstSector_
 
 	void *pSkyVisualMaterial;
 	unsigned char FogIntensity;
+
+	struct HIE_tdstSuperObject_ *h_PreviousSectorInList;
+	struct HIE_tdstSuperObject_ *h_NextSectorInList;
+	long lModifierMulIntensity;
+	long lModifierAddIntensity;
+	char cCurrentActivity;
+	char cWantedActivity;
+	unsigned char ucInList;
 } SECT_tdstSector;
 
 #ifndef CODEWARRIOR

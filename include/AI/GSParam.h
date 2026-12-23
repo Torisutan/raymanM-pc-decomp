@@ -68,6 +68,8 @@ typedef union tduGetSetParam_
   struct WP_tdstGraph_        *hGraph;
   struct tdstMacro_        *p_stMacro;
   float                        a_xVectorValue[3];
+  struct GLI_tdstMaterial_     *hVisualMaterial;
+  struct tdstSuperObjectLinks_ *hSOLinks;
 } tduGetSetParam;
 
 typedef union tduGetSetParamForNode_

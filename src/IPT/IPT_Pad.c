@@ -37,3 +37,59 @@ void IPT_fn_vSetRotationAngleForPadNumber(unsigned char ucPadNumber, float xRota
 {
     IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.xRotationAngle = xRotationAngle;
 }
+
+void IPT_fn_vSetSectorForPadNumber(unsigned char ucPadNumber, int lSector)
+{
+    IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].stPadReadingOutput.lSector = lSector;
+}
+
+void IPT_fn_vSetKeyAndPadButtonForPadNumber(unsigned char ucPadNumber, unsigned char ucButtonNumber, IPT_tdstEntryElement* hPadButton, IPT_tdstEntryElement* hKeyButton)
+{
+    IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber] = (int)hPadButton;
+    IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber] = (int)hKeyButton;
+}
+
+unsigned char IPT_fn_bIsValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
+{
+    IPT_tdstEntryElement* hPadButton;
+    IPT_tdstEntryElement* p_stEntryElement;
+
+    hPadButton = (IPT_tdstEntryElement*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
+    p_stEntryElement = (IPT_tdstEntryElement*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
+
+    return (((hPadButton != NULL) && (hPadButton->lState > 0)) || ((p_stEntryElement != NULL) && (p_stEntryElement->lState > 0))) ? (unsigned char)1 : (unsigned char)0;
+}
+
+unsigned char IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
+{
+    IPT_tdstEntryElement* hPadButton;
+    IPT_tdstEntryElement* p_stEntryElement;
+
+    hPadButton = (IPT_tdstEntryElement*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
+    p_stEntryElement = (IPT_tdstEntryElement*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
+
+    if (hPadButton && p_stEntryElement)
+    {
+        return (((hPadButton->lState == -1) && (p_stEntryElement->lState < 0)) || ((hPadButton->lState < 0) && (p_stEntryElement->lState == -1))) ? (unsigned char)1 : (unsigned char)0;
+    }
+    else if (hPadButton != NULL)
+    {
+        return (hPadButton->lState == -1) ? (unsigned char)1 : (unsigned char)0;
+    }
+    else if (p_stEntryElement != NULL)
+    {
+        return (p_stEntryElement->lState == -1) ? (unsigned char)1 : (unsigned char)0;
+    }
+    return (unsigned char)0;
+}
+
+unsigned char IPT_fn_bIsInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber)
+{
+    IPT_tdstEntryElement* hPadButton;
+    IPT_tdstEntryElement* p_stEntryElement;
+
+    hPadButton = (IPT_tdstEntryElement*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hJoystickButtons[ucButtonNumber];
+    p_stEntryElement = (IPT_tdstEntryElement*)IPT_g_hInputStructure.a_stDevice[ucPadNumber + 2].hKeyButtons[ucButtonNumber];
+
+    return (((hPadButton != NULL) && (hPadButton->lState < 0)) && ((p_stEntryElement != NULL) && (p_stEntryElement->lState < 0))) ? (unsigned char)1 : (unsigned char)0;
+}

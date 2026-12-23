@@ -15,8 +15,56 @@
 #include "AI/ConvProc.h"
 #include "AI/EnumVar.h"
 #include "AI/WPgraphe.h"
+#include "ai/dataray2.h"
+#include "ai/ai_struc.h"
+#include "AI/DsgMem.h"
+#include "GAM/SOL.h"
+#include "GAM/Actions/3dData.h"
+#include "GLD/GLD_Pub.h"
+#include "AI/GSParam.h"
+#include "POS/PosPubSt.h"
+#include "MTH/MTH3D.h"
 
 extern void fn_v_TranslateSOL_FromWhere(struct tdstSuperObjectLinks_* _hSOL, MTH3D_tdstVector* _p_stCoordinatesAfter, tdeProcedureId _eProcId);
+
+tdstNodeInterpret* fn_p_stCode4MagicPointsProcedures(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    tdeProcedureId eProcedureId;
+    unsigned char iMagicPoints;
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    iMagicPoints = (unsigned char)stParam.uParam.ulValue;
+    switch (eProcedureId) {
+    case eProc_FixePointsDeMagie:
+    case eProc_InitPointsDeMagie:
+        stExtendDatas4Ray.iMagicPoints4Ray = iMagicPoints;
+        return p_stTree;
+    case eProc_FixePointsDeMagieMax:
+    case eProc_InitPointsDeMagieMax:
+        stExtendDatas4Ray.iMagicPointsMax4Ray = iMagicPoints;
+        return p_stTree;
+    case eProc_AjoutePointsDeMagie:
+        stExtendDatas4Ray.iMagicPoints4Ray += iMagicPoints;
+        if (stExtendDatas4Ray.iMagicPoints4Ray > stExtendDatas4Ray.iMagicPointsMax4Ray)
+            stExtendDatas4Ray.iMagicPoints4Ray = stExtendDatas4Ray.iMagicPointsMax4Ray;
+        return p_stTree;
+    case eProc_EnlevePointsDeMagie:
+        stExtendDatas4Ray.iMagicPoints4Ray -= iMagicPoints;
+        if (stExtendDatas4Ray.iMagicPoints4Ray < 0)
+            stExtendDatas4Ray.iMagicPoints4Ray = 0;
+        return p_stTree;
+    case eProc_AjoutePointsDeMagieMax:
+        stExtendDatas4Ray.iMagicPointsMax4Ray += iMagicPoints;
+        return p_stTree;
+    case eProc_EnlevePointsDeMagieMax:
+        stExtendDatas4Ray.iMagicPointsMax4Ray -= iMagicPoints;
+        if (stExtendDatas4Ray.iMagicPointsMax4Ray < 0)
+            stExtendDatas4Ray.iMagicPointsMax4Ray = 0;
+        return p_stTree;
+    }
+    return p_stTree;
+}
 
 tdstNodeInterpret* fn_p_stSetLocalLightOnOff(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
@@ -138,6 +186,43 @@ tdstNodeInterpret* fn_p_stSetOutlineMode(HIE_tdstSuperObject* p_SuperObjPerso, t
     ulGreen = stParam.uParam.ulValue;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     HIE_fn_SO_vSetOutLineMode(hSuperObj, bMode, stParam.uParam.ulValue | ((ulRed << 16) | (ulGreen << 8)));
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stPS2SetLanguageProc(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    tdeProcedureId eProcedureId;
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    switch (eProcedureId) {
+    case eProc_PS2_SetCurrentLanguage:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stSetDiscreetSpeed(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdeProcedureId eProcedureId;
+    tdstGetSetParam stParam;
+    HIE_tdstSuperObject* hSuperObj;
+    tdst3dData* h_3dData;
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hSuperObj);
+    h_3dData = hSuperObj->hLinkedObject.p_stCharacter->h_3dData;
+    switch (eProcedureId) {
+    case eProc_DiscreetSpeed:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        h_3dData->bDiscreetSpeed = (unsigned char)stParam.uParam.ulValue;
+        break;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(39, 0);
+        break;
+    }
     return p_stTree;
 }
 

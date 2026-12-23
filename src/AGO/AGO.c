@@ -6,6 +6,9 @@
 #include "GLI/u_Draw.h"
 #include "GLI/Specif/PC_UDraw.h"
 #include "GLI/Object.h"
+#include "MTH/MTH3D.h"
+#include "GLI/mater_st.h"
+#include "AGO/AGO2.h"
 
 #define AGO_MAX_NUMBER_OF_AGOS		150
 
@@ -86,32 +89,6 @@
 #define AGO_NAISSANCE_OBUS (AGO_MOVING | AGO_SCALING_SLOW | AGO_SHADE_SLOW)
 #define AGO_APPARITION_FUMEE (AGO_MOVING | AGO_SCALING_FAST | AGO_SHADE_FAST)
 
-typedef struct AGO_Part_
-{
-	unsigned long ulType;
-	unsigned long AnimTime;
-	MTH_tdxReal fCreationTime;
-	MTH_tdxReal a3_fInitialPosition[4];
-	MTH_tdxReal a3_fPosition[4];
-	MTH_tdxReal a3_fDirection[4];
-	MTH_tdxReal a3_fAdditionnalVector[4];
-	void *AdditionnalMaterial;
-	MTH_tdxReal fScale[2];
-	MTH_tdxReal fAnimTimeScale;
-	MTH_tdxReal a2_fScaleSpeed[2];
-	MTH_tdxReal fShadeSpeed;
-	union
-	{	MTH_tdxReal f_ZLimit;
-		MTH_tdxReal fTimeLimit;
-	} LimitParam;
-	void *VisualMaterial;
-	MTH_tdxReal Transparency;
-	unsigned long CreationFrame;
-	void *pTempTexture;
-	unsigned long Displayed;
-	unsigned long Channel;
-} AGO_Part;
-
 #define MAX_NUMBER_OF_ZELDA_AGOS	35
 
 extern void GLI_vDraw2DSpriteWithPercent(	GLD_tdstViewportAttributes *p_stVpt,
@@ -120,6 +97,8 @@ extern void GLI_vDraw2DSpriteWithPercent(	GLD_tdstViewportAttributes *p_stVpt,
 						MTH_tdxReal XMax,
 						MTH_tdxReal YMax,
 						ACP_tdxHandleOfMaterial hMaterial );
+
+extern char AGO_bPrevAGOWasExtraParam;
 
 typedef struct AGO_Gauge_
 {
@@ -192,8 +171,8 @@ int AGO_g_OddFrame = 0;
 
 MTH_tdxReal g_AGO_AnimTimeScale;
 
-MTH3D_tdstVector AGO_gExtraParameter1;
-MTH3D_tdstVector AGO_gExtraParameter2;
+MTH_tdxReal AGO_gExtraParameter1[3];
+MTH_tdxReal AGO_gExtraParameter2[3];
 
 float AGO_gExtraFloatParameter;
 
@@ -296,6 +275,33 @@ extern float gs_fCoefOfMultiplicationForAnimatedTexture;
 
 extern ACP_tdxBool g_bInGameMenu;
 
+int AGO_ulGetElderOne(void)
+{
+    float fOldestTime;
+    unsigned int ulOldestIndex;
+    AGO_Part* p;
+    unsigned int i;
+
+    for (i = 0, p = &g_AGO[0]; p->ulType != 0x60000000 && i < 500; i++, p++)
+        ;
+    if (i >= 499)
+        return -1;
+
+    ulOldestIndex = i;
+    fOldestTime = p->fCreationTime;
+    for (i++; i < 500; i++, p++)
+    {
+        if (p->ulType & 0x01000000)
+            return i;
+        if (p->fCreationTime < fOldestTime && p->ulType != 0x60000000 && (p->ulType & 0xFF) != 20 && (p->ulType & 0xFF) != 22)
+        {
+            fOldestTime = p->fCreationTime;
+            ulOldestIndex = i;
+        }
+    }
+    return ulOldestIndex;
+}
+
 void AGO_vDestroyAllParts(void)
 {
     AGO_Part *pDst;
@@ -345,6 +351,61 @@ void __cdecl InitIcones(void)
     {
         g_TheIcones[i].Transparency = MTH_C_ZERO;
     }
+}
+
+void AGO_vSetGauge(int NumeroVp, int NumeroGauge, float* V1, float* V2, float xNiveau, float xTransparency, void* hVisualMaterial1, void* hVisualMaterial2)
+{
+    g_TheGauges[NumeroGauge].Coords[0] = V1[0];
+    g_TheGauges[NumeroGauge].Coords[1] = V1[1];
+    g_TheGauges[NumeroGauge].Coords[2] = V2[0];
+    g_TheGauges[NumeroGauge].Coords[3] = V2[1];
+    g_TheGauges[NumeroGauge].EmptyMaterial = (int)hVisualMaterial1;
+    g_TheGauges[NumeroGauge].FullMaterial = (int)hVisualMaterial2;
+    g_TheGauges[NumeroGauge].Position = xNiveau;
+    g_TheGauges[NumeroGauge].Transparency = (int)xTransparency;
+    if (NumeroVp == 0)
+    {
+        g_TheGauges[NumeroGauge].DestinationViewport = 0xFF;
+    }
+    else
+    {
+        g_TheGauges[NumeroGauge].DestinationViewport = NumeroVp - 1;
+    }
+}
+
+void AGO_vSetIcon(int NumeroVp, int Num, float* V1, float* V2, float xTransparency, void* Mat)
+{
+    if (AGO_bPrevAGOWasExtraParam)
+    {
+        g_TheIcones[Num].UVs[0][0] = AGO_gExtraParameter1[0];
+        g_TheIcones[Num].UVs[0][1] = AGO_gExtraParameter1[1];
+        g_TheIcones[Num].UVs[1][0] = AGO_gExtraParameter2[0];
+        g_TheIcones[Num].UVs[1][1] = AGO_gExtraParameter2[1];
+        AGO_bPrevAGOWasExtraParam = 0;
+    }
+    else
+    {
+        g_TheIcones[Num].UVs[0][0] = g_TheIcones[Num].UVs[0][1] = 0.0f;
+        g_TheIcones[Num].UVs[1][0] = g_TheIcones[Num].UVs[1][1] = 1.0f;
+    }
+
+    g_TheIcones[Num].Coords[0] = V1[0];
+    g_TheIcones[Num].Coords[1] = V1[1];
+    g_TheIcones[Num].Coords[2] = V2[0];
+    g_TheIcones[Num].Coords[3] = V2[1];
+
+    if (V1[2] != 0.0f)
+        g_TheIcones[Num].fZ = V1[2];
+    else
+        g_TheIcones[Num].fZ = 1.0f;
+
+    g_TheIcones[Num].Material = (int)Mat;
+    g_TheIcones[Num].Transparency = (int)xTransparency;
+
+    if (NumeroVp == 0)
+        g_TheIcones[Num].DestinationViewport = 0xff;
+    else
+        g_TheIcones[Num].DestinationViewport = NumeroVp - 1;
 }
 
 void CreateType5AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection,
@@ -463,7 +524,7 @@ void CreateType52AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirec
 	MTH_tdxReal *pDir = &Direction.xX;
 	MTH_tdxReal *pInPos = &p_stPosition->xX;
 	MTH_tdxReal *pInDir = &p_stDirection->xX;
-	MTH_tdxReal *pExtra = &AGO_gExtraParameter1.xX;
+	MTH_tdxReal *pExtra = AGO_gExtraParameter1;
 
 	AGO_PC_M_vCopyVector(&Pos, p_stPosition);
 	AGO_PC_M_vCopyVector(&Direction, p_stDirection);
@@ -732,6 +793,40 @@ void AGO_vTransformHandVector(MTH_tdxReal *Position, MTH_tdxReal *Direction)
 
 	Position[0] = Position[0] + other[0] * MTH_M_xConstFloatToReal(0.3f);
 	Position[1] = Position[1] + other[1] * MTH_M_xConstFloatToReal(0.3f);
+}
+
+void CreateType13AGO(MTH3D_tdstVector* p_stPosition, MTH3D_tdstVector* p_stDirection, void* hVisualMaterial, float parameter)
+{
+    float* p1;
+    float* p2;
+    float fScaleX;
+    float fScaleY;
+    AGO_Part* p;
+    float Pos[3];
+    float Direction[3];
+
+    if (!AGO_bPrevAGOWasExtraParam)
+    {
+        AGO_gExtraParameter1[0] = 1.0f;
+        AGO_gExtraParameter1[1] = p_stDirection->xZ;
+    }
+
+    p1 = (float*)&Pos; p1[0] = p_stPosition->xX; p1[1] = p_stPosition->xY; p1[2] = p_stPosition->xZ;
+    p2 = Direction; p2[0] = p_stDirection->xX;
+    p2[1] = p_stDirection->xY;
+    p2[2] = 0.0f;
+
+    fScaleX = p_stDirection->xZ;
+    fScaleY = AGO_gExtraParameter1[1];
+
+    p = AGO_vCreatePart(0x3000c703, Pos, Direction, parameter, 0.01f, 0.01f, hVisualMaterial);
+    if (p)
+    {
+        p->a2_fScaleSpeed[0] = fScaleX;
+        p->a2_fScaleSpeed[1] = fScaleY;
+        p->fShadeSpeed = 255.0f / AGO_gExtraParameter1[0];
+        p->Transparency = 255.0f + parameter * p->fShadeSpeed;
+    }
 }
 
 void AGO_vAddLogoPart(MTH_tdxReal parameter, void *hVisualMaterial)

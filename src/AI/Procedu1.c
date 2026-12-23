@@ -1,5 +1,6 @@
 #include "COL/COL.h"
 #include <string.h>
+#include "AI/Procedu1.h"
 #include "MMG/Specif/PC_Stub.h"
 #include "MMG/Specif/PC_SNAReloc.h"
 #include "AI.h"
@@ -147,6 +148,44 @@ extern void AI_vCopyVectorV(MTH3D_tdstVector* _pDst, MTH3D_tdstVector* _pSrc);
 extern void TXT_ChangeDefaultColor(float xR, float xG, float xB);
 extern void IPT_fn_vSetKeyAndPadButtonForPadNumber(unsigned char ucPadNumber, unsigned char ucButtonNumber, IPT_tdstEntryElement *hPadButton, long lKey);
 
+extern void fn_vStandardGameSetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex, float _xValue);
+extern void fn_vStandardGameSetCustomLongSO(HIE_tdstSuperObject* _hSO, long _lIndex, int _lValue);
+extern void fn_vStandardGameSetCustomVectorSO(HIE_tdstSuperObject* _hSO, long _lIndex, MTH3D_tdstVector* _p_stVec);
+
+tdstNodeInterpret* fn_p_stCustomValuesProc(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    tdeProcedureId eProcedureId = p_stTree[-1].uId.eProcedureId;
+    HIE_tdstSuperObject* hNewSuperObjPerso;
+    short xIndex;
+    float xValue;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    switch ((int)eProcedureId) {
+    case eProc_ChangeOneCustomFloat:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        xIndex = (short)stParam.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+
+        fn_vStandardGameSetCustomFloatSO(hNewSuperObjPerso, xIndex, xValue = stParam.uParam.xValue);
+        break;
+    case eProc_ChangeOneCustomLong:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        xIndex = (short)stParam.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        fn_vStandardGameSetCustomLongSO(hNewSuperObjPerso, xIndex, stParam.uParam.lValue);
+        break;
+    case eProc_ChangeOneCustomVector: {
+            MTH3D_tdstVector stTmpVec;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        xIndex = (short)stParam.uParam.lValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        stTmpVec = stParam.uParam.stVectorValue;
+        fn_vStandardGameSetCustomVectorSO(hNewSuperObjPerso, xIndex, &stTmpVec);
+        } break;
+    }
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stChangeTextDefaultColor(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     float xR;
@@ -158,6 +197,25 @@ tdstNodeInterpret* fn_p_stChangeTextDefaultColor(HIE_tdstSuperObject* p_SuperObj
     xG = (float)stParam.uParam.lValue / 255.0f;
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     TXT_ChangeDefaultColor(xR, xG, (float)stParam.uParam.lValue / 255.0f);
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stBatchSynchroPersoWithPerso(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+    tdeProcedureId eProcedureId = p_stTree[-1].uId.eProcedureId;
+    HIE_tdstSuperObject* hNewSuperObjPerso = p_SuperObjPerso;
+    AI_tdstBatchOrder* p_stBatchOrder;
+    if (AI_gs_uwNbrBatchOrder >= 20)
+        return fn_p_stSwapNextParameter(p_stTree);
+    p_stBatchOrder = &AI_gs_a_stBatchSetPersoTab[AI_gs_uwNbrBatchOrder];
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stBatchOrder->hPersoToMove = hNewSuperObjPerso;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stBatchOrder->u.stPerso.hRefPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject*)stParam.uParam.lValue)->h_StandardGame);
+    p_stBatchOrder->u.stPerso.ucRefChannel = 0xff;
+    p_stBatchOrder->ucBatchOrderType = 2;
+    AI_gs_uwNbrBatchOrder++;
     return p_stTree;
 }
 

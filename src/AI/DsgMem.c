@@ -44,6 +44,15 @@ unsigned char fn_ucGetDsgVarPerso(void *pMyVarAddr,unsigned char ucIndex,tdstGet
 	return(C_VALID_GET);
 }
 
+unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, void* p_vValue, tdstGetSetParam* p_stGetSetParam)
+{
+    IPT_tdstEntryElement* hEntryElement = *(IPT_tdstEntryElement**)pMyVarAddr;
+
+    *(IPT_tdstEntryElement**)&p_stGetSetParam->uParam = hEntryElement; p_stGetSetParam->eType = E_vt_Button;
+
+    if (hEntryElement == NULL) return 0; return 1;
+}
+
 /* 0x004EB720 */
 unsigned char fn_ucGetDsgVarSuperObject(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -224,6 +233,19 @@ unsigned char fn_ucSetDsgVarFloat(void *pMyVarAddr,unsigned char ucIndex,tdstGet
   ucIndex=ucIndex;
   *((C_TypeOfFloat *)pMyVarAddr) = (C_TypeOfFloat)  M_ReturnParam_xValue(p_stGetSetParam);
   return(C_VALID_SET);
+}
+
+unsigned char fn_ucSetDsgVarPerso(void* pMyVarAddr, unsigned char ucValue, tdstGetSetParam* p_stGetSetParam)
+{
+    tdstEngineObject* p_stObject;
+    p_stObject = p_stGetSetParam->uParam.p_stEngObjValue;
+    if (p_stObject &&
+        p_stObject->h_StandardGame) {
+        *(HIE_tdstSuperObject**)pMyVarAddr = fn_h_StandardGameGetSuperObject(p_stObject->h_StandardGame);
+        return 1;
+    }
+    *(HIE_tdstSuperObject**)pMyVarAddr = 0;
+    return 1;
 }
 
 /* 0x004EBA80 */

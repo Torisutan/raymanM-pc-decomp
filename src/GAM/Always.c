@@ -1,6 +1,7 @@
 #include "GAM/Always.h"
 #include "GAM/GameEng.h"
 #include "GAM/MainChar.h"
+#include "GAM/STRUCTUR/Objects.h"
 
 extern int g_bMinimalLoading;
 extern int g_swAlwaysNumber;
@@ -207,4 +208,22 @@ void fn_vKillAllAlwaysInNonActiveSectors(void)
         if (*p_hGenerator == NULL)
             hAlwaysSuperObject->hNextBrotherDyn = NULL;
     }
+}
+
+void fn_vClearUnusedAlwaysInDemoMode(void)
+{
+    HIE_tdstSuperObject** p_hSuperObject;
+    HIE_tdstSuperObject** p_hLastGenerator;
+    HIE_tdstSuperObject* hAlwaysSuperObject;
+
+    hAlwaysSuperObject = g_stAlways.d_stAlwaysSuperObject;
+    p_hSuperObject = g_stAlways.d_hAlwaysGenerator;
+    p_hLastGenerator = p_hSuperObject + g_stAlways.ulMaxNumberOfAlways;
+    while (p_hSuperObject < p_hLastGenerator)
+    {
+        if (*p_hSuperObject == NULL)
+        {
+            hAlwaysSuperObject->hNextBrotherDyn = NULL;
+        }
+        p_hSuperObject++; hAlwaysSuperObject++; }
 }

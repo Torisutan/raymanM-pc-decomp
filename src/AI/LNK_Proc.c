@@ -144,6 +144,16 @@ extern void fn_NetSendEvent(LinkActorType* p_link, enum LinkNetEventType_ LNEven
 extern void fn_MoveCutPoint(LinkActorType* p_link, unsigned short k);
 extern int bSendStatus;
 
+extern unsigned short ui_BCPindexWrite;
+extern LNK_NetEvent a_NetBuffer[1000];
+extern MTH3D_tdstVector g_stCollideParameterPoint;
+extern MTH3D_tdstVector g_stCollideParameterVector;
+extern unsigned int g_ulMode;
+extern unsigned int g_ulCollideTimeCounter;
+extern int g_hSuperObjectHit;
+extern void fn_vComputeCollideResult(HIE_tdstSuperObject* hSender);
+extern int bSendData;
+
 tdstNodeInterpret * LNK_fn_SetLaunchSpeed(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
 {
     LinkActorType * p_link;
@@ -183,6 +193,45 @@ tdstNodeInterpret * LNK_fn_SetFlagStraight(HIE_tdstSuperObject * p_SuperObjPerso
         p_link->xEnergy = p_link->bStraightLink ? 0 : 30;
     }
     return p_stTree;
+}
+
+void fn_CollisionRayCastLnKProc(LinkActorType* p_link, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned long ulMode)
+{
+    MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
+    ((int*)&g_stCollideParameterVector)[0] = ((int*)p_vDirection)[0]; ((int*)&g_stCollideParameterVector)[1] = ((int*)p_vDirection)[1]; ((int*)&g_stCollideParameterVector)[2] = ((int*)p_vDirection)[2];
+    g_ulMode = ulMode;
+    g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    g_hSuperObjectHit = 0;
+    fn_vComputeCollideResult(p_link->p_LinkSPO);
+}
+
+void fn_DeleteCutPoint(LinkActorType* p_link, unsigned char uiStart, unsigned char uiEnd)
+{
+    unsigned char* p_uiCutPointNb;
+    int k;
+    int nDeletedCutPoints;
+
+    nDeletedCutPoints = uiEnd - uiStart + 1;
+
+    if (uiStart <= uiEnd)
+    {
+        p_uiCutPointNb = &p_link->ui_CutPointNb;
+        if (*p_uiCutPointNb > 0)
+        {
+            *p_uiCutPointNb -= nDeletedCutPoints;
+
+            for (k = uiStart; k <= uiEnd; k++)
+                fn_NetSendEvent(p_link, LNE_DeleteCP, k, &vNullVector, 0);
+
+            if (uiStart != *p_uiCutPointNb)
+            {
+                for (k = uiStart; k < *p_uiCutPointNb; k++)
+                    memcpy(&p_link->a_Cutpoint[k], &p_link->a_Cutpoint[nDeletedCutPoints + k], sizeof(LNK_CutPoint));
+
+                p_link->a_Cutpoint[*p_uiCutPointNb].Position.xX = 0; p_link->a_Cutpoint[*p_uiCutPointNb].Position.xY = 0; p_link->a_Cutpoint[*p_uiCutPointNb].Position.xZ = 0;
+            }
+        }
+    }
 }
 
 void fn_Mechanics(LinkActorType * p_link)
@@ -227,6 +276,62 @@ tdstNodeInterpret * LNK_fn_SetSendDataRate(HIE_tdstSuperObject * p_SuperObjPerso
         }
     }
     return p_stTree;
+}
+
+void fn_NetSendEvent(LinkActorType* p_link, LinkNetEventType LNEvent, unsigned char iV, MTH3D_tdstVector* vV, float fV)
+{
+    unsigned char k;
+
+    if (p_link->bIsGhost) {
+        return;
+    }
+    if (!bSendData) {
+        if (!bSendStatus && LNEvent != LNE_Kill && LNEvent != LNE_CreateCP && LNEvent != LNE_DeleteCP) {
+            return;
+        }
+    }
+    bSendData = 1;
+    if (LNEvent != LNE_CPsStatus) {
+        a_NetBuffer[ui_BCPindexWrite].iLinkID = p_link->iLinkID;
+        a_NetBuffer[ui_BCPindexWrite].Event = LNEvent;
+        a_NetBuffer[ui_BCPindexWrite].Time = p_link->ui_BCPTimeWrite;
+        a_NetBuffer[ui_BCPindexWrite].iValue = iV;
+        if (LNEvent == LNE_SetEnergy) {
+            a_NetBuffer[ui_BCPindexWrite].fValue = fV;
+        } else {
+            MTH3D_M_vCopyVector(&a_NetBuffer[ui_BCPindexWrite].vValue, vV);
+        }
+        ui_BCPindexWrite = (ui_BCPindexWrite + 1) % 1000;
+        a_NetBuffer[ui_BCPindexWrite].Time = 30000000;
+    } else {
+        a_NetBuffer[ui_BCPindexWrite].iLinkID = p_link->iLinkID;
+        a_NetBuffer[ui_BCPindexWrite].Event = LNE_CPsStatus;
+        a_NetBuffer[ui_BCPindexWrite].Time = p_link->ui_BCPTimeWrite;
+        a_NetBuffer[ui_BCPindexWrite].iValue = p_link->ui_CutPointNb;
+        a_NetBuffer[ui_BCPindexWrite].fValue = p_link->xEnergy;
+        ui_BCPindexWrite = (ui_BCPindexWrite + 1) % 1000;
+        for (k = (unsigned char)bSendData; k < p_link->ui_CutPointNb - 1; k++) {
+            a_NetBuffer[ui_BCPindexWrite].iLinkID = p_link->iLinkID;
+            a_NetBuffer[ui_BCPindexWrite].Event = LNE_MoveCP;
+            a_NetBuffer[ui_BCPindexWrite].Time = p_link->ui_BCPTimeWrite;
+            a_NetBuffer[ui_BCPindexWrite].iValue = k;
+            MTH3D_M_vCopyVector(&a_NetBuffer[ui_BCPindexWrite].vValue, &p_link->a_Cutpoint[k].Position);
+            ui_BCPindexWrite = (ui_BCPindexWrite + 1) % 1000;
+            a_NetBuffer[ui_BCPindexWrite].iLinkID = p_link->iLinkID;
+            a_NetBuffer[ui_BCPindexWrite].Event = LNE_SetCPNormal;
+            a_NetBuffer[ui_BCPindexWrite].Time = p_link->ui_BCPTimeWrite;
+            a_NetBuffer[ui_BCPindexWrite].iValue = k;
+            MTH3D_M_vCopyVector(&a_NetBuffer[ui_BCPindexWrite].vValue, &p_link->a_Cutpoint[k].Normal);
+            ui_BCPindexWrite = (ui_BCPindexWrite + 1) % 1000;
+            a_NetBuffer[ui_BCPindexWrite].iLinkID = p_link->iLinkID;
+            a_NetBuffer[ui_BCPindexWrite].Event = LNE_SetCPSpeed;
+            a_NetBuffer[ui_BCPindexWrite].Time = p_link->ui_BCPTimeWrite;
+            a_NetBuffer[ui_BCPindexWrite].iValue = k;
+            MTH3D_M_vCopyVector(&a_NetBuffer[ui_BCPindexWrite].vValue, &p_link->a_Cutpoint[k].Speed);
+            ui_BCPindexWrite = (ui_BCPindexWrite + 1) % 1000;
+        }
+        a_NetBuffer[ui_BCPindexWrite].Time = 30000000;
+    }
 }
 
 HIE_tdstSuperObject* fn_p_Fisher2Fish(HIE_tdstSuperObject* p_Fisher)

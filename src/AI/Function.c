@@ -71,6 +71,18 @@ extern void MAT_fn_vRotateVector(MTH3D_tdstVector* _p_stDest, MAT_tdstTransforma
 extern void MAT_fn_vInvertRotation(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hSource);
 extern void MAT_fn_vApplyOnVector(MTH3D_tdstVector* _p_stDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stSource);
 
+extern unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void);
+extern unsigned char GAM_MultiVP_fn_ucGetMaxNumberOfPlayers(void);
+extern unsigned char GAM_MultiVP_fn_vGetViewPortFromPlayer(HIE_tdstSuperObject* hCameraTargetSO);
+extern unsigned char IPO_fn_ucGetRLITableIndex(char* _szRLITableName);
+extern void IPT_fn_vGetGlobalVectorForPadNumber(unsigned char ucPadNumber, MTH3D_tdstVector* p_stGlobalVector);
+extern short IPT_fn_vGetHAxisForPadNumber(unsigned char ucPadNumber);
+extern short IPT_fn_wGetVAxisForPadNumber(unsigned char ucPadNumber);
+extern float IPT_fn_xGetAnalogForceForPadNumber(unsigned char ucPadNumber);
+extern float IPT_fn_xGetTrueAnalogForceForPadNumber(unsigned char ucPadNumber);
+extern float IPT_fn_xGetRotationAngleForPadNumber(unsigned char ucPadNumber);
+extern int IPT_fn_xGetSectorForPadNumber(unsigned char ucPadNumber);
+
 HIE_tdstSuperObject *fn_hGetNearestActorInSectorWithAnyCustombit(
     HIE_tdstSuperObject *_hMe,
     HIE_tdstSuperObject *_hSector,
@@ -2694,4 +2706,137 @@ tdstNodeInterpret *__cdecl fn_p_GetComputationFrequency(
     }
 
     return(p_stTree);
+}
+
+tdstNodeInterpret* fn_p_st_MultiPlayerFunction(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    tdstGetSetParam stParam;
+    tdeFuncId eFuncId;
+
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+
+    switch (eFuncId)
+    {
+    case eFunc_MP_GetNumberOfPlayers:
+        p_stValue->uParam.ulValue = GAM_MultiVP_fn_ucGetNumberOfPlayers();
+        p_stValue->eType = E_vt_Integer;
+        break;
+    case eFunc_MP_GetMaxNumberOfPlayers:
+        p_stValue->uParam.ulValue = GAM_MultiVP_fn_ucGetMaxNumberOfPlayers();
+        p_stValue->eType = E_vt_Integer;
+        break;
+    case eFunc_MP_GetViewportNumberOfPlayer:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        p_stValue->uParam.ulValue = GAM_MultiVP_fn_vGetViewPortFromPlayer(fn_h_StandardGameGetSuperObject(stParam.uParam.p_stEngObjValue->h_StandardGame));
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
+
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_st_RLIFunction(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    char* pszString;
+    tdstGetSetParam stParam;
+    tdeFuncId eFuncId;
+
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+
+    switch (eFuncId)
+    {
+    case eFunc_GetRLITableIndex:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        pszString = fn_szGetStringFromTextOrStringParam(&stParam);
+        p_stValue->uParam.ulValue = IPO_fn_ucGetRLITableIndex(pszString);
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
+
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_st_PAD2_Function(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    MTH3D_tdstVector stVector;
+    unsigned char ucPadNumber;
+    tdstGetSetParam stParam;
+    tdeFuncId eFuncId;
+
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    ucPadNumber = stParam.uParam.ucValue;
+    if (ucPadNumber > 15)
+        ucPadNumber = 0;
+
+    switch (eFuncId)
+    {
+    case eFunc_PAD2_GetGlobalVector:
+        IPT_fn_vGetGlobalVectorForPadNumber(ucPadNumber, &stVector);
+        MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &stVector);
+        p_stValue->eType = E_vt_Vector;
+        break;
+    case eFunc_PAD2_GetHorizontalAxis:
+        p_stValue->uParam.lValue = IPT_fn_vGetHAxisForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Integer;
+        break;
+    case eFunc_PAD2_GetVerticalAxis:
+        p_stValue->uParam.lValue = IPT_fn_wGetVAxisForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Integer;
+        break;
+    case eFunc_PAD2_GetAnalogForce:
+        p_stValue->uParam.xValue = IPT_fn_xGetAnalogForceForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Float;
+        break;
+    case eFunc_PAD2_GetTrueAnalogForce:
+        p_stValue->uParam.xValue = IPT_fn_xGetTrueAnalogForceForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Float;
+        break;
+    case eFunc_PAD2_GetRotationAngle:
+        p_stValue->uParam.xValue = IPT_fn_xGetRotationAngleForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Float;
+        break;
+    case eFunc_PAD2_GetPadSector:
+        p_stValue->uParam.lValue = IPT_fn_xGetSectorForPadNumber(ucPadNumber);
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
+
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_st_TXT_Function(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    char* pszString;
+    long lNumberOfLines;
+    char* pszTempString;
+    tdstGetSetParam stParam;
+    tdeFuncId eFuncId;
+
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    lNumberOfLines = 0;
+
+    switch (eFuncId)
+    {
+    case eFunc_TXT_GetNumberOfLines:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        pszString = fn_szGetStringFromTextOrStringParam(&stParam);
+        pszTempString = pszString;
+        while (pszTempString != NULL)
+        {
+            pszTempString = strstr(pszTempString, "\\l");
+            if (pszTempString != NULL)
+            {
+                lNumberOfLines++;
+                pszTempString += strlen("\\l");
+                if ((unsigned int)(pszTempString - pszString) >= strlen(pszString))
+                    pszTempString = NULL;
+            }
+        }
+        p_stValue->uParam.lValue = lNumberOfLines + 1;
+        p_stValue->eType = E_vt_Integer;
+        break;
+    }
+
+    return p_stTree;
 }

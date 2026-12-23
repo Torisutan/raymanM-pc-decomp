@@ -115,6 +115,17 @@ void __cdecl fn_v_DynamicAlloc(MS_tdxHandleToDynam h_Dynam, eDynamicSize eSize,
     DNM_M_vDynamicsSetCollisionReport ( p_stDynamic, bCollision );
 }
 
+void fn_vDynamFree(tdstEngineObject* p_stObject)
+{
+    if (!p_stObject) {
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+    }
+    if (!p_stObject->h_Dynam) {
+        M_GameFatalError(E_uwGameMiniStructNull);
+    }
+    fn_v_DynamicFree(p_stObject->h_Dynam);
+}
+
 /* 0x00445410 */
 void __cdecl fn_vDynamInit(struct tdstEngineObject_ *p_stObject, tdeObjectTreeInit eObjIniType)
 {

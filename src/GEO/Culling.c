@@ -30,6 +30,9 @@ static MTH3D_tdstVector gs_stGlobalNormPlaneDown;
 static MTH3D_tdstVector gs_stGlobalNormPlaneNear;
 static MTH3D_tdstVector gs_stCameraPosInGlobal;
 
+extern void MAT_fn_vInvertRotation(MAT_tdstTransformation* _p_stDest, MAT_tdstTransformation* _p_stSrc);
+extern void MAT_fn_vApplyOnVector(MTH3D_tdstVector* _p_stDest, MAT_tdstTransformation* _p_stTransform, MTH3D_tdstVector* _p_stSrc);
+
 void GEO_vSetZFar(float _xZ)
 {
     GEO_g_xZFar = _xZ;
@@ -53,6 +56,31 @@ long GEO_lMainCullingSphere ( GLD_tdstViewportAttributes *p_stVpt , MTH3D_tdstVe
 float GEO_xGetZFarTransparencyLevel(void)
 {
     return GEO_g_xZFarTransparencyLevel;
+}
+
+void GEO_fn_vComputeCameraParametersForCulling(GLD_tdstViewportAttributes* p_stVpt, float _xZFar)
+{
+    GLI_tdstCamera* hCamera;
+    MAT_tdstTransformation stMatrixInverse;
+
+    hCamera = *(GLI_tdstCamera**)p_stVpt->p_vSpecificToXD;
+
+    MAT_fn_vInvertRotation(&stMatrixInverse, &hCamera->stMatrix);
+
+    gs_stCameraPosInGlobal.xX = 0.0f; gs_stCameraPosInGlobal.xY = 0.0f; gs_stCameraPosInGlobal.xZ = -1.0f;
+    MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneNear, &stMatrixInverse, &gs_stCameraPosInGlobal);
+
+    MTH3D_M_vCopyVector(&gs_stCameraPosInGlobal, &stMatrixInverse.stTransformMatrix.stCol_3);
+
+    MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneLeft, &stMatrixInverse, &hCamera->stNormPlaneRight);
+
+    MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneRight, &stMatrixInverse, &hCamera->stNormPlaneLeft);
+
+    MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneUp, &stMatrixInverse, &hCamera->stNormPlaneUp);
+
+    MAT_fn_vApplyOnVector(&gs_stGlobalNormPlaneDown, &stMatrixInverse, &hCamera->stNormPlaneDown);
+
+    GEO_g_xZFar = _xZFar;
 }
 
 /* 0x0050ECC0 */

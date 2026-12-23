@@ -10,6 +10,7 @@
 #include "GAM/Macros.h"
 #include "GAM/InitEnum.h"
 #include "GAM/ZeMem.h"
+#include "GAM/MainChar.h"
 
 extern HIE_tdxHandleToSuperObject	g_hOldTargetedPerso;
 
@@ -152,6 +153,11 @@ struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hCineInfoGetSuperObjectTargeted(
 unsigned char __cdecl CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo)
 {
 	return (_hIntCineinfo -> cChannel);
+}
+
+unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_* _hIntCineinfo)
+{
+    return _hIntCineinfo->bDebugCamera;
 }
 
 /* 0x00443180 */
@@ -416,4 +422,48 @@ void CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectT
 void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, HIE_tdstSuperObject* _hSuperObject)
 {
     _hIntCineinfo->hSuperObjectTargeted = _hSuperObject;
+}
+
+void CAM_fn_vResetArrayOfTransparentSuperObject(struct tdstCineinfo_* _hCineinfo)
+{
+    tdstTransparentSuperObjectForCamera* p_stTransparentSuperObjectForCamera;
+    tdstTransparentSuperObjectForCamera* p_stFirst;
+    p_stFirst = _hCineinfo->a10_stTransparentSuperObjectForCamera;
+    p_stTransparentSuperObjectForCamera = p_stFirst + _hCineinfo->xNumberOfTransparentSuperObjectForCamera;
+    if (p_stFirst < p_stTransparentSuperObjectForCamera) {
+        do {
+            p_stFirst->bIncrease = 0;
+            p_stFirst++;
+        } while (p_stFirst < p_stTransparentSuperObjectForCamera);
+    }
+}
+
+void CAM_fn_vSetTransparencyFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _ucValue)
+{
+    _hCineinfo->ucTransparencyFlag = _ucValue;
+}
+
+unsigned char CAM_fn_ucGetTransparencyFlag(struct tdstCineinfo_* _hCineinfo)
+{
+    return _hCineinfo->ucTransparencyFlag;
+}
+
+void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, unsigned char _bFlag)
+{
+    _hCineinfo->bCameraIsMirrored = _bFlag;
+}
+
+unsigned char CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo)
+{
+    return _hCineinfo->bCameraIsMirrored;
+}
+
+unsigned char CAM_fn_bGetLightComputation(struct tdstCineinfo_* _hCineinfo)
+{
+    return _hCineinfo->bLightComputation;
+}
+
+void CAM_fn_vSetLightComputation(struct tdstCineinfo_* _hCineinfo, unsigned char _bLightComputation)
+{
+    _hCineinfo->bLightComputation = _bLightComputation;
 }

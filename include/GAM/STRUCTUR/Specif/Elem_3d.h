@@ -9,6 +9,8 @@ typedef struct tdstElement3d_
 	unsigned char ucChannelNumber;
 	tdeTypeOfElement eTypeOfElement;
 	unsigned char ucTransparency;
+
+	unsigned char ucAnimLevel;
 } tdstElement3d;
 
 #endif

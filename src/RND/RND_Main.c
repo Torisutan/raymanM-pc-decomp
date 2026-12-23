@@ -20,6 +20,8 @@
 #include "GAM.h"
 #include "MMG/Specif/PC_DscFile.h"
 
+extern unsigned int RND_BaseSeed;
+
 /* 0x0053BAF0 */
 RND_tdxHandleToRandomIndex __cdecl RND_fn_hReserveANewHandleIndex(void)
 {
@@ -42,4 +44,12 @@ void RDN_fn_vSetRandomSeed(RND_tdxHandleToRandomIndex _lIndexNumber, long _lNewS
     else
         ulValue = (unsigned long)_lNewSeed % RND_g_stRandomStructure.ulSizeOfTable;
     RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] = ulValue;
+}
+
+float RND_fn_xGetRealRandomValue(unsigned int _lIndexNumber, float _xMin, float _xMax)
+{
+    float xValue = _xMin + RND_g_stRandomStructure.xInverseMaxValueInTable * ((_xMax - _xMin) * (float)((unsigned int*)RND_g_stRandomStructure.p_ulTable)[RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]]);
+    RND_g_stRandomStructure.a_ulIndex[_lIndexNumber]++; RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] += RND_BaseSeed % 255; if (RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] >= RND_g_stRandomStructure.ulSizeOfTable) RND_g_stRandomStructure.a_ulIndex[_lIndexNumber] = 0;
+
+    return xValue;
 }

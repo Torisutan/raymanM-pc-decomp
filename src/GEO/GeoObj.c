@@ -11,7 +11,25 @@
 
 #include "GEO/Fmd.h"
 
+extern void* GEO_p_stAllocElementIndexedTriangles(short xNbFaces, short xNbElementUV, short xNbUVStages);
+
 #include "GLI/Material.h"
+
+void GEO_vCreateElementIndexedTriangles(GEO_tdstGeometricObject* hObject, short* p_hElement, short xNbFaces, short xNbElementUV, short xNbUVStages)
+{
+    short xElementToBuild;
+
+    for (xElementToBuild = 0; xElementToBuild < hObject->xNbElements; xElementToBuild++)
+    {
+        if (hObject->d_xListOfElementsTypes[xElementToBuild] == 0)
+            break;
+    }
+    if (xElementToBuild == hObject->xNbElements)
+        return;
+    hObject->d_xListOfElementsTypes[xElementToBuild] = 1;
+    *p_hElement = xElementToBuild;
+    hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementIndexedTriangles(xNbFaces, xNbElementUV, xNbUVStages);
+}
 
 /* 0x0050D160 */
 void GEO_xComputeNormalWeightedBySurf(

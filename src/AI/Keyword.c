@@ -45,10 +45,24 @@ tdstNodeInterpret* fn_p_stMainActorKeyWord(HIE_tdstSuperObject* p_SuperObjPerso,
     return p_stTree;
 }
 
+tdstNodeInterpret* fn_p_stNoInputKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.ulValue = 0;
+    p_stValue->eType = E_vt_Button;
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stNoSuperObjectKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.hSuperObject = NULL;
     p_stValue->eType = E_vt_SuperObject;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stNoSOLinksWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.hSOLinks = NULL;
+    p_stValue->eType = E_vt_SOLinks;
     return p_stTree;
 }
 
@@ -80,6 +94,13 @@ tdstNodeInterpret* fn_p_stEmptyTextKeyWord(HIE_tdstSuperObject* p_SuperObjPerso,
     return p_stTree;
 }
 
+tdstNodeInterpret* fn_p_stCapsNullKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.ulValue = 0;
+    p_stValue->eType = E_vt_Caps;
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stNoGraphKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.hGraph = NULL;
@@ -91,6 +112,13 @@ tdstNodeInterpret* fn_p_stNoGMTKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tds
 {
     p_stValue->uParam.hGameMaterial = NULL;
     p_stValue->eType = E_vt_GameMaterial;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stNoVMTKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.hVisualMaterial = NULL;
+    p_stValue->eType = E_vt_VisualMaterial;
     return p_stTree;
 }
 

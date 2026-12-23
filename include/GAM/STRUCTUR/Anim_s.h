@@ -44,6 +44,8 @@ typedef struct tdstEvent_
 	unsigned short usEventNumberInTBL;
 	unsigned short uwFrameNumber;
 	unsigned short uwChannelNumber;
+
+	unsigned short uwIsLocalized;
 } tdstEvent;
 
 M_BeginDeclareEnumerate( tdeTypeOfElement )

@@ -13,6 +13,8 @@ typedef struct tdstObjectTypeElement_
  LST2_M_DynamicElementDeclaration(tdhHandleToObjectTypeElement)
  char *szName;
  unsigned char ucElementPriority;
+
+ unsigned char ucPermanentId;
 } tdstObjectTypeElement;
 
 typedef struct tdstObjectType_

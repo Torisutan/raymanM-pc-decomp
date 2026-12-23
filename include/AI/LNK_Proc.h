@@ -52,4 +52,29 @@ typedef struct LinkActorType_
 	int bIsMessageSent;
 } LinkActorType;
 
+typedef enum LinkNetEventType_
+{
+	LNE_CreateCP = 100,
+	LNE_SetCPNormal,
+	LNE_SetCPSpeed,
+	LNE_DeleteCP,
+	LNE_MoveCP,
+	LNE_SetEnergy,
+	LNE_Kill,
+	LNE_CPsStatus
+} LinkNetEventType;
+
+typedef struct LNK_NetEvent_
+{
+	signed char iLinkID;
+	LinkNetEventType Event;
+	long Time;
+	unsigned char iValue;
+	union
+	{
+		MTH3D_tdstVector vValue;
+		float fValue;
+	};
+} LNK_NetEvent;
+
 #endif

@@ -67,6 +67,15 @@ typedef struct GEO_tdstGeometricObject_
 
     float                           xBoudingSphereRadius;
     MTH3D_tdstVector                xBoudingSphereCenter;
+
+    GEO_tdstDoubledIndex            *d_stListOfEdgesDI;
+    ACP_tdxIndex                    xNbEdgesDI;
+    ACP_tdxIndex                    xNbOctreeEdges;
+    unsigned long                   ulUnknown40;
+    long                            bUsedForShadowDrawing;
+    long                            bUsedForShadowCreating;
+    unsigned long                   bIsStatic;
+    unsigned long                   ulUnknown50;
 } GEO_tdstGeometricObject ;
 
 GEO_tdxHandleToParallelBox GEO_hGetParallelBox(

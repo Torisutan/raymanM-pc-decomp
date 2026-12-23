@@ -41,6 +41,22 @@ struct tdstEngineObject_ *fn_p_stFindObjectByItsPersonalType(tdObjectType otPers
  return(p_stEngineObject);
 }
 
+unsigned char fn_ucFindFamilyIdOfFamilyType(int otType)
+{
+    tdstObjectTypeElement* hHandleToObjectTypeElement;
+    unsigned int i;
+    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hFamilyType.hFirstElementDyn; i < (unsigned int)otType; i++, hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
+    return hHandleToObjectTypeElement->ucPermanentId;
+}
+
+unsigned char fn_ucFindPersonalIdOfPersonalType(int otType)
+{
+    tdstObjectTypeElement* hHandleToObjectTypeElement;
+    unsigned int i;
+    for (i = 0, hHandleToObjectTypeElement = g_stObjectTypes.hPersonalType.hFirstElementDyn; i < (unsigned int)otType; i++, hHandleToObjectTypeElement = hHandleToObjectTypeElement->hNextBrotherDyn) ;
+    return hHandleToObjectTypeElement->ucPermanentId;
+}
+
 /* 0x00438C00 */
 char *fn_szFindPersonalTypeNameOfPersonalType(tdObjectType otType)
 {

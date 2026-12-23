@@ -11,6 +11,8 @@ struct tdstBrain_
 	struct AI_tdstMind_				*p_stMind;
 	GMT_tdxHandleToGameMaterial		hLastCollidedGoThroughMaterial;
 	ACP_tdxBool						bWarnMechanicsFlag;
+
+	ACP_tdxBool						bActiveDuringTransition;
 };
 
 typedef struct tdstBrain_ * MS_tdxHandleToBrain;

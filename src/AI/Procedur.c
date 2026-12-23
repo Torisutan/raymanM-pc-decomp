@@ -106,6 +106,14 @@ extern void GAM_fn_vSetFamilyToLoad(tdstFamily* h_Family);
 extern void GAM_fn_vSetActorToLoad(tdstEngineObject* p_stEngineObject);
 extern int fn_bBbStartMonitoring();
 
+extern void TXT_vSetColor(int StringNumber, unsigned long ulRed, unsigned long ulGreen, unsigned long ulBlue);
+extern void TXT_vSetTransparence(int StringNumber, unsigned long ulTransparence);
+extern void TXT_vDoFadeIn(int StringNumber);
+extern void TXT_vDoFadeOut(int StringNumber);
+extern void TXT_vSetFrameMode(int StringNumber, unsigned char bOnOff);
+extern unsigned short GAM_g_uwLoadingLevel;
+extern void fn_vSetUnusedTextures(int bUnused);
+
 #include <windows.h>
 #include <shellapi.h>
 
@@ -2250,6 +2258,91 @@ tdstNodeInterpret *__cdecl fn_p_stSelectResolution(
     return(p_stTree);
 }
 
+tdstNodeInterpret* fn_p_stJFFTXTSettings(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    unsigned long ulRed;
+    unsigned long ulGreen;
+    tdstGetSetParam stParam;
+    tdeProcedureId eProcedureId;
+    int StringNumber;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    StringNumber = stParam.uParam.lValue;
+
+    switch (eProcedureId)
+    {
+    case eProc_JffTxt_SetColor:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ulRed = stParam.uParam.ulValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ulGreen = stParam.uParam.ulValue;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        TXT_vSetColor(StringNumber, ulRed, ulGreen, stParam.uParam.ulValue);
+        return p_stTree;
+    case eProc_JffTxt_SetTransp:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        TXT_vSetTransparence(StringNumber, stParam.uParam.ulValue);
+        return p_stTree;
+    case eProc_JffTxt_DoFadeIn:
+        TXT_vDoFadeIn(StringNumber);
+        return p_stTree;
+    case eProc_JffTxt_DoFadeOut:
+        TXT_vDoFadeOut(StringNumber);
+        return p_stTree;
+    case eProc_JffTxt_SetFrameMode:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        TXT_vSetFrameMode(StringNumber, stParam.uParam.ucValue);
+        return p_stTree;
+    }
+
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stSetVSyncWait(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdeProcedureId eProcedureId;
+    tdstGetSetParam stParam;
+    long lValue;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    switch (eProcedureId)
+    {
+    case eProc_SetVSyncWait:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        if (stParam.eType == E_vt_Float) lValue = MTH_M_xRealToLong(stParam.uParam.xValue);
+
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stBrainActivationProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdeProcedureId eProcedureId;
+    struct tdstBrain_* h_Brain;
+    tdstGetSetParam stParam;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    h_Brain = p_SuperObjPerso->hLinkedObject.p_stCharacter->h_Brain;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+
+    switch (eProcedureId)
+    {
+    case eProc_ActiveBrainDuringTransitions:
+        h_Brain->bActiveDuringTransition = 1;
+        return p_stTree;
+    case eProc_DeactiveBrainDuringTransitions:
+        h_Brain->bActiveDuringTransition = 0;
+        return p_stTree;
+    }
+
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stDisplaySegment(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdeProcedureId eProcedureId;
@@ -2290,6 +2383,42 @@ tdstNodeInterpret* fn_p_stDataPath(HIE_tdstSuperObject* p_SuperObjPerso, tdstNod
     return p_stTree;
 }
 
+tdstNodeInterpret* fn_p_stSetGameMode(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdeProcedureId eProcedureId;
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    switch (eProcedureId) {
+    case eProc_Procedure_SetSingleplayerMode:
+        GAM_g_uwLoadingLevel &= ~2;
+        GAM_g_uwLoadingLevel |= 1;
+        break;
+    case eProc_Procedure_SetMultiplayerMode:
+        GAM_g_uwLoadingLevel &= ~1;
+        GAM_g_uwLoadingLevel |= 2;
+        break;
+    }
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stDoNotLoadTextures(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdeProcedureId eProcedureId;
+    tdstGetSetParam stValue;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+
+    switch (eProcedureId)
+    {
+    case eProc_Procedure_DoNotLoadTextures:
+        fn_vSetUnusedTextures(stValue.uParam.lValue);
+        break;
+    }
+
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stSCT_UltraProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     HIE_tdstSuperObject* hNewSuperObjPerso;
@@ -2309,6 +2438,30 @@ tdstNodeInterpret* fn_p_stSCT_UltraProcedure(HIE_tdstSuperObject* p_SuperObjPers
 
     case eProc_SCT_DisableSectorSynchro:
         GAM_fn_vSetObjectSectorSynchro(hNewSuperObjPerso, NULL);
+        return p_stTree;
+    }
+
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stPortalActivationProcedure(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    HIE_tdstSuperObject* hSuperObjectTemp;
+    tdeProcedureId eProcedureId;
+    tdstGetSetParam stParam;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    hSuperObjectTemp = stParam.uParam.hSuperObject;
+
+    switch (eProcedureId)
+    {
+    case eProc_ActivePortal:
+        hSuperObjectTemp->ulTypeOfLinkedObject = 0x40;
+        return p_stTree;
+    case eProc_DeactivePortal:
+        hSuperObjectTemp->ulTypeOfLinkedObject = 0x20;
         return p_stTree;
     }
 

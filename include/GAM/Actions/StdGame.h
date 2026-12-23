@@ -45,6 +45,12 @@ struct tdstStandardGame_
     unsigned char ucSaveHitPointsMax;
     unsigned char ucSaveMiscFlags;
     unsigned char ucTooFarLimit;
+
+    unsigned char ucImportance;
+    unsigned char ucOptional;
+    float a_xCustomFloats[2];
+    long a_lCustomLongs[2];
+    MTH3D_tdstVector a_stCustomVectors[2];
 };
 
 typedef struct tdstStandardGame_ * MS_tdxHandleToStandardGame;

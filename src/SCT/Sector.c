@@ -14,6 +14,9 @@
 
 float SCT_PC_g_xMirrorHeightOffset;
 
+extern int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject* _hSectorObject);
+extern int SECT_fn_bIsSectorNewlyInactive(HIE_tdstSuperObject* _hSectorObject);
+
 /* 0x0053C3D0 */
 void SECT_fn_vGetMinPointInBorder (SECT_tdxHandleOfSectorObject  _hSector,
 								   MTH3D_tdstVector				*_p_stMinPoint)
@@ -237,6 +240,87 @@ ACP_tdxBool SECT_fn_bIsThisSectorVirtual(HIE_tdstSuperObject *_hSprObjSector)
 char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector)
 {
     return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->cCameraType;
+}
+
+int SECT_fn_cSetWantedActivity(HIE_tdstSuperObject* _hSectorObject, char _cWantedActivity)
+{
+    SECT_tdstSector* hSector;
+
+    hSector = _hSectorObject->hLinkedObject.p_stSector;
+    if (_cWantedActivity == -1)
+        return 0;
+    if (hSector->cWantedActivity == _cWantedActivity)
+        return 0;
+    switch (hSector->cWantedActivity)
+    {
+    case -1:
+        hSector->cWantedActivity = _cWantedActivity;
+        break;
+    case 0:
+        if (_cWantedActivity == 1)
+        {
+            hSector->cWantedActivity = _cWantedActivity;
+        }
+        break;
+    }
+    if (_cWantedActivity == 1 && !hSector->ucInList)
+    {
+        SECT_fn_vAddSectorInList(_hSectorObject);
+    }
+    return 1;
+}
+
+int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject* _hSectorObject)
+{
+    SECT_tdstSector* p_stSectorTemp = _hSectorObject->hLinkedObject.p_stSector;
+    return (p_stSectorTemp->cWantedActivity == 1) && (p_stSectorTemp->cCurrentActivity != p_stSectorTemp->cWantedActivity);
+}
+
+int SECT_fn_bIsSectorNewlyInactive(HIE_tdstSuperObject* _hSectorObject)
+{
+    SECT_tdstSector* p_stSectorTemp = _hSectorObject->hLinkedObject.p_stSector;
+    return (p_stSectorTemp->cWantedActivity == 0) && (p_stSectorTemp->cCurrentActivity != p_stSectorTemp->cWantedActivity);
+}
+
+HIE_tdstSuperObject* SECT_fn_hResolveSectorNextActivity(HIE_tdstSuperObject* _hSectorObject)
+{
+    SECT_tdstSector* hSector;
+    HIE_tdstSuperObject* hNextSector;
+
+    hSector = _hSectorObject->hLinkedObject.p_stSector;
+    if (!hSector->ucInList)
+        return NULL;
+    hNextSector = hSector->h_NextSectorInList;
+    if (SECT_fn_bIsSectorNewlyActive(_hSectorObject))
+        SECT_fn_vActivateSector(_hSectorObject);
+    else if (SECT_fn_bIsSectorNewlyInactive(_hSectorObject))
+    {
+        SECT_fn_vDesactivateSector(_hSectorObject);
+        SECT_fn_vRemoveSectorFromList(_hSectorObject);
+    }
+    hSector->cWantedActivity = -1;
+    return hNextSector;
+}
+
+void SECT_fn_vInitActivationSector(HIE_tdstSuperObject* hSectorRoot)
+{
+    HIE_tdstSuperObject* hCurrentSector;
+    SECT_tdstSector* p_stSectorTemp;
+
+    hCurrentSector = hSectorRoot->hFirstElementDyn;
+    if (hCurrentSector)
+    {
+        do
+        {
+            p_stSectorTemp = hCurrentSector->hLinkedObject.p_stSector;
+            p_stSectorTemp->cCurrentActivity = -1;
+            p_stSectorTemp->ucInList = 0;
+            p_stSectorTemp->h_PreviousSectorInList = 0;
+            p_stSectorTemp->h_NextSectorInList = 0;
+            hCurrentSector = hCurrentSector->hNextBrotherDyn;
+        } while (hCurrentSector);
+    }
+    SECT_fnvInitGlobalsForActivity();
 }
 
 float fn_xGetSectorZFar(HIE_tdstSuperObject* _hSprObjSector)

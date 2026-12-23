@@ -147,6 +147,23 @@ char fn_bFindPersoAndDeleteInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso
     return 0;
 }
 
+void fn_vDeletePersoAtPositionInList(tdstList* p_List, unsigned char ucPosition)
+{
+    unsigned char ucI;
+
+    if (ucPosition == 0xff)
+        ucPosition = p_List->ucNbElt - 1;
+
+    if (ucPosition <= p_List->ucNbElt - 1)
+    {
+        for (ucI = ucPosition; ucI <= p_List->ucNbElt - 2; ucI++)
+            p_List->p_hTabElt[ucI] = p_List->p_hTabElt[ucI + 1];
+        p_List->ucNbElt--;
+    }
+    else
+        Erm_M_UpdateLastError(AI, C_ucErmDefaultChannel, E_uwAIFatalPbDeleteInPersoList, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+}
+
 void fn_vAddList (tdstList *p_ListA, tdstList *p_ListB)
 {
     unsigned char ucA, ucB, ucSizeA;

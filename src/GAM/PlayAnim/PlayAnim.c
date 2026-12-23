@@ -63,6 +63,8 @@ extern unsigned int gulVectorAllocationIndex;
 
 extern tdst3dData* gh_st3dData;
 
+extern unsigned int RND_fn_ulGetUnsignedLongRandomValue(unsigned int lIndexNumber, unsigned int ulMin, unsigned int ulMax);
+
 
 BOOL g_bAnimConstantSpeed=FALSE;
 
@@ -477,6 +479,57 @@ void __cdecl PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(HIE_tdstSuperObject *_h
         PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(hChild);
 }
 
+
+
+void PLA_fn_vSetCurrFrame(HIE_tdstSuperObject* p_stSuperObject, short _wFrame)
+{
+    int lValue;
+    unsigned short uwMaxFrame;
+    tdst3dData* h_Current3dData;
+    unsigned char ucFrameRate;
+    unsigned char ucFrameRate2;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+    uwMaxFrame = h_Current3dData->h_CurrentState->p_stAnim->uwNumberOfFrames;
+    ucFrameRate2 = h_Current3dData->ucFrameRate;
+    ucFrameRate = ucFrameRate2;
+
+    if (_wFrame == -32768)
+    {
+        _wFrame = (short)RND_fn_ulGetUnsignedLongRandomValue(g_Randomhandle, 0, uwMaxFrame - 1);
+    }
+    else if (_wFrame < 0)
+    {
+        _wFrame = 0;
+    }
+    else if (_wFrame >= uwMaxFrame)
+    {
+        _wFrame = uwMaxFrame - 1;
+    }
+
+    h_Current3dData->uwForcedFrame = (float)_wFrame;
+    h_Current3dData->sLastFrame = (float)(_wFrame - 1);
+    h_Current3dData->ucFlagModifState = 1;
+    h_Current3dData->h_WantedState = h_Current3dData->h_CurrentState;
+    h_Current3dData->ucFlagEndOfAnim = 0;
+    h_Current3dData->ucFlagEndState = 0;
+
+    if (!ucFrameRate2)
+    {
+        ucFrameRate = (unsigned char)fn_scGetSpeedInState(h_Current3dData->h_CurrentState);
+        fn_v3dDataSetFrameRate(h_Current3dData, ucFrameRate);
+    }
+
+    lValue = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - (_wFrame * 1000) / ucFrameRate;
+    if (lValue < 0)
+        lValue = 0;
+    h_Current3dData->ulStartTime = lValue;
+    h_Current3dData->ulTimePreviousFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - 1000 / ucFrameRate;
+
+    PLA_fn_bDoAnimPlayerForCharacter(p_stSuperObject, 0, 0);
+
+    fn_v3dDataSetFrameRate(h_Current3dData, ucFrameRate2);
+}
 
 /* 0x00434F30 */
 unsigned short __cdecl PLA_fn_uwGetNbFrameInCurrAnim(HIE_tdstSuperObject *p_stSuperObject)

@@ -134,6 +134,8 @@ struct tdstInternalStructurCineinfo_
     enum e_ucListViewport_      eTypeOfViewport;
     char                        cChannel;
     ACP_tdxBool                 bIsActive;
+
+    ACP_tdxBool                 bDebugCamera;
 };
 
 typedef struct tdstInternalStructurCineinfo_ *MS_tdxHandleToInternalCineinfo;
@@ -152,6 +154,15 @@ typedef struct tdstSightAxisSystem_
     MTH3D_tdstVector FirstComplementaryAxis;
     MTH3D_tdstVector SecondComplementaryAxis;
 } tdstSightAxisSystem;
+
+typedef struct tdstTransparentSuperObjectForCamera_
+{
+    struct HIE_tdstSuperObject_ *hSuperObject;
+    long                        lInitialDrawMask;
+    float                       fInitialTransparenceLevel;
+    float                       fCurrentTransparencyLevel;
+    ACP_tdxBool                 bIncrease;
+} tdstTransparentSuperObjectForCamera;
 
 struct tdstCineinfo_
 {
@@ -179,6 +190,14 @@ struct tdstCineinfo_
     tdstAveragePosition         AveragePosition;
     tdstSightAxisSystem         stSightAxisSystem;
     ACP_tdxBool                 bCanDoBestPos;
+
+    tdstTransparentSuperObjectForCamera a10_stTransparentSuperObjectForCamera[10];
+    short                       xNumberOfTransparentSuperObjectForCamera;
+    float                       fTransparency;
+    float                       fTransparencySpeed;
+    unsigned char               ucTransparencyFlag;
+    ACP_tdxBool                 bCameraIsMirrored;
+    ACP_tdxBool                 bLightComputation;
 };
 
 typedef struct tdstCineinfo_ *MS_tdxHandleToCineinfo;

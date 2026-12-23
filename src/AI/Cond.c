@@ -64,10 +64,15 @@ ACP_tdxBool __cdecl fn_bIsTypeOfGMT(HIE_tdstSuperObject *p_SuperObjPerso, GMT_td
 
 #include "GAM/PlayAnim.h"
 #include "GAM/AlwAct.h"
+#include "GAM/LipsSync.h"
+#include "AI/FuncRay2.h"
 
 extern char IPO_fn_bRLITransitionInProgress(void);
 extern unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(HIE_tdstSuperObject* hCharacter);
 extern unsigned char SAV2_fn_bIsExist(char* szName);
+
+extern CINE_tdstCine* CINE_fn_pFindCine(char* szName);
+extern unsigned char CINE_fn_bIsCinePlaying(CINE_tdstCine* hCine);
 
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
@@ -1047,6 +1052,30 @@ tdstNodeInterpret* fn_p_stComparisonOfObjectsCondition(HIE_tdstSuperObject* p_Su
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
     *p_lValue = stParam1.uParam.p_stEngObjValue == stParam2.uParam.p_stEngObjValue;
     return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stCineIsPlaying(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
+{
+    CINE_tdstCine* hCine;
+    tdstGetSetParam stParam;
+    char* p_szString;
+    tdeCondId eCondId;
+
+    eCondId = p_stTree[-1].uId.eCondId;
+    switch (eCondId) {
+    case eCond_CineIsPlaying:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        p_szString = fn_szGetStringFromTextOrStringParam(&stParam);
+        hCine = CINE_fn_pFindCine(p_szString);
+        if (hCine)
+            *p_lValue = CINE_fn_bIsCinePlaying(hCine);
+        else
+            *p_lValue = 0;
+        return p_stTree;
+    default:
+        *p_lValue = 0;
+        return p_stTree;
+    }
 }
 
 /* 0x005044A0 */
