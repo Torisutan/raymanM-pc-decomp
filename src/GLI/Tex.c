@@ -1,3 +1,4 @@
+#undef _DLL
 #include "GLI/Material.h"
 #include "GLI/Cache.h"
 #include "MTH/MTH3D.h"
@@ -12,6 +13,13 @@
 #include "ERM/CpaError.h"
 #include "GLI/Init_Gli.h"
 #include "GLI/Specif/PC_InitGli.h"
+#include "GAM/Specif/PC_GameITF.h"
+#include "GLI.h"
+
+void *HMU_fn_p_vMalloc(unsigned long ulSize, long lHeap);
+void HMU_fn_vFree(void **p_vPointer, long lHeap);
+extern char g_szCDRomPath[];
+void __cdecl FUN_00424CC0(GLI_tdstTexture *p_stTexture, unsigned char ucValue);
 #include "GAM/Specif/PC_GameITF.h"
 
 long g_lTextureMode = 6;
@@ -150,6 +158,55 @@ long __cdecl GLI_lGetLog2n(long lSize)
 long GLI_gs_lConvertBufferMipMappingSizeInBytes;
 
 #include "GLI/mater_st.h"
+
+void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
+{
+    char szOriginalPath[256];
+
+    GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
+    if (GLI_g_hConcatTexturesFile == NULL)
+    {
+        strcpy(szOriginalPath, p_szArchivePath);
+        sprintf(p_szArchivePath, "%s\\%s", g_szCDRomPath, szOriginalPath);
+        GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
+        while (GLI_g_hConcatTexturesFile == NULL)
+        {
+            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == IDCANCEL)
+                GLI_FatalExitOrSleep();
+            GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
+        }
+        strcpy(p_szArchivePath, szOriginalPath);
+    }
+}
+
+void __cdecl GLI_fn_vCloseBigFileTextures(void)
+{
+    FIL_fn_vCloseConcatFile(&GLI_g_hConcatTexturesFile);
+}
+
+void GLI_xCreateTexture(GLI_tdstTexture **h_stTexture)
+{
+    *h_stTexture = (GLI_tdstTexture *)HMU_fn_p_vMalloc(sizeof(GLI_tdstTexture), 0);
+    memset(*h_stTexture, 0, sizeof(GLI_tdstTexture));
+    FUN_00424CC0(*h_stTexture, 20);
+}
+
+GLI_tdstTexture *__cdecl FUN_0040EBE0(unsigned short uwHeight, unsigned short uwWidth)
+{
+    GLI_tdstTexture *p_stTexture;
+
+    p_stTexture = (GLI_tdstTexture *)HMU_fn_p_vMalloc(sizeof(GLI_tdstTexture), 1);
+    memset(p_stTexture, 0, sizeof(GLI_tdstTexture));
+    p_stTexture->uwHeight = p_stTexture->uwRealHeight = uwHeight;
+    p_stTexture->uwWidth = p_stTexture->uwRealWidth = uwWidth;
+    FUN_00424CC0(p_stTexture, 20);
+    return p_stTexture;
+}
+
+void __cdecl FUN_0040EC30(GLI_tdstTexture *p_stTexture)
+{
+    HMU_fn_vFree((void **)&p_stTexture, 1);
+}
 
 void __cdecl GLI_vRealyComputeLod(GLI_tdstTexture *p_stTexture)
 {

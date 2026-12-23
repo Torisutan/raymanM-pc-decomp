@@ -669,6 +669,69 @@ tdstNodeInterpret *__cdecl fn_p_stTimeCondition(
 	return(p_stTree);
 }
 
+tdstNodeInterpret *__cdecl fn_p_stValidityCondition(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+	tdstGetSetParam stParam;
+	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
+
+	M_EvalNextParameter(&stParam);
+
+	switch(eCondId)
+	{
+	case eCond_IsValidWayPoint:
+		*p_lValue=(long) ((M_GetSetParam_WayPointValue(&stParam))!=NULL);
+		return(p_stTree);
+		break;
+
+	case eCond_IsValidVMT:
+		*p_lValue=(long) ((stParam.uParam.hVisualMaterial)!=NULL);
+		return(p_stTree);
+		break;
+
+	case eCond_IsValidSuperObject:
+		*p_lValue=(long) ((M_GetSetParam_SuperObjectValue(&stParam))!=NULL);
+		return(p_stTree);
+		break;
+
+	case eCond_IsGraphValid:
+		*p_lValue=(long) (stParam.uParam.hGraph!=NULL);
+		return(p_stTree);
+		break;
+
+	case eCond_IsValidGMT:
+		*p_lValue=(long) ((M_GetSetParam_hGameMaterial(&stParam))!=NULL);
+		return(p_stTree);
+		break;
+
+	case eCond_IsValidAction:
+		*p_lValue=(long) ((M_GetSetParam_ActionValue(&stParam))!=NULL);
+		return(p_stTree);
+		break;
+
+	case eCond_IsValidText:
+		*p_lValue = (long) ( M_GetSetParam_hText(&stParam) != -1 );
+		return(p_stTree);
+		break;
+
+	case eCond_IsValidObject:
+		{
+			MS_tdxHandleToStandardGame hStdGame;
+			struct tdstEngineObject_ *hObject = M_GetSetParam_p_stEngineObjValue(&stParam);
+			*p_lValue = (long) (	( hObject != NULL )
+								&& ( (hStdGame = hObject->h_StandardGame) != NULL )
+								&& !fn_bf1StandardGameGetIsDesactivateAtAll(hStdGame)
+							 );
+		}
+		return(p_stTree);
+		break;
+
+	default:
+		break;
+	}
+	*p_lValue=(long) FALSE;
+	return(p_stTree);
+}
+
 /* 0x00503990 */
 tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)

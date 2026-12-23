@@ -22,6 +22,45 @@
 #include "GLI.h"
 #include "GLI/Texture.h"
 
+long __cdecl FUN_00424C50(GLI_tdstTexture *p_stTexture)
+{
+    return p_stTexture->uwRealHeight;
+}
+
+long __cdecl FUN_00424C60(GLI_tdstTexture *p_stTexture)
+{
+    return p_stTexture->uwRealWidth;
+}
+
+void TEX_vSetTextureTilingMode(GLI_tdstTexture *p_stTexture, BOOL bTilingX, BOOL bTilingY)
+{
+    p_stTexture->ucCyclingMode &= ~3;
+    if (bTilingX)
+    {
+        if (bTilingY)
+            p_stTexture->ucCyclingMode |= 3;
+        else
+            p_stTexture->ucCyclingMode |= 1;
+    }
+    else
+    {
+        if (bTilingY)
+            p_stTexture->ucCyclingMode |= 2;
+        else
+            p_stTexture->ucCyclingMode |= 0;
+    }
+}
+
+void __cdecl FUN_00424CC0(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
+{
+    p_stTexture->ucUnknown5 = ucValue;
+}
+
+void __cdecl FUN_00424CD0(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
+{
+    p_stTexture->ucUnknown6 = ucValue;
+}
+
 /* 0x00424D10 */
 void __cdecl GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel)
 {
@@ -46,4 +85,21 @@ void __cdecl GLI_fn_vUnallocAllTextures(void)
     for (i = 0; i < 0x400; i++) {
         GLI_gs_aDEFTableOfTextureMemoryChannels[i] = 0xc0de0005;
     }
+}
+
+long GLI_lGetBigestSizeOfTexture(void)
+{
+    int  i;
+    long lSize, lBiggest = 0;
+
+    for (i = 0; i < 0x400; i++)
+    {
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != 0xc0de0005 && GLI_gs_aDEFTableOfTextureAlreadyRead[i] != NULL)
+        {
+            lSize = GLI_gs_aDEFTableOfTextureAlreadyRead[i]->uwRealWidth * GLI_gs_aDEFTableOfTextureAlreadyRead[i]->uwRealHeight * 8;
+            if (lBiggest < lSize)
+                lBiggest = lSize;
+        }
+    }
+    return lBiggest;
 }

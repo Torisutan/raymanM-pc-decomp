@@ -15,23 +15,20 @@ struct GEO_tdstColor;
 typedef struct GLI_PC_stProgressUi
 {
     char                szName[0x208];
-    long                lBufferSize;
-    void               *p_vBuffer;
+    unsigned char       ucBitsPerPixel;
+    struct IDirect3DSurface8 *p_stSurface;
+    unsigned char      *p_ucBuffer;
     long                lBufferDimC;
     long                lBufferDim8;
-    long                lFormatKind;
-    GLD_tdstPixelFormat stPixelFormat;
-
     unsigned char       ucProgressBarEnabled;
-    unsigned char       aucPad25D[3];
     unsigned long       ulProgressBarDivisor;
     unsigned long       ulProgressBarAccum;
     unsigned long       ulProgressBarLastPos;
     unsigned long       ulProgressBarCurPos;
-    long                lBarXStart;
-    long                lBarYStart;
-    long                lBarXEnd;
-    long                lBarYEnd;
+    unsigned long       ulBarXStart;
+    unsigned long       ulBarYStart;
+    unsigned long       ulBarXEnd;
+    unsigned long       ulBarYEnd;
     float               a_xBorderBlend[4];
     float               a_xBackgroundBlend[4];
     float               a_xCornerBlend[4][4];

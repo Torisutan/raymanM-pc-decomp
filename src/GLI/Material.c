@@ -13,6 +13,32 @@ unsigned long  gs_lActualRefreshNumberForScolledTextures = 0;
 
 #include "GLI/light.h"
 
+void __cdecl FUN_004150F0(ACP_tdxHandleOfMaterial _hMaterial, long bSwitch);
+void __cdecl GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hMaterial);
+
+void __cdecl GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *hMaterial )
+{
+    GEO_M_CPAMalloc( *hMaterial, struct GLI_tdstMaterial_ *, sizeof(struct GLI_tdstMaterial_), E_uwGEONotEnoughtMemory );
+
+    (*hMaterial)->stAmbient.xR = MTH_C_ZERO;
+    (*hMaterial)->stAmbient.xG = 0.1f;
+    (*hMaterial)->stAmbient.xB = 0.1f;
+    (*hMaterial)->stDiffuse.xR = 0.8f;
+    (*hMaterial)->stDiffuse.xG = 0.8f;
+    (*hMaterial)->stDiffuse.xB = 0.8f;
+    (*hMaterial)->ulMaterialType = 0xFFFFFFFF;
+    (*hMaterial)->ulCoefChangeCounter = 0;
+    (*hMaterial)->ulMultiTextureType = 0;
+    (*hMaterial)->p_stFistAnimatedTExtureNode = NULL;
+    (*hMaterial)->p_stActualAnimatedTExtureNode = NULL;
+    (*hMaterial)->uwNumberOfDisplayNode = 0;
+    (*hMaterial)->xActualDisplayTimeSinceStartOfLastTexture = gs_fCoefOfMultiplicationForAnimatedTexture;
+    (*hMaterial)->dwActualRefreshNumber = gs_lActualRefreshNumberForScolledTextures;
+    GLI_vUnLockAnimatedTexture(*hMaterial);
+    FUN_004150F0(*hMaterial, 1);
+    GLI_Material_fn_vInitMultiTexturePart(*hMaterial);
+}
+
 #include "GLI/Specif/PC_DevInfo.h"
 
 unsigned char g_bHasTextureAnimationFinished = 0;

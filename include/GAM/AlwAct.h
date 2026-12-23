@@ -7,8 +7,9 @@
 
 typedef struct tdstAlwaysActiveCharacter_
 {
- struct HIE_tdstSuperObject_ *hAlwActSuperObject;
  LST2_M_DynamicElementDeclaration(tdxHandleToAlwaysActiveCharacterNode)
+ struct HIE_tdstSuperObject_ *hAlwActSuperObject;
+ unsigned char bDynamicAlwaysActive;
 } tdstAlwaysActiveCharacter;
 
 static __inline void fn_vSetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwaysActiveCharacterNode hCharNode,struct HIE_tdstSuperObject_ *hCharacter)
@@ -27,14 +28,14 @@ extern CPA_EXPORT ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterList(HI
 
 tdxHandleToAlwaysActiveCharacterNode fn_hGetFirstAlwaysActiveCharNode(void);
 
-tdxHandleToAlwaysActiveCharacterNode fn_hGetNextAlwaysActiveCharNode(tdxHandleToAlwaysActiveCharacterNode hCharNode);
+tdxHandleToAlwaysActiveCharacterNode fn_hGetNextAlwaysActiveCharNode(tdxHandleToAlwaysActiveCharacterNode hCharNode, unsigned char bTestDynamicAlwaysActive);
 
 #define M_ForEachAlwaysActiveCharacterNode(_hCharNode,_i) \
 for														\
 (														\
 	_i=0,(_hCharNode)=fn_hGetFirstAlwaysActiveCharNode();		\
 	_hCharNode;									\
-	_i++,(_hCharNode)=fn_hGetNextAlwaysActiveCharNode(_hCharNode)			\
+	_i++,(_hCharNode)=fn_hGetNextAlwaysActiveCharNode(_hCharNode, 0)			\
 )
 
 #endif

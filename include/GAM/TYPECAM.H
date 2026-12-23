@@ -7,7 +7,7 @@
 
 typedef enum e_ucListViewport_
 {
-	CAM_e_NoViewport = 0,
+	CAM_e_NoViewport = -1,
 	CAM_e_MainViewport,
 	CAM_e_SecondaryViewport
 } e_ucListViewport;

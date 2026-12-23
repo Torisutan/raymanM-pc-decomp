@@ -39,6 +39,11 @@
 
 
 extern unsigned char fn_ucFindFamilyIdOfFamilyType(int otObjectFamilyType);
+struct stListOfFamiliesToLoad_
+{
+    unsigned char a_ucId[16];
+    unsigned int  u32NbElements;
+};
 extern void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId);
 extern struct stListOfFamiliesToLoad_ GAM_g_stTheListOfFamiliesToLoad;
 extern unsigned char fn_ucFindPersonalIdOfPersonalType(int otObjectPersonalType);
@@ -415,6 +420,44 @@ void __cdecl fn_vInitAllObjectsWhenPlayerDead(void)
 
 
 
+
+
+void FUN_00438A10(struct stListOfFamiliesToLoad_* pList)
+{
+    pList->u32NbElements = 0;
+}
+
+
+void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
+{
+    unsigned int i;
+
+    for (i = 0; i < pList->u32NbElements; i++)
+    {
+        if (pList->a_ucId[i] == ucId)
+            return;
+    }
+    pList->a_ucId[pList->u32NbElements++] = ucId;
+}
+
+
+void GAM_fn_vInitFamiliesToLoad(void)
+{
+    FUN_00438A10(&GAM_g_stTheListOfFamiliesToLoad);
+}
+
+
+unsigned char GAM_bIsIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId)
+{
+    unsigned char bFound = 0;
+    unsigned int i = 0;
+
+    for (; !bFound && i < pList->u32NbElements; i++)
+        bFound = pList->a_ucId[i] == ucId;
+    return bFound;
+}
+
+
 void GAM_fn_vSetFamilyToLoad(tdstFamily* h_Family)
 {
     unsigned char ucFamilyPermanentId;
@@ -425,6 +468,20 @@ void GAM_fn_vSetFamilyToLoad(tdstFamily* h_Family)
 }
 
 
+
+
+unsigned char GAM_fn_bIsFamilyToLoad(unsigned char ucFamilyId)
+{
+    return GAM_bIsIdToLoad(&GAM_g_stTheListOfFamiliesToLoad, ucFamilyId);
+}
+
+
+void GAM_fn_vInitActorsToLoad(void)
+{
+    FUN_00438A10(&GAM_g_stTheListOfActorsToLoad);
+}
+
+
 void GAM_fn_vSetActorToLoad(tdstEngineObject* p_stEngineObject)
 {
     unsigned char ucActorPermanentId;
@@ -432,4 +489,10 @@ void GAM_fn_vSetActorToLoad(tdstEngineObject* p_stEngineObject)
     ucActorPermanentId = fn_ucFindPersonalIdOfPersonalType(p_stEngineObject->h_StandardGame->otObjectPersonalType);
 
     GAM_vAddIdToLoad(&GAM_g_stTheListOfActorsToLoad, ucActorPermanentId);
+}
+
+
+unsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId)
+{
+    return GAM_bIsIdToLoad(&GAM_g_stTheListOfActorsToLoad, ucActorId);
 }

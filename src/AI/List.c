@@ -111,6 +111,21 @@ void fn_vInsertPersoAtPositionInList(tdstList* p_List, HIE_tdstSuperObject* p_Pe
 }
 
 
+Bool fn_bFindPersoInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_Perso)
+
+
+{
+    unsigned char ucPosition;
+
+
+    if (p_List->ucNbElt==0)
+        return 0;
+
+    for (ucPosition=0; (ucPosition < p_List->ucNbElt) && ( p_List->p_hTabElt[ucPosition] != p_Perso); ucPosition++) {};
+    return ((Bool) (ucPosition < p_List->ucNbElt) );
+}
+
+
 Bool fn_bFindFamilyInList(tdstList *p_List, tdxHandleToFamilyList hFamily)
 {
     unsigned char ucPosition;
@@ -184,6 +199,31 @@ void fn_vDeletePersoAtPositionInList(tdstList* p_List, unsigned char ucPosition)
 }
 
 
+void fn_vSortListByFamily(tdstList *p_List, tdxHandleToFamilyList hFamily)
+{
+	unsigned char ucI, ucJ = 0;
+	HIE_tdxHandleToSuperObject *p_hSupObjElt, hSupObjElt;
+	tdxHandleToFamilyList hFamilyElt;
+
+	p_hSupObjElt = (HIE_tdxHandleToSuperObject *)HMU_fn_p_vMalloc(p_List->ucNbElt, 1);
+
+    for (ucI = 0; ucI < p_List->ucNbElt; ucI++)
+	{
+		hSupObjElt = p_List->p_hTabElt[ucI];
+		hFamilyElt = fn_h3dDataGetFamily(M_GetMSHandle(hSupObjElt,3dData));
+		if (hFamilyElt == hFamily)
+			p_hSupObjElt[ucJ++] = hSupObjElt;
+    }
+
+	p_List->ucNbElt = 0;
+    for (ucI = 0; ucI < ucJ; ucI++)
+	{
+		fn_vPutInList(p_List, p_hSupObjElt[ucI]);
+	}
+	HMU_fn_vFree((void **)&p_hSupObjElt, 1);
+}
+
+
 void fn_vSortListByModel(tdstList* p_stList, AI_tdstAIModel* _p_stModel)
 {
     HIE_tdstSuperObject* hPerso;
@@ -209,6 +249,74 @@ void fn_vSortListByModel(tdstList* p_stList, AI_tdstAIModel* _p_stModel)
         fn_vPutInList(p_stList, p_hSupObjElt[ucI]);
 
     HMU_fn_vFree((void**)&p_hSupObjElt, 1);
+}
+
+
+void fn_vUnionList (tdstList *p_ListA, tdstList *p_ListB, tdstList *p_ListC)
+
+{
+    unsigned char ucI, ucJ;
+    HIE_tdxHandleToSuperObject p_Perso;
+
+
+    for (ucI = 0; ucI < p_ListB->ucNbElt; ucI++)
+    {
+        fn_vPutInList(p_ListA, p_ListB->p_hTabElt[ucI]);
+    }
+
+    for (ucI = 0; ucI < p_ListC->ucNbElt; ucI++){
+        p_Perso = p_ListC->p_hTabElt[ucI];
+
+        for (	ucJ=0;
+        (ucJ< p_ListB->ucNbElt) && (p_ListB->p_hTabElt[ucJ] != p_Perso);
+        ucJ++) {};
+        if (p_ListB->p_hTabElt[ucJ] != p_Perso)
+        {
+            fn_vPutInList(p_ListA,p_Perso);
+        }
+    }
+}
+
+
+void fn_vInterList (tdstList *p_ListA, tdstList *p_ListB, tdstList *p_ListC)
+
+{
+    unsigned char ucB, ucC;
+    HIE_tdxHandleToSuperObject p_Perso;
+
+    for (ucB=0; ucB<p_ListB->ucNbElt; ucB++)
+    {
+        p_Perso = p_ListB->p_hTabElt[ucB];
+
+        for (ucC=0; ucC<p_ListC->ucNbElt; ucC++)
+        {
+            if (p_ListC->p_hTabElt[ucC] == p_Perso)
+            {
+                fn_vPutInList(p_ListA,p_Perso);
+                break;
+            }
+        }
+    }
+}
+
+
+void fn_vDiffList (tdstList *p_ListA, tdstList *p_ListB, tdstList *p_ListC)
+
+{
+    unsigned char ucB, ucC;
+    HIE_tdxHandleToSuperObject p_Perso;
+
+    for (ucB=0; ucB<p_ListB->ucNbElt; ucB++)
+    {
+        p_Perso = p_ListB->p_hTabElt[ucB];
+        for (	ucC=0;
+        (ucC< p_ListC->ucNbElt) && (p_ListC->p_hTabElt[ucC] != p_Perso);
+        ucC++) {};
+        if (p_ListC->p_hTabElt[ucC] != p_Perso)
+        {
+            fn_vPutInList(p_ListA,p_Perso);
+        }
+    }
 }
 
 
@@ -317,6 +425,32 @@ HIE_tdstSuperObject* fn_p_stGetPersoInList(tdstList* p_List, unsigned char ucPos
         return *(HIE_tdstSuperObject**)((int)p_List->p_hTabElt - 4 + (lOffset = p_List->ucNbElt * 4));
     else
         return p_List->p_hTabElt[ucPosition];
+}
+
+
+struct tdstNodeInterpret_ * fn_p_stListSelect(tdstList * p_List, char b_cInverse, struct tdstNodeInterpret_ *p_stTree)
+{
+    HIE_tdxHandleToSuperObject *p_p_stPerso;
+    tdstList stWorkList;
+    char b_cCondResult;
+    struct tdstNodeInterpret_ * p_stTreeSv = p_stTree;
+    tdstGetSetParam stParam;
+
+    p_p_stPerso = p_List->p_hTabElt;
+    stWorkList.ucNbElt = 0;
+    while (p_p_stPerso < p_List->p_hTabElt + p_List->ucNbElt){
+
+        p_stTree = fn_p_stEvalTree(*p_p_stPerso, p_stTreeSv, &stParam);
+        b_cCondResult = (char) stParam.uParam.lValue;
+
+        if (b_cCondResult ^ b_cInverse)
+            fn_vPutInList (&stWorkList, *p_p_stPerso);
+
+        p_p_stPerso++;
+    }
+
+    memcpy (p_List, &stWorkList, sizeof (tdstList) + stWorkList.ucNbElt * sizeof(HIE_tdxHandleToSuperObject));
+    return (p_stTree);
 }
 
 

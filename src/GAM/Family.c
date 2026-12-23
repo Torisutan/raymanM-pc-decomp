@@ -19,6 +19,11 @@ void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority)
     }
 }
 
+GEO_tdxHandleToBoundingSphere fn_vGetBoundingVolumeOfFamily(tdxHandleToFamilyList h_Family)
+{
+    return h_Family->hBoundingSphere;
+}
+
 /* 0x00438D10 */
 tdxHandleToObjectsTablesList __cdecl fn_hGetObjectsTableOfFamilyByIndex(tdxHandleToFamilyList _hFamily, ACP_tdxIndex _xIndex)
 {
@@ -28,4 +33,9 @@ tdxHandleToObjectsTablesList __cdecl fn_hGetObjectsTableOfFamilyByIndex(tdxHandl
   LST2_M_StaticGetElementNumber(&(_hFamily->hForObjectsTablesList), hTable, _xIndex, xForMacro);
 
 	return hTable;
+}
+
+unsigned char fn_bGetFamilyProperty(tdxHandleToFamilyList h_Family, unsigned char ucPropertyMask)
+{
+    return (unsigned char)(h_Family->ucProperties & ucPropertyMask);
 }

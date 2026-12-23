@@ -358,6 +358,12 @@ void __cdecl PLA_fn_vInitMatrixHeap(void)
 }
 
 
+
+void PLA_fn_vCreateMatrixHeap(void)
+{
+    PLA_g_d_stMatrixHeap = (POS_tdxHandleToPosition)HMU_fn_p_vMalloc(1025 * sizeof(MAT_tdstTransformation), 0);
+}
+
 /* 0x004340B0 */
 void __cdecl PLA_fn_vInitSupObjHeap(void)
 {
@@ -423,6 +429,13 @@ void __cdecl PLA_fn_vCreateSupObjHeap(void)
     g_Randomhandle = 0;
 }
 
+
+
+void PLA_fn_vInitHeaps(void)
+{
+    PLA_fn_vInitMatrixHeap();
+    PLA_fn_vInitSupObjHeap();
+}
 
 
 void CDAPFN0506_X_PLA_fn_vCreateAndInitHeaps(void)
@@ -713,6 +726,32 @@ unsigned short __cdecl PLA_fn_uwGetNbFrameInCurrAnim(HIE_tdstSuperObject *p_stSu
 
 
 
+long PLA_fn_vInitNewState(HIE_tdxHandleToSuperObject p_stSuperObject, tdxHandleToState h_State)
+{
+    MS_tdxHandleTo3dData h_Current3dData;
+
+    h_Current3dData = M_GetMSHandle(p_stSuperObject,3dData);
+    if (LST2_M_StaticGetFirstElement(&h_Current3dData->h_Family->hForStateArray) == NULL)
+        return 0;
+    h_Current3dData->ucFlagEndState = 0;
+    h_Current3dData->ucFlagModifState = 1;
+    h_Current3dData->xCurrentFrame = 0.0f;
+    h_Current3dData->sLastFrame = -1;
+    h_Current3dData->h_WantedState = h_State;
+    if (h_State->p_stAnim != NULL)
+        fn_vAllocArrayOfElts3d(h_Current3dData, h_State->p_stAnim->ucMaxNumberOfElements);
+    else
+        fn_vFreeArrayOfElts3d(h_Current3dData);
+    h_Current3dData->h_CurrentState = h_State;
+    fn_vUpdateCurrentActivationForCharacter(p_stSuperObject);
+    h_Current3dData->h_FirstStateOfAction = h_State;
+    fn_v3dDataSetFrameRate(h_Current3dData, fn_scGetSpeedInState(h_State));
+    if (h_State->p_stAnim != NULL)
+        fn_vInitAllEvents(p_stSuperObject, 0);
+    return 1;
+}
+
+
 BOOL PLA_fn_bTestNewState(HIE_tdstSuperObject *p_stSuperObject,
                                   tdxHandleToState h_WantedState)
 {
@@ -840,6 +879,78 @@ int PLA_fn_bTestIfActorIsInSmoothAnim(HIE_tdstSuperObject* p_stSuperObject)
     if (pState == 0)
         return 0;
     return pState->p_stAnim->ucFlagMergeAnim;
+}
+
+
+unsigned char FUN_00435540(HIE_tdxHandleToSuperObject p_stSuperObject)
+{
+    if (p_stSuperObject->ulTypeOfLinkedObject == HIE_C_ulActor)
+        {
+        unsigned char bMorph = M_GetMSHandle(p_stSuperObject,3dData)->stFrame3d.stDeformation.ulNbOfDeformationLinks != 0;
+        return bMorph;
+    }
+    return 0;
+}
+
+
+void FUN_004355F0(stSwapInfo* p_stSwapInfo, long lNbPoints)
+{
+    memcpy(p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->d_stListOfPoints, lNbPoints * sizeof(MTH3D_tdstVector));
+    p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals = p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->d_stListOfPointsNormals;
+}
+
+
+
+extern MTH3D_tdstVector gax_stVectorHeap[];
+void FUN_00435640(long lNbVectors, MTH3D_tdstVector** pp_stVector)
+{
+    *pp_stVector = &gax_stVectorHeap[gulVectorAllocationIndex];
+    gulVectorAllocationIndex += lNbVectors;
+}
+
+
+void FUN_00435690(stSwapInfo* p_stSwapInfo, PO_tdstPhysicalObject** pp_stPhysicalObject)
+{
+    *pp_stPhysicalObject = &p_stSwapInfo->stPhysicalObject;
+}
+
+
+void FUN_00435560(stSwapInfo* p_stSwapInfo, PO_tdstPhysicalObject** pp_stPhysicalObject, HIE_tdxHandleToSuperObject p_stSuperObject)
+{
+    p_stSwapInfo->pp_stPhysicalObject = pp_stPhysicalObject;
+    p_stSwapInfo->p_stPhysicalObject = *pp_stPhysicalObject;
+    p_stSwapInfo->p_stSuperObject = p_stSuperObject;
+    p_stSwapInfo->stPhysicalObject = **pp_stPhysicalObject;
+    p_stSwapInfo->stPhysicalObject._hVisualSet = &p_stSwapInfo->stVisualSet;
+    p_stSwapInfo->stVisualSet = *(*pp_stPhysicalObject)->_hVisualSet;
+    p_stSwapInfo->stVisualSet.xNbLodDefinitions = 1;
+    p_stSwapInfo->ax_pstGeoObjTemp[0] = &p_stSwapInfo->stGeoObjTemp;
+    p_stSwapInfo->ax_pstGeoObjTemp[1] = &p_stSwapInfo->stGeoObjTempSHW;
+    p_stSwapInfo->stVisualSet.d_p_stLodDefinitions = p_stSwapInfo->ax_pstGeoObjTemp;
+    p_stSwapInfo->stGeoObjTemp = *(*pp_stPhysicalObject)->_hVisualSet->d_p_stLodDefinitions[0];
+    *pp_stPhysicalObject = &p_stSwapInfo->stPhysicalObject;
+}
+
+
+extern stSwapInfo gax_stSwapInfo[];
+stSwapInfo* FUN_00435670(void)
+{
+    return &gax_stSwapInfo[gulSwapAllocationIndex++];
+}
+
+
+extern stSwapInfo gax_stSwapInfo[];
+void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void)
+{
+    unsigned long ulCount;
+
+    for (ulCount = 0; ulCount < gulSwapAllocationIndex; ulCount++)
+    {
+        gax_stSwapInfo[ulCount].p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->d_stListOfEdgesDI = gax_stSwapInfo[ulCount].stVisualSet.d_p_stLodDefinitions[0]->d_stListOfEdgesDI;
+        gax_stSwapInfo[ulCount].p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->xNbEdgesDI = gax_stSwapInfo[ulCount].stVisualSet.d_p_stLodDefinitions[0]->xNbEdgesDI;
+        gax_stSwapInfo[ulCount].p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->bIsStatic = gax_stSwapInfo[ulCount].stVisualSet.d_p_stLodDefinitions[0]->bIsStatic;
+        *gax_stSwapInfo[ulCount].pp_stPhysicalObject = gax_stSwapInfo[ulCount].p_stPhysicalObject;
+    }
 }
 
 

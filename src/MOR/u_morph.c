@@ -50,6 +50,53 @@ void  fn_vLastDeinitMorphTaskList()
 	}
 }
 
+ACP_tdxBool MOR_fn_bIsChannelMorphed (HIE_tdxHandleToSuperObject _hActorSuperObject , unsigned short _xChannelIndex)
+{
+    short i;
+    MOR_tdstMorphStruct *mp;
+    int bEveryTargetIsFinishedMorphing;
+    unsigned char j;
+
+    for (i = 0; i <= MaxMorphTask; i++)
+    {
+        mp = MorphList + i;
+        if (mp->bInUse && mp->hActorSuperObject == _hActorSuperObject && mp->xChannelIndex == (short)_xChannelIndex)
+        {
+            bEveryTargetIsFinishedMorphing = 1;
+            for (j = 0; j < mp->ucNbTarget && bEveryTargetIsFinishedMorphing; j++)
+            {
+                if ((mp->axEnd[j] - mp->axCurrent[j]) * (mp->axEnd[j] - mp->axStart[j]) > 0.0f)
+                    bEveryTargetIsFinishedMorphing = 0;
+            }
+            if (mp->ucMorphType == 3 || !bEveryTargetIsFinishedMorphing)
+                return 1;
+            return 0;
+        }
+    }
+    return 0;
+}
+
+void MOR_fn_vRemoveAllMorphedObjects(void)
+{
+    short i;
+    MOR_tdstMorphStruct *mp;
+
+    for (i = 0; (int)i <= MaxMorphTask; i++) {
+        mp = MorphList + i;
+        if (mp->bInUse != 0) {
+            MOR_fn_bRemoveMorphedObjectFromHierarchy(mp->hActorSuperObject, mp->pMorphedPhysicalObject, mp->pOriginalPhysicalObject);
+            if (mp->hActorSuperObject->hLinkedObject.p_stCharacter->h_StandardGame) {
+                fn_vRemoveChannelFromMorphList(
+                    ((MS_tdxHandleTo3dData)mp->hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData)->hMorphChannelList,
+                    (unsigned short)mp->xChannelIndex);
+            }
+            MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
+            MOR_fn_vCleanMorph(mp);
+        }
+    }
+    MaxMorphTask = -1;
+}
+
 /* 0x0053ACA0 */
 unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
     HIE_tdstSuperObject *hSuperObject, PO_tdstPhysicalObject *p_stPhysicalObjectToRemove,
@@ -72,6 +119,18 @@ unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
     }
 
     return FALSE;
+}
+
+extern void FUN_0053a3c0(MOR_tdstMorphStruct *mp);
+void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex)
+{
+    FUN_0053a3c0(&MorphList[_xIndex]);
+}
+
+extern void FUN_0053a740(MOR_tdstMorphStruct *mp);
+void FUN_0053AD50(ACP_tdxIndex _xIndex)
+{
+    FUN_0053a740(&MorphList[_xIndex]);
 }
 
 /* 0x0053B2D0 */

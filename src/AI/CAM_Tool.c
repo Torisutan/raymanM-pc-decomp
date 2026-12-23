@@ -85,6 +85,54 @@ void CAM_fn_vSetResetInternalFlag(
 	}
 }
 
+void CAM_fn_vForceCameraPos(HIE_tdstSuperObject *_hSuperObjCamera, MTH3D_tdstVector *_p_stPosition)
+{
+	DNM_tdstReport			*p_stReport;
+
+	p_stReport = fn_pstGetDNMReport(_hSuperObjCamera);
+
+	POS_fn_vSetTranslationVectorInlined(HIE_fn_hGetSuperObjectGlobalMatrix(_hSuperObjCamera), _p_stPosition);
+	POS_fn_vSetTranslationVectorInlined(HIE_fn_hGetSuperObjectMatrix(_hSuperObjCamera), _p_stPosition);
+
+	MTH3D_M_vNullVector(DNM_M_p_stReportGetLastMove(p_stReport));
+
+	fn_vSectInfoInitForSingleCharacter(_hSuperObjCamera, _p_stPosition);
+}
+
+void CAM_fn_vForceCameraTgt(HIE_tdstSuperObject *_hSuperObjCamera, MTH3D_tdstVector *_p_stPosition, MTH3D_tdstVector *_p_stRefAxisZ)
+{
+	MS_tdxHandleToDynam		h_Dynam;
+	DNM_tdstParsingDatas	*p_stParsingDatas;
+	DNM_tdstReport			*p_stReport;
+	MTH3D_tdstVector		stX, stY, stZ;
+	MTH3D_tdstVector		stCameraPosition;
+
+	h_Dynam = M_GetMSHandle(_hSuperObjCamera, Dynam);
+	p_stReport = fn_pstGetDNMReport(_hSuperObjCamera);
+	p_stParsingDatas = fn_p_stDynamGetParsingDatas(h_Dynam);
+
+	{
+		MTH3D_tdstVector *p_stTranslation = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hSuperObjCamera));
+		MTH3D_M_vCopyVector(&stCameraPosition, p_stTranslation);
+	}
+
+	MTH3D_M_vCopyVector(&stZ, _p_stRefAxisZ);
+	CAM_fn_vComputeCameraSystemAxis(
+		fn_p_stDynamGetDynamics(h_Dynam),
+		_hSuperObjCamera,
+		&stCameraPosition,
+		_p_stPosition,
+		&stX,
+		&stY,
+		&stZ);
+
+	POS_fn_vSetRotationMatrix(HIE_fn_hGetSuperObjectMatrix(_hSuperObjCamera), &stX, &stY, &stZ);
+	POS_fn_vSetRotationMatrix(HIE_fn_hGetSuperObjectGlobalMatrix(_hSuperObjCamera), &stX, &stY, &stZ);
+
+	MTH3D_M_vCopyVector(DNM_M_p_stCPDGetTarget(p_stParsingDatas), _p_stPosition);
+	MTH3D_M_vNullVector(DNM_M_p_stReportGetLastTgtMove(p_stReport));
+}
+
 /* 0x004DA290 */
 ACP_tdxBool CAM_fn_bPersoIsMoving(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stMove)
 {

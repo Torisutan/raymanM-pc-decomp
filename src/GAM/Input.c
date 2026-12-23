@@ -105,3 +105,15 @@ unsigned char g_ucDisplayWaypoints = 0;
 #define				CHEAT_CODE_RANDOM_PAD 3
 
 BOOL				a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable] = {FALSE, FALSE, FALSE, FALSE};
+
+void FUN_0043F440(void);
+void FUN_004403A0(void);
+void fn_vEngineReadInput(void)
+{
+    if (g_stEngineStructure.eInputMode == 0)
+    {
+        IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
+        FUN_0043F440();
+    }
+    FUN_004403A0();
+}

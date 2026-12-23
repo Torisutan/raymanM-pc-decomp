@@ -96,16 +96,19 @@ typedef struct FIL_tdstRealGFFileHeader_
     unsigned char ucRLECode;
 } FIL_tdstRealGFFileHeader;
 
-typedef struct FIL_tdstGF_
-{
- struct FIL_tdstFileHeader_		stFileHeader;
- unsigned char					*p_ucBitMap;
- unsigned char					*p_ucPalette;
-} FIL_tdstGF;
-
 #if !defined(U64) && !defined(NITRO)
 	#pragma pack(pop)
 #endif
+
+typedef struct FIL_tdstGF_
+{
+ unsigned char *p_ucBitMap;
+ unsigned char  ucUnknown4;
+ unsigned char  ucBytesPerPixel;
+ long           lWidth;
+ long           lHeight;
+ long           lUnknown10;
+} FIL_tdstGF;
 
 void FIL_fn_vFirstInit(void);
 

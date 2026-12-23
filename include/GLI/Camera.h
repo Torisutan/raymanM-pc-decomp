@@ -42,6 +42,7 @@ void __cdecl GLI_xSetCameraMatrix(struct GLI_tdstCamera_ *p_stCam, struct MAT_td
 void __cdecl GLI_xSetCameraAspectAndRatio(struct GLI_tdstCamera_ *p_stCam, float xAlphaX, float xRatio);
 void __cdecl GLI_xGetCameraAspectAndRatio(struct GLI_tdstCamera_ *p_stCam, float *p_xAlphaX, float *p_xRatio);
 void __cdecl GLI_xSetCameraRatio(struct GLI_tdstCamera_ *p_stCam, float xRatio);
+void __cdecl GLI_fn_vSetCameraMirrorMode(struct GLI_tdstCamera_ *p_stCam, unsigned char _bMirrorMode);
 void __cdecl GLI_xSetCameraNearFar(struct GLI_tdstCamera_ *p_stCam, float xNear_unused, float xFar);
 
 void __cdecl GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode);

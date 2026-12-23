@@ -381,6 +381,14 @@ void __cdecl fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData, unsigned l
 
 
 
+
+extern MTH_tdxReal g_xGlobalAccelerationFactor;
+void fn_v3dDataSetGlobalAccelerationFactor(MTH_tdxReal xFactor)
+{
+    g_xGlobalAccelerationFactor = xFactor;
+}
+
+
 void fn_v3dDataSetBrainComputationFrequency(tdst3dData* h_3dData, unsigned char _ucFrequency)
 {
     h_3dData->ucBrainComputationFrequency = _ucFrequency;

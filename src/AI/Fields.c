@@ -261,3 +261,25 @@ unsigned char fn_ucSetFieldPadSector(void* p_stContext, tdstGetSetParam* p_stGet
     IPT_fn_vSetSectorForPadNumber(AI_g_ucLastMarioPadUsed, *(int*)p_stGetSetParam);
     return 1;
 }
+
+#include <windows.h>
+unsigned char fn_ucGetFieldSystemDate(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    SYSTEMTIME stTime;
+
+    GetLocalTime(&stTime);
+    p_stGetSetParam->uParam.lValue = (stTime.wYear * 12 + stTime.wMonth) * 31 + stTime.wDay;
+    p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}
+
+#include <windows.h>
+unsigned char fn_ucGetFieldSystemTime(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    SYSTEMTIME stTime;
+
+    GetLocalTime(&stTime);
+    p_stGetSetParam->uParam.lValue = ((stTime.wHour * 60 + stTime.wMinute) * 60 + stTime.wSecond) * 1000 + stTime.wMilliseconds;
+    p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}

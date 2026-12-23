@@ -752,3 +752,43 @@ unsigned long __cdecl fn_ulTimerEventTickPerSecond(short channel)
 
     return ulFreq;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+extern void __cdecl TMR_PC_fn_vReadTSC(unsigned __int64 *p_uOut);
+extern int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void);
+void __cdecl fn_vTimerGetCounter(short i_TypeOfCount, void *p_vTarget)
+{
+    switch (i_TypeOfCount) {
+    case 2:
+        if (TMR_PC_fn_bIsTscUsableForVendor())
+        {
+            TMR_PC_fn_vReadTSC((unsigned __int64 *)p_vTarget);
+            break;
+        }
+    case 1:
+        if (QueryPerformanceCounter((LARGE_INTEGER *)p_vTarget))
+            break;
+    case 0:
+        {
+            stTimerCount *pCount = (stTimerCount *)p_vTarget;
+            pCount->m_ulLowPart  = timeGetTime();
+            pCount->m_ulHighPart = 0;
+        }
+        break;
+    }
+}

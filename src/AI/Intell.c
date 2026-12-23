@@ -321,6 +321,14 @@ tdstNodeInterpret* fn_p_stEvalGameMaterialRef(HIE_tdstSuperObject* p_SuperObjPer
     return p_stTree;
 }
 
+tdstNodeInterpret *fn_p_stEvalVisualMaterialRef(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+    p_stValue->uParam.lValue = p_stTree->uParam.lValue;
+    p_stTree++;
+    p_stValue->eType = E_vt_VisualMaterial;
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stEvalLight(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.p_stLight = p_stTree->uParam.p_stLight;

@@ -59,6 +59,8 @@ void __cdecl GLI_PC_fn_vBlendLightAlpha(void);
 
 #include "GLI/GLI_BigGlobals.h"
 #include "SAI/SAI.h"
+extern void MAT_fn_vSetIdentity(MAT_tdstTransformation* p_stMatrix);
+void *HMU_fn_p_vMalloc(unsigned long ulSize, long lHeap);
 
 /* 0x00416A00 */
 void __cdecl GLI_vResetTableOfActiveLightsForChar(char _cValue)
@@ -102,12 +104,35 @@ void __cdecl GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ 
     gs_CurrentNumberOfLightInViewport = 0;
 }
 
+void GLI_xCreateLight(struct GLI_tdstLight_ **h_stLight, long lTypeOfThis)
+{
+    *h_stLight = (struct GLI_tdstLight_ *)HMU_fn_p_vMalloc(sizeof(struct GLI_tdstLight_), 0);
+    if (*h_stLight != NULL)
+    {
+        (*h_stLight)->lTypeOfLight = (short)lTypeOfThis;
+        MAT_fn_vSetIdentity(&(*h_stLight)->stMatrix);
+        (*h_stLight)->b_lOnOff = 1;
+        (*h_stLight)->stColor.xR = 0.8f;
+        (*h_stLight)->stColor.xG = 0.8f;
+        (*h_stLight)->stColor.xB = 0.8f;
+        (*h_stLight)->stColor.xA = 0.8f;
+        (*h_stLight)->bValid = 1;
+        (*h_stLight)->bIsPainting = 0;
+        GLI_vSetObjectLighted(*h_stLight, 3);
+        (*h_stLight)->stBackgroundColor.xR = 0.0f;
+        (*h_stLight)->stBackgroundColor.xG = 0.0f;
+        (*h_stLight)->stBackgroundColor.xB = 0.0f;
+        (*h_stLight)->stBackgroundColor.xA = 0.0f;
+        (*h_stLight)->a3_xAttenuation[0] = 1.0f;
+        (*h_stLight)->a3_xAttenuation[2] = 0.0f;
+        (*h_stLight)->a3_xAttenuation[1] = 0.0f;
+    }
+}
+
 void __cdecl GLI_vCopyLight(struct GLI_tdstLight_ *p_stLightDst, struct GLI_tdstLight_ *p_stLightSrc)
 {
     memcpy(p_stLightDst, p_stLightSrc, sizeof(struct GLI_tdstLight_));
 }
-
-extern void MAT_fn_vSetIdentity(MAT_tdstTransformation* p_stMatrix);
 
 void GLI_xSetLightState(struct GLI_tdstLight_* p_stLight, long lOnOff)
 {
@@ -221,6 +246,11 @@ void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha
     *p_xBigAlpha = p_stLight->xBigAlpha;
 }
 
+short FUN_00417000(struct GLI_tdstLight_ *p_stLight)
+{
+    return p_stLight->lTypeOfLight;
+}
+
 void GLI_xGetLightBackgroundColor(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstColor_ *p_stColor)
 {
     *p_stColor = p_stLight->stBackgroundColor;
@@ -254,4 +284,21 @@ MTH_tdxReal GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_ *p_stLight)
 void GLI_vSetLightType(struct GLI_tdstLight_* p_stLight, unsigned short lNewType)
 {
     p_stLight->lTypeOfLight = lNewType;
+}
+
+void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstColor *p_stColor)
+{
+    switch (p_stLight->ucIsAlpha)
+    {
+    case 1:
+        p_stColor->xA += p_stLight->stColor.xA;
+        break;
+    case 0:
+        p_stColor->xA += p_stLight->stColor.xA;
+    case 2:
+        p_stColor->xR += p_stLight->stColor.xR;
+        p_stColor->xG += p_stLight->stColor.xG;
+        p_stColor->xB += p_stLight->stColor.xB;
+        break;
+    }
 }

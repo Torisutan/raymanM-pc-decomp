@@ -20,6 +20,11 @@ typedef struct WP_tdstGraphNode_ {
     WP_tdHandleOfListOfArc m_hListOfArc;
 } WP_tdstGraphNode;
 
+typedef struct tdstGraphChainedListNode_ {
+    WP_tdHandleOfGraph GraphChainedListNodeInfo;
+    struct tdstGraphChainedListNode_ *p_NextGraphChainedListNode;
+} tdstGraphChainedListNode;
+
 void __cdecl WPG_fn_vReinitGraph(WP_tdHandleOfGraph hGraph);
 void __cdecl WPG_fn_vDestroy(WP_tdHandleOfGraph hGraph);
 WP_tdhGraphNode __cdecl WPG_fn_hCreateNode(WP_tdhWayPoint hWayPoint, long lTypeOfWP);

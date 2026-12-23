@@ -20,6 +20,7 @@ typedef struct PO_tdstPhysicalObject_
 #if !defined(U64) && !defined(NITRO)
   GEO_tdxHandleToBoundingSphere		_hBoundingVolume;
 #endif
+  unsigned long						ulUnknown0C;
 } PO_tdstPhysicalObject;
 
 #ifdef  __cplusplus

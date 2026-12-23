@@ -27,6 +27,11 @@ short ISI_fn_xGetNbVertexRLILOD(void* _hISI, short _xNumISILOD)
     return hISI->d_stISILOD[_xNumISILOD].xNbVertexRLI;
 }
 
+struct ISI_tdstColor_* ISI_fn_dGetVertexRLILOD(void* _hISI, short _xNumISILOD)
+{
+    return ((ISI_tdstISI*)_hISI)->d_stISILOD[_xNumISILOD].d_stVertexRLI;
+}
+
 int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
 {
     char* pcLOD;
@@ -37,4 +42,14 @@ int ISI_fn_dGetVertexRLILODLightMapU(void* _hISI, short _xNumISILOD)
     pcLOD = (char*)hISI->d_stISILOD;
     pcLOD = pcLOD + 8;
     return ((int*)pcLOD)[iIndex = (int)_xNumISILOD * 3];
+}
+
+short ISI_fn_xGetNbVertexRLI(void* _hISI)
+{
+    return ((ISI_tdstISI*)_hISI)->d_stISILOD->xNbVertexRLI;
+}
+
+struct ISI_tdstColor_* ISI_fn_dGetVertexRLI(void* _hISI)
+{
+    return ((ISI_tdstISI*)_hISI)->d_stISILOD->d_stVertexRLI;
 }

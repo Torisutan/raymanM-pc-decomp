@@ -8,7 +8,9 @@ extern "C" {
 typedef struct GLI_tdstTexture_
 {
     int            bIsAvailable;
-    long           lTextureQuality;
+    unsigned char  ucIsLoaded;
+    unsigned char  ucUnknown5;
+    unsigned char  ucUnknown6;
 
     void          *p_vBitMap;
     void          *p_vColorTable;

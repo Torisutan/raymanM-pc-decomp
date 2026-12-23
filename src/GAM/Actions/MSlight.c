@@ -119,6 +119,18 @@ void          __cdecl fn_xMSLightSetPulseStep(MS_tdxHandleToMSLight h_MSLight, M
 MTH_tdxReal   __cdecl fn_xMSLightGetPulseMaxRange(MS_tdxHandleToMSLight h_MSLight)             { return(h_MSLight->xMaxRangePulse); }
 
 
+MTH_tdxReal fn_xMSLightGetOffsetX(MS_tdxHandleToMSLight h_MSLight)
+{
+    return h_MSLight->stOffsetVect.xX;
+}
+
+
+MTH_tdxReal fn_xMSLightGetOffsetY(MS_tdxHandleToMSLight h_MSLight)
+{
+    return h_MSLight->stOffsetVect.xY;
+}
+
+
 unsigned int fn_ulLightSizeOf(void)
 {
     return 0x40;
@@ -139,6 +151,120 @@ void __cdecl fn_vLightAlloc(struct tdstEngineObject_ *p_stObject)
     fn_vLightInitValueSAI(p_stObject->h_MSLight);
 }
 
+
+
+void __cdecl fn_vLightInitValueSAI(MS_tdxHandleToMSLight _h_MSLight)
+{
+    GLI_vStoreLightForInit(_h_MSLight->p_stLight, C_Light_SAIInitFlags);
+    SAI_fn_bInsertMTHVectorInTable((void *)&_h_MSLight->stOffsetVect, C_Light_SAIInitFlags);
+    SAI_fn_bInsertMTHVectorInTable((void *)&_h_MSLight->stAngle, C_Light_SAIInitFlags);
+    SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bPulsing, C_Light_SAIInitFlags);
+    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xStepPulse, C_Light_SAIInitFlags);
+    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xMaxRangePulse, C_Light_SAIInitFlags);
+    SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bLocalLight, C_Light_SAIInitFlags);
+    SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bOnlyLocalLight, C_Light_SAIInitFlags);
+    SAI_fn_bInsertCharInTable((void *)&_h_MSLight->bGiroPhare, C_Light_SAIInitFlags);
+    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xStepGiro, C_Light_SAIInitFlags);
+    SAI_fn_bInsertFloatInTable((void *)&_h_MSLight->xGiroAngle, C_Light_SAIInitFlags);
+}
+
+
+void __cdecl fn_vLightFreeInitValueSAI(MS_tdxHandleToMSLight _h_MSLight)
+{
+    GLI_vRemoveLightForInit(_h_MSLight->p_stLight, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->stOffsetVect, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->stAngle, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->bPulsing, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->xStepPulse, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->xMaxRangePulse, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->bLocalLight, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->bOnlyLocalLight, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->bGiroPhare, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->xStepGiro, C_Light_SAIInitFlags);
+    SAI_fn_bRemoveValueFromTable((void *)&_h_MSLight->xGiroAngle, C_Light_SAIInitFlags);
+}
+
+
+void __cdecl fn_vLightFreeInitValueSAI(MS_tdxHandleToMSLight _h_MSLight);
+void __cdecl fn_vLightFree(struct tdstEngineObject_ *p_stObject)
+{
+    if (p_stObject == NULL)
+    {
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+    }
+    if (p_stObject->h_MSLight == NULL)
+    {
+        M_GameFatalError(E_uwGameMiniStructNull);
+    }
+    fn_vLightFreeInitValueSAI(p_stObject->h_MSLight);
+}
+
+
+MS_tdxHandleToMSLight __cdecl fn_h_LightRealAlloc(void)
+{
+    MS_tdxHandleToMSLight h_MSLight;
+
+    h_MSLight = M_p_GameMallocInHLM(fn_ulLightSizeOf());
+    fn_vMSLightSetGiroAngle(h_MSLight, 0.0f);
+    fn_vMSLightSetOffset(h_MSLight, 0.0f, 0.0f, 0.0f);
+    fn_vMSCreateLightWithType(h_MSLight, 1);
+    h_MSLight->hLightInSector = SECT_fn_hCreateElementLstDNMLights();
+    return h_MSLight;
+}
+
+
+
+MTH_tdxReal fn_xMSLightGetOffsetZ(MS_tdxHandleToMSLight h_MSLight)
+{
+    return h_MSLight->stOffsetVect.xZ;
+}
+void __cdecl fn_vLightInitValueSAI(MS_tdxHandleToMSLight _h_MSLight);
+void __cdecl fn_vLightSavedValueSAI(MS_tdxHandleToMSLight _h_MSLight);
+void MAT_fn_vInvertRotation(MAT_tdstTransformation* _hDst, MAT_tdstTransformation* _hSrc);
+void MAT_fn_vNormalize(MAT_tdstTransformation* _hMatrix);
+void __cdecl fn_vLightInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+	POS_tdstCompletePosition *p_stMatrix,stMatrix2;
+	HIE_tdstSuperObject *  hSuperObjFather;
+
+	if (p_stObject==NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+	if (p_stObject->h_MSLight==NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
+
+	switch(eObjectInit)
+	{
+	case OTI_MapLoaded:
+		fn_vLightInitValueSAI(p_stObject->h_MSLight);
+		fn_vLightSavedValueSAI(p_stObject->h_MSLight);
+	case OTI_WhenGameStart:
+		if ((ACP_tdxIndex)GLI_lGetLightType(fn_p_stMSLightGetLight(p_stObject->h_MSLight))!=GLI_C_lHotSpotLight)
+		{
+			p_stObject->h_MSLight->p_stVisuLight=fn_pCreateSphere(fn_xMSLightGetOffsetX(p_stObject->h_MSLight),fn_xMSLightGetOffsetY(p_stObject->h_MSLight),fn_xMSLightGetOffsetZ(p_stObject->h_MSLight),MTH_M_xConstFloatToReal(0.2f));
+		}
+		else
+		{
+			p_stObject->h_MSLight->p_stVisuLight=fn_pCreateCone(fn_xMSLightGetOffsetX(p_stObject->h_MSLight),fn_xMSLightGetOffsetY(p_stObject->h_MSLight),fn_xMSLightGetOffsetZ(p_stObject->h_MSLight),MTH_C_ONE);
+		}
+
+	case OTI_AlwaysCreated:
+	case OTI_PlayerDead:
+	case OTI_ReinitTheMap:
+	case OTI_LoadSavedGame:
+
+
+		hSuperObjFather=M_GetSuperObject(p_stObject);
+		if (hSuperObjFather!=NULL)
+		{
+			p_stMatrix=HIE_fn_hGetSuperObjectMatrix(hSuperObjFather);
+			MAT_fn_vInvertRotation(&stMatrix2,p_stMatrix);
+			MAT_fn_vNormalize(&stMatrix2);
+			GLI_xSetLightMatrix ( fn_p_stMSLightGetLight(p_stObject->h_MSLight) , &stMatrix2);
+		}
+		break;
+	}
+}
 
 /* 0x00431A80 */
 void __cdecl fn_vLightDesinit(struct tdstEngineObject_ *p_stObject, int eObjectInit)

@@ -64,6 +64,11 @@ void WP_fnv_WayPoint_GetVertex
  WP_M_vWayPointGetVertex(_hWayPoint,_pstVector);
 }
 
+void WP_fnv_WayPoint_SetVertex(WP_tdhWayPoint _hWayPoint, MTH3D_tdstVector *_pstNewVector)
+{
+    _hWayPoint->m_stVertex = *_pstNewVector;
+}
+
 float WP_fnx_WayPoint_GetRadius(WP_tdstWayPoint* _hWayPoint)
 {
     return _hWayPoint->m_xRadius;

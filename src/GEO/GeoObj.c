@@ -159,6 +159,20 @@ void GEO_vGetPointOfObject(
     *p_stPoint = *(hObject->d_stListOfPoints + xIndexOfPoint);
 }
 
+extern void FUN_0050d7a0(ACP_tdxHandleOfObject hObject);
+extern void FUN_004158a0(ACP_tdxHandleOfObject hObject);
+void GEO_vEndModifyObject(ACP_tdxHandleOfObject hObject)
+{
+    GEO_xComputeObjectNormals(hObject);
+    FUN_0050d7a0(hObject);
+    GEO_vComputeObjectListOfParallelBox(hObject);
+    FUN_004158a0(hObject);
+
+    hObject->xBoudingSphereCenter = hObject->d_stListOfPoints[0];
+    hObject->xBoudingSphereRadius = 0.0f;
+    GEO_xComputeObjectSphereBox(hObject, &hObject->xBoudingSphereCenter, &hObject->xBoudingSphereRadius);
+}
+
 /* 0x0050DBD0 */
 void
 GEO_vGetNormalOfGeometricObjectElement

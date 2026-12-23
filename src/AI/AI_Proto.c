@@ -119,6 +119,13 @@ void __cdecl fn_vFirstInitAIMemory(void)
     Erm_M_InitErrMsg(AI);
 }
 
+
+void AI_fn_vFirstInit(void)
+{
+    if (g_ucAIModuleId == 255)
+        g_ucAIModuleId = Erm_fn_ucInitErrMsg();
+}
+
 /* 0x004C6290 */
 ACP_tdxBool __cdecl fn_bDoIntelligencePerso(HIE_tdstSuperObject *p_SuperObjPerso)
 {

@@ -112,6 +112,17 @@ void __cdecl fn_vStdGameDesinit(struct tdstEngineObject_ *p_stObject, enum tdeOb
 
 
 
+
+
+void __cdecl fn_vStdGameInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
+{
+    h_StdGame->ucSaveHitPoints    = h_StdGame->ucHitPoints;
+    h_StdGame->ucSaveHitPointsMax = h_StdGame->ucHitPointsMax;
+    h_StdGame->ucSaveMiscFlags    = (unsigned char)(h_StdGame->ucMiscFlags & GAM_C_SavedMiscFlags);
+    h_StdGame->ulSaveCustomBits   = h_StdGame->ulCustomBits;
+    h_StdGame->ulSaveAICustomBits = h_StdGame->ulAICustomBits;
+}
+
 /* 0x0042F820 */
 void __cdecl fn_vStdGameSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {

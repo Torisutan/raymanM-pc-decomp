@@ -45,6 +45,12 @@ unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_
 unsigned char __cdecl HIE_fn_bIsSuperObjectValid(HIE_tdstSuperObject *_hSprObj);
 
 #undef HIE_fn_vSetSuperObjectObjectAndType
+
+long FUN_0040A8F0(HIE_tdxHandleToSuperObject _hSprObj)
+{
+    return _hSprObj != NULL;
+}
+
 /* 0x0040A900 */
 void HIE_fn_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj,
                                          void *_hObj,
@@ -190,6 +196,43 @@ void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj)
 {
 
     HIE_M_vIsolate(_hSprObj);
+}
+
+extern MAT_tdstTransformation *g_pstMatrix;
+void HIE_fn_vRecUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO)
+{
+    HIE_tdxHandleToSuperObject hFather;
+
+    hFather = hSO->hFatherDyn;
+    if (hFather)
+    {
+        HIE_fn_vRecUpdateGlobalMatrix(hFather);
+        MAT_fn_vCompose(hFather->hGlobalMatrix, g_pstMatrix, hFather->hLocalMatrix);
+        g_pstMatrix = hFather->hGlobalMatrix;
+    }
+}
+
+extern MAT_tdstTransformation *g_pstMatrix;
+void HIE_fn_vRecUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO);
+void HIE_fn_vUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO)
+{
+    g_pstMatrix = HIE_g_a_hMatrixStack[0];
+    HIE_fn_vRecUpdateGlobalMatrix(hSO);
+    MAT_fn_vCompose(hSO->hGlobalMatrix, g_pstMatrix, hSO->hLocalMatrix);
+}
+
+HIE_tdxHandleToSuperObject HIE_fn_hForceGetSuperObjectNextBrother(HIE_tdxHandleToSuperObject _hSprObj)
+{
+    if ((unsigned char)FUN_0040A8F0(_hSprObj))
+        return _hSprObj->hNextBrotherDyn;
+    return _hSprObj;
+}
+
+HIE_tdxHandleToSuperObject HIE_fn_hForceGetSuperObjectPrevBrother(HIE_tdxHandleToSuperObject _hSprObj)
+{
+    if ((unsigned char)FUN_0040A8F0(_hSprObj))
+        return _hSprObj->hPrevBrotherDyn;
+    return _hSprObj;
 }
 
 /* 0x0040AE00 */

@@ -1,3 +1,4 @@
+#define D_SectInfo_StructureDefine
 #include "GAM.h"
 #include "GAM/Specif/PC_Init.h"
 #include "GAM/Specif/PC_Basic.h"
@@ -104,6 +105,34 @@ extern MAT_tdstTransformation* POS_fn_hCopyMatrix(MAT_tdstTransformation* p_stDs
 extern void GAM_fn_vPlaceCameraAfterTeleport(HIE_tdstSuperObject* _hCamera, MAT_tdstTransformation* hGlobalMatrix);
 
 
+long fn_lAToI(char* _szNumber);
+void fn_vSetLevelName(char* _szName)
+{
+    char* p_cDelimiter;
+    long lSubMap;
+    long lEntry;
+
+    strcpy(g_stEngineStructure.szLevelName, _szName);
+    p_cDelimiter = strchr(g_stEngineStructure.szLevelName, '$');
+    if (p_cDelimiter == NULL)
+        g_stEngineStructure.lSubMapNumber = 0;
+    else
+    {
+        *p_cDelimiter++ = 0;
+        if (g_stEngineStructure.lSubMapNumber == 0)
+            lSubMap = 0;
+        else
+            lSubMap = fn_lAToI(p_cDelimiter);
+        p_cDelimiter = strchr(p_cDelimiter, '$');
+        if (p_cDelimiter == NULL)
+            lEntry = 0;
+        else
+            lEntry = fn_lAToI(++p_cDelimiter);
+        g_stEngineStructure.lSubMapNumber = ((lSubMap & 0xFFFF) << 16) + (lEntry & 0xFFFF);
+    }
+}
+
+
 char* fn_p_szGetLevelName(void)
 {
     return g_stEngineStructure.szLevelName;
@@ -207,6 +236,104 @@ extern unsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);
 extern void GLI_vSignalCurrentMemoryChannel(unsigned char ucChannel);
 
 
+long fn_lAToI(char* _szNumber);
+void GAM_fn_vAskToChangeLevel(char* szNewLevelName)
+{
+    long lSubMapNumber;
+    char szLevelName[80];
+    char* p_cDelimiter;
+    HIE_tdstSuperObject* hMaincharacter;
+    MAT_tdstTransformation* hNewPosition;
+    MAT_tdstTransformation* hGlobalMatrix;
+    long lEntryNumber;
+    HIE_tdstSuperObject* hSectorBeforeTeleport;
+    HIE_tdstSuperObject* hSectorAfterTeleport;
+    HIE_tdstSuperObject* hCamera;
+    MTH3D_tdstVector stVertex;
+    MTH3D_tdstVector stTemp;
+    unsigned char uc_ViewPortIndex;
+
+    if (g_bReInitAllDynamicActors)
+    {
+        fn_vReInitAllDynamicActors();
+        g_bReInitAllDynamicActors = 0;
+    }
+    strcpy(szLevelName, szNewLevelName);
+    p_cDelimiter = strchr(szLevelName, '$');
+    if (p_cDelimiter == NULL)
+    {
+        fn_vSetNextLevelName(szNewLevelName);
+        fn_vChangeEngineMode(6);
+    }
+    else
+    {
+        *p_cDelimiter++ = 0;
+        if (_stricmp(szLevelName, fn_p_szGetLevelName()))
+        {
+            fn_vSetNextLevelName(szNewLevelName);
+            fn_vChangeEngineMode(6);
+        }
+        else
+        {
+            lSubMapNumber = fn_lAToI(p_cDelimiter);
+            if (lSubMapNumber != (long)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
+            {
+                hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+                p_cDelimiter = strchr(++p_cDelimiter, '$');
+                if (p_cDelimiter == NULL)
+                    lEntryNumber = 0;
+                else
+                    lEntryNumber = fn_lAToI(++p_cDelimiter);
+                hNewPosition = GAM_fn_hGetSubMapPosition(lSubMapNumber, lEntryNumber);
+                if (hNewPosition)
+                {
+                    hSectorBeforeTeleport = M_GetMSHandle(hMaincharacter, SectInfo)->hCurrentSector;
+                    hGlobalMatrix = hMaincharacter->hGlobalMatrix;
+                    *hGlobalMatrix = *hNewPosition;
+                    if (hMaincharacter->hFatherDyn != gp_stDynamicWorld)
+                    {
+                        if (M_GetMSHandle(hMaincharacter, StandardGame)->ucPlatFormType)
+                        {
+                            HIE_tdstSuperObject* hWorld = gp_stDynamicWorld;
+                            HIE_M_vIsolate(hMaincharacter);
+                            HIE_M_vAddHead(hWorld, hMaincharacter);
+                        }
+                        else
+                        {
+                            HIE_tdstSuperObject* hWorld = gp_stDynamicWorld;
+                            HIE_M_vIsolate(hMaincharacter);
+                            HIE_M_vAddTail(hWorld, hMaincharacter);
+                        }
+                    }
+                    *(MAT_tdstTransformation*)SAI_fn_p_vGetTableValuePointerOf(&M_GetMSHandle(hMaincharacter, 3dData)->stGLIObjectMatrix, 0x32) = *hGlobalMatrix;
+                    fn_vInitOneObject(hMaincharacter->hLinkedObject.p_stCharacter, 3);
+                    HIE_fn_vComputeNewRelativeMatrix(hMaincharacter);
+                    MEC_fn_vImposeActorMatrix(hMaincharacter);
+                    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+                    {
+                        hCamera = CAM_fn_hGetActiveCamera(uc_ViewPortIndex);
+                        CAM_fn_vUpdateTargetPosition(M_GetMSHandle(hCamera, Cineinfo));
+                        fn_vInitAveragePositionDatasIfNecessary(M_GetMSHandle(hCamera, Cineinfo));
+                        MTH3D_M_vSetVectorElements(&stVertex, 0.0f, 2.0f, 2.0f);
+                        MAT_fn_vApplyOnVertex(&stVertex, hGlobalMatrix, &stVertex);
+                        CAM_fn_vForceCameraPos(hCamera, &stVertex);
+                        MTH3D_M_vSetVectorElements(&stTemp, 0.0f, 0.0f, 1.0f);
+                        CAM_fn_vForceCameraTgt(hCamera, (MTH3D_tdstVector *)&hGlobalMatrix->stTransformMatrix.stCol_3, &stTemp);
+                        CAM_fn_vForceBestPosition(hCamera);
+                    }
+                    hSectorAfterTeleport = M_GetMSHandle(hMaincharacter, SectInfo)->hCurrentSector;
+                    if (hSectorAfterTeleport != hSectorBeforeTeleport)
+                    {
+                        fn_vInitObjectsWhenPlayerChangeSector(hMaincharacter, hSectorAfterTeleport, hSectorBeforeTeleport);
+                        fn_vSetLevelName(szNewLevelName);
+                    }
+                }
+            }
+        }
+    }
+}
+
+
 void GAM_fn_vSetEngineInFixMode(void)
 {
     GAM_gs_tdeLoadingMode = 0;
@@ -220,6 +347,70 @@ void GAM_fn_vSetEngineInLevelMode(void)
     GAM_gs_tdeLoadingMode = 1;
     HMU_fn_vSetMemoriesInLevelMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
+}
+
+
+
+typedef struct stLoadingLevelProperty_
+{
+    unsigned short uwMaskValue;
+    char szScriptTag[2];
+} stLoadingLevelProperty;
+stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
+extern unsigned short GAM_g_uwLoadingLevel;
+void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
+{
+    char cI;
+
+    GAM_g_uwLoadingLevel = 0;
+    if (_szLevelTag == NULL)
+        return;
+    for (cI = 0; cI < 2; cI++)
+    {
+        if (_stricmp(GAM_g_a_stLoadingLevel_Properties[cI].szScriptTag, _szLevelTag) == 0)
+        {
+            GAM_g_uwLoadingLevel = GAM_g_a_stLoadingLevel_Properties[cI].uwMaskValue;
+            break;
+        }
+    }
+}
+
+
+unsigned char fn_bIsEngineInPause(void)
+{
+    return g_stEngineStructure.bEngineIsInPaused;
+}
+
+
+tdeEngineMode fn_eGetEngineMode(void)
+{
+    return g_stEngineStructure.eEngineMode;
+}
+
+
+extern long HIE_gs_lCurrentFrame;
+long g_lCurrentFrameSave = 0;
+void fn_vSetEngineInPaused(void)
+{
+    g_stEngineStructure.bEngineIsInPaused = 1;
+    g_lCurrentFrameSave = HIE_gs_lCurrentFrame;
+    fn_vSaveEngineClock();
+}
+
+
+void fn_vResetEngineFromPaused(void)
+{
+    g_stEngineStructure.bEngineIsInPaused = 0;
+    HIE_gs_lCurrentFrame = g_lCurrentFrameSave;
+    fn_vLoadEngineClock();
+}
+
+
+extern unsigned long GAM_g_ulEngineLoading;
+unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag)
+{
+    unsigned char bRet = ((unsigned short)GAM_g_ulEngineLoading & _uiLevelTag) != 0;
+    return bRet;
 }
 
 

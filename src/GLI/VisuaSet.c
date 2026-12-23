@@ -19,6 +19,44 @@
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
 
+long GLI_lGetVisualSetNumbertOfLOD ( GEO_tdxHandleToVisualSet p_stVisualSet )
+{
+    return p_stVisualSet->xNbLodDefinitions;
+}
+
+GEO_tdstGeometricObject *GLI_hGetVisualSetGeometricForADistance( GEO_tdxHandleToVisualSet p_stVSE, MTH_tdxReal xThreshold )
+{
+    long i;
+
+    if (p_stVSE->xType == 0)
+    {
+    for (i = 0; i < p_stVSE->xNbLodDefinitions - 1; i++)
+    {
+        if (p_stVSE->d_xThresholdsTable[i + 1] > xThreshold)
+            break;
+    }
+    return p_stVSE->d_p_stLodDefinitions[i];
+    }
+    return NULL;
+}
+
+void GLI_vGetVisualSetLOD ( GEO_tdxHandleToVisualSet p_stVisualSet, long lNumberOfLodToGet, MTH_tdxReal *p_xThreshold, GEO_tdstGeometricObject **h_stObject )
+{
+    if (lNumberOfLodToGet < p_stVisualSet->xNbLodDefinitions)
+    {
+        if (p_stVisualSet->xType == 0)
+        {
+            *p_xThreshold = p_stVisualSet->d_xThresholdsTable[lNumberOfLodToGet];
+            *h_stObject = p_stVisualSet->d_p_stLodDefinitions[lNumberOfLodToGet];
+        }
+        else
+        {
+            *p_xThreshold = p_stVisualSet->d_xThresholdsTable[lNumberOfLodToGet];
+            *h_stObject = *(GEO_tdstGeometricObject **)p_stVisualSet->d_p_stLodDefinitions[lNumberOfLodToGet];
+        }
+    }
+}
+
 /* 0x00416920 */
 ACP_tdxHandleToRadiosity __cdecl GLI_hGetRLI(void *p, unsigned int idx)
 {

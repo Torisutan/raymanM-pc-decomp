@@ -14,18 +14,13 @@ extern unsigned char *VIG_g_p_ucTmpBuffer;
 
 extern struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile;
 
-void __cdecl VIG_fn_vSetPointToMemoryBuffer(struct GLI_PC_stProgressUi *p_stUi,
-                                         int x,
-                                         int y,
-                                         float *p_xBlendDesc);
+void __cdecl VIG_fn_vSetPointToMemoryBuffer(int x, int y, float *p_xBlendDesc);
 
-void __cdecl VIG_fn_vRefreshBarToVignette(struct GLI_PC_stProgressUi *p_stUi,
-                                     unsigned int old_progress,
-                                     unsigned int new_progress);
+void __cdecl VIG_fn_vRefreshBarToVignette(unsigned long ulOldProgress, unsigned long ulNewProgress);
 
-void __cdecl VIG_fn_vAddBarToVignette(struct GLI_PC_stProgressUi *p_stUi);
+void __cdecl VIG_fn_vAddBarToVignette(void);
 
-void __cdecl VIG_fn_vDisplayBarToVignette(struct GLI_PC_stProgressUi *p_stUi);
+void __cdecl VIG_fn_vDisplayBarToVignette(void);
 
 void __cdecl GLI_RefreshUiSurfaceUnsynchronized(struct GLI_PC_stProgressUi *p_stUi);
 
@@ -43,18 +38,25 @@ void __cdecl VIG_fn_vRefreshActualVignette(void);
 
 void __cdecl VIG_fn_vInitVignette(void);
 
-void __cdecl VIG_fn_vDisplayVignette(struct GLI_PC_stProgressUi *p_stUiObject);
+void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade);
 
-void __cdecl VIG_fn_vLoadBMPVignette(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt);
+void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName);
 
-void __cdecl VIG_fn_vFreeVignette(struct GLI_PC_stProgressUi *p_stUiObject);
+void __cdecl VIG_fn_vFreeVignette(void);
 
 void __cdecl VIG_fn_vPreLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, long lMode);
 
-void __cdecl VIG_fn_vLoadVignetteInStructure(struct GLI_PC_stProgressUi *p_stUiObject, char *p_szName, int iFmt);
+void __cdecl VIG_fn_vLoadVignetteInStructure(char *p_szName);
 
 void __cdecl VIG_fn_vOpenBigFileVignette(char *path);
 
 void __cdecl VIG_fn_vCloseBigFileVignette(void);
+
+unsigned char __cdecl FUN_00423F90(struct IDirect3DSurface8 **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixel);
+void __cdecl FUN_00424050(struct IDirect3DSurface8 **pp_stSurface);
+unsigned char *__cdecl FUN_00424080(struct IDirect3DSurface8 *p_stSurface);
+void __cdecl FUN_004240B0(struct IDirect3DSurface8 *p_stSurface, unsigned char **pp_ucBuffer);
+void __cdecl FUN_004240D0(struct IDirect3DSurface8 *p_stSurface, struct GLD_tdstPixelFormat_ *p_stPixelFormat);
+void __cdecl FUN_004241C0(struct IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
 
 #endif

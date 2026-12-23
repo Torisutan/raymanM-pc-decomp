@@ -19,6 +19,11 @@ void VID_fn_vNextVideoToPlay(char* p_szVideoName, unsigned char bCanBeInterrupt,
     }
 }
 
+void VID_fn_vPlayVideoAfterLevel(void)
+{
+    VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel = 1;
+}
+
 void VID_fn_vPlayVideoIfAskedAfterLevel(void)
 {
     if (VID_g_stGeneralVideos.stNextVideoToPlay.bPlayAfterLevel != 0)

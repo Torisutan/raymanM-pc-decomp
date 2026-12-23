@@ -62,3 +62,23 @@ long __cdecl fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToSta
 
   return(0);
 }
+
+#include <string.h>
+extern unsigned long FUN_00447f00(void);
+extern void *HMU_fn_p_vMalloc(unsigned long ulSize, int eMode);
+tdxHandleToState fn_h_TmpStateAlloc(void)
+{
+    tdxHandleToState h_State;
+    unsigned long ulSize;
+
+    ulSize = FUN_00447f00();
+    h_State = (tdxHandleToState)HMU_fn_p_vMalloc(ulSize, 1);
+    if (h_State == NULL)
+        return NULL;
+    memset(h_State, 0, ulSize);
+    LST2_M_StaticInitAnchor(&h_State->hForTransitionArray);
+    LST2_M_StaticInitAnchor(&h_State->hForProhibitArray);
+    h_State->ucTransitionStatusFlag = 0;
+    h_State->scSpeedAnim = 1;
+    return h_State;
+}

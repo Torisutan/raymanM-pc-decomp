@@ -11,6 +11,19 @@
 
 long WPG_fn_lGetArcCapabilities(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long *p_ulCapability);
 
+void __cdecl WPG_fn_vDestroy(WP_tdHandleOfGraph hGraph)
+{
+    WP_tdhGraphNode hElement, hNextElement;
+    int i;
+
+    LST2_M_DynamicForEachMovingElementOf(&hGraph->m_hListOfNode, hElement, hNextElement, i)
+    {
+        LST2_M_DynamicIsolate(hElement);
+        WPG_fn_vDestroyNode(hElement);
+    }
+    HMU_fn_vFree((void **)&hGraph, 1);
+}
+
 /* 0x004D8F20 */
 long __cdecl WPG_fn_lAddWayPoint(WP_tdHandleOfGraph _hGraph, WP_tdhWayPoint _hWayPoint, long _lTypeOfWP)
 {
@@ -184,6 +197,42 @@ void WPG_fn_vReinitGraph (WP_tdHandleOfGraph hGraph) {
 }
 
 WP_tdHandleOfGraph WPG_fn_hCreate (char* _szName, char* _szReference);
+
+#include "GAM.h"
+void WPG_fn_vReinitAllGraphs(void)
+{
+    tdstGraphChainedListNode *p_stGraphListNode;
+
+    p_stGraphListNode = g_stEngineStructure.p_GraphChainedList;
+    while (p_stGraphListNode)
+    {
+        WPG_fn_vReinitGraph(p_stGraphListNode->GraphChainedListNodeInfo);
+        p_stGraphListNode = p_stGraphListNode->p_NextGraphChainedListNode;
+    }
+}
+
+extern float WPG_xGetCloserWPDistInGraph(WP_tdstGraph* _hGraph, MTH3D_tdstVector* _p_stPos);
+WP_tdHandleOfGraph WPG_fn_hGetNearestGraph(MTH3D_tdstVector *_p_stPos)
+{
+    tdstGraphChainedListNode *p_stGraphListNode;
+    WP_tdHandleOfGraph hCloserGraph;
+    float xDistMin;
+
+    p_stGraphListNode = g_stEngineStructure.p_GraphChainedList;
+    if (p_stGraphListNode == NULL)
+        return NULL;
+
+    xDistMin = WPG_xGetCloserWPDistInGraph(p_stGraphListNode->GraphChainedListNodeInfo, _p_stPos);
+    hCloserGraph = p_stGraphListNode->GraphChainedListNodeInfo;
+    p_stGraphListNode = p_stGraphListNode->p_NextGraphChainedListNode;
+    while (p_stGraphListNode != NULL)
+    {
+        if (WPG_xGetCloserWPDistInGraph(p_stGraphListNode->GraphChainedListNodeInfo, _p_stPos) < xDistMin)
+            hCloserGraph = p_stGraphListNode->GraphChainedListNodeInfo;
+        p_stGraphListNode = p_stGraphListNode->p_NextGraphChainedListNode;
+    }
+    return hCloserGraph;
+}
 
 /* 0x004D93A0 */
 WP_tdHandleOfGraph __cdecl WPG_fn_lShortestPath(WP_tdHandleOfGraph hGraph,
@@ -436,6 +485,32 @@ WP_tdhWayPoint WPG_fn_hGetWaypointOfGraph (WP_tdHandleOfGraph hGraph, int iIndex
 	return (hElement->m_hWayPoint) ;
 }
 
+WP_tdhGraphNode __cdecl WPG_fn_hCreateNode(WP_tdhWayPoint _hWayPoint, long _lTypeOfWP)
+{
+    WP_tdhGraphNode hNewNode = NULL;
+
+    if (_hWayPoint) {
+        hNewNode = (WP_tdhGraphNode)HMU_fn_p_vMalloc(sizeof(WP_tdstGraphNode), 1);
+
+        if (hNewNode) {
+            LST2_M_DynamicInitElement(hNewNode);
+            hNewNode->m_hWayPoint = _hWayPoint;
+            hNewNode->m_lTypeOfWP = _lTypeOfWP;
+            hNewNode->m_lTypeOfWPInit = _lTypeOfWP;
+            hNewNode->m_hListOfArc = WPARCLST_fn_hInit();
+        }
+    }
+    return (hNewNode);
+}
+
+void __cdecl WPG_fn_vDestroyNode(WP_tdhGraphNode hNode)
+{
+    if (hNode) {
+        WPARCLST_fn_vDestroy(hNode->m_hListOfArc);
+        HMU_fn_vFree((void **)&hNode, 1);
+    }
+}
+
 /* 0x004D9FF0 */
 void __cdecl WPG_fn_vAddArc(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode,
                             unsigned long ulCapability, long lWeight)
@@ -460,4 +535,11 @@ WP_tdstListOfArc* WPG_fn_hGetArcList(WP_tdstGraphNode* hSrcNode)
     }
 
     return NULL;
+}
+
+long WPG_fn_lChangeArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long ulCapability, long lValue)
+{
+	if ( hSrcNode && hDstNode )
+		return (WPARCLST_fn_lChangeCapabilities ( hSrcNode->m_hListOfArc, hDstNode, ulCapability, lValue ) ) ;
+	return (-1) ;
 }

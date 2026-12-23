@@ -2323,6 +2323,51 @@ tdstNodeInterpret *__cdecl fn_p_stSelectResolution(
 
 extern tdstNodeInterpret *__cdecl fn_p_stSkipLoop(tdstNodeInterpret *p_stTreeInit);
 
+tdstNodeInterpret *__cdecl fn_p_st_SinusEffect_SetFreq(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	enum tdeProcedureId_ eProcedureId=M_eProcedureIdInterpret(p_stTree-1);
+	tdstGetSetParam stParam;
+	long			lXFreq, lYFreq, lZFreq;
+
+	M_EvalNextParameter(&stParam);
+	lXFreq = (ACP_tdxIndex) M_GetSetParam_lValue(&stParam);
+	M_EvalNextParameter(&stParam);
+	lYFreq = (ACP_tdxIndex) M_GetSetParam_lValue(&stParam);
+	lZFreq = 0 ;
+	if ( eProcedureId != eProc_SinEffect_SetFreq ) {
+		M_EvalNextParameter(&stParam);
+		lZFreq = (ACP_tdxIndex) M_GetSetParam_lValue(&stParam);
+	}
+
+	if ( eProcedureId == eProc_SinEffect_SetFreq || eProcedureId == eProc_SinEffect_SetFreq3D ) {
+		GLI_fn_SinusEffect_vSetFreq( lXFreq, lYFreq, lZFreq );
+		GLI_fn_SinusEffect_vSetFreqRLI( lXFreq, lYFreq, lZFreq );
+	}
+	else if ( eProcedureId == eProc_SinEffect_SetFreq3DMesh ) {
+		GLI_fn_SinusEffect_vSetFreq( lXFreq, lYFreq, lZFreq );
+	}
+	else if ( eProcedureId == eProc_SinEffect_SetFreq3DRLI ) {
+		GLI_fn_SinusEffect_vSetFreqRLI( lXFreq, lYFreq, lZFreq );
+	}
+	return(p_stTree);
+}
+
+extern void GLI_fn_vSetSinusPreMultiplier(MTH_tdxReal X, MTH_tdxReal Y, MTH_tdxReal Z);
+tdstNodeInterpret *fn_p_st_SinusEffect_SetPreMultiplier(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	tdstGetSetParam stParam;
+	MTH_tdxReal X, Y, Z;
+
+	M_EvalNextParameter(&stParam);
+	X = M_GetSetParam_xValue(&stParam);
+	M_EvalNextParameter(&stParam);
+	Y = M_GetSetParam_xValue(&stParam);
+	M_EvalNextParameter(&stParam);
+	Z = M_GetSetParam_xValue(&stParam);
+	GLI_fn_vSetSinusPreMultiplier(X, Y, Z);
+	return(p_stTree);
+}
+
 tdstNodeInterpret * __cdecl fn_p_stBreakKeyword(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
 {
     tdstGetSetParam stValue;

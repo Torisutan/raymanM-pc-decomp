@@ -67,6 +67,18 @@ void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject* hPerso, MTH3D_tdstVector
     }
 }
 
+MTH_tdxReal __cdecl fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject *p_SuperObjPerso, WP_tdhWayPoint hWP)
+{
+    MTH3D_tdstVector stVertex1, stVertex2;
+    MTH3D_tdstVector *p_stTranslation;
+
+    p_stTranslation = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso));
+    MTH3D_M_vCopyVector(&stVertex1, p_stTranslation);
+    WP_fnv_WayPoint_ComputeLocation(hWP, &stVertex2);
+    MTH3D_M_vSubVector(&stVertex1, &stVertex1, &stVertex2);
+    return (MTH3D_M_xNormVector(&stVertex1));
+}
+
 /* 0x004E8120 */
 MTH_tdxReal __cdecl fn_xComputeDirectionAngle(MTH3D_tdstVector *p_stVector)
 {

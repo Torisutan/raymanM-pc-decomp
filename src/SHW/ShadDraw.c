@@ -49,6 +49,11 @@ GLI_tdstTexture             *g_p_stTextureOfTextureShadow;
 
 extern int p_hHandleOfShadowedSuperObject[10];
 
+void SHW_fn_vInitShadowCounter(void)
+{
+    g_xIndexOfShadow = 0;
+}
+
 /* 0x00408520 */
 MTH_tdxReal SHW_fn_vComputeZofShadowPoint (MTH3D_tdstVector	*_p_stPickedPoint,
 										   MTH3D_tdstVector	*_p_stGlobalNormalOfPickedFace,

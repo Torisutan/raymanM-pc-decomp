@@ -53,6 +53,28 @@ unsigned char fn_ucGetDsgVarInput(void* pMyVarAddr, void* p_vValue, tdstGetSetPa
     if (hEntryElement == NULL) return 0; return 1;
 }
 
+unsigned char fn_ucGetDsgVarSoundEvent(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
+{
+    void * p_vSoundEvent = *(void * *)pMyVarAddr;
+    ucIndex=ucIndex;
+    *(void * *)&p_stGetSetParam->uParam = p_vSoundEvent;
+    p_stGetSetParam->eType = E_vt_SoundEvent;
+    if (p_vSoundEvent==NULL)
+       return(C_INVALID_GET);
+    return(C_VALID_GET);
+}
+
+unsigned char fn_ucGetDsgVarLight(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
+{
+    struct GLI_tdstLight_ * p_stLight = *(struct GLI_tdstLight_ * *)pMyVarAddr;
+    ucIndex=ucIndex;
+    *(struct GLI_tdstLight_ * *)&p_stGetSetParam->uParam = p_stLight;
+    p_stGetSetParam->eType = E_vt_Light;
+    if (p_stLight==NULL)
+       return(C_INVALID_GET);
+    return(C_VALID_GET);
+}
+
 /* 0x004EB720 */
 unsigned char fn_ucGetDsgVarSuperObject(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
 {
@@ -60,6 +82,17 @@ unsigned char fn_ucGetDsgVarSuperObject(void *pMyVarAddr,unsigned char ucIndex,t
     ucIndex=ucIndex;
     M_Full_GetSetParam_SuperObject(p_stGetSetParam,hSuperObject);
     if (hSuperObject==NULL)
+       return(C_INVALID_GET);
+    return(C_VALID_GET);
+}
+
+unsigned char fn_ucGetDsgVarSOLinks(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
+{
+    struct tdstSuperObjectLinks_ * hSOLinks = *(struct tdstSuperObjectLinks_ * *)pMyVarAddr;
+    ucIndex=ucIndex;
+    *(struct tdstSuperObjectLinks_ * *)&p_stGetSetParam->uParam = hSOLinks;
+    p_stGetSetParam->eType = E_vt_SOLinks;
+    if (hSOLinks==NULL)
        return(C_INVALID_GET);
     return(C_VALID_GET);
 }
@@ -197,6 +230,17 @@ unsigned char fn_ucGetDsgVarGameMaterial(void *pMyVarAddr,unsigned char ucIndex,
 	if (!GMT_fn_b_ulIsValid(hGameMaterial))
 		return(C_INVALID_GET);
 	return(C_VALID_GET);
+}
+
+unsigned char fn_ucGetDsgVarVisualMaterial(void *pMyVarAddr,unsigned char ucIndex,tdstGetSetParam *p_stGetSetParam)
+{
+    struct tdstVisualMaterial_ * hVisualMaterial = *(struct tdstVisualMaterial_ * *)pMyVarAddr;
+    ucIndex=ucIndex;
+    *(struct tdstVisualMaterial_ * *)&p_stGetSetParam->uParam = hVisualMaterial;
+    p_stGetSetParam->eType = E_vt_VisualMaterial;
+    if (hVisualMaterial==NULL)
+       return(C_INVALID_GET);
+    return(C_VALID_GET);
 }
 
 /* 0x004EB960 */

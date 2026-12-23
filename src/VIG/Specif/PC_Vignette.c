@@ -37,6 +37,31 @@ unsigned short VIG_g_hGLDViewport = 0;
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned char *VIG_g_p_ucTmpBuffer = NULL;
 struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile = NULL;
+static char VIG_gs_szVignettesPath[260];
+
+void FUN_0040F930(long lNumberOfFrames);
+void FUN_0044C300(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
+void FUN_0044C090(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
+void FUN_0044BC10(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
+void FUN_0044B880(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
+void FUN_0044AD70(FIL_tdstGF *p_stGF);
+void FUN_00424AA0(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
+void FUN_0049B6A0(void);
+
+#include "cdapfn.h"
+CDAPFN_DECLARE_GLOBAL(VIG_fn_vAddBarToVignette);
+CDAPFN_DECLARE_GLOBAL(VIG_fn_vLoadBMPVignette);
+CDAPFN_DEFINE_RECORDS(VIG_fn_vAddBarToVignette);
+CDAPFN_DEFINE_RECORDS(VIG_fn_vLoadBMPVignette);
+
+struct IDirect3DSurface8;
+
+struct IDirect3DSurface8;
+
+void __cdecl VIG_fn_vCloseBigFileVignette(void)
+{
+    FIL_fn_vCloseConcatFile(&VIG_g_hConcatVignetteFile);
+}
 
 /* 0x0040C170 */
 void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2, void *h_pGdiHandle)
@@ -44,4 +69,173 @@ void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short 
     VIG_g_hGLDDevice   = p_uArg1;
     VIG_g_hGLDViewport = p_uArg2;
     GLI_PC_g_hOverlaySemaphore = h_pGdiHandle;
+}
+
+void __cdecl VIG_fn_vRefreshActualVignette(void)
+{
+    if (VIG_g_stActualVignette.p_stSurface != NULL)
+        VIG_fn_vDisplayVignette(0);
+}
+
+void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade)
+{
+    GLD_tdstViewportAttributes stViewAttrib;
+
+    GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
+    FUN_004241C0(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
+    if (bFade)
+        FUN_0040F930(4);
+    else
+        GLD_bFlipDeviceWithSynchro(VIG_g_hGLDDevice, C_NoSynchro);
+    GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+}
+
+void __cdecl VIG_fn_vDisplayBarToVignette(void)
+{
+    if (VIG_g_stActualVignette.ucProgressBarEnabled && VIG_g_stActualVignette.ulProgressBarCurPos > VIG_g_stActualVignette.ulProgressBarLastPos)
+        VIG_fn_vDisplayVignette(0);
+}
+
+void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
+{
+    GLD_tdstViewportAttributes stViewAttrib;
+
+    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
+    FUN_004241C0(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
+}
+
+void CDAPFN0506_X_VIG_fn_vAddBarToVignette(void)
+{
+    CDAPFN_ENDMARK_X(VIG_fn_vAddBarToVignette);
+}
+
+void __cdecl VIG_fn_vAddBarToVignette(void)
+{
+    unsigned long ulX, ulY;
+
+    if (VIG_g_stActualVignette.ulProgressBarDivisor == 0)
+        VIG_g_stActualVignette.ulProgressBarDivisor = 100;
+    VIG_g_stActualVignette.p_ucBuffer = FUN_00424080(VIG_g_stActualVignette.p_stSurface);
+    for (ulY = VIG_g_stActualVignette.ulBarYStart; ulY <= VIG_g_stActualVignette.ulBarYEnd; ulY++)
+        for (ulX = VIG_g_stActualVignette.ulBarXStart; ulX <= VIG_g_stActualVignette.ulBarXEnd; ulX++)
+            VIG_fn_vSetPointToMemoryBuffer(ulX, ulY, VIG_g_stActualVignette.a_xBackgroundBlend);
+    for (ulX = VIG_g_stActualVignette.ulBarXStart + 1; ulX <= VIG_g_stActualVignette.ulBarXEnd - 1; ulX++)
+    {
+        VIG_fn_vSetPointToMemoryBuffer(ulX, VIG_g_stActualVignette.ulBarYStart, VIG_g_stActualVignette.a_xBorderBlend);
+        VIG_fn_vSetPointToMemoryBuffer(ulX, VIG_g_stActualVignette.ulBarYEnd, VIG_g_stActualVignette.a_xBorderBlend);
+    }
+    for (ulY = VIG_g_stActualVignette.ulBarYStart; ulY <= VIG_g_stActualVignette.ulBarYEnd; ulY++)
+    {
+        VIG_fn_vSetPointToMemoryBuffer(VIG_g_stActualVignette.ulBarXStart, ulY, VIG_g_stActualVignette.a_xBorderBlend);
+        VIG_fn_vSetPointToMemoryBuffer(VIG_g_stActualVignette.ulBarXEnd, ulY, VIG_g_stActualVignette.a_xBorderBlend);
+    }
+    FUN_004240B0(VIG_g_stActualVignette.p_stSurface, &VIG_g_stActualVignette.p_ucBuffer);
+    VIG_fn_vRefreshBarToVignette(0, VIG_g_stActualVignette.ulProgressBarCurPos);
+    CDAPFN_ENDMARK(VIG_fn_vAddBarToVignette);
+}
+
+void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
+{
+    unsigned long ulSpan;
+
+    ulSpan = VIG_g_stActualVignette.ulBarXEnd - VIG_g_stActualVignette.ulBarXStart - 3;
+    FUN_0049B6A0();
+    if (VIG_g_stActualVignette.ucProgressBarEnabled)
+    {
+        VIG_g_stActualVignette.ulProgressBarAccum += lIncrement;
+        VIG_g_stActualVignette.ulProgressBarCurPos = ulSpan * VIG_g_stActualVignette.ulProgressBarAccum / VIG_g_stActualVignette.ulProgressBarDivisor;
+        if (VIG_g_stActualVignette.ulProgressBarCurPos > VIG_g_stActualVignette.ulProgressBarLastPos && VIG_g_stActualVignette.ulProgressBarCurPos - VIG_g_stActualVignette.ulProgressBarLastPos > ulSpan / 10 / 5)
+        {
+            VIG_fn_vRefreshBarToVignette(VIG_g_stActualVignette.ulProgressBarLastPos, VIG_g_stActualVignette.ulProgressBarCurPos);
+            VIG_fn_vDisplayBarToVignette();
+            VIG_g_stActualVignette.ulProgressBarLastPos = VIG_g_stActualVignette.ulProgressBarCurPos;
+        }
+    }
+}
+
+void CDAPFN0506_X_VIG_fn_vLoadBMPVignette(void)
+{
+    CDAPFN_ENDMARK_X(VIG_fn_vLoadBMPVignette);
+}
+
+void __cdecl VIG_fn_vLoadVignetteInStructure(char *p_szName)
+{
+    VIG_fn_vFreeVignette();
+    VIG_fn_vLoadBMPVignette(p_szName);
+}
+
+void __cdecl VIG_fn_vFreeVignette(void)
+{
+    VIG_g_stActualVignette.ucProgressBarEnabled = 0;
+    VIG_g_stActualVignette.szName[0] = 0;
+    if (VIG_g_stActualVignette.p_stSurface != NULL)
+        FUN_00424050(&VIG_g_stActualVignette.p_stSurface);
+}
+
+void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
+{
+    char                szFile[260];
+    GLD_tdstPixelFormat stSrcFormat;
+    GLD_tdstPixelFormat stDstFormat;
+    FIL_tdstGF          stGF;
+    unsigned char       ucBitsPerPixel;
+
+    strcpy(szFile, p_szName);
+    strcpy(VIG_gs_szVignettesPath, fn_szGetVignettesDataPath());
+    strcpy(strrchr(szFile, '.'), ".gf");
+    FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(VIG_g_hConcatVignetteFile, VIG_gs_szVignettesPath, szFile, &stGF);
+    if (stGF.p_ucBitMap == NULL)
+    {
+        strcpy(strrchr(szFile, '.'), ".tga");
+        FUN_0044C300(VIG_gs_szVignettesPath, szFile, &stGF);
+        if (stGF.p_ucBitMap == NULL)
+        {
+            strcpy(strrchr(szFile, '.'), ".jpg");
+            FUN_0044C090(VIG_gs_szVignettesPath, szFile, &stGF);
+            if (stGF.p_ucBitMap == NULL)
+            {
+                strcpy(strrchr(szFile, '.'), ".png");
+                FUN_0044BC10(VIG_gs_szVignettesPath, szFile, &stGF);
+                if (stGF.p_ucBitMap == NULL)
+                {
+                    strcpy(strrchr(szFile, '.'), ".bmp");
+                    FUN_0044B880(VIG_gs_szVignettesPath, szFile, &stGF);
+                    if (stGF.p_ucBitMap == NULL)
+                    {
+                        Erm_fn_ClearLastError(0);
+                        Erm_fn_v_UpdateLastError(10, g_ucVIGModuleId, 0, 4, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+                        return;
+                    }
+                }
+            }
+        }
+    }
+    VIG_g_stActualVignette.lBufferDimC = stGF.lWidth;
+    VIG_g_stActualVignette.lBufferDim8 = stGF.lHeight;
+    ucBitsPerPixel = (unsigned char)(stGF.ucBytesPerPixel << 3);
+    strcpy(VIG_g_stActualVignette.szName, szFile);
+    if (VIG_g_stActualVignette.p_stSurface != NULL)
+        FUN_00424050(&VIG_g_stActualVignette.p_stSurface);
+    VIG_g_stActualVignette.ucBitsPerPixel = FUN_00423F90(&VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, ucBitsPerPixel);
+    VIG_g_stActualVignette.p_ucBuffer = FUN_00424080(VIG_g_stActualVignette.p_stSurface);
+    if (VIG_g_stActualVignette.ucBitsPerPixel == ucBitsPerPixel)
+        memcpy(VIG_g_stActualVignette.p_ucBuffer, stGF.p_ucBitMap, (unsigned long)(VIG_g_stActualVignette.ucBitsPerPixel * VIG_g_stActualVignette.lBufferDim8 * VIG_g_stActualVignette.lBufferDimC) >> 3);
+    else if (VIG_g_stActualVignette.ucBitsPerPixel == 32 && ucBitsPerPixel == 24)
+        FUN_00424AA0(VIG_g_stActualVignette.p_ucBuffer, stGF.p_ucBitMap, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8);
+    else if (VIG_g_stActualVignette.ucBitsPerPixel == 16 && ucBitsPerPixel == 24)
+    {
+        GLD_vBitmapConvert24bTo16bPixelFormat((unsigned short *)VIG_g_stActualVignette.p_ucBuffer, stGF.p_ucBitMap, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8);
+        GLD_vSetDefinedPixelFormat(&stSrcFormat, 12);
+        FUN_004240D0(VIG_g_stActualVignette.p_stSurface, &stDstFormat);
+        GLD_vBitmapConvert16bPixelFormat(&stDstFormat, &stSrcFormat, (unsigned short *)VIG_g_stActualVignette.p_ucBuffer, VIG_g_stActualVignette.lBufferDimC * VIG_g_stActualVignette.lBufferDim8 * 2);
+    }
+    else
+    {
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(10, g_ucVIGModuleId, 0, 5, -1, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+    }
+    FUN_004240B0(VIG_g_stActualVignette.p_stSurface, &VIG_g_stActualVignette.p_ucBuffer);
+    FUN_0044AD70(&stGF);
+    CDAPFN_ENDMARK(VIG_fn_vLoadBMPVignette);
 }

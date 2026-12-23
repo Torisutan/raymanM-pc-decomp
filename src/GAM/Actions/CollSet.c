@@ -318,6 +318,14 @@ unsigned char fn_ucCollSetGetColliderType(tdstCollSet* _hCollSet)
 }
 
 
+HIE_tdstSuperObject* fn_stCollSetGetColliderActor(struct tdstCollSet_* _hCollSet, short _wIndex)
+{
+    if (_wIndex >= 0 && _wIndex < 2)
+        return (HIE_tdstSuperObject*)_hCollSet->stColliderInfo.a_stColliderActors[_wIndex];
+    return NULL;
+}
+
+
 void fn_vCollSetSetColliderPriority(tdstCollSet* _hCollSet, unsigned char _ucPri)
 {
     _hCollSet->stColliderInfo.ucColliderPriority = _ucPri;

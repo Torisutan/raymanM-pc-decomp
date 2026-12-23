@@ -77,6 +77,57 @@ extern float atoff(const char* _szString);
 extern float sinf(float _xValue);
 extern void ComputePixelWidthAndHeightOfString(unsigned char* szText, float* W, float* H);
 
+void MJ_JFFTXT_vAddText(int ViewportNumber, int StringNumber, MTH3D_tdstVector* p_stPosition, char* pszString, float xParameter)
+{
+    _JFFTXT_* p;
+    if (StringNumber < 200)
+    {
+        p = &g_JFFTXT[StringNumber];
+        p->pString = pszString;
+        p->ulColor = TXT_g_ulDefaultColor;
+        p->ucTransparency = (unsigned char)xParameter;
+        p->bFrozenDisplay = 0;
+        p->a3_Pos[0] = p_stPosition->xX;
+        p->a3_Pos[1] = p_stPosition->xY;
+        p->a3_Pos[2] = p_stPosition->xZ;
+        p->bOther = 0;
+        if (ViewportNumber == 0)
+        {
+            p->DestinationViewport = 0xff;
+        }
+        else
+        {
+            p->DestinationViewport = ViewportNumber - 1;
+        }
+    }
+}
+
+void MJ_JFFTXT_vAddText3D(int ViewportNumber, int StringNumber, MTH3D_tdstVector* p_stPosition, float xSize, char* pszString, float xParameter)
+{
+    _JFFTXT_* p;
+    if (StringNumber < 200)
+    {
+        p = &g_JFFTXT[StringNumber];
+        p->pString = pszString;
+        p->ulColor = TXT_g_ulDefaultColor;
+        p->ucTransparency = (unsigned char)xParameter;
+        p->bFrozenDisplay = 0;
+        p->a3_Pos[0] = p_stPosition->xX;
+        p->a3_Pos[1] = p_stPosition->xY;
+        p->a3_Pos[2] = p_stPosition->xZ;
+        p->xTempSize = xSize;
+        p->bOther = 0x60;
+        if (ViewportNumber == 0)
+        {
+            p->DestinationViewport = 0xff;
+        }
+        else
+        {
+            p->DestinationViewport = ViewportNumber - 1;
+        }
+    }
+}
+
 void JFFTXT_vAddText(int StringNumber, MTH3D_tdstVector* p_stPosition, unsigned char* pszString, float xParameter)
 {
     _JFFTXT_* p;

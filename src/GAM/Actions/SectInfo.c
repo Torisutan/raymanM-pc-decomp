@@ -78,6 +78,12 @@ ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter);
 
 
+
+unsigned long fn_ulSectInfoSizeOf(void)
+{
+	return(sizeof(tdstSectInfo));
+}
+
 /* 0x00436EA0 */
 void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -106,6 +112,81 @@ MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void)
 void fn_vSectInfoFree(tdstEngineObject* p_stObject)
 {
     p_stObject->h_SectInfo = NULL;
+}
+
+
+
+typedef struct PLD_tdstFixInfo_
+{
+	unsigned long ulNbObject;
+	struct tdstEngineObject_ *a_p_stObject[1];
+} PLD_tdstFixInfo;
+extern PLD_tdstFixInfo g_stFixInfo;
+ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject)
+{
+	unsigned long ulI;
+
+	for (ulI = 0; ulI < g_stFixInfo.ulNbObject; ulI++)
+	{
+		if (g_stFixInfo.a_p_stObject[ulI] == p_stObject)
+			return TRUE;
+	}
+	return FALSE;
+}
+
+
+void SECT_fn_vSetCharacterPointerInCharacterList(SECT_tdxHandleOfElementLstCharacter hNode, HIE_tdstSuperObject *hCharacter);
+void SECT_fn_vSetHandleOfLightsInDNMLightsList(SECT_tdxHandleOfElementLstDNMLights hNode, struct GLI_tdstLight_ *p_stLight);
+void __cdecl fn_vSectInfoInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
+{
+	MTH3D_tdstVector *p_stV;
+	HIE_tdstSuperObject *h_SO;
+	MS_tdxHandleToMSLight hLight;
+
+	if (p_stObject==NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+	if (p_stObject->h_SectInfo==NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
+
+		switch(eObjectInit)
+		{
+		case OTI_MapLoaded:
+			p_stObject->h_SectInfo->hCurrentSector = NULL;
+		case OTI_LoadSavedGame:
+		case OTI_ReinitTheMap:
+		case OTI_PlayerDead:
+			if (M_GetSuperObject(p_stObject)!=NULL)
+			{
+				p_stObject->h_SectInfo->hSectorSynchroCharacter = NULL;
+				p_stV = POS_fn_p_stGetTranslationVector(fn_p_st3dDataGetMatrix(p_stObject->h_3dData));
+				fn_vSectInfoInitForSingleCharacter(M_GetSuperObject(p_stObject),p_stV);
+				MTH3D_M_vCopyVector(&p_stObject->h_SectInfo->stPreviousPosition,p_stV);
+			}
+			break;
+
+		case OTI_AlwaysCreated:
+			if (M_GetSuperObject(p_stObject)!=NULL)
+			{
+				p_stObject->h_SectInfo->hSectorSynchroCharacter = NULL;
+				h_SO  = M_GetSuperObject(p_stObject);
+				p_stV = POS_fn_p_stGetTranslationVector (HIE_fn_hGetSuperObjectGlobalMatrix(h_SO));
+				fn_vInsertObjectInSectorList(p_stObject->h_SectInfo->hCurrentSector,h_SO);
+				SECT_fn_vSetCharacterPointerInCharacterList(p_stObject->h_SectInfo->hNodeInSector, h_SO);
+				MTH3D_M_vCopyVector(&p_stObject->h_SectInfo->stPreviousPosition,p_stV);
+				if( (hLight = M_GetMSHandle(h_SO,MSLight)) != 0 )
+				{
+					SECT_fn_vSetHandleOfLightsInDNMLightsList(
+						fn_hMSLightGetLightNodeInSector(hLight),
+						fn_p_stMSLightGetLight(hLight)
+					);
+				}
+			}
+			break;
+
+		default:
+			break;
+		}
 }
 
 /* 0x004370F0 */
@@ -206,6 +287,40 @@ HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCha
     if (!((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter))->h_SectInfo)
         return NULL;
     return fn_h_SectInfoGetCurrentSector(((struct tdstEngineObject_ *)HIE_fn_hGetSuperObjectObject(_hCharacter))->h_SectInfo);
+}
+
+
+void GAM_fn_vSetObjectSectorSynchro(HIE_tdstSuperObject *hCharacter, HIE_tdstSuperObject *hSynchroCharacter)
+{
+	MTH3D_tdstVector *p_stPosition;
+
+	M_GetMSHandle(hCharacter,SectInfo)->hSectorSynchroCharacter = hSynchroCharacter;
+	if (hSynchroCharacter == NULL)
+	{
+		p_stPosition = (MTH3D_tdstVector *)&hCharacter->hLinkedObject.p_stCharacter->h_3dData->stGLIObjectMatrix.stTransformMatrix.stCol_3;
+		fn_vSectInfoInitForSingleCharacter(hCharacter, p_stPosition);
+		MTH3D_M_vCopyVector(&M_GetMSHandle(hCharacter,SectInfo)->stPreviousPosition, p_stPosition);
+	}
+}
+
+
+void fn_vSectInfoLaunchEventsFromS1ToS2(HIE_tdxHandleToSuperObject _hSector1,HIE_tdxHandleToSuperObject _hSector2)
+{
+	unsigned long  ulI;
+	SCT_tdxHandleOfLstSoundEvent hSoundEventList;
+	SND_tduRefEvt stEvent;
+
+	SCT_M_ForEachSoundEventNodeInSoundEventList(_hSector2,hSoundEventList,ulI)
+	{
+		if( SCT_fn_hGetSectorInSoundEventList(hSoundEventList) == _hSector1 ||
+			SCT_fn_hGetSectorInSoundEventList(hSoundEventList) == NULL)
+		{
+
+
+			stEvent.pstPtr = SCT_fn_uGetSoundEventInSoundEventList(hSoundEventList);
+			SND_fn_s32SendRequestSound(-1,-1,g_lSoundObjectTypeMusic,stEvent,0,NULL);
+		}
+	}
 }
 
 /* 0x0043B530 */

@@ -227,6 +227,80 @@ tdstNodeInterpret* fn_p_stSoundProcedureStopRequest(HIE_tdstSuperObject* p_Super
     return p_stTree;
 }
 
+extern void SND_fn_vPauseAllObjectTypeSound(long lType);
+tdstNodeInterpret *fn_p_stSoundProcedurePause(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+    long s32_TypeId;
+    tdstGetSetParam stParam;
+    enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+
+    M_EvalNextParameter(&stParam);
+
+    switch (eProcedureId)
+    {
+    case eProc_PauseSound:
+        s32_TypeId = g_lSoundObjectTypeAnim;
+        break;
+    case eProc_PauseVoice:
+        s32_TypeId = g_lSoundObjectTypeVoice;
+        break;
+    case eProc_PauseMusic:
+        s32_TypeId = g_lSoundObjectTypeMusic;
+        break;
+    case eProc_PauseAmbiance:
+        s32_TypeId = g_lSoundObjectTypeAmbiance;
+        break;
+    case eProc_PauseMenuSound:
+        s32_TypeId = g_lSoundObjectTypeMenu;
+        break;
+    case eProc_PauseAllRequests:
+        s32_TypeId = -2;
+        break;
+    default:
+        s32_TypeId = -1;
+    }
+
+    SND_fn_vPauseAllObjectTypeSound(s32_TypeId);
+    return p_stTree;
+}
+
+extern void SND_fn_vResumeAllObjectTypeSound(long lType);
+tdstNodeInterpret *fn_p_stSoundProcedureResume(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+    long s32_TypeId;
+    tdstGetSetParam stParam;
+    enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+
+    M_EvalNextParameter(&stParam);
+
+    switch (eProcedureId)
+    {
+    case eProc_ResumeSound:
+        s32_TypeId = g_lSoundObjectTypeAnim;
+        break;
+    case eProc_ResumeVoice:
+        s32_TypeId = g_lSoundObjectTypeVoice;
+        break;
+    case eProc_ResumeMusic:
+        s32_TypeId = g_lSoundObjectTypeMusic;
+        break;
+    case eProc_ResumeAmbiance:
+        s32_TypeId = g_lSoundObjectTypeAmbiance;
+        break;
+    case eProc_ResumeMenuSound:
+        s32_TypeId = g_lSoundObjectTypeMenu;
+        break;
+    case eProc_ResumeAllRequests:
+        s32_TypeId = -2;
+        break;
+    default:
+        s32_TypeId = -1;
+    }
+
+    SND_fn_vResumeAllObjectTypeSound(s32_TypeId);
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stSoundProcedureChangeVolume(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     int s32_LineId;

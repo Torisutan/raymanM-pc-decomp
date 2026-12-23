@@ -12,6 +12,7 @@ typedef struct tdstSectInfo_
    SECT_tdxHandleOfElementLstCharacter hNodeInSector;
 
    MTH3D_tdstVector stPreviousPosition;
+   HIE_tdstSuperObject *hSectorSynchroCharacter;
 } tdstSectInfo;
 #endif
 

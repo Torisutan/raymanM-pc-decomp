@@ -136,6 +136,31 @@ void __cdecl fn_vMicroFree(struct tdstEngineObject_ *p_stObject)
 
 
 
+
+void fn_vMicroInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
+{
+   if (p_stObject==NULL)
+      M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+   if (p_stObject->h_Micro==NULL)
+      M_GameFatalError(E_uwGameMiniStructNull);
+
+   switch(eObjectInit)
+   {
+    case OTI_WhenGameStart:
+     break;
+    case OTI_MapLoaded:
+    case OTI_ReinitTheMap:
+     if (fn_bMicroGetActivationFlag(p_stObject->h_Micro))
+      fn_vAddMicro(p_stObject);
+     break;
+    case OTI_AlwaysCreated:
+    case OTI_PlayerDead:
+    case OTI_LoadSavedGame:
+     break;
+   }
+}
+
 /* 0x0043F820 */
 void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
@@ -219,6 +244,27 @@ void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
     hEngObj->h_Micro->bIsActive = 1;
 }
 
+
+void fn_vDeleteMicro(tdstEngineObject* _hEngObj)
+{
+    MIC_tdxHandleToMicro hCurrentMicro;
+    MIC_tdxHandleToMicro hMicro;
+    int i;
+
+    hMicro = NULL;
+    LST2_M_DynamicForEachElementOf(&(g_stIndexMicrosList.hMicrosList), hCurrentMicro, i)
+    {
+        if (hCurrentMicro->hMicroObj == _hEngObj)
+            hMicro = hCurrentMicro;
+    }
+    if (hMicro != NULL)
+    {
+        SND_fn_vDestroyMicroSound(hMicro->lIndex);
+        LST2_M_DynamicIsolate(hMicro);
+        _hEngObj->h_Micro->bIsActive = 0;
+    }
+}
+
 /* 0x0043FA70 */
 void fn_vRemoveAllMicros()
 {
@@ -234,6 +280,125 @@ void fn_vRemoveAllMicros()
    LST2_M_DynamicInitAnchor( &g_stIndexMicrosList.hMicrosList );
 }
 
+
+
+int fn_bGetMicroPosition(int s32_ObjectId, _stVector *pst_Vector)
+{
+    tdstEngineObject *h_Micro;
+    HIE_tdstSuperObject *h_SuperObj;
+    MTH3D_tdstVector *p_stTranslation;
+    MTH3D_tdstVector st_Vertex;
+    int b_Answer;
+
+    b_Answer = 0;
+    if (pst_Vector != NULL)
+    {
+        h_Micro = fn_hReturnHandleMicroFromIndex(s32_ObjectId);
+        if (h_Micro != NULL)
+        {
+            h_SuperObj = fn_h_StandardGameGetSuperObject(h_Micro->h_StandardGame);
+            if (h_SuperObj != NULL)
+            {
+                p_stTranslation = (MTH3D_tdstVector *)&h_SuperObj->hGlobalMatrix->stTransformMatrix.stCol_3;
+                MTH3D_M_vCopyVector(&st_Vertex, p_stTranslation);
+                pst_Vector->f32x = st_Vertex.xX;
+                pst_Vector->f32y = st_Vertex.xY;
+                pst_Vector->f32z = st_Vertex.xZ;
+                b_Answer = 1;
+            }
+        }
+    }
+    return b_Answer;
+}
+
+
+int fn_rGetMicroCoordinateX(int s32_ObjectId)
+{
+    _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroPosition(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32x * 65536.0f);
+    }
+    return r_Answer;
+}
+
+
+int fn_rGetMicroCoordinateY(int s32_ObjectId)
+{
+    _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroPosition(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32y * 65536.0f);
+    }
+    return r_Answer;
+}
+
+
+int fn_rGetMicroCoordinateZ(int s32_ObjectId)
+{
+    _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroPosition(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32z * 65536.0f);
+    }
+    return r_Answer;
+}
+
+
+int fn_bGetMicroVelocity(int s32_ObjectId, _stVector *pst_Vector)
+{
+    float xInvDTInSecond;
+    MTH3D_tdstVector *p_stSpeed;
+    MTH3D_tdstVector st_Velocity;
+    struct DNM_stDynamics *p_stDynamics;
+    MS_tdxHandleToDynam h_Dynam;
+    tdstEngineObject *h_Micro;
+    HIE_tdstSuperObject *h_SuperObj;
+    int b_Answer;
+
+    b_Answer = 0;
+    if (pst_Vector != NULL)
+    {
+        h_Micro = fn_hReturnHandleMicroFromIndex(s32_ObjectId);
+        if (h_Micro != NULL)
+        {
+            h_SuperObj = fn_h_StandardGameGetSuperObject(h_Micro->h_StandardGame);
+            if (h_SuperObj != NULL)
+            {
+                h_Dynam = M_GetMSHandle(h_SuperObj, Dynam);
+                if (h_Dynam != NULL)
+                {
+                    p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+                    if (p_stDynamics != NULL)
+                    {
+                        if (DNM_M_lDynamicsGetObjectType(p_stDynamics) == 0)
+                        {
+                            p_stSpeed = DNM_M_p_stReportGetLastMove(p_stDynamics->m_tdstDynamicsBaseBlock.m_pstReport);
+                            xInvDTInSecond = 1000.0f / (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
+                            st_Velocity.xX = (float)(p_stSpeed->xX * (double)xInvDTInSecond);
+st_Velocity.xY = (float)(p_stSpeed->xY * (double)xInvDTInSecond);
+st_Velocity.xZ = (float)(p_stSpeed->xZ * (double)xInvDTInSecond);
+                        }
+                        else
+                        {
+                            st_Velocity.xX = p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xX;
+st_Velocity.xY = p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xY;
+st_Velocity.xZ = p_stDynamics->m_tdstDynamicsBaseBlock.m_stPreviousSpeed.xZ;
+                        }
+                        pst_Vector->f32x = st_Velocity.xX;
+pst_Vector->f32y = st_Velocity.xY;
+pst_Vector->f32z = st_Velocity.xZ;
+                        b_Answer = 1;
+                    }
+                }
+            }
+        }
+    }
+    return b_Answer;
+}
 
 
 int fn_rGetMicroVelocityX(int s32_ObjectId)

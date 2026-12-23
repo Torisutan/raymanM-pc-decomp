@@ -44,3 +44,8 @@ tdp_fn_p_stMetaActionInitFunctionPtr __cdecl fn_p_fn_pGetMetaActionInitFunctionP
 {
   return(a_stMetaActionTable[eMetaActionId].p_fn_p_stMetaActionInitFunction);
 }
+
+tdp_fn_ucMetaActionFunctionPtr __cdecl fn_p_fn_pGetMetaActionFunctionPtr(enum tdeMetaActionId_ eMetaActionId)
+{
+  return(a_stMetaActionTable[eMetaActionId].p_fn_ucMetaActionFunction);
+}

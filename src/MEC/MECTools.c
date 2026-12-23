@@ -76,6 +76,12 @@ ACP_tdxBool MEC_fn_bCanCrashActor (DNM_tdstMecObstacle* p_stCollideObstacle)
 	return (fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_NO_CRASH_CUSTOM_BIT) != C_ulDNM_NO_CRASH_CUSTOM_BIT;
 }
 
+extern unsigned char FUN_00526dc0(POS_tdstCompletePosition *hMatrix1, POS_tdstCompletePosition *hMatrix2);
+int MEC_fn_bDynamicsNeedCollide(DNM_tdstDynamics *p_stDynamic)
+{
+    return !FUN_00526dc0(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stPreviousMatrix);
+}
+
 float MEC_fn_xGetSlide(DNM_tdstDynamics* p_stDynamic, DNM_tdstMecObstacle* p_stObstacle)
 {
     float xSlide;
@@ -566,6 +572,12 @@ HIE_tdstSuperObject *__cdecl MEC_fn_hGetFatherActor (HIE_tdstSuperObject *hSupOb
 			return hActor;
 	}
 	return hActor;
+}
+
+extern void FUN_00526420(POS_tdstCompletePosition *hMatrix, MTH3D_tdstVector *p_stVector);
+void __cdecl MEC_fn_vSetInitialFrameTranslation(DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector)
+{
+    FUN_00526420(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix, p_stVector);
 }
 
 /* 0x0052F210 */
