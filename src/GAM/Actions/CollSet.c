@@ -1,3 +1,26 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "GAM.h"
 #include "MTH/MTH3D.h"
 #include "GAM/Actions/CollSet.h"
@@ -15,21 +38,144 @@
 #define C_ucCollSet_NO_COLLISION_WITH_OTHER_SECTORS        0x20
 #define C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE       0x40
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #define C_ucCollSet_FORCE_COLLISION_WHEN_NOT_MOVING 0x10
+
+
+
+
 
 #define M_GAM_SOGetCollSet(hSO) M_GetMSHandle(hSO, CollSet)
 
+
+
+
+
+
+
+
+
+
 #define CS_M_SAIInitFlags            0x13u
 
+
+
+
+
+
+
+
+
+
 #include "GAM/ZeMem.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* 0x004444F0 */
 void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
 {
+
+
+
 
     if (p_stObject==NULL)
         M_GameFatalError(E_uwGameMiniStructObjectNull);
@@ -40,6 +186,7 @@ void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
     p_stObject->h_CollSet = fn_h_CollSetRealAlloc();
     fn_vCollSetInitValueSAI(p_stObject->h_CollSet);
 }
+
 
 struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
 {
@@ -68,6 +215,8 @@ struct tdstCollSet_* fn_h_CollSetRealAlloc(void)
     return h_CollSet;
 }
 
+
+
 void fn_vCollSetFree(tdstEngineObject* p_stObject)
 {
     if (!p_stObject) {
@@ -79,6 +228,7 @@ void fn_vCollSetFree(tdstEngineObject* p_stObject)
 
     fn_vCollSetFreeInitValueSAI(p_stObject->h_CollSet);
 }
+
 
 void fn_vCollSetInit(tdstEngineObject* p_stObject, tdeObjectTreeInit eObjectInit)
 {
@@ -137,42 +287,57 @@ void __cdecl fn_vCollSetDesinit(struct tdstEngineObject_ *p_stObject, enum tdeOb
     }
 }
 
+
 /* 0x00444760 */
 void __cdecl fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,
                                       struct tdstEngineObject_ * _p_stObjectSrc)
 {
+
 
     memcpy(_p_stObjectDest->h_CollSet,
            _p_stObjectSrc->h_CollSet,
            fn_ulCollSetSizeOf() - sizeof(struct stColliderInfo_));
 }
 
+
+
+
+
+
+
+
 unsigned char fn_ucCollSetGetColliderPriority(tdstCollSet* _hCollSet)
 {
     return _hCollSet->stColliderInfo.ucColliderPriority;
 }
+
 
 unsigned char fn_ucCollSetGetColliderType(tdstCollSet* _hCollSet)
 {
     return _hCollSet->stColliderInfo.ucColliderType;
 }
 
+
 void fn_vCollSetSetColliderPriority(tdstCollSet* _hCollSet, unsigned char _ucPri)
 {
     _hCollSet->stColliderInfo.ucColliderPriority = _ucPri;
 }
+
 
 void fn_vCollSetSetColliderType(tdstCollSet* _hCollSet, unsigned char _ucType)
 {
     _hCollSet->stColliderInfo.ucColliderType = _ucType;
 }
 
+
 void fn_vCollSetSetColliderActor(tdstCollSet* _hCollSet, short _wIndex, HIE_tdstSuperObject* _hActor)
 {
+
 
     int o; if (_wIndex >= 0 && (o = _wIndex * 4, _wIndex < 2))
         *(int*)((char*)&_hCollSet->stColliderInfo.a_stColliderActors[0] + o) = (int)_hActor;
 }
+
 
 ZDX_tdxHandleToCsaList CS_fn_hGetActivationList(unsigned char ucZoneType,HIE_tdxHandleToSuperObject hSuperObj)
 {
@@ -180,6 +345,7 @@ ZDX_tdxHandleToCsaList CS_fn_hGetActivationList(unsigned char ucZoneType,HIE_tdx
 
     return( h_CollSet ? CS_fn_hGetActivationListInCollSet(ucZoneType,h_CollSet) : NULL);
 }
+
 
 ZDX_tdxHandleToCsaList CS_fn_hGetActivationListInCollSet(unsigned char ucZoneType,MS_tdxHandleToCollSet hCollSet)
 {
@@ -203,20 +369,93 @@ ZDX_tdxHandleToCsaList CS_fn_hGetActivationListInCollSet(unsigned char ucZoneTyp
    }
 }
 
+
 unsigned char CS_fn_ucGetCharacterPriority(tdstCollSet* _hCollSet)
 {
     return _hCollSet->ucCharacterPriority;
 }
+
 
 void CS_fn_vSetCharacterPriority(tdstCollSet* hCollSet, unsigned char _ucPriority)
 {
     hCollSet->ucCharacterPriority = _ucPriority;
 }
 
+
 unsigned char fn_bCollSetGetCharacterNoCollisionWithMap(tdstCollSet* _hCollSet)
 {
     return _hCollSet->ucCollisionFlag & 1;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* 0x004447D0 */
 MTH3D_tdstVector fn_stCollSetGetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex)
@@ -236,6 +475,7 @@ MTH_tdxReal fn_xCollSetGetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _w
 	: MTH_C_ZERO;
 }
 
+
 /* 0x00444880 */
 void __cdecl fn_vCollSetSetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex,
                                               MTH3D_tdstVector *_p_stVector)
@@ -250,6 +490,14 @@ void __cdecl fn_vCollSetSetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _
     if (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals)
         _hCollSet->stColliderInfo.a_xColliderReals[_wIndex] = _xReal;
 }
+
+
+
+
+
+
+
+
 
 /* 0x00444900 */
 ZDX_tdxHandleToZdxList __cdecl CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_tdxHandleToSuperObject hSuperObject)
@@ -275,6 +523,9 @@ ZDX_tdxHandleToZdxList __cdecl CS_fn_hGetZdxList(unsigned char ucZoneType, HIE_t
       break;
    }
 }
+
+
+
 
 /* 0x00444A00 */
 ACP_tdxBool fn_bCollSetGetCharacterNoCollisionWithProjectile (MS_tdxHandleToCollSet _hCollSet)
@@ -306,12 +557,14 @@ ACP_tdxBool fn_bCollSetGetCharacterNoCollisionZdeWithProjectile (MS_tdxHandleToC
     return (ACP_tdxBool) (_hCollSet->ucCollisionFlag & C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE);
 }
 
+
 /* 0x00444A50 */
 void fn_vCollSetSetCharacterNoCollisionWithMap (MS_tdxHandleToCollSet _hCollSet, ACP_tdxBool _bValue)
 {
     if (_bValue)  _hCollSet->ucCollisionFlag |=   C_ucCollSet_NO_COLLISION_WITH_MAP;
             else  _hCollSet->ucCollisionFlag &= ~ C_ucCollSet_NO_COLLISION_WITH_MAP;
 }
+
 
 #if !defined(_AI_EXCLUDE_NEVER_USED_) && !defined(_FIRE_DEADCODE_U64_)
 /* 0x00444A70 */
@@ -358,11 +611,16 @@ ACP_tdxBool fn_bGetCharacterForceCollisionWhenNotMoving (HIE_tdxHandleToSuperObj
     return (ACP_tdxBool) (h_CollSet ? h_CollSet -> ucCollisionFlag & C_ucCollSet_FORCE_COLLISION_WHEN_NOT_MOVING : FALSE);
 }
 
+
 /* 0x00444B30 */
 void fn_vCollSetSetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet,unsigned char _ucFrequency)
 {
     _hCollSet -> ucCollComputeFrequency = _ucFrequency;
 }
+
+
+
+
 
 /* 0x00444B40 */
 unsigned char fn_ucCollSetGetCollComputeFrequency(MS_tdxHandleToCollSet _hCollSet)
@@ -378,9 +636,22 @@ unsigned char fn_ucCollSetGetCollComputeFrequencySO(HIE_tdxHandleToSuperObject h
     return (unsigned char)( h_CollSet ? fn_ucCollSetGetCollComputeFrequency( h_CollSet ) : 1 );
 }
 
+
+
+
+
+
+
+
+
+
+
 long fn_bHadToCorrectActivationList(void *, long);
 
 long fn_bHadToCorrectActivationList(void *, long);
+
+
+
 
 void fn_vCorrectAllActivationLists(struct tdstEngineObject_ *_p_stObject)
 {
@@ -407,6 +678,7 @@ void fn_vCorrectAllActivationLists(struct tdstEngineObject_ *_p_stObject)
 	}
 }
 
+
 void fn_vSetCurrentZoneSetOfType(unsigned char _ucZoneType,MS_tdxHandleToCollSet _hCollSet,ZDX_tdxHandleToZoneSetList _hCurrentZoneSet)
 {
    switch( _ucZoneType )
@@ -425,6 +697,7 @@ void fn_vSetCurrentZoneSetOfType(unsigned char _ucZoneType,MS_tdxHandleToCollSet
       break;
    }
 }
+
 
 ZDX_tdxHandleToZoneSetList fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType,MS_tdxHandleToCollSet _hCollSet)
 {
@@ -445,6 +718,7 @@ ZDX_tdxHandleToZoneSetList fn_hGetCurrentZoneSetOfType(unsigned char _ucZoneType
    }
 	return NULL;
 }
+
 
 unsigned int CS_fn_ulGetPrivilegedActivationZoneInCollSet(unsigned char _ucZoneType, struct tdstCollSet_* _hCollSet)
 {
@@ -482,6 +756,11 @@ void __cdecl CS_fn_vSetPrivilegedActivationZoneInCollSet(unsigned char ucZoneTyp
       break;
    }
 }
+
+
+
+
+
 
 /* 0x00444DC0 */
 void __cdecl CS_fn_vSetPrivilegedActivationZone(unsigned char ucZoneType, void *hCollSet,

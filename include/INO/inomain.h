@@ -17,16 +17,17 @@
 
 #if !defined(U64) && !defined(NITRO)
 #define  INO_C_wNbMaxDevice          20
-#define  INO_C_wNbMaxAxis            6
+#define  INO_C_wNbMaxAxis            8
 #else
 #define  INO_C_wNbMaxDevice          4
 #define  INO_C_wNbMaxAxis            2
 #endif
 
 #define  INO_C_uwUnknown             0
-#define  INO_C_uwMouse		         (1 << 2)
-#define  INO_C_uwKeyboard	         (1 << 3)
-#define  INO_C_uwJoystick            (1 << 4)
+
+#define  INO_C_uwMouse		         DI8DEVTYPE_MOUSE
+#define  INO_C_uwKeyboard	         DI8DEVTYPE_KEYBOARD
+#define  INO_C_uwJoystick            DI8DEVTYPE_JOYSTICK
 #define  INO_C_uwAnyType             0xFF
 
 #define  INO_C_ucConnected           1
@@ -46,6 +47,7 @@ typedef struct stDevCaps
 {
     unsigned char  m_ucNbButtons;
     unsigned long  m_ulCapsFlags;
+    unsigned char  m_ucForceFeedBack;
 
 } INO_tdstDevCaps;
 
@@ -74,6 +76,7 @@ typedef
 struct stDevice
 {
     unsigned short    m_uwType;
+    unsigned short    m_uwSubType;
     INO_tdstDevCaps  *m_p_stCaps;
     INO_tdstDevState *m_p_stState;
     unsigned long     m_ulLastTimeCount;

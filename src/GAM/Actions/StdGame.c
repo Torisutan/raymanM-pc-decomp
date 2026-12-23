@@ -1,3 +1,20 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include <stddef.h>
 
 #include "GAM.h"
@@ -17,11 +34,20 @@
 #include "GAM/Actions/3dData.h"
 #include "GAM/MainChar.h"
 
+
 #define C_TRANSPARENCY_ZONE_MIN     70
 #define C_TRANSPARENCY_ZONE_MAX     80
 #define C_TOOFARLIMIT_INIT          70
 
+
+
+
+
+
+
+
 ACP_tdxBool   __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
+
 
 /* 0x0042F3F0 */
 void __cdecl fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
@@ -36,9 +62,13 @@ void __cdecl fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
     fn_vStdGameInitValueSAI(p_stObject->h_StandardGame);
 }
 
+
 void __cdecl fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 
+
 void __cdecl fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame);
+
+
 
 void fn_vStdGameFree(tdstEngineObject* p_stObject)
 {
@@ -77,6 +107,11 @@ void __cdecl fn_vStdGameDesinit(struct tdstEngineObject_ *p_stObject, enum tdeOb
     }
 }
 
+
+
+
+
+
 /* 0x0042F820 */
 void __cdecl fn_vStdGameSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
@@ -85,6 +120,11 @@ void __cdecl fn_vStdGameSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
         SAI_fn_bInsertBoolInTable(&h_StdGame->ucMiscFlags, 1, (SAI_tdeFlags)0x200);
     }
 }
+
+
+
+
+
 
 void __cdecl fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
@@ -102,6 +142,8 @@ void __cdecl fn_vStdGameFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
     }
 }
 
+
+
 void __cdecl fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
 {
     SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPoints, SAI_ePlayerSaveCurrentValue);
@@ -109,10 +151,12 @@ void __cdecl fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdG
     SAI_fn_bRemoveValueFromTable((void *)&h_StdGame->ucHitPointsMaxMax, SAI_ePlayerSaveCurrentValue);
 }
 
+
 void fn_vSetHitPointsToInitValue(tdstEngineObject* _p_stObject)
 {
     _p_stObject->h_StandardGame->ucHitPoints = _p_stObject->h_StandardGame->ucSaveHitPoints;
 }
+
 
 void fn_vSetHitPointsMaxToInitValue(tdstEngineObject* _p_stObject)
 {
@@ -127,12 +171,15 @@ void __cdecl fn_vStdGameCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
            fn_ulStdGameSizeOf());
 }
 
+
 /* 0x0042F930 */
 struct HIE_tdstSuperObject_ *__cdecl fn_h_StandardGameGetSuperObject(
     MS_tdxHandleToStandardGame h_StdGame)
 {
     return h_StdGame ? h_StdGame->h_SuperObject : NULL;
 }
+
+
 
 void fn_vStandardGameSetSuperObject(struct tdstStandardGame_* h_StdGame, struct HIE_tdstSuperObject_* h_SuperObject)
 {
@@ -143,11 +190,13 @@ void fn_vStandardGameSetSuperObject(struct tdstStandardGame_* h_StdGame, struct 
     }
 }
 
+
 /* 0x0042F960 */
 unsigned long __cdecl fn_ulStandardGameGetCustomBitsSO(struct HIE_tdstSuperObject_ *hSupObj)
 {
     return fn_ulStandardGameGetCustomBits(M_GetMSHandle(hSupObj,StandardGame));
 }
+
 
 /* 0x0042F970 */
 void __cdecl fn_vStandardGameSetCustomBitsSO(struct HIE_tdstSuperObject_ *hSupObj, unsigned long ulCustomBits)
@@ -155,11 +204,13 @@ void __cdecl fn_vStandardGameSetCustomBitsSO(struct HIE_tdstSuperObject_ *hSupOb
     fn_vStandardGameSetCustomBits(M_GetMSHandle(hSupObj,StandardGame),ulCustomBits);
 }
 
+
 /* 0x0042F990 */
 ACP_tdxBool __cdecl fn_bStandardGameIsAPlatform(struct HIE_tdstSuperObject_ *hSupObj)
 {
     return (ACP_tdxBool) (fn_ucStandardGameGetPlatFormType(M_GetMSHandle(hSupObj,StandardGame))==C_ucPlatFormType_StandardPlatForm);
 }
+
 
 /* 0x0042F9B0 */
 unsigned char __cdecl fn_ucStandardGameGetTransparencyZoneMinSO(struct HIE_tdstSuperObject_ *hSupObj)
@@ -175,6 +226,8 @@ unsigned char __cdecl fn_ucStandardGameGetTransparencyZoneMaxSO(struct HIE_tdstS
     return (unsigned char)(hStdGame ? fn_ucStandardGameGetTransparencyZoneMax(hStdGame) : C_TRANSPARENCY_ZONE_MAX);
 }
 
+
+
 float fn_xStandardGameGetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex)
 {
     tdstEngineObject* p_stObject;
@@ -188,6 +241,7 @@ float fn_xStandardGameGetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex)
     else xValue = 0.0f; return xValue;
 }
 
+
 void fn_vStandardGameSetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex, float _xValue)
 {
     tdstEngineObject* p_stObject;
@@ -199,12 +253,14 @@ void fn_vStandardGameSetCustomFloatSO(HIE_tdstSuperObject* _hSO, long _lIndex, f
     }
 }
 
+
 int fn_lStandardGameGetCustomLongSO(HIE_tdstSuperObject* _hSO, long _lIndex)
 {
     if ((_lIndex < 2) && (_lIndex >= 0))
         return _hSO->hLinkedObject.p_stCharacter->h_StandardGame->a_lCustomLongs[_lIndex];
     return 0;
 }
+
 
 void fn_vStandardGameSetCustomLongSO(HIE_tdstSuperObject* _hSO, long _lIndex, int _lValue)
 {
@@ -217,6 +273,7 @@ void fn_vStandardGameSetCustomLongSO(HIE_tdstSuperObject* _hSO, long _lIndex, in
     }
 }
 
+
 void fn_vStandardGameGetCustomVectorSO(HIE_tdstSuperObject* _hSO, long _lIndex, MTH3D_tdstVector* _p_stVec)
 {
     MTH3D_tdstVector* p_stTmpVec;
@@ -228,6 +285,7 @@ void fn_vStandardGameGetCustomVectorSO(HIE_tdstSuperObject* _hSO, long _lIndex, 
     }
 }
 
+
 void fn_vStandardGameSetCustomVectorSO(HIE_tdstSuperObject* _hSO, long _lIndex, MTH3D_tdstVector* _p_stVec)
 {
     MTH3D_tdstVector* p_stTmpVec;
@@ -238,6 +296,7 @@ void fn_vStandardGameSetCustomVectorSO(HIE_tdstSuperObject* _hSO, long _lIndex, 
         MTH3D_M_vCopyVector(p_stTmpVec, _p_stVec);
     }
 }
+
 
 unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_SprObj)
 {

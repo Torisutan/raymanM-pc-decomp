@@ -1,3 +1,18 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "GAM.h"
 #include "MMG/Specif/PC_DscFile.h"
 #include "GAM/InitEnum.h"
@@ -22,31 +37,141 @@
 #include "POS/PosPubSt.h"
 #include "GAM/STRUCTUR/Anim_s.h"
 
+
 extern unsigned char fn_ucFindFamilyIdOfFamilyType(int otObjectFamilyType);
 extern void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId);
 extern struct stListOfFamiliesToLoad_ GAM_g_stTheListOfFamiliesToLoad;
 extern unsigned char fn_ucFindPersonalIdOfPersonalType(int otObjectPersonalType);
 extern struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
+
+
+
+
+
 #include "GAM/ToolCam.h"
 
+
+
+
+
+
+
+
+
+
+
 #define HIE_C_ulMaskSuperObjOrNoAction  0x101
+
+
+
+
+
 
 #include "SPO/HieExt.h"
 #include "MEC.h"
 
+
+
+
+
+
+
+
+
+
+
 #include "SPO/HieMtStk.h"
 #include "HIE/HieSpObj.h"
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "SCT/Sector.h"
+
+
+
+
+
 
 #pragma intrinsic(memcpy)
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "SCT/SectExt.h"
+
 
 ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "GAM/Actions/3dData.h"
+
+
+
+
 
 void __cdecl fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
 {
@@ -64,6 +189,7 @@ void __cdecl fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
 
     HIE_fn_vIsolate(p_stSuperObject);
 
+
 	switch (HIE_fn_ulGetSuperObjectType(p_stSuperObject))
 	{
 	case HIE_C_ulActor:
@@ -78,6 +204,7 @@ void __cdecl fn_vDestroyAllHierarchy(HIE_tdstSuperObject *p_stSuperObject)
 		break;
 	}
 }
+
 
 void __cdecl fn_vInitOneObject(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjIniType)
 {
@@ -97,6 +224,7 @@ void __cdecl fn_vInitOneObject(struct tdstEngineObject_ *p_stObject, enum tdeObj
 		fn_vAllSecondPassAreDone(p_stObject->h_StandardGame);
 
 }
+
 
 void __cdecl fn_vDesinitOneObject(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjIniType)
 {
@@ -149,6 +277,7 @@ void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject)
             M_UnactivateObject(p_stObject);
     }
 
+
     SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
 }
 
@@ -185,6 +314,7 @@ void fn_vInitAllObjectsWorld(int eObjIniType)
     fn_vInitAllObjectTree(eObjIniType, gp_stInactiveDynamicWorld);
 }
 
+
 /* 0x00438640 */
 void __cdecl fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject *hCharacter,
                                            HIE_tdstSuperObject *hCurrentSector,
@@ -196,6 +326,9 @@ void __cdecl fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject *hCharact
 	SECT_tdxHandleOfElementLstActivityInteraction hActivityListInActiveSector;
 	SECT_tdxHandleOfElementLstActivityInteraction hActivityListInPreviousSector;
 	unsigned char bSectorWasAndIsActive;
+
+
+
 
 	SECT_M_ForEachActivityNodeInActivityInteractionList(hCurrentSector,hActivityListInActiveSector,i)
 	{
@@ -218,6 +351,7 @@ void __cdecl fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject *hCharact
 		}
 	}
 
+
 	bSectorWasAndIsActive = FALSE;
 	SECT_M_ForEachActivityNodeInActivityInteractionList(hPreviousSector,hActivityListInPreviousSector,j)
 	{
@@ -239,6 +373,7 @@ void __cdecl fn_vForceReinitAllObjects(void)
     CAM_fn_vReInitCameras();
 }
 
+
 extern void HIE_vChangeFatherAsFirstChild(HIE_tdstSuperObject* hFatherSupObj, HIE_tdstSuperObject* hSupObj);
 extern void HIE_vChangeFatherAsLastChild(HIE_tdstSuperObject* hFatherSupObj, HIE_tdstSuperObject* hSupObj);
 extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector* VectDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* VectA);
@@ -247,6 +382,8 @@ extern unsigned short g_DEMO_KeybTest;
 extern void MAT_fn_vSetIdentity(MAT_tdstTransformation* _hTransform);
 extern int HIE_g_a_hMatrixStack[50];
 extern unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame);
+
+
 
 void fn_vSnifThePlayerIsDead(void)
 {
@@ -265,10 +402,18 @@ void __cdecl fn_vInitAllObjectsWhenPlayerDead(void)
     fn_vInitAlwaysModel(OTI_PlayerDead);
 }
 
+
+
+
+
+
+
 #include "TEX.H"
 #include "MMG/CpaMmg.h"
 #include "GEO/GeoMem.h"
 #include "AI/AI_Proto.h"
+
+
 
 void GAM_fn_vSetFamilyToLoad(tdstFamily* h_Family)
 {
@@ -278,6 +423,7 @@ void GAM_fn_vSetFamilyToLoad(tdstFamily* h_Family)
 
     GAM_vAddIdToLoad(&GAM_g_stTheListOfFamiliesToLoad, ucFamilyPermanentId);
 }
+
 
 void GAM_fn_vSetActorToLoad(tdstEngineObject* p_stEngineObject)
 {

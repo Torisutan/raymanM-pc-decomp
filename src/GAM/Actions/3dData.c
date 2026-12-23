@@ -1,3 +1,23 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "GAM.h"
 #include "GAM/PlayAnim.h"
 #include "acp_base.h"
@@ -9,6 +29,8 @@
 #include "ERM/CpaError.h"
 #include "RND/RND.h"
 
+
+
 #ifdef ACP_PC_RETAIL_LAYOUT
 typedef char GAM_PC_ct_3dData_lDrawMask[(offsetof(tdst3dData, lDrawMask) == 0xF0) ? 1 : -1];
 typedef char GAM_PC_ct_3dData_xSHWHeight[(offsetof(tdst3dData, xSHWHeight) == 0x130) ? 1 : -1];
@@ -18,13 +40,26 @@ typedef char GAM_PC_ct_3dData_sizeof[(sizeof(tdst3dData) == 0x158) ? 1 : -1];
 #include "TMP/Tmp_Ext.h"
 #include "GAM/InitEnum.h"
 
+
+
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 #include "GAM/ZeMem.h"
 #include "HIE/HieSpObj.h"
 
+
+
 #define C3D_M_h3dData(p) ((MS_tdxHandleTo3dData)(p)->h_3dData)
+
+
+
+
+
+
+
+
+
 
 #include "GAM/ChanList.h"
 #include "GAM/PlayAnim/PlayAnim.h"
@@ -46,10 +81,13 @@ void __cdecl fn_v3dDataAlloc(struct tdstEngineObject_ *p_stObject)
     fn_v3dDataInitValueSAI(p_stObject->h_3dData);
 }
 
+
+
 unsigned long __cdecl fn_ul3dDataSizeOf(void)
 {
 	return(sizeof(struct tdst3dData_));
 }
+
 
 void __cdecl fn_v3dDataInitValueSAI(MS_tdxHandleTo3dData h_3dData)
 {
@@ -57,10 +95,12 @@ void __cdecl fn_v3dDataInitValueSAI(MS_tdxHandleTo3dData h_3dData)
                                sizeof(POS_tdstCompletePosition), M_3dData_SAIFlags);
 }
 
+
 void __cdecl fn_v3dDataFreeInitValueSAI(MS_tdxHandleTo3dData h_3dData)
 {
     SAI_fn_bRemoveValueFromTable((void *)&h_3dData->stGLIObjectMatrix, M_3dData_SAIFlags);
 }
+
 
 MS_tdxHandleTo3dData __cdecl fn_h_3dDataRealAlloc(void)
 {
@@ -120,6 +160,7 @@ MS_tdxHandleTo3dData __cdecl fn_h_3dDataRealAlloc(void)
     return h_3dData;
 }
 
+
 void __cdecl fn_v3dDataCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
                                  struct tdstEngineObject_ *_p_stObjectSrc)
 {
@@ -131,12 +172,14 @@ void __cdecl fn_v3dDataCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
 
     memcpy(_p_stObjectDest->h_3dData, _p_stObjectSrc->h_3dData, fn_ul3dDataSizeOf());
 
+
     _p_stObjectDest->h_3dData->hArrayOfChannels = pv_tmp1;
     _p_stObjectDest->h_3dData->stFrame3d.p_stArrayOfElts3d = pv_tmp2;
     _p_stObjectDest->h_3dData->hFirstActiveChannel = pv_tmp3;
     _p_stObjectDest->h_3dData->hMorphChannelList = pv_tmp4;
     _p_stObjectDest->h_3dData->wSizeOfArrayOfElts3d = wSize;
 }
+
 
 void __cdecl fn_v3dDataFree(struct tdstEngineObject_ *p_stObject)
 {
@@ -160,6 +203,7 @@ void __cdecl fn_v3dDataFree(struct tdstEngineObject_ *p_stObject)
         M_GameFreeInTempHLM(hThisSubAnim);
     }
 }
+
 
 void __cdecl fn_v3dDataDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
@@ -187,6 +231,9 @@ void __cdecl fn_v3dDataDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObj
     }
 }
 
+
+
+
 void __cdecl fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     tdxHandleToObjectsTablesList hOTLE;
@@ -199,14 +246,17 @@ void __cdecl fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObject
     if (p_stObject->h_3dData == NULL)
         M_GameFatalError(E_uwGameMiniStructNull);
 
+
     if ((eObjectInit == OTI_LoadSavedGame) || (eObjectInit == OTI_PlayerDead))
     {
         HIE_tdstSuperObject *hFather;
         HIE_tdstSuperObject *hCharacter;
 
+
         fn_v3dDataSetMatrix(p_stObject->h_3dData, fn_p_st3dDataGetMatrixInit(p_stObject->h_3dData));
 
         hCharacter = M_GetSuperObject(p_stObject);
+
 
         if (hCharacter && (hFather = HIE_fn_hGetSuperObjectFather(hCharacter)) != NULL)
         {
@@ -217,6 +267,7 @@ void __cdecl fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObject
                 fn_p_st3dDataGetMatrix(p_stObject->h_3dData));
         }
     }
+
 
     {
         HIE_tdstSuperObject *h_SupObject;
@@ -301,6 +352,7 @@ void __cdecl fn_v3dDataInit(struct tdstEngineObject_ *p_stObject, enum tdeObject
     p_stObject->h_3dData->h_CurrentCineActor = NULL;
 }
 
+
 void fn_v3dDataSetFrameRate(tdst3dData* h_3dData, unsigned char ucFrameRate)
 {
     unsigned char ucFrameRate2;
@@ -327,12 +379,15 @@ void __cdecl fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData, unsigned l
     }
 }
 
+
+
 void fn_v3dDataSetBrainComputationFrequency(tdst3dData* h_3dData, unsigned char _ucFrequency)
 {
     h_3dData->ucBrainComputationFrequency = _ucFrequency;
     if (h_3dData->cBrainCounter >= h_3dData->ucBrainComputationFrequency)
         h_3dData->cBrainCounter = 0;
 }
+
 
 void fn_v3dDataUpdateBrainCounter(HIE_tdstSuperObject* _hCharacter)
 {
@@ -349,6 +404,7 @@ void fn_v3dDataUpdateBrainCounter(HIE_tdstSuperObject* _hCharacter)
         }
     }
 }
+
 
 ACP_tdxBool __cdecl fn_b3dDataCanComputeBrain(HIE_tdstSuperObject *_hCharacter)
 {
@@ -369,6 +425,7 @@ void __cdecl fn_v3dDataSetLightComputationFrequency(MS_tdxHandleTo3dData h_3dDat
         h_3dData->cLightCounter = 0;
 }
 
+
 /* 0x004367D0 */
 void fn_v3dDataUpdateLightCounter(HIE_tdxHandleToSuperObject hSprObj)
 {
@@ -384,6 +441,7 @@ void fn_v3dDataUpdateLightCounter(HIE_tdxHandleToSuperObject hSprObj)
     }
 }
 
+
 /* 0x00436810 */
 BOOL fn_b3dDataGetUserEventFlag(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFlagIndex, MTH3D_tdstVector *_p_stPosition  )
 {
@@ -392,6 +450,7 @@ BOOL fn_b3dDataGetUserEventFlag(MS_tdxHandleTo3dData h_3dData, unsigned char _uc
         *_p_stPosition = h_3dData->stLastEventGlobalPosition;
     return (h_3dData->ucUserEventFlags & ucMask);
 }
+
 
 /* 0x00436860 */
 void fn_v3dDataSetUserEventFlag( MS_tdxHandleTo3dData h_3dData,unsigned char _ucFlagIndex, BOOL _bSet, MTH3D_tdstVector *_p_stPosition )
@@ -404,6 +463,7 @@ void fn_v3dDataSetUserEventFlag( MS_tdxHandleTo3dData h_3dData,unsigned char _uc
     if ( _p_stPosition )
         h_3dData->stLastEventGlobalPosition = *_p_stPosition;
 }
+
 
 /* 0x004368B0 */
 void fn_vAllocArrayOfElts3d(MS_tdxHandleTo3dData h_3dData, unsigned short _wNumberOfElts3d)
@@ -422,6 +482,9 @@ void fn_vAllocArrayOfElts3d(MS_tdxHandleTo3dData h_3dData, unsigned short _wNumb
     }
 }
 
+
+
+
 void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
 {
     struct tdstElement3d_* p_stElts3d;
@@ -434,6 +497,7 @@ void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
     h_3dData->stFrame3d.p_stArrayOfElts3d = NULL;
     h_3dData->wSizeOfArrayOfElts3d = 0;
 }
+
 
 void fn_vRemoveSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim)
 {
@@ -455,6 +519,7 @@ void fn_vRemoveSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned long ulNu
 	}
 }
 
+
 long fn_bTestCustomBitSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim, unsigned long ulBitNumber)
 {
 	MS_tdxHandleTo3dData h3dData = M_GetMSHandle(_hCharacter, 3dData);
@@ -471,6 +536,7 @@ long fn_bTestCustomBitSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ul
 	return FALSE;
 }
 
+
 long fn_bTestSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim)
 {
 	MS_tdxHandleTo3dData h3dData = M_GetMSHandle(_hCharacter, 3dData);
@@ -486,6 +552,7 @@ long fn_bTestSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfS
 	}
 	return FALSE;
 }
+
 
 void fn_vStopSubAnimationAtEnd(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim)
 {
@@ -505,10 +572,12 @@ void fn_vStopSubAnimationAtEnd(HIE_tdstSuperObject *_hCharacter, unsigned long u
 	}
 }
 
+
 long fn_bSubAnimRunning(HIE_tdstSuperObject *_hCharacter)
 {
 	return LST2_M_DynamicGetNumberOfElements(&M_GetMSHandle(_hCharacter, 3dData)->hForSubAnimInUseArray) > 0;
 }
+
 
 void fn_vAddSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim, unsigned char bStop, unsigned long ulLoop)
 {
@@ -551,6 +620,7 @@ void fn_vAddSubAnimation(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumbe
 		}
 	}
 }
+
 
 void fn_vSetCustombitSubAnim(HIE_tdstSuperObject *_hCharacter, unsigned long ulNumberOfSubAnim, unsigned long ulBitNumber, long bValue)
 {

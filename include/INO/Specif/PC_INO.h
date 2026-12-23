@@ -36,10 +36,11 @@ short __cdecl INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev);
      && (INO_PC_ulGetHistoricRecordFirstDword((hDevice), 1) & (ulFlag)) == (ulFlag))
 
 typedef struct INO_PC_tdstAxisDeviceCaps_ {
-    INO_tdstDevCaps  stDev;
+    unsigned char    m_ucNbButtons;
+    unsigned long    m_ulCapsFlags;
+    unsigned char    m_ucForceFeedBack;
     unsigned char    ucNbAxes;
     unsigned char    ucNbPOVs;
-    unsigned char    aucPadA[2];
     INO_tdstAxisCaps a_stAxis[INO_C_wNbMaxAxis];
 } INO_PC_tdstAxisDeviceCaps;
 
@@ -72,11 +73,10 @@ typedef struct INO_PC_tdstMouseState_
     long            lRawX;
     long            lRawY;
     long            lRawZ;
-    unsigned char   aucPad2[0x0C];
+    long            a5_lUnknown_14[5];
     short           hGLDDevice;
     unsigned char   aucPad3[2];
     float           fScale;
-    long            a2_lUnknown_28[2];
     float           fPosX;
     float           fPosY;
     short (__cdecl *p_fnInitMouseState)(struct stDevice *pDevice, short hDev);

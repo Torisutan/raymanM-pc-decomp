@@ -1,3 +1,60 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "acp_base.h"
 #include "ERM/CpaError.h"
 
@@ -7,29 +64,96 @@
 #include "TMR/TMR.h"
 #include "TMR/Specif/PC_Timer.h"
 
+
 #ifdef ACP_PC_RETAIL_LAYOUT
 typedef int _tmr_size_check[(sizeof(tdstTimer) == 0x24) ? 1 : -1];
 #endif
 
+
+
 #include "TMR/TimerPrv.h"
+
+
+
+
 
 #include "TMR/Timer.h"
 
+
+
+
+
+
+
+
+
 unsigned long a3_ulTimerFrequency[3];
 unsigned long a3_ulEventFrequency[3];
+
+
 
 tdstTimer   a_stTimerTab[C_uwTimerMaxCount];
 short       wTimerCount = 0;
 short       TimerLibOk = 0;
 short       TMR_g_wErmOK = 0;
 
+
 unsigned short TMR_PC_g_bTimerPeriodSet = 0;
 
+
+
+
+
+
 unsigned long  TMR_PC_g_ulTimerPeriod;
+
+
+
+
+
+
 
 unsigned char TMR_PC_g_aucCpuVendor[16];
 
 long TMR_PC_g_ulCpuSignature;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include <string.h>
 #include "ERM/CpaError.h"
@@ -37,11 +161,72 @@ long TMR_PC_g_ulCpuSignature;
 
 #include <mmsystem.h>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #ifdef WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <mmsystem.h>
 #endif
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* 0x0053E570 */
 void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
@@ -55,6 +240,7 @@ void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
 
     stOp1->m_ulHighPart += stOp2->m_ulHighPart;
 }
+
 
 void fn_vSubTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
 {
@@ -76,6 +262,44 @@ void fn_vSubTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
     }
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* 0x0053E600 */
 short TMR_fn_wInitLibrary( void )
 {
@@ -85,17 +309,24 @@ short TMR_fn_wInitLibrary( void )
     memset((unsigned char*)a_stTimerTab,0,sizeof(tdstTimer)*C_uwTimerMaxCount);
     wTimerCount = 0;
 
+
     a3_ulTimerFrequency[C_wTimerFrequencyLow] = fn_ulTimerTickPerSecond(C_wTimerFrequencyLow);
+
 
     a3_ulTimerFrequency[C_wTimerFrequencyMedium] = fn_ulTimerTickPerSecond(C_wTimerFrequencyMedium);
 
+
     a3_ulTimerFrequency[C_wTimerFrequencyHigh] = fn_ulTimerTickPerSecond(C_wTimerFrequencyHigh);
+
 
     a3_ulEventFrequency[C_wTimerFrequencyLow] = fn_ulTimerEventTickPerSecond(C_wTimerFrequencyLow);
 
+
     a3_ulEventFrequency[C_wTimerFrequencyMedium] = fn_ulTimerEventTickPerSecond(C_wTimerFrequencyMedium);
 
+
     a3_ulEventFrequency[C_wTimerFrequencyHigh] = fn_ulTimerEventTickPerSecond(C_wTimerFrequencyHigh);
+
 
     if (!TMR_g_wErmOK)
     {
@@ -107,6 +338,11 @@ short TMR_fn_wInitLibrary( void )
 
     return (0);
 }
+
+
+
+
+
 
 /* 0x0053E6A0 */
 short __stdcall TMR_fn_wCreateTimer( short wTimerType )
@@ -148,6 +384,8 @@ short __stdcall TMR_fn_wCreateTimer( short wTimerType )
 
     return (i);
 }
+
+
 
 /* 0x0053E7D0 */
 short __stdcall TMR_fn_wStartTimer( short wTimerHandle )
@@ -192,6 +430,14 @@ short __stdcall TMR_fn_wStartTimer( short wTimerHandle )
 
     return (0);
 }
+
+
+
+
+
+
+
+
 
 /* 0x0053E900 */
 short __stdcall TMR_fn_wStopTimer( short wTimerHandle )
@@ -247,6 +493,8 @@ short __stdcall TMR_fn_wStopTimer( short wTimerHandle )
     return (0);
 }
 
+
+
 /* 0x0053EA50 */
 short __stdcall TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stValue )
 {
@@ -278,11 +526,16 @@ short __stdcall TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stVal
     return (0);
 }
 
+
+
 /* 0x0053EB20 */
 short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCount)
 {
     short           wTimerState;
     stTimerCount    stValue;
+
+
+
 
     if ( TimerLibOk == 0 )
     {
@@ -310,12 +563,14 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCo
     switch ( wTimerState )
     {
 
+
     case C_wTimerRunning:
         fn_vTimerGetCounter(a_stTimerTab[wTimerHandle].m_wTimerType,p_stTimerCount);
         stValue.m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulLowPart;
         stValue.m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_InitValue.m_ulHighPart;
         fn_vSubTimerValues((unsigned int *)p_stTimerCount,(unsigned int *)&stValue);
         break;
+
 
     case C_wTimerStop:
         p_stTimerCount->m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_LastValue.m_ulLowPart;
@@ -325,6 +580,7 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCo
         fn_vSubTimerValues((unsigned int *)p_stTimerCount,(unsigned int *)&stValue);
         break;
 
+
     case C_wTimerReady:
     case C_wTimerPaused:
         p_stTimerCount->m_ulHighPart = 0;
@@ -332,12 +588,16 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCo
         break;
     }
 
+
     stValue.m_ulLowPart = a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulLowPart;
     stValue.m_ulHighPart = a_stTimerTab[wTimerHandle].m_stTimerCount_TotalValue.m_ulHighPart;
     fn_vAddTimerValues(p_stTimerCount,&stValue);
 
     return (0);
 }
+
+
+
 
 /* 0x0053ECC0 */
 short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
@@ -375,6 +635,13 @@ short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
     return (0);
 }
 
+
+
+
+
+
+
+
 /* 0x0053EDB0 */
 short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency )
 {
@@ -397,6 +664,30 @@ short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p
 
     return (0);
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* 0x0053F070 */
 void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
@@ -423,6 +714,7 @@ void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
             return;
         }
 
+
         uChosen = (((tc.wPeriodMin > 1) ? tc.wPeriodMin : 1u) < tc.wPeriodMax)
                   ? ((tc.wPeriodMin > 1) ? tc.wPeriodMin : 1u)
                   : tc.wPeriodMax;
@@ -432,6 +724,10 @@ void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
         TMR_PC_g_bTimerPeriodSet = 1;
     }
 }
+
+
+
+
 
 /* 0x0053F140 */
 unsigned long __cdecl fn_ulTimerEventTickPerSecond(short channel)
@@ -450,6 +746,9 @@ unsigned long __cdecl fn_ulTimerEventTickPerSecond(short channel)
     default:
         return 0ul;
     }
+
+
+
 
     return ulFreq;
 }

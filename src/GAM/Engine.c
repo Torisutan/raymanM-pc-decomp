@@ -64,6 +64,7 @@
 #include "GAM/DspFix.h"
 #include "GLI/Texture.h"
 
+
 unsigned char fn_bEndOfGame(void)
 {
     unsigned char ucReturn;
@@ -72,6 +73,7 @@ unsigned char fn_bEndOfGame(void)
         ucReturn = 1;
     return ucReturn;
 }
+
 
 unsigned char fn_bEndOfOneStep(void)
 {
@@ -116,6 +118,7 @@ extern void fn_vClearPlayanimTempGeometricObjects(void);
 extern int p_fn_vReadInput;
 extern void DEMO_fn_vCloseFirstInit(void);
 extern void fn_vBbFrameManagement(void);
+
 
 void fn_vChooseTheGoodDesInit(void)
 {

@@ -12,6 +12,7 @@
 typedef struct INO_tdstKeyboardCaps_ {
     unsigned char  m_ucNbButtons;
     unsigned long  m_ulCapsFlags;
+    unsigned char  m_ucForceFeedBack;
     unsigned short wIsAzerty;
 } INO_tdstKeyboardCaps;
 

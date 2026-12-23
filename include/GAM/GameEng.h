@@ -24,7 +24,7 @@ EXTERN HIE_tdxHandleToSuperObject gp_stInactiveDynamicWorld;
 EXTERN unsigned char g_ucIsEdInGhostMode;
 EXTERN struct GLI_tdstLight_ *gp_stLight;
 
-EXTERN HIE_tdxHandleToSuperObject g_hSOCurrentMainSector;
+EXTERN HIE_tdxHandleToSuperObject g_a_hSOCurrentMainSector[4];
 EXTERN HIE_tdxHandleToSuperObject g_hSOPreviousMainSector;
 
 void fn_vDisplayAll();

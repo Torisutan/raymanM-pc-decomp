@@ -2,7 +2,7 @@
 #define IPT_IPT_ANAL_H
 #include "IPT/IPT_Str.h"
 
-void __cdecl IPT_fn_vReadInput(void);
+void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime);
 
 #ifndef IPT_ANAL_DEFINES_PREDICATES
 unsigned char __cdecl IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement);

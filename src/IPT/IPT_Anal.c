@@ -2,6 +2,7 @@
 #include "IPT/IPT.h"
 #include "IPT/Specif/PC_Kwan.h"
 #include "IPT/IPT_Anal.h"
+#include "IPT/IPT_Kwan.h"
 #include "IPT/Specif/PC_Anal.h"
 #include "IPT/IPT_Hist.h"
 #include "GAM.h"
@@ -18,8 +19,81 @@ IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 #include <stdlib.h>
 #include "GLI/GLD.h"
 #include "FIL/FIL_Pub.h"
+#include <limits.h>
+#include <stdlib.h>
+#include "IPT/IPT_KDef.h"
+#include "INO/Specif/PC_INO.h"
+#include "IPT/IPT_Main.h"
 
 long __cdecl IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement);
+
+void __cdecl IPT_fn_vReadInput(unsigned int ulCurrentTime)
+{
+    unsigned long          i;
+    IPT_tdstEntryElement  *hEntryElement;
+    unsigned char          ucIsActionValid;
+    unsigned char          ucAnyDeviceHasInput = IPT_C_FALSE;
+    long                   lState;
+
+    if (IPT_g_hInputStructure.ucOnePadActivate == IPT_C_ActivateDevice)
+    {
+        if ((short)INO_fn_wReadAllDevices(INO_C_uwJoystick, INO_C_wConnectedDevices) != 0)
+            ucAnyDeviceHasInput = IPT_C_TRUE;
+    }
+
+    if (IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].ucValideAndActiveDevice == IPT_C_ActivateDevice)
+    {
+        if (IPT_PC_wPollDevice(IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle) != 0)
+            ucAnyDeviceHasInput = IPT_C_TRUE;
+    }
+
+    if (IPT_PC_g_bMouseEnabled != 0 &&
+        IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucValideAndActiveDevice == IPT_C_ActivateDevice)
+    {
+        if (IPT_PC_wPollDevice(IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].hDeviceHandle) != 0)
+            ucAnyDeviceHasInput = IPT_C_TRUE;
+    }
+
+    if (IPT_fn_bIsEnabled())
+    {
+        if (ucAnyDeviceHasInput == IPT_C_TRUE)
+        {
+
+            IPT_fn_vActualizeHistoric();
+            IPT_g_hInputStructure.bAtLeastOneActionIsValidated = 0;
+
+            for (i = 0; i < IPT_g_hInputStructure.ulNumberOfEntryElement; i++)
+            {
+                hEntryElement = &IPT_g_hInputStructure.d_stEntryElementArray[i];
+                if (hEntryElement->bIsActivate == IPT_C_TRUE)
+                {
+                    ucIsActionValid = IPT_fn_bIsEntryActionValid(hEntryElement);
+                    IPT_g_hInputStructure.bAtLeastOneActionIsValidated |= ucIsActionValid;
+
+                    if (ucIsActionValid == IPT_C_TRUE && (unsigned char)IPT_fn_bIsValidated(hEntryElement))
+                    {
+                        lState = hEntryElement->lState + 1;
+                        if (lState > LONG_MAX)
+                            lState = LONG_MAX;
+                        hEntryElement->lState = lState;
+                    }
+                    else if (ucIsActionValid == IPT_C_FALSE && (unsigned char)IPT_fn_bIsInvalidated(hEntryElement))
+                    {
+                        lState = hEntryElement->lState - 1;
+                        if (lState < LONG_MIN)
+                            lState = LONG_MIN;
+                        hEntryElement->lState = lState;
+                    }
+                    else if (ucIsActionValid == IPT_C_FALSE && (unsigned char)IPT_fn_bIsValidated(hEntryElement))
+                        hEntryElement->lState = -1;
+                    else if (ucIsActionValid == IPT_C_TRUE && (unsigned char)IPT_fn_bIsInvalidated(hEntryElement))
+                        hEntryElement->lState = 1;
+                }
+            }
+        }
+        IPT_fn_vForceFeedBackRunTime(ulCurrentTime);
+    }
+}
 
 long __cdecl IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement)
 {
@@ -34,6 +108,16 @@ unsigned char IPT_fn_bIsJustInvalidated(IPT_tdstEntryElement* _hEntryElement)
         (unsigned char)1 : (unsigned char)0;
 }
 
+long IPT_fn_lHowManyFrame(IPT_tdstEntryElement *hEntryElement)
+{
+    return hEntryElement != NULL ? hEntryElement->lState : -2;
+}
+
+unsigned long IPT_fn_ulHowManyAbsoluteFrame(IPT_tdstEntryElement *hEntryElement)
+{
+    return hEntryElement != NULL ? (hEntryElement->lState >= 0 ? hEntryElement->lState : -hEntryElement->lState) : 0;
+}
+
 float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement)
 {
     if (_hEntryElement != NULL)
@@ -46,8 +130,6 @@ float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement)
 
 long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement);
 long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement);
-
-unsigned char __cdecl IPT_fn_bIsEntryActionValid(IPT_tdstEntryElement *_hEntryElement);
 
 long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
 {
@@ -65,6 +147,28 @@ long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
 }
 
 extern unsigned int INO_fn_ulJoyPreviousButtons(struct stDevice* _hDev);
+
+unsigned char __cdecl IPT_fn_bAKeyJustPressed(void)
+{
+    INO_tdstDevice          *pDevice;
+    IPT_tdxHandleToScriptValue hKeyList;
+    IPT_tdstKeyAndPadDefine *hDefine;
+
+    hKeyList = IPT_g_hScriptKeyValue;
+    pDevice  = IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
+    for (; hKeyList->swKeyValue != -1; hKeyList++)
+    {
+        if (INO_PC_M_bKeyJustPressed(INO_PC_M_pKeyboardState(pDevice), hKeyList->swKeyValue))
+        {
+            for (hDefine = IPT_gd_hKeyAndPadDefine; hDefine->uwBasedKey != 0xffff; hDefine++)
+            {
+                if ((unsigned short)hKeyList->swKeyValue == hDefine->uwBasedKey)
+                    return IPT_C_TRUE;
+            }
+        }
+    }
+    return IPT_C_FALSE;
+}
 
 unsigned char IPT_fn_bAButtonPadJustPressed(void)
 {
@@ -90,4 +194,9 @@ unsigned char IPT_fn_bAButtonPadJustPressed(void)
         }
     }
     return 0;
+}
+
+unsigned char IPT_fn_bAtLeastOneActionIsValidated(void)
+{
+    return IPT_g_hInputStructure.bAtLeastOneActionIsValidated;
 }

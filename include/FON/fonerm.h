@@ -5,6 +5,9 @@
 extern "C" {
 #endif
 
+
+
+
 #define C_szFONVersion "FON V1.0.0"
 #define C_szFONFullName  "2D-FONT module"
 #define C_szFONDate "Oct 15 1999"
@@ -21,6 +24,7 @@ extern "C" {
 
 #define __FATAL_ERR_FON__
 #define __WARNING1_ERR_FON__
+
 
 enum e_uwFONErrNumber{
 	E_uwFONFatalErr,
@@ -101,6 +105,7 @@ EXTERN tdstErrorMsg g_a_stFONTabErr []
  #endif
 ;
 #endif
+
 
 #define M_FONFatalError(ErrorNum) \
 { \

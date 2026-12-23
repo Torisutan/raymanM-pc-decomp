@@ -1,14 +1,26 @@
+
+
+
+
 #ifndef SND_SNDERR_H
 #define SND_SNDERR_H
+
+
 
 #define SNDERR_DISPLAY_ALLWAYS 1
 #define SNDERR_DISPLAY_ONLY_ONCE 2
 #define SNDERR_DISPLAY_IF_WANTED 3
 
+
 #define __FATAL_ERR_SND__
 #define __WARNING1_ERR_SND__
 #define __WARNING2_ERR_SND__
 #define __WARNING3_ERR_SND__
+
+
+
+
+
 
 typedef enum e_uwSndErrNumber_{
 	E_uwSndFatalErr,
@@ -100,23 +112,32 @@ typedef enum e_uwSndErrNumber_{
 	E_uwSndErrNumber
 } e_uwSndErrNumber;
 
+
+
 void SND_fn_vUpdateLastError(unsigned long ulChannelId, unsigned short uwErrNum,
                              long lDebugData, unsigned char ucOpenInfoWindow,
                              unsigned char ucStopForDebug, char *message);
 
+
 #define SND_M_UpdateLastError(ulChannelId,uwErrNum,lDebugData,ucOpenInfoWindow,ucStopForDebug,message)	\
 	SND_fn_vUpdateLastError(ulChannelId, uwErrNum, lDebugData, ucOpenInfoWindow, ucStopForDebug, message)
+
+
 
 #define SND_M_ClearLastError(ulChannelId)	\
 	Erm_M_ClearLastError(ulChannelId)
 #define SND_M_CheckError(ulChannelId)	\
 	Erm_M_uwCheckError(Snd,ulChannelId)
 
+
 void SND_CALL SND_fn_vDisplayError(unsigned short uwErrNum,char * message);
+
 
 		#define snd_assert(fct)
 
+
 void SND_CALL SND_fn_vDisplayErrorEx(unsigned short uwErrNum,char * message,int flags);
+
 
 #define SND_M_DisplayError(err_num,message) SND_fn_vDisplayError(err_num,"")
 

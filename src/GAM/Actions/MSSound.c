@@ -1,15 +1,45 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #define D_MSSound_StructureDefine
 #include "GAM.h"
 #include "SND/SND.h"
 #include "SND/sound3D.h"
 #include "GAM/Actions/MSSound.h"
 
+
+
+
 #include "GAM/Actions/MS_Micro.h"
+
 
 #include "SAI/SAI_Enum.h"
 #include "SAI/SAI_Pub.h"
 
+
+
 #define C_Sound_SAIInitFlags ((unsigned short)0x0032)
+
+
+
 
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
@@ -18,12 +48,16 @@
 
 void __cdecl fn_vMSSoundInitValueSAI(MS_tdxHandleToMSSound h_MSSound);
 
+
 void __cdecl fn_vMSSoundFreeInitValueSAI(MS_tdxHandleToMSSound h_MSSound);
+
 
 #include "GAM/InitEnum.h"
 #include "SND/sndspace.h"
 
 void __cdecl fn_vMSSoundSavedValueSAI(MS_tdxHandleToMSSound h_MSSound);
+
+
 
 void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -37,6 +71,7 @@ void __cdecl fn_vMSSoundAlloc(struct tdstEngineObject_ *p_stObject)
     fn_vMSSoundInitValueSAI(p_stObject->h_MSSound);
 }
 
+
 MS_tdxHandleToMSSound __cdecl fn_h_MSSoundRealAlloc(void)
 {
     MS_tdxHandleToMSSound h_MSSound;
@@ -48,6 +83,7 @@ MS_tdxHandleToMSSound __cdecl fn_h_MSSoundRealAlloc(void)
     return(h_MSSound);
 }
 
+
 void __cdecl fn_vMSSoundDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     (void)eObjectInit;
@@ -58,12 +94,14 @@ void __cdecl fn_vMSSoundDesinit(struct tdstEngineObject_ *p_stObject, enum tdeOb
         M_GameFatalError(E_uwGameMiniStructNull);
 }
 
+
 void __cdecl fn_vMSSoundCopyClone(struct tdstEngineObject_ *p_stObjectDest, struct tdstEngineObject_ *p_stObjectSrc)
 {
     memcpy(p_stObjectDest->h_MSSound,
            p_stObjectSrc->h_MSSound,
            fn_ulMSSoundSizeOf());
 }
+
 
 void __cdecl fn_vMSSoundFree(struct tdstEngineObject_ *p_stObject)
 {
@@ -76,6 +114,7 @@ void __cdecl fn_vMSSoundFree(struct tdstEngineObject_ *p_stObject)
     fn_vMSSoundFreeInitValueSAI(p_stObject->h_MSSound);
     M_GameFreeInHLM(p_stObject->h_MSSound);
 }
+
 
 void __cdecl fn_vMSSoundInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
@@ -103,6 +142,7 @@ void __cdecl fn_vMSSoundInit(struct tdstEngineObject_ *p_stObject, enum tdeObjec
     }
 }
 
+
 void fn_vMSSoundSetMechaCharacter(MS_tdxHandleToMSSound h_MSSound, struct HIE_tdstSuperObject_ *hMechaCharacter)
 {
     h_MSSound->hMechaCharacter = hMechaCharacter;
@@ -121,6 +161,7 @@ void __cdecl fn_vMSSoundFreeInitValueSAI(MS_tdxHandleToMSSound h_MSSound)
     SAI_fn_bRemoveValueFromTable((void *)&h_MSSound->stRollOff.rDistSatur, C_Sound_SAIInitFlags);
     SAI_fn_bRemoveValueFromTable((void *)&h_MSSound->stRollOff.rDistBackGround, C_Sound_SAIInitFlags);
 }
+
 
 unsigned long fn_ulMSSoundSizeOf()
 {

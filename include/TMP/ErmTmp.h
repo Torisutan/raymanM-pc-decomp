@@ -1,11 +1,25 @@
+
+
+
+
+
+
+
+
 #if !defined(__ErmTMP_h__)
 #define __ErmTMP_h__
+
 
 #if _MSC_VER >= 1000
 #pragma once
 #endif
 
+
 #include "TMP/TMP_Ver.h"
+
+
+
+
 
 #define M_TMPFatalError(ErrorNum) \
 { \
@@ -76,6 +90,9 @@ enum e_uwTMPErrNumber
 
 	E_uwTMPErrNumber
 };
+
+
+
 
 #undef EXTERN
 #undef extern

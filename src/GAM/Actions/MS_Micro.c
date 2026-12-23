@@ -1,3 +1,32 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #define D_Micro_StructureDefine
 #define D_Micro_VariableDefine
 
@@ -12,10 +41,22 @@
 #include "MEC/DNMRepor.h"
 #include "SND/sndreal.h"
 
+
+
+
+
+
+
+
 #include "GAM/Actions/MS_Micro.h"
 #include "GAM/InitEnum.h"
 
+
+
 #include "SND/sound3D.h"
+
+
+
 
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
@@ -24,6 +65,7 @@
 #include "GAM/ZeMem.h"
 
 void __cdecl fn_vAddMicro(struct tdstEngineObject_ *hEngObj);
+
 
 extern void fn_vDeleteMicro(tdstEngineObject* _hEngObj);
 
@@ -44,6 +86,8 @@ void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 
 	p_stObject->h_Micro = fn_h_MicroRealAlloc();
 
+
+
 	MTH3D_M_vSetVectorElements(&stJ, MTH_C_MinusONE, MTH_C_ZERO, MTH_C_ZERO);
 	MTH3D_M_vSetBaseKVector(&stK);
 	if (p_stObject -> h_Cineinfo != NULL)
@@ -60,6 +104,7 @@ void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 
 }
 
+
 /* 0x0043F700 */
 MS_tdxHandleToMicro fn_h_MicroRealAlloc()
 {
@@ -69,6 +114,7 @@ MS_tdxHandleToMicro fn_h_MicroRealAlloc()
    h_MS_Micro->hMicroMatrix = GEO_fn_hCreateMatrix();
    return(h_MS_Micro);
 }
+
 
 /* 0x0043F720 */
 void __cdecl fn_vMicroFree(struct tdstEngineObject_ *p_stObject)
@@ -81,6 +127,14 @@ void __cdecl fn_vMicroFree(struct tdstEngineObject_ *p_stObject)
 
    M_GameFreeInHLM(p_stObject->h_Micro);
 }
+
+
+
+
+
+
+
+
 
 /* 0x0043F820 */
 void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
@@ -105,12 +159,17 @@ void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeIn
    }
 }
 
+
 /* 0x0043F890 */
 void fn_vMicroCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc)
 {
 
+
+
    memcpy(_p_stObjectDest->h_Micro,_p_stObjectSrc->h_Micro,fn_ulMicroSizeOf());
 }
+
+
 
 void fn_vMicroSetActivationFlag(tdstEngineObject* hEngObj, struct tdstMicro_* h_MS_Micro, unsigned char _bActive)
 {
@@ -146,6 +205,8 @@ struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex)
    return NULL;
 }
 
+
+
 void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
 {
     struct tdstIndexMicros_* hMicro;
@@ -173,6 +234,8 @@ void fn_vRemoveAllMicros()
    LST2_M_DynamicInitAnchor( &g_stIndexMicrosList.hMicrosList );
 }
 
+
+
 int fn_rGetMicroVelocityX(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -183,6 +246,7 @@ int fn_rGetMicroVelocityX(int s32_ObjectId)
     }
     return r_Answer;
 }
+
 
 int fn_rGetMicroVelocityY(int s32_ObjectId)
 {
@@ -195,6 +259,7 @@ int fn_rGetMicroVelocityY(int s32_ObjectId)
     return r_Answer;
 }
 
+
 int fn_rGetMicroVelocityZ(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -205,6 +270,7 @@ int fn_rGetMicroVelocityZ(int s32_ObjectId)
     }
     return r_Answer;
 }
+
 
 int fn_rGetMicroNormalX(int s32_ObjectId)
 {
@@ -217,6 +283,7 @@ int fn_rGetMicroNormalX(int s32_ObjectId)
     return r_Answer;
 }
 
+
 int fn_rGetMicroNormalY(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -228,6 +295,7 @@ int fn_rGetMicroNormalY(int s32_ObjectId)
     return r_Answer;
 }
 
+
 int fn_rGetMicroTangentX(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -238,6 +306,7 @@ int fn_rGetMicroTangentX(int s32_ObjectId)
     }
     return r_Answer;
 }
+
 
 int fn_rGetMicroTangentY(int s32_ObjectId)
 {
@@ -251,6 +320,7 @@ int fn_rGetMicroTangentY(int s32_ObjectId)
     return r_Answer;
 }
 
+
 int fn_rGetMicroTangentZ(int s32_ObjectId)
 {
     _stVector st_Vector;
@@ -262,6 +332,7 @@ int fn_rGetMicroTangentZ(int s32_ObjectId)
     }
     return r_Answer;
 }
+
 
 void GAM_fn_vChangeCharacterForMicro(HIE_tdstSuperObject* _hCharacter)
 {

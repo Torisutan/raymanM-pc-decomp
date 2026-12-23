@@ -23,8 +23,11 @@
 #include "GAM/ToolCam.h"
 #include "RND/RND_Main.h"
 
+
+
 void fn_vChangeEngineMode(tdeEngineMode eNewMode)
 {
+
 
 	if (g_stEngineStructure.eEngineMode == EM_ModeInvalid)
 	{
@@ -76,10 +79,14 @@ long __cdecl fn_lAToI(char *szString)
 #include "FIL/Specif/PC_Ini.h"
 #include "GAM/Actions/Specif/PC_MSPrtSrc.h"
 
+
+
+
 void fn_vSetFirstLevelName(char *_szName)
 {
     strcpy(g_stEngineStructure.szFirstLevelName, _szName);
 }
+
 
 char* fn_p_szGetFirstLevelName(void)
 {
@@ -96,40 +103,48 @@ extern int strcasecmp(const char* p_cS1, const char* p_cS2);
 extern MAT_tdstTransformation* POS_fn_hCopyMatrix(MAT_tdstTransformation* p_stDst, MAT_tdstTransformation* p_stSrc);
 extern void GAM_fn_vPlaceCameraAfterTeleport(HIE_tdstSuperObject* _hCamera, MAT_tdstTransformation* hGlobalMatrix);
 
+
 char* fn_p_szGetLevelName(void)
 {
     return g_stEngineStructure.szLevelName;
 }
+
 
 int fn_lGetSubMapNumber(void)
 {
     return g_stEngineStructure.lSubMapNumber;
 }
 
+
 void fn_vSetNextLevelName(char *_szName)
 {
     strcpy(g_stEngineStructure.szNextLevelName, _szName);
 }
+
 
 char* fn_p_szGetNextLevelName(void)
 {
     return g_stEngineStructure.szNextLevelName;
 }
 
+
 void fn_vFreeNextLevelName(void)
 {
     g_stEngineStructure.szNextLevelName[0] = 0;
 }
+
 
 unsigned char fn_bIsNextLevelNameValid(void)
 {
     return (unsigned char)(g_stEngineStructure.szNextLevelName[0] != 0);
 }
 
+
 void fn_vSetDisplayFlag(unsigned int ulFlag, unsigned char ucValue)
 {
     fn_vSetGLIDisplayFlag(&g_stEngineStructure.ulDisplayMode, ulFlag, ucValue);
 }
+
 
 void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, unsigned char ucValue)
 {
@@ -191,6 +206,7 @@ extern unsigned char HMU_fn_ucGetFixNormalMemoryBlock(void);
 extern unsigned char HMU_fn_ucGetLevelNormalMemoryBlock(void);
 extern void GLI_vSignalCurrentMemoryChannel(unsigned char ucChannel);
 
+
 void GAM_fn_vSetEngineInFixMode(void)
 {
     GAM_gs_tdeLoadingMode = 0;
@@ -198,12 +214,14 @@ void GAM_fn_vSetEngineInFixMode(void)
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetFixNormalMemoryBlock());
 }
 
+
 void GAM_fn_vSetEngineInLevelMode(void)
 {
     GAM_gs_tdeLoadingMode = 1;
     HMU_fn_vSetMemoriesInLevelMode();
     GLI_vSignalCurrentMemoryChannel(HMU_fn_ucGetLevelNormalMemoryBlock());
 }
+
 
 void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
 {

@@ -1,6 +1,15 @@
 #if !defined(__ErmSAI_h__)
 #define __ErmSAI_h__
 
+
+
+
+
+
+
+
+
+
 #define M_SAIFatalError(ErrorNum) \
 { \
  if (ErrorNum>E_uwSAIFatalErr&&ErrorNum<E_uwSAIStartOfWarning) \
@@ -15,6 +24,7 @@
  } \
 }
 
+
 #define M_SAIInformationError(ErrorNum) \
 { \
  if (ErrorNum>E_uwSAIStartOfInformationWarning&&ErrorNum<E_uwSAIErrNumber) \
@@ -28,6 +38,7 @@
  } \
 }
 
+
 #define M_SAIWarningError(ErrorNum) \
 { \
  if (ErrorNum>E_uwSAIStartOfWarning&&ErrorNum<E_uwSAIStartOfInformationWarning) \
@@ -39,6 +50,7 @@
   M_SAIFatalError(E_uwSAIWarningErrorIsNotAWarningError); \
  } \
 }
+
 
 #define __FATAL_ERR_INPUT__
 #define __INFORMATION_ERR_INPUT__
@@ -73,6 +85,10 @@ enum e_uwSAIErrNumber
 
 	E_uwSAIErrNumber
 };
+
+
+
+
 
 #undef EXTERN
 #undef extern

@@ -1,3 +1,10 @@
+
+
+
+
+
+
+
 #include <string.h>
 #include "AI.h"
 #include "AI/AI_Struc.h"
@@ -17,12 +24,14 @@ extern tdstNodeInterpret* g_p_stTreeMacro;
 extern unsigned char g_ucIsInMacro;
 extern HIE_tdstSuperObject* fn_p_stGetPersoInListInline(tdstList* p_List, unsigned char ucPosition);
 
+
 tdstNodeInterpret* fn_p_stEvalSubRoutine(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue, tdstMacro* p_stMacro)
 {
     tdstNodeInterpret* p_stTreeTmp;
     unsigned char ucIndTabAction;
     tdstNodeInterpret* p_stTreeSave;
     unsigned char ucActionReturn;
+
 
     p_stTreeSave = g_p_stTreeMacro;
     g_p_stTreeMacro = p_stTree;
@@ -69,7 +78,10 @@ tdstNodeInterpret* fn_p_stEvalSubRoutine(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
+
+
 void fn_vPutInList (tdstList *p_List, HIE_tdxHandleToSuperObject p_Perso)
+
 
 {
     if (p_List->ucNbElt < p_List->ucMaxSize){
@@ -79,6 +91,7 @@ void fn_vPutInList (tdstList *p_List, HIE_tdxHandleToSuperObject p_Perso)
         M_AIFatalError(E_uwAIFatalPersoListFull);
     }
 }
+
 
 void fn_vInsertPersoAtPositionInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso, unsigned char ucPosition)
 {
@@ -97,9 +110,11 @@ void fn_vInsertPersoAtPositionInList(tdstList* p_List, HIE_tdstSuperObject* p_Pe
         fn_vOnAIErm_M_UpdateLastError(14, NULL);
 }
 
+
 Bool fn_bFindFamilyInList(tdstList *p_List, tdxHandleToFamilyList hFamily)
 {
     unsigned char ucPosition;
+
 
     if (p_List->ucNbElt==0)
         return 0;
@@ -113,9 +128,11 @@ Bool fn_bFindFamilyInList(tdstList *p_List, tdxHandleToFamilyList hFamily)
     return ((Bool) (ucPosition < p_List->ucNbElt) );
 }
 
+
 Bool fn_bFindModelInList(tdstList *p_List, AI_tdstAIModel *_p_stModel)
 {
     unsigned char ucPosition;
+
 
     if (p_List->ucNbElt==0)
         return 0;
@@ -128,6 +145,7 @@ Bool fn_bFindModelInList(tdstList *p_List, AI_tdstAIModel *_p_stModel)
       {};
     return ((Bool) (ucPosition < p_List->ucNbElt) );
 }
+
 
 char fn_bFindPersoAndDeleteInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso)
 {
@@ -147,6 +165,7 @@ char fn_bFindPersoAndDeleteInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso
     return 0;
 }
 
+
 void fn_vDeletePersoAtPositionInList(tdstList* p_List, unsigned char ucPosition)
 {
     unsigned char ucI;
@@ -163,6 +182,7 @@ void fn_vDeletePersoAtPositionInList(tdstList* p_List, unsigned char ucPosition)
     else
         Erm_M_UpdateLastError(AI, C_ucErmDefaultChannel, E_uwAIFatalPbDeleteInPersoList, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
 }
+
 
 void fn_vSortListByModel(tdstList* p_stList, AI_tdstAIModel* _p_stModel)
 {
@@ -191,6 +211,7 @@ void fn_vSortListByModel(tdstList* p_stList, AI_tdstAIModel* _p_stModel)
     HMU_fn_vFree((void**)&p_hSupObjElt, 1);
 }
 
+
 void fn_vAddList (tdstList *p_ListA, tdstList *p_ListB)
 {
     unsigned char ucA, ucB, ucSizeA;
@@ -201,7 +222,9 @@ void fn_vAddList (tdstList *p_ListA, tdstList *p_ListB)
     {
         hPerso = p_ListB->p_hTabElt[ucB];
 
+
         for (ucA = 0; (ucA<ucSizeA) && p_ListA->p_hTabElt[ucA] != hPerso; ucA++) {};
+
 
         if (p_ListA->p_hTabElt[ucA] != hPerso)
         {
@@ -225,6 +248,7 @@ void fn_vAffectZddInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_stPerso,
         fn_vPutInList(p_List, g_a_hPersoInZone[uwI]);
 }
 
+
 /* 0x004ED550 */
 void fn_vAffectZdeInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_stPerso,
 						 unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId, GMT_tdxMask xMask)
@@ -239,6 +263,7 @@ void fn_vAffectZdeInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_stPerso,
         fn_vPutInList(p_List, g_a_hPersoInZone[uwI]);
 }
 
+
 /* 0x004ED5C0 */
 void fn_vAffectTypeZdeWithTypeZdeInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_stPerso, GMT_tdxMask xPersoMask, GMT_tdxMask xOthersMask)
 {
@@ -252,6 +277,7 @@ void fn_vAffectTypeZdeWithTypeZdeInList(tdstList *p_List, HIE_tdxHandleToSuperOb
         fn_vPutInList(p_List, g_a_hPersoInZone[uwI]);
 }
 
+
 /* 0x004ED620 */
 unsigned char fn_ucAtLeastOnePersoInZdd(HIE_tdxHandleToSuperObject p_stPerso, unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId)
 {
@@ -260,6 +286,7 @@ unsigned char fn_ucAtLeastOnePersoInZdd(HIE_tdxHandleToSuperObject p_stPerso, un
 	return((unsigned char) (uwNbDetectedPerso!=0));
 }
 
+
 /* 0x004ED660 */
 unsigned char fn_ucAtLeastOnePersoInZde(HIE_tdxHandleToSuperObject p_stPerso, unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId, GMT_tdxMask xMask)
 {
@@ -267,6 +294,8 @@ unsigned char fn_ucAtLeastOnePersoInZde(HIE_tdxHandleToSuperObject p_stPerso, un
     fn_vGetAllCharactersInContactWithThisZde(p_stPerso, ucModulOrCharact, (unsigned char)xZoneId, g_a_hPersoInZone, &uwNbDetectedPerso, (unsigned short) xMask);
 	return((unsigned char) (uwNbDetectedPerso!=0));
 }
+
+
 
 HIE_tdstSuperObject* fn_p_stGetPersoInList(tdstList* p_List, unsigned char ucPosition)
 {
@@ -282,11 +311,14 @@ HIE_tdstSuperObject* fn_p_stGetPersoInList(tdstList* p_List, unsigned char ucPos
     if ((ucPosition >= p_List->ucNbElt) && (ucPosition != 0xff))
         return NULL;
 
+
+
     if (ucPosition == 0xff)
         return *(HIE_tdstSuperObject**)((int)p_List->p_hTabElt - 4 + (lOffset = p_List->ucNbElt * 4));
     else
         return p_List->p_hTabElt[ucPosition];
 }
+
 
 tdstNodeInterpret* fn_p_stListSort(tdstList* p_List, unsigned char ucWantedNbElt, char b_cIncrease, tdstNodeInterpret* p_stTree)
 {

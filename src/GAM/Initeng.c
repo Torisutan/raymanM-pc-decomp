@@ -1,3 +1,39 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include <stdio.h>
 #include <string.h>
 #include <malloc.h>
@@ -33,8 +69,10 @@
 #include "GEO/GeoBdVol.h"
 #include "ERM/CpaError.h"
 
+
 #include "GAM/ErrGame.h"
 #include "GAM/Specif/PC_WinMain.h"
+
 
 #if defined(RAYMAN2_LANGUAGE_ONCE)
 #endif
@@ -81,42 +119,292 @@
 #include "MGT/MGTProto.h"
 #include "GLI/Object.h"
 
+
+
 HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot = NULL;
+
+#include "GAM/MainChar.h"
+#include "cdapfn.h"
+
+CDAPFN_DECLARE_GLOBAL(fn_vInitDeadLoop);
+CDAPFN_DEFINE_RECORDS(fn_vInitDeadLoop);
 
 ACP_tdxBool g_bBeginMapSoundEventFlag=FALSE;
 
 SND_tduRefEvt g_stBeginMapSoundEvent;
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "AI/AI_Proto.h"
 #include "GAM/GamSave.h"
 #include "GAM/Specif/PC_GamSave.h"
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "IPT/IPT_Str.h"
 #include "IPT/IPT.h"
 #include "GAM/STRUCTUR/Input_s.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "FON/FonPub.h"
 
 #include "SND/sound3D.h"
 #include "SND/sndldbin.h"
 
+
+
+
+
 #include "GLI/GLI_Defn.h"
+
 
 #include "GAM/STRUCTUR/Engmode.h"
 
+
+
+
+
+
+
+
+
+
+
+
 #include "GAM/Micros.h"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include "IPT/IPT_Str.h"
 
+
+
+
 #include "GAM/Basic.h"
 #include "IPT/IPT_Main.h"
+#include "SCT/SectExt.h"
+#include "SND/sound3D.h"
+#include "GAM/Actions/3dData.h"
+#include "GLD/GLD_Pub.h"
+#include "MOR/MOR.h"
+
+
 
 extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 extern void AGO_vInit(void);
 extern void GLI_fn_vDoCompleteFadeOut(long lNbFrames);
 extern void fn_vDestructAllFatherSonLinks(void);
 extern void fn_vKillAllAlways(void);
+
+
+void CDAPFN0506_X_fn_vInitDeadLoop(void)
+{
+    CDAPFN_ENDMARK_X(fn_vInitDeadLoop);
+}
+
+
+void fn_vInitDeadLoop(void)
+{
+    int                  i;
+    unsigned char        ucViewport;
+    SND_tduRefEvt        uSoundEvent;
+    HIE_tdstSuperObject *hMaincharacter;
+
+    g_stEngineStructure.stEngineTimer.ulTrameNumber = 0;
+    g_stEngineStructure.bEngineFrozen = 0;
+    g_stEngineStructure.cCameraMode = 0;
+    fn_vStartEngineClock();
+    fn_vReinitTheStaticHierarchie((HIE_tdstSuperObject *)SECT_hFatherSector);
+    for (ucViewport = 0; ucViewport < 4; ucViewport++)
+        CAM_fn_vActualizeAViewport(ucViewport);
+    SECT_fn_vInitActivationSector((HIE_tdstSuperObject *)g_hLoadedSuperObjectRoot);
+
+    if (g_stEngineStructure.eEngineMode != EM_ModeEnterLevel && g_stEngineStructure.eEngineMode != EM_ModeEnterGame)
+    {
+        hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+        if (M_GetMSHandle(hMaincharacter, StandardGame)->ucHitPoints > 0)
+        {
+            SAI_fn_bInitAllWhen(SAI_eInitWhenPlayerDead);
+            fn_vInitAllObjectsWhenPlayerDead();
+            IPT_fn_vActivateAllEntryElements();
+        }
+        else
+        {
+            fn_vReinitTheMap();
+            fn_vInitAllObjectsWhenMapJustLoaded();
+        }
+
+        if (g_stEngineStructure.bResurection)
+        {
+            *fn_p_st3dDataGetMatrixInit(M_GetMSHandle(hMaincharacter, 3dData)) = g_stEngineStructure.stMainCharacterPosition;
+            if (g_stEngineStructure.h_StdCamCaracter != NULL)
+                *fn_p_st3dDataGetMatrixInit(M_GetMSHandle(g_stEngineStructure.h_StdCamCaracter, 3dData)) = g_stEngineStructure.stMainCameraPosition;
+        }
+        g_stEngineStructure.bResurection = 0;
+        for (i = 0; i < 4; i++)
+            g_a_hSOCurrentMainSector[i] = NULL;
+        GLI_cGlobalFogIsOn = 0;
+        GLI_vInitWaterplaneModule();
+    }
+
+    fn_vReputCharacterSuperObjectAtTheWorld(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()));
+
+    if (g_stEngineStructure.eEngineMode == EM_ModeDeadLoop && g_bBeginMapSoundEventFlag)
+    {
+        uSoundEvent.pstPtr = GAM_p_stGetBlockEventSlotMemory(0);
+        SND_fn_s32SendRequestSound(-1, -1, g_lSoundObjectTypeMusic, uSoundEvent, 0, NULL);
+    }
+
+    GAM_MultiVP_fn_vInitMultiPlayerMode();
+    IPO_fn_vLevelReInitRLI();
+    CAM_fn_vAssignCameraToAViewport(4, g_stEngineStructure.h_StdCamCaracter);
+    CDAPFN_ENDMARK(fn_vInitDeadLoop);
+}
+
 
 void fn_vDesInitDeadLoop(void)
 {
@@ -126,10 +414,150 @@ void fn_vDesInitDeadLoop(void)
     AGO_vInit();
 }
 
+void FUN_0049B370(void);
+short fn_hGetGLDDevice(long lDevice);
+void WPG_fn_vReinitAllGraphs(void);
+void GLI_fn_vInitInstantFadeIn(unsigned long ulNumberOfFrame);
+void fn_vReInitAllDynamicAlwaysActiveState(void);
+extern int iNumLoop;
+extern unsigned char g_ucDebugCamera;
+extern unsigned char g_bFrozenWhenStart;
+
+
+void fn_vReinitTheMap(void)
+{
+    unsigned char uc_ViewPortIndex;
+    int           i;
+
+    FUN_0049B370();
+    GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
+    SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeAnim);
+    SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeLipsSynchro);
+    fn_vRemoveAllMicros();
+    MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCharacterPosition);
+    MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCameraPosition);
+    g_stEngineStructure.bResurection = 0;
+    fn_vKillAllAlways();
+    fn_vDestructAllFatherSonLinks();
+    SAI_fn_bInitAllWhen(0x10);
+    fn_vForceReinitAllObjects();
+    fn_vReinitTheStaticHierarchie((HIE_tdstSuperObject *)SECT_hFatherSector);
+    WPG_fn_vReinitAllGraphs();
+
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++)
+        CAM_fn_vActualizeAViewport(uc_ViewPortIndex);
+
+    GLI_vInitWaterplaneModule();
+    if (g_bBeginMapSoundEventFlag)
+        GAM_fn_vSaveBlockEventSlotMemory(g_stBeginMapSoundEvent.pstPtr, 0);
+
+    MOR_fn_vRemoveAllMorphedObjects();
+    GLI_cGlobalFogIsOn = 0;
+    SPO_ReinitSuperimposedArray();
+    iNumLoop = 0;
+    for (i = 0; i < 4; i++)
+        g_a_hSOCurrentMainSector[i] = NULL;
+
+    IPT_fn_vActivateAllEntryElements();
+    TFMT_vInitTextAfficheStructure();
+    AGO_vInit();
+
+    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < 4; uc_ViewPortIndex++)
+        GLD_bClearViewportWithChoice(g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[uc_ViewPortIndex], 1);
+
+    fn_vStartEngineClock();
+    if (g_bFrozenWhenStart)
+    {
+        fn_vSaveEngineClock();
+        g_stEngineStructure.bEngineFrozen = 1;
+    }
+
+    SECT_fn_vInitActivationSector((HIE_tdstSuperObject *)g_hLoadedSuperObjectRoot);
+
+    if (g_ucDebugCamera)
+    {
+        g_ucDebugCamera = 0;
+        CAM_fn_vAssignCameraToAViewport(0, g_stEngineStructure.h_DbgCamCharacter);
+        CAM_fn_vAssignCameraToAViewport(1, g_stEngineStructure.h_StdCamCaracter);
+        g_stEngineStructure.h_StdCamCaracter = g_stEngineStructure.h_DbgCamCharacter;
+    }
+
+    fn_vReInitAllDynamicAlwaysActiveState();
+    IPO_fn_vLevelReInitRLI();
+    GLI_fn_vInitInstantFadeIn(4);
+}
+
+
 unsigned char EngineIsFrozen(void)
 {
     return g_stEngineStructure.bEngineFrozen;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void fn_vInitGameLoop(void)
 {
@@ -167,9 +595,33 @@ void fn_vInitGameLoop(void)
 
 void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject);
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 extern int iNumLoop;
 
+
+
+
 void fn_vInitSoundStruct(unsigned long *p_aContext);
+
 
 void *fn_hGetDrawSemaphore(void);
 
@@ -188,6 +640,7 @@ void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject)
     }
 }
 
+
 /* 0x0042BF60 */
 void fn_vVerifySomeProgramVariables()
 {
@@ -204,11 +657,28 @@ void fn_vVerifySomeProgramVariables()
 	}
 }
 
+
 #include "CMP/Specif/PC_Codec.h"
+
+
+
+
+
+
+
 
 static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;
 
+
+
+
+
+
+
+
+
 static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
+
 
 extern tdstEngineObject *g_AlphabetCharacterPointer;
 #include "GAM/Objinit.h"
@@ -232,7 +702,17 @@ void __cdecl GAM_PC_fn_vReseedLoadTables(void);
 
 extern ACP_tdxBool g_bInGameMenu;
 
+
+
+
+
 void  fn_vLastDeinitMorphTaskList();
+
+
+
+
+
+
 
 #include "acp_base.h"
 #include <stddef.h>

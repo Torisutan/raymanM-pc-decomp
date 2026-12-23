@@ -41,7 +41,9 @@ extern CPA_EXPORT void IPT_fn_vDesinitInputWhenLoadSnapshot();
 
 #endif
 
-extern CPA_EXPORT void IPT_fn_vInitInput(short sHistoricSize);
+#if defined(WIN32) && defined(_WINDEF_)
+extern CPA_EXPORT void IPT_fn_vInitInput(short sHistoricSize, HINSTANCE hInstance, HWND hWindow, long lParam);
+#endif
 
 extern CPA_EXPORT void IPT_fn_vDesinitInput(void);
 extern CPA_EXPORT void IPT_fn_vResetInputEntry(void);
@@ -92,5 +94,7 @@ void IPT_fn_vFree(void **p_vPointer);
 
 #undef EXTERN
 #undef extern
+
+unsigned char IPT_fn_bIsEnabled(void);
 
 #endif

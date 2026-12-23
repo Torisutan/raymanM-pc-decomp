@@ -206,6 +206,10 @@ static HIE_tdxHandleToSuperObject PLA_g_d_stSupObjHeap;
 
 
 #include "GAM/Family.h"
+#include "cdapfn.h"
+
+CDAPFN_DECLARE_GLOBAL(PLA_fn_vCreateAndInitHeaps);
+CDAPFN_DEFINE_RECORDS(PLA_fn_vCreateAndInitHeaps);
 #define PLA_M_pFamilyStateFirstOf3dData(_h3d) \
     LST2_M_StaticGetFirstElement(&(((tdxHandleToFamilyList)((MS_tdxHandleTo3dData)(_h3d))->h_Family)->hForStateArray))
 
@@ -419,6 +423,25 @@ void __cdecl PLA_fn_vCreateSupObjHeap(void)
     g_Randomhandle = 0;
 }
 
+
+
+void CDAPFN0506_X_PLA_fn_vCreateAndInitHeaps(void)
+{
+    CDAPFN_ENDMARK_X(PLA_fn_vCreateAndInitHeaps);
+}
+
+
+void __cdecl PLA_fn_vCreateAndInitHeaps(void)
+{
+
+    PLA_fn_vCreateMatrixHeap();
+    PLA_fn_vCreateSupObjHeap();
+    PLA_fn_vInitMatrixHeap();
+    PLA_fn_vInitSupObjHeap();
+    PLA_g_ulMaxOccupationOfSupObjHeap = 0L;
+    PLA_g_ulMaxOccupationOfChannels = 0L;
+    CDAPFN_ENDMARK(PLA_fn_vCreateAndInitHeaps);
+}
 
 
 HIE_tdstSuperObject* PLA_fn_hFindNextFreeSupObj(void)

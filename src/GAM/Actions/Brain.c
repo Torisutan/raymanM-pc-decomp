@@ -1,3 +1,52 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include <stddef.h>
 
 #include "acp_base.h"
@@ -21,7 +70,24 @@
 #include "GAM/ZeMem.h"
 #include "GAM/InitEnum.h"
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 extern ACP_tdxBool  fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
+
 
 /* 0x00444EF0 */
 void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
@@ -37,6 +103,7 @@ void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
 
 void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain);
 
+
 /* 0x00444F60 */
 MS_tdxHandleToBrain __cdecl fn_h_BrainRealAlloc(void)
 {
@@ -48,6 +115,8 @@ MS_tdxHandleToBrain __cdecl fn_h_BrainRealAlloc(void)
     return(h_Brain);
 }
 
+
+
 /* 0x00444F80 */
 void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain)
 {
@@ -56,6 +125,7 @@ void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain)
     h_Brain->hLastCollidedGoThroughMaterial = GMT_C_ulInvalidHandle;
     h_Brain->bWarnMechanicsFlag = 0;
 }
+
 
 /* 0x004450A0 */
 void __cdecl fn_vBrainDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
@@ -66,7 +136,11 @@ void __cdecl fn_vBrainDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObje
     if (p_stObject->h_Brain == NULL)
         M_GameFatalError(E_uwGameMiniStructNull);
 
+
+
+
 }
+
 
 /* 0x00445110 */
 void __cdecl fn_vBrainCopyClone(struct tdstEngineObject_ *p_stObjectDest,

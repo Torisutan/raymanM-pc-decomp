@@ -1,11 +1,20 @@
 #if !defined(__RND_ERR_H_)
 #define __RND_ERR_H_
 
+
+
+
+
+
 #if _MSC_VER >= 1000
 #pragma once
 #endif
 
+
 #include "RND/RND_Ver.h"
+
+
+
 
 #define M_RNDFatalError(ErrorNum) \
 { \
@@ -77,6 +86,9 @@ enum e_uwRNDErrNumber
 
 	E_uwRNDErrNumber
 };
+
+
+
 
 #undef EXTERN
 #undef extern

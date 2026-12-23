@@ -1,3 +1,17 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include <string.h>
 #include "AI/WPgraphe.h"
 #define D_MSWay_StructureDefine
@@ -5,11 +19,18 @@
 #include "ERM/CpaError.h"
 #include "GAM.h"
 
+
+
+
+
+
+
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Macros.h"
 
 #include "GAM/ZeMem.h"
+
 
 /* 0x00443F20 */
 void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject)
@@ -24,6 +45,7 @@ void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject)
 }
 
 void MSWay_fn_vInitPath (MS_tdxHandleToMSWay hWay);
+
 
 /* 0x00443FB0 */
 void fn_vMSWayInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
@@ -40,6 +62,8 @@ void fn_vMSWayInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ 
   MSWay_fn_vInitPath (hMSWay);
 
 }
+
+
 
 /* 0x00444020 */
 void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
@@ -65,8 +89,20 @@ void __cdecl fn_vMSWayCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struc
     MSWay_fn_vInitPath(_p_stObjectDest->h_MSWay);
 }
 
+
+
+
+
+
+
 void MSWay_fn_vInitPath (MS_tdxHandleToMSWay hWay)
 {
+
+
+
+
+
+
 
   MSWay_fn_vDesinitPath(hWay);
 }
@@ -102,6 +138,7 @@ void MSWay_fn_vSetPath(MS_tdxHandleToMSWay hWay, WP_tdHandleOfGraph hPath, char 
   }
 }
 
+
 /* 0x00444150 */
 long MSWay_fn_lGetNumberWayPointInPath (MS_tdxHandleToMSWay hWay)
 {
@@ -109,6 +146,8 @@ long MSWay_fn_lGetNumberWayPointInPath (MS_tdxHandleToMSWay hWay)
     return (LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode)) ;
   return (-1) ;
 }
+
+
 
 /* 0x00444170 */
 long MSWay_fn_lGetCurrentIndexInPath (MS_tdxHandleToMSWay hWay)
@@ -208,6 +247,9 @@ long MSWay_fn_lIncrementCurrentIndexInPath (MS_tdxHandleToMSWay hWay, int iStep)
   return (-1) ;
 }
 
+
+
+
 struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, int iIndex)
 {
     int lNbOfElts;
@@ -237,6 +279,7 @@ struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, in
     }
     return NULL;
 }
+
 
 /* 0x004442F0 */
 unsigned long MSWay_fn_ulGetCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex)
@@ -268,6 +311,7 @@ unsigned long MSWay_fn_ulGetCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay,
   return (0) ;
 }
 
+
 /* 0x00444370 */
 long MSWay_fn_lChangeCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex, unsigned long ulNewCaps, long lValue)
 {
@@ -294,6 +338,7 @@ long MSWay_fn_lChangeCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iI
   }
   return (-1) ;
 }
+
 
 /* 0x004443F0 */
 long MSWay_fn_lGetWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex)
@@ -324,6 +369,8 @@ long MSWay_fn_lGetWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIn
   }
   return (0) ;
 }
+
+
 
 /* 0x00444470 */
 long MSWay_fn_lChangeWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex, long lWeight)

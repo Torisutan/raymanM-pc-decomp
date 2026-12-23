@@ -96,6 +96,16 @@ typedef struct IPT_tdstDevice_
  IPT_tdstPadReadingOutput stPadReadingOutput;
 } IPT_tdstDevice;
 
+typedef struct IPT_tdstCommandElement_
+{
+ char *p_szCommandName;
+ char *p_szCommand;
+ char *p_szHelpLine;
+ unsigned char ucNumberOfParamMin;
+ unsigned char ucNumberOfParamMax;
+ unsigned char ucState;
+} IPT_tdstCommandElement;
+
 typedef struct IPT_tdstInput_
 {
  unsigned char ucOnePadActivate;

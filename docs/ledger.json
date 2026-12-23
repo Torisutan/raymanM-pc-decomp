@@ -559,8 +559,36 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004037B0": {
+  "name": "IPT_fn_vFirstInitInput",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 75,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403800": {
+  "name": "IPT_fn_vInitInput",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 372,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403980": {
+  "name": "FUN_00403980",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 197,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403A50": {
+  "name": "FUN_00403A50",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 167,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00403B00": {
-  "name": "IPT_PC_fn_vCreateMouseDevice",
+  "name": "IPT_fn_vCreateMouseDevice",
   "src": "src/IPT/IPT_Main.c",
   "len": 78,
   "verdict": "EXACT",
@@ -573,10 +601,80 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00403B80": {
+  "name": "IPT_fn_vDesinitInputWhenLoadSnapshot",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403B90": {
+  "name": "FUN_00403B90",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403BB0": {
+  "name": "CDAPFN0506_X_IPT_fn_vResetInputEntry",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403BD0": {
+  "name": "IPT_fn_vResetInputEntry",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 102,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403C40": {
+  "name": "IPT_fn_vEnableInput",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403C60": {
+  "name": "IPT_fn_bIsEnabled",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00403C70": {
-  "name": "IPT_PC_fn_p_stFindEntryByName",
+  "name": "IPT_fn_hGetEntryActionHandleForOptions",
   "src": "src/IPT/IPT_Main.c",
   "len": 80,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403CC0": {
+  "name": "IPT_fn_szGetEntryActionName",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403CD0": {
+  "name": "IPT_fn_bIsAValidEntryActionHandle",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403D00": {
+  "name": "IPT_fn_ulNumberOfEntryAction",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403D10": {
+  "name": "IPT_fn_szEntryActionNumber",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 45,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -588,7 +686,7 @@
   "diffs": 0
  },
  "0x00403D70": {
-  "name": "IPT_PC_fn_vDesactivateAllEntryElements",
+  "name": "IPT_fn_vDesactivateAllEntryElements",
   "src": "src/IPT/IPT_Main.c",
   "len": 44,
   "verdict": "EXACT",
@@ -605,6 +703,62 @@
   "name": "IPT_fn_vDesactivateEntryElement",
   "src": "src/IPT/IPT_Main.c",
   "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403DE0": {
+  "name": "IPT_fn_bGetActivationFlagOfEntryElement",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403DF0": {
+  "name": "IPT_fn_hGetCommandHandle",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 90,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403E50": {
+  "name": "IPT_fn_szGetCommandActionName",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403E60": {
+  "name": "IPT_fn_cGetValidAsciiKey",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403E90": {
+  "name": "IPT_fn_bIsMouseControlAvailable",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 16,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403EA0": {
+  "name": "IPT_fn_bIsKeyboardControlAvailable",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 16,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403EB0": {
+  "name": "IPT_fn_bIsPaddleControlAvailable",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00403EE0": {
+  "name": "IPT_fn_bIsJoystickControlAvailable",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 40,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -636,6 +790,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00404040": {
+  "name": "IPT_fn_bChangeIPTValue",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 554,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404270": {
+  "name": "IPT_fn_vResetIPTValueToDefault",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004042A0": {
   "name": "IPT_fn_szGetStringOf",
   "src": "src/IPT/IPT_Main.c",
@@ -643,10 +811,143 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00404300": {
+  "name": "IPT_fn_ulGetUniqueValueForHandle",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 174,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004043B0": {
+  "name": "IPT_fn_vSetUniqueValueForHandle",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 197,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404480": {
+  "name": "IPT_fn_hAllocKeyWord",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404490": {
+  "name": "IPT_fn_ulGetNumberOfKeyAndPadDefine",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004044B0": {
   "name": "IPT_fn_p_szGetNameOfKeyName",
   "src": "src/IPT/IPT_Main.c",
   "len": 88,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404510": {
+  "name": "IPT_fn_ucScanForAnASCIIKey",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 59,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404550": {
+  "name": "IPT_fn_ucGetLastKeyPressedForChat",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 100,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004045C0": {
+  "name": "IPT_fn_cPreCreateConstantFFBEffect",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 79,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404610": {
+  "name": "IPT_fn_vDeletePreCreatedConstantFFBEffect",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404640": {
+  "name": "IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404660": {
+  "name": "IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404670": {
+  "name": "IPT_fn_vStartPreCreatedFFBEffect",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004046A0": {
+  "name": "IPT_fn_vStopPreCreatedFFBEffect",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004046D0": {
+  "name": "IPT_fn_cCreateAndLaunchConstantFFBEffect",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 79,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404720": {
+  "name": "IPT_fn_vStopFFBEffect",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404750": {
+  "name": "IPT_fn_vStopAllConstantFFBEffectForDevice",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404770": {
+  "name": "IPT_fn_vStopAllConstantFFBEffectForAllDevices",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404780": {
+  "name": "IPT_fn_cStopFFBEffectWithFade",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 55,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004047C0": {
+  "name": "IPT_fn_vPauseAllConstantFFBEffectForAllDevices",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004047D0": {
+  "name": "IPT_fn_vResumeAllConstantFFBEffectForAllDevices",
+  "src": "src/IPT/IPT_Main.c",
+  "len": 5,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -661,6 +962,13 @@
   "name": "IPT_fn_bIsEntryActionValid",
   "src": "src/IPT/IPT_Kwan.c",
   "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404840": {
+  "name": "IPT_fn_bIsKeyWordValid",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 92,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -685,6 +993,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00404940": {
+  "name": "IPT_fn_bIsKeyWordValid_KeyJustPressed",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 91,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004049A0": {
   "name": "IPT_fn_bIsKeyWordValid_KeyJustReleased",
   "src": "src/IPT/IPT_Kwan.c",
@@ -692,10 +1007,129 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00404A00": {
+  "name": "IPT_fn_bIsKeyWordValid_KeyPressed",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 90,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00404A60": {
   "name": "IPT_fn_bIsKeyWordValid_KeyReleased",
   "src": "src/IPT/IPT_Kwan.c",
   "len": 90,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404AC0": {
+  "name": "IPT_fn_bIsKeyWordValid_PadJustPressed",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 304,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404BF0": {
+  "name": "IPT_fn_bIsKeyWordValid_PadJustReleased",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 308,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404D30": {
+  "name": "IPT_fn_bIsKeyWordValid_PadPressed",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 232,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404E20": {
+  "name": "IPT_fn_bIsKeyWordValid_PadReleased",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 236,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00404F10": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickAxeValue",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 360,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00405080": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickAngularValue",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 612,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004052F0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickTrueNormValue",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 580,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00405540": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickCorrectedNormValue",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 668,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004057E0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickJustPressed",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 155,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00405880": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickJustReleased",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 155,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00405920": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickPressed",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004059B0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickReleased",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00405A40": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickOrPadJustPressed",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 304,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00405B70": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickOrPadJustReleased",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 308,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00405CB0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickOrPadPressed",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 248,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00405DB0": {
+  "name": "IPT_fn_bIsKeyWordValid_JoystickOrPadReleased",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 248,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -783,6 +1217,174 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00406360": {
+  "name": "IPT_fn_bIsKeyWordValid_MouseJustReleased",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 380,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004064E0": {
+  "name": "IPT_fn_bIsKeyWordValid_MousePressed",
+  "src": "src/IPT/IPT_Kwan.c",
+  "len": 232,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004065D0": {
+  "name": "IPT_fn_cReadCommand",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 523,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004067E0": {
+  "name": "IPT_fn_vInitCommandLines",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 64,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406820": {
+  "name": "IPT_fn_vClearCommandLines",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406840": {
+  "name": "IPT_fn_vInitCommandClearLines",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406850": {
+  "name": "IPT_fn_vInitCommandLinesSwapper",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406860": {
+  "name": "IPT_fn_szGetInternalCommandLine",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406870": {
+  "name": "IPT_fn_szGetCommandLine",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406990": {
+  "name": "IPT_fn_bIsCommandValid",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004069B0": {
+  "name": "IPT_fn_szCommandLineAction",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004069C0": {
+  "name": "IPT_fn_szCommandLineAllParameters",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004069D0": {
+  "name": "IPT_fn_szCommandLineAllParametersFrom",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406A00": {
+  "name": "IPT_fn_szCommandLineParameter",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406A20": {
+  "name": "IPT_fn_ucCommandLineNumberOfParameters",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406A30": {
+  "name": "IPT_fn_vCleanString",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 181,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406AF0": {
+  "name": "IPT_fn_cSearchCommandInCommandList",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 164,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406BA0": {
+  "name": "IPT_fn_vSearchValidCommandByLetters",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 216,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406C80": {
+  "name": "IPT_fn_vAddCommandLineInHistoric",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 67,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406CD0": {
+  "name": "IPT_fn_szFindPreviousCommandInHistoric",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406D30": {
+  "name": "IPT_fn_szFindNextCommandInHistoric",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 164,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406DE0": {
+  "name": "IPT_fn_ulGetNumberOfCommand",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406DF0": {
+  "name": "IPT_fn_vGetCommandeSyntaxe",
+  "src": "src/IPT/IPT_Cmd.c",
+  "len": 56,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00406E30": {
+  "name": "IPT_fn_vReadInput",
+  "src": "src/IPT/IPT_Anal.c",
+  "len": 337,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00406F90": {
   "name": "IPT_fn_bIsJustValidated",
   "src": "src/IPT/IPT_Anal.c",
@@ -811,6 +1413,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00407010": {
+  "name": "IPT_fn_lHowManyFrame",
+  "src": "src/IPT/IPT_Anal.c",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00407030": {
+  "name": "IPT_fn_ulHowManyAbsoluteFrame",
+  "src": "src/IPT/IPT_Anal.c",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00407050": {
   "name": "IPT_fn_xGetAnalogicValue",
   "src": "src/IPT/IPT_Anal.c",
@@ -818,10 +1434,94 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00407070": {
+  "name": "IPT_fn_bAKeyJustPressed",
+  "src": "src/IPT/IPT_Anal.c",
+  "len": 128,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004070F0": {
   "name": "IPT_fn_bAButtonPadJustPressed",
   "src": "src/IPT/IPT_Anal.c",
   "len": 98,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00407160": {
+  "name": "IPT_fn_bAtLeastOneActionIsValidated",
+  "src": "src/IPT/IPT_Anal.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00407170": {
+  "name": "IPT_fn_ulSizeOfHistoric",
+  "src": "src/IPT/IPT_Hist.c",
+  "len": 8,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00407180": {
+  "name": "IPT_fn_bIsEmptyHistoricElement",
+  "src": "src/IPT/IPT_Hist.c",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004071A0": {
+  "name": "IPT_fn_bIsKeyboardHistoricElement",
+  "src": "src/IPT/IPT_Hist.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004071C0": {
+  "name": "IPT_fn_bIsPadHistoricElement",
+  "src": "src/IPT/IPT_Hist.c",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004071F0": {
+  "name": "IPT_fn_vActualizeHistoric",
+  "src": "src/IPT/IPT_Hist.c",
+  "len": 1288,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00407700": {
+  "name": "IPT_fn_swConvertAZERTYtoQWERTY",
+  "src": "src/IPT/Specif/IPT_Scpt.c",
+  "len": 60,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00407740": {
+  "name": "IPT_fn_swGetKeyValue",
+  "src": "src/IPT/Specif/IPT_Scpt.c",
+  "len": 165,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004077F0": {
+  "name": "IPT_fn_szGetKeyName",
+  "src": "src/IPT/Specif/IPT_Scpt.c",
+  "len": 130,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00407880": {
+  "name": "IPT_fn_p_szGetKeyPointerOfName",
+  "src": "src/IPT/Specif/IPT_Scpt.c",
+  "len": 108,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004078F0": {
+  "name": "IPT_fn_hGetEntryActionHandle",
+  "src": "src/IPT/Specif/IPT_Scpt.c",
+  "len": 74,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -1952,10 +2652,31 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0042BBD0": {
+  "name": "CDAPFN0506_X_fn_vInitDeadLoop",
+  "src": "src/GAM/Initeng.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042BBF0": {
+  "name": "fn_vInitDeadLoop",
+  "src": "src/GAM/Initeng.c",
+  "len": 390,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0042BD80": {
   "name": "fn_vDesInitDeadLoop",
   "src": "src/GAM/Initeng.c",
   "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0042BDA0": {
+  "name": "fn_vReinitTheMap",
+  "src": "src/GAM/Initeng.c",
+  "len": 390,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -2845,6 +3566,20 @@
   "name": "PLA_fn_vCreateSupObjHeap",
   "src": "src/GAM/PlayAnim/PlayAnim.c",
   "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00434130": {
+  "name": "CDAPFN0506_X_PLA_fn_vCreateAndInitHeaps",
+  "src": "src/GAM/PlayAnim/PlayAnim.c",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00434150": {
+  "name": "PLA_fn_vCreateAndInitHeaps",
+  "src": "src/GAM/PlayAnim/PlayAnim.c",
+  "len": 49,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -5732,10 +6467,52 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C2E10": {
+  "name": "INO_PC_vSetStoredValue",
+  "src": "src/INO/INO.c",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C2E20": {
+  "name": "INO_PC_lGetStoredValue",
+  "src": "src/INO/INO.c",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C2E30": {
+  "name": "INO_fn_vUpdateLastError",
+  "src": "src/INO/INO.c",
+  "len": 49,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C2E70": {
+  "name": "FUN_004C2E70",
+  "src": "src/INO/INO.c",
+  "len": 90,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C2ED0": {
+  "name": "FUN_004C2ED0",
+  "src": "src/INO/INO.c",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C2F20": {
   "name": "INO_PC_bIsInited",
   "src": "src/INO/INO.c",
   "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C2F40": {
+  "name": "INO_fn_wInit",
+  "src": "src/INO/INO.c",
+  "len": 234,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -5746,10 +6523,38 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C3070": {
+  "name": "INO_fn_hCreateDevice",
+  "src": "src/INO/INO.c",
+  "len": 469,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3250": {
+  "name": "INO_fn_wReleaseDevice",
+  "src": "src/INO/INO.c",
+  "len": 137,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C32E0": {
   "name": "INO_fn_wIsHandleValid",
   "src": "src/INO/INO.c",
   "len": 46,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3310": {
+  "name": "INO_fn_wInvalidateHandle",
+  "src": "src/INO/INO.c",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3330": {
+  "name": "INO_fn_wReadAllDevices",
+  "src": "src/INO/INO.c",
+  "len": 149,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -5767,10 +6572,192 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C3450": {
+  "name": "INO_PC_bEnumDeviceCallback",
+  "src": "src/INO/INO.c",
+  "len": 256,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3550": {
+  "name": "INO_PC_bInitDirectInput",
+  "src": "src/INO/INO.c",
+  "len": 161,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3600": {
+  "name": "INO_PC_wAssignDeviceSlot",
+  "src": "src/INO/INO.c",
+  "len": 297,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3730": {
+  "name": "INO_PC_wReleaseDeviceSlot",
+  "src": "src/INO/INO.c",
+  "len": 86,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3790": {
+  "name": "INO_PC_fn_vReleaseDirectInput",
+  "src": "src/INO/INO.c",
+  "len": 80,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C37E0": {
+  "name": "INO_fn_wGetNbDevices",
+  "src": "src/INO/INO.c",
+  "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3840": {
+  "name": "FUN_004C3840",
+  "src": "src/INO/INO.c",
+  "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3850": {
+  "name": "INO_PC_wAcquireDeviceAndGetCaps",
+  "src": "src/INO/INO.c",
+  "len": 483,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3A40": {
+  "name": "INO_PC_wRefreshDeviceCaps",
+  "src": "src/INO/INO.c",
+  "len": 143,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3AD0": {
+  "name": "FUN_004C3AD0",
+  "src": "src/INO/INO.c",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3B30": {
+  "name": "INO_fn_cPreCreateConstantFFBEffect",
+  "src": "src/INO/INO.c",
+  "len": 1105,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C3F90": {
+  "name": "INO_fn_vDeletePreCreatedConstantFFBEffect",
+  "src": "src/INO/INO.c",
+  "len": 147,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C4030": {
+  "name": "INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice",
+  "src": "src/INO/INO.c",
+  "len": 125,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C40B0": {
+  "name": "INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices",
+  "src": "src/INO/INO.c",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C4100": {
+  "name": "INO_fn_vStartPreCreatedFFBEffect",
+  "src": "src/INO/INO.c",
+  "len": 127,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C4180": {
+  "name": "INO_fn_vStopPreCreatedFFBEffect",
+  "src": "src/INO/INO.c",
+  "len": 123,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C4200": {
+  "name": "INO_fn_cCreateAndLaunchConstantFFBEffect",
+  "src": "src/INO/INO.c",
+  "len": 1195,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C46B0": {
+  "name": "INO_fn_vStopFFBEffect",
+  "src": "src/INO/INO.c",
+  "len": 165,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C4760": {
+  "name": "INO_fn_vStopAllFFBEffectForDevice",
+  "src": "src/INO/INO.c",
+  "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C47A0": {
+  "name": "INO_fn_vStopAllFFBEffectForAllDevice",
+  "src": "src/INO/INO.c",
+  "len": 56,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C47E0": {
+  "name": "INO_fn_cStopFFBEffectWithFade",
+  "src": "src/INO/INO.c",
+  "len": 193,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C48B0": {
+  "name": "INO_fn_vPauseAllFFBEffectForAllDevice",
+  "src": "src/INO/INO.c",
+  "len": 78,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C4900": {
+  "name": "INO_fn_vResumeAllFFBEffectForAllDevice",
+  "src": "src/INO/INO.c",
+  "len": 68,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C4950": {
+  "name": "INO_fn_vForceFeedBackRunTime",
+  "src": "src/INO/INO.c",
+  "len": 124,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C49D0": {
   "name": "INO_PC_hCreateMouseDevice",
   "src": "src/INO/INO.c",
   "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C49F0": {
+  "name": "INO_PC_wInitMouseState",
+  "src": "src/INO/INO.c",
+  "len": 185,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C4AB0": {
+  "name": "INO_PC_wSetupMouseDI",
+  "src": "src/INO/INO.c",
+  "len": 392,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -5785,6 +6772,20 @@
   "name": "INO_PC_wReadMouseDemo",
   "src": "src/INO/INO.c",
   "len": 340,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C4E10": {
+  "name": "INO_PC_wReadMouseDI",
+  "src": "src/INO/INO.c",
+  "len": 702,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C50D0": {
+  "name": "INO_PC_fn_vAccumulateMouseAxes",
+  "src": "src/INO/INO.c",
+  "len": 326,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -5830,6 +6831,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C54C0": {
+  "name": "INO_PC_wSetupKeyboardDI",
+  "src": "src/INO/INO.c",
+  "len": 504,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C56C0": {
   "name": "INO_PC_ReadKeyboard",
   "src": "src/INO/INO.c",
@@ -5844,6 +6852,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004C5740": {
+  "name": "INO_fn_wReadKeyboard",
+  "src": "src/INO/INO.c",
+  "len": 352,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004C58A0": {
   "name": "INO_PC_fn_wReadKeyboardFrame",
   "src": "src/INO/INO.c",
@@ -5855,6 +6870,20 @@
   "name": "INO_PC_ReadJoystick",
   "src": "src/INO/INO.c",
   "len": 62,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C5CB0": {
+  "name": "INO_PC_wReadJoystickDemo",
+  "src": "src/INO/INO.c",
+  "len": 669,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004C5F50": {
+  "name": "INO_PC_wReadJoystickDI",
+  "src": "src/INO/INO.c",
+  "len": 506,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11997,6 +13026,118 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00521160": {
+  "name": "IPT_fn_ucGetFirstValidJoystick",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521190": {
+  "name": "IPT_fn_bIsValidJoystick",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005211B0": {
+  "name": "IPT_fn_vSetJoystickAxesForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005211E0": {
+  "name": "IPT_fn_vSetKeyboardAxesForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 69,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521230": {
+  "name": "IPT_fn_vSetKeyboardCancelInertiaForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521250": {
+  "name": "IPT_fn_vGetJoystickAxesForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521280": {
+  "name": "IPT_fn_vGetKeyboardAxesForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 79,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005212D0": {
+  "name": "IPT_fn_bGetKeyboardCancelInertiaForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 23,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005212F0": {
+  "name": "IPT_fn_vGetMinMaxAxeXForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521320": {
+  "name": "IPT_fn_vGetMinMaxAxeYForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521350": {
+  "name": "IPT_fn_vGetCenterForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521380": {
+  "name": "IPT_fn_vSetMinMaxAxeXForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005213B0": {
+  "name": "IPT_fn_vSetMinMaxAxeYForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005213E0": {
+  "name": "IPT_fn_vSetCenterForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521410": {
+  "name": "IPT_fn_vSetAllOutputValueForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 115,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521490": {
+  "name": "IPT_fn_vGetAllOutputValueForPadNumber",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 127,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00521510": {
   "name": "IPT_fn_vSetGlobalVectorForPadNumber",
   "src": "src/IPT/IPT_Pad.c",
@@ -12102,6 +13243,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00521730": {
+  "name": "IPT_fn_bIsJustValidatedPadButton",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 119,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x005217B0": {
   "name": "IPT_fn_bIsValidatedPadButton",
   "src": "src/IPT/IPT_Pad.c",
@@ -12120,6 +13268,20 @@
   "name": "IPT_fn_bIsInvalidatedPadButton",
   "src": "src/IPT/IPT_Pad.c",
   "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005218D0": {
+  "name": "IPT_fn_vSetJoystickAxesForPadNumber2",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 59,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00521910": {
+  "name": "IPT_fn_vGetJoystickAxesForPadNumber2",
+  "src": "src/IPT/IPT_Pad.c",
+  "len": 43,
   "verdict": "EXACT",
   "diffs": 0
  },

@@ -1,3 +1,76 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#define __ERROR_STRINGS__
 #include <stdint.h>
 #include "INO/INO.h"
 #include "GEO.h"
@@ -13,33 +86,125 @@
 #define INO_PC_M_wReadMouse(pDevice)               INO_PC_wReadMouseDI(pDevice)
 #define INO_PC_M_wReadJoystick(pDevice)            INO_PC_wReadJoystickDI(pDevice)
 #endif
+#include "MMG/CpaMmg.h"
+#include "MMG/ErrMmg.h"
+#define __DeclareGlobalVariableErrINO_h__
+#include "INO/errino.h"
+
+
+
+
+
+
+
+
+
 
 INO_tdhDevice INO_PC_g_a_hDevices[INO_C_wNbMaxDevice];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 HWND      INO_PC_g_hWnd;
 HINSTANCE INO_PC_g_hInstance;
+
+
+
+
+
+
+
+
+
+#define INO_PC_C_cNbMaxEffect            3
+#define INO_PC_C_cNbMaxPrecreatedEffect  20
+
+typedef struct INO_stForceFeedBack_ {
+    unsigned long        m_ulInUseUntil;
+    DICONSTANTFORCE      m_stConstantForce;
+    DIEFFECT             m_stEffect;
+    DIENVELOPE           m_stEnvelope;
+    LPDIRECTINPUTEFFECT  m_lpDIEffect;
+} INO_stForceFeedBack;
 
 #ifndef USE_SDL
 typedef struct INO_PC_tdstDeviceSlot_ {
     DIDEVICEINSTANCEA   stInstance;
-    LPDIRECTINPUTDEVICEA  lpDIDevice;
-    LPDIRECTINPUTDEVICE2A lpDIDevice2;
-    short               wUseDevice2;
+    LPDIRECTINPUTDEVICE8A lpDIDevice;
+    INO_stForceFeedBack m_stForceFeedBack[INO_PC_C_cNbMaxEffect];
+    INO_stForceFeedBack m_stForceFeedBackPrecreated[INO_PC_C_cNbMaxPrecreatedEffect];
     INO_tdstDevice     *p_stDevice;
 } INO_PC_tdstDeviceSlot;
 
+
+
 INO_PC_tdstDeviceSlot INO_PC_g_aSlotTable[INO_C_wNbMaxDevice];
 
+
+
+
 #define INO_PC_SLOT_SUBTYPE(i)    GET_DIDEVICE_TYPE(INO_PC_g_aSlotTable[i].stInstance.dwDevType)
-#define INO_PC_SLOT_DIDEV_A(i)    (INO_PC_g_aSlotTable[i].lpDIDevice)
-#define INO_PC_SLOT_DIDEV_B(i)    (INO_PC_g_aSlotTable[i].lpDIDevice2)
-#define INO_PC_SLOT_SELECTOR(i)   (INO_PC_g_aSlotTable[i].wUseDevice2)
+#define INO_PC_SLOT_DIDEV(i)      (INO_PC_g_aSlotTable[i].lpDIDevice)
 #define INO_PC_SLOT_RECORD(i)     (INO_PC_g_aSlotTable[i].p_stDevice)
 #endif
+
+
+
+
+
+
+
+
+
+
 
 short __cdecl INO_PC_wRefreshDeviceCaps(INO_tdstDevice *pDevice);
 short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice);
@@ -51,7 +216,13 @@ short __cdecl INO_PC_wReadJoystickDI(INO_tdstDevice *pDevice);
 
 #define INO_PC_C_wMaxActiveKey    0x80
 
+
+
+
+
 unsigned short INO_g_a_wActiveKey[INO_PC_C_wMaxActiveKey];
+
+
 
 #include "INO/Joystick.h"
 
@@ -61,7 +232,28 @@ float __cdecl INO_PC_xGetMouseAxis(INO_tdstDevice *pDevice);
 #include "GLI/GLD.h"
 #include "GLD/GLD_Pub.h"
 
+
+
+
+
+
+
+
 short __cdecl INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 DIDEVCAPS     INO_PC_stDevCapsDX5;
 DIDEVCAPS_DX3 INO_PC_stDevCapsDX3;
@@ -74,6 +266,9 @@ unsigned char INO_PC_ucCtrlDown;
 unsigned char INO_PC_ucAltDown;
 unsigned char INO_PC_ucCapsOn;
 
+
+
+
 #define INO_PC_M_lClampMouseAxis(pDevice, lAxis) \
     max(-0xff, min(0xff, (long)(INO_PC_xGetMouseAxis(pDevice) * (lAxis))))
 
@@ -82,6 +277,9 @@ int __cdecl INO_PC_lGetStoredValue(void);
 #include "IPT/IPT.h"
 #include "IPT/Specif/PC_Anal.h"
 
+
+
+
 short INO_PC_g_bInited;
 int INO_PC_g_lDInputVersion;
 unsigned short INO_PC_g_uwActiveKeyCount;
@@ -89,22 +287,122 @@ unsigned short INO_PC_g_uwActiveKeyCount;
 short INO_PC_g_wDeviceCount = 0;
 int INO_PC_g_lStoredValue = 0;
 int INO_PC_g_bInputProduced = 0;
-struct IDirectInputA *INO_PC_g_pDirectInput = NULL;
+LPDIRECTINPUT8A INO_PC_g_pDirectInput = NULL;
 short INO_PC_g_wEnumDeviceCount = 0;
 int IPT_PC_g_bMouseEnabled = 0;
 
+
 void __cdecl INO_PC_fn_vReleaseDirectInput(void);
 
-extern void FUN_004C2E30(long lError);
+extern unsigned char g_ucGLDModuleId;
+void * __cdecl FUN_004C2E70(unsigned long ulSize);
+void __cdecl FUN_004C2ED0(void *p_vMem);
+
+static short INO_PC_g_bErmInited;
+static short INO_PC_g_bMmgInited;
+
+DWORD INO_PC_g_a2_dwEffectAxes[2] = { DIJOFS_X, DIJOFS_Y };
+LONG  INO_PC_g_a2_lEffectDirection[2] = { 0, 0 };
+
+long __cdecl INO_PC_wAcquireDeviceAndGetCaps(INO_tdstDevice *pDevice);
+void __cdecl FUN_004C3AD0(INO_stForceFeedBack *_p_stFFB);
+signed char __cdecl INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev,
+    float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime,
+    float xFadeOutStopValue, float xFadeOutTime);
+void __cdecl INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber);
+void __cdecl INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, INO_tdhDevice hDev);
+void __cdecl INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime);
+
+
+#define INO_PC_M_xFFBValue(xValue)      (((xValue) >= 2.0f) ? (xValue) - 2.0 : (xValue))
+#define INO_PC_M_xClampFFBValue(xValue) max(0.0, min(1.0, INO_PC_M_xFFBValue(xValue)))
+
+
+void __cdecl INO_PC_vSetStoredValue(int lValue)
+{
+    INO_PC_g_lStoredValue = lValue;
+}
+
+
+int __cdecl INO_PC_lGetStoredValue(void)
+{
+    return INO_PC_g_lStoredValue;
+}
+
+
+void INO_fn_vUpdateLastError(unsigned short uwErrorCode)
+{
+#line 130 "X:\\CPA\\tempgrp\\Ino\\InoMain.c"
+    Erm_M_UpdateLastError(INO, C_ucErmDefaultChannel, uwErrorCode, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+}
+
+
+void * __cdecl FUN_004C2E70(unsigned long ulSize)
+{
+    void *p_vMem;
+
+    Mmg_M_SetModeAlloc4Ch(INO, E_ucDynamic, 0);
+    p_vMem = Mmg_fn_p_vAlloc4Ch(ulSize, 0);
+    if (Erm_M_uwCheckError(Mmg, C_ucErmDefaultChannel))
+    {
+#line 145 "X:\\CPA\\tempgrp\\Ino\\InoMain.c"
+        Erm_M_ClearLastError(C_ucErmDefaultChannel);
+        INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
+        return NULL;
+    }
+    return p_vMem;
+}
+
+
+void __cdecl FUN_004C2ED0(void *p_vMem)
+{
+    Mmg_M_SetModeAlloc4Ch(INO, E_ucDynamic, 0);
+    Mmg_fn_vFree4Ch(p_vMem, 0);
+    if (Erm_M_uwCheckError(Mmg, C_ucErmDefaultChannel))
+    {
+#line 155 "X:\\CPA\\tempgrp\\Ino\\InoMain.c"
+        Erm_M_ClearLastError(C_ucErmDefaultChannel);
+    }
+}
+
 
 short __cdecl INO_PC_bIsInited(void)
 {
     if (INO_PC_g_bInited == 0)
     {
-        FUN_004C2E30(4);
+        INO_fn_vUpdateLastError(E_uwINO_NotInitialized);
         return 0;
     }
 
+    return 1;
+}
+
+
+short __cdecl INO_fn_wInit(HINSTANCE hInstance, HWND hWindow)
+{
+    int i;
+
+    if (INO_PC_g_bInited == 0)
+    {
+        if (!INO_PC_g_bErmInited)
+        {
+#line 192 "X:\\CPA\\tempgrp\\Ino\\InoMain.c"
+            Erm_M_InitErrMsg(INO)
+            INO_PC_g_bErmInited = 1;
+        }
+        if (!INO_PC_g_bMmgInited)
+        {
+            Mmg_fn_v_InitMmg(g_ucINOModuleId, 4, C_ulDefaultMaxNbDynamicMalloc);
+            INO_PC_g_bMmgInited = 1;
+        }
+        for (i = 0; i < INO_C_wNbMaxDevice; i++)
+            INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
+        if (INO_PC_M_bInitInput(hInstance, hWindow) == 0)
+            return 0;
+        INO_PC_g_bInited = 1;
+        srand((unsigned int)time(NULL));
+        INO_PC_g_bInputProduced = 0;
+    }
     return 1;
 }
 
@@ -124,7 +422,127 @@ void __cdecl INO_fn_vRelease(void)
     INO_PC_g_bInited = 0;
 }
 
+
 short __cdecl INO_PC_bIsInited(void);
+
+
+INO_tdhDevice __cdecl INO_fn_hCreateDevice(unsigned short uwType, short wHistoricSize)
+{
+    INO_tdstDevice *pDevice;
+    unsigned int    uCapsSize, uStateSize;
+    int             iHistStride;
+    long            lSlot;
+
+    if (INO_PC_bIsInited())
+    {
+        if (INO_PC_g_wDeviceCount == INO_C_wNbMaxDevice)
+        {
+            INO_fn_vUpdateLastError(E_uwINO_TooManyDevice);
+            return (INO_tdhDevice)0;
+        }
+        pDevice = (INO_tdstDevice *)FUN_004C2E70(sizeof(INO_tdstDevice));
+        if (pDevice == (INO_tdstDevice *)0)
+        {
+            INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
+            return (INO_tdhDevice)0;
+        }
+        pDevice->m_uwType = uwType;
+        switch (uwType)
+        {
+        case INO_C_uwMouse:
+            uCapsSize = sizeof(INO_PC_tdstAxisDeviceCaps); uStateSize = sizeof(INO_PC_tdstMouseState); iHistStride = sizeof(INO_PC_tdstMouseRecord);
+            break;
+        case INO_C_uwKeyboard:
+            uCapsSize = sizeof(INO_tdstKeyboardCaps); uStateSize = sizeof(INO_tdstKeyboardState); iHistStride = sizeof(INO_tdstKeyboardRecord);
+            break;
+        case INO_C_uwJoystick:
+            uCapsSize = sizeof(INO_PC_tdstAxisDeviceCaps); uStateSize = sizeof(INO_PC_tdstJoyState); iHistStride = sizeof(INO_PC_tdstJoyRecord);
+            break;
+        default:
+            return (INO_tdhDevice)0;
+        }
+
+        pDevice->m_p_stCaps = (INO_tdstDevCaps *)FUN_004C2E70(uCapsSize);
+        if (pDevice->m_p_stCaps == (INO_tdstDevCaps *)0)
+        {
+            INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
+            FUN_004C2ED0(pDevice);
+            return (INO_tdhDevice)0;
+        }
+        memset(pDevice->m_p_stCaps, 0, uCapsSize);
+
+        pDevice->m_p_stState = (INO_tdstDevState *)FUN_004C2E70(uStateSize);
+        if (pDevice->m_p_stState == (INO_tdstDevState *)0)
+        {
+            INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
+            FUN_004C2ED0(pDevice->m_p_stCaps);
+            FUN_004C2ED0(pDevice);
+            return (INO_tdhDevice)0;
+        }
+        memset(pDevice->m_p_stState, 0, uStateSize);
+
+        pDevice->m_pvHistoric = FUN_004C2E70(iHistStride * wHistoricSize);
+        if (pDevice->m_pvHistoric == (void *)0)
+        {
+            INO_fn_vUpdateLastError(E_uwINO_FatalFailedAllocationMem);
+            FUN_004C2ED0(pDevice->m_p_stState);
+            FUN_004C2ED0(pDevice->m_p_stCaps);
+            FUN_004C2ED0(pDevice);
+            return (INO_tdhDevice)0;
+        }
+        pDevice->m_wHistoricSize = wHistoricSize;
+        pDevice->m_wHistoricHead = 0;
+        pDevice->m_wRecordNumber = 0;
+        memset(pDevice->m_pvHistoric, 0, iHistStride * wHistoricSize);
+        pDevice->m_ulLastTimeCount = 0;
+
+        lSlot = INO_PC_wAssignDeviceSlot(pDevice);
+        if (lSlot != -1)
+        {
+            INO_PC_g_a_hDevices[lSlot] = pDevice;
+            INO_PC_g_wDeviceCount++;
+            if (uwType & (INO_C_uwMouse | INO_C_uwKeyboard))
+                INO_fn_wActivateDevice(pDevice);
+            return pDevice;
+        }
+        FUN_004C2ED0(pDevice->m_p_stState);
+        FUN_004C2ED0(pDevice->m_p_stCaps);
+        FUN_004C2ED0(pDevice);
+    }
+    return (INO_tdhDevice)0;
+}
+
+
+short __cdecl INO_fn_wReleaseDevice(INO_tdhDevice hDevice)
+{
+    int i;
+
+    if (!INO_PC_bIsInited())
+        return 0;
+
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+    {
+        if (INO_PC_g_a_hDevices[i] == hDevice)
+        {
+            INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
+            break;
+        }
+    }
+
+    if (i == INO_C_wNbMaxDevice)
+    {
+        INO_fn_vUpdateLastError(E_uwINO_WarningInvalidDevice);
+        return 0;
+    }
+    INO_PC_wReleaseDeviceSlot(hDevice);
+    INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
+    FUN_004C2ED0(hDevice->m_p_stState);
+    FUN_004C2ED0(hDevice->m_p_stCaps);
+    FUN_004C2ED0(hDevice->m_pvHistoric);
+    FUN_004C2ED0(hDevice);
+    INO_PC_g_wDeviceCount--;
+    return 1;
+}
 
 /* 0x004C32E0 */
 short __cdecl INO_fn_wIsHandleValid(INO_tdhDevice hDev)
@@ -141,20 +559,861 @@ short __cdecl INO_fn_wIsHandleValid(INO_tdhDevice hDev)
     return 0;
 }
 
+
+
 short __cdecl INO_PC_wSetupMouseDI(INO_tdstDevice *pDevice);
 short __cdecl INO_PC_wSetupKeyboardDI(INO_tdstDevice *pDevice);
 short __cdecl INO_PC_wSetupJoystickDI(INO_tdstDevice *pDevice);
 
+
 void __cdecl INO_PC_fn_vAccumulateMouseAxes(INO_tdstDevice *pDevice);
 void __cdecl INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice);
 
+
 void __cdecl INO_PC_vSetStoredValue(int lValue);
+
+
+short __cdecl INO_fn_wInvalidateHandle(INO_tdhDevice *hDev)
+{
+    if (!INO_PC_bIsInited())
+        return 0;
+    *hDev = (INO_tdhDevice)0;
+    return 1;
+}
+
+
+short __cdecl INO_fn_wReadAllDevices(unsigned short uwType, short wMode)
+{
+    short sResult;
+    int   i;
+
+    sResult = 1;
+    if (!INO_PC_bIsInited())
+        return 0;
+
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+    {
+        if (INO_PC_g_a_hDevices[i] != (INO_tdhDevice)0 && INO_PC_g_a_hDevices[i]->m_uwType == uwType &&
+            (INO_PC_g_a_hDevices[i]->m_p_stState->m_ucStatus & INO_C_ucActivated) != 0)
+        {
+            switch (wMode)
+            {
+            case INO_C_wAllDevices:
+                INO_PC_wRefreshDeviceCaps(INO_PC_g_a_hDevices[i]);
+                break;
+            }
+            if ((INO_PC_g_a_hDevices[i]->m_p_stState->m_ucStatus & INO_C_ucConnected) != 0)
+                sResult &= INO_M_wReadDevice(INO_PC_g_a_hDevices[i]);
+#line 493 "X:\\CPA\\tempgrp\\Ino\\InoMain.c"
+            if (Erm_M_uwCheckError(INO, C_ucErmDefaultChannel)) Erm_M_ClearLastError(C_ucErmDefaultChannel);
+        }
+    }
+    return sResult;
+}
+
+
+BOOL __stdcall INO_PC_bEnumDeviceCallback(LPCDIDEVICEINSTANCEA lpddi, LPVOID pvRef)
+{
+    LPDIRECTINPUTDEVICE8A pDev;
+    LPCDIDATAFORMAT       pFmt;
+    DWORD                 dwFlags;
+
+    if (IDirectInput8_CreateDevice(INO_PC_g_pDirectInput, &lpddi->guidInstance, &pDev, NULL) != DI_OK)
+        return DIENUM_STOP;
+    switch (GET_DIDEVICE_TYPE(lpddi->dwDevType))
+    {
+    case DI8DEVTYPE_MOUSE:
+        pFmt = &c_dfDIMouse;
+        dwFlags = DISCL_NONEXCLUSIVE | DISCL_FOREGROUND;
+        break;
+    case DI8DEVTYPE_KEYBOARD:
+        pFmt = &c_dfDIKeyboard;
+        dwFlags = DISCL_NONEXCLUSIVE | DISCL_FOREGROUND;
+        break;
+    case DI8DEVTYPE_JOYSTICK:
+    case DI8DEVTYPE_GAMEPAD:
+    case DI8DEVTYPE_DRIVING:
+    case DI8DEVTYPE_FLIGHT:
+        pFmt = &c_dfDIJoystick;
+        dwFlags = DISCL_EXCLUSIVE | DISCL_FOREGROUND;
+        break;
+    default:
+        return DIENUM_STOP;
+    }
+    IDirectInputDevice8_Unacquire(pDev);
+    if (IDirectInputDevice8_SetDataFormat(pDev, pFmt) != DI_OK)
+    {
+        IDirectInputDevice8_Release(pDev);
+        return DIENUM_STOP;
+    }
+    if (IDirectInputDevice8_SetCooperativeLevel(pDev, INO_PC_g_hWnd, dwFlags) != DI_OK)
+    {
+        IDirectInputDevice8_Release(pDev);
+        return DIENUM_STOP;
+    }
+    INO_PC_g_aSlotTable[INO_PC_g_wEnumDeviceCount].stInstance = *lpddi;
+    INO_PC_SLOT_DIDEV(INO_PC_g_wEnumDeviceCount) = pDev;
+    INO_PC_g_wEnumDeviceCount++;
+    return DIENUM_CONTINUE;
+}
+
+
+short __cdecl INO_PC_bInitDirectInput(HINSTANCE hInstance, HWND hWindow)
+{
+    long hr;
+
+    if (INO_PC_g_pDirectInput != NULL)
+        return 1;
+    INO_PC_g_wEnumDeviceCount = 0;
+    hr = DirectInput8Create(hInstance, DIRECTINPUT_VERSION, &IID_IDirectInput8A, (LPVOID *)&INO_PC_g_pDirectInput, NULL);
+    INO_PC_g_lDInputVersion = DIRECTINPUT_VERSION;
+    if (hr != DI_OK)
+    {
+        INO_PC_g_pDirectInput = NULL;
+        INO_PC_g_lDInputVersion = 0;
+        INO_fn_vUpdateLastError(E_uwINO_FatalDirectInpuNotFound);
+        return 0;
+    }
+    INO_PC_g_hWnd = hWindow;
+    memset(INO_PC_g_aSlotTable, 0, sizeof(INO_PC_g_aSlotTable));
+    INO_PC_g_hInstance = hInstance;
+    hr = IDirectInput8_EnumDevices(INO_PC_g_pDirectInput, DI8DEVCLASS_ALL, INO_PC_bEnumDeviceCallback, NULL, DIEDFL_ALLDEVICES);
+    return (short)(hr == DI_OK);
+}
+
+
+short __cdecl INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice)
+{
+    int iSlot;
+
+    for (iSlot = 0; iSlot < INO_C_wNbMaxDevice; iSlot++)
+    {
+        if (INO_PC_SLOT_RECORD(iSlot) == pDevice)
+        {
+            IDirectInputDevice8_Unacquire(INO_PC_SLOT_DIDEV(iSlot));
+            memset(&INO_PC_g_aSlotTable[iSlot], 0, sizeof(INO_PC_tdstDeviceSlot));
+            return 1;
+        }
+    }
+    return 0;
+}
+
+
+void __cdecl INO_PC_fn_vReleaseDirectInput(void)
+{
+    int i;
+
+    if (INO_PC_g_pDirectInput != NULL)
+    {
+        for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        {
+            if (INO_PC_SLOT_RECORD(i) != 0)
+            {
+                IDirectInputDevice8_Release(INO_PC_SLOT_DIDEV(i));
+                INO_PC_wReleaseDeviceSlot(INO_PC_SLOT_RECORD(i));
+            }
+        }
+        IDirectInput8_Release(INO_PC_g_pDirectInput);
+        INO_PC_g_pDirectInput = NULL;
+    }
+}
+
+
+BOOL __stdcall FUN_004C3840(LPCDIEFFECTINFOA _p_stEffectInfo, LPVOID _p_vRef)
+{
+    *(BOOL *)_p_vRef = TRUE;
+    return DIENUM_STOP;
+}
+
+
+long __cdecl INO_PC_wAcquireDeviceAndGetCaps(INO_tdstDevice *pDevice)
+{
+    short                      wSlot;
+    short                      i;
+    INO_PC_tdstAxisDeviceCaps *pCaps;
+    long                       hr;
+    BOOL                       bForceFeedBack;
+
+    pCaps = (INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps;
+
+    for (wSlot = 0; wSlot < INO_C_wNbMaxDevice; wSlot++)
+        if (INO_PC_SLOT_RECORD(wSlot) == pDevice)
+            break;
+    if (wSlot != INO_C_wNbMaxDevice)
+    {
+        IDirectInputDevice8_Acquire(INO_PC_SLOT_DIDEV(wSlot));
+
+        if (INO_PC_g_lDInputVersion == 0x0300)
+        {
+            memset(&INO_PC_stDevCapsDX3, 0, sizeof(INO_PC_stDevCapsDX3));
+            INO_PC_stDevCapsDX3.dwSize = sizeof(DIDEVCAPS_DX3);
+            hr = IDirectInputDevice8_GetCapabilities(INO_PC_SLOT_DIDEV(wSlot), (LPDIDEVCAPS)&INO_PC_stDevCapsDX3);
+        }
+        else
+        {
+            memset(&INO_PC_stDevCapsDX5, 0, sizeof(INO_PC_stDevCapsDX5));
+            INO_PC_stDevCapsDX5.dwSize = sizeof(DIDEVCAPS);
+            hr = IDirectInputDevice8_GetCapabilities(INO_PC_SLOT_DIDEV(wSlot), &INO_PC_stDevCapsDX5);
+        }
+
+        if (hr == DI_OK)
+        {
+            if (INO_PC_g_lDInputVersion == 0x0300)
+            {
+                if (INO_PC_stDevCapsDX3.dwFlags & DIDC_ATTACHED)
+                    pDevice->m_p_stState->m_ucStatus |= INO_C_ucConnected;
+                pCaps->m_ucNbButtons = (unsigned char)INO_PC_stDevCapsDX3.dwButtons;
+                switch (pDevice->m_uwType)
+                {
+                case INO_C_uwJoystick:
+                    pCaps->ucNbPOVs = (unsigned char)INO_PC_stDevCapsDX3.dwPOVs;
+                case INO_C_uwMouse:
+                    pCaps->ucNbAxes = (unsigned char)INO_PC_stDevCapsDX3.dwAxes;
+                    break;
+                }
+                return INO_PC_stDevCapsDX3.dwDevType;
+            }
+            if (INO_PC_stDevCapsDX5.dwFlags & DIDC_ATTACHED)
+                pDevice->m_p_stState->m_ucStatus |= INO_C_ucConnected;
+            pCaps->m_ucNbButtons = (unsigned char)INO_PC_stDevCapsDX5.dwButtons;
+            pCaps->m_ucForceFeedBack = 0;
+            if (INO_PC_stDevCapsDX5.dwFlags & DIDC_FORCEFEEDBACK)
+            {
+                bForceFeedBack = FALSE;
+                if (IDirectInputDevice8_EnumEffects(INO_PC_SLOT_DIDEV(wSlot), FUN_004C3840, &bForceFeedBack, DIEFT_CONSTANTFORCE) >= 0)
+                {
+                    pCaps->m_ucForceFeedBack = (unsigned char)bForceFeedBack;
+                    for (i = 0; i < INO_PC_C_cNbMaxEffect; i++)
+                        FUN_004C3AD0(&INO_PC_g_aSlotTable[wSlot].m_stForceFeedBack[i]);
+                    for (i = 0; i < INO_PC_C_cNbMaxPrecreatedEffect; i++)
+                        FUN_004C3AD0(&INO_PC_g_aSlotTable[wSlot].m_stForceFeedBackPrecreated[i]);
+                }
+            }
+            if (pDevice->m_uwType == INO_C_uwJoystick)
+            {
+                pCaps->ucNbAxes = (unsigned char)INO_PC_stDevCapsDX5.dwAxes;
+                pCaps->ucNbPOVs = (unsigned char)INO_PC_stDevCapsDX5.dwPOVs;
+            }
+            return INO_PC_stDevCapsDX5.dwDevType;
+        }
+        pDevice->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucConnected;
+        pDevice->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
+        INO_fn_vUpdateLastError(E_uwINO_DeviceInitFailed);
+    }
+    return 0;
+}
+
+
+short __cdecl INO_PC_wRefreshDeviceCaps(INO_tdstDevice *pDevice)
+{
+    short wSlot;
+
+    for (wSlot = 0; wSlot < INO_C_wNbMaxDevice; wSlot++)
+        if (INO_PC_SLOT_RECORD(wSlot) == pDevice)
+            break;
+    if (wSlot == INO_C_wNbMaxDevice)
+        return 0;
+
+    memset(&INO_PC_stDevCapsDX3, 0, sizeof(INO_PC_stDevCapsDX3));
+    INO_PC_stDevCapsDX3.dwSize = sizeof(DIDEVCAPS_DX3);
+    if (IDirectInputDevice8_GetCapabilities(INO_PC_SLOT_DIDEV(wSlot), (LPDIDEVCAPS)&INO_PC_stDevCapsDX3) == DI_OK)
+    {
+        if (INO_PC_stDevCapsDX3.dwFlags & DIDC_ATTACHED)
+        {
+            pDevice->m_p_stState->m_ucStatus |= INO_C_ucConnected;
+            return 1;
+        }
+        pDevice->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucConnected;
+    }
+    return 0;
+}
+
+
+void __cdecl FUN_004C3AD0(INO_stForceFeedBack *_p_stFFB)
+{
+    _p_stFFB->m_ulInUseUntil = 0;
+    _p_stFFB->m_stEnvelope.dwSize = sizeof(DIENVELOPE);
+    _p_stFFB->m_stEffect.dwSize = sizeof(DIEFFECT);
+    _p_stFFB->m_stEffect.dwFlags = DIEFF_POLAR | DIEFF_OBJECTOFFSETS;
+    _p_stFFB->m_stEffect.dwSamplePeriod = 0;
+    _p_stFFB->m_stEffect.dwGain = DI_FFNOMINALMAX;
+    _p_stFFB->m_stEffect.dwTriggerButton = DIEB_NOTRIGGER;
+    _p_stFFB->m_stEffect.dwTriggerRepeatInterval = 0;
+    _p_stFFB->m_stEffect.cAxes = 2;
+    _p_stFFB->m_stEffect.rgdwAxes = INO_PC_g_a2_dwEffectAxes;
+    _p_stFFB->m_stEffect.rglDirection = INO_PC_g_a2_lEffectDirection;
+    _p_stFFB->m_stEffect.cbTypeSpecificParams = sizeof(DICONSTANTFORCE);
+    _p_stFFB->m_stEffect.lpvTypeSpecificParams = &_p_stFFB->m_stConstantForce;
+    _p_stFFB->m_stEffect.dwStartDelay = 0;
+}
+
+
+signed char __cdecl INO_fn_cPreCreateConstantFFBEffect(INO_tdhDevice hDev, float xFadeInStartValue, float xFadeInTime,
+    float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime)
+{
+    short                i;
+    short                wEffectNumber;
+    short                wDev;
+    INO_stForceFeedBack *p_stUsedForceFeedBack;
+
+    wEffectNumber = -1;
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return -1;
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == hDev)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return -1;
+    wDev = i;
+
+    for (i = 0; (i < INO_PC_C_cNbMaxPrecreatedEffect) && (wEffectNumber == -1); i++)
+        if (INO_PC_g_aSlotTable[wDev].m_stForceFeedBackPrecreated[i].m_ulInUseUntil == 0)
+            wEffectNumber = i;
+    if (wEffectNumber == -1)
+        return -1;
+
+    p_stUsedForceFeedBack = &INO_PC_g_aSlotTable[wDev].m_stForceFeedBackPrecreated[wEffectNumber];
+    p_stUsedForceFeedBack->m_ulInUseUntil = 0xFFFFFFFF;
+
+    xFadeInStartValue = INO_PC_M_xClampFFBValue(xFadeInStartValue);
+    xFadeInTime = max(0.0f, xFadeInTime);
+    xConstantValue = INO_PC_M_xClampFFBValue(xConstantValue);
+    xFadeOutStopValue = INO_PC_M_xClampFFBValue(xFadeOutStopValue);
+    xFadeOutTime = max(0.0f, xFadeOutTime);
+
+    if (p_stUsedForceFeedBack->m_lpDIEffect)
+    {
+        IDirectInputEffect_Unload(p_stUsedForceFeedBack->m_lpDIEffect);
+        p_stUsedForceFeedBack->m_lpDIEffect = NULL;
+    }
+    p_stUsedForceFeedBack->m_stConstantForce.lMagnitude = (long)(xConstantValue * (float)DI_FFNOMINALMAX);
+    if (xFadeInTime != 0.0f || xFadeOutTime != 0.0f)
+    {
+        p_stUsedForceFeedBack->m_stEnvelope.dwAttackLevel = (unsigned long)(xFadeInStartValue * (float)DI_FFNOMINALMAX);
+        p_stUsedForceFeedBack->m_stEnvelope.dwAttackTime = (unsigned long)(xFadeInTime * (float)DI_SECONDS);
+        if (xConstantTime < 0.0f)
+        {
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeLevel = 0;
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeTime = 0;
+        }
+        else
+        {
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeLevel = (unsigned long)(xFadeOutStopValue * (float)DI_FFNOMINALMAX);
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeTime = (unsigned long)(xFadeOutTime * (float)DI_SECONDS);
+        }
+    }
+    if (xConstantTime < 0.0f)
+        p_stUsedForceFeedBack->m_stEffect.dwDuration = INFINITE;
+    else
+        p_stUsedForceFeedBack->m_stEffect.dwDuration = (unsigned long)((xFadeInTime + xConstantTime + xFadeOutTime) * (float)DI_SECONDS);
+    if (xFadeInTime == 0.0f && xFadeOutTime == 0.0f)
+        p_stUsedForceFeedBack->m_stEffect.lpEnvelope = NULL;
+    else
+        p_stUsedForceFeedBack->m_stEffect.lpEnvelope = &p_stUsedForceFeedBack->m_stEnvelope;
+
+    if (IDirectInputDevice8_CreateEffect(INO_PC_SLOT_DIDEV(wDev), &GUID_ConstantForce, &p_stUsedForceFeedBack->m_stEffect, &p_stUsedForceFeedBack->m_lpDIEffect, NULL) < 0)
+    {
+        p_stUsedForceFeedBack->m_ulInUseUntil = 0;
+        return -1;
+    }
+    return (signed char)wEffectNumber;
+}
+
+
+void __cdecl INO_fn_vDeletePreCreatedConstantFFBEffect(INO_tdhDevice hDev, signed char cEffectNumber)
+{
+    short                i;
+    INO_stForceFeedBack *p_stFFB;
+
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return;
+    if (cEffectNumber == -1 || cEffectNumber >= INO_PC_C_cNbMaxPrecreatedEffect)
+        return;
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == hDev)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return;
+    p_stFFB = &INO_PC_g_aSlotTable[i].m_stForceFeedBackPrecreated[cEffectNumber];
+    if (p_stFFB->m_lpDIEffect)
+        IDirectInputEffect_Unload(p_stFFB->m_lpDIEffect);
+    p_stFFB->m_lpDIEffect = NULL;
+    FUN_004C3AD0(p_stFFB);
+}
+
+
+void __cdecl INO_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(INO_tdhDevice hDev)
+{
+    short                i;
+    short                wDev;
+    INO_stForceFeedBack *p_stFFB;
+
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return;
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == hDev)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return;
+    wDev = i;
+    for (i = 0; i < INO_PC_C_cNbMaxPrecreatedEffect; i++)
+    {
+        p_stFFB = &INO_PC_g_aSlotTable[wDev].m_stForceFeedBackPrecreated[i];
+        if (p_stFFB->m_lpDIEffect)
+            IDirectInputEffect_Unload(p_stFFB->m_lpDIEffect);
+        p_stFFB->m_lpDIEffect = NULL;
+        FUN_004C3AD0(p_stFFB);
+    }
+}
+
+
+void __cdecl INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void)
+{
+    short                i;
+    short                j;
+    INO_stForceFeedBack *p_stFFB;
+
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+    {
+        for (j = 0; j < INO_PC_C_cNbMaxPrecreatedEffect; j++)
+        {
+            p_stFFB = &INO_PC_g_aSlotTable[i].m_stForceFeedBackPrecreated[j];
+            if (p_stFFB->m_lpDIEffect)
+                IDirectInputEffect_Unload(p_stFFB->m_lpDIEffect);
+            p_stFFB->m_lpDIEffect = NULL;
+            FUN_004C3AD0(p_stFFB);
+        }
+    }
+}
+
+
+void __cdecl INO_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
+{
+    short                i;
+    INO_stForceFeedBack *p_stFFB;
+
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return;
+    if (cEffectNumber == -1 || cEffectNumber >= INO_PC_C_cNbMaxPrecreatedEffect)
+        return;
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == hDev)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return;
+    p_stFFB = &INO_PC_g_aSlotTable[i].m_stForceFeedBackPrecreated[cEffectNumber];
+    if (p_stFFB->m_lpDIEffect)
+        IDirectInputEffect_Start(p_stFFB->m_lpDIEffect, 1, DIES_SOLO);
+}
+
+
+void __cdecl INO_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
+{
+    short                i;
+    INO_stForceFeedBack *p_stFFB;
+
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return;
+    if (cEffectNumber == -1 || cEffectNumber >= INO_PC_C_cNbMaxPrecreatedEffect)
+        return;
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == hDev)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return;
+    p_stFFB = &INO_PC_g_aSlotTable[i].m_stForceFeedBackPrecreated[cEffectNumber];
+    if (p_stFFB->m_lpDIEffect)
+        IDirectInputEffect_Stop(p_stFFB->m_lpDIEffect);
+}
+
+
+void __cdecl INO_fn_vStopFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber)
+{
+    short                i;
+    INO_stForceFeedBack *p_stFFB;
+
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return;
+    if (cEffectNumber == -1 || cEffectNumber >= INO_PC_C_cNbMaxEffect)
+        return;
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == hDev)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return;
+    p_stFFB = &INO_PC_g_aSlotTable[i].m_stForceFeedBack[cEffectNumber];
+    p_stFFB->m_ulInUseUntil = 0;
+    if (p_stFFB->m_lpDIEffect)
+    {
+        if (IDirectInputEffect_Stop(p_stFFB->m_lpDIEffect) >= 0)
+        {
+            if (IDirectInputEffect_Unload(p_stFFB->m_lpDIEffect) >= 0)
+                p_stFFB->m_lpDIEffect = NULL;
+        }
+    }
+}
+
+
+void __cdecl INO_fn_vStopAllFFBEffectForDevice(unsigned long ulCurrentTime, INO_tdhDevice hDev)
+{
+    signed char i;
+
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return;
+    for (i = 0; i < INO_PC_C_cNbMaxEffect; i++)
+        INO_fn_vStopFFBEffect(ulCurrentTime, hDev, i);
+}
+
+
+void __cdecl INO_fn_vStopAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
+{
+    signed char i;
+
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) != NULL && INO_PC_SLOT_RECORD(i)->m_p_stCaps->m_ucForceFeedBack)
+            INO_fn_vStopAllFFBEffectForDevice(ulCurrentTime, INO_PC_SLOT_RECORD(i));
+}
+
+
+signed char __cdecl INO_fn_cStopFFBEffectWithFade(unsigned long ulCurrentTime, INO_tdhDevice hDev, signed char cEffectNumber,
+    float xFadeOutStopValue, float xFadeOutTime)
+{
+    short       i;
+    float       xConstantValue;
+    signed char cNewEffectNumber;
+
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return -1;
+    if (cEffectNumber == -1 || cEffectNumber >= INO_PC_C_cNbMaxEffect)
+        return -1;
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == hDev)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return -1;
+    xConstantValue = INO_PC_g_aSlotTable[i].m_stForceFeedBack[cEffectNumber].m_stConstantForce.lMagnitude / (float)DI_FFNOMINALMAX;
+    cNewEffectNumber = INO_fn_cCreateAndLaunchConstantFFBEffect(ulCurrentTime, hDev, xConstantValue, 0.0f,
+                                                                xConstantValue, 0.0f, xFadeOutStopValue, xFadeOutTime);
+    INO_fn_vStopFFBEffect(ulCurrentTime, hDev, cEffectNumber);
+    return cNewEffectNumber;
+}
+
+
+void __cdecl INO_fn_vPauseAllFFBEffectForAllDevice(unsigned long ulCurrentTime)
+{
+    signed char i;
+    HRESULT     hr;
+
+    hr = DI_OK;
+    for (i = 0; (i < INO_C_wNbMaxDevice) && (hr == DI_OK); i++)
+        if (INO_PC_SLOT_RECORD(i) != NULL && INO_PC_SLOT_RECORD(i)->m_p_stCaps->m_ucForceFeedBack)
+            hr = IDirectInputDevice8_SendForceFeedbackCommand(INO_PC_SLOT_DIDEV(i), DISFFC_PAUSE);
+    if (hr != DI_OK)
+        INO_fn_vStopAllFFBEffectForAllDevice(ulCurrentTime);
+}
+
+
+void __cdecl INO_fn_vResumeAllFFBEffectForAllDevice(void)
+{
+    signed char i;
+    HRESULT     hr;
+
+    hr = DI_OK;
+    for (i = 0; (i < INO_C_wNbMaxDevice) && (hr == DI_OK); i++)
+        if (INO_PC_SLOT_RECORD(i) != NULL && INO_PC_SLOT_RECORD(i)->m_p_stCaps->m_ucForceFeedBack)
+            hr = IDirectInputDevice8_SendForceFeedbackCommand(INO_PC_SLOT_DIDEV(i), DISFFC_CONTINUE);
+}
+
+
+void __cdecl INO_fn_vForceFeedBackRunTime(unsigned long ulCurrentTime, INO_tdhDevice hDev)
+{
+    short                i;
+    short                wDev;
+    INO_stForceFeedBack *p_stFFB;
+
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return;
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == hDev)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return;
+    wDev = i;
+    for (i = 0; i < INO_PC_C_cNbMaxEffect; i++)
+    {
+        p_stFFB = &INO_PC_g_aSlotTable[wDev].m_stForceFeedBack[i];
+        if (p_stFFB->m_ulInUseUntil < ulCurrentTime && p_stFFB->m_lpDIEffect)
+        {
+            IDirectInputEffect_Unload(p_stFFB->m_lpDIEffect);
+            p_stFFB->m_lpDIEffect = NULL;
+        }
+    }
+}
+
+
+short __cdecl INO_fn_wGetNbDevices(unsigned short uwType)
+{
+    int            iCount;
+    int            i;
+    INO_PC_tdstDeviceSlot *p_stSlot;
+    unsigned long  ulType;
+
+    iCount = 0;
+    if (INO_PC_g_pDirectInput == NULL)
+        return 0;
+    for (i = 0, p_stSlot = INO_PC_g_aSlotTable; i < INO_C_wNbMaxDevice; i++, p_stSlot++)
+    {
+        if (uwType == INO_C_uwJoystick)
+        {
+            ulType = GET_DIDEVICE_TYPE(p_stSlot->stInstance.dwDevType);
+            if (ulType == DI8DEVTYPE_GAMEPAD || ulType == DI8DEVTYPE_JOYSTICK || ulType == DI8DEVTYPE_FLIGHT || ulType == DI8DEVTYPE_DRIVING)
+                iCount++;
+        }
+        else if (GET_DIDEVICE_TYPE(p_stSlot->stInstance.dwDevType) == uwType)
+            iCount++;
+    }
+    return (short)iCount;
+}
+
+
+signed char __cdecl INO_fn_cCreateAndLaunchConstantFFBEffect(unsigned long ulCurrentTime, INO_tdhDevice hDev,
+    float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime,
+    float xFadeOutStopValue, float xFadeOutTime)
+{
+    short                i;
+    short                wEffectNumber;
+    short                wDev;
+    INO_stForceFeedBack *p_stUsedForceFeedBack;
+    HRESULT              hr;
+
+    wEffectNumber = -1;
+    if (hDev == NULL || !hDev->m_p_stCaps->m_ucForceFeedBack)
+        return -1;
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == hDev)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return -1;
+    wDev = i;
+
+    for (i = 0; (i < INO_PC_C_cNbMaxEffect) && (wEffectNumber == -1); i++)
+        if (INO_PC_g_aSlotTable[wDev].m_stForceFeedBack[i].m_ulInUseUntil < ulCurrentTime)
+            wEffectNumber = i;
+    if (wEffectNumber == -1)
+        return -1;
+
+    p_stUsedForceFeedBack = &INO_PC_g_aSlotTable[wDev].m_stForceFeedBack[wEffectNumber];
+
+    xFadeInStartValue = INO_PC_M_xClampFFBValue(xFadeInStartValue);
+    xFadeInTime = max(0.0f, xFadeInTime);
+    xConstantValue = INO_PC_M_xClampFFBValue(xConstantValue);
+    xFadeOutStopValue = INO_PC_M_xClampFFBValue(xFadeOutStopValue);
+    xFadeOutTime = max(0.0f, xFadeOutTime);
+
+    if (xConstantTime < 0.0f)
+        p_stUsedForceFeedBack->m_ulInUseUntil = 0xFFFFFFFF;
+    else
+        p_stUsedForceFeedBack->m_ulInUseUntil = (unsigned long)(ulCurrentTime + (xFadeInTime + xConstantTime + xFadeOutTime) * 1000.0f);
+
+    if (p_stUsedForceFeedBack->m_lpDIEffect)
+    {
+        IDirectInputEffect_Unload(p_stUsedForceFeedBack->m_lpDIEffect);
+        p_stUsedForceFeedBack->m_lpDIEffect = NULL;
+    }
+    p_stUsedForceFeedBack->m_stConstantForce.lMagnitude = (long)(xConstantValue * (float)DI_FFNOMINALMAX);
+    if (xFadeInTime != 0.0f || xFadeOutTime != 0.0f)
+    {
+        p_stUsedForceFeedBack->m_stEnvelope.dwAttackLevel = (unsigned long)(xFadeInStartValue * (float)DI_FFNOMINALMAX);
+        p_stUsedForceFeedBack->m_stEnvelope.dwAttackTime = (unsigned long)(xFadeInTime * (float)DI_SECONDS);
+        if (xConstantTime < 0.0f)
+        {
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeLevel = 0;
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeTime = 0;
+        }
+        else
+        {
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeLevel = (unsigned long)(xFadeOutStopValue * (float)DI_FFNOMINALMAX);
+            p_stUsedForceFeedBack->m_stEnvelope.dwFadeTime = (unsigned long)(xFadeOutTime * (float)DI_SECONDS);
+        }
+    }
+    if (xConstantTime < 0.0f)
+        p_stUsedForceFeedBack->m_stEffect.dwDuration = INFINITE;
+    else
+        p_stUsedForceFeedBack->m_stEffect.dwDuration = (unsigned long)((xFadeInTime + xConstantTime + xFadeOutTime) * (float)DI_SECONDS);
+    if (xFadeInTime == 0.0f && xFadeOutTime == 0.0f)
+        p_stUsedForceFeedBack->m_stEffect.lpEnvelope = NULL;
+    else
+        p_stUsedForceFeedBack->m_stEffect.lpEnvelope = &p_stUsedForceFeedBack->m_stEnvelope;
+
+    hr = IDirectInputDevice8_CreateEffect(INO_PC_SLOT_DIDEV(wDev), &GUID_ConstantForce, &p_stUsedForceFeedBack->m_stEffect, &p_stUsedForceFeedBack->m_lpDIEffect, NULL);
+    if (hr >= 0)
+        hr = IDirectInputEffect_Start(p_stUsedForceFeedBack->m_lpDIEffect, 1, DIES_SOLO);
+    if (hr < 0)
+    {
+        p_stUsedForceFeedBack->m_ulInUseUntil = 0;
+        return -1;
+    }
+    return (signed char)wEffectNumber;
+}
+
+
+short __cdecl INO_PC_wAssignDeviceSlot(INO_tdstDevice *pDevice)
+{
+    short         sSlot;
+    short         sSetup;
+    unsigned long ulType;
+
+    for (sSlot = 0; sSlot < INO_C_wNbMaxDevice; sSlot++)
+    {
+        if (INO_PC_SLOT_RECORD(sSlot) == (INO_tdstDevice *)0)
+        {
+            ulType = INO_PC_SLOT_SUBTYPE(sSlot);
+            if ((pDevice->m_uwType == INO_C_uwJoystick && (ulType == DI8DEVTYPE_JOYSTICK || ulType == DI8DEVTYPE_GAMEPAD || ulType == DI8DEVTYPE_FLIGHT || ulType == DI8DEVTYPE_DRIVING)) ||
+                (pDevice->m_uwType != INO_C_uwJoystick && ulType == pDevice->m_uwType))
+            {
+                INO_PC_SLOT_RECORD(sSlot) = pDevice;
+                sSetup = 0;
+                switch (pDevice->m_uwType)
+                {
+                case INO_C_uwMouse:
+                    pDevice->m_pfnRead = INO_PC_ReadMouse;
+                    sSetup = INO_PC_wSetupMouseDI(pDevice);
+                    break;
+                case INO_C_uwKeyboard:
+                    pDevice->m_pfnRead = INO_PC_ReadKeyboard;
+                    sSetup = INO_PC_wSetupKeyboardDI(pDevice);
+                    break;
+                case INO_C_uwJoystick:
+                    pDevice->m_pfnRead = INO_PC_ReadJoystick;
+                    sSetup = INO_PC_wSetupJoystickDI(pDevice);
+                    break;
+                }
+                if (sSetup == 0)
+                {
+                    INO_fn_vUpdateLastError(E_uwINO_DeviceInitFailed);
+                    return -1;
+                }
+                switch (IDirectInputDevice8_Acquire(INO_PC_SLOT_DIDEV(sSlot)))
+                {
+                case DIERR_INPUTLOST:
+                    pDevice->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
+                    return sSlot;
+                case DIERR_INVALIDPARAM:
+                    pDevice->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
+                    INO_fn_vUpdateLastError(E_uwINO_DirectInputError);
+                    return -1;
+                case DI_OK:
+                case DI_NOEFFECT:
+                    pDevice->m_p_stState->m_ucStatus |= INO_C_ucAcquired;
+                    break;
+                }
+                return sSlot;
+            }
+        }
+    }
+    return -1;
+}
+
 
 INO_tdhDevice __cdecl INO_PC_hCreateMouseDevice(unsigned short uwHistoricSize)
 {
     if (IPT_PC_g_bMouseEnabled != 0)
         return INO_fn_hCreateDevice(0x12, (short)uwHistoricSize);
     return (INO_tdhDevice)0;
+}
+
+
+short __cdecl INO_PC_wSetupMouseDI(INO_tdstDevice *pDevice)
+{
+    short                      wSlot;
+    long                       lType;
+    short                      i;
+    unsigned long              aulObj[INO_C_wNbMaxAxis] = { DIMOFS_X, DIMOFS_Y, DIMOFS_Z };
+    INO_PC_tdstAxisDeviceCaps *pCaps;
+    DIPROPRANGE                stRange;
+
+    pCaps = (INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps;
+
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == pDevice)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return 0;
+    wSlot = i;
+
+    lType = INO_PC_wAcquireDeviceAndGetCaps(pDevice);
+    if (lType == 0)
+        return 0;
+    switch (GET_DIDEVICE_SUBTYPE(lType))
+    {
+    case 2:
+        pDevice->m_uwSubType = 0x0400;
+        break;
+    case 4:
+        pDevice->m_uwSubType = 0x0700;
+        break;
+    case 5:
+        pDevice->m_uwSubType = 0x0500;
+        break;
+    case 3:
+        pDevice->m_uwSubType = 0x0600;
+        break;
+    default:
+        pDevice->m_uwSubType = 0;
+        break;
+    }
+
+    for (i = 0; i < 3; i++)
+    {
+        stRange.diph.dwSize       = sizeof(DIPROPRANGE);
+        stRange.diph.dwHeaderSize = sizeof(DIPROPHEADER);
+        stRange.diph.dwObj        = aulObj[i];
+        stRange.diph.dwHow        = DIPH_BYOFFSET;
+        switch (IDirectInputDevice8_GetProperty(INO_PC_SLOT_DIDEV(wSlot), DIPROP_RANGE, &stRange.diph))
+        {
+        case DIERR_OBJECTNOTFOUND:
+            break;
+        case DI_OK:
+            pCaps->a_stAxis[i].m_lCenter = (stRange.lMin + stRange.lMax) >> 1;
+            pCaps->a_stAxis[i].m_lRange  = stRange.lMax - pCaps->a_stAxis[i].m_lCenter;
+            pCaps->m_ulCapsFlags |= 1 << i;
+            break;
+        default:
+            INO_fn_vUpdateLastError(E_uwINO_DirectInputError);
+            return 0;
+        }
+    }
+    pDevice->m_p_stState->m_ucStatus &= (unsigned char)~INO_C_ucGLDLink;
+    return 1;
+}
+
+
+short __cdecl INO_PC_wInitMouseState(INO_tdstDevice *pDevice, short hDev)
+{
+    INO_PC_tdstMouseState   *pstMouse;
+    GLD_tdstDeviceAttributes stDevAttrib;
+
+    pstMouse = (INO_PC_tdstMouseState *)pDevice->m_p_stState;
+    if (!GLD_bIsDeviceHandleValid(hDev))
+    {
+        INO_fn_vUpdateLastError(E_uwINO_Mouse_InvalidGLDDeviceHandle);
+        return 0;
+    }
+    if (GLD_bGetDeviceAttributes(hDev, &stDevAttrib))
+    {
+        pDevice->m_p_stState->m_ucStatus |= INO_C_ucGLDLink;
+        pstMouse->hGLDDevice = hDev;
+        pstMouse->fScale = 1.0f;
+        pstMouse->fAxis = 1.0f;
+        pstMouse->fPosX = 0.0f;
+        pstMouse->fPosY = 0.0f;
+        SetCursorPos(0, 0);
+        return 1;
+    }
+#line 119 "X:\\CPA\\tempgrp\\Ino\\P5\\MouseDI.c"
+    if (Erm_M_uwCheckError(GLD, C_ucErmDefaultChannel)) Erm_M_ClearLastError(C_ucErmDefaultChannel);
+    INO_fn_vUpdateLastError(E_uwINO_Mouse_FailedGettingDeviceAttributes);
+    return 0;
 }
 
 /* 0x004C4C40 */
@@ -181,8 +1440,23 @@ short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice)
     return sRead;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 #define INO_PC_M_xRangedRandom(lMin, lMax)                                                  \
-    ((lMin) + ((float)rand() / (float)RAND_MAX) * ((float)((lMax) - (lMin))))
+    ((lMin) + ((float)rand() / (float)RAND_MAX) * ((lMax) - (lMin)))
+
+
 
 #define INO_PC_M_vDemoInput(lInput, lMin, lMax)                                             \
     ucDraw = (unsigned char)INO_PC_M_xRangedRandom(0, 130);                                 \
@@ -190,6 +1464,8 @@ short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice)
         (lInput) = (long)INO_PC_M_xRangedRandom(lMin, lMax);                                \
     else if (ucDraw > 122)                                                                  \
         (lInput) = 0;
+
+
 
 short __cdecl INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice)
 {
@@ -204,6 +1480,105 @@ short __cdecl INO_PC_wReadMouseDemo(INO_tdstDevice *pDevice)
     INO_PC_M_vDemoInput(pstMouse->lRawZ, -63, 63)
     INO_PC_M_vDemoInput(pstMouse->ulButtons, 0, 255)
 
+    return 1;
+}
+
+
+void __cdecl INO_PC_fn_vAccumulateMouseAxes(INO_tdstDevice *pDevice)
+{
+    INO_PC_tdstMouseState   *pstMouse;
+    GLD_tdstDeviceAttributes stDevAttrib;
+    RECT                     stClip;
+    POINT                    stCursor;
+
+    pstMouse = (INO_PC_tdstMouseState *)pDevice->m_p_stState;
+    if ((pstMouse->m_ucStatus & INO_C_ucGLDLink) != 0)
+    {
+        if (GLD_bGetDeviceAttributes(pstMouse->hGLDDevice, &stDevAttrib) && GetClipCursor(&stClip) && GetCursorPos(&stCursor))
+        {
+            pstMouse->fPosX = (float)(stCursor.x - stClip.left) / (float)(stDevAttrib.dwWidth - 1);
+            if (pstMouse->fPosX < 0.0f)
+                pstMouse->fPosX = 0.0f;
+            if (pstMouse->fPosX > 1.0f)
+                pstMouse->fPosX = 1.0f;
+            pstMouse->fPosY = (float)(stCursor.y - stClip.top) / (float)(stDevAttrib.dwHeight - 1);
+            if (pstMouse->fPosY < 0.0f)
+                pstMouse->fPosY = 0.0f;
+            if (pstMouse->fPosY > 1.0f)
+                pstMouse->fPosY = 1.0f;
+        }
+        else
+        {
+#line 539 "X:\\CPA\\tempgrp\\Ino\\P5\\MouseDI.c"
+            if (Erm_M_uwCheckError(GLD, C_ucErmDefaultChannel)) Erm_M_ClearLastError(C_ucErmDefaultChannel);
+            INO_fn_vUpdateLastError(E_uwINO_Mouse_FailedGettingDeviceAttributes);
+        }
+    }
+}
+
+
+short __cdecl INO_PC_wReadMouseDI(INO_tdstDevice *hDevice)
+{
+    INO_PC_tdstMouseState *pstMouse;
+    short                  sSlot;
+    DIMOUSESTATE           stState;
+    short                  i;
+
+    pstMouse = (INO_PC_tdstMouseState *)hDevice->m_p_stState;
+    if ((hDevice->m_p_stState->m_ucStatus & INO_C_ucConnected) == 0)
+        return 0;
+
+    for (sSlot = 0; sSlot < INO_C_wNbMaxDevice; sSlot++)
+        if (INO_PC_SLOT_RECORD(sSlot) == hDevice)
+            break;
+    if (sSlot == INO_C_wNbMaxDevice)
+    {
+        INO_fn_vUpdateLastError(E_uwINO_WarningInvalidDevice);
+        return 0;
+    }
+
+    if (((pstMouse->m_ucStatus & INO_C_ucAcquired) == 0) || ((pstMouse->m_ucStatus & INO_C_ucAccessError) != 0))
+    {
+        switch (IDirectInputDevice8_Acquire(INO_PC_SLOT_DIDEV(sSlot)))
+        {
+        case DI_OK:
+        case DI_NOEFFECT:
+            pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAccessError) | INO_C_ucAcquired);
+            break;
+        case DIERR_NOTACQUIRED:
+        case DIERR_OTHERAPPHASPRIO:
+        case DIERR_INPUTLOST:
+            return 0;
+        default:
+            pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
+            INO_fn_vUpdateLastError(E_uwINO_DirectInputError);
+            return 0;
+        }
+    }
+
+    switch (IDirectInputDevice8_GetDeviceState(INO_PC_SLOT_DIDEV(sSlot), sizeof(DIMOUSESTATE), &stState))
+    {
+    case DI_OK:
+    case E_PENDING:
+        break;
+    case DIERR_NOTACQUIRED:
+    case DIERR_INPUTLOST:
+        pstMouse->m_ucStatus &= (unsigned char)~INO_C_ucAcquired;
+        return 0;
+    default:
+        pstMouse->m_ucStatus = (unsigned char)((pstMouse->m_ucStatus & (unsigned char)~INO_C_ucAcquired) | INO_C_ucAccessError);
+        INO_fn_vUpdateLastError(E_uwINO_DirectInputError);
+        return 0;
+    }
+
+    pstMouse->lRawX = INO_PC_M_lClampMouseAxis(hDevice, stState.lX);
+    pstMouse->lRawY = INO_PC_M_lClampMouseAxis(hDevice, stState.lY);
+    pstMouse->lRawZ = INO_PC_M_lClampMouseAxis(hDevice, stState.lZ);
+
+    pstMouse->ulButtons = 0;
+    for (i = 0; i < hDevice->m_p_stCaps->m_ucNbButtons; i++)
+        if (stState.rgbButtons[i] & INO_C_ucButtonDown)
+            pstMouse->ulButtons |= 1 << i;
     return 1;
 }
 
@@ -233,6 +1608,17 @@ void __cdecl INO_PC_fn_vPushSampleRecord(INO_tdstDevice *pDevice)
     p_stDest[pDevice->m_wHistoricHead].ulButtons = pstMouse->ulButtons;
 }
 
+
+
+
+
+
+
+
+
+
+
+
 float __cdecl INO_PC_xGetMouseAxis(INO_tdstDevice *pDevice)
 {
     return ((INO_PC_tdstMouseState *)pDevice->m_p_stState)->fAxis;
@@ -252,12 +1638,14 @@ unsigned long __cdecl INO_PC_ulGetHistoricRecordFirstDword(INO_tdstDevice *pDevi
         [((pDevice->m_wHistoricHead - wHistoryNum) + pDevice->m_wHistoricSize) % pDevice->m_wHistoricSize].ulButtons;
 }
 
+
 /* 0x004C5300 */
 short __cdecl INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDevice)
 {
     unsigned int    uVirtKey;
     WORD            wChar;
     int             iResult;
+
 
     if ((((sScan <= DIK_NUMPAD7 - 1) || (sScan >= DIK_DECIMAL + 1)) && (sScan != DIK_DIVIDE)) ||
         !(GetKeyState(VK_NUMLOCK) & 1)) {
@@ -293,6 +1681,8 @@ short __cdecl INO_PC_wTranslateScanCodeToAscii(short sScan, INO_tdstDevice *pDev
     return 0;
 }
 
+
+
 /* 0x004C5460 */
 short __cdecl INO_fn_wAddActiveKey(short wKey)
 {
@@ -312,8 +1702,88 @@ short __cdecl INO_fn_wAddActiveKey(short wKey)
     return 0;
 }
 
+
 short __cdecl INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice);
 short __cdecl INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice);
+
+
+
+short __cdecl INO_PC_wSetupKeyboardDI(INO_tdstDevice *pDevice)
+{
+    short           wSlot;
+    unsigned int    uiIndex;
+    short           wKey;
+    long            lType;
+    short           wProbe;
+
+    for (wSlot = 0; wSlot < INO_C_wNbMaxDevice; wSlot++) {
+        if (INO_PC_SLOT_RECORD(wSlot) == pDevice) {
+            break;
+        }
+    }
+    if (wSlot == INO_C_wNbMaxDevice) {
+        return 0;
+    }
+    lType = INO_PC_wAcquireDeviceAndGetCaps(pDevice);
+    if (lType == 0) {
+        return 0;
+    }
+
+    for (uiIndex = 0; uiIndex < INO_PC_C_wMaxActiveKey; uiIndex++) {
+        INO_g_a_wActiveKey[uiIndex] = 0;
+    }
+    INO_PC_g_uwActiveKeyCount = 0;
+    GetKeyboardLayoutNameA((LPSTR)INO_PC_aucKeyboardLayoutName);
+    INO_PC_g_hKeyboardLayout = LoadKeyboardLayoutA((LPCSTR)INO_PC_aucKeyboardLayoutName, 1);
+
+    for (wKey = 1; wKey < DIK_F12; wKey++) {
+        INO_fn_wAddActiveKey(wKey);
+    }
+    INO_fn_wAddActiveKey(0x69);
+    INO_fn_wAddActiveKey(DIK_NUMPADENTER);
+    INO_fn_wAddActiveKey(DIK_RCONTROL);
+    INO_fn_wAddActiveKey(DIK_DIVIDE);
+    INO_fn_wAddActiveKey(DIK_SYSRQ);
+    INO_fn_wAddActiveKey(DIK_RMENU);
+    INO_fn_wAddActiveKey(DIK_HOME);
+    INO_fn_wAddActiveKey(0xC5);
+    INO_fn_wAddActiveKey(DIK_UP);
+    INO_fn_wAddActiveKey(DIK_PRIOR);
+    INO_fn_wAddActiveKey(DIK_LEFT);
+    INO_fn_wAddActiveKey(DIK_RIGHT);
+    INO_fn_wAddActiveKey(DIK_END);
+    INO_fn_wAddActiveKey(DIK_DOWN);
+    INO_fn_wAddActiveKey(DIK_NEXT);
+    INO_fn_wAddActiveKey(DIK_INSERT);
+    INO_fn_wAddActiveKey(DIK_DELETE);
+    INO_fn_wAddActiveKey(DIK_LWIN);
+    INO_fn_wAddActiveKey(DIK_RWIN);
+    INO_fn_wAddActiveKey(DIK_APPS);
+
+    INO_PC_aucScanToVK[DIK_NUMPAD0]  = VK_NUMPAD0;
+    INO_PC_aucScanToVK[DIK_NUMPAD1]  = VK_NUMPAD1;
+    INO_PC_aucScanToVK[DIK_NUMPAD2]  = VK_NUMPAD2;
+    INO_PC_aucScanToVK[DIK_NUMPAD3]  = VK_NUMPAD3;
+    INO_PC_aucScanToVK[DIK_NUMPAD4]  = VK_NUMPAD4;
+    INO_PC_aucScanToVK[DIK_NUMPAD5]  = VK_NUMPAD5;
+    INO_PC_aucScanToVK[DIK_NUMPAD6]  = VK_NUMPAD6;
+    INO_PC_aucScanToVK[DIK_NUMPAD7]  = VK_NUMPAD7;
+    INO_PC_aucScanToVK[DIK_NUMPAD8]  = VK_NUMPAD8;
+    INO_PC_aucScanToVK[DIK_NUMPAD9]  = VK_NUMPAD9;
+    INO_PC_aucScanToVK[DIK_DIVIDE]   = VK_DIVIDE;
+    INO_PC_aucScanToVK[DIK_MULTIPLY] = VK_MULTIPLY;
+    INO_PC_aucScanToVK[DIK_SUBTRACT] = VK_SUBTRACT;
+    INO_PC_aucScanToVK[DIK_ADD]      = VK_ADD;
+    INO_PC_aucScanToVK[DIK_DECIMAL]  = VK_DECIMAL;
+
+    wProbe = INO_PC_wTranslateScanCodeToAscii(DIK_Q, pDevice) & 0xFF;
+    if (wProbe == 'a' || wProbe == 'A') {
+        INO_PC_M_pKeyboardCaps(pDevice)->wIsAzerty = 1;
+    } else {
+        INO_PC_M_pKeyboardCaps(pDevice)->wIsAzerty = 0;
+    }
+    return 1;
+}
 
 /* 0x004C56C0 */
 short __cdecl INO_PC_ReadKeyboard(INO_tdstDevice *pDevice)
@@ -331,6 +1801,7 @@ short __cdecl INO_PC_ReadKeyboard(INO_tdstDevice *pDevice)
     return sRead;
 }
 
+
 /* 0x004C5700 */
 short __cdecl INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
 {
@@ -342,6 +1813,74 @@ short __cdecl INO_PC_wFlipBufferIndex(INO_tdstDevice *pDevice)
     pDevice->m_ulLastTimeCount++;
     pstKbd->wCurrentTab = 1 - pstKbd->wCurrentTab;
     return 1;
+}
+
+
+
+short __cdecl INO_fn_wReadKeyboard(INO_tdstDevice *hDevice)
+{
+    INO_tdstKeyboardState *pState;
+    short                  sSlot;
+    short                  sTab;
+    unsigned char         *pBuf;
+    HRESULT                hr;
+
+    pState = INO_PC_M_pKeyboardState(hDevice);
+    if ((pState->m_ucStatus & INO_C_ucConnected) == 0) {
+        return 0;
+    }
+
+    for (sSlot = 0; sSlot < INO_C_wNbMaxDevice; sSlot++) {
+        if (INO_PC_SLOT_RECORD(sSlot) == hDevice) {
+            break;
+        }
+    }
+    if (sSlot == INO_C_wNbMaxDevice) {
+        INO_fn_vUpdateLastError(E_uwINO_WarningInvalidDevice);
+        return 0;
+    }
+
+    hDevice->m_ulLastTimeCount++;
+    sTab = 1 - pState->wCurrentTab;
+    pState->wCurrentTab = sTab;
+    pBuf = pState->a_ucTabKey[sTab];
+
+    if (((pState->m_ucStatus & INO_C_ucAcquired) == 0) ||
+        ((pState->m_ucStatus & INO_C_ucAccessError) != 0)) {
+        hr = IDirectInputDevice8_Acquire(INO_PC_SLOT_DIDEV(sSlot));
+        switch (hr) {
+        case DI_OK:
+        case DI_NOEFFECT:
+            hDevice->m_p_stState->m_ucStatus |= INO_C_ucAcquired;
+            hDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAccessError;
+            break;
+        case DIERR_NOTACQUIRED:
+        case DIERR_OTHERAPPHASPRIO:
+        case DIERR_INPUTLOST:
+            return 0;
+        default:
+            hDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAcquired;
+            hDevice->m_p_stState->m_ucStatus |= INO_C_ucAccessError;
+            INO_fn_vUpdateLastError(E_uwINO_DirectInputError);
+            return 0;
+        }
+    }
+
+    hr = IDirectInputDevice8_GetDeviceState(INO_PC_SLOT_DIDEV(sSlot), sizeof(pState->a_ucTabKey[0]), pBuf);
+    switch (hr) {
+    case DI_OK:
+    case E_PENDING:
+        return 1;
+    case DIERR_NOTACQUIRED:
+    case DIERR_INPUTLOST:
+        hDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAcquired;
+        return 0;
+    default:
+        INO_fn_vUpdateLastError(E_uwINO_DirectInputError);
+        hDevice->m_p_stState->m_ucStatus |= INO_C_ucAccessError;
+        hDevice->m_p_stState->m_ucStatus &= ~INO_C_ucAcquired;
+        return 0;
+    }
 }
 
 /* 0x004C58A0 */
@@ -423,8 +1962,25 @@ short __cdecl INO_PC_fn_wReadKeyboardFrame(INO_tdstDevice *pDevice)
     return 1;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void __cdecl INO_PC_fn_vUpdateAxisFlags(INO_tdstDevice *pDevice);
 void __cdecl INO_PC_fn_vPushTripleRecord(INO_tdstDevice *pDevice);
+
 
 /* 0x004C5C70 */
 short __cdecl INO_PC_ReadJoystick(INO_tdstDevice *pDevice)
@@ -441,6 +1997,119 @@ short __cdecl INO_PC_ReadJoystick(INO_tdstDevice *pDevice)
         INO_PC_fn_vPushTripleRecord(pDevice);
     }
     return sRead;
+}
+
+
+
+
+short __cdecl INO_PC_wReadJoystickDI(INO_tdstDevice *pDevice)
+{
+    INO_PC_tdstJoyState *pstJoy;
+    INO_tdstAxisCaps    *pstAxis;
+    short                sSlot;
+    short                sButton;
+    HRESULT              hr;
+    DIJOYSTATE           stState;
+
+    pstJoy = (INO_PC_tdstJoyState *)pDevice->m_p_stState;
+    pstAxis = ((INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps)->a_stAxis;
+    if (!INO_M_bIsConnected(pDevice)) {
+        return 0;
+    }
+
+    for (sSlot = 0; sSlot < INO_C_wNbMaxDevice; sSlot++) {
+        if (INO_PC_SLOT_RECORD(sSlot) == pDevice) {
+            break;
+        }
+    }
+    if (sSlot == INO_C_wNbMaxDevice) {
+        INO_fn_vUpdateLastError(E_uwINO_WarningInvalidDevice);
+        return 0;
+    }
+
+    if (((pstJoy->m_ucStatus & INO_C_ucAcquired) == 0) || ((pstJoy->m_ucStatus & INO_C_ucAccessError) != 0)) {
+        hr = IDirectInputDevice8_Acquire(INO_PC_SLOT_DIDEV(sSlot));
+        switch (hr) {
+        case DI_OK:
+        case DI_NOEFFECT:
+            pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & ~INO_C_ucAccessError) | INO_C_ucAcquired);
+            break;
+        case DIERR_NOTACQUIRED:
+        case DIERR_OTHERAPPHASPRIO:
+        case DIERR_INPUTLOST:
+            return 0;
+        default:
+            pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & ~INO_C_ucAcquired) | INO_C_ucAccessError);
+            return 0;
+        }
+    }
+
+    hr = IDirectInputDevice8_Poll(INO_PC_SLOT_DIDEV(sSlot));
+    switch (hr) {
+    case DI_OK:
+    case DI_NOEFFECT:
+        break;
+    case DIERR_NOTACQUIRED:
+    case DIERR_INPUTLOST:
+        pstJoy->m_ucStatus &= ~INO_C_ucAcquired;
+        return 0;
+    default:
+        pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & ~INO_C_ucAcquired) | INO_C_ucAccessError);
+        return 0;
+    }
+
+    hr = IDirectInputDevice8_GetDeviceState(INO_PC_SLOT_DIDEV(sSlot), sizeof(DIJOYSTATE), &stState);
+    switch (hr) {
+    case DI_OK:
+    case E_PENDING:
+        break;
+    case DIERR_NOTACQUIRED:
+    case DIERR_INPUTLOST:
+        pstJoy->m_ucStatus &= ~INO_C_ucAcquired;
+        return 0;
+    default:
+        pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & ~INO_C_ucAcquired) | INO_C_ucAccessError);
+        return 0;
+    }
+
+    pstJoy->a_lAxis[0] = stState.lX - pstAxis[0].m_lCenter;
+    pstJoy->a_lAxis[1] = stState.lY - pstAxis[1].m_lCenter;
+    pstJoy->a_lAxis[2] = stState.lZ - pstAxis[2].m_lCenter;
+    pstJoy->a_lAxis[3] = stState.lRx - pstAxis[3].m_lCenter;
+    pstJoy->a_lAxis[4] = stState.lRy - pstAxis[4].m_lCenter;
+    pstJoy->a_lAxis[5] = stState.lRz - pstAxis[5].m_lCenter;
+    pstJoy->a_lAxis[6] = stState.rglSlider[0] - pstAxis[6].m_lCenter;
+    pstJoy->a_lAxis[7] = stState.rglSlider[1] - pstAxis[7].m_lCenter;
+
+    pstJoy->ulButtons = 0;
+    for (sButton = 0; sButton < INO_M_ucNbButtons(pDevice); sButton++) {
+        if (stState.rgbButtons[sButton] & INO_C_ucButtonDown) {
+            pstJoy->ulButtons |= 1 << sButton;
+        }
+    }
+    return 1;
+}
+
+
+short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice)
+{
+    INO_PC_tdstJoyState *pstJoy;
+    INO_tdstAxisCaps *pstAxis;
+    unsigned char  ucDraw;
+
+    pstJoy = (INO_PC_tdstJoyState *)pDevice->m_p_stState;
+    pstAxis = ((INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps)->a_stAxis;
+    pstJoy->m_ucStatus = (unsigned char)((pstJoy->m_ucStatus & (unsigned char)~INO_C_ucAccessError) | INO_C_ucAcquired);
+
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[0], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[1], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[2], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[3], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[4], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->a_lAxis[5], -pstAxis->m_lRange, pstAxis->m_lRange)
+    INO_PC_M_vDemoInput(pstJoy->ulButtons, 0, 255)
+
+    return 1;
 }
 
 /* 0x004C6150 */

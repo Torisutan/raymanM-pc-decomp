@@ -80,6 +80,8 @@ enum IPT_E_PadEvent_
  IPT_E_JoyRValue,
  IPT_E_JoyUValue,
  IPT_E_JoyVValue,
+ IPT_E_JoyS0Value,
+ IPT_E_JoyS1Value,
  IPT_E_PadFirstButton,
  IPT_E_PadButton0     = IPT_E_PadFirstButton,
  IPT_E_PadButton1,
@@ -166,6 +168,7 @@ typedef struct IPT_tdstScriptValue_ * IPT_tdxHandleToScriptValue;
 
 struct IPT_tdstScriptValue_
 {
+ char *zsKeyName;
  signed short swKeyValue;
 };
 
@@ -179,5 +182,6 @@ extern struct IPT_tdstConvertValue_ IPT_g_ConvertAZERTYtoQWERTY[];
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyValue[];
 extern struct IPT_tdstScriptValue_ IPT_g_hScriptPadValue[];
 extern unsigned long IPT_g_ulPadAndJoyButtonFlag[];
+extern struct IPT_tdstScriptValue_ IPT_g_hScriptKeyWordValue[];
 
 #endif

@@ -1,3 +1,12 @@
+
+
+
+
+
+
+
+
+
 #define D_SectInfo_StructureDefine
 #include "GAM.h"
 #include "MMG/Specif/PC_DscFile.h"
@@ -12,21 +21,48 @@
 
 #include "GAM/Actions/SectInfo.h"
 
+
 HIE_tdstSuperObject *g_hCharacterLauchingSoundEvents;
 
 #include "GAM/Specif/PC_Init.h"
 
 GAM_PC_tdstMapLinkPos *gs_hFirstSubMapPosition;
 
+
+
 #include "GAM/GameEng.h"
 #include "SPO/HieExt.h"
 ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #define C_xCorrectionVector MTH_C_Inv5
 
 #include "GAM/Actions/StdGame.h"
 #include "GAM/AlwAct.h"
 #include "SCT/SectExt.h"
+
+
+
+
+
+
+
+
 
 #include "GAM/PlayAnim.h"
 #include "ERM/CpaError.h"
@@ -41,6 +77,7 @@ ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter);
 
+
 /* 0x00436EA0 */
 void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -53,6 +90,7 @@ void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 	p_stObject->h_SectInfo = fn_h_SectInfoRealAlloc();
 }
 
+
 /* 0x00436F10 */
 MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void)
 {
@@ -62,6 +100,8 @@ MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void)
 	h_SectInfo->hNodeInSector = SECT_fn_hCreateElementLstCharacter();
 	return(h_SectInfo);
 }
+
+
 
 void fn_vSectInfoFree(tdstEngineObject* p_stObject)
 {
@@ -94,9 +134,11 @@ void fn_vSectInfoDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTree
     }
 }
 
+
 /* 0x00437210 */
 void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter)
 {
+
 
     tdstSectInfo * p_stSectInfo;
 
@@ -111,6 +153,7 @@ void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdst
     if( M_GetMSHandle(hCharacter,MSLight) )
         fn_vInsertLightInSectorList(hSector,hCharacter);
 }
+
 
 /* 0x00437270 */
 void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter)
@@ -132,6 +175,7 @@ void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstS
     SECT_fn_vAddTailDNMLightsListNode(hSector, fn_hMSLightGetLightNodeInSector(hMSLight));
 }
 
+
 /* 0x004372D0 */
 void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
 {
@@ -147,10 +191,13 @@ void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
 #include "GAM/Micros.h"
 #include "HIE/HieSpObj.h"
 
+
+
 HIE_tdstSuperObject *__cdecl fn_h_SectInfoGetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo)
 {
 	return(h_SectInfo->hCurrentSector);
 }
+
 
 HIE_tdstSuperObject *__cdecl GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCharacter)
 {

@@ -1,3 +1,23 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include <stddef.h>
 
 #include "acp_base.h"
@@ -10,6 +30,8 @@
 #include "AI/AIMacros.h"
 #include "HIE/HieSpObj.h"
 #include "AI/List.h"
+
+
 
 void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *szMsg)
 {
@@ -35,6 +57,7 @@ unsigned char __cdecl fn_ucChangeComportIntell(
     M_GetCurrentComport(p_stIntelligence) = p_stComport;
     fn_vInitActionTable(p_stIntelligence);
 
+
     if (M_GetComportSchedule(p_stComport) == NULL)
         M_GetCurrentSchedule(p_stIntelligence) = NULL;
     else
@@ -57,6 +80,10 @@ unsigned char __cdecl fn_ucGetTreeNbParam(tdstNodeInterpret *p_stTree)
     }
     return (ucNbParam);
 }
+
+
+
+
 
 void fn_vPutInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso)
 {

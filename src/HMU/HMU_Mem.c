@@ -1,3 +1,4 @@
+
 #include "HMU/HMU_Priv.h"
 
 extern void *malloc(unsigned int uiSize);
@@ -6,8 +7,10 @@ extern void free(void *p_vBlock);
 unsigned char g_ucHMUModuleId = C_ucModuleNotInitialized;
 HMU_tdstMemoryStructure HMU_g_stMemoryStructure;
 
+
 unsigned long HMU_g_ulLastSndDirectAlloc;
 void *HMU_g_p_vSndDirectSoundAlloc[1000];
+
 
 void *HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char bTempMalloc)
 {
@@ -56,6 +59,7 @@ void *HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char bTempMalloc)
 	return p_vReturn;
 }
 
+
 void HMU_fn_vFree(void **p_vPointer, unsigned char bTempMalloc)
 {
 	void *p_vBeginBloc;
@@ -86,6 +90,7 @@ void HMU_fn_vFree(void **p_vPointer, unsigned char bTempMalloc)
 	*p_vPointer = NULL;
 	HMU_fn_vLeaveCriticalSection();
 }
+
 
 void *HMU_fn_pvSndMalloc(unsigned long ulSize)
 {
@@ -124,6 +129,7 @@ void *HMU_fn_pvSndMalloc(unsigned long ulSize)
 	}
 	return p_vReturn;
 }
+
 
 void HMU_fn_vSndFree(void **p_vPointer)
 {
