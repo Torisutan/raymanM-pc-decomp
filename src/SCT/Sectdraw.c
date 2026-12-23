@@ -87,3 +87,56 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
 #include "GLI/GLI_Defn.h"
 
 extern ACP_tdxBool g_bInGameMenu;
+
+short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdstSuperObject *_hSprObjSector)
+{
+    short xNotAdd = 0;
+    SECT_tdxHandleOfSectorObject hSectorObject = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+    SECT_tdxHandleOfElementLstStaticLights hStaticLightsElement;
+    struct GLI_tdstLight_ *hStaticLight;
+    unsigned char ucLighted;
+    ACP_tdxIndex xI;
+
+    LST2_M_StaticForEachElementOf(&hSectorObject->stListOfStaticLights, hStaticLightsElement, xI)
+    {
+        hStaticLight = hStaticLightsElement->hStaticLights;
+        ucLighted = GLI_ucGetObjectLighted(hStaticLight);
+        if (ucLighted & 2)
+        {
+            GLI_vAddLightToViewport(_p_stVpt, hStaticLight);
+            xNotAdd++;
+        }
+        if (ucLighted & 4)
+            FUN_00402ea0(hStaticLight);
+    }
+    return xNotAdd;
+}
+
+extern short FUN_00417000(struct GLI_tdstLight_ *p_stLight);
+void SECT_fn_vSendFogToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdstSuperObject *_hSprObjSector)
+{
+    SECT_tdxHandleOfSectorObject hSectorObject;
+    SECT_tdxHandleOfElementLstStaticLights hStaticLightsElement;
+    GEO_tdstColor stColor;
+    ACP_tdxIndex xI;
+    struct GLI_tdstLight_ *hStaticLight;
+
+    if (GLI_cGlobalFogIsOn)
+    {
+        GLI_vFogOn();
+        return;
+    }
+    hSectorObject = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+    LST2_M_StaticForEachElementOf(&hSectorObject->stListOfStaticLights, hStaticLightsElement, xI)
+    {
+        hStaticLight = hStaticLightsElement->hStaticLights;
+        if (FUN_00417000(hStaticLight) == 6)
+        {
+            GLI_xGetLightColor(hStaticLight, &stColor);
+            GLI_vSetFog2(GLI_fn_xFogGetBlendNear(hStaticLight), GLI_fn_xFogGetNear(hStaticLight), GLI_fn_xFogGetBlendFar(hStaticLight), GLI_fn_xFogGetFar(hStaticLight), GLI_fn_xFogGetInfinite(hStaticLight), &stColor);
+            GLI_vFogOn();
+            return;
+        }
+    }
+    GLI_vFogOff();
+}

@@ -167,6 +167,7 @@ typedef void (*td_pfn_vCopyString)(long obj,char* str,long size_str);
 typedef SndBool (*td_pfn_bRetRollOffFactor)(long obj,RollOffParam* rolloff);
 
 typedef void (*SND_PC_td_pfn_vRetSoundAxis)(long obj,SndVector* axis);
+typedef SndBool (*td_pfn_bRetSoundVector)(long obj,SndVector* p_stVector);
 
 struct _tdstAllRetObjectSound{
 	td_pfn_rRetSoundCoord		X,Y,Z,VX,VY,VZ;
@@ -181,6 +182,8 @@ struct _tdstAllRetMicroSound{
 	td_pfn_rRetSoundCoord		X,Y,Z,VX,VY,VZ;
 	td_pfn_rRetSoundCoord		DNX,DNY,DNZ,DTX,DTY,DTZ;
 	td_pfn_lRetSoundLong		Filtre;
+
+	td_pfn_bRetSoundVector		pfnPosition,pfnVelocity,pfnNormal,pfnTangent;
 };
 
 #define C_SOUNDPAN_MEDIAN 64

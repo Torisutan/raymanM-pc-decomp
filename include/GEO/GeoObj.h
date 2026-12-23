@@ -70,7 +70,8 @@ typedef struct GEO_tdstGeometricObject_
 
     GEO_tdstDoubledIndex            *d_stListOfEdgesDI;
     ACP_tdxIndex                    xNbEdgesDI;
-    ACP_tdxIndex                    xNbOctreeEdges;
+    unsigned char                   ucUnknown3E;
+    unsigned char                   ucUnknown3F;
     unsigned long                   ulUnknown40;
     long                            bUsedForShadowDrawing;
     long                            bUsedForShadowCreating;

@@ -2704,6 +2704,72 @@ tdstNodeInterpret* fn_p_stPortalActivationProcedure(HIE_tdstSuperObject* p_Super
     return p_stTree;
 }
 
+extern void IPT_fn_vDeletePreCreatedConstantFFBEffect(unsigned char ucPadNumber, signed char cEffectNumber);
+extern void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(unsigned char ucPadNumber);
+extern void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
+extern void IPT_fn_vStartPreCreatedFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
+extern void IPT_fn_vStopPreCreatedFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
+extern void IPT_fn_vStopFFBEffect(unsigned long ulCurrentTime, unsigned char ucPadNumber, signed char cEffectNumber);
+extern void IPT_fn_vStopAllConstantFFBEffectForDevice(unsigned long ulCurrentTime, unsigned char ucPadNumber);
+extern void IPT_fn_vStopAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime);
+extern void IPT_fn_vPauseAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime);
+extern void IPT_fn_vResumeAllConstantFFBEffectForAllDevices(unsigned long ulCurrentTime);
+
+tdstNodeInterpret* fn_p_stFFBProcedures(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdeProcedureId eProcedureId = M_eProcedureIdInterpret(p_stTree - 1);
+    unsigned long ulCurrentTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    tdstGetSetParam stParam;
+    unsigned char ucDevice = 0;
+
+    if (eProcedureId != eProc_RM729 && eProcedureId != eProc_RM724 && eProcedureId != eProc_RM725 && eProcedureId != eProc_RM726)
+    {
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucDevice = stParam.uParam.ucValue;
+        if (ucDevice > 15)
+            ucDevice = 0;
+    }
+
+    switch (eProcedureId)
+    {
+        case eProc_RM727:
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            IPT_fn_vDeletePreCreatedConstantFFBEffect(ucDevice, stParam.uParam.cValue);
+            break;
+        case eProc_RM728:
+            IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForDevice(ucDevice);
+            break;
+        case eProc_RM729:
+            IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices();
+            break;
+        case eProc_RM721:
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            IPT_fn_vStartPreCreatedFFBEffect(ulCurrentTime, ucDevice, stParam.uParam.cValue);
+            break;
+        case eProc_RM722:
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            IPT_fn_vStopPreCreatedFFBEffect(ulCurrentTime, ucDevice, stParam.uParam.cValue);
+            break;
+        case eProc_RM723:
+            IPT_fn_vStopAllConstantFFBEffectForDevice(ulCurrentTime, ucDevice);
+            break;
+        case eProc_RM724:
+            IPT_fn_vStopAllConstantFFBEffectForAllDevices(ulCurrentTime);
+            break;
+        case eProc_RM725:
+            IPT_fn_vPauseAllConstantFFBEffectForAllDevices(ulCurrentTime);
+            break;
+        case eProc_RM726:
+            IPT_fn_vResumeAllConstantFFBEffectForAllDevices(ulCurrentTime);
+            break;
+        case eProc_RM730:
+            p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+            IPT_fn_vStopFFBEffect(ulCurrentTime, ucDevice, stParam.uParam.cValue);
+            break;
+    }
+    return p_stTree;
+}
+
 tdstNodeInterpret* fn_p_stHandleFamilyDynamicLoad(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstFamily* hFamily;
@@ -2752,6 +2818,16 @@ tdstNodeInterpret* fn_p_stMonitoringStart(HIE_tdstSuperObject* p_SuperObjPerso, 
 
     p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
     fn_bBbStartMonitoring((stParam.eType == E_vt_Float) ? MTH_M_xRealToLong(stParam.uParam.xValue) : stParam.uParam.lValue);
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stAddMemoryCardString(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stParam;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    fn_szGetStringFromTextOrStringParam(&stParam);
     return p_stTree;
 }
 

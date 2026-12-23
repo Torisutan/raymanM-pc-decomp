@@ -1,3 +1,17 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #include "cpa_std.h"
 #include "GAM/Specif/PC_DrawLock.h"
 #include "TMP/Tmp_Ext.h"
@@ -9,6 +23,17 @@
 #include <string.h>
 #include "GLI.h"
 #include "GLI/Specif/PC_DllInterface.h"
+
+
+
+
+
+
+
+
+
+
+
 
 #include "GEO/color.h"
 #include "GLI/PixFmt.h"
@@ -27,10 +52,15 @@
 #include "GLI/Init_Gli.h"
 #include "GAM/Specif/PC_GameITF.h"
 
+
+
 unsigned char g_ucVIGModuleId = C_ucModuleNotInitialized;
+
 
 GLI_PC_tdstProgressUi VIG_g_stActualVignette;
 unsigned char VIG_g_bExtendedVignettesEnabled;
+
+
 
 unsigned short VIG_g_hGLDDevice = 0;
 unsigned short VIG_g_hGLDViewport = 0;
@@ -38,6 +68,7 @@ void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned char *VIG_g_p_ucTmpBuffer = NULL;
 struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile = NULL;
 static char VIG_gs_szVignettesPath[260];
+
 
 void FUN_0040F930(long lNumberOfFrames);
 void FUN_0044C300(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
@@ -54,9 +85,126 @@ CDAPFN_DECLARE_GLOBAL(VIG_fn_vLoadBMPVignette);
 CDAPFN_DEFINE_RECORDS(VIG_fn_vAddBarToVignette);
 CDAPFN_DEFINE_RECORDS(VIG_fn_vLoadBMPVignette);
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 struct IDirect3DSurface8;
 
 struct IDirect3DSurface8;
+
+extern char g_szCDRomPath[];
+
+
+void __cdecl VIG_fn_vFirstInit(void)
+{
+    Erm_M_InitErrMsg(VIG);
+}
+
+
+void __cdecl VIG_fn_vInitVignette(void)
+{
+    GLD_tdstViewportAttributes stViewAttrib;
+
+    GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+    GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
+    GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
+}
+
+
+void __cdecl VIG_fn_vOpenBigFileVignette(char *path)
+{
+    char szSaved[256];
+
+    VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(path);
+    if (VIG_g_hConcatVignetteFile == NULL)
+    {
+        strcpy(szSaved, path);
+        sprintf(path, "%s\\%s", g_szCDRomPath, szSaved);
+        VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(path);
+        while (VIG_g_hConcatVignetteFile == NULL)
+        {
+            if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", MB_TOPMOST | MB_ICONEXCLAMATION | MB_RETRYCANCEL) == 2)
+                GLI_FatalExitOrSleep();
+            VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(path);
+        }
+        strcpy(path, szSaved);
+    }
+}
+
+
+
 
 void __cdecl VIG_fn_vCloseBigFileVignette(void)
 {
@@ -71,11 +219,66 @@ void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short 
     GLI_PC_g_hOverlaySemaphore = h_pGdiHandle;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void __cdecl VIG_fn_vRefreshActualVignette(void)
 {
     if (VIG_g_stActualVignette.p_stSurface != NULL)
         VIG_fn_vDisplayVignette(0);
 }
+
 
 void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade)
 {
@@ -91,11 +294,13 @@ void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade)
     GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
 }
 
+
 void __cdecl VIG_fn_vDisplayBarToVignette(void)
 {
     if (VIG_g_stActualVignette.ucProgressBarEnabled && VIG_g_stActualVignette.ulProgressBarCurPos > VIG_g_stActualVignette.ulProgressBarLastPos)
         VIG_fn_vDisplayVignette(0);
 }
+
 
 void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
 {
@@ -105,10 +310,12 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
     FUN_004241C0(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
 }
 
+
 void CDAPFN0506_X_VIG_fn_vAddBarToVignette(void)
 {
     CDAPFN_ENDMARK_X(VIG_fn_vAddBarToVignette);
 }
+
 
 void __cdecl VIG_fn_vAddBarToVignette(void)
 {
@@ -135,6 +342,7 @@ void __cdecl VIG_fn_vAddBarToVignette(void)
     CDAPFN_ENDMARK(VIG_fn_vAddBarToVignette);
 }
 
+
 void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
 {
     unsigned long ulSpan;
@@ -154,16 +362,19 @@ void __cdecl VIG_fn_vAddToProgressBar(long lIncrement)
     }
 }
 
+
 void CDAPFN0506_X_VIG_fn_vLoadBMPVignette(void)
 {
     CDAPFN_ENDMARK_X(VIG_fn_vLoadBMPVignette);
 }
+
 
 void __cdecl VIG_fn_vLoadVignetteInStructure(char *p_szName)
 {
     VIG_fn_vFreeVignette();
     VIG_fn_vLoadBMPVignette(p_szName);
 }
+
 
 void __cdecl VIG_fn_vFreeVignette(void)
 {
@@ -172,6 +383,7 @@ void __cdecl VIG_fn_vFreeVignette(void)
     if (VIG_g_stActualVignette.p_stSurface != NULL)
         FUN_00424050(&VIG_g_stActualVignette.p_stSurface);
 }
+
 
 void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
 {

@@ -10,6 +10,36 @@
 #include "GLI/watrplan.h"
 #include "GLI/Specif/PC_WatrPlan.h"
 
+void __cdecl GLI_xCreateCamera(GLI_tdstCamera **h_stCam, long lCameraMode)
+{
+	*h_stCam = (GLI_tdstCamera *)HMU_fn_p_vMalloc(sizeof(GLI_tdstCamera), 0);
+
+    if (*h_stCam != NULL) {
+
+        (*h_stCam)->lCameraMode = lCameraMode;
+        switch ((*h_stCam)->lCameraMode) {
+        case GLI_C_lIsoCamWithDistorsion :
+        case GLI_C_lIsoCamWithoutDistorsion :
+            (*h_stCam)->xAlphaX = GLI_M_LongToValue( 1 ) ;
+            (*h_stCam)->xAlphaY = GLI_M_LongToValue( 1 ) ;
+            break ;
+
+        case GLI_C_lPersCamWithDistorsion :
+        case GLI_C_lPersCamWithoutDistorsion :
+            (*h_stCam)->xAlphaX = GLI_M_PIO4 ;
+            (*h_stCam)->xAlphaY = GLI_M_PIO4 ;
+            break;
+        default:
+            break;
+        }
+
+        (*h_stCam)->xNear = 0.25f;
+
+        (*h_stCam)->xFar = 10000.0f;
+        (*h_stCam)->xRatio = GLI_M_Div((*h_stCam)->xAlphaY , (*h_stCam)->xAlphaX );
+    }
+}
+
 void __cdecl GLI_vCopyCamera ( struct GLI_tdstCamera_ *p_stCamDest ,struct GLI_tdstCamera_ *p_stCamSource )
 {
     memcpy(p_stCamDest, p_stCamSource, sizeof(struct GLI_tdstCamera_));
@@ -47,6 +77,12 @@ void GLI_xGetCameraAspectAndRatio(GLI_tdstCamera* p_stCam, float* p_xAlphaX, flo
 {
     *p_xAlphaX = p_stCam->xAlphaX;
     *p_xRatio = p_stCam->xRatio;
+}
+
+void __cdecl GLI_xSetCameraRatio(GLI_tdstCamera *p_stCam, float xRatio)
+{
+    p_stCam->xRatio  = xRatio ;
+    p_stCam->xAlphaY = MTH_M_xMul ( p_stCam->xAlphaX , xRatio ) ;
 }
 
 /* 0x00410610 */

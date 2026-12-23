@@ -39,6 +39,51 @@ void __cdecl GLI_xCreateMaterial( ACP_tdxHandleOfMaterial *hMaterial )
     GLI_Material_fn_vInitMultiTexturePart(*hMaterial);
 }
 
+void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat)
+{
+	GLI_tdstMultiMaterial *pst_MTM;
+	GLI_tdstMultiMaterial *pst_LastMTM;
+	unsigned long ulIndex;
+
+	memset(_hVisualMat->a_stMultiMaterial, 0, sizeof(_hVisualMat->a_stMultiMaterial));
+	pst_MTM = _hVisualMat->a_stMultiMaterial;
+	pst_LastMTM = pst_MTM + 4;
+	for (ulIndex = 0; pst_MTM < pst_LastMTM; pst_MTM++, ulIndex++)
+	{
+		pst_MTM->c_Operator = 0xff;
+		pst_MTM->fScaleV = 1.0f;
+		pst_MTM->fScaleU = 1.0f;
+		pst_MTM->a2_fDynamicRot[0] = 1.0f;
+		pst_MTM->a2_fSpeedRot2[0] = 1.0f;
+		pst_MTM->a2_fSpeedRot[0] = 1.0f;
+		pst_MTM->ulSetMaterialFunction = ulIndex;
+	}
+}
+
+unsigned long GLI_g_ulNbTextureNames;
+char GLI_g_a50_szTextureName[50][255];
+
+void FUN_00415740(struct GLI_tdstMaterial_ *p_stMaterial)
+{
+    long i;
+    unsigned long j;
+    long bFound;
+
+    for (i = 0; i < 4; i++)
+    {
+        if (p_stMaterial->a_stMultiMaterial[i].pst_Texture && p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName[0] && GLI_g_ulNbTextureNames < 50)
+        {
+            for (j = 0, bFound = 0; j < GLI_g_ulNbTextureNames && !bFound; j++)
+            {
+                if (strcmp(GLI_g_a50_szTextureName[j], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName) == 0)
+                    bFound = 1;
+            }
+            if (!bFound)
+                strcpy(GLI_g_a50_szTextureName[GLI_g_ulNbTextureNames++], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName);
+        }
+    }
+}
+
 #include "GLI/Specif/PC_DevInfo.h"
 
 unsigned char g_bHasTextureAnimationFinished = 0;

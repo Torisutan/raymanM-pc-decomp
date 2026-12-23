@@ -17,7 +17,7 @@ extern FIL_tdxHandleToFileNameList SAV2_g_hExistSaveOnDisk;
 extern unsigned char SAV2_ExitCode;
 extern SAV2_tdeDataType SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType _eIAType);
 extern void FUN_004406e0(void *p_vData);
-extern unsigned char g_ucSAV2ModuleId;
+unsigned char g_ucSAV2ModuleId = 0xFF;
 extern unsigned char SAV2_g_ulSizeByType[7];
 extern SAV2_tdstList SAV2_g_stList;
 extern void* SAV2_fn_p_vMalloc(unsigned int ulSize);
@@ -27,6 +27,20 @@ extern unsigned char FUN_00440950(SAV2_tdeDataType eType, tdeVariableType _eIATy
 extern SAV2_tdstElement *FUN_00440970(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
 extern void SAV2_fn_vDeletePipelineElement(char *p_szElementName);
 extern SAV2_tdstElement* SAV2_fn_p_stFindElementByName(char* p_szElementName);
+
+void FUN_00440610(void)
+{
+    Mmg_fn_v_InitMmg(g_ucSAV2ModuleId, 1, 100000);
+    FUN_00402EA0();
+    Mmg_M_InitSpecificBlock(SAV2, 0, 0x20000, 100000, 4, 12);
+    LST2_M_DynamicInitAnchor(&SAV2_g_stList.SAV2_ListAnchor);
+    SAV2_g_ulSizeByType[1] = 1;
+    SAV2_g_ulSizeByType[2] = 2;
+    SAV2_g_ulSizeByType[3] = 4;
+    SAV2_g_ulSizeByType[4] = 4;
+    SAV2_g_ulSizeByType[5] = 4;
+    SAV2_g_ulSizeByType[6] = 4;
+}
 
 void* SAV2_fn_p_vMalloc(unsigned int ulSize)
 {

@@ -36,6 +36,7 @@ extern int _stricmp(const char *szString1, const char *szString2);
 
 #include "GAM.h"
 #include "MMG/Specif/PC_DscFile.h"
+#include "GLI/Specif/d3d8.h"
 
 #define GLI_HALF_SUM_MASK_32 0x7f7f7f7fu
 
@@ -238,10 +239,61 @@ void __cdecl TEX_fn_vComputeLODForAllTextures(void)
 
 extern void FUN_0040F250(long lNumber, long lTextureMode, int bReload);
 
+void *HMU_fn_p_vMalloc(unsigned long ulSize, long lHeap);
+void HMU_fn_vFree(void **p_vPointer, long lHeap);
+void FUN_0040F560(void);
+void GLI_vUnloadTexture(void);
+
+void __cdecl GLI_vComputeTextures(void)
+{
+    GLI_vUnloadTexture();
+    TEX_fn_vComputeLODForAllTextures();
+    GLI_vDownLoadTexture(0);
+}
+
+void GLI_vUnloadTexture(void)
+{
+    FUN_0040F560();
+}
+
+void __cdecl GLI_vAllocLoadingBloc(void)
+{
+    GLI_gs_lConvertBufferMipMappingSizeInBytes = GLI_lGetBigestSizeOfTexture();
+    if (GLI_gs_lConvertBufferMipMappingSizeInBytes != 0)
+        GLI_gs_p_ConvertBufferMipMapping = HMU_fn_p_vMalloc(GLI_gs_lConvertBufferMipMappingSizeInBytes, 1);
+}
+
+void __cdecl GLI_vUnAllocLoadingBloc(void)
+{
+    if (GLI_gs_lConvertBufferMipMappingSizeInBytes != 0)
+        HMU_fn_vFree(&GLI_gs_p_ConvertBufferMipMapping, 1);
+}
+
 void __cdecl GLI_vDownLoadTexture(int bReload)
 {
     GLI_vAllocLoadingBloc();
     GLI_g_ulNumberOfLoadedTexture = 0;
     FUN_0040F250(0, GLI_lGetTextureMode(), bReload);
     GLI_vUnAllocLoadingBloc();
+}
+
+void __cdecl GLI_vReloadTextures(void)
+{
+    GLI_vDownLoadTexture(1);
+}
+
+extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;
+extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
+long GLI_g_lNbTexturesReleased;
+extern void FUN_00402EA0();
+
+void FUN_0040F1F0(GLI_tdstTexture *p_stTexture, long lError, char *szText)
+{
+    char szMessage[128];
+
+    sprintf(szMessage, "texture.c :%s : %X -> ", szText, lError);
+    if (p_stTexture)
+        FUN_00402EA0(szMessage, p_stTexture->szFileName);
+    else
+        FUN_00402EA0(szMessage, "Unknown texture name");
 }

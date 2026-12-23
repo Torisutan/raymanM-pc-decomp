@@ -59,3 +59,8 @@ tdstInitTypeEntry a_st_InitTypeTable[] =
 	#include "AI/DefOTI.h"
 	#undef M_DEFINE_DSGVAR_INIT_TYPE
 };
+
+enum tdeVariableType_ fn_GetDsgVarType(enum tdeDsgVarTypeId_ eDsgVarTypeId)
+{
+   return(a_stDsgVarTypeTable[eDsgVarTypeId].eVariableType);
+}

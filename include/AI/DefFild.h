@@ -27,6 +27,8 @@
 	M_DEFINE_FIELD(AI_PC_C_FieldPadTrueAnalogForce ,""  ,""  ,""  , eFieldType_Float  , fn_ucGetFieldPadTrueAnalogForce, fn_ucSetFieldPadTrueAnalogForce)
 	M_DEFINE_FIELD(AI_PC_C_FieldPadRotationAngle   ,""  ,""  ,""  , eFieldType_Float  , fn_ucGetFieldPadRotationAngle, fn_ucSetFieldPadRotationAngle)
 	M_DEFINE_FIELD(AI_PC_C_FieldPadSector          ,""  ,""  ,""  , eFieldType_Integer, fn_ucGetFieldPadSector, fn_ucSetFieldPadSector)
+	M_DEFINE_FIELD(eField_SystemDate              ,""  ,""  ,""  , eFieldType_Integer, fn_ucGetFieldSystemDate, fn_ucSetFieldSystemDate)
+	M_DEFINE_FIELD(eField_SystemTime              ,""  ,""  ,""  , eFieldType_Integer, fn_ucGetFieldSystemTime, fn_ucSetFieldSystemTime)
 
 #if defined(M_DEFINE_FIELD)
 #undef M_DEFINE_FIELD

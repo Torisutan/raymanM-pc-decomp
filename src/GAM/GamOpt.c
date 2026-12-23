@@ -84,3 +84,8 @@ void GAM_fn_vSetVolumeMenu(long s32_Value)
     g_stGameOptions.s32VolumeMenu = M_ClampVolume(s32_Value);
     SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, g_stGameOptions.s32VolumeMenu);
 }
+
+short FUN_00440600(void)
+{
+    return -1;
+}

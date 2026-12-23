@@ -26,6 +26,17 @@
 
 
 
+WP_tdHandleOfListOfArc WPARCLST_fn_hInit(void)
+{
+    WP_tdHandleOfListOfArc hListOfArc;
+
+    hListOfArc = (WP_tdHandleOfListOfArc)HMU_fn_p_vMalloc(sizeof(*hListOfArc), 1);
+    if (hListOfArc)
+        LST2_M_DynamicInitAnchor(&hListOfArc->m_hArc);
+    return hListOfArc;
+}
+
+
 void __cdecl WPARCLST_fn_vDestroy(WP_tdHandleOfListOfArc hList)
 {
     WP_tdHandleOfArc hElement, hNextElement;

@@ -89,6 +89,75 @@ GLD_tdhDevice                   g_hDeviceHandle;
 
 void *GAM_PC_g_a4_pfnEngineCallback[4];
 
+extern void FUN_00402EA0();
+extern unsigned char g_ucErmModuleId, g_ucMmgModuleId;
+extern unsigned long FUN_0040D7F0(void);
+void FUN_004083f0(GLD_tdhDevice hDevice);
+void FUN_0040BFA0(void);
+void FUN_0040BFD0(void);
+void FUN_0040F560(void);
+void FUN_0042B910(long lParam);
+void FUN_0042BAC0(long lParam);
+void FUN_0040E460(void);
+void FUN_0040E4A0(void);
+void GLI_vReloadTextures(void);
+void fn_vInitEngineWhenInitApplication(void);
+void GAM_PC_fn_vPauseHandshake(void);
+void FUN_00401480(void);
+void FUN_00401400(void);
+void *FUN_004013E0(void);
+unsigned long GAM_PC_fn_ulDispatchWmActivate(void);
+unsigned char GAM_PC_g_bClipCursor;
+char GAM_PC_g_szWindowTitle[260];
+char GAM_PC_g_szRestoreTitle[256];
+char GAM_PC_g_szPauseTitle[256];
+
+extern void FUN_00402EA0();
+extern unsigned char g_ucErmModuleId, g_ucMmgModuleId;
+extern unsigned long FUN_0040D7F0(void);
+void FUN_004083f0(GLD_tdhDevice hDevice);
+void FUN_0040BFA0(void);
+void FUN_0040BFD0(void);
+void FUN_0040F560(void);
+void FUN_0042B910(long lParam);
+void FUN_0042BAC0(long lParam);
+void FUN_0040E460(void);
+void FUN_0040E4A0(void);
+void GLI_vReloadTextures(void);
+void fn_vInitEngineWhenInitApplication(void);
+void GAM_PC_fn_vPauseHandshake(void);
+void FUN_00401480(void);
+void FUN_00401400(void);
+void *fn_hGetDrawSemaphore(void);
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
+void *FUN_004013E0(void);
+unsigned long GAM_PC_fn_ulDispatchWmActivate(void);
+unsigned char GAM_PC_g_bClipCursor;
+char GAM_PC_g_szWindowTitle[260];
+char GAM_PC_g_szRestoreTitle[256];
+char GAM_PC_g_szPauseTitle[256];
+
+void GAM_PC_fn_vInitModulesWhenInitApplication(void)
+{
+    char szPath[256];
+    char szDirectory[256];
+    long i;
+
+    if (g_ucErmModuleId == C_ucModuleNotInitialized)
+        g_ucErmModuleId = Erm_fn_ucInitErrMsg();
+    if (g_ucMmgModuleId == C_ucModuleNotInitialized)
+        g_ucMmgModuleId = Erm_fn_ucInitErrMsg();
+    Mmg_fn_vFirstInitMmgModule(10);
+    GetModuleFileNameA(NULL, szPath, 255);
+    for (i = strlen(szPath); i >= 0 && szPath[i] != '\\'; i--)
+        ;
+    strncpy(szDirectory, szPath, i);
+    szDirectory[i] = 0;
+    SetCurrentDirectoryA(szDirectory);
+    GMT_fn_vInitFor3DOS();
+    fn_vInitEngineWhenInitApplication();
+}
+
 void GAM_PC_fn_vOpenEngineEventsForwarder(void)
 {
     GAM_PC_fn_vOpenEngineEvents();
@@ -97,6 +166,14 @@ void GAM_PC_fn_vOpenEngineEventsForwarder(void)
 void GAM_PC_fn_vChooseTheGoodDesInit(void)
 {
     fn_vChooseTheGoodDesInit();
+}
+
+void GAM_PC_fn_vOneTrameWithPauseHandshake(void)
+{
+    g_stEngineStructure.hGLDDevice = fn_hGetGLDDevice(0);
+    g_stEngineStructure.hDrawSem = fn_hGetDrawSemaphore();
+    GAM_PC_fn_vPauseHandshake();
+    fn_vOneTrame();
 }
 
 void __cdecl GLI_FatalExitOrSleep(void)
@@ -115,9 +192,29 @@ void __cdecl GLI_FatalExitOrSleep(void)
     exit(-2);
 }
 
+void fn_uiEngineMainLoop(void)
+{
+    FUN_00402EA0();
+    while (GAM_PC_fn_bExitEventOrEndOfGame() == 0)
+    {
+        GAM_PC_fn_vChooseTheGoodInit();
+        FUN_00402EA0();
+        while (GAM_PC_fn_bExitEventOrEndOfOneStep() == 0)
+            GAM_PC_fn_vOneTrameWithPauseHandshake();
+        FUN_00402EA0();
+        GAM_PC_fn_vChooseTheGoodDesInit();
+    }
+    GAM_PC_fn_vEngineThreadExit();
+}
+
 unsigned long GAM_PC_fn_ulGetQuitFlag(void)
 {
     return GAM_g_ulQuitFlag;
+}
+
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue)
+{
+    return g_hDeviceHandle;
 }
 
 char *__cdecl GAM_PC_fn_szGetCmdLine(void)
@@ -140,6 +237,53 @@ void __cdecl GAM_PC_fn_vSetDisplayFullScreen(unsigned long bFullScreen)
     GAM_PC_g_bDisplayFullScreen = bFullScreen;
 }
 
+void *FUN_004013E0(void)
+{
+    return GAM_fn_hGetWindowHandle();
+}
+
+void FUN_004013F0(void)
+{
+    GAM_PC_g_bClipCursor = 1;
+}
+
+void FUN_00401400(void)
+{
+    RECT stWindow;
+    RECT stClient;
+    RECT stClip;
+
+    if (GAM_PC_g_bClipCursor)
+    {
+        GetWindowRect((HWND)FUN_004013E0(), &stWindow);
+        GetClientRect((HWND)FUN_004013E0(), &stClient);
+        stClip.left = stWindow.left + 5;
+        stClip.top = stWindow.bottom - stClient.bottom;
+        stClip.right = stClip.left + stClient.right - 5;
+        stClip.bottom = stClip.top + stClient.bottom - 5;
+        ClipCursor(&stClip);
+        ShowCursor(FALSE);
+    }
+}
+
+void FUN_00401480(void)
+{
+    ClipCursor(NULL);
+    ShowCursor(TRUE);
+}
+
+void GAM_PC_fn_vPauseHandshake(void)
+{
+    if (GAM_PC_fn_bAreBothEventsIdle() != 0)
+    {
+        SetEvent(GAM_PC_g_hEngineEventIsPaused);
+        fn_vSetEngineInPaused();
+        GAM_PC_fn_vWaitForEitherEngineEvent();
+        fn_vResetEngineFromPaused();
+        ResetEvent(GAM_PC_g_hEngineEventIsPaused);
+    }
+}
+
 void *fn_hGetDrawSemaphore(void)
 {
     return GAM_PC_g_hSemDraw;
@@ -153,6 +297,12 @@ HINSTANCE GAM_PC_fn_hGetAppInstance(void)
 void *GAM_fn_hGetWindowHandle(void)
 {
     return (void *)*g_hWnd;
+}
+
+DWORD WINAPI GAM_PC_fn_ulEngineThreadProc(LPVOID lpParameter)
+{
+    fn_uiEngineMainLoop();
+    return 0;
 }
 
 void GAM_PC_fn_vSignalEngineAndPostQuit(void)
@@ -172,6 +322,193 @@ void GAM_PC_fn_vSignalEngineAndPostQuit(void)
 }
 
 extern void __cdecl MAIN_fn_vSetDeviceWidth(unsigned long ulWidth, unsigned long ulHeight);
+
+unsigned long __cdecl GAM_PC_fn_vEnterPauseOnDeactivate(int iReDispatch)
+{
+    HWND hWnd;
+
+    if (GAM_PC_g_ulPausePending == 0)
+        return 0;
+    if (timeGetTime() - GAM_PC_g_ulDebounce2s < 2000)
+        return 1;
+    GAM_PC_fn_vResumeEngineThread();
+    GAM_PC_g_ulPausePending = 0;
+    GAM_PC_g_ulPauseFlagMirror = GAM_PC_g_ulPauseFlag;
+    hWnd = (HWND)(*g_hWnd);
+    g_stEngineStructure.eInputMode = 1;
+    if (hWnd != NULL)
+    {
+        SetWindowTextA(hWnd, GAM_PC_g_szPauseTitle);
+        UpdateWindow(hWnd);
+    }
+    FUN_0040BFA0();
+    FUN_00401480();
+    return 0;
+}
+
+extern void FUN_00402EA0();
+extern unsigned char g_ucErmModuleId, g_ucMmgModuleId;
+extern unsigned long FUN_0040D7F0(void);
+void FUN_004083f0(GLD_tdhDevice hDevice);
+void FUN_0040BFA0(void);
+void FUN_0040BFD0(void);
+void FUN_0040F560(void);
+void FUN_0042B910(long lParam);
+void FUN_0042BAC0(long lParam);
+void FUN_0040E460(void);
+void SHW_fn_vInitShadow(GLD_tdhDevice hDevice, short xParam);
+void FUN_0040E4A0(void);
+void GLI_vReloadTextures(void);
+void fn_vInitEngineWhenInitApplication(void);
+void GAM_PC_fn_vPauseHandshake(void);
+void FUN_00401480(void);
+void FUN_00401400(void);
+void *fn_hGetDrawSemaphore(void);
+GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
+void *FUN_004013E0(void);
+unsigned long GAM_PC_fn_ulDispatchWmActivate(void);
+unsigned char GAM_PC_g_bClipCursor;
+char GAM_PC_g_szWindowTitle[260];
+char GAM_PC_g_szRestoreTitle[256];
+char GAM_PC_g_szPauseTitle[256];
+
+int GAM_PC_fn_vRestoreEngineOnActivate(void)
+{
+    HWND hWnd;
+
+    if (GAM_PC_g_ulPausePending == 0 && (hWnd = (HWND)(*g_hWnd)) != NULL)
+    {
+        SetWindowTextA(hWnd, GAM_PC_g_szRestoreTitle);
+        UpdateWindow(hWnd);
+        if (GAM_PC_g_hEngineThread != INVALID_HANDLE_VALUE)
+        {
+            GAM_PC_g_ulPausePending = 1;
+            if (GAM_PC_g_ulPauseFlagMirror != 0)
+            {
+                if (WaitForSingleObject(GAM_PC_g_hSemDraw, 500) == WAIT_TIMEOUT)
+                    return 0;
+                FUN_0040E4A0();
+                FUN_004083f0(g_stEngineStructure.hGLDDevice);
+                VIG_fn_vFreeVignette();
+                FUN_0040F560();
+                GLI_vCloseGli();
+                GLI_xInitGli();
+                SHW_fn_vInitShadow(g_stEngineStructure.hGLDDevice, 0);
+                FUN_0040BFD0();
+                FUN_0042B910(0);
+                FUN_0042BAC0(0);
+                FUN_0042B910(1);
+                FUN_0042BAC0(1);
+                FUN_0040E460();
+                GLI_vReloadTextures();
+                switch (fn_eGetEngineMode())
+                {
+                case 1:
+                case 3:
+                case 5:
+                    VIG_fn_vRefreshActualVignette();
+                    break;
+                }
+                ReleaseSemaphore(GAM_PC_g_hSemDraw, 1, NULL);
+            }
+            g_stEngineStructure.eInputMode = 0;
+            SetWindowTextA(hWnd, GAM_PC_g_szWindowTitle);
+            UpdateWindow(hWnd);
+            FUN_00401400();
+            GAM_PC_fn_vEngineEventControl(3);
+            GAM_PC_g_ulDebounce2s = timeGetTime();
+        }
+    }
+    return 0;
+}
+
+unsigned long GAM_PC_fn_ulDispatchWmActivate(void)
+{
+    HWND hWnd;
+    int iIdle;
+    RECT stDesktop;
+
+    if (GLI_xIsGliInit() == 0)
+        return 0;
+    FUN_0040D7F0();
+    hWnd = (HWND)(*g_hWnd);
+    if (GAM_PC_g_ulPauseFlag != 0)
+    {
+        WaitForSingleObject(GAM_PC_g_hSemDraw, 500);
+        iIdle = GAM_PC_fn_bAreBothEventsIdle();
+        if (iIdle == 0)
+        {
+            GAM_PC_fn_vResumeEngineThread();
+            SetWindowTextA(hWnd, GAM_PC_g_szRestoreTitle);
+            UpdateWindow(hWnd);
+        }
+        GLD_bSwapDeviceMode(g_hDeviceHandle, 1);
+        GAM_PC_g_ulPauseFlag = 0;
+        if (fn_eGetEngineMode() != EM_ModeStoppingProgram)
+            GAM_fn_vActualizeAllGameViewportSize();
+        ReleaseSemaphore(GAM_PC_g_hSemDraw, 1, NULL);
+        if (iIdle == 0)
+        {
+            GAM_PC_fn_vEngineEventControl(3);
+            SetWindowTextA(hWnd, GAM_PC_g_szWindowTitle);
+            UpdateWindow(hWnd);
+        }
+        GetWindowRect(GetDesktopWindow(), &stDesktop);
+        MoveWindow((HWND)(*g_hWnd), (stDesktop.right - (long)GLI_fn_lDisplayModeWidth()) / 2, (stDesktop.bottom - (long)GLI_fn_lDisplayModeHeight()) / 2,
+            GLI_fn_lDisplayModeWidth() + 12, GLI_fn_lDisplayModeHeight() + 32, TRUE);
+    }
+    else
+    {
+        if (IsIconic(hWnd))
+            DefWindowProcA(hWnd, WM_SYSCOMMAND, SC_RESTORE, 0);
+        WaitForSingleObject(GAM_PC_g_hSemDraw, 500);
+        iIdle = GAM_PC_fn_bAreBothEventsIdle();
+        if (iIdle == 0)
+        {
+            GAM_PC_fn_vResumeEngineThread();
+            SetWindowTextA(hWnd, GAM_PC_g_szRestoreTitle);
+            UpdateWindow(hWnd);
+        }
+        GAM_PC_g_ulPauseFlag = 1;
+        GLD_bSwapToWindowedMode(g_hDeviceHandle, 1);
+        ReleaseSemaphore(GAM_PC_g_hSemDraw, 1, NULL);
+        if (iIdle == 0)
+        {
+            GAM_PC_fn_vEngineEventControl(3);
+            SetWindowTextA(hWnd, GAM_PC_g_szWindowTitle);
+            UpdateWindow(hWnd);
+        }
+    }
+    return 0;
+}
+
+void FUN_00401B70(void)
+{
+    HWND hWnd;
+    int iIdle;
+
+    if (GLI_xIsGliInit() != 0 && GAM_PC_g_ulPauseFlag == 0 && (hWnd = (HWND)(*g_hWnd)) != NULL)
+    {
+        iIdle = GAM_PC_fn_bAreBothEventsIdle();
+        if (iIdle == 0)
+        {
+            GAM_PC_fn_vResumeEngineThread();
+            SetWindowTextA(hWnd, GAM_PC_g_szRestoreTitle);
+            UpdateWindow(hWnd);
+        }
+        if (WaitForSingleObject(GAM_PC_g_hSemDraw, 500) == WAIT_OBJECT_0)
+        {
+            FUN_00402EA0();
+            ReleaseSemaphore(GAM_PC_g_hSemDraw, 1, NULL);
+        }
+        if (iIdle == 0)
+        {
+            GAM_PC_fn_vEngineEventControl(3);
+            SetWindowTextA(hWnd, GAM_PC_g_szWindowTitle);
+            UpdateWindow(hWnd);
+        }
+    }
+}
 
 void GAM_PC_fn_vResumeAfterFocusReturn(void)
 {
@@ -206,6 +543,58 @@ void GAM_PC_fn_vResumeAfterFocusReturn(void)
     {
         GAM_PC_fn_vEngineEventControl(3);
     }
+}
+
+int GAM_PC_fn_vDispatchWmUser(WPARAM wParam, LPARAM lParam)
+{
+    int uRet = 0;
+
+    switch (wParam)
+    {
+    case 0x21:
+    {
+        HWND hWnd = (HWND)(*g_hWnd);
+
+        SetWindowTextA(hWnd, (LPCSTR)lParam);
+        UpdateWindow(hWnd);
+        return 1;
+    }
+    case C_uiWinCm_RequestMessageBox:
+    {
+        DWORD ulSavePendingCompan = GAM_PC_g_ulPendingCompan;
+        HWND hWnd = (HWND)(*g_hWnd);
+        tdstMsgBox *p_stRequest;
+
+        GAM_PC_g_ulPendingCompan = 0;
+        ShowCursor(TRUE);
+        GAM_PC_fn_vEnterPauseOnDeactivate(1);
+        p_stRequest = (tdstMsgBox *)lParam;
+        GAM_PC_g_ulNoPauseThisTime = 1;
+        p_stRequest->iResult = MessageBoxA(hWnd, p_stRequest->szText, p_stRequest->szTitle, p_stRequest->uiStyle | MB_TOPMOST);
+        GAM_PC_g_ulNoPauseThisTime = 0;
+        ShowCursor(FALSE);
+        GAM_PC_g_ulPendingCompan = ulSavePendingCompan;
+        return 1;
+    }
+    case 0x22:
+        if (GAM_PC_g_ulPauseFlag == 0 && GAM_PC_g_ulPausePending != 0)
+            return (int)GAM_PC_fn_ulDispatchWmActivate();
+        break;
+    case 0x25:
+        GAM_PC_fn_vResumeAfterFocusReturn();
+        uRet = 1;
+        break;
+    }
+    return uRet;
+}
+
+int GAM_PC_fn_lDispatchAppMessage(MSG *p_msg)
+{
+    int iRet = 0;
+
+    if (p_msg->message == WM_USER)
+        iRet = GAM_PC_fn_vDispatchWmUser(p_msg->wParam, p_msg->lParam);
+    return iRet;
 }
 
 #include "IPT/IPT_Main.h"

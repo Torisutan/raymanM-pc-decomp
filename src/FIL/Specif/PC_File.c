@@ -131,6 +131,18 @@ char *FUN_0050cab0(void)
     return szSaveDir;
 }
 
+char FIL_g_szVideosPath[260];
+
+void FUN_0050CB60(char *p_szPath)
+{
+    strcpy(FIL_g_szVideosPath, p_szPath);
+}
+
+char *FUN_0050CB80(void)
+{
+    return FIL_g_szVideosPath;
+}
+
 /* 0x0050CC30 */
 void fn_vComputeTempDataPath(void)
 {

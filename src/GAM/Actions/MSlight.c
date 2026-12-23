@@ -488,6 +488,23 @@ float fn_xComputeAngleOfPerso(HIE_tdstSuperObject* p_SuperObjPerso)
 }
 
 
+void FUN_004323a0(MTH4D_tdstVector* p_stDest, MTH3D_tdstVector* p_stSrc)
+{
+    p_stDest->xX = p_stSrc->xX;
+    p_stDest->xY = p_stSrc->xY;
+    p_stDest->xZ = p_stSrc->xZ;
+    p_stDest->xW = 1.0f;
+}
+
+
+void FUN_004323c0(MTH3D_tdstVector* p_stDest, MTH3D_tdstVector* p_stSrc)
+{
+    p_stDest->xX = p_stSrc->xX;
+    p_stDest->xY = p_stSrc->xY;
+    p_stDest->xZ = p_stSrc->xZ;
+}
+
+
 unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
 {
     if (hMSLight)

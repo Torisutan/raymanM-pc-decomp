@@ -262,6 +262,12 @@ tdstNodeInterpret* fn_p_stSkipWhile(tdstNodeInterpret* p_stTreeInit)
 
 
 
+tdstNodeInterpret* fn_p_stThenKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    return fn_p_stIntelligenceEvalTreeEngine(p_SuperObjPerso, p_stTree, p_stValue);
+}
+
+
 tdstNodeInterpret* fn_p_stEndWhileKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {
     tdstGetSetParam stValue;

@@ -275,6 +275,78 @@ void __cdecl ReinitDesignerVariables(AI_tdstMind *p_stMind)
 
 
 
+
+void fn_vInsertOneDsgVarInSAI(void *p_vAddr, enum tdeDsgVarTypeId_ eDsgVarType, SAI_tdeFlags eFlags)
+{
+    switch (eDsgVarType)
+    {
+    case eDsgVarType_Comport:
+    case eDsgVarType_Action:
+    case eDsgVarType_GameMaterial:
+    case eDsgVarType_VisualMaterial:
+    case eDsgVarType_Perso:
+    case eDsgVarType_WayPoint:
+        SAI_fn_bInsertPointerInTable(p_vAddr, eFlags);
+        break;
+    case eDsgVarType_List:
+    case eDsgVarType_IntegerArray:
+    case eDsgVarType_FloatArray:
+    case eDsgVarType_VectorArray:
+    case eDsgVarType_PersoArray:
+    case eDsgVarType_WayPointArray:
+    case eDsgVarType_GraphArray:
+    case eDsgVarType_TextArray:
+    case eDsgVarType_SoundEventArray:
+        break;
+    default:
+        SAI_fn_bInsertArrayInTable(p_vAddr, fn_ulSizeOfDsgVar(eDsgVarType, 0), eFlags);
+        break;
+    }
+}
+
+
+void __cdecl AI_fn_vInsertDsgVarInSAI(AI_tdstMind *p_stMind)
+{
+  if (p_stMind!=NULL)
+  {
+
+    if ( (AI_M_p_stGetDsgMem(p_stMind) != NULL) && (AI_M_p_stGetDsgVar(p_stMind)!=NULL) )
+    {
+	  unsigned char ucVarId;
+
+      for (ucVarId=0;ucVarId<M_GetNbDsgVar(p_stMind);ucVarId++)
+	  {
+        SAI_tdeFlags eFlags=(SAI_tdeFlags)M_GetDsgVarSaveType(p_stMind,ucVarId);
+
+		if (eFlags!=(SAI_tdeFlags) 0)
+		{
+
+          char *p_MyVarAddr=(char*) M_GetDsgVarAddr(p_stMind,ucVarId);
+		  unsigned long eDsgVarType=M_GetDsgVarType(p_stMind,ucVarId);
+
+
+		  if (fn_GetDsgVarType(eDsgVarType)==E_vt_Array)
+		  {
+			unsigned char ucIndex=0;
+			tdstArray *p_stArray=(tdstArray*) p_MyVarAddr;
+			unsigned long eDsgVarTypeId=M_ARRAY_TYPE(p_stArray);
+
+			for (ucIndex=0;ucIndex<M_ARRAY_SIZE(p_stArray);ucIndex++)
+			{
+				p_MyVarAddr=(char*) M_ARRAY_ELEMENT(p_stArray,ucIndex);
+				fn_vInsertOneDsgVarInSAI(p_MyVarAddr,eDsgVarTypeId,eFlags);
+			}
+		  }
+		  else
+		  {
+			fn_vInsertOneDsgVarInSAI(p_MyVarAddr,eDsgVarType,eFlags);
+		  }
+		}
+	  }
+	}
+  }
+}
+
 /* 0x004C6680 */
 void __cdecl fn_vReinitAIComport(AI_tdstMind *p_stMind)
 {

@@ -31,7 +31,7 @@ extern void HUD_SetEnemyHealth(MTH_tdxReal xHealth, MTH_tdxReal xTransparency, i
 
 #endif
 
-unsigned int fn_uiEngineMainLoop(void);
+void fn_uiEngineMainLoop(void);
 
 #if defined(__cplusplus)
 }

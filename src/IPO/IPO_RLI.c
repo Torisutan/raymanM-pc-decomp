@@ -23,6 +23,36 @@ extern HIE_tdstSuperObject* gp_stActualWorld;
 
 extern ISI_tdstColor* ISI_fn_dGetVertexRLI(void*);
 
+extern void* ISI_fn_hCreateISI(short _xNbISILOD);
+extern ISI_tdstColor* ISI_fn_hCreateISILOD(void* _hISI, short _xNumISILOD, short _xNbVertexRLI);
+extern float* FUN_005219b0(void* _hISI, short _xNumISILOD, short _xNbVertexRLI);
+extern short ISI_fn_xGetNbVertexRLILOD(void*, short);
+extern void* HMU_fn_p_vMalloc(unsigned long, unsigned char);
+extern unsigned char IPO_g_ucNumberOfRLITables;
+extern int ISI_fn_dGetVertexRLILODLightMapU(void*, short);
+
+unsigned char FUN_005202f0(IPO_tdstInstanciatedPhysicalObject* _hIPO, unsigned char _ucIndex)
+{
+
+    if (_ucIndex == 0)
+    {
+        if (_hIPO->a_hRadiosity == NULL)
+            _hIPO->a_hRadiosity = (ACP_tdxHandleToRadiosity*)HMU_fn_p_vMalloc(sizeof(ACP_tdxHandleToRadiosity), 0);
+        if (_hIPO->a_hRadiosity[0] == NULL)
+        {
+            _hIPO->a_hRadiosity[0] = (ACP_tdxHandleToRadiosity)ISI_fn_hCreateISI(1);
+            ISI_fn_hCreateISILOD(_hIPO->a_hRadiosity[0], 0, ISI_fn_xGetNbVertexRLILOD(_hIPO->hReceivedLightIntensity, 0));
+            FUN_005219b0(_hIPO->a_hRadiosity[0], 0, ISI_fn_xGetNbVertexRLILOD(_hIPO->hReceivedLightIntensity, 0));
+            if (IPO_g_ucNumberOfRLITables < 1)
+                IPO_g_ucNumberOfRLITables = 1;
+        }
+        memcpy(ISI_fn_dGetVertexRLI(_hIPO->a_hRadiosity[0]), ISI_fn_dGetVertexRLI(_hIPO->hReceivedLightIntensity), ISI_fn_xGetNbVertexRLILOD(_hIPO->a_hRadiosity[0], 0) * sizeof(ISI_tdstColor));
+        memcpy((void*)ISI_fn_dGetVertexRLILODLightMapU(_hIPO->a_hRadiosity[0], 0), (void*)ISI_fn_dGetVertexRLILODLightMapU(_hIPO->hReceivedLightIntensity, 0), ISI_fn_xGetNbVertexRLILOD(_hIPO->a_hRadiosity[0], 0) * sizeof(float));
+        return 1;
+    }
+    return 0;
+}
+
 void IPO_fn_vLevelReInitRLI(void)
 {
     IPO_g_cBlockingTransitions = 1;

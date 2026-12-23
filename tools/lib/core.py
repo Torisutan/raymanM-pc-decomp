@@ -151,14 +151,14 @@ def shingles(tokens, n=3):
 
 
 # ---------------------------------------------------------------- VC6 compile + compare
-def compile_c(src, outdir, extra=(), include=()):
+def compile_c(src, outdir, extra=(), include=(), flags=None):
     """Compile `src` with RaymanM's compiler; return (obj_path, stderr+stdout tail) - obj None on error."""
     os.makedirs(outdir, exist_ok=True)
     env = dict(os.environ)
     env["PATH"] = os.pathsep.join(VC6_BIN + [env.get("PATH", "")])
     env["INCLUDE"] = ";".join(list(include) + [os.path.join(VC6, "VC98", "Include")])
     obj = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0] + ".obj")
-    cmd = [os.path.join(VC6_BIN[0], "CL.EXE")] + CC_FLAGS + list(extra) + ["/Fo" + obj, src]
+    cmd = [os.path.join(VC6_BIN[0], "CL.EXE")] + (flags or CC_FLAGS) + list(extra) + ["/Fo" + obj, src]
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
     ok = p.returncode == 0 and os.path.exists(obj)
     return (obj if ok else None), p.stdout + p.stderr

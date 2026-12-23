@@ -79,6 +79,71 @@ MTH_tdxReal __cdecl fn_xDistanceBetweenPersoAndWP(HIE_tdstSuperObject *p_SuperOb
     return (MTH3D_M_xNormVector(&stVertex1));
 }
 
+MTH_tdxReal fn_xInternalDistance(MTH3D_tdstVector *p_stVector, unsigned char ucFlags)
+{
+    MTH_tdxReal xX, xY, xZ;
+
+    xX = MTH3D_M_xGetXofVector(p_stVector);
+    xY = MTH3D_M_xGetYofVector(p_stVector);
+    xZ = MTH3D_M_xGetZofVector(p_stVector);
+
+    switch (ucFlags)
+    {
+
+        case C_DISTANCE_X:
+            return (xX);
+        case C_DISTANCE_Y:
+            return (xY);
+        case C_DISTANCE_Z:
+            return (xZ);
+
+        case C_DISTANCE_XY:
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)));
+        case C_DISTANCE_XZ:
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xZ)));
+        case C_DISTANCE_YZ:
+            return MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xY), MTH_M_xSqr(xZ)));
+        case C_DISTANCE_XYZ:
+            return (MTH3D_M_xNormVector(p_stVector));
+        default:
+            return 0;
+            break;
+    }
+}
+
+MTH_tdxReal fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject *p_SuperObjPerso1, HIE_tdstSuperObject *p_SuperObjPerso2, unsigned char ucFlags)
+{
+    MTH3D_tdstVector stVertex1, stVertex2;
+    POS_tdstCompletePosition stMatrix;
+
+    if (ucFlags & DISTANCE_TO_CENTER_OF_BOUNDING_VOLUME)
+    {
+        fn_vGetCenterOfBoundingVolume(p_SuperObjPerso1, &stVertex1);
+        fn_vGetCenterOfBoundingVolume(p_SuperObjPerso2, &stVertex2);
+    }
+    else
+    {
+            {
+        MTH3D_tdstVector *p_stTrans = (MTH3D_tdstVector *)&p_SuperObjPerso1->hGlobalMatrix->stTransformMatrix.stCol_3;
+        MTH3D_M_vCopyVector(&stVertex1, p_stTrans);
+    }
+            {
+        MTH3D_tdstVector *p_stTrans = (MTH3D_tdstVector *)&p_SuperObjPerso2->hGlobalMatrix->stTransformMatrix.stCol_3;
+        MTH3D_M_vCopyVector(&stVertex2, p_stTrans);
+    }
+    }
+    MTH3D_M_vSubVector(&stVertex1, &stVertex1, &stVertex2);
+
+    ucFlags &= C_DISTANCE_MASK;
+    if (ucFlags != C_DISTANCE_MASK)
+    {
+
+        POS_fn_vInvertIsoMatrix(&stMatrix, HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso2));
+        POS_fn_vMulMatrixVector(&stVertex1, &stMatrix, &stVertex1);
+    }
+    return (fn_xInternalDistance(&stVertex1, ucFlags));
+}
+
 /* 0x004E8120 */
 MTH_tdxReal __cdecl fn_xComputeDirectionAngle(MTH3D_tdstVector *p_stVector)
 {

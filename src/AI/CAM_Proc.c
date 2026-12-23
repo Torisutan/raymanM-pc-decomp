@@ -66,6 +66,51 @@ void CAM_fn_vChangeARealParameter
 	}
 }
 
+void CAM_fn_vActivateCamera
+(
+	MS_tdxHandleToCineinfo	_hCineInfo,
+	long					_lTypeOfChange,
+	ACP_tdxBool				_bActive
+)
+{
+
+    MS_tdxHandleToInternalCineinfo		hCineInfoCurrent;
+    MS_tdxHandleToInternalCineinfo		hCineInfoTest;
+
+	if (_lTypeOfChange == 1)
+	{
+		CAM_fn_vSetCineinfoWorkFromCurrent(_hCineInfo);
+		hCineInfoCurrent = _hCineInfo->hWork;
+		hCineInfoTest = hCineInfoCurrent;
+	}
+	else
+	{
+		hCineInfoCurrent = _hCineInfo->hCurrent;
+		if(_hCineInfo->ucVolIAFlags & C_VolIAFlags_CurrentAlreadyCopiedInWork)
+			hCineInfoTest = _hCineInfo->hWork;
+		else
+			hCineInfoTest = hCineInfoCurrent;
+	}
+
+	if (hCineInfoTest->bIsActive == _bActive)
+		return;
+
+	hCineInfoCurrent->bIsActive = _bActive;
+	if(_bActive == FALSE)
+		hCineInfoCurrent->eTypeOfViewport = CAM_e_NoViewport;
+
+	if (_lTypeOfChange != 1)
+	{
+		if(_bActive == FALSE)
+		{
+			_hCineInfo->hVisibility->eTypeOfViewport = CAM_e_NoViewport;
+			_hCineInfo->hWork->eTypeOfViewport = CAM_e_NoViewport;
+		}
+		_hCineInfo->hVisibility->bIsActive = _bActive;
+		_hCineInfo->hWork->bIsActive = _bActive;
+	}
+}
+
 /* 0x004E89F0 */
 void CAM_fn_vChangeAVectorParameter
 (

@@ -139,6 +139,14 @@ extern void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject* hSO);
 extern void MAT_fn_vGetRotationVectorBaseI(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stVecI);
 extern void MAT_fn_vGetRotationVectors(MAT_tdstTransformation* _hMatrix, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK);
 
+extern void FUN_005238a0(MAT_tdstTransformation* _hMatrix, MTH3D_tdstVector* _p_stVector);
+
+void FUN_00506420(MTH3D_tdstVector* p_stVector, HIE_tdstSuperObject* p_SuperObjPerso)
+{
+    FUN_005238a0(p_SuperObjPerso->hGlobalMatrix, p_stVector);
+    MTH3D_M_vNegVector(p_stVector, p_stVector);
+}
+
 void fn_GetPersoNegativeSighting(MTH3D_tdstVector* p_stDest, HIE_tdstSuperObject* hSuperObjPerso)
 {
     MAT_fn_vGetRotationVectorBaseJ(hSuperObjPerso->hGlobalMatrix, p_stDest);

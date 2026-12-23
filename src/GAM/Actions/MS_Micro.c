@@ -282,6 +282,64 @@ void fn_vRemoveAllMicros()
 
 
 
+extern int fn_rGetMicroCoordinateX(int s32_ObjectId);
+extern int fn_rGetMicroCoordinateY(int s32_ObjectId);
+extern int fn_rGetMicroCoordinateZ(int s32_ObjectId);
+extern int fn_rGetMicroVelocityX(int s32_ObjectId);
+extern int fn_rGetMicroVelocityY(int s32_ObjectId);
+extern int fn_rGetMicroVelocityZ(int s32_ObjectId);
+extern int fn_rGetMicroNormalX(int s32_ObjectId);
+extern int fn_rGetMicroNormalY(int s32_ObjectId);
+extern int fn_rGetMicroNormalZ(int s32_ObjectId);
+extern int fn_rGetMicroTangentX(int s32_ObjectId);
+extern int fn_rGetMicroTangentY(int s32_ObjectId);
+extern int fn_rGetMicroTangentZ(int s32_ObjectId);
+extern int fn_bGetMicroPosition(int s32_ObjectId, _stVector *pst_Vector);
+extern long RetMicroSonoreFILTRE(long lObj);
+
+
+extern int fn_rGetMicroCoordinateX(int s32_ObjectId);
+extern int fn_rGetMicroCoordinateY(int s32_ObjectId);
+extern int fn_rGetMicroCoordinateZ(int s32_ObjectId);
+extern int fn_rGetMicroVelocityX(int s32_ObjectId);
+extern int fn_rGetMicroVelocityY(int s32_ObjectId);
+extern int fn_rGetMicroVelocityZ(int s32_ObjectId);
+extern int fn_rGetMicroNormalX(int s32_ObjectId);
+extern int fn_rGetMicroNormalY(int s32_ObjectId);
+extern int fn_rGetMicroNormalZ(int s32_ObjectId);
+extern int fn_rGetMicroTangentX(int s32_ObjectId);
+extern int fn_rGetMicroTangentY(int s32_ObjectId);
+extern int fn_rGetMicroTangentZ(int s32_ObjectId);
+extern int fn_bGetMicroPosition(int s32_ObjectId, _stVector *pst_Vector);
+extern long RetMicroSonoreFILTRE(long lObj);
+void __cdecl fn_vInitMicrosFunction(void)
+{
+   tdstAllRetMicroSound st_pfnRetMicroSound;
+
+   memset(&st_pfnRetMicroSound,0,sizeof(st_pfnRetMicroSound));
+   st_pfnRetMicroSound.X=(td_pfn_rRetSoundCoord)fn_rGetMicroCoordinateX;
+   st_pfnRetMicroSound.Y=(td_pfn_rRetSoundCoord)fn_rGetMicroCoordinateY;
+   st_pfnRetMicroSound.Z=(td_pfn_rRetSoundCoord)fn_rGetMicroCoordinateZ;
+   st_pfnRetMicroSound.VX=(td_pfn_rRetSoundCoord)fn_rGetMicroVelocityX;
+   st_pfnRetMicroSound.VY=(td_pfn_rRetSoundCoord)fn_rGetMicroVelocityY;
+   st_pfnRetMicroSound.VZ=(td_pfn_rRetSoundCoord)fn_rGetMicroVelocityZ;
+   st_pfnRetMicroSound.DNX=(td_pfn_rRetSoundCoord)fn_rGetMicroNormalX;
+   st_pfnRetMicroSound.DNY=(td_pfn_rRetSoundCoord)fn_rGetMicroNormalY;
+   st_pfnRetMicroSound.DNZ=(td_pfn_rRetSoundCoord)fn_rGetMicroNormalZ;
+   st_pfnRetMicroSound.DTX=(td_pfn_rRetSoundCoord)fn_rGetMicroTangentX;
+   st_pfnRetMicroSound.DTY=(td_pfn_rRetSoundCoord)fn_rGetMicroTangentY;
+   st_pfnRetMicroSound.DTZ=(td_pfn_rRetSoundCoord)fn_rGetMicroTangentZ;
+   st_pfnRetMicroSound.Filtre=(td_pfn_lRetSoundLong)RetMicroSonoreFILTRE;
+   st_pfnRetMicroSound.pfnPosition=(td_pfn_bRetSoundVector)fn_bGetMicroPosition;
+   st_pfnRetMicroSound.pfnVelocity=(td_pfn_bRetSoundVector)fn_bGetMicroVelocity;
+   st_pfnRetMicroSound.pfnNormal=(td_pfn_bRetSoundVector)fn_bGetMicroNormal;
+   st_pfnRetMicroSound.pfnTangent=(td_pfn_bRetSoundVector)fn_bGetMicroTangent;
+
+   SND_fn_vSetRetMicroSound(&st_pfnRetMicroSound);
+   LST2_M_DynamicInitAnchor(&g_stIndexMicrosList.hMicrosList);
+}
+
+
 int fn_bGetMicroPosition(int s32_ObjectId, _stVector *pst_Vector)
 {
     tdstEngineObject *h_Micro;
@@ -456,6 +514,18 @@ int fn_rGetMicroNormalY(int s32_ObjectId)
     r_Answer = 0;
     if (fn_bGetMicroNormal(s32_ObjectId, &st_Vector)) {
         r_Answer = (int)(st_Vector.f32y * 65536.0f);
+    }
+    return r_Answer;
+}
+
+
+int fn_rGetMicroNormalZ(int s32_ObjectId)
+{
+    _stVector st_Vector;
+    int r_Answer;
+    r_Answer = 0;
+    if (fn_bGetMicroNormal(s32_ObjectId, &st_Vector)) {
+        r_Answer = (int)(st_Vector.f32z * 65536.0f);
     }
     return r_Answer;
 }

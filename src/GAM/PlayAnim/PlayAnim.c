@@ -222,6 +222,77 @@ void __cdecl PLA_fn_vReleaseSuperObjectInHeap(HIE_tdxHandleToSuperObject _hSupOb
 
 
 
+float FUN_004324a0(HIE_tdstSuperObject *p_stActorSO, HIE_tdstSuperObject *hCam)
+{
+    MTH3D_tdstVector stVertex1, stVertex2;
+    MTH3D_tdstVector *p_stTranslation;
+
+    p_stTranslation = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(p_stActorSO));
+    MTH3D_M_vCopyVector(&stVertex1, p_stTranslation);
+    p_stTranslation = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hCam));
+    MTH3D_M_vCopyVector(&stVertex2, p_stTranslation);
+    MTH3D_M_vSubVector(&stVertex1, &stVertex1, &stVertex2);
+    return (MTH3D_M_xNormVector(&stVertex1));
+}
+
+
+extern float FUN_004324a0(HIE_tdstSuperObject *p_stActorSO, HIE_tdstSuperObject *hCam);
+BOOL PLA_bCheckDistForMorph(HIE_tdstSuperObject *p_stActorSO)
+{
+    unsigned char i;
+    float xResult, xNorm;
+    MS_tdxHandleTo3dData h_Current3dData;
+
+    xResult = MTH_C_InfinitPlus;
+    h_Current3dData = M_GetMSHandle(p_stActorSO, 3dData);
+    for (i = 0; i < g_stEngineStructure.ucNumberOfPlayersInMultiMode; i++)
+    {
+        xNorm = FUN_004324a0(p_stActorSO, CAM_fn_hGetActiveCamera(i));
+        if (xNorm < xResult)
+            xResult = xNorm;
+    }
+    return (h_Current3dData->xDistNoMorphing > xResult);
+}
+
+
+extern float FUN_004324a0(HIE_tdstSuperObject *p_stActorSO, HIE_tdstSuperObject *hCam);
+BOOL PLA_bCheckDistForDEnv(HIE_tdstSuperObject *p_stActorSO)
+{
+    unsigned char i;
+    float xResult, xNorm;
+    MS_tdxHandleTo3dData h_Current3dData;
+
+    xResult = MTH_C_InfinitPlus;
+    h_Current3dData = M_GetMSHandle(p_stActorSO, 3dData);
+    for (i = 0; i < g_stEngineStructure.ucNumberOfPlayersInMultiMode; i++)
+    {
+        xNorm = FUN_004324a0(p_stActorSO, CAM_fn_hGetActiveCamera(i));
+        if (xNorm < xResult)
+            xResult = xNorm;
+    }
+    return (h_Current3dData->xDistNoDEnv > xResult);
+}
+
+
+extern float FUN_004324a0(HIE_tdstSuperObject *p_stActorSO, HIE_tdstSuperObject *hCam);
+BOOL PLA_bCheckDistForInterpol(HIE_tdstSuperObject *p_stActorSO)
+{
+    unsigned char i;
+    float xResult, xNorm;
+    MS_tdxHandleTo3dData h_Current3dData;
+
+    xResult = MTH_C_InfinitPlus;
+    h_Current3dData = M_GetMSHandle(p_stActorSO, 3dData);
+    for (i = 0; i < g_stEngineStructure.ucNumberOfPlayersInMultiMode; i++)
+    {
+        xNorm = FUN_004324a0(p_stActorSO, CAM_fn_hGetActiveCamera(i));
+        if (xNorm < xResult)
+            xResult = xNorm;
+    }
+    return (h_Current3dData->xDistNoInterpol > xResult);
+}
+
+
 int fn_iCompareMorphData(const tdstMorphData *p_stFirstElement, const tdstMorphData *p_stSecondElement)
 {
     if (p_stFirstElement->uwChannelNumber < p_stSecondElement->uwChannelNumber)
@@ -259,7 +330,6 @@ extern void MAT_fn_vSetIdentity(MAT_tdstTransformation* p_stMatrix);
 extern void MAT_fn_vSetScale(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stScale);
 extern void PLA_fn_vReleaseSupObjInHeap(HIE_tdstSuperObject* p_stSO);
 extern tdstMorphData* PLA_fn_p_stGetMorphData(tdstAnim3d* p_stAnim, int uwChannel, unsigned short uwFrame);
-extern unsigned char PLA_bCheckDistForMorph(HIE_tdstSuperObject* p_stActorSO);
 extern void fn_vChangeStorageBank(unsigned char ucStorageBank);
 extern int gp_stMorphData;
 extern float PLA_fn_xGetFrame(float _xFrame);

@@ -792,3 +792,12 @@ void __cdecl fn_vTimerGetCounter(short i_TypeOfCount, void *p_vTarget)
         break;
     }
 }
+
+
+void fn_vTimerWait(unsigned long ulTicksToWait)
+{
+    unsigned long ulStart = timeGetTime();
+
+    while (timeGetTime() - ulStart < ulTicksToWait)
+        ;
+}

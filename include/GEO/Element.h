@@ -81,6 +81,7 @@ typedef struct GEO_tdstElementIndexedTriangles_
 
   unsigned long					ulUnknown2C;
   unsigned char					bVisibleInPortal;
+  unsigned char					ucUnknown31;
   ACP_tdxIndex					xUnknown32;
   unsigned long					a6_ulUnknown34[6];
 } GEO_tdstElementIndexedTriangles ;

@@ -97,6 +97,25 @@ unsigned char __cdecl fn_ucGetFieldPosition(HIE_tdstSuperObject *hSuperObjPerso,
 	return(C_VALID_GET);
 }
 
+unsigned char fn_ucGetFieldOrientation(HIE_tdstSuperObject *hSuperObjPerso, tdstGetSetParam *p_stGetSetParam)
+{
+	MTH3D_tdstVector stVertexDirection, stVertex;
+
+	MTH3D_M_vSetVectorElements(&stVertexDirection, MTH_C_ZERO, MTH_C_MinusONE, MTH_C_ZERO);
+	POS_fn_vMulMatrixVertex(&stVertexDirection,HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso),&stVertexDirection);
+
+	    {
+        MTH3D_tdstVector *p_stTrans = (MTH3D_tdstVector *)&hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
+        MTH3D_M_vCopyVector(&stVertex, p_stTrans);
+    }
+
+	MTH3D_M_vSubVector(&stVertexDirection, &stVertexDirection, &stVertex);
+	MTH3D_M_vNormalizeVector(&stVertexDirection,&stVertexDirection);
+
+	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,&stVertexDirection);
+	return(C_VALID_GET);
+}
+
 /* 0x00506EE0 */
 unsigned char __cdecl fn_ucGetFieldSpeed(HIE_tdstSuperObject *hSuperObjPerso,
                                          tdstGetSetParam *p_stGetSetParam)
@@ -281,5 +300,10 @@ unsigned char fn_ucGetFieldSystemTime(void* p_stContext, tdstGetSetParam* p_stGe
     GetLocalTime(&stTime);
     p_stGetSetParam->uParam.lValue = ((stTime.wHour * 60 + stTime.wMinute) * 60 + stTime.wSecond) * 1000 + stTime.wMilliseconds;
     p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}
+
+unsigned char fn_ucSetFieldSystemDate(void)
+{
     return 1;
 }

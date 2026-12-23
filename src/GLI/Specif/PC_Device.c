@@ -44,6 +44,45 @@ void FUN_00402EA0(long lParam);
 void FUN_00412AC0(void *p_v1, void *p_v2);
 void FUN_00412C10(void *p_v);
 
+extern void FUN_0040E250(void);
+
+void FUN_0040E240(void)
+{
+    GLI_g_ulVertexShader = 0;
+    FUN_0040E250();
+}
+
+IDirect3DSurface8 *GLI_g_p_stBackBuffer;
+long               GLI_g_lNbSurfacesReleased;
+IDirect3DTexture8 *GLI_g_p_stStageTexture0;
+IDirect3DTexture8 *GLI_g_p_stStageTexture1;
+
+void FUN_0040E250(void)
+{
+    if (GLI_g_p_stD3DDevice)
+        GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
+    if (GLI_g_p_stBackBuffer)
+    {
+        GLI_g_lNbSurfacesReleased++;
+        GLI_g_p_stBackBuffer->lpVtbl->Release(GLI_g_p_stBackBuffer);
+        GLI_g_p_stBackBuffer = NULL;
+    }
+    if (GLI_g_p_stStageTexture1)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 1, NULL);
+        GLI_g_p_stStageTexture1 = NULL;
+    }
+    if (GLI_g_p_stStageTexture0)
+    {
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
+        GLI_g_p_stStageTexture0 = NULL;
+    }
+    while (GLI_g_p_stD3DDevice->lpVtbl->Release(GLI_g_p_stD3DDevice) != 0)
+        ;
+    while (GLI_g_p_stD3D->lpVtbl->Release(GLI_g_p_stD3D) != 0)
+        ;
+}
+
 void __cdecl FUN_0040E300(long lParam1, long lParam2)
 {
     GLI_g_lUnknown5AE6B4 = lParam2;
@@ -87,6 +126,11 @@ void __cdecl FUN_0040E4A0(void)
     }
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 0, NULL, 0);
     GLI_g_p_stD3DDevice->lpVtbl->SetStreamSource(GLI_g_p_stD3DDevice, 1, NULL, 0);
+}
+
+long FUN_0040E530(HWND hWnd)
+{
+    return 1;
 }
 
 void __cdecl FUN_0040E5D0(char *p_szIdentifier)

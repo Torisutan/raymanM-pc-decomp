@@ -112,3 +112,129 @@ void GLI_vSetSinEffetBase(float xBase)
 {
     GLI_fSinEffectBase = xBase;
 }
+
+extern long a3_lSinEffectFreq[3];
+
+float g_xSinusSizeMulx = 1.0f;
+float g_xSinusSizeMuly = 1.0f;
+float g_xSinusSizeMulz = 1.0f;
+int   a3_lSinEffectFreqRLISaved[3];
+float a3_xSinEffectBaseRLI[3];
+float a3_xSinEffectBaseRLISaved[3];
+
+void GLI_vSaveSinusContext(void)
+{
+    a3_lSinEffectFreqRLISaved[0] = a3_lSinEffectFreqRLI[0];
+    a3_lSinEffectFreqRLISaved[1] = a3_lSinEffectFreqRLI[1];
+    a3_lSinEffectFreqRLISaved[2] = a3_lSinEffectFreqRLI[2];
+    a3_xSinEffectBaseRLISaved[0] = a3_xSinEffectBaseRLI[0];
+    a3_xSinEffectBaseRLISaved[1] = a3_xSinEffectBaseRLI[1];
+    a3_xSinEffectBaseRLISaved[2] = a3_xSinEffectBaseRLI[2];
+    a3_lSinEffectFreqSaved[0] = a3_lSinEffectFreq[0];
+    a3_lSinEffectFreqSaved[1] = a3_lSinEffectFreq[1];
+    a3_lSinEffectFreqSaved[2] = a3_lSinEffectFreq[2];
+    a3_xSinEffectBaseSaved[0] = a3_xSinEffectBase[0];
+    a3_xSinEffectBaseSaved[1] = a3_xSinEffectBase[1];
+    a3_xSinEffectBaseSaved[2] = a3_xSinEffectBase[2];
+    stSinEffectAmpSaved = stSinEffectAmp;
+    stSinEffectVectorSaved = stSinEffectVector;
+    xSinusEffectDepthStartSaved = xSinusEffectDepthStart;
+    g_cSinusEffectStateSaved = g_cSinusEffectState;
+    g_cSinusEffectFlagSaved = g_cSinusEffectFlag;
+}
+
+void GLI_vRestoreSinusContext(void)
+{
+    a3_lSinEffectFreqRLI[0] = a3_lSinEffectFreqRLISaved[0];
+    a3_lSinEffectFreqRLI[1] = a3_lSinEffectFreqRLISaved[1];
+    a3_lSinEffectFreqRLI[2] = a3_lSinEffectFreqRLISaved[2];
+    a3_xSinEffectBaseRLI[0] = a3_xSinEffectBaseRLISaved[0];
+    a3_xSinEffectBaseRLI[1] = a3_xSinEffectBaseRLISaved[1];
+    a3_xSinEffectBaseRLI[2] = a3_xSinEffectBaseRLISaved[2];
+    a3_lSinEffectFreq[0] = a3_lSinEffectFreqSaved[0];
+    a3_lSinEffectFreq[1] = a3_lSinEffectFreqSaved[1];
+    a3_lSinEffectFreq[2] = a3_lSinEffectFreqSaved[2];
+    a3_xSinEffectBase[0] = a3_xSinEffectBaseSaved[0];
+    a3_xSinEffectBase[1] = a3_xSinEffectBaseSaved[1];
+    a3_xSinEffectBase[2] = a3_xSinEffectBaseSaved[2];
+    stSinEffectAmp = stSinEffectAmpSaved;
+    stSinEffectVector = stSinEffectVectorSaved;
+    xSinusEffectDepthStart = xSinusEffectDepthStartSaved;
+    g_cSinusEffectState = g_cSinusEffectStateSaved;
+    g_cSinusEffectFlag = g_cSinusEffectFlagSaved;
+}
+
+void GLI_fn_vSetSinusPreMultiplier(float X, float Y, float Z)
+{
+    g_xSinusSizeMulx = X;
+    g_xSinusSizeMuly = Y;
+    g_xSinusSizeMulz = Z;
+}
+
+void GLI_vUpdateEffectData(unsigned long _ulDeltaT)
+{
+    float xFactor;
+
+    xFactor = 0.0128f * (float)_ulDeltaT;
+    a3_xSinEffectBase[0] += a3_lSinEffectFreq[0] * xFactor;
+    a3_xSinEffectBase[1] += a3_lSinEffectFreq[1] * xFactor;
+    a3_xSinEffectBase[2] += a3_lSinEffectFreq[2] * xFactor;
+    a3_xSinEffectBaseRLI[0] += a3_lSinEffectFreqRLI[0] * xFactor;
+    a3_xSinEffectBaseRLI[1] += a3_lSinEffectFreqRLI[1] * xFactor;
+    a3_xSinEffectBaseRLI[2] += a3_lSinEffectFreqRLI[2] * xFactor;
+}
+
+void __cdecl GLI_vSinusEffetOn3DVertex(float *p_xPoint)
+{
+    MTH_tdxReal xBase;
+    MTH_tdxReal xNewX, xNewY, xNewZ;
+    MTH_tdxReal xIndex;
+
+    if (GLI_BIG_GLOBALS->lDisplayMenuIsDetected != 0)
+        xBase = GLI_fSinEffectBase;
+    else
+        xBase = GLI_PC_g_xFloatToIntMagic;
+    xIndex = a3_xSinEffectBase[0] + (p_xPoint[1] * g_xSinusSizeMuly + p_xPoint[2] * g_xSinusSizeMulz) + xBase;
+    xNewX = p_xPoint[0] + stSinEffectAmp.xX * a64_fSinTable[(*(unsigned long *)&xIndex) & 0x3f];
+    xIndex = a3_xSinEffectBase[1] + (p_xPoint[2] * g_xSinusSizeMulz + p_xPoint[0] * g_xSinusSizeMulx) + xBase;
+    xNewY = p_xPoint[1] + stSinEffectAmp.xY * a64_fSinTable[(*(unsigned long *)&xIndex) & 0x3f];
+    xIndex = a3_xSinEffectBase[2] + (p_xPoint[1] * g_xSinusSizeMuly + p_xPoint[0] * g_xSinusSizeMulx) + xBase;
+    xNewZ = p_xPoint[2] + stSinEffectAmp.xZ * a64_fSinTable[(*(unsigned long *)&xIndex) & 0x3f];
+    p_xPoint[0] = xNewX;
+    p_xPoint[1] = xNewY;
+    p_xPoint[2] = xNewZ;
+}
+
+void __cdecl GLI_vInitWaterplaneModule(void)
+{
+    long lCounter;
+
+    GLI_PC_g_xFloatToIntMagic = (float)(pow(2.0, 23.0) * 3.0);
+    if (GLI_PC_s_bCosTableNotInit)
+    {
+        for (lCounter = 0; lCounter < 64; lCounter++)
+            a64_fSinTable[lCounter] = (float)(2.0 * cos((double)(3.1415927f / 32.0f) * lCounter));
+    }
+    GLI_PC_s_bCosTableNotInit = 0;
+    stSinEffectAmp.xX = 1.0f;
+    stSinEffectAmp.xY = 0.0f;
+    stSinEffectAmp.xZ = 0.0f;
+    g_xSinusSizeMulx = 1.0f;
+    g_xSinusSizeMuly = 1.0f;
+    g_xSinusSizeMulz = 1.0f;
+    a3_lSinEffectFreq[0] = 1;
+    a3_lSinEffectFreq[1] = 0;
+    a3_lSinEffectFreq[2] = 0;
+    a3_xSinEffectBase[0] = 0.0f;
+    a3_xSinEffectBase[1] = 0.0f;
+    a3_xSinEffectBase[2] = 0.0f;
+    a3_lSinEffectFreqRLI[0] = 1;
+    a3_lSinEffectFreqRLI[1] = 0;
+    a3_lSinEffectFreqRLI[2] = 0;
+    a3_xSinEffectBaseRLI[0] = 0.0f;
+    a3_xSinEffectBaseRLI[1] = 0.0f;
+    a3_xSinEffectBaseRLI[2] = 0.0f;
+    xSinusEffectDepthStart = 0x41200000;
+    g_cSinusEffectState = 0;
+    g_cSinusEffectFlag = 0;
+}
