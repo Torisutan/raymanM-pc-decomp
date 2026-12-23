@@ -5,6 +5,8 @@
 
 LST2_M_DynamicUseListOf(tdxHandleToFamilyList);
 LST2_M_StaticUseListOf(tdxHandleToState);
+LST2_M_StaticUseListOf(tdxHandleToSubAnim);
+LST2_M_DynamicUseListOf(tdxHandleToSubAnimInUse);
 LST2_M_StaticUseListOf(tdxHandleToTransition);
 LST2_M_StaticUseListOf(tdxHandleToProhibit);
 LST2_M_StaticUseListOf(tdxHandleToObjectsTablesList);

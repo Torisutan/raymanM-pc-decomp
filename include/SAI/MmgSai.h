@@ -38,17 +38,14 @@ void SAI_fn_vMemoryLogFile(void *p_vPointer,unsigned char ucAction,char *szFile,
 
 EXTERN unsigned char SAI_g_ucMemoryBlockUsed;
 
+#include "HMU.h"
+
 
 #define M_SAIChooseMemoryBlock() Mmg_M_SetModeAlloc4Ch(SAI,(unsigned char)SAI_g_ucMemoryBlockUsed,C_ucMmgDefaultChannel)
 
 
 #if !defined(U64) && !defined(NITRO)
-#define M_SAIAlloc(Var, cast, ucSize)\
-{\
-	M_SAIChooseMemoryBlock();\
-	Var = (cast) Mmg_fn_p_vAlloc4Ch(ucSize,C_ucMmgDefaultChannel);\
- SAI_fn_vMemoryLogFile(Var,SAI_C_ActionMalloc,__FILE__,__LINE__); \
-}
+#define M_SAIAlloc(Var, cast, ucSize) Var = (cast)HMU_fn_p_vMalloc(ucSize, 0)
 
 #define M_SAIReAlloc(Var,AdrScr,cast, ucSize)\
 {\
@@ -57,13 +54,7 @@ EXTERN unsigned char SAI_g_ucMemoryBlockUsed;
  SAI_fn_vMemoryLogFile(Var,SAI_C_ActionRealloc,__FILE__,__LINE__); \
 }
 
-#define M_SAIFree(p_cAdr) \
-{\
- SAI_fn_vMemoryLogFile(p_cAdr,SAI_C_ActionFree,__FILE__,__LINE__); \
-	M_SAIChooseMemoryBlock();\
- Mmg_fn_vFree4Ch(p_cAdr,C_ucMmgDefaultChannel);\
- p_cAdr=NULL; \
-}
+#define M_SAIFree(p_cAdr) HMU_fn_vFree((void **)&p_cAdr, 0)
 #endif
 
 #endif

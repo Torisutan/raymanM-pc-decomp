@@ -2,6 +2,7 @@
 #define RAYMAN2_GAM_ZEMEM_H
 
 #include "GAM/Header.h"
+#include "HMU.h"
 
 #define ACP_TextMemoryChannel          0
 #define ACP_FixMemoryChannel           1
@@ -22,14 +23,9 @@ void fn_vFreeLevelAllowedMemory(void);
 #define GAM_C_ActionRealloc 1
 #define GAM_C_ActionFree    2
 
-#define M_p_GameMallocInHLM(ulSize) \
- fnp_vGameMallocInHLM(ulSize)
+#define M_p_GameMallocInHLM(ulSize) HMU_fn_p_vMalloc(ulSize, 0)
 
-#define M_GameFreeInHLM(p_vPointer) \
-{ \
- fn_vGameFreeInHLM((void*)p_vPointer); \
- p_vPointer = NULL; \
-}
+#define M_GameFreeInHLM(p_vPointer) HMU_fn_vFree((void **)&p_vPointer, 0)
 
 EXTERN unsigned char GAM_g_ucHLMMemoryBlock;
 

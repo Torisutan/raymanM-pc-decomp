@@ -37,6 +37,17 @@ void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
 
 void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain);
 
+/* 0x00444F60 */
+MS_tdxHandleToBrain __cdecl fn_h_BrainRealAlloc(void)
+{
+    MS_tdxHandleToBrain h_Brain;
+
+    h_Brain = (MS_tdxHandleToBrain)M_p_GameMallocInHLM(fn_ulBrainSizeOf());
+    fn_vFirstInitBrain(h_Brain);
+
+    return(h_Brain);
+}
+
 /* 0x00444F80 */
 void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain)
 {

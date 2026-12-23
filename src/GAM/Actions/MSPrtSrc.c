@@ -51,6 +51,19 @@ void __cdecl fn_vMSPrtSrcAlloc(struct tdstEngineObject_ *p_stObject)
     fn_vMSPrtSrcInitValueSAI(p_stObject->h_MSPrtSrc);
 }
 
+/* 0x00443D20 */
+void __cdecl fn_vMSPrtSrcFree(struct tdstEngineObject_ *p_stObject)
+{
+    if (p_stObject==NULL)
+        M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+    if (p_stObject->h_MSPrtSrc==NULL)
+        M_GameFatalError(E_uwGameMiniStructNull);
+
+    fn_vMSPrtSrcFreeInitValueSAI(p_stObject->h_MSPrtSrc);
+    M_GameFreeInHLM(p_stObject->h_MSPrtSrc);
+}
+
 /* 0x00443E30 */
 void __cdecl fn_vMSPrtSrcDesinit(struct tdstEngineObject_ *p_stObject, int eObjectInit)
 {

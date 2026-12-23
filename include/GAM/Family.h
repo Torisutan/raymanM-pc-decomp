@@ -14,6 +14,8 @@ typedef struct tdstFamilyList_
 
  LST2_M_StaticAnchorDeclaration(tdxHandleToState) hForStateArray;
 
+ LST2_M_StaticAnchorDeclaration(tdxHandleToSubAnim) hForSubAnimArray;
+
  tdxHandleToObjectsTablesList h_DefaultObjectsTable;
 
  LST2_M_StaticAnchorDeclaration(tdxHandleToObjectsTablesList) hForObjectsTablesList;

@@ -66,6 +66,34 @@ void CAM_fn_vLoadCameraConstants(void)
 	CAM_g_stCameraConstants.wFlags = 0;
 }
 
+/* 0x00442CD0 */
+void CAM_fn_vCineinfoFree(struct tdstEngineObject_ *_p_stObject)
+{
+	if (_p_stObject == NULL)
+		M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+	if (_p_stObject->h_Cineinfo == NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
+
+	if (_p_stObject->h_Cineinfo->hInit == NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
+	M_GameFreeInHLM(_p_stObject->h_Cineinfo->hInit);
+
+	if (_p_stObject->h_Cineinfo->hCurrent == NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
+	M_GameFreeInHLM(_p_stObject->h_Cineinfo->hCurrent);
+
+	if (_p_stObject->h_Cineinfo->hVisibility == NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
+	M_GameFreeInHLM(_p_stObject->h_Cineinfo->hVisibility);
+
+	if (_p_stObject->h_Cineinfo->hWork == NULL)
+		M_GameFatalError(E_uwGameMiniStructNull);
+	M_GameFreeInHLM(_p_stObject->h_Cineinfo->hWork);
+
+	M_GameFreeInHLM(_p_stObject->h_Cineinfo);
+}
+
 /* 0x00442ED0 */
 void __cdecl CAM_fn_vUpdateTargetPosition(struct tdstCineinfo_ *hCineinfo)
 {
@@ -152,6 +180,17 @@ void CAM_fn_vSetCineinfoCurrentFromVisibility(MS_tdxHandleToCineinfo _hCineinfo)
 void CAM_fn_vSetCineinfoWorkFromVisibility(MS_tdxHandleToCineinfo _hCineinfo)
 {
 	*_hCineinfo->hWork = *_hCineinfo->hVisibility;
+}
+
+/* 0x00443220 */
+void CAM_fn_vSetCameraInList(struct HIE_tdstSuperObject_ *_hSupObjectCamera)
+{
+	tdstNodeCamera	*p_stTempNodeCamera;
+
+	p_stTempNodeCamera=(tdstNodeCamera *)M_p_GameMallocInHLM(sizeof(tdstNodeCamera));
+	p_stTempNodeCamera->p_stSuperObjectCamera = _hSupObjectCamera;
+	LST2_M_DynamicInitElement(p_stTempNodeCamera);
+	LST2_M_DynamicAddTail(&g_stEngineStructure.hCameraList,p_stTempNodeCamera);
 }
 
 /* 0x00443290 */

@@ -1,3 +1,4 @@
+#include "COL/CollObj.h"
 #include "GAM.h"
 #include "GAM/Actions/StdGame.h"
 #include "GEO/GeoObj.h"
@@ -16,8 +17,8 @@
 #define C_ucNbElementsInGeometricAccelerator 4
 #define C_ucNumberBidulesInElements          10
 
-ACP_tdxHandleOfObject g_hCollisionGeoObj;
-ACP_tdxHandleOfObject g_hStaticCollisionGeoObj;
+COL_tdstCollideObject *g_hCollisionGeoObj;
+COL_tdstCollideObject *g_hStaticCollisionGeoObj;
 
 #include "GAM/PhysiCol.h"
 #define D_ZdxStuff_StructureDefine
@@ -35,7 +36,7 @@ void fn_vGetAllObjectsInModuleZdd( HIE_tdstSuperObject *hSuperObj, unsigned char
 
 void fn_vDetectAllObjectsInThisModule( HIE_tdstSuperObject *_hCharacter, ACP_tdxHandleOfObject _hModule, POS_tdstCompletePosition * _p_stMatrix, HIE_tdstSuperObject * * _p_hSuperObjTable, long _lMaxNumberOfObjects, long * _lCurrentNumberOfObjects);
 
-void fn_vGetAllCharacterInContactWithThisGeoObj( HIE_tdstSuperObject *_hSuperObj, ACP_tdxHandleOfObject _hGeoObj, POS_tdstCompletePosition *_hMatrix, HIE_tdstSuperObject **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberOfObjects);
+void fn_vGetAllCharacterInContactWithThisGeoObj( HIE_tdstSuperObject *_hSuperObj, COL_tdstCollideObject *_hGeoObj, POS_tdstCompletePosition *_hMatrix, HIE_tdstSuperObject **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberOfObjects);
 
 #include "GAM/ChanList.h"
 #include "GAM/Collisio.h"
@@ -49,7 +50,7 @@ void fn_vGetAllCharacterInContactWithThisGeoObj( HIE_tdstSuperObject *_hSuperObj
 void fn_vGetAllCharactersInContactWithThisModuleZde( HIE_tdstSuperObject *_hSuperObj, unsigned char _ucChannelNumber, HIE_tdstSuperObject **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberofObjects);
 
 /* 0x0042FB10 */
-ACP_tdxHandleOfObject fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
+COL_tdstCollideObject *fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
                                            unsigned char _ucZoneType,
                                            unsigned char _ucZoneNumber)
 {
@@ -68,7 +69,7 @@ ACP_tdxHandleOfObject fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
         p_stGeoZdxList = LST2_M_StaticGetFirstElement(&p_stZdxList->hGeoZdxList);
         for (xI = 0; xI < _ucZoneNumber; xI++)
             p_stGeoZdxList = LST2_M_StaticGetNextElement(p_stGeoZdxList);
-        return (ACP_tdxHandleOfObject)p_stGeoZdxList->hGeoObj;
+        return (COL_tdstCollideObject *)p_stGeoZdxList->hGeoObj;
     }
     else if (ePrivilege == edmPriviligedDefault)
     {
@@ -90,7 +91,7 @@ ACP_tdxHandleOfObject fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
                 p_stGeoZdxList = LST2_M_StaticGetFirstElement(&p_stZdxList->hGeoZdxList);
                 for (xI = 0; xI < _ucZoneNumber; xI++)
                     p_stGeoZdxList = LST2_M_StaticGetNextElement(p_stGeoZdxList);
-                return (ACP_tdxHandleOfObject)p_stGeoZdxList->hGeoObj;
+                return (COL_tdstCollideObject *)p_stGeoZdxList->hGeoObj;
             }
         }
     }
@@ -98,7 +99,7 @@ ACP_tdxHandleOfObject fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
 }
 
 /* 0x0042FD00 */
-ACP_tdxBool fn_bIsCharacterInZdd(ACP_tdxHandleOfObject _hGeoObj,POS_tdstCompletePosition * _p_stMatrix,HIE_tdstSuperObject *_hCharacter)
+ACP_tdxBool fn_bIsCharacterInZdd(COL_tdstCollideObject *_hGeoObj,POS_tdstCompletePosition * _p_stMatrix,HIE_tdstSuperObject *_hCharacter)
 {
    POS_tdstCompletePosition stMatrix;
    MTH3D_tdstVector stPosition;
@@ -127,7 +128,7 @@ unsigned short fn_uwGetIndexFromZdxIndexList(tdstZdxIndexList * p_stZdxIndexList
 }
 
 /* 0x00430070 */
-ACP_tdxHandleOfObject fn_hGetGeometricZdxOfTypeAtIndex(
+COL_tdstCollideObject *fn_hGetGeometricZdxOfTypeAtIndex(
                   unsigned char ucZoneType,
                   unsigned short uwIndex,
                   HIE_tdxHandleToSuperObject hSuperObj)
@@ -145,7 +146,7 @@ ACP_tdxHandleOfObject fn_hGetGeometricZdxOfTypeAtIndex(
 /* 0x004300A0 */
 void fn_vGetAllCharactersInContactWithThisZde(HIE_tdstSuperObject *_hSuperObj,unsigned char _ucModuleOrCharacter,unsigned char _ucChannelNumber,HIE_tdstSuperObject **_hSuperObjTable,unsigned short *_p_uwNumber,GMT_tdxMask _wMaterialMask)
 {
-   ACP_tdxHandleOfObject hGeoObj;
+   COL_tdstCollideObject *hGeoObj;
    long lMaxNumberOfObjects;
    long lCurrentNumberOfObjects;
 
@@ -164,12 +165,12 @@ void fn_vGetAllCharactersInContactWithThisZde(HIE_tdstSuperObject *_hSuperObj,un
    *_p_uwNumber = (unsigned short)lCurrentNumberOfObjects;
 }
 
-ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(ACP_tdxHandleOfObject _hGeoObj, POS_tdstCompletePosition *_hMatrix, HIE_tdstSuperObject *_hCharacter, GMT_tdxMask _wMaterialMask);
+ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(COL_tdstCollideObject *_hGeoObj, POS_tdstCompletePosition *_hMatrix, HIE_tdstSuperObject *_hCharacter, GMT_tdxMask _wMaterialMask);
 
 /* 0x00430140 */
 void fn_vGetAllCharacterInContactWithThisGeoObj(
    HIE_tdstSuperObject *_hSuperObj,
-   ACP_tdxHandleOfObject _hGeoObj,
+   COL_tdstCollideObject *_hGeoObj,
    POS_tdstCompletePosition *_hMatrix,
    HIE_tdstSuperObject **_hSuperObjTable,
    GMT_tdxMask _wMaterialMask,
@@ -265,7 +266,7 @@ void fn_vGetAllCharactersInContactWithThisModuleZde(
  long *_p_lCurrentNumberofObjects)
 {
     HIE_tdstSuperObject *hModule;
-    ACP_tdxHandleOfObject hGeoObj;
+    COL_tdstCollideObject *hGeoObj;
     void *hPhysical;
     void *hPhyCollSet;
 
@@ -288,7 +289,7 @@ void fn_vGetAllCharactersInContactWithThisModuleZde(
 }
 
 /* 0x004303C0 */
-ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(ACP_tdxHandleOfObject _hGeoObj,
+ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(COL_tdstCollideObject *_hGeoObj,
                                                         POS_tdstCompletePosition *_hMatrix,
                                                         HIE_tdstSuperObject *_hCharacter,
                                                         GMT_tdxMask _wMaterialMask)
@@ -296,7 +297,7 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(ACP_tdxHandleOfObject _h
     ACP_tdxIndex xI;
     tdstZdxIndexList *p_stZdxIndex;
     tdstZoneSetList *p_stZoneSet;
-    ACP_tdxHandleOfObject hStaticGeoObj;
+    COL_tdstCollideObject *hStaticGeoObj;
     void *hPhysical;
     void *hPhyCollSet;
     GMT_tdxHandleToGameMaterial hMat1, hMat2;
@@ -424,14 +425,14 @@ ACP_tdxBool fn_bIsThisZdeInClashWithCharacterZdeOfTypes(ACP_tdxHandleOfObject _h
 }
 
 /* 0x00430690 */
-ACP_tdxHandleOfObject ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(
+COL_tdstCollideObject *ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(
             HIE_tdstSuperObject *_hCharacter,
             unsigned char _ucZoneType,
             unsigned char _ucModuleOrCharacter,
             unsigned char _ucChannelNumber,
             POS_tdstCompletePosition **_p_hMatrix)
 {
-    ACP_tdxHandleOfObject hGeoObj;
+    COL_tdstCollideObject *hGeoObj;
     HIE_tdstSuperObject  *hModule, *hModuleIfZoom;
     long                  lType;
     void                 *hPhysical;
@@ -485,7 +486,7 @@ ACP_tdxBool fn_bThisZdeFromOneVsAllZdeFromTwo(
             GMT_tdxMask _wMaterialMask)
 {
    POS_tdstCompletePosition *p_stMatrix;
-   ACP_tdxHandleOfObject hGeoObj;
+   COL_tdstCollideObject *hGeoObj;
 
    hGeoObj = ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(_hCharacterONE,C_ucTypeZde,_ucModuleOrCharacter,_ucChannelNumber,&p_stMatrix);
    if( !hGeoObj )
@@ -503,7 +504,7 @@ ACP_tdxBool fn_bThisZdeFromOneVsThisZdeFromTwo(
             unsigned char _ucChannelNumberForTWO)
 {
    POS_tdstCompletePosition *p_stMatrix1,*p_stMatrix2;
-   ACP_tdxHandleOfObject hGeoObj1,hGeoObj2;
+   COL_tdstCollideObject *hGeoObj1,*hGeoObj2;
    GMT_tdxHandleToGameMaterial hMat1,hMat2;
 
    hGeoObj1 = ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(_hCharacterONE,C_ucTypeZde,_ucModuleOrCharacterForONE,_ucChannelNumberForONE,&p_stMatrix1);
@@ -589,7 +590,7 @@ ACP_tdxBool fn_bThisTypeFromOneVsThisTypeFromTwo(
     ACP_tdxIndex xI;
     tdstZdxIndexList *p_stZdxIndex;
     tdstZoneSetList *p_stZoneSet;
-    ACP_tdxHandleOfObject hGeoObj1;
+    COL_tdstCollideObject *hGeoObj1;
     void *hPhysical;
     void *hPhyCollSet;
     CHN_tdxHandleToChannel hChannel;
@@ -691,7 +692,7 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByThisZddOfCharacterOne(
             HIE_tdstSuperObject *_hCharacterTWO)
 {
    POS_tdstCompletePosition * p_stMatrix;
-   ACP_tdxHandleOfObject hGeoObj;
+   COL_tdstCollideObject *hGeoObj;
 
    hGeoObj = ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(_hCharacterONE,C_ucTypeZdd,_ucModuleOrCharacter,_ucChannelNumber,&p_stMatrix);
    if( !hGeoObj )
@@ -707,7 +708,7 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 	ACP_tdxIndex xI;
 	tdstZdxIndexList *p_stZdxIndex;
 	tdstZoneSetList *p_stZoneSet;
-	ACP_tdxHandleOfObject hGeoObj1;
+	COL_tdstCollideObject *hGeoObj1;
 	void *hPhysical;
 	void *hPhyCollSet;
 	CHN_tdxHandleToChannel hChannel;
@@ -792,7 +793,7 @@ void fn_vGetAllObjectsInModuleZdd(
 {
 	HIE_tdstSuperObject *hModule,*hModuleIfZoom;
 	POS_tdstCompletePosition * p_stMatrix;
-	ACP_tdxHandleOfObject hGeoObj;
+	COL_tdstCollideObject *hGeoObj;
 	void *hPhysical;
 
 	hModuleIfZoom = hModule = fn_hGetSuperObjectInChannel( fn_h3dDataGetChannelSOList(M_GetMSHandle(hSuperObj,3dData)),_ucChannelNumber);
@@ -884,7 +885,7 @@ void fn_vGetAllObjectsInZdd(HIE_tdstSuperObject *_hSuperObj,
 							HIE_tdstSuperObject * * _p_hSuperObjTable,
 							unsigned short * _p_uwNumber)
 {
-   ACP_tdxHandleOfObject hGeoObj;
+   COL_tdstCollideObject *hGeoObj;
    long lMaxNumberOfObjects;
    long lCurrentNumberOfObjects;
 
@@ -908,7 +909,7 @@ void fn_vGetAllObjectsInZdd(HIE_tdstSuperObject *_hSuperObj,
 }
 
 /* 0x00430F80 */
-ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType,HIE_tdxHandleToSuperObject _hCharacter)
+COL_tdstCollideObject *fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType,HIE_tdxHandleToSuperObject _hCharacter)
 {
     return fn_hMakeOneObjectFromManyOthers(_ucZoneType, _hCharacter, g_hCollisionGeoObj);
 }

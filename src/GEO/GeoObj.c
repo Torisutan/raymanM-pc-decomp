@@ -28,6 +28,89 @@ void GEO_xComputeNormalWeightedBySurf(
     MTH3D_M_vCrossProductVectorWithoutBuffer(p_stPResult, &stEdgeAB, &stEdgeAC);
 }
 
+/* 0x0050D220 */
+void GEO_xComputeObjectNormals(GEO_tdstGeometricObject *p_stObj)
+{
+    MTH3D_tdstVector *p_stVertex, *p_stLastVertex, stNormalResult;
+    GEO_tdstTripledIndex *p_stITStart, *p_stITLast;
+    GEO_tdstElementIndexedTriangles *p_stLocalElement;
+    ACP_tdxIndex      xIndex, xTriangleIndex;
+
+    if (p_stObj->xNbPoints == 0)
+        return;
+
+    if (p_stObj->d_stListOfPointsNormals == NULL) {
+        GEO_M_CPAMalloc(p_stObj->d_stListOfPointsNormals, MTH3D_tdstVector *,
+            sizeof(MTH3D_tdstVector) * p_stObj->xNbPoints, E_uwGEONotEnoughtMemory);
+    }
+
+    p_stVertex     = p_stObj->d_stListOfPointsNormals;
+    p_stLastVertex = p_stVertex + p_stObj->xNbPoints;
+    for (; p_stVertex < p_stLastVertex; p_stVertex++)
+        MTH3D_M_vNullVector(p_stVertex);
+
+    for (xIndex = 0; xIndex < p_stObj->xNbElements; xIndex++) {
+        if (p_stObj->d_xListOfElementsTypes[xIndex] == GEO_C_xElementIndexedTriangles) {
+            p_stLocalElement = ((GEO_tdstElementIndexedTriangles *)p_stObj->d_stListOfElements[xIndex]);
+
+            p_stITStart = p_stLocalElement->d_stListOfFacesTripled;
+            p_stITLast = p_stITStart + p_stLocalElement->xNbFaces;
+            for (xTriangleIndex = 0; p_stITStart < p_stITLast; p_stITStart++, xTriangleIndex++) {
+                GEO_xComputeNormalWeightedBySurf(&stNormalResult,
+                    p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[0],
+                    p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[1],
+                    p_stObj->d_stListOfPoints + p_stITStart->a3_xIndex[2]);
+                p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex] = stNormalResult;
+
+                if (!MTH3D_M_bIsNullVector(&stNormalResult)) {
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[0],
+                        p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[0], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[1],
+                        p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[1], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[2],
+                        p_stObj->d_stListOfPointsNormals + p_stITStart->a3_xIndex[2], &stNormalResult);
+                    MTH3D_M_vNormalizeVector(&p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex],
+                        &p_stLocalElement->d_stListOfFacesNormals[xTriangleIndex]);
+                }
+            }
+        }
+        else if (p_stObj->d_xListOfElementsTypes[xIndex] == GEO_C_xElementFaceMapDescriptors) {
+
+            GEO_tdstElementFaceMapDescriptors *p_stEl =
+                (GEO_tdstElementFaceMapDescriptors *)p_stObj->d_stListOfElements[xIndex];
+            GEO_tdstFaceMapTriangle *p_stFMStart = p_stEl->d_stListOfFacesQuadrupled;
+            GEO_tdstFaceMapTriangle *p_stFMLast  = p_stFMStart + p_stEl->xNbFaces;
+            for (xTriangleIndex = 0; p_stFMStart < p_stFMLast; p_stFMStart++, xTriangleIndex++) {
+                GEO_xComputeNormalWeightedBySurf(&stNormalResult,
+                    p_stObj->d_stListOfPoints + p_stFMStart->stFaceTripled.a3_xIndex[0],
+                    p_stObj->d_stListOfPoints + p_stFMStart->stFaceTripled.a3_xIndex[1],
+                    p_stObj->d_stListOfPoints + p_stFMStart->stFaceTripled.a3_xIndex[2]);
+                p_stEl->d_stListOfFacesNormals[xTriangleIndex] = stNormalResult;
+
+                if (!MTH3D_M_bIsNullVector(&stNormalResult)) {
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[0],
+                        p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[0], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[1],
+                        p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[1], &stNormalResult);
+                    MTH3D_M_vAddVector(p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[2],
+                        p_stObj->d_stListOfPointsNormals + p_stFMStart->stFaceTripled.a3_xIndex[2], &stNormalResult);
+                    MTH3D_M_vNormalizeVector(&p_stEl->d_stListOfFacesNormals[xTriangleIndex],
+                        &p_stEl->d_stListOfFacesNormals[xTriangleIndex]);
+                }
+            }
+        }
+    }
+
+    p_stVertex     = p_stObj->d_stListOfPointsNormals;
+    p_stLastVertex = p_stVertex + p_stObj->xNbPoints;
+    for (; p_stVertex < p_stLastVertex; p_stVertex++) {
+        if (MTH3D_M_bIsNullVector(p_stVertex))
+        {   MTH3D_M_vSetVectorElements(p_stVertex, MTH_C_ZERO, MTH_C_ZERO, MTH_C_ONE);   }
+        else
+            MTH3D_M_vNormalizeVector(p_stVertex, p_stVertex);
+    }
+}
+
 /* 0x0050DB20 */
 void GEO_vSetPointOfObject(
     ACP_tdxHandleOfObject hObject,
@@ -44,6 +127,59 @@ void GEO_vGetPointOfObject(
     ACP_tdxIndex xIndexOfPoint)
 {
     *p_stPoint = *(hObject->d_stListOfPoints + xIndexOfPoint);
+}
+
+/* 0x0050DBD0 */
+void
+GEO_vGetNormalOfGeometricObjectElement
+(
+        ACP_tdxHandleOfObject hObject,
+        ACP_tdxIndex xElementIndex,
+        ACP_tdxIndex xDataElementIndex,
+        MTH3D_tdstVector *p_stNormal
+)
+{
+  GEO_tdstElementIndexedTriangles *p_stElementIndexedTriangles;
+  GEO_tdstElementFaceMapDescriptors *p_stElementFaceMapDescriptors;
+
+  MTH3D_M_vNullVector ( p_stNormal );
+
+  switch ( hObject->d_xListOfElementsTypes[xElementIndex] )
+  {
+    case GEO_C_xElementIndexedTriangles :
+      p_stElementIndexedTriangles = (GEO_tdstElementIndexedTriangles *)(hObject->d_stListOfElements[xElementIndex]);
+
+      MTH3D_M_vCopyVector ( p_stNormal, (p_stElementIndexedTriangles->d_stListOfFacesNormals + xDataElementIndex) );
+    break;
+
+    case GEO_C_xElementFaceMapDescriptors :
+      p_stElementFaceMapDescriptors = (GEO_tdstElementFaceMapDescriptors *)(hObject->d_stListOfElements[xElementIndex]);
+
+      MTH3D_M_vCopyVector ( p_stNormal, (p_stElementFaceMapDescriptors->d_stListOfFacesNormals + xDataElementIndex) );
+    break;
+  }
+}
+
+/* 0x0050DF70 */
+void GEO_vCreateObjectListOfParallelBox(
+    ACP_tdxHandleOfObject hObject,
+    ACP_tdxIndex          xNumberOfParallelBoxes)
+{
+    ACP_tdxIndex xIndex;
+    hObject->xNbParallelBoxes = xNumberOfParallelBoxes;
+    if (hObject->xNbParallelBoxes == 0) return;
+    if (hObject->d_stListOfParallelBoxes != NULL) return;
+    GEO_M_CPAMalloc(hObject->d_stListOfParallelBoxes, GEO_tdstParallelBox *,
+        sizeof(GEO_tdstParallelBox) * hObject->xNbParallelBoxes, E_uwGEONotEnoughtMemory);
+    for (xIndex = 0; xIndex < hObject->xNbParallelBoxes; xIndex++) {
+
+        hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xZ =
+            hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xY =
+            hObject->d_stListOfParallelBoxes[xIndex].stMinPoint.xX = MTH_C_InfinitPlus;
+        hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xZ =
+            hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xY =
+            hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xX = MTH_C_InfinitMinus;
+    }
 }
 
 /* 0x0050E000 */

@@ -231,3 +231,117 @@ struct WP_tdstWayPoint_* MSWay_fn_hGetWayPointOfPath(struct tdstMSWay_* hWay, in
     }
     return NULL;
 }
+
+/* 0x004442F0 */
+unsigned long MSWay_fn_ulGetCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex)
+{
+  WP_tdhWayPoint hWayPoint1, hWayPoint2 ;
+  unsigned long ulNewCaps ;
+  long lNbOfElts;
+
+  if ( hWay && hWay->m_hPath != NULL)
+  {
+    lNbOfElts = LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode);
+    if (hWay->m_bIsCircular)
+    {
+      iIndex %= lNbOfElts;
+      if (iIndex<0) iIndex+=lNbOfElts;
+    }
+    if ( iIndex >= 0 && iIndex < lNbOfElts )
+    {
+      hWayPoint1 = MSWay_fn_hGetWayPointOfPath(hWay, iIndex ) ;
+      hWayPoint2 = MSWay_fn_hGetWayPointOfPath(hWay, iIndex+1 ) ;
+      if ( hWayPoint2 )
+      {
+        if (WPG_fn_lGetLinkCapabilities (hWay->m_hPath, hWayPoint1, hWayPoint2, &ulNewCaps)== -1 )
+          return (0);
+        return ( ulNewCaps ) ;
+      }
+    }
+  }
+  return (0) ;
+}
+
+/* 0x00444370 */
+long MSWay_fn_lChangeCapsForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex, unsigned long ulNewCaps, long lValue)
+{
+  WP_tdhWayPoint hWayPoint1, hWayPoint2 ;
+  long lNbOfElts;
+
+  if ( hWay && hWay->m_hPath != NULL)
+  {
+    lNbOfElts = LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode);
+    if (hWay->m_bIsCircular)
+    {
+      iIndex %= lNbOfElts;
+      if (iIndex<0) iIndex+=lNbOfElts;
+    }
+    if ( iIndex >= 0 && iIndex < lNbOfElts )
+    {
+      hWayPoint1 = MSWay_fn_hGetWayPointOfPath(hWay, iIndex ) ;
+      hWayPoint2 = MSWay_fn_hGetWayPointOfPath(hWay, iIndex+1 ) ;
+      if ( hWayPoint2 )
+      {
+        return (WPG_fn_lChangeLinkCapabilities (hWay->m_hPath, hWayPoint1, hWayPoint2, ulNewCaps, lValue));
+      }
+    }
+  }
+  return (-1) ;
+}
+
+/* 0x004443F0 */
+long MSWay_fn_lGetWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex)
+{
+  WP_tdhWayPoint hWayPoint1, hWayPoint2 ;
+  long lValue ;
+  long lNbOfElts;
+
+  if ( hWay && hWay->m_hPath != NULL)
+  {
+    lNbOfElts = LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode);
+    if (hWay->m_bIsCircular)
+    {
+      iIndex %= lNbOfElts;
+      if (iIndex<0) iIndex+=lNbOfElts;
+    }
+    if ( iIndex >= 0 && iIndex < lNbOfElts )
+    {
+      hWayPoint1 = MSWay_fn_hGetWayPointOfPath(hWay, iIndex ) ;
+      hWayPoint2 = MSWay_fn_hGetWayPointOfPath(hWay, iIndex+1 ) ;
+      if ( hWayPoint2 )
+      {
+        if (WPG_fn_lGetLinkWeight (hWay->m_hPath, hWayPoint1, hWayPoint2, &lValue)== -1 )
+          return (0);
+        return ( lValue ) ;
+      }
+    }
+  }
+  return (0) ;
+}
+
+/* 0x00444470 */
+long MSWay_fn_lChangeWeightForNextWayPointOfPath (MS_tdxHandleToMSWay hWay, int iIndex, long lWeight)
+{
+  WP_tdhWayPoint hWayPoint1, hWayPoint2 ;
+  long lNbOfElts;
+
+  if ( hWay && hWay->m_hPath != NULL)
+  {
+    lNbOfElts = LST2_M_DynamicGetNumberOfElements(&hWay->m_hPath->m_hListOfNode);
+    if (hWay->m_bIsCircular)
+    {
+      iIndex %= lNbOfElts;
+      if (iIndex<0) iIndex+=lNbOfElts;
+    }
+    if ( iIndex >= 0 && iIndex < lNbOfElts )
+    {
+      hWayPoint1 = MSWay_fn_hGetWayPointOfPath(hWay, iIndex ) ;
+      hWayPoint2 = MSWay_fn_hGetWayPointOfPath(hWay, iIndex+1 ) ;
+      if ( hWayPoint2 )
+      {
+        return (WPG_fn_lChangeLinkWeight (hWay->m_hPath, hWayPoint1, hWayPoint2, lWeight));
+      }
+    }
+  }
+  return (-1) ;
+}

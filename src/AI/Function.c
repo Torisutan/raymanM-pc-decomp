@@ -177,6 +177,7 @@ extern unsigned short __cdecl fn_xMaskOfObstacle(void *_p_stObstacle);
 #include "GAM/ia_dnm.h"
 
 #include "GEO/Element.h"
+#include "COL/CollObj.h"
 #include "GEO/GeoObj.h"
 
 #include "GAM/ZdxStuff.h"
@@ -220,7 +221,7 @@ extern char		TEXT_gc_ViewportFixed;
 
 void fn_vInternGetZDxCenter( HIE_tdstSuperObject *_hCharacter, GMT_tdxMask _xMask, unsigned char _ucZoneType, ACP_tdxBool _bInGlobalCoordinates, MTH3D_tdstVector *_p_stReturnVector );
 
-ACP_tdxBool __cdecl fn_vGetZoneCenter(ACP_tdxHandleOfObject _hGeoObj, MTH3D_tdstVector *_hZoneCenter);
+ACP_tdxBool __cdecl fn_vGetZoneCenter(COL_tdstCollideObject *_hGeoObj, MTH3D_tdstVector *_hZoneCenter);
 
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
@@ -336,7 +337,7 @@ tdstNodeInterpret *__cdecl fn_p_stCode4LitAxeZDx(
 {
     tdstGetSetParam    stParam;
     HIE_tdstSuperObject  *hPerso;
-    ACP_tdxHandleOfObject hGeoObj;
+    COL_tdstCollideObject *hGeoObj;
     long                  lZoneNumber,
                           lLocalGlobal;
     MTH_tdxReal           fMinX,
@@ -396,10 +397,10 @@ tdstNodeInterpret *__cdecl fn_p_stCode4LitAxeZDx(
           case GEO_C_xElementAlignedBoxes:
               {
 
-                GEO_vGetMinMaxPointOfIndexedAlignedBox( hGeoObj, 0, 0, &xMinPoint, &xMaxPoint );
+                COL_vGetMinMaxPointOfIndexedAlignedBox( hGeoObj, 0, 0, &xMinPoint, &xMaxPoint );
 
-                GEO_vGetPointOfObject( hGeoObj, &stVectorMin, xMinPoint );
-                GEO_vGetPointOfObject( hGeoObj, &stVectorMax, xMaxPoint );
+                COL_vGetPointOfObject( hGeoObj, &stVectorMin, xMinPoint );
+                COL_vGetPointOfObject( hGeoObj, &stVectorMax, xMaxPoint );
 
                 MTH3D_M_vGetVectorElements(&fMinX,&fMinY,&fMinZ,&stVectorMin);
                 MTH3D_M_vGetVectorElements(&fMaxX,&fMaxY,&fMaxZ,&stVectorMax);
@@ -2352,4 +2353,44 @@ tdstNodeInterpret *fn_p_GetPriviligedActivationZdx(HIE_tdxHandleToSuperObject p_
 	}
 
 	return(p_stTree);
+}
+
+/* 0x004E32D0 */
+tdstNodeInterpret *__cdecl fn_p_GetComputationFrequency(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+    HIE_tdstSuperObject *hPerso;
+    unsigned char        ucFrequency;
+    enum tdeFuncId_      eFuncId = M_eFuncIdInterpret(p_stTree - 1);
+
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hPerso);
+
+    switch( eFuncId )
+    {
+    case eFunc_GetBrainFrequency:
+        ucFrequency = fn_uc3dDataGetBrainComputationFrequency( M_GetMSHandle(hPerso,3dData) );
+        M_GetSetParam_ucValue(p_stValue) = ucFrequency;
+        M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
+        break;
+
+    case eFunc_GetCollisionFrequency:
+        ucFrequency = fn_ucCollSetGetCollComputeFrequency( M_GetMSHandle(hPerso,CollSet) );
+        M_GetSetParam_ucValue(p_stValue) = ucFrequency;
+        M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
+        break;
+
+    case eFunc_GetLightFrequency:
+        ucFrequency = fn_uc3dDataGetLightComputationFrequency( M_GetMSHandle(hPerso,3dData) );
+        M_GetSetParam_ucValue(p_stValue) = ucFrequency;
+        M_GetSetParam_Type	 (p_stValue) = E_vt_0To255;
+        break;
+
+    default:
+
+        M_AIFatalError(E_uwAIFatalNotValidFunction);
+        return(p_stTree);
+        break;
+    }
+
+    return(p_stTree);
 }

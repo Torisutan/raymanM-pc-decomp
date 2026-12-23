@@ -150,12 +150,25 @@ typedef struct tdst3dData_
 
     unsigned char               ucTransparency;
 
+    unsigned char               bDiscreetSpeed;
+	MTH3D_tdstVector			stLightDirForDynamicShadow;
+    unsigned char               ucIsShadowClosed;
+    unsigned char               ucShadowRecLevel;
+
 #if !defined(U64) && !defined(NITRO)
     unsigned char               ucLightComputationFrequency;
 	char						cLightCounter;
 	MTH3D_tdstVector			stSHWDeformationVector;
 	MTH_tdxReal					xSHWHeight;
 #endif
+
+	MTH_tdxReal					xDistNoInterpol;
+	MTH_tdxReal					xDistNoMorphing;
+	MTH_tdxReal					xDistNoDEnv;
+	LST2_M_DynamicAnchorDeclaration(tdxHandleToSubAnimInUse) hForSubAnimInUseArray;
+	struct CINE_tdstCineActor_	*h_CurrentCineActor;
+	struct GLI_tdstMaterial_	*hSkinMaterial;
+	short						xSkinIndex;
 
 #if defined(_DEBUG) || defined(_U64_GLI_BENCH_)
 	long lZdxMask;

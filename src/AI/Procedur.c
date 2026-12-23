@@ -2567,6 +2567,26 @@ tdstNodeInterpret *__cdecl fn_p_stChangeActionRandomProcedure(
 	return(p_stTree);
 }
 
+/* 0x004D57B0 */
+tdstNodeInterpret *__cdecl fn_p_stDisplayProcedure(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    long lValue;
+
+    HIE_tdstSuperObject *hNewSuperObjPerso;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+    if (eProcedureId == eProc_DefaultDisplay)
+    {
+        lValue = HIE_fn_lGetSuperObjectDrawMask(hNewSuperObjPerso);
+        lValue = (lValue | GLI_C_lIsNotGrided);
+        fn_v3dDataSetDrawMask(M_GetMSHandle(hNewSuperObjPerso,3dData), lValue);
+        HIE_fn_vSetSuperObjectDrawMask(hNewSuperObjPerso, lValue);
+    }
+    return(p_stTree);
+}
+
 /* 0x004D5D90 */
 tdstNodeInterpret *__cdecl fn_p_stMenuAndVignetteProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
@@ -2742,6 +2762,53 @@ tdstNodeInterpret *__cdecl fn_p_st_SPO_SetEngineDisplayModeFlag(
 			default:
 				break;
 		}
+	}
+	return(p_stTree);
+}
+
+/* 0x004D6200 */
+tdstNodeInterpret *__cdecl fn_p_st_ACT_SetDrawFlag(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+
+    tdstGetSetParam				stParam;
+	HIE_tdstSuperObject	*hCharact;
+	long						lBit;
+	long						lMask;
+	long						lType;
+	long						lDrawMask;
+	MS_tdxHandleTo3dData h3dData;
+
+	M_EvalNextParameter(&stParam);
+	hCharact = M_GetSetParam_p_stSupObjValue(&stParam);
+	M_EvalNextParameter(&stParam);
+	lBit = M_GetSetParam_lValue(&stParam);
+	M_EvalNextParameter(&stParam);
+	lType = M_GetSetParam_lValue(&stParam);
+
+	if ( (hCharact != NULL) && (lBit >= 0) && (lBit <= 31 ) )
+	{
+		h3dData = M_GetMSHandle(hCharact,3dData);
+		lMask = 1 << lBit;
+
+		lDrawMask = fn_l3dDataGetDrawMask( h3dData );
+
+		if (lType == 2)
+			lType = (lDrawMask & lMask) ? 0 : 1;
+
+		switch (lType )
+		{
+			case 0:
+				lDrawMask &= ~lMask;
+				break;
+			case 1:
+				lDrawMask |= lMask;
+				break;
+			default:
+				break;
+		}
+		HIE_fn_vSetSuperObjectDrawMask( hCharact, lDrawMask );
+		fn_v3dDataSetDrawMask(h3dData, lDrawMask );
 	}
 	return(p_stTree);
 }

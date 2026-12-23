@@ -53,6 +53,16 @@ void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 	p_stObject->h_SectInfo = fn_h_SectInfoRealAlloc();
 }
 
+/* 0x00436F10 */
+MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void)
+{
+	MS_tdxHandleToSectInfo h_SectInfo;
+
+	h_SectInfo = (MS_tdxHandleToSectInfo)M_p_GameMallocInHLM(fn_ulSectInfoSizeOf());
+	h_SectInfo->hNodeInSector = SECT_fn_hCreateElementLstCharacter();
+	return(h_SectInfo);
+}
+
 /* 0x004370F0 */
 void fn_vSectInfoDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
 {

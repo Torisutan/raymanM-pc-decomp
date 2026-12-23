@@ -21,7 +21,8 @@ RM_EXE = os.path.join(ROOT, "retail", "PC", "RaymanM.exe")
 SHIM = os.path.join(ROOT, "tools", "shim")  # C99 stdint.h/intrin.h shims for VC6
 RM_INCLUDE = [os.path.join(ROOT, "include"), SHIM]
 # Inherited from the Rayman 2 headers include/ started from; prune as RM headers diverge.
-RM_DEFS = ["/Dinline=__inline", "/DWIN32", "/D_DLL_COMPILATION_MODE", "/DRAYMAN2_STANDALONE"]
+RM_DEFS = ["/Dinline=__inline", "/DWIN32", "/D_DLL_COMPILATION_MODE", "/DRAYMAN2_STANDALONE",
+           "/DD_USE_LIPSYNC"]  # Rayman M ships lip synchro (tdst3dData.hLipsTable, 0x00447E40)
 
 # RaymanM.exe Rich header: c2 13.00.9044 (VC6 SP5 + Processor Pack), LINK 6.00.8447.
 VC6 = LOCAL.get("vc6", "")  # Visual C++ 6.0 SP5 + Processor Pack root (holds VC98/ and Common/)

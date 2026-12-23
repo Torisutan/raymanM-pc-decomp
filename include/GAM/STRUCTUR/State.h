@@ -47,6 +47,9 @@ typedef struct tdstState_
 
 	void *h_LinkedMechanicsIdCard;
 
+	char *szLevelList;
+	char *szAnimationSectionName;
+
 	unsigned char ucRepeatAnimation;
 
 	signed char scSpeedAnim;

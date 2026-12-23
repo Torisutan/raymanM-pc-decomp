@@ -65,17 +65,24 @@ typedef struct GEO_tdstElementIndexedTriangles_
   GMT_tdxHandleToGameMaterial	hMaterial;
   ACP_tdxIndex					xNbFaces;
   ACP_tdxIndex					xNbElementUV;
+  ACP_tdxIndex					xNbUVStages;
   GEO_tdstTripledIndex			*d_stListOfFacesTripled;
   GEO_tdstTripledIndex			*d_stListOfFacesTripledIndexUV;
   MTH3D_tdstVector				*d_stListOfFacesNormals;
 
   ACP_tdst2DUVValues			*d_stListOfElementUV;
+  GEO_tdstTripledIndex			*d_stListOfFacesEdges;
+  GEO_tdstTripledIndex			*d_stListOfFacesAdjacent;
 
   ACP_tdxIndex					*d_stListOfIndexUsedByThisElement;
 
   ACP_tdxIndex					xNumberOfIndexsUsed;
 		ACP_tdxIndex			xIndexOfParallelBox;
 
+  unsigned long					ulUnknown2C;
+  unsigned char					bVisibleInPortal;
+  ACP_tdxIndex					xUnknown32;
+  unsigned long					a6_ulUnknown34[6];
 } GEO_tdstElementIndexedTriangles ;
 
 typedef struct GEO_tdstFaceMapTriangle_

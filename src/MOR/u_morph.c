@@ -47,3 +47,18 @@ unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
 
     return FALSE;
 }
+
+/* 0x0053B2D0 */
+void __cdecl MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysicalObject)
+{
+    short i;
+
+    for (i = 0; i < _pPhysicalObject->_hVisualSet->xNbLodDefinitions; i++)
+        MOR_fn_vDeleteGeometricObject(&_pPhysicalObject->_hVisualSet->d_p_stLodDefinitions[i]);
+
+    TMP_M_Free(_pPhysicalObject->_hVisualSet->d_xThresholdsTable);
+
+    TMP_M_Free(_pPhysicalObject->_hVisualSet->d_p_stLodDefinitions);
+    TMP_M_Free(_pPhysicalObject->_hVisualSet);
+    TMP_M_Free(_pPhysicalObject);
+}

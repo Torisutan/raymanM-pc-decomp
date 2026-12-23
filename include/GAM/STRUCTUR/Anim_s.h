@@ -67,6 +67,18 @@ typedef struct tdstPLA_Hierarchy_
 	tdstCouple * d_stCouples;
 } tdstPLA_Hierarchy;
 
+typedef struct tdstPLA_DeformationLink_
+{
+	unsigned short wChannel1,wBorder1;
+	unsigned short wChannel2,wBorder2;
+} tdstPLA_DeformationLink;
+
+typedef struct tdstPLA_Deformation_
+{
+	unsigned long ulNbOfDeformationLinks;
+	tdstPLA_DeformationLink * d_stDeformationLinks;
+} tdstPLA_Deformation;
+
 #include "GAM/STRUCTUR/Specif/Elem_3d.h"
 
 struct tdstAnim3d_;
@@ -81,6 +93,7 @@ typedef struct tdstFrame3d_
 #endif
 
 	tdstPLA_Hierarchy stHierarchy;
+	tdstPLA_Deformation stDeformation;
 
 	struct tdstAnim3d_ * p_stAnim;
 	unsigned short uwFrameNumber;

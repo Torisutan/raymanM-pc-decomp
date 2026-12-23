@@ -54,6 +54,28 @@ void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 
 }
 
+/* 0x0043F700 */
+MS_tdxHandleToMicro fn_h_MicroRealAlloc()
+{
+   MS_tdxHandleToMicro h_MS_Micro;
+
+   h_MS_Micro = (MS_tdxHandleToMicro)M_p_GameMallocInHLM(fn_ulMicroSizeOf());
+   h_MS_Micro->hMicroMatrix = GEO_fn_hCreateMatrix();
+   return(h_MS_Micro);
+}
+
+/* 0x0043F720 */
+void __cdecl fn_vMicroFree(struct tdstEngineObject_ *p_stObject)
+{
+   if (p_stObject==NULL)
+      M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+   if (p_stObject->h_Micro==NULL)
+      M_GameFatalError(E_uwGameMiniStructNull);
+
+   M_GameFreeInHLM(p_stObject->h_Micro);
+}
+
 /* 0x0043F820 */
 void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {

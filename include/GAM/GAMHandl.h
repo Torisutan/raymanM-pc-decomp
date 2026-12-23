@@ -3,6 +3,9 @@
 typedef void *    tdxHandleToVoid;
 typedef struct tdstFamilyList_ *    tdxHandleToFamilyList;
 typedef struct tdstState_ *         tdxHandleToState;
+typedef struct tdstLipsSynchroTable_ *tdxHandleOfLipsSynchroTable;
+typedef struct tdstSubAnim_ *       tdxHandleToSubAnim;
+typedef struct tdstSubAnimInUse_ *  tdxHandleToSubAnimInUse;
 
 typedef struct tdstTransition_ *    tdxHandleToTransition;
 typedef struct tdstProhibit_ *    tdxHandleToProhibit;

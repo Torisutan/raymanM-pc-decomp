@@ -86,7 +86,48 @@ void __cdecl fn_vActivateChannel(HIE_tdstSuperObject *_hPerso, unsigned short _u
     }
 }
 
+/* 0x004477C0 */
+tdstMorphChannelList *fn_p_stCreateMorphListElement(void)
+{
+    tdstMorphChannelList *p_stMorphList;
+
+    p_stMorphList = (tdstMorphChannelList *)TMP_M_p_Malloc(sizeof(tdstMorphChannelList));
+    LST2_M_DynamicInitElement(p_stMorphList);
+
+    return p_stMorphList;
+}
+
+/* 0x004477E0 */
+void __cdecl fn_vInitMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
+{
+    if (*p_hMorphList != NULL)
+    {
+        return;
+    }
+
+    *p_hMorphList = (CHN_tdxHandleToMorphList)TMP_M_p_Malloc(sizeof(LST2_M_DynamicAnchorDeclaration(CHN_tdxHandleToMorphElement)));
+    LST2_M_DynamicInitAnchor(*p_hMorphList);
+}
+
 static void fn_vFreeMorphListElement(tdstMorphChannelList *p_stMorphList);
+
+/* 0x00447820 */
+void __cdecl fn_vFreeMorphList(CHN_tdxHandleToMorphList *p_hMorphList)
+{
+    if (*p_hMorphList == NULL) return;
+
+    while (LST2_M_DynamicGetNumberOfElements(*p_hMorphList) > 0)
+    {
+
+        tdstMorphChannelList *p_hMorphElt = LST2_M_DynamicGetFirstElement(*p_hMorphList);
+
+        LST2_M_DynamicIsolate(p_hMorphElt);
+
+        fn_vFreeMorphListElement(p_hMorphElt);
+    }
+    TMP_M_Free(*p_hMorphList);
+    *p_hMorphList = NULL;
+}
 
 tdstMorphChannelList *fn_p_stCreateMorphListElement(void);
 

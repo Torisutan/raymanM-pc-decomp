@@ -39,7 +39,7 @@ typedef struct tdstZdxList_
 typedef struct tdstGeometricZdxList_
 {
    LST2_M_StaticElementDeclaration(ZDX_tdxHandleToGeoZdxList)
-   ACP_tdxHandleOfObject hGeoObj;
+   struct COL_tdstCollideObject_ *hGeoObj;
 
 } tdstGeometricZdxList;
 
@@ -75,12 +75,12 @@ unsigned short fn_uwGetIndexFromZdxIndexList(struct tdstZdxIndexList_ * p_stZdxI
 
 extern CPA_EXPORT ZDX_tdxHandleToZoneSetList fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneType,struct HIE_tdstSuperObject_ * hSuperObj);
 
-extern CPA_EXPORT ACP_tdxHandleOfObject fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
+extern CPA_EXPORT struct COL_tdstCollideObject_ *fn_hGetGeometricZdxOfTypeAtIndex(unsigned char ucZoneType,unsigned short uwIndex,struct HIE_tdstSuperObject_ * hSuperObj);
 
 struct HIE_tdstSuperObject_;
 void fn_vGetAllCharactersInContactWithThisZde(struct HIE_tdstSuperObject_ * _hSuperObj,unsigned char _ucModuleOrCharacter,unsigned char _ucChannelNumber,struct HIE_tdstSuperObject_ * * _hSuperObjTable,unsigned short * _p_wNumber,GMT_tdxMask _wMaterialMask);
 
-struct GMT_tdstGameMaterial_ * fn_hIsTypeExistsInGeoObj(ACP_tdxHandleOfObject _hGeoObj,GMT_tdxMask _wMaterialMask);
+struct GMT_tdstGameMaterial_ * fn_hIsTypeExistsInGeoObj(struct COL_tdstCollideObject_ *_hGeoObj,GMT_tdxMask _wMaterialMask);
 
 ACP_tdxBool fn_bThisZdeFromOneVsAllZdeFromTwo(
             struct HIE_tdstSuperObject_ * _hCharacterONE,
@@ -121,18 +121,18 @@ ACP_tdxBool fn_bIsCharacterTWODetectedByCharacterOne(
 
 void                fn_vFirstTimeInitCollisionGeometricObject(void);
 
-ACP_tdxHandleOfObject fn_hStaticMakeOneObjectFromManyZdx(
+struct COL_tdstCollideObject_ *fn_hStaticMakeOneObjectFromManyZdx(
             unsigned char _ucZoneType,
             struct HIE_tdstSuperObject_ * _hCharacter);
 
-ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyZdx(
+struct COL_tdstCollideObject_ *fn_hMakeOneObjectFromManyZdx(
             unsigned char _ucZoneType,
             struct HIE_tdstSuperObject_ * _hCharacter);
 
-ACP_tdxHandleOfObject fn_hMakeOneObjectFromManyOthers(
+struct COL_tdstCollideObject_ *fn_hMakeOneObjectFromManyOthers(
             unsigned char _ucZoneType,
             struct HIE_tdstSuperObject_ * _hCharacter,
-			ACP_tdxHandleOfObject _hTargetObject);
+			struct COL_tdstCollideObject_ *_hTargetObject);
 
 unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(
 	unsigned char _ucZoneType,
@@ -145,13 +145,13 @@ ACP_tdxBool fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(
 
 void fn_vUpdateCurrentActivationForCharacter(struct HIE_tdstSuperObject_ * _hCharacter);
 
-ACP_tdxHandleOfObject fn_hIsThisZoneActive(
+struct COL_tdstCollideObject_ *fn_hIsThisZoneActive(
    struct HIE_tdstSuperObject_ * _hCharacter,
    unsigned char _ucZoneType,
    unsigned char _ucZoneNumber);
 
-extern ACP_tdxHandleOfObject g_hCollisionGeoObj;
-extern ACP_tdxHandleOfObject g_hStaticCollisionGeoObj;
+extern struct COL_tdstCollideObject_ *g_hCollisionGeoObj;
+extern struct COL_tdstCollideObject_ *g_hStaticCollisionGeoObj;
 
 extern CPA_EXPORT void fn_vCorrectActivationList(
    struct tdstCsaList_ * _p_stCsaList,long _lNumberOfState);
