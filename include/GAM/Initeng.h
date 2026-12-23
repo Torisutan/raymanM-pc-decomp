@@ -47,4 +47,12 @@ unsigned char GetCurrentLanguage();
 }
 #endif
 
+#include "POS/PosPubSt.h"
+
+typedef struct stDynSpoInitialPosition
+{
+	struct HIE_tdstSuperObject_ * hDynSpo;
+	MAT_tdstTransformation stMatrix;
+} stDynSpoInitialPosition;
+
 #endif

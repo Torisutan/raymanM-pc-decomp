@@ -14,6 +14,8 @@
 #include "GLI/Vpt3D.h"
 #include "POS/PosProto.h"
 #include "HDL/HDL.h"
+#include "AI/List.h"
+#include "GLI/Init_Gli.h"
 
 static MTH_tdxReal				        GEO_g_xZFar;
 static MTH_tdxReal				        GEO_g_xZFarTransparencyZone = MTH_M_xLongToReal(10);
@@ -28,6 +30,16 @@ static MTH3D_tdstVector gs_stGlobalNormPlaneDown;
 static MTH3D_tdstVector gs_stGlobalNormPlaneNear;
 static MTH3D_tdstVector gs_stCameraPosInGlobal;
 
+void GEO_vSetZFar(float _xZ)
+{
+    GEO_g_xZFar = _xZ;
+}
+
+float GEO_xGetZFarTransparencyZone(void)
+{
+    return GEO_g_xZFarTransparencyZone;
+}
+
 /* 0x0050E120 */
 void GEO_vSetZFarTransparencyZone(MTH_tdxReal _xZ)
 {
@@ -37,6 +49,34 @@ void GEO_vSetZFarTransparencyZone(MTH_tdxReal _xZ)
 }
 
 long GEO_lMainCullingSphere ( GLD_tdstViewportAttributes *p_stVpt , MTH3D_tdstVector *p_stShereCenter , MTH_tdxReal xRadius, POS_tdstCompletePosition *p_stMatrix, POS_tdstCompletePosition *p_stMatrixW, long _lCullingResult );
+
+float GEO_xGetZFarTransparencyLevel(void)
+{
+    return GEO_g_xZFarTransparencyLevel;
+}
+
+/* 0x0050ECC0 */
+long GEO_lCullingSphere(
+    GLD_tdstViewportAttributes *p_stVpt,
+    MTH3D_tdstVector        *p_stSphereCenter,
+    MTH_tdxReal              xRadius,
+    POS_tdstCompletePosition *p_stMatrix,
+    long                     _lCullingresult)
+{
+    POS_tdstCompletePosition stCombined;
+    POS_fn_vMulMatrixMatrix(
+        &stCombined,
+        &((GLI_tdstSpecificAttributesFor3D *) p_stVpt->p_vSpecificToXD)->p_stCam->stMatrix,
+        p_stMatrix);
+    return GEO_lMainCullingSphere(
+        p_stVpt, p_stSphereCenter, xRadius,
+        &stCombined, p_stMatrix, _lCullingresult);
+}
+
+void GEO_xReinitZFarTransparencyLevel(void)
+{
+    GEO_g_xZFarTransparencyLevel = 1.0f;
+}
 
 /* 0x0050E510 */
 long GEO_lCullingSphereNoMMM(
@@ -49,4 +89,11 @@ long GEO_lCullingSphereNoMMM(
     return GEO_lMainCullingSphere(
         p_stVpt, p_stShereCenter, xRadius,
         HIE_hRetrieveCurrentMatrix(), p_stMatrix, _lCullingresult);
+}
+
+void GEO_xInitGEOError(void)
+{
+    if (g_ucGEOModuleId == 255)
+        g_ucGEOModuleId = Erm_fn_ucInitErrMsg();
+    GLI_vSignalCurrentMemoryChannel(255);
 }

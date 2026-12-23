@@ -30,6 +30,10 @@
 #undef _WP_D_WAYPOINT_FRIEND_
 
 #include "GAM/Actions/cineinfo.h"
+#include "GAM/Collisio.h"
+#include "MTH/MTH_Real.h"
+
+extern void MAT_fn_vApplyOnVertexInlined(MTH3D_tdstVector* VectDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* VectA);
 
 /* 0x004E7E10 */
 char *__cdecl fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
@@ -47,6 +51,20 @@ char *__cdecl fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
 
   }
   return pszString;
+}
+
+void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject* hPerso, MTH3D_tdstVector* p_stVertex)
+{
+    COL_tdstBoundingSphere* hBoundingSphere;
+    hBoundingSphere = (COL_tdstBoundingSphere*)hPerso->hCollideBoundingVolume;
+    if (hBoundingSphere) {
+        MAT_fn_vApplyOnVertexInlined(p_stVertex, hPerso->hGlobalMatrix, (MTH3D_tdstVector*)&hBoundingSphere->stCenterPoint);
+    } else {
+        unsigned int* p_ulPos = (unsigned int*)&hPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
+        ((unsigned int*)p_stVertex)[0] = p_ulPos[0];
+        ((unsigned int*)p_stVertex)[1] = p_ulPos[1];
+        ((unsigned int*)p_stVertex)[2] = p_ulPos[2];
+    }
 }
 
 /* 0x004E8120 */

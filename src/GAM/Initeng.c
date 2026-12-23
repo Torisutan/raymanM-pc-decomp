@@ -113,6 +113,11 @@ SND_tduRefEvt g_stBeginMapSoundEvent;
 
 extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
 
+unsigned char EngineIsFrozen(void)
+{
+    return g_stEngineStructure.bEngineFrozen;
+}
+
 void fn_vInitGameLoop(void)
 {
     unsigned char ucEngineMode;
@@ -226,20 +231,25 @@ GAM_M_AssertEngineOffset(eInputMode,         0x05b);
 GAM_M_AssertEngineOffset(eDisplayFixMode,    0x05c);
 GAM_M_AssertEngineOffset(ulDisplayMode,      0x060);
 GAM_M_AssertEngineOffset(stEngineTimer,      0x064);
-GAM_M_AssertEngineOffset(hGLDDevice,         0x0d4);
-GAM_M_AssertEngineOffset(hGLDViewport,       0x0d6);
-GAM_M_AssertEngineOffset(stViewportAttr,     0x0d8);
-GAM_M_AssertEngineOffset(hGLDFixViewport,    0x150);
-GAM_M_AssertEngineOffset(stFixViewportAttr,  0x154);
-GAM_M_AssertEngineOffset(stFixAttributes3D,  0x1c4);
-GAM_M_AssertEngineOffset(p_stFixCamera,      0x1cc);
-GAM_M_AssertEngineOffset(lSubMapNumber,      0x2b4);
-GAM_M_AssertEngineOffset(bEngineIsInPaused,  0x2b8);
-GAM_M_AssertEngineOffset(a_szLevelName,      0x2ba);
-GAM_M_AssertEngineOffset(ucNumberOfLevels,   0xc1a);
-GAM_M_AssertEngineOffset(ucCurrentLanguage,  0xc20);
-GAM_M_AssertEngineOffset(cCameraMode,        0xc24);
-typedef char GAM_ct_assert_eng_sizeof[(sizeof(tdstEngineStructure) == 0xc28) ? 1 : -1];
+GAM_M_AssertEngineOffset(ucNumberOfPlayersInMultiMode, 0x0d4);
+GAM_M_AssertEngineOffset(hGLDDevice, 0x0e8);
+GAM_M_AssertEngineOffset(a_hGLDViewport, 0x0ea);
+GAM_M_AssertEngineOffset(a_stViewportAttr, 0x0f4);
+GAM_M_AssertEngineOffset(a_hGLDFixViewport, 0x338);
+GAM_M_AssertEngineOffset(a_stFixViewportAttr, 0x344);
+GAM_M_AssertEngineOffset(a_stFixAttributes3D, 0x574);
+GAM_M_AssertEngineOffset(hCameraList, 0x5dc);
+GAM_M_AssertEngineOffset(hDrawSem, 0x5e8);
+GAM_M_AssertEngineOffset(hFamilyList, 0x5ec);
+GAM_M_AssertEngineOffset(hMainCharacterList, 0x604);
+GAM_M_AssertEngineOffset(lSubMapNumber, 0x6c8);
+GAM_M_AssertEngineOffset(bEngineIsInPaused, 0x6cc);
+GAM_M_AssertEngineOffset(a_szLevelName, 0x6cf);
+GAM_M_AssertEngineOffset(ucNumberOfLevels, 0x1300);
+GAM_M_AssertEngineOffset(ucCurrentLanguage, 0x1306);
+GAM_M_AssertEngineOffset(cCameraMode, 0x130a);
+GAM_M_AssertEngineOffset(ulNumberOfSOLLoaded, 0x1310);
+typedef char GAM_ct_assert_eng_sizeof[(sizeof(tdstEngineStructure) == 0x1324) ? 1 : -1];
 typedef char GAM_ct_assert_timer_delta[(offsetof(tdstEngineTimerStructure, ulDeltaTimerCount) == 0x0c) ? 1 : -1];
 typedef char GAM_ct_assert_timer_useful[(offsetof(tdstEngineTimerStructure, ulUsefulDeltaTime) == 0x50) ? 1 : -1];
 typedef char GAM_ct_assert_timer_tick[(offsetof(tdstEngineTimerStructure, ulTickPerMS) == 0x6c) ? 1 : -1];

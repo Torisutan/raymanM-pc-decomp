@@ -44,6 +44,8 @@
 
 
 #include "GAM/PlayAnim/Interpol/a3x_cach.h"
+#include "PO/POStruc.h"
+#include "GAM/STRUCTUR/Anim_s.h"
 
 
 
@@ -55,6 +57,11 @@ tdstMorphData *__cdecl GAM_fn_p_stGetMorphData(tdstAnim3d *_p_stAnim, unsigned l
 
 
 
+
+extern unsigned int gulSwapAllocationIndex;
+extern unsigned int gulVectorAllocationIndex;
+
+extern tdst3dData* gh_st3dData;
 
 
 BOOL g_bAnimConstantSpeed=FALSE;
@@ -80,7 +87,6 @@ unsigned long PLA_g_ulMaxOccupationOfChannels;
 
 
 
-static HIE_tdxHandleToSuperObject PLA_g_d_stSupObjHeap;
 static unsigned long PLA_g_ulNbAllocInSupObjHeap;
 static unsigned long PLA_g_ulCurrentPosInSupObjHeap;
 static unsigned short PLA_g_a_wStateOfSupObjHeap[__PLA_NB_MAX_SUPOBJ__];
@@ -110,6 +116,7 @@ unsigned short *p_uwLastA3dGENERAL;
 
 
 #include "RND/RND_Main.h"
+static HIE_tdxHandleToSuperObject PLA_g_d_stSupObjHeap;
 
 
 
@@ -208,6 +215,37 @@ HIE_tdxHandleToSuperObject __cdecl PLA_fn_hFindNextFreeSupObj(void);
 void __cdecl PLA_fn_vReleaseSuperObjectInHeap(HIE_tdxHandleToSuperObject _hSupObj);
 
 
+
+int fn_iCompareMorphData(const tdstMorphData *p_stFirstElement, const tdstMorphData *p_stSecondElement)
+{
+    if (p_stFirstElement->uwChannelNumber < p_stSecondElement->uwChannelNumber)
+        return -1;
+    if (p_stFirstElement->uwChannelNumber > p_stSecondElement->uwChannelNumber)
+        return 1;
+    if (p_stFirstElement->uwFrameNumber < p_stSecondElement->uwFrameNumber)
+        return -1;
+    return p_stFirstElement->uwFrameNumber > p_stSecondElement->uwFrameNumber;
+}
+
+
+void PLA_fn_vStopCurrentMorphAnim(HIE_tdstSuperObject* p_stSuperObject)
+{
+    tdst3dData* h_Current3dData;
+    tdstAnim3d* p_stCurrentAnim;
+    int i;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+    p_stCurrentAnim = h_Current3dData->h_CurrentState->p_stAnim;
+
+    if (p_stCurrentAnim && p_stCurrentAnim->d_stMorphDataArray && h_Current3dData->stFrame3d.p_stArrayOfElts3d)
+    {
+        for (i = 0; i < p_stCurrentAnim->ucMaxNumberOfElements; i++)
+        {
+            MOR_fn_xStopMorph(p_stSuperObject, h_Current3dData->stFrame3d.p_stArrayOfElts3d[i].ucChannelNumber);
+        }
+    }
+}
+
 /* 0x00434060 */
 void __cdecl PLA_fn_vInitMatrixHeap(void)
 {
@@ -286,7 +324,6 @@ void __cdecl PLA_fn_vInitSupObjHeap(void)
 
 
 
-
 /* 0x00434100 */
 void __cdecl PLA_fn_vCreateSupObjHeap(void)
 {
@@ -295,6 +332,41 @@ void __cdecl PLA_fn_vCreateSupObjHeap(void)
     g_Randomhandle = 0;
 }
 
+
+
+HIE_tdstSuperObject* PLA_fn_hFindNextFreeSupObj(void)
+{
+    HIE_tdstSuperObject* p_stSO_Child;
+
+    PLA_g_ulNbAllocInSupObjHeap++;
+
+    if (PLA_g_ulNbAllocInSupObjHeap >= 1024L)
+    {
+        p_stSO_Child = (HIE_tdstSuperObject*)PLA_g_d_stSupObjHeap + 1024;
+    }
+    else
+    {
+        while (PLA_g_a_wStateOfSupObjHeap[PLA_g_ulCurrentPosInSupObjHeap] != 0)
+        {
+            PLA_g_ulCurrentPosInSupObjHeap++;
+            if (PLA_g_ulCurrentPosInSupObjHeap == 1024L)
+                PLA_g_ulCurrentPosInSupObjHeap = 0;
+        }
+        PLA_g_a_wStateOfSupObjHeap[PLA_g_ulCurrentPosInSupObjHeap] = 1;
+        p_stSO_Child = (HIE_tdstSuperObject*)PLA_g_d_stSupObjHeap; p_stSO_Child += PLA_g_ulCurrentPosInSupObjHeap;
+    }
+
+    p_stSO_Child->lDrawModeMask = -1;
+    p_stSO_Child->ulFlags = 0;
+
+    if (PLA_g_ulMaxOccupationOfSupObjHeap < PLA_g_ulNbAllocInSupObjHeap)
+        PLA_g_ulMaxOccupationOfSupObjHeap++;
+
+    if (p_stSO_Child->hNextBrotherDyn) p_stSO_Child->hNextBrotherDyn->hPrevBrotherDyn = p_stSO_Child->hPrevBrotherDyn; if (p_stSO_Child->hPrevBrotherDyn) p_stSO_Child->hPrevBrotherDyn->hNextBrotherDyn = p_stSO_Child->hNextBrotherDyn; if (p_stSO_Child->hFatherDyn) { p_stSO_Child->hFatherDyn->lNumberOfElementsDyn--; if (p_stSO_Child->hFatherDyn->hFirstElementDyn == p_stSO_Child) p_stSO_Child->hFatherDyn->hFirstElementDyn = p_stSO_Child->hNextBrotherDyn; if (p_stSO_Child->hFatherDyn->hLastElementDyn == p_stSO_Child) p_stSO_Child->hFatherDyn->hLastElementDyn = p_stSO_Child->hPrevBrotherDyn; } p_stSO_Child->hNextBrotherDyn = NULL; p_stSO_Child->hPrevBrotherDyn = NULL; p_stSO_Child->hFatherDyn = NULL;
+    p_stSO_Child->ulTypeOfLinkedObject = 1; p_stSO_Child->hLinkedObject.p_stSuperObject = NULL;
+
+    return p_stSO_Child;
+}
 
 /* 0x00434270 */
 void __cdecl PLA_fn_vReleaseSuperObjectInHeap(HIE_tdxHandleToSuperObject _hSupObj)
@@ -387,8 +459,6 @@ void __cdecl PLA_fn_vUpdateTransparencyForModules(HIE_tdstSuperObject *p_stSuper
 
 
 
-
-
 /* 0x00434A50 */
 void __cdecl PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(HIE_tdstSuperObject *_hSprObj)
 {
@@ -427,7 +497,6 @@ BOOL PLA_fn_bTestCurrentAction(HIE_tdxHandleToSuperObject p_stSuperObject,tdxHan
 
     return FALSE;
 }
-
 
 
 
@@ -494,4 +563,73 @@ BOOL PLA_fn_bTestIfEndOfAction(HIE_tdstSuperObject *hSuperObj)
 		return(TRUE);
 	}
 	return(FALSE);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+int PLA_fn_bTestIfEndOfAnim(HIE_tdstSuperObject* p_stSuperObject)
+{
+    return p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->ucFlagEndOfAnim != 0;
+}
+
+
+int PLA_fn_bTestIfActorIsInSmoothAnim(HIE_tdstSuperObject* p_stSuperObject)
+{
+    tdstState* pState;
+    pState = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentState;
+    if (pState == 0)
+        return 0;
+    return pState->p_stAnim->ucFlagMergeAnim;
+}
+
+
+void fn_vClearPlayanimTempGeometricObjects(void)
+{
+    gulSwapAllocationIndex = 0;
+    gulVectorAllocationIndex = 0;
+}
+
+
+void fn_vGetDeformationInfoForChannel(unsigned int ulChannelNumber, tdstPLA_Deformation * p_stDeformation)
+{
+    unsigned int ulIndex;
+    tdstPLA_DeformationLink * p_stLink;
+
+    p_stDeformation->d_stDeformationLinks = NULL;
+    p_stDeformation->ulNbOfDeformationLinks = 0;
+    for (ulIndex = 0; ulIndex < gh_st3dData->stFrame3d.stDeformation.ulNbOfDeformationLinks; ulIndex++)
+    {
+        p_stLink = &gh_st3dData->stFrame3d.stDeformation.d_stDeformationLinks[ulIndex];
+        if (ulChannelNumber == p_stLink->wChannel1)
+        {
+            p_stDeformation->d_stDeformationLinks = p_stLink;
+            for (; ulIndex < gh_st3dData->stFrame3d.stDeformation.ulNbOfDeformationLinks; ulIndex++)
+            {
+                if (gh_st3dData->stFrame3d.stDeformation.d_stDeformationLinks[ulIndex].wChannel1 == ulChannelNumber)
+                {
+                    p_stDeformation->ulNbOfDeformationLinks++;
+                }
+                else
+                {
+                    return;
+                }
+            }
+            continue;
+        }
+        if (p_stLink->wChannel1 > ulChannelNumber)
+        {
+            return;
+        }
+    }
 }

@@ -74,6 +74,8 @@ extern float g_BaseTimeForParticleAnimation;
 
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
+extern void FUN_004159E0(MTH_tdxReal xAlpha);
+
 /* 0x0041CCF0 */
 void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
                        MTH3D_tdstVector *pDirection,
@@ -95,7 +97,7 @@ void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
         pDirection->xX, pDirection->xY,
         gs_hDefaultMaterial);
 
-    GLI_vSetGlobalAlpha(xSavedAlpha);
+    FUN_004159E0(xSavedAlpha);
 }
 
 #include "SCT/Sector.h"

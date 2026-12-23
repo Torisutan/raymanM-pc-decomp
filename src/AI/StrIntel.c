@@ -8,6 +8,8 @@
 #include "MMG/ErrMmg.h"
 #include "AI/AI_Erm.h"
 #include "AI/AIMacros.h"
+#include "HIE/HieSpObj.h"
+#include "AI/List.h"
 
 /* 0x004E8670 */
 void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence)
@@ -49,4 +51,16 @@ unsigned char __cdecl fn_ucGetTreeNbParam(tdstNodeInterpret *p_stTree)
         p_stTree++;
     }
     return (ucNbParam);
+}
+
+void fn_vPutInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso)
+{
+
+    if (p_List->ucNbElt < p_List->ucMaxSize)
+    {
+        p_List->p_hTabElt[p_List->ucNbElt++] = p_Perso;
+    }
+
+    else
+        fn_vOnAIErm_M_UpdateLastError(14, NULL);
 }

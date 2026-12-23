@@ -4,6 +4,7 @@
 #include "acp_base.h"
 #include "HDL/HDL.h"
 #include "HDL/GmtHandl.h"
+#include "MTH/MTH3D.h"
 #include "MEC/hMecMatC.h"
 
 #ifdef  __cplusplus
@@ -23,12 +24,15 @@ typedef	struct GMT_tdstCollideMaterial_
 {
 	short			wTypeOfZone;
 	GMT_tdxMask		xIdentifier;
+
+	MTH3D_tdstVector	stDirection;
+	MTH_tdxReal		xCoeff;
+	unsigned short	wTypeForAi;
 } GMT_tdstCollideMaterial;
 
 typedef struct GMT_tdstGameMaterial_
 {
-	ACP_tdxHandleOfMaterial					hVisualMaterial ;
-	DNM_tdxHandleToMecMatCharacteristics	hMechanicsMaterial ;
+
 	SND_tdxHandleToSoundMaterial			hSoundMaterial;
 	GMT_tdxHandleToCollideMaterial			hCollideMaterial ;
 

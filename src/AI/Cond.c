@@ -63,6 +63,11 @@ ACP_tdxBool __cdecl fn_bIsTypeOfGMT(HIE_tdstSuperObject *p_SuperObjPerso, GMT_td
 #define AI_MTH_C_EpsilonPlus  1.0e-5f
 
 #include "GAM/PlayAnim.h"
+#include "GAM/AlwAct.h"
+
+extern char IPO_fn_bRLITransitionInProgress(void);
+extern unsigned char fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(HIE_tdstSuperObject* hCharacter);
+extern unsigned char SAV2_fn_bIsExist(char* szName);
 
 #define _WP_D_WAYPOINT_FRIEND_
 #include "AI/WPWayPt.h"
@@ -964,6 +969,72 @@ tdstNodeInterpret *__cdecl fn_p_stAlw_IsMine(
                      M_GetSetParam_p_stSupObjValue(&stParam), hNewSuperObjPerso)
         : 0;
 
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stRLITransitionCondition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
+{
+    tdeCondId eCondId;
+    int lValue;
+    lValue = 0;
+    eCondId = p_stTree[-1].uId.eCondId;
+    switch (eCondId) {
+    case eCond_IsRLITransitionInProgress:
+        lValue = IPO_fn_bRLITransitionInProgress();
+        break;
+    }
+    *p_lValue = lValue;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stAlwaysActiveCond(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
+{
+    tdeCondId eCondId;
+    int lValue;
+    HIE_tdstSuperObject* hNewSuperObjPerso;
+
+    lValue = 0;
+    eCondId = p_stTree[-1].uId.eCondId;
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    switch (eCondId) {
+    case 66:
+        lValue = fn_bGetIfCharacterIsInAlwaysActiveCharacterList(hNewSuperObjPerso);
+        break;
+    case 67:
+        lValue = fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(hNewSuperObjPerso);
+        break;
+    }
+    *p_lValue = lValue;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stSAV2Condition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
+{
+    tdeCondId eCondId;
+    int lValue;
+    tdstGetSetParam stParam;
+    char* p_szElementName;
+
+    lValue = 0;
+    eCondId = p_stTree[-1].uId.eCondId;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+    p_szElementName = fn_szGetStringFromTextOrStringParam(&stParam);
+    switch (eCondId) {
+    case 70:
+        lValue = SAV2_fn_bIsExist(p_szElementName);
+        break;
+    }
+    *p_lValue = lValue;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stComparisonOfObjectsCondition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
+{
+    tdstGetSetParam stParam1 = {0};
+    tdstGetSetParam stParam2 = {0};
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam1);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam2);
+    *p_lValue = stParam1.uParam.p_stEngObjValue == stParam2.uParam.p_stEngObjValue;
     return p_stTree;
 }
 

@@ -31,6 +31,29 @@
 
 #include "GAM/Actions/cineinfo.h"
 
+extern float g_DistanceWaypointMin;
+extern float g_DistanceWaypointMax;
+
+void fn_vSetDistanceWaypointMin(float xDistWP)
+{
+    g_DistanceWaypointMin = xDistWP;
+}
+
+void fn_vSetDistanceWaypointMax(float xDistWP)
+{
+    g_DistanceWaypointMax = xDistWP;
+}
+
+float fn_xGetDistanceWaypointMin(void)
+{
+    return g_DistanceWaypointMin;
+}
+
+float fn_xGetDistanceWaypointMax(void)
+{
+    return g_DistanceWaypointMax;
+}
+
 /* 0x004E8570 */
 void WP_fnv_WayPoint_GetVertex
 (
@@ -39,6 +62,21 @@ void WP_fnv_WayPoint_GetVertex
 )
 {
  WP_M_vWayPointGetVertex(_hWayPoint,_pstVector);
+}
+
+float WP_fnx_WayPoint_GetRadius(WP_tdstWayPoint* _hWayPoint)
+{
+    return _hWayPoint->m_xRadius;
+}
+
+void WP_fnv_WayPoint_SetRadius(WP_tdstWayPoint* _hWayPoint, float _xNewRadius)
+{
+    _hWayPoint->m_xRadius = _xNewRadius;
+}
+
+unsigned char WP_fnb_WayPoint_IsDynamic(WP_tdstWayPoint* _hWayPoint)
+{
+    return _hWayPoint->m_hSuperObject != 0;
 }
 
 /* 0x004E85E0 */

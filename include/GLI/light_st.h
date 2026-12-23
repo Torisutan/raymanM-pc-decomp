@@ -21,31 +21,33 @@
 
 struct GLI_tdstLight_
 {
-    long b_lOnOff;
-    long bThisLightIsZBuffered;
-    long lTypeOfLight;
-    MTH_tdxReal xFar;
-    MTH_tdxReal xNear;
-    MTH_tdxReal xLittleAlpha;
-    MTH_tdxReal xBigAlpha;
-    MTH_tdxReal xLittleTangent;
-    MTH_tdxReal xBigTangent;
-    POS_tdstCompletePosition stMatrix;
-    GLI_tdstZBufferForLight stZBuffer;
-    GEO_tdstColor stColor;
-    unsigned char bValid;
-    unsigned char ucObjectLighted;
-    unsigned char bIsPainting;
-    unsigned char ucIsAlpha;
-    MTH3D_tdstVector xInter_Min_Pos;
-    MTH3D_tdstVector xExter_Min_Pos;
-    MTH3D_tdstVector xInter_Max_Pos;
-    MTH3D_tdstVector xExter_Max_Pos;
-    MTH3D_tdstVector xCenterBox;
-    MTH_tdxReal xRadius;
-    MTH_tdxReal xIntensity_Min;
-    MTH_tdxReal xIntensity_Max;
-    GEO_tdstColor stBackgroundColor;
+    char                     b_lOnOff;
+    long                     bThisLightIsZBuffered;
+    short                    lTypeOfLight;
+    MTH_tdxReal              xFar;
+    MTH_tdxReal              xNear;
+    MTH_tdxReal              xLittleAlpha;
+    MTH_tdxReal              xBigAlpha;
+    MTH_tdxReal              xLittleTangent;
+    MTH_tdxReal              xBigTangent;
+    MTH_tdxReal              a3_xAttenuation[3];
+    MAT_tdstTransformation   stMatrix;
+    GLI_tdstZBufferForLight  stZBuffer;
+    GEO_tdstColor            stColor;
+    long                     lUnknown_AC;
+    unsigned char            bValid;
+    unsigned char            ucObjectLighted;
+    unsigned char            bIsPainting;
+    unsigned char            ucIsAlpha;
+    MTH3D_tdstVector         xInter_Min_Pos;
+    MTH3D_tdstVector         xExter_Min_Pos;
+    MTH3D_tdstVector         xInter_Max_Pos;
+    MTH3D_tdstVector         xExter_Max_Pos;
+    MTH3D_tdstVector         xCenterBox;
+    MTH_tdxReal              xRadius;
+    MTH_tdxReal              xIntensity_Min;
+    MTH_tdxReal              xIntensity_Max;
+    GEO_tdstColor            stBackgroundColor;
 };
 
 #endif

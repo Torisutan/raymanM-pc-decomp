@@ -22,3 +22,4 @@ typedef struct tdstAChannel_ *CHN_tdxHandleToChannelArray;
 typedef LST2_M_DynamicAnchorDeclaration(CHN_tdxHandleToMorphElement) *CHN_tdxHandleToMorphList;
 
 LST2_M_DynamicUseListOf(tdxHandleToAlwaysActiveCharacterNode);
+LST2_M_DynamicUseListOf(MC_tdxHandleToMainCharacterNode);

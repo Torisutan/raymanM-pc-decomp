@@ -15,6 +15,7 @@
 #include "GAM.h"
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
+#include "AI/List.h"
 
 unsigned char AI_g_ucMemoryBlockUsed;
 
@@ -33,6 +34,22 @@ unsigned char AI_g_ucMemoryBlockUsed;
 #define eDsgVarType_TextArray       0x17
 
 unsigned char AI_g_ucDynamicAlloc = FALSE;
+
+AI_tdstMind* fn_pstAllocMind(void)
+{
+    extern void* HMU_fn_p_vMalloc(unsigned int u32Size,
+                                  unsigned char bTempMalloc);
+    AI_tdstMind* p_stMind;
+
+    p_stMind = HMU_fn_p_vMalloc(sizeof(AI_tdstMind), 0);
+    p_stMind->p_stAIModel = NULL;
+    p_stMind->p_stIntelligence = NULL;
+    p_stMind->p_stReflex = NULL;
+    p_stMind->p_stDsgMem = NULL;
+    p_stMind->bDoingIntel = 0;
+
+    return p_stMind;
+}
 
 /* 0x004C6290 */
 ACP_tdxBool __cdecl fn_bDoIntelligencePerso(HIE_tdstSuperObject *p_SuperObjPerso)

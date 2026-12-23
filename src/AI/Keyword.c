@@ -13,6 +13,18 @@
 #include "FON/FonPub.h"
 
 #include "GAM/Macros.h"
+#include "GAM/MainChar.h"
+#include "AI/Keyword.h"
+
+extern tdst_WhileInfo a_stWhileInfo[50];
+extern int iNumWhile;
+
+tdstNodeInterpret* fn_p_stNoActionKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.p_stMacro = NULL;
+    p_stValue->eType = E_vt_Action;
+    return p_stTree;
+}
 
 /* 0x005019C0 */
 tdstNodeInterpret *__cdecl fn_p_stMeKeyWord(
@@ -25,6 +37,62 @@ tdstNodeInterpret *__cdecl fn_p_stMeKeyWord(
 
 tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(
     tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit);
+
+tdstNodeInterpret* fn_p_stMainActorKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.p_stEngObjValue = (MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->ulTypeOfLinkedObject != 2) ? NULL : MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter;
+    p_stValue->eType = E_vt_Perso;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stNoSuperObjectKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.hSuperObject = NULL;
+    p_stValue->eType = E_vt_SuperObject;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stNoSoundEventKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.pSoundEvent = NULL;
+    p_stValue->eType = E_vt_SoundEvent;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stNobodyKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.p_stEngObjValue = NULL;
+    p_stValue->eType = E_vt_Perso;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stNowhereKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.m_hWayPoint = NULL;
+    p_stValue->eType = E_vt_WayPoint;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stEmptyTextKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.hText = -1;
+    p_stValue->eType = E_vt_Text;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stNoGraphKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.hGraph = NULL;
+    p_stValue->eType = E_vt_Graph;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stNoGMTKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    p_stValue->uParam.hGameMaterial = NULL;
+    p_stValue->eType = E_vt_GameMaterial;
+    return p_stTree;
+}
 
 /* 0x00501BD0 */
 tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit)
@@ -78,3 +146,48 @@ tdstNodeInterpret *__cdecl fn_p_stIfNotU64(
 #include "GAM/ObjType.h"
 #include "GAM/Macros.h"
 #include "AI/AI_Struc.h"
+
+tdstNodeInterpret* fn_p_stSkipWhile(tdstNodeInterpret* p_stTreeInit)
+{
+    tdstNodeInterpret* p_stTree;
+    int iLevel;
+
+    iLevel = 0;
+    p_stTree = p_stTreeInit;
+    if (p_stTreeInit->uwNodeToSkip) return p_stTreeInit + p_stTreeInit->uwNodeToSkip;
+    while (p_stTree->eType != 8)
+    {
+        if (p_stTree->eType == 0)
+        {
+            if (p_stTree->uId.eKeyWordId == eKeyWord_While)
+            {
+                iLevel++;
+            }
+            else if (p_stTree->uId.eKeyWordId == eKeyWord_EndWhile)
+            {
+                iLevel--;
+                if (iLevel <= 0)
+                {
+                    p_stTree++;
+                    break;
+                }
+            }
+        }
+        p_stTree++;
+    }
+    p_stTreeInit->uwNodeToSkip = p_stTree - p_stTreeInit;
+    return p_stTree;
+}
+
+tdstNodeInterpret* fn_p_stEndWhileKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+    tdstGetSetParam stValue;
+    tdst_WhileInfo* p_stWhileInfo;
+
+    if (iNumWhile == 0) return p_stTree;
+    p_stWhileInfo = &a_stWhileInfo[iNumWhile - 1];
+    fn_p_stEvalTree(p_SuperObjPerso, p_stWhileInfo->TreeCondition, &stValue);
+    if (stValue.uParam.lValue) return p_stWhileInfo->Tree;
+    iNumWhile--;
+    return p_stTree;
+}

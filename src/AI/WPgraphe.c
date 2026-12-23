@@ -7,6 +7,7 @@
 #include "TMP/Tmp_Ext.h"
 
 #include <string.h>
+#include "AI/WPWayPt.h"
 
 long WPG_fn_lGetArcCapabilities(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long *p_ulCapability);
 
@@ -155,4 +156,13 @@ long WPG_fn_lGetArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstN
 	if ( hSrcNode && hDstNode )
 		return (WPARCLST_fn_lGetCapabilities ( hSrcNode->m_hListOfArc, hDstNode, p_ulCapability ) ) ;
 	return (-1) ;
+}
+
+WP_tdstListOfArc* WPG_fn_hGetArcList(WP_tdstGraphNode* hSrcNode)
+{
+    if (hSrcNode != NULL) {
+        return hSrcNode->m_hListOfArc;
+    }
+
+    return NULL;
 }

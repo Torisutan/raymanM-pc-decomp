@@ -67,6 +67,10 @@ char                 AI_PC_szSlotNameBuf[8];
 
 #include "SPO/HieDef.h"
 
+extern void MAT_fn_vRotateVector(MTH3D_tdstVector* _p_stDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stSource);
+extern void MAT_fn_vInvertRotation(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hSource);
+extern void MAT_fn_vApplyOnVector(MTH3D_tdstVector* _p_stDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stSource);
+
 HIE_tdstSuperObject *fn_hGetNearestActorInSectorWithAnyCustombit(
     HIE_tdstSuperObject *_hMe,
     HIE_tdstSuperObject *_hSector,
@@ -1442,10 +1446,10 @@ tdstNodeInterpret *__cdecl fn_p_stGetButtonName(
 }
 
 /* 0x004E3970 */
-tdstNodeInterpret *__cdecl fn_p_stGetNbLanguages(
+tdstNodeInterpret *__cdecl fn_p_stGetCurrentLanguageId(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
-    M_Full_GetSetParam_Integer(p_stValue,(long)g_stEngineStructure.ucNbLanguages);
+    M_Full_GetSetParam_Integer(p_stValue,(long)g_stEngineStructure.ucCurrentLanguage);
     return(p_stTree);
 }
 
@@ -1593,6 +1597,17 @@ tdstNodeInterpret *__cdecl fn_p_stGetMyAbsolutePosition(
 
     M_Full_GetSetParam_p_stVertex(p_stValue, POS_fn_vGetTranslationVectorReadOnly(p_SuperObjPerso->hGlobalMatrix));
     return(p_stTree);
+}
+
+tdstNodeInterpret* fn_p_stGetRadiusWP(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    float xReal;
+
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    xReal = WP_fnx_WayPoint_GetRadius(p_stValue->uParam.m_hWayPoint);
+    p_stValue->uParam.xValue = xReal;
+    p_stValue->eType = E_vt_Float;
+    return p_stTree;
 }
 
 /* 0x004E5420 */
@@ -1870,6 +1885,32 @@ tdstNodeInterpret *__cdecl fn_p_stMathFunctionReal(
     }
     M_Full_GetSetParam_Float(p_stValue, xFirstReal);
     return (p_stTree);
+}
+
+tdstNodeInterpret * fn_p_stLocalToGlobal(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree, tdstGetSetParam * p_stValue)
+{
+    HIE_tdstSuperObject * hNewSuperObjPerso;
+    tdeFuncId eFuncId;
+
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    MAT_fn_vRotateVector(&p_stValue->uParam.stVectorValue, hNewSuperObjPerso->hGlobalMatrix, &p_stValue->uParam.stVectorValue);
+    return p_stTree;
+}
+
+tdstNodeInterpret * fn_p_stGlobalToLocal(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree, tdstGetSetParam * p_stValue)
+{
+    MAT_tdstTransformation stInvertRotation;
+    HIE_tdstSuperObject * hNewSuperObjPerso;
+    tdeFuncId eFuncId;
+
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+    MAT_fn_vInvertRotation(&stInvertRotation, hNewSuperObjPerso->hGlobalMatrix);
+    MAT_fn_vApplyOnVector(&p_stValue->uParam.stVectorValue, &stInvertRotation, &p_stValue->uParam.stVectorValue);
+    return p_stTree;
 }
 
 /* 0x004E63F0 */

@@ -75,6 +75,9 @@ typedef struct tdstLanguageStructure_
 #define M_xGetFrameLength(stTimer) ((stTimer).xFrameLength)
 
 #define _MAX_NAME_LEVEL		30
+#define C_ucMaxNbViewports	5
+#define C_ucMaxNbDemos	30
+
 typedef struct tdstEngineStructure_
 {
 	tdeEngineMode eEngineMode;
@@ -88,50 +91,52 @@ typedef struct tdstEngineStructure_
 
 	tdstEngineTimerStructure stEngineTimer;
 
-#if !defined(U64) && !defined(NITRO)
-	GLD_tdhDevice    hGLDDevice;
-	GLD_tdhViewport  hGLDViewport;
-#endif
+	unsigned char		ucNumberOfPlayersInMultiMode;
+	unsigned char		ucNumberOfColumnsInMultiMode;
+	unsigned char		ucMiniScreenRatioInMultiMode;
+	HIE_tdxHandleToSuperObject	a_hSO_CurrentMainPlayers[4];
 
-	GLD_tdstViewportAttributes stViewportAttr;
-	struct GLI_tdstCamera_	*p_stGameViewportCamera;
+	GLD_tdhDevice		hGLDDevice;
+	GLD_tdhViewport		a_hGLDViewport[C_ucMaxNbViewports];
+	GLD_tdstViewportAttributes a_stViewportAttr[C_ucMaxNbViewports];
+	struct GLI_tdstCamera_	*a_p_stGameViewportCamera[C_ucMaxNbViewports];
 
-#if !defined(U64) && !defined(NITRO)
-	void *           hDrawSem;
-#endif
-
-	GLD_tdhViewport  hGLDFixViewport;
-	GLD_tdstViewportAttributes stFixViewportAttr;
-
-	GLI_tdstSpecificAttributesFor3D stFixAttributes3D;
-	struct GLI_tdstCamera_	*p_stFixCamera;
+	GLD_tdhViewport		a_hGLDFixViewport[C_ucMaxNbViewports];
+	GLD_tdstViewportAttributes a_stFixViewportAttr[C_ucMaxNbViewports];
+	GLI_tdstSpecificAttributesFor3D a_stFixAttributes3D[C_ucMaxNbViewports];
+	struct GLI_tdstCamera_	*a_p_stFixCamera[C_ucMaxNbViewports];
+	GLI_tdstSpecificAttributesFor3D a_stGameAttributes3D[C_ucMaxNbViewports];
 
 	tdxHandleToViewportManagement	a_hViewportArray;
 
 	LST2_M_DynamicAnchorDeclaration(tdxHandleToNodeCamera) hCameraList;
 
+	void *				hDrawSem;
+
 	LST2_M_DynamicAnchorDeclaration(tdxHandleToFamilyList) hFamilyList;
-
 	LST2_M_DynamicAnchorDeclaration(tdxHandleToAlwaysActiveCharacterNode) hAlwaysActiveCharactersList;
-
-	HIE_tdxHandleToSuperObject	g_hMainActor;
-	HIE_tdxHandleToSuperObject	g_hNextMainActor;
+	LST2_M_DynamicAnchorDeclaration(MC_tdxHandleToMainCharacterNode) hMainCharacterList;
 
 	HIE_tdxHandleToSuperObject	h_StdCamCaracter;
+	HIE_tdxHandleToSuperObject	h_DbgCamCharacter;
 
 	tdstLanguageStructure		*p_stLanguageTable;
 
 	FIL_tdxHandleToFileNameList hLevelNameList;
 
-	POS_tdstCompletePosition	stMainCharacterPosition;
-	POS_tdstCompletePosition	stMainCameraPosition;
+	MAT_tdstTransformation		stMainCharacterPosition;
+	MAT_tdstTransformation		stMainCameraPosition;
 
 	long						lSubMapNumber;
 
 	unsigned char				bEngineIsInPaused;
 	unsigned char				bEngineHasInPaused;
+	unsigned char				bEngineIsInSaveGamePart;
 
 	char						a_szLevelName[80][_MAX_NAME_LEVEL];
+	char						a_szDemoName[C_ucMaxNbDemos][12];
+	char						a_szDemoLevelName[C_ucMaxNbDemos][12];
+	unsigned char				ucNumberOfDemos;
 	unsigned char				ucNumberOfLevels;
 	unsigned char				ucCurrentLevel;
 
@@ -149,6 +154,14 @@ typedef struct tdstEngineStructure_
 
 	char						cCameraMode;
 
+	unsigned char				ucCurrentImportance;
+
+	unsigned long				ulNumberOfSOLAllocated;
+	unsigned long				ulNumberOfSOLLoaded;
+	unsigned long				ulNumberOfNonPersitentLinksPerSOL;
+	struct tdstSuperObjectLinks_ **p_hSOL;
+	struct tdstGraphChainedListNode_ *p_GraphChainedList;
+	struct CINE_Manager_		*stCineManager;
 } tdstEngineStructure;
 
 #define C_CamModeNormal 0

@@ -1,0 +1,199 @@
+#include "GAM/PlayAnim.h"
+#include "GAM/STRUCTUR/State.h"
+#include "GAM.h"
+#include "GAM/Actions/StdGame.h"
+#include "GAM/Micros.h"
+#include "GAM/ObjsTbls.h"
+#include "TMP/Tmp_Ext.h"
+
+#include "GAM/Actions/3dData.h"
+
+#include "GAM/PlayAnim/PlayEvts.h"
+#include "GAM/PlayAnim/Specif/PC_Playevts.h"
+
+#include "GAM/STRUCTUR/Anim_s.h"
+
+#include "SND/SND.h"
+#include "SND/sound3D.h"
+
+/* 0x00448060 */
+void fn_vInitAllEvents(HIE_tdstSuperObject *p_stSuperObject, unsigned short uwFirstFrame)
+{
+    MS_tdxHandleTo3dData h_3dData;
+    tdxHandleToState h_State;
+    tdstAnim3d *p_stAnim;
+    tdstEvent *p_stEvent;
+    unsigned char i;
+
+    h_3dData = M_GetMSHandle(p_stSuperObject, 3dData);
+    h_State  = fn_h3dDataGetCurrentState(h_3dData);
+    if (h_State == NULL) return;
+    p_stAnim = fn_p_stGetAnimInState(h_State);
+
+    p_stEvent = fn_p_GetEventsAddress(p_stAnim, uwFirstFrame, fn_h3dDataGetCurrentObjectsTable(h_3dData));
+
+    if (p_stEvent != NULL) {
+
+        fn_v3dDataAllocateEventActivation(h_3dData, p_stAnim->ucNumberOfEvents);
+
+        if (uwFirstFrame) {
+
+            for (i = 0; (i < p_stAnim->ucNumberOfEvents) && (p_stEvent[i].uwFrameNumber < uwFirstFrame); i++);
+
+            fn_v3dDataSetNextEvent(h_3dData, i);
+        }
+
+        else {
+            if (fn_scGetSpeedInState(h_State) > 0)
+                fn_v3dDataSetNextEvent(h_3dData, 0);
+            else
+                fn_v3dDataSetNextEvent(h_3dData, (unsigned char)(p_stAnim->ucNumberOfEvents - 1));
+        }
+
+        for (i = 0; i < p_stAnim->ucNumberOfEvents; i++, p_stEvent++)
+            fn_v3dDataSetEventActivationByIndex(h_3dData, i, GAM_fn_ucGetFirstCallOfEvent(p_stEvent));
+    }
+}
+
+/* 0x004483F0 */
+void fn_vPlayEventsSinceLastOneNoLoop( HIE_tdstSuperObject *p_stSuperObject )
+{
+	MS_tdxHandleTo3dData h_3dData;
+	tdxHandleToState h_State;
+	tdstAnim3d * p_stAnim;
+	tdstEvent * p_stEvent;
+
+	h_3dData = M_GetMSHandle( p_stSuperObject, 3dData );
+	h_State  = fn_h3dDataGetCurrentState(h_3dData);
+	if ( h_State == NULL ) return;
+	p_stAnim = fn_p_stGetAnimInState(h_State);
+
+	p_stEvent=	fn_p_GetEventsAddress( p_stAnim, fn_uw3dDataGetCurrentFrame(h_3dData),fn_h3dDataGetCurrentObjectsTable(h_3dData) );
+
+	if ( p_stEvent != NULL )
+	{
+		if ( fn_scGetSpeedInState(h_State) > 0 )
+		{
+
+			while ( fn_uc3dDataGetNextEvent(h_3dData) !=p_stAnim->ucNumberOfEvents && p_stEvent[ fn_uc3dDataGetNextEvent(h_3dData) ].uwFrameNumber <= fn_uw3dDataGetCurrentFrame(h_3dData))
+			{
+
+				if ( fn_uc3dDataGetEventActivationByIndex(h_3dData,fn_uc3dDataGetNextEvent(h_3dData)) == 0 )
+				{
+
+					fn_vPlayEvent( &p_stEvent[ fn_uc3dDataGetNextEvent(h_3dData) ], C_ucNormal ,p_stSuperObject);
+
+					fn_v3dDataSetEventActivationByIndex(h_3dData,fn_uc3dDataGetNextEvent(h_3dData),GAM_fn_ucGetPeriodOfEvent(&(p_stEvent[ fn_uc3dDataGetNextEvent(h_3dData) ])));
+				}
+				else
+				{
+
+					if ( fn_uc3dDataGetEventActivationByIndex(h_3dData,fn_uc3dDataGetNextEvent(h_3dData)) != C_ucNeverPlay )
+						fn_v3dDataAddEventActivationByIndex(h_3dData,fn_uc3dDataGetNextEvent(h_3dData),-1);
+				}
+
+				fn_v3dDataAddNextEvent(h_3dData,1);
+			}
+		}
+
+		else
+		{
+
+			while ( fn_uc3dDataGetNextEvent(h_3dData) != 255 && p_stEvent[ fn_uc3dDataGetNextEvent(h_3dData) ].uwFrameNumber >= fn_uw3dDataGetCurrentFrame(h_3dData))
+			{
+
+				if ( fn_uc3dDataGetEventActivationByIndex(h_3dData,fn_uc3dDataGetNextEvent(h_3dData)) == 0 )
+				{
+					fn_vPlayEvent( &p_stEvent[ fn_uc3dDataGetNextEvent(h_3dData) ], C_ucReverse ,p_stSuperObject);
+					fn_v3dDataSetEventActivationByIndex(h_3dData,fn_uc3dDataGetNextEvent(h_3dData),GAM_fn_ucGetPeriodOfEvent(&(p_stEvent[ fn_uc3dDataGetNextEvent(h_3dData) ])));
+				}
+				else
+				{
+
+					if ( fn_uc3dDataGetEventActivationByIndex(h_3dData,fn_uc3dDataGetNextEvent(h_3dData) ) != C_ucNeverPlay )
+						fn_v3dDataAddEventActivationByIndex(h_3dData,fn_uc3dDataGetNextEvent(h_3dData),-1);
+				}
+				fn_v3dDataAddNextEvent(h_3dData,-1);
+
+			}
+		}
+	}
+}
+
+#include "GLI/PixFmt.h"
+#include "FIL/FIL_Pub.h"
+
+static long GAM_PC_g_lSnapShotCounter;
+
+unsigned char GAM_fn_ucGetTypeOfEvent(tdstEvent *_p_stEvent)
+{
+    return _p_stEvent->p_stfEventInTBL->ucTypeOfEvent;
+}
+
+void *GAM_fn_p_xGetEventOfEvent(tdstEvent *_p_stEvent)
+{
+    return _p_stEvent->p_stfEventInTBL->p_xEvent;
+}
+
+unsigned char GAM_fn_ucGetFirstCallOfEvent(tdstEvent *_p_stEvent)
+{
+    return _p_stEvent->p_stfEventInTBL->ucFirstCall;
+}
+
+unsigned char GAM_fn_ucGetPeriodOfEvent(tdstEvent *_p_stEvent)
+{
+    return _p_stEvent->p_stfEventInTBL->ucPeriod;
+}
+
+unsigned char FUN_004488D0(tdstEvent *_p_stEvent)
+{
+    return _p_stEvent->p_stfEventInTBL->ucPriority;
+}
+
+unsigned long GAM_fn_ulGetBinaryEventIdOfEvent(tdstEvent *_p_stEvent)
+{
+    return _p_stEvent->p_stfEventInTBL->ulBinaryEventId;
+}
+
+void fn_vInitAllSubEvents(HIE_tdstSuperObject *_hCharacter, tdstSubAnimInUse *hNewSubAnimInUse)
+{
+    tdstEvent *p_stEvent;
+    unsigned char ucNumberOfEvents;
+    unsigned char i;
+
+    p_stEvent = fn_p_GetEventsAddress(hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim, 0, 0);
+    if (p_stEvent)
+    {
+        ucNumberOfEvents = hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucNumberOfEvents;
+        hNewSubAnimInUse->d_ucEventActivation = (unsigned char *)HMU_fn_p_vMalloc(ucNumberOfEvents, 1);
+        hNewSubAnimInUse->ucNextEvent = 0;
+        for (i = 0; i < ucNumberOfEvents; i++, p_stEvent++)
+            hNewSubAnimInUse->d_ucEventActivation[i] = GAM_fn_ucGetFirstCallOfEvent(p_stEvent);
+    }
+    else
+    {
+        hNewSubAnimInUse->d_ucEventActivation = NULL;
+        hNewSubAnimInUse->ucNextEvent = 0;
+    }
+}
+
+void fn_vDesInitAllSubEvents(HIE_tdstSuperObject *_hCharacter, tdstSubAnimInUse *hNewSubAnimInUse)
+{
+    tdstEvent *p_stEvent;
+    unsigned char ucNumberOfEvents;
+    unsigned char i;
+
+    if (hNewSubAnimInUse->d_ucEventActivation)
+    {
+        ucNumberOfEvents = hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim->ucNumberOfEvents;
+        p_stEvent = fn_p_GetEventsAddress(hNewSubAnimInUse->p_stTheSubAnim->p_stSubAnim, 0, 0);
+        for (i = 0; i < ucNumberOfEvents; i++, p_stEvent++)
+        {
+            if (GAM_fn_ucGetFirstCallOfEvent(p_stEvent) == 0xFF)
+                fn_vPlayEvent(p_stEvent, 2, _hCharacter);
+        }
+        HMU_fn_vFree((void **)&hNewSubAnimInUse->d_ucEventActivation, 1);
+        hNewSubAnimInUse->d_ucEventActivation = 0;
+        hNewSubAnimInUse->ucNextEvent = 0;
+    }
+}

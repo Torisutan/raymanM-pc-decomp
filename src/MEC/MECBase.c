@@ -36,6 +36,9 @@ MTH_tdxReal MEC_g_xClimbSpeedLimit = 0.7f;
 
 #include "GAM/Actions/CollSet.h"
 
+extern void MAT_fn_vInitTransformationAndType(MAT_tdstTransformation* _hTransform, MAT_tdeTranformationType _eType, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK, MTH3D_tdstVector* _p_stTranslation);
+extern void MAT_fn_vCompose(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hA, MAT_tdstTransformation* _hB);
+
 /* 0x00529950 */
 void __cdecl MEC_vImposeRotationVector(DNM_tdstDynamics *p_stDynamic,
                                        MTH3D_tdstVector *p_stX,
@@ -50,6 +53,19 @@ void __cdecl MEC_vImposeRotationVector(DNM_tdstDynamics *p_stDynamic,
     MTH3D_M_vSetVectorsInMatrix(p_stImposeRotationMatrix, p_stX, p_stY, p_stZ);
 
     DNM_M_vDynamicsSetImposeRotation(p_stDynamic, 1  );
+}
+
+void MEC_vImposeRelativeRotation(DNM_tdstDynamics* p_stDynamic, MTH3D_tdstMatrix* p_stRotationMatrix)
+{
+    MAT_tdstTransformation stTmp;
+    MAT_tdstTransformation* hCurrentMatrix;
+    if (!((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 0x80) ? 1 : 0))
+    {
+        hCurrentMatrix = &p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix;
+        MAT_fn_vInitTransformationAndType(&stTmp, MAT_eTransform_Rotation, &p_stRotationMatrix->stCol_0, &p_stRotationMatrix->stCol_1, &p_stRotationMatrix->stCol_2, NULL);
+        MAT_fn_vCompose(hCurrentMatrix, hCurrentMatrix, &stTmp);
+        if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulEndFlags & 4) ? 1 : 0) { MEC_fn_vCancelTilt(p_stDynamic); }
+    }
 }
 
 /* 0x00529A30 */

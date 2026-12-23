@@ -45,6 +45,9 @@ GLI_tdstTexture             *g_p_stTextureOfTextureShadow;
 #define SHW_C_xMinZValueForShadowedFace  MTH_M_xConstFloatToReal(0.5f)
 
 #include "AI.h"
+#include "GLI/mater_st.h"
+
+extern int p_hHandleOfShadowedSuperObject[10];
 
 /* 0x00408520 */
 MTH_tdxReal SHW_fn_vComputeZofShadowPoint (MTH3D_tdstVector	*_p_stPickedPoint,
@@ -65,3 +68,16 @@ MTH_tdxReal SHW_fn_vComputeZofShadowPoint (MTH3D_tdstVector	*_p_stPickedPoint,
 }
 
 extern unsigned long g_ulSpoMask;
+
+unsigned char SHW_bDidCharacterHaveAShadowLastFrame(HIE_tdstSuperObject* _hHandleOfCharacter)
+{
+    int i;
+    i = 0;
+    while (i < g_xIndexOfShadow) {
+        if ((HIE_tdstSuperObject*)p_hHandleOfShadowedSuperObject[i] == _hHandleOfCharacter) {
+            return 1;
+        }
+        i++;
+    }
+    return 0;
+}

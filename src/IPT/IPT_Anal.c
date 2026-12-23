@@ -21,6 +21,19 @@ IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 
 long __cdecl IPT_fn_bIsJustValidated(IPT_tdstEntryElement *_hEntryElement);
 
+unsigned char IPT_fn_bIsJustInvalidated(IPT_tdstEntryElement* _hEntryElement)
+{
+    return ((_hEntryElement != NULL) && (_hEntryElement->lState == -1)) ?
+        (unsigned char)1 : (unsigned char)0;
+}
+
+float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement)
+{
+    if (_hEntryElement != NULL)
+        return _hEntryElement->xAnalogicValue;
+    return 0.0f;
+}
+
 #include "GAM/STRUCTUR/Engmode.h"
 #include <limits.h>
 

@@ -35,4 +35,20 @@ ACP_tdxBool PLA_fn_bSkipCurrentFrame(HIE_tdxHandleToSuperObject p_stSuperObject)
 
 extern CPA_EXPORT void PLA_fn_vUpdateTransparencyForModules(HIE_tdxHandleToSuperObject p_stSuperObject) ;
 
+#include "GEO/GeoObj.h"
+#include "GLI/VisuS_st.h"
+#include "PO/POStruc.h"
+
+typedef struct stSwapInfo_
+{
+	GEO_tdstGeometricObject stGeoObjTemp;
+	GEO_tdstGeometricObject stGeoObjTempSHW;
+	long ax_pstGeoObjTemp[2];
+	struct PO_tdstPhysicalObject_ * * pp_stPhysicalObject;
+	struct PO_tdstPhysicalObject_ * p_stPhysicalObject;
+	PO_tdstPhysicalObject stPhysicalObject;
+	GEO_tdstVisualSet stVisualSet;
+	struct HIE_tdstSuperObject_ * p_stSuperObject;
+} stSwapInfo;
+
 #endif

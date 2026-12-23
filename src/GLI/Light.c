@@ -58,6 +58,7 @@ void __cdecl GLI_PC_fn_vBlendLightAlpha(void);
 #include "ISI/Specif/PC_Func.h"
 
 #include "GLI/GLI_BigGlobals.h"
+#include "SAI/SAI.h"
 
 /* 0x00416A00 */
 void __cdecl GLI_vResetTableOfActiveLightsForChar(char _cValue)
@@ -99,4 +100,138 @@ void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsi
 void __cdecl GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     gs_CurrentNumberOfLightInViewport = 0;
+}
+
+void GLI_xGetLightState(struct GLI_tdstLight_ *p_stLight, long *pb_lOnOff)
+{
+    *pb_lOnOff = (p_stLight->b_lOnOff != 0);
+}
+
+void GLI_xSetLightColor(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstColor_ *p_stColor)
+{
+    p_stLight->stColor = *p_stColor;
+}
+
+void GLI_xGetLightColor(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstColor_ *p_stColor)
+{
+    *p_stColor = p_stLight->stColor;
+}
+
+void GLI_xSetLightMatrix(struct GLI_tdstLight_ *p_stLight, struct MAT_tdstTransformation_ *p_stMatrix)
+{
+    p_stLight->stMatrix = *p_stMatrix;
+}
+
+void GLI_xSetViewportLightsOnOff(unsigned char bOnOff)
+{
+    long i;
+
+    for (i = 0; i < gs_CurrentNumberOfLightInViewport; i++)
+    {
+        gs_aDEF_p_CurrentListOfLight[i]->bValid = bOnOff;
+    }
+}
+
+void GLI_vStoreLightForInit(struct GLI_tdstLight_ *p_stLight, SAI_tdeFlags eUserFlags)
+{
+    SAI_fn_bInsertCharInTable(&p_stLight->b_lOnOff, eUserFlags);
+    SAI_fn_bInsertFloatInTable(&p_stLight->xFar, eUserFlags);
+    SAI_fn_bInsertFloatInTable(&p_stLight->xNear, eUserFlags);
+    SAI_fn_bInsertFloatInTable(&p_stLight->xLittleAlpha, eUserFlags);
+    SAI_fn_bInsertFloatInTable(&p_stLight->xBigAlpha, eUserFlags);
+    SAI_fn_bInsertFloatInTable(&p_stLight->stColor.xR, eUserFlags);
+    SAI_fn_bInsertFloatInTable(&p_stLight->stColor.xG, eUserFlags);
+    SAI_fn_bInsertFloatInTable(&p_stLight->stColor.xB, eUserFlags);
+    SAI_fn_bInsertFloatInTable(&p_stLight->stColor.xA, eUserFlags);
+    SAI_fn_bInsertCharInTable(&p_stLight->ucObjectLighted, eUserFlags);
+    SAI_fn_bInsertArrayInTable(&p_stLight->xInter_Min_Pos, sizeof(MTH3D_tdstVector), eUserFlags);
+    SAI_fn_bInsertArrayInTable(&p_stLight->xInter_Max_Pos, sizeof(MTH3D_tdstVector), eUserFlags);
+    SAI_fn_bInsertArrayInTable(&p_stLight->xExter_Min_Pos, sizeof(MTH3D_tdstVector), eUserFlags);
+    SAI_fn_bInsertArrayInTable(&p_stLight->xExter_Max_Pos, sizeof(MTH3D_tdstVector), eUserFlags);
+    SAI_fn_bInsertFloatInTable(&p_stLight->xIntensity_Min, eUserFlags);
+    SAI_fn_bInsertFloatInTable(&p_stLight->xIntensity_Max, eUserFlags);
+}
+
+void GLI_vRemoveLightForInit(struct GLI_tdstLight_ *p_stLight, SAI_tdeFlags eUserFlags)
+{
+    SAI_fn_bRemoveValueFromTable(&p_stLight->b_lOnOff, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xFar, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xNear, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xLittleAlpha, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xBigAlpha, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->stColor.xR, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->stColor.xG, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->stColor.xB, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->stColor.xA, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->ucObjectLighted, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xInter_Min_Pos, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xInter_Max_Pos, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xExter_Min_Pos, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xExter_Max_Pos, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xIntensity_Min, eUserFlags);
+    SAI_fn_bRemoveValueFromTable(&p_stLight->xIntensity_Max, eUserFlags);
+}
+
+void GLI_vSetLightNearFar(struct GLI_tdstLight_ *p_stLight, MTH_tdxReal xNear, MTH_tdxReal xFar)
+{
+    p_stLight->xNear = xNear;
+    p_stLight->xFar = xFar;
+    if (p_stLight->lTypeOfLight == 2)
+    {
+        p_stLight->a3_xAttenuation[0] = 1.0f;
+        if (xFar > 0.0f)
+            p_stLight->a3_xAttenuation[2] = 40.0f / (xFar * xFar);
+        else
+            p_stLight->a3_xAttenuation[2] = 10000.0f;
+        p_stLight->a3_xAttenuation[1] = (xFar - xNear) * p_stLight->a3_xAttenuation[2];
+    }
+}
+
+void GLI_vGetLightNearFar(struct GLI_tdstLight_* p_stLight, float* p_xNear, float* p_xFar)
+{
+
+    *p_xNear = p_stLight->xNear;
+    *p_xFar = p_stLight->xFar;
+}
+
+void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha, float* p_xBigAlpha)
+{
+
+    *p_xLittleAlpha = p_stLight->xLittleAlpha;
+    *p_xBigAlpha = p_stLight->xBigAlpha;
+}
+
+void GLI_xGetLightBackgroundColor(struct GLI_tdstLight_ *p_stLight, struct GEO_tdstColor_ *p_stColor)
+{
+    *p_stColor = p_stLight->stBackgroundColor;
+}
+
+unsigned char GLI_ucGetObjectLighted(struct GLI_tdstLight_ *p_stLight)
+{
+    return p_stLight->ucObjectLighted;
+}
+
+void GLI_vSetObjectLighted(struct GLI_tdstLight_ *p_stLight, unsigned char ucObjectLighted)
+{
+    p_stLight->ucObjectLighted = ucObjectLighted;
+}
+
+float GLI_fn_xFogGetInfinite(struct GLI_tdstLight_* p_stLight)
+{
+    return p_stLight->xLittleAlpha;
+}
+
+float GLI_fn_xFogGetBlendNear(struct GLI_tdstLight_* p_stLight)
+{
+    return p_stLight->xBigAlpha;
+}
+
+MTH_tdxReal GLI_fn_xFogGetBlendFar(struct GLI_tdstLight_ *p_stLight)
+{
+    return p_stLight->xIntensity_Min;
+}
+
+void GLI_vSetLightType(struct GLI_tdstLight_* p_stLight, unsigned short lNewType)
+{
+    p_stLight->lTypeOfLight = lNewType;
 }

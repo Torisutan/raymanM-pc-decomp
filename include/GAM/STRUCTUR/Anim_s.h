@@ -103,10 +103,10 @@ typedef struct tdstFrame3d_
 
 typedef struct stMorphData
 {
-	unsigned char ucTarget;
-	unsigned char ucMorphingAmount;
 	unsigned short	uwChannelNumber;
 	unsigned short	uwFrameNumber;
+	unsigned char ucTarget;
+	unsigned char ucMorphingAmount;
 	unsigned short	uwAlign;
 } tdstMorphData;
 
@@ -122,12 +122,10 @@ typedef struct tdstAnim3d_
 
 	struct tdstEvent_   *d_stAnimEvent;
 
-	MTH3D_tdstVector stOffsetMatrix;
-
 	tdstMorphData		*d_stMorphDataArray;
 	unsigned short		uwNumOfA3dGENERAL;
 	unsigned char		ucNumberOfEvents;
-	unsigned char		ucUnused;
+	unsigned char		ucFlagMergeAnim;
 } tdstAnim3d;
 
 #endif

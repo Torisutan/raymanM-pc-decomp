@@ -14,6 +14,7 @@ typedef struct tdstObjectsTablesList_  * tdxHandleToObjectsTablesList;
 
 typedef struct tdstNodeCamera_ *             tdxHandleToNodeCamera;
 typedef struct tdstAlwaysActiveCharacter_    *tdxHandleToAlwaysActiveCharacterNode;
+typedef struct tdstNodeMainCharacter_ *      MC_tdxHandleToMainCharacterNode;
 typedef struct tdstCsaList_ *                ZDX_tdxHandleToCsaList;
 
 typedef struct tdstZdxList_ *                ZDX_tdxHandleToZdxList;

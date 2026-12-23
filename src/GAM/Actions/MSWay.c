@@ -25,7 +25,7 @@ void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject)
 
 void MSWay_fn_vInitPath (MS_tdxHandleToMSWay hWay);
 
-/* 0x00444020 */
+/* 0x00443FB0 */
 void fn_vMSWayInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
 {
   MS_tdxHandleToMSWay hMSWay;
@@ -41,7 +41,7 @@ void fn_vMSWayInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ 
 
 }
 
-/* 0x00443FB0 */
+/* 0x00444020 */
 void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
 {
   MS_tdxHandleToMSWay hMSWay;

@@ -43,6 +43,8 @@ void fn_vSortMallocInfoTable	(tdstMallocInfo * p_stMyMallocInfo, unsigned long u
 unsigned char TMP_g_ucMemoryBlock;
 CRITICAL_SECTION g_csMmg;
 
+extern unsigned char Mmg_g_bAllocationError;
+
 #include <string.h>
 #include <stdint.h>
 
@@ -197,4 +199,14 @@ void Mmg_fn_v_InitMmg(unsigned char ucModuleId, unsigned char ucMaxBlocksNb, uns
 			}
 			g_a_ucBlocksNbInModule[ucModuleId] = ucMaxBlocksNb;
 		}
+}
+
+void Mmg_fn_vDisableAllocationError(void)
+{
+    Mmg_g_bAllocationError = 0;
+}
+
+void Mmg_fn_vEnableAllocationError(void)
+{
+    Mmg_g_bAllocationError = 1;
 }

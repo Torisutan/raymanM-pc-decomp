@@ -9,6 +9,29 @@
 #include "GLI/Vpt3D.h"
 #include "GLI/watrplan.h"
 #include "GLI/Specif/PC_WatrPlan.h"
+
+void GLI_xSetCameraNearFar(GLI_tdstCamera* p_stCam, float xNear, float xFar)
+{
+    p_stCam->xNear = 0.25f;
+    if (xFar == 0.0f)
+        p_stCam->xFar = 100000.0f;
+    else
+        p_stCam->xFar = xFar;
+}
+
+void GLI_xSetCameraAspectAndRatio(GLI_tdstCamera* p_stCam, float xAlphaX, float xRatio)
+{
+    p_stCam->xAlphaX = xAlphaX;
+    p_stCam->xRatio = xRatio;
+    p_stCam->xAlphaY = xAlphaX * xRatio;
+}
+
+void GLI_xGetCameraAspectAndRatio(GLI_tdstCamera* p_stCam, float* p_xAlphaX, float* p_xRatio)
+{
+    *p_xAlphaX = p_stCam->xAlphaX;
+    *p_xRatio = p_stCam->xRatio;
+}
+
 /* 0x00410610 */
 void __cdecl GLI_xSetViewportCamera ( GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, GLI_tdstCamera *p_stCam )
 {
@@ -69,3 +92,8 @@ void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewpo
 #include "GLI/Proj.h"
 #include "GLI/Specif/PC_Proj.h"
 #include "GLI/GLI_BigGlobals.h"
+
+void GLI_fn_vSetCameraMirrorMode(GLI_tdstCamera* p_stCam, unsigned char _bMirrorMode)
+{
+    p_stCam->bCameraIsMirrored = _bMirrorMode;
+}

@@ -32,7 +32,7 @@ extern IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 #define IPT_PC_M_bIsButtonAction()      \
     (IPT_PC_M_swAction() >= IPT_E_PadFirstButton && IPT_PC_M_swAction() <= IPT_E_PadLastButton)
 #define IPT_PC_M_ucPadCounter(ulPad)    \
-    (IPT_g_hInputStructure.p_ucPadAndJoyCounter[ulPad][IPT_PC_M_swAction()])
+    (IPT_g_hInputStructure.a_stDevice[ulPad].ucPadAndJoyCounter[IPT_PC_M_swAction()])
 #define IPT_PC_M_bPadCounterInRange(ulPad)                                   \
     (IPT_PC_M_ucPadCounter(ulPad) >= IPT_g_hNextParameter->ucMinCounterInput  \
      && IPT_PC_M_ucPadCounter(ulPad) <= IPT_g_hNextParameter->ucMaxCounterInput)
@@ -46,8 +46,8 @@ extern IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 #define IPT_PC_M_lJoyRange(hDev, n)  (((INO_PC_tdstAxisDeviceCaps *)(hDev)->m_p_stCaps)->a_stAxis[n].m_lRange)
 
 #define IPT_M_JoyOrPadActive(n) \
-    (IPT_g_hInputStructure.p_ucValideAndActiveDevice[IPT_E_Pad00DeviceEvent+(n)] == IPT_C_JoyKeywordDeviceActive || \
-     IPT_g_hInputStructure.p_ucValideAndActiveDevice[IPT_E_Pad00DeviceEvent+(n)] == IPT_C_ActivatePadDevice)
+    (IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+(n)].ucValideAndActiveDevice == IPT_C_JoyKeywordDeviceActive || \
+     IPT_g_hInputStructure.a_stDevice[IPT_E_Pad00DeviceEvent+(n)].ucValideAndActiveDevice == IPT_C_ActivatePadDevice)
 
 #define IPT_PC_M_ulJoyButtonFlag()        (IPT_g_ulPadAndJoyButtonFlag[IPT_g_hNextParameter->u_ElementUnion.swPadAction - IPT_E_JoyFirstButton])
 #define IPT_PC_M_bJoyButtonOn(ulButtons)  (((ulButtons) & IPT_PC_M_ulJoyButtonFlag()) == IPT_PC_M_ulJoyButtonFlag())
@@ -134,7 +134,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_Not(IPT_tdstKeyWordElement *_hKeyWo
 /* 0x004049A0 */
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
-    INO_tdstDevice *hDev = (INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent];
+    INO_tdstDevice *hDev = (INO_tdstDevice *)IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     unsigned char   ucReturn;
 
     IPT_g_hNextParameter = _hKeyWordElement + 1;
@@ -150,7 +150,7 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyJustReleased(IPT_tdstKeyWordElem
 /* 0x00404A60 */
 unsigned char __cdecl IPT_fn_bIsKeyWordValid_KeyReleased(IPT_tdstKeyWordElement *_hKeyWordElement)
 {
-    INO_tdstDevice *hDev = (INO_tdstDevice *)IPT_g_hInputStructure.a_hINODevice[IPT_E_KeyboardDeviceEvent];
+    INO_tdstDevice *hDev = (INO_tdstDevice *)IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle;
     unsigned char   ucReturn;
     unsigned char   ucCounter;
 
@@ -343,5 +343,5 @@ unsigned char __cdecl IPT_fn_bIsKeyWordValid_MouseJustPressed(IPT_tdstKeyWordEle
 #define IPT_PC_M_bMouseJustReleased(hDev, ulBit) \
     (!(IPT_PC_M_ulMouseButtons(hDev) & (ulBit)) && (IPT_PC_M_ulMousePrevButtons(hDev) & (ulBit)))
 #define IPT_PC_M_bMouseCounterInRange(uwAction)                                      \
-    (IPT_g_hInputStructure.p_ucPadAndJoyCounter[IPT_E_MouseDeviceEvent][uwAction] >= IPT_g_hNextParameter->ucMinCounterInput \
-     && IPT_g_hInputStructure.p_ucPadAndJoyCounter[IPT_E_MouseDeviceEvent][uwAction] <= IPT_g_hNextParameter->ucMaxCounterInput)
+    (IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucPadAndJoyCounter[uwAction] >= IPT_g_hNextParameter->ucMinCounterInput \
+     && IPT_g_hInputStructure.a_stDevice[IPT_E_MouseDeviceEvent].ucPadAndJoyCounter[uwAction] <= IPT_g_hNextParameter->ucMaxCounterInput)

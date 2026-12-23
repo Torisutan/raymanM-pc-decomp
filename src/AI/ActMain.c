@@ -27,7 +27,7 @@ unsigned char __cdecl fn_ucExecuteAction(HIE_tdstSuperObject *p_SuperObjPerso)
     return C_DefaultMetaActionNotFinished;
 }
 
-/* 0x00506360 */
+/* 0x00506380 */
 unsigned char __cdecl fn_ucWaitEndOfAction(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     if (PLA_fn_bTestIfEndOfAction(p_SuperObjPerso))

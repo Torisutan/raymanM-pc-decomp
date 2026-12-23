@@ -38,8 +38,8 @@ struct tdstNodeInterpret_;
 
 #define M_Init3List(p_List) (p_List)->ucNbElt = 3;
 
-#define M_InitScanList(p_List, p_p_Perso) p_p_Perso=p_List->d_TabElt
-#define M_EndingCondScanList(p_List, p_p_Perso) (p_p_Perso < (p_List->d_TabElt + p_List->ucNbElt))
+#define M_InitScanList(p_List, p_p_Perso) p_p_Perso=p_List->p_hTabElt
+#define M_EndingCondScanList(p_List, p_p_Perso) (p_p_Perso < (p_List->p_hTabElt + p_List->ucNbElt))
 #define M_GoNextScanList(p_List, p_p_Perso) p_p_Perso++
 
 typedef enum tdePosInList_{
@@ -61,7 +61,7 @@ typedef struct tdstList1_ {
 typedef struct tdstList_ {
 	unsigned char ucNbElt;
 	unsigned char ucMaxSize;
-	struct HIE_tdstSuperObject_ *d_TabElt[C_ucSizeOfMaximalList];
+	struct HIE_tdstSuperObject_ **p_hTabElt;
 } tdstList;
 
 void fn_vPutInList (tdstList *p_List, struct HIE_tdstSuperObject_ *p_Perso);

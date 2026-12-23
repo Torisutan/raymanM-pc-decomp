@@ -80,6 +80,16 @@ void __cdecl fn_vStdGameFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdGame)
     }
 }
 
+void fn_vSetHitPointsToInitValue(tdstEngineObject* _p_stObject)
+{
+    _p_stObject->h_StandardGame->ucHitPoints = _p_stObject->h_StandardGame->ucSaveHitPoints;
+}
+
+void fn_vSetHitPointsMaxToInitValue(tdstEngineObject* _p_stObject)
+{
+    _p_stObject->h_StandardGame->ucHitPointsMax = _p_stObject->h_StandardGame->ucSaveHitPointsMax;
+}
+
 /* 0x0042F900 */
 void __cdecl fn_vStdGameCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
                                   struct tdstEngineObject_ *_p_stObjectSrc)

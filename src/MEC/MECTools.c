@@ -14,6 +14,9 @@
 #include "MEC/MECDef.h"
 #include "HIE/HieSpObj.h"
 
+extern void MAT_fn_vNormalize(MAT_tdstTransformation* _hTransform);
+extern void MAT_fn_vSetScale(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stScale);
+
 /* 0x0052DA00 */
 ACP_tdxBool __cdecl MEC_fn_bWallNormal (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stNormal)
 {
@@ -71,6 +74,32 @@ ACP_tdxBool MEC_fn_bCanCrashActor (DNM_tdstMecObstacle* p_stCollideObstacle)
 		return FALSE;
 	hSupObj = MEC_fn_hGetFatherActor (hSupObj);
 	return (fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_NO_CRASH_CUSTOM_BIT) != C_ulDNM_NO_CRASH_CUSTOM_BIT;
+}
+
+float MEC_fn_xGetSlide(DNM_tdstDynamics* p_stDynamic, DNM_tdstMecObstacle* p_stObstacle)
+{
+    float xSlide;
+
+    if (p_stObstacle == NULL)
+        return 0.0f;
+
+    xSlide = 0.0f;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x80) ? 1 : 0)
+        xSlide = p_stDynamic->m_tdstDynamicsBaseBlock.m_xSlide;
+    return xSlide;
+}
+
+float MEC_fn_xGetRebound(DNM_tdstDynamics* p_stDynamic, DNM_tdstMecObstacle* p_stObstacle)
+{
+    float xRebound;
+
+    if (p_stObstacle == NULL)
+        return 0.0f;
+
+    xRebound = 0.0f;
+    if ((p_stDynamic->m_tdstDynamicsBaseBlock.ulFlags & 0x80) ? 1 : 0)
+        xRebound = p_stDynamic->m_tdstDynamicsBaseBlock.m_xRebound;
+    return xRebound;
 }
 
 /* 0x0052DB90 */
@@ -294,6 +323,12 @@ void __cdecl MEC_fn_vInitMatrix (DNM_tdstDynamics *p_stDynamic)
 	POS_fn_vCopyMatrix ( hPreviousMatrix, hCurrentMatrix );
 }
 
+void MEC_fn_vCorrectMatrix(DNM_tdstDynamics* p_stDynamic, MAT_tdstTransformation* hMatrix)
+{
+    MAT_fn_vNormalize(hMatrix);
+    MAT_fn_vSetScale(hMatrix, &p_stDynamic->m_tdstDynamicsBaseBlock.m_stScale);
+}
+
 /* 0x0052E660 */
 void __cdecl MEC_fn_vAdjustScaleVector (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector)
 {
@@ -364,6 +399,63 @@ void __cdecl MEC_fn_vDeleteOnGroundBackFace ( long lObstacle, DNM_tdstMecObstacl
 					if (MTH_M_bLess(xDotProd,C_ulDNM_RAYMAN_ZDM_RADIUS))
 						MEC_fn_vInvalidateObstacle(p_stCurrentObstacle);
 				}
+			}
+		}
+	}
+}
+
+/* 0x0052EB20 */
+void __cdecl MEC_fn_vDeleteGiBackFace ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector )
+{
+	long lCounter;
+	MTH_tdxReal xDotProd;
+	MTH3D_tdstVector stVerticalVector;
+
+	MTH3D_M_vSetBaseKVector (&stVerticalVector);
+
+	for (lCounter=0; lCounter<lObstacle; lCounter++)
+	{
+		DNM_tdstMecObstacle *p_stCurrentObstacle = p_stObstacle + lCounter;
+
+		if (MEC_fn_bIsObstacleValid(p_stCurrentObstacle))
+		{
+			if ( MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial (p_stCurrentObstacle),C_xDNM_GI_TYPE_GAME_MATERIAL) && !MEC_fn_bTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial (p_stCurrentObstacle),C_xDNM_NO_COLLISION_TYPE_GAME_MATERIAL)  )
+			{
+				xDotProd = MTH3D_M_xDotProductVector ( DNM_M_p_stObstacleGetNorm(p_stCurrentObstacle),&stVerticalVector );
+
+				if ( MTH_M_bGreater(xDotProd,MTH_C_ZERO) )
+					MEC_fn_vInvalidateObstacle(p_stCurrentObstacle);
+			}
+			else if (MEC_fn_bCeilObstacle(p_stDynamic,p_stCurrentObstacle))
+			{
+				MEC_fn_vInvalidateObstacle(p_stCurrentObstacle);
+			}
+			else if (MEC_fn_bWallObstacle(p_stDynamic,p_stCurrentObstacle))
+			{
+				xDotProd = MTH3D_M_xDotProductVector ( DNM_M_p_stObstacleGetNorm(p_stCurrentObstacle), p_stVector );
+				if ( MTH_M_bGreater(xDotProd,MTH_C_ZERO) )
+					MEC_fn_vInvalidateObstacle(p_stCurrentObstacle);
+			}
+		}
+	}
+}
+
+/* 0x0052EF80 */
+void __cdecl MEC_fn_vDeleteNoCollidedGroundFace ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic )
+{
+	long lCounter;
+	DNM_tdstMecObstacle *p_stCurrentObstacle;
+
+	for (lCounter = 0; lCounter < lObstacle; lCounter++)
+	{
+		p_stCurrentObstacle = p_stObstacle + lCounter;
+
+		if (MEC_fn_bIsObstacleValid(p_stCurrentObstacle))
+		{
+			if (MEC_fn_bGroundObstacle(p_stDynamic, p_stCurrentObstacle))
+			{
+				if (MEC_fn_bTypeOfGameMaterial((GMT_tdxHandleToGameMaterial)DNM_M_hObstacleGetMyMaterial(p_stCurrentObstacle), C_xDNM_NO_COLLISION_WITH_GROUND))
+					MEC_fn_vInvalidateObstacle(p_stCurrentObstacle);
 			}
 		}
 	}

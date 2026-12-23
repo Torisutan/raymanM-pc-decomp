@@ -46,8 +46,15 @@ void fn_vGetAllCharacterInContactWithThisGeoObj( HIE_tdstSuperObject *_hSuperObj
 
 #include "GAM/Family.h"
 #include "GAM/Actions/3dData.h"
+#include "GAM/ZeMem.h"
+#include "GAM/Macros.h"
+#include "GAM/STRUCTUR/Anim_s.h"
 
 void fn_vGetAllCharactersInContactWithThisModuleZde( HIE_tdstSuperObject *_hSuperObj, unsigned char _ucChannelNumber, HIE_tdstSuperObject **_hSuperObjTable, GMT_tdxMask _wMaterialMask, long _lMaxNumberOfObjects, long *_p_lCurrentNumberofObjects);
+
+extern short COL_xGetCollideObjectNumberOfElementsMax(COL_tdstCollideObject* hObject);
+extern void COL_vGetGameMaterialOfIndexedTriangles(COL_tdstCollideObject* hObject, short hElement, GMT_tdstGameMaterial** p_hMaterial);
+extern short COL_lGetAlignedBoxNbBoxes(COL_tdstCollideObject* hObject, short hElement);
 
 /* 0x0042FB10 */
 COL_tdstCollideObject *fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
@@ -98,6 +105,59 @@ COL_tdstCollideObject *fn_hIsThisZoneActive(HIE_tdstSuperObject *_hCharacter,
     return NULL;
 }
 
+GMT_tdstGameMaterial* fn_hIsTypeExistsInGeoObj(COL_tdstCollideObject* _hGeoObj, unsigned short _wMaterialMask)
+{
+    short xIndex;
+    short xIndexMax;
+    GMT_tdstGameMaterial* hGMT;
+    short xNbElements;
+    short xNbElementsMax;
+
+    xNbElementsMax = COL_xGetCollideObjectNumberOfElementsMax(_hGeoObj);
+    for (xNbElements = 0; xNbElements < xNbElementsMax; xNbElements++)
+    {
+        switch (COL_xGetElementType(_hGeoObj, xNbElements))
+        {
+        case 1:
+            COL_vGetGameMaterialOfIndexedTriangles(_hGeoObj, xNbElements, &hGMT);
+            if (GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(hGMT, _wMaterialMask))
+            {
+                return hGMT;
+            }
+            break;
+        case 7:
+        {
+            xIndexMax = COL_lGetIndexedSphereNbSpheres(_hGeoObj, xNbElements);
+            for (xIndex = 0; xIndex < xIndexMax; xIndex++)
+            {
+                hGMT = COL_hGetGameMaterialOfIndexedSphere(_hGeoObj, xNbElements, xIndex);
+                if (GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(hGMT, _wMaterialMask))
+                {
+                    return hGMT;
+                }
+            }
+            break;
+        }
+        case 8:
+        {
+            xIndexMax = COL_lGetAlignedBoxNbBoxes(_hGeoObj, xNbElements);
+            for (xIndex = 0; xIndex < xIndexMax; xIndex++)
+            {
+                hGMT = COL_hGetGameMaterialOfIndexedAlignedBox(_hGeoObj, xNbElements, xIndex);
+                if (GMT_fn_xMultipleTestCollideIdentifierFromGameMaterial(hGMT, _wMaterialMask))
+                {
+                    return hGMT;
+                }
+            }
+            break;
+        }
+        case 0:
+            break;
+        }
+    }
+    return NULL;
+}
+
 /* 0x0042FD00 */
 ACP_tdxBool fn_bIsCharacterInZdd(COL_tdstCollideObject *_hGeoObj,POS_tdstCompletePosition * _p_stMatrix,HIE_tdstSuperObject *_hCharacter)
 {
@@ -119,6 +179,150 @@ ZDX_tdxHandleToZoneSetList fn_p_stGetCurrentZoneSetOfType2(unsigned char ucZoneT
    if( M_GetMSHandle(hSuperObj,CollSet) )
       return( fn_hGetCurrentZoneSetOfType(ucZoneType,M_GetMSHandle(hSuperObj,CollSet)) );
    return NULL;
+}
+
+ZDX_tdxHandleToZoneSetEncapsulation fn_p_stCreateZoneSetEncapsulation(void);
+
+void __cdecl fn_vUpdateCurrentActivationForCharacter(HIE_tdstSuperObject *_hCharacter)
+{
+   ACP_tdxIndex xIndex,xI;
+   tdstZoneSetEncapsulation * p_stZSE;
+   ZDX_tdxHandleToCsaList hCsaList = NULL;
+   tdxHandleToState hStateTmp,hFirstState;
+   MS_tdxHandleToCollSet hCollSet;
+   LST2_M_StaticAnchorDeclaration(tdxHandleToState)* hAnchor;
+
+   hCollSet = M_GetMSHandle(_hCharacter,CollSet);
+   if( !hCollSet )
+      return;
+
+   hFirstState = fn_h3dDataGetCurrentState(M_GetMSHandle(_hCharacter,3dData));
+   if( hFirstState->p_stAnim && hFirstState->p_stAnim->ucFlagMergeAnim == 1 )
+      return;
+   hAnchor=& fn_h3dDataGetFamily(M_GetMSHandle(_hCharacter,3dData))->hForStateArray;
+   LST3_M_StaticWhatElementNumber(hFirstState,hAnchor,hStateTmp,xIndex);
+
+   hCsaList=CS_fn_hGetActivationList(C_ucTypeZdd,_hCharacter);
+   if( hCsaList )
+   {
+      LST2_M_StaticGetElementNumber(&hCsaList->hZoneSetEncapsulationList,p_stZSE,xIndex,xI);
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdd,hCollSet,(ZDX_tdxHandleToZoneSetList)p_stZSE->p_stZoneSetList);
+   }
+   else
+   {
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdd,hCollSet,(ZDX_tdxHandleToZoneSetList)NULL);
+   }
+
+   hCsaList=CS_fn_hGetActivationList(C_ucTypeZde,_hCharacter);
+   if( hCsaList )
+   {
+      LST2_M_StaticGetElementNumber(&hCsaList->hZoneSetEncapsulationList,p_stZSE,xIndex,xI);
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZde,hCollSet,(ZDX_tdxHandleToZoneSetList)p_stZSE->p_stZoneSetList);
+   }
+   else
+   {
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZde,hCollSet,(ZDX_tdxHandleToZoneSetList)NULL);
+   }
+
+   hCsaList=CS_fn_hGetActivationList(C_ucTypeZdr,_hCharacter);
+   if( hCsaList )
+   {
+      LST2_M_StaticGetElementNumber(&hCsaList->hZoneSetEncapsulationList,p_stZSE,xIndex,xI);
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdr,hCollSet,(ZDX_tdxHandleToZoneSetList)p_stZSE->p_stZoneSetList);
+   }
+   else
+   {
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdr,hCollSet,(ZDX_tdxHandleToZoneSetList)NULL);
+   }
+
+   hCsaList=CS_fn_hGetActivationList(C_ucTypeZdm,_hCharacter);
+   if( hCsaList )
+   {
+      LST2_M_StaticGetElementNumber(&hCsaList->hZoneSetEncapsulationList,p_stZSE,xIndex,xI);
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdm,hCollSet,(ZDX_tdxHandleToZoneSetList)p_stZSE->p_stZoneSetList);
+   }
+   else
+   {
+      fn_vSetCurrentZoneSetOfType(C_ucTypeZdm,hCollSet,(ZDX_tdxHandleToZoneSetList)NULL);
+   }
+}
+
+ZDX_tdxHandleToZoneSetEncapsulation fn_p_stCreateZoneSetEncapsulation(void);
+
+long fn_bHadToCorrectActivationList(tdstCsaList *_p_stCsaList, long _lNumberOfState)
+{
+   ZDX_tdxHandleToZoneSetEncapsulation p_stZSENew;
+   ZDX_tdxHandleToZoneSetEncapsulation p_stZSECurrent;
+   ZDX_tdxHandleToZoneSetEncapsulation p_stZSENext;
+   unsigned short uwIndex, uwNextIndex;
+   long bResult;
+
+   if (LST2_M_StaticGetNumberOfElements(&_p_stCsaList->hZoneSetEncapsulationList) != _lNumberOfState)
+      bResult = TRUE;
+   else
+   {
+      bResult = FALSE;
+      for (uwIndex = 0, p_stZSECurrent = LST2_M_StaticGetFirstElement(&_p_stCsaList->hZoneSetEncapsulationList); p_stZSECurrent != LST2_C_StaticInvalid; p_stZSECurrent = LST2_M_StaticGetNextElement(p_stZSECurrent), uwIndex++)
+         if (p_stZSECurrent->uwIndex != uwIndex)
+            p_stZSECurrent->uwIndex = uwIndex;
+   }
+
+   if (LST2_M_StaticGetNumberOfElements(&_p_stCsaList->hZoneSetEncapsulationList) == 0)
+   {
+
+      for (uwIndex = 0; uwIndex < _lNumberOfState; uwIndex++)
+      {
+         p_stZSENew = fn_p_stCreateZoneSetEncapsulation();
+         p_stZSENew->uwIndex = uwIndex;
+         LST2_M_StaticAddTail(&_p_stCsaList->hZoneSetEncapsulationList, p_stZSENew);
+      }
+   }
+   else
+   {
+
+      p_stZSECurrent = LST2_M_StaticGetFirstElement(&_p_stCsaList->hZoneSetEncapsulationList);
+      uwIndex = p_stZSECurrent->uwIndex;
+      while (uwIndex > 0)
+      {
+         uwIndex--;
+         p_stZSENew = fn_p_stCreateZoneSetEncapsulation();
+         p_stZSENew->uwIndex = uwIndex;
+         LST2_M_StaticAddHead(&_p_stCsaList->hZoneSetEncapsulationList, p_stZSENew);
+      }
+
+      p_stZSENext = LST2_M_StaticGetNextElement(p_stZSECurrent);
+      while (p_stZSENext != LST2_C_StaticInvalid)
+      {
+         uwIndex = (unsigned short)(p_stZSECurrent->uwIndex + 1);
+         uwNextIndex = p_stZSENext->uwIndex;
+         while (uwIndex < uwNextIndex)
+         {
+            p_stZSENew = fn_p_stCreateZoneSetEncapsulation();
+            p_stZSENew->uwIndex = uwIndex;
+            LST3_M_StaticInsertBetween(&_p_stCsaList->hZoneSetEncapsulationList, p_stZSENew, p_stZSECurrent, p_stZSENext);
+            p_stZSECurrent = p_stZSENew;
+            uwIndex++;
+         }
+         p_stZSECurrent = p_stZSENext;
+         p_stZSENext = LST2_M_StaticGetNextElement(p_stZSENext);
+      }
+
+      p_stZSECurrent = LST2_M_StaticGetLastElement(&_p_stCsaList->hZoneSetEncapsulationList);
+      uwIndex = (unsigned short)(p_stZSECurrent->uwIndex + 1);
+      while (uwIndex < _lNumberOfState)
+      {
+         p_stZSENew = fn_p_stCreateZoneSetEncapsulation();
+         p_stZSENew->uwIndex = uwIndex;
+         LST2_M_StaticAddTail(&_p_stCsaList->hZoneSetEncapsulationList, p_stZSENew);
+         uwIndex++;
+      }
+   }
+   if (LST2_M_StaticGetNumberOfElements(&_p_stCsaList->hZoneSetEncapsulationList) > _lNumberOfState)
+   {
+		M_GameWarningError(E_uwGameBadNumberOfStatesInActivationList);
+		Erm_M_ClearLastError(C_ucErmDefaultChannel);
+   }
+   return bResult;
 }
 
 /* 0x00430060 */
@@ -914,6 +1118,21 @@ COL_tdstCollideObject *fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType,HI
     return fn_hMakeOneObjectFromManyOthers(_ucZoneType, _hCharacter, g_hCollisionGeoObj);
 }
 
+void fn_vFirstTimeInitCollisionGeometricObject(void)
+{
+    short hElement;
+
+    COL_vCreateCollideObject((COL_tdstCollideObject**)&g_hCollisionGeoObj, 30, 4);
+    COL_vCreateElementSpheres((COL_tdstCollideObject*)g_hCollisionGeoObj, &hElement, 10);
+    COL_vCreateElementAlignedBoxes((COL_tdstCollideObject*)g_hCollisionGeoObj, &hElement, 10);
+    COL_vEndModifyObject((COL_tdstCollideObject*)g_hCollisionGeoObj);
+
+    COL_vCreateCollideObject((COL_tdstCollideObject**)&g_hStaticCollisionGeoObj, 30, 4);
+    COL_vCreateElementSpheres((COL_tdstCollideObject*)g_hStaticCollisionGeoObj, &hElement, 10);
+    COL_vCreateElementAlignedBoxes((COL_tdstCollideObject*)g_hStaticCollisionGeoObj, &hElement, 10);
+    COL_vEndModifyObject((COL_tdstCollideObject*)g_hStaticCollisionGeoObj);
+}
+
 /* 0x004311D0 */
 unsigned char fn_eGetPrivilegedActivationZoneOfCharacter(unsigned char ucZoneType,
                                                          void *hCharacter, short xIndex)
@@ -949,4 +1168,16 @@ long fn_lGetZdxListNumberOfElements(unsigned char ucZoneType,HIE_tdxHandleToSupe
        return LST2_M_StaticGetNumberOfElements( &hZdxList->hGeoZdxList );
 
    return 0;
+}
+
+ZDX_tdxHandleToZoneSetEncapsulation fn_p_stCreateZoneSetEncapsulation(void)
+{
+    ZDX_tdxHandleToZoneSetEncapsulation p_stZSE;
+
+    p_stZSE = (ZDX_tdxHandleToZoneSetEncapsulation)
+        M_p_GameMallocInHLM(sizeof(tdstZoneSetEncapsulation));
+    p_stZSE->hNextBrotherSLk = NULL;
+    p_stZSE->p_stZoneSetList = NULL;
+    p_stZSE->uwIndex = 0;
+    return p_stZSE;
 }

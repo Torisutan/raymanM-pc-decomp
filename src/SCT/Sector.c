@@ -36,6 +36,17 @@ void SECT_fn_vGetCenterOfBorder (SECT_tdxHandleOfSectorObject _hSector,
     MTH3D_M_vDivScalarVector(_p_stCenter, _p_stCenter, MTH_C_2);
 }
 
+struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
+{
+    struct SECT_tdstListOfDNMLights_* hDNMLightsElement;
+
+    hDNMLightsElement = (struct SECT_tdstListOfDNMLights_ *)HMU_fn_p_vMalloc(0x10, 0);
+    hDNMLightsElement->hNextBrotherDyn = NULL;
+    hDNMLightsElement->hPrevBrotherDyn = NULL;
+    hDNMLightsElement->hFatherDyn = NULL;
+    return hDNMLightsElement;
+}
+
 /* 0x0053C4B0 */
 BOOL SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector)
 {
@@ -226,4 +237,19 @@ ACP_tdxBool SECT_fn_bIsThisSectorVirtual(HIE_tdstSuperObject *_hSprObjSector)
 char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector)
 {
     return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->cCameraType;
+}
+
+float fn_xGetSectorZFar(HIE_tdstSuperObject* _hSprObjSector)
+{
+    return ((SECT_tdstSector *)_hSprObjSector->hLinkedObject.p_stSector)->xZFar;
+}
+
+MTH3D_tdstVector* SECT_fn_p_stGetMinPointInBorder(SECT_tdstSector* _hSector)
+{
+    return &_hSector->stMinMaxPoints[0];
+}
+
+MTH3D_tdstVector* SECT_fn_p_stGetMaxPointInBorder(SECT_tdstSector* _hSector)
+{
+    return &_hSector->stMinMaxPoints[1];
 }

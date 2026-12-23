@@ -36,6 +36,10 @@
 #include "GAM/Actions/MSSound.h"
 #include "GAM/Actions/MSMag.h"
 
+#define D_THROW_PRT
+#define D_THROW_ANIM_EFFECT
+#define D_THROW_MGT
+
 typedef struct tdstEngineObject_
 {
 

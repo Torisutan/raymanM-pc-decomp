@@ -66,6 +66,11 @@ void CAM_fn_vLoadCameraConstants(void)
 	CAM_g_stCameraConstants.wFlags = 0;
 }
 
+unsigned int CAM_fn_ulCineinfoSizeOf(void)
+{
+    return 0x258;
+}
+
 /* 0x00442CD0 */
 void CAM_fn_vCineinfoFree(struct tdstEngineObject_ *_p_stObject)
 {
@@ -406,4 +411,9 @@ void CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectT
 			CAM_fn_vInitCompleteCineinfo(hCineinfo);
 			break;
 	}
+}
+
+void CAM_fn_vCineInfoSetSuperObjectTargeted(struct tdstInternalStructurCineinfo_* _hIntCineinfo, HIE_tdstSuperObject* _hSuperObject)
+{
+    _hIntCineinfo->hSuperObjectTargeted = _hSuperObject;
 }

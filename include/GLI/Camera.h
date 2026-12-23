@@ -6,10 +6,8 @@
 
 typedef struct GLI_tdstCamera_
 {
-    long                     lSizeOfThis;
-    long                     lTypeOfThis;
     long                     lCameraMode;
-    POS_tdstCompletePosition stMatrix;
+    MAT_tdstTransformation   stMatrix;
     MTH_tdxReal              xAlphaX;
     MTH_tdxReal              xAlphaY;
     MTH_tdxReal              xNear;
@@ -28,6 +26,9 @@ typedef struct GLI_tdstCamera_
     MTH3D_tdstVector         stNormPlaneDown;
     MTH_tdxReal              xDistPlaneDown;
     MTH_tdxReal              xRatio;
+    unsigned char            ucCameraTransparency;
+    MTH_tdxReal              xTranspDist;
+    unsigned char            bCameraIsMirrored;
 }
 GLI_tdstCamera;
 

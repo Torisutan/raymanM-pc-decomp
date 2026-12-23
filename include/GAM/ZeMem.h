@@ -27,6 +27,9 @@ void fn_vFreeLevelAllowedMemory(void);
 
 #define M_GameFreeInHLM(p_vPointer) HMU_fn_vFree((void **)&p_vPointer, 0)
 
+#define M_p_GameMallocInTempHLM(ulSize) HMU_fn_p_vMalloc(ulSize, 1)
+#define M_GameFreeInTempHLM(p_vPointer) HMU_fn_vFree((void **)&p_vPointer, 1)
+
 EXTERN unsigned char GAM_g_ucHLMMemoryBlock;
 
 #endif

@@ -17,6 +17,8 @@
 
 HIE_tdstSuperObject *g_hOldTargetedPerso = NULL;
 
+extern void CAM_fn_vSetTransparencyFlag(struct tdstCineinfo_* hCineinfo, unsigned char ucFlag);
+
 /* 0x004E88F0 */
 void CAM_fn_vChangeARealParameter
 (
@@ -1211,4 +1213,19 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stCameraMode(
     M_EvalNextParameter(&stValue);
     g_stEngineStructure.cCameraMode = (char)M_GetSetParam_lValue(&stValue);
     return (p_stTree);
+}
+
+tdstNodeInterpret * CAM_fn_p_stCameraSetTransparencyFlag(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
+{
+    tdstGetSetParam stValue;
+    struct tdstCineinfo_ * hCineinfo;
+    HIE_tdstSuperObject * hCamera;
+    tdeProcedureId eProcedureId;
+
+    eProcedureId = (p_stTree - 1)->uId.eProcedureId;
+    fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hCamera);
+    hCineinfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    CAM_fn_vSetTransparencyFlag(hCineinfo, stValue.uParam.ucValue);
+    return p_stTree;
 }

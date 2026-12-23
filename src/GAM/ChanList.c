@@ -4,6 +4,8 @@
 #include "MOR/MOR.h"
 #include "GAM/Specif/PC_ChanList.h"
 
+extern unsigned short g_DEMO_KeybTest;
+
 void fn_vFreeCSOList(struct tdstAChannel_** p_hChannelArray)
 {
     struct tdstAChannel_* hArray;
@@ -44,6 +46,20 @@ void __cdecl fn_vTakeControlOfChannel(struct tdstEngineObject_ *_hActor, unsigne
         {
             p_stChannel->bControlledChannel = _bControlled;
         }
+    }
+}
+
+void fn_vUpdateSPOFlagsOfChannelForActivation(HIE_tdstSuperObject* _hSOChannel, unsigned char _bActivate)
+{
+    unsigned int ulSpoFlags;
+
+    if (g_DEMO_KeybTest != 2 && _hSOChannel)
+    {
+        ulSpoFlags = _hSOChannel->ulFlags;
+        if (_bActivate)
+            _hSOChannel->ulFlags = ulSpoFlags & ~0x83;
+        else
+            _hSOChannel->ulFlags = ulSpoFlags | 0x83;
     }
 }
 

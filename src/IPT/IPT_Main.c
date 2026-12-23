@@ -128,6 +128,17 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
 
 #include "GLI/Memory.h"
 
+extern void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
+
+void IPT_fn_vDesinitInput(void)
+{
+    int i;
+    INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices();
+    for (i = 0; i < IPT_E_NumberOfDeviceEvent; i++)
+        INO_fn_wInvalidateHandle(&IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
+    INO_fn_vRelease();
+}
+
 /* 0x00403D40 */
 void __cdecl IPT_fn_vActivateAllEntryElements(void)
 {
@@ -158,6 +169,35 @@ void __cdecl IPT_PC_fn_vDesactivateAllEntryElements(void)
 
 #if !defined(_AI_EXCLUDE_NEVER_USED_) && !defined(_FIRE_DEADCODE_U64_)
 #endif
+
+void IPT_fn_vActivateEntryElement(IPT_tdstEntryElement* _hEntryElement)
+{
+    if (_hEntryElement != NULL)
+    {
+        _hEntryElement->bIsActivate = 1;
+        _hEntryElement->lState = -2;
+    }
+}
+
+void IPT_fn_vDesactivateEntryElement(IPT_tdstEntryElement* _hEntryElement)
+{
+    if (_hEntryElement != NULL)
+    {
+        _hEntryElement->bIsActivate = 0;
+        _hEntryElement->lState = -2;
+    }
+}
+
+void IPT_fn_vDesactiveJoystickAndPadControl(void)
+{
+    unsigned int i;
+    for (i = 2; i <= 17; i++) {
+        if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice == 2) {
+            IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice = 1;
+            INO_fn_wDeactivateDevice(IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
+        }
+    }
+}
 
 /* 0x00403F90 */
 IPT_tdxHandleToEntryElement __cdecl IPT_fn_hSearchElementInOptionWithKeyWord(signed short _swEntryType, signed short swPadNumber, signed short _swKeyValue)
@@ -248,7 +288,7 @@ typedef char IPT_ct_assert_KeyWordElement_size[(sizeof(IPT_tdstKeyWordElement) =
 typedef char IPT_ct_assert_EntryElement_size[(sizeof(IPT_tdstEntryElement) == 0x1C) ? 1 : -1];
 typedef char IPT_ct_assert_lState_off[(offsetof(IPT_tdstEntryElement, lState) == 0x10) ? 1 : -1];
 typedef char IPT_ct_assert_xAnalog_off[(offsetof(IPT_tdstEntryElement, xAnalogicValue) == 0x14) ? 1 : -1];
-typedef char IPT_ct_assert_Input_KeyboardType[(offsetof(IPT_tdstInput, ucKeyboardType) == 0x6DE) ? 1 : -1];
-typedef char IPT_ct_assert_Input_EventHistoric[(offsetof(IPT_tdstInput, hEventHistoric) == 0x718) ? 1 : -1];
-typedef char IPT_ct_assert_Input_size[(sizeof(IPT_tdstInput) == 0xB20) ? 1 : -1];
+typedef char IPT_ct_assert_Input_KeyboardType[(offsetof(IPT_tdstInput, ucKeyboardType) == 0x16B0) ? 1 : -1];
+typedef char IPT_ct_assert_Input_EventHistoric[(offsetof(IPT_tdstInput, hEventHistoric) == 0x16D0) ? 1 : -1];
+typedef char IPT_ct_assert_Device_size[(sizeof(IPT_tdstDevice) == 0x124) ? 1 : -1];
 #endif

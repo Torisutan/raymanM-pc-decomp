@@ -12,6 +12,8 @@
 #include "MEC/MECTools.h"
 #include "MEC/MECOpt.h"
 
+extern void MAT_fn_vSetRotationMatrix(MAT_tdstTransformation*, MTH3D_tdstMatrix*);
+
 /* 0x00537420 */
 void __cdecl MEC_fn_vAddStream (
 	DNM_tdstDynamics *p_stDynamic,
@@ -31,6 +33,12 @@ void __cdecl MEC_fn_vAddStream (
 	p_stCurrentPosition = POS_fn_p_stGetTranslationVector ( hCurrentMatrix );
 	MTH3D_M_vAddVector ( p_stCurrentPosition, p_stCurrentPosition, &stTranslation );
 	(void)hPreviousMatrix;
+}
+
+void MEC_fn_vImposeRotation(DNM_tdstDynamics* p_stDynamic)
+{
+    MAT_fn_vSetRotationMatrix(&p_stDynamic->m_tdstDynamicsBaseBlock.m_stCurrentMatrix,
+                              &p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix);
 }
 
 /* 0x005374A0 */

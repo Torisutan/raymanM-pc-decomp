@@ -63,6 +63,11 @@ MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void)
 	return(h_SectInfo);
 }
 
+void fn_vSectInfoFree(tdstEngineObject* p_stObject)
+{
+    p_stObject->h_SectInfo = NULL;
+}
+
 /* 0x004370F0 */
 void fn_vSectInfoDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
 {

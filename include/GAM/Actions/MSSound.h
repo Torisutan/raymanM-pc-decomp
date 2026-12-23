@@ -8,7 +8,7 @@
 struct tdstMSSound_
 {
     RollOffParam stRollOff;
-
+    struct HIE_tdstSuperObject_ *hMechaCharacter;
 };
 #endif
 
@@ -29,6 +29,7 @@ extern CPA_EXPORT SndReal fn_xMSSoundGetSaturationDistance(MS_tdxHandleToMSSound
 extern CPA_EXPORT void fn_vMSSoundSetSaturationDistance(MS_tdxHandleToMSSound h_MSSound,SndReal _xSaturationDistance);
 extern CPA_EXPORT SndReal fn_xMSSoundGetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound);
 extern CPA_EXPORT void fn_vMSSoundSetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound,SndReal _xBackGroundDistance);
+extern CPA_EXPORT void fn_vMSSoundSetMechaCharacter(MS_tdxHandleToMSSound h_MSSound, struct HIE_tdstSuperObject_ *hMechaCharacter);
 
 struct _RollOffParam;
 int __cdecl fn_bRetRollOffFactor(long _lObj, struct _RollOffParam *_p_stRolloff);

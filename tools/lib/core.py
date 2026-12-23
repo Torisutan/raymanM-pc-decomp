@@ -293,11 +293,26 @@ def read_lines(path, a, b):
 
 
 # ---------------------------------------------------------------- measurement (one path for every tool)
-def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None):
+def symbol_refs(code, targets, pe, va):
+    """[(symbol, retail address)] for the relocations of an EXACT function: what each name it uses resolves to.
+    masked_diff skips these fields, so only comparing them between functions shows a wrong callee or global."""
+    out = []
+    for off, sym in targets:
+        if off < 1 or sym.startswith(("$", "?", ".", "__real", "__imp_")):  # "?": strings, function statics
+            continue
+        raw, ours = pe.read(va + off, 4), int.from_bytes(code[off:off + 4], "little", signed=True)
+        near = va + off + 4 + int.from_bytes(raw, "little", signed=True)
+        branch = code[off - 1] in (0xE8, 0xE9) or (off > 1 and code[off - 2] == 0x0F and 0x80 <= code[off - 1] <= 0x8F)
+        addr = near if branch and pe.is_code(near) else int.from_bytes(raw, "little") - ours
+        out.append((sym.lstrip("_@").split("@", 1)[0], addr & 0xFFFFFFFF))
+    return out
+
+
+def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
     """Compile `src` once and byte-check each {name: va} in `want` against RaymanM.exe.
 
     Returns ({name: (verdict, diffs, length)}, compiler_log). verdict: EXACT | DIFF | NOSYM | CCERR.
-    `hints` (a dict) receives diff_hint() for each DIFF.
+    `hints` (a dict) receives diff_hint() for each DIFF, `refs` (a list) (symbol, address, name) of the EXACT ones.
     """
     import tempfile
     pe = pe or PE(RM_EXE)
@@ -314,6 +329,8 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None):
             continue
         d = masked_diff(f[0], f[1], pe, va)
         out[name] = ("EXACT" if d == 0 else "DIFF", d, len(f[0]))
+        if d == 0 and refs is not None:
+            refs += [(s, a, name) for s, a in symbol_refs(f[0], f[2], pe, va)]
         if d and hints is not None:
             hints[name] = diff_hint(f[0], f[1], pe, va)
     return out, log

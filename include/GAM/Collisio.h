@@ -51,4 +51,12 @@ extern CPA_EXPORT long COL_fn_lFindNormal (HIE_tdxHandleToSuperObject _hSuperObj
 }
 #endif
 
+#include "POS/PosPubSt.h"
+
+typedef struct COL_tdstBoundingSphere_
+{
+	MTH4D_tdstVector stCenterPoint;
+	float xRadius;
+} COL_tdstBoundingSphere;
+
 #endif

@@ -205,3 +205,31 @@ GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
 
 #include "GLI/Vpt3D.h"
 #include "POS/PosProto.h"
+
+short GEO_xGetParallelBoxIndexOfElement(GEO_tdstGeometricObject* hObject, short xIndexElement)
+{
+    switch (hObject->d_xListOfElementsTypes[xIndexElement])
+    {
+        case 1:
+            return ((GEO_tdstElementIndexedTriangles*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 2:
+            return ((GEO_tdstElementFaceMapDescriptors*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 3:
+            return ((GEO_tdstElementSprite*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 4:
+            return ((GEO_tdstElementTMeshes*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 5:
+            return ((GEO_tdstElementPoints*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 6:
+            return ((GEO_tdstElementLines*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 7:
+            return ((GEO_tdstElementSpheres*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 8:
+            return ((GEO_tdstElementAlignedBoxes*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 9:
+            return ((GEO_tdstElementCones*)hObject->d_stListOfElements[xIndexElement])->xIndexOfParallelBox;
+        case 0:
+        default:
+            return -1;
+    }
+}

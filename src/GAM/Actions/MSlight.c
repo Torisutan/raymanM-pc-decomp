@@ -33,6 +33,11 @@
 
 static unsigned char g_bShowLight;
 
+unsigned int fn_ulLightSizeOf(void)
+{
+    return 0x40;
+}
+
 /* 0x004316C0 */
 void __cdecl fn_vLightAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -130,10 +135,21 @@ void __cdecl fn_vMSLightSetColorRGBA(void *h, float xR, float xG, float xB, floa
     fn_vMSLightSetColor(h, &stColor);
 }
 
+struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->p_stLight;
+}
+
 /* 0x00431D40 */
 void fn_vMSLightSetLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bLocalLight) {
  h_MSLight->bLocalLight=bLocalLight;
 }
+
+unsigned char fn_bMSLightGetLocalLight(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->bLocalLight;
+}
+
 /* 0x00431D60 */
 void fn_vMSLightSetOnlyLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnlyLocalLight) {
  h_MSLight->bOnlyLocalLight=bOnlyLocalLight;
@@ -144,6 +160,27 @@ void fn_vMSLightSetOffset(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal xX,MTH_tdx
 	MTH3D_M_vSetXofVector(&h_MSLight->stOffsetVect,xX);
 	MTH3D_M_vSetYofVector(&h_MSLight->stOffsetVect,xY);
 	MTH3D_M_vSetZofVector(&h_MSLight->stOffsetVect,xZ);
+}
+
+unsigned char fn_bMSLightGetOnlyLocalLight(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->bOnlyLocalLight;
+}
+
+void fn_vMSLightSetGiroPhare(struct tdstMSLight_* h_MSLight, unsigned char bOnOff, float xStep)
+{
+    h_MSLight->bGiroPhare = bOnOff;
+    h_MSLight->xStepGiro = xStep;
+}
+
+unsigned char fn_bMSLightGetGiroPhare(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->bGiroPhare;
+}
+
+unsigned char fn_bMSLightGetPulse(struct tdstMSLight_* h_MSLight)
+{
+    return h_MSLight->bPulsing;
 }
 
 void fn_vMSLightGetDirection(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal *p_xX,MTH_tdxReal *p_xY,MTH_tdxReal *p_xZ)
@@ -193,4 +230,17 @@ void fn_vMSLightSetPulse(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnOff,MT
  h_MSLight->bPulsing=bOnOff;
  h_MSLight->xStepPulse=xStep;
  h_MSLight->xMaxRangePulse=xMaxRange;
+}
+
+struct GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject* p_SuperObjPerso)
+{
+    struct tdstMSLight_* hMSLight;
+
+    if (p_SuperObjPerso->ulTypeOfLinkedObject == 2)
+    {
+        hMSLight = ((p_SuperObjPerso->ulTypeOfLinkedObject != 2) ? NULL : p_SuperObjPerso->hLinkedObject.p_stCharacter)->h_MSLight;
+
+        return (hMSLight && fn_bMSLightGetLocalLight(hMSLight) ? fn_p_stMSLightGetLight(hMSLight) : NULL);
+    }
+    return NULL;
 }

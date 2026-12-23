@@ -84,6 +84,16 @@ extern POS_tdstCompletePosition HIE_g_a_stCameraMatrixStack[HIE_C_lMaxMatrixInSt
 	g_p_stCurrentInCamCoordsMatrix = &HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack-1];	\
 }
 
+/* 0x00408F30 */
+ACP_tdxBool HIE_fn_bInitCameraMatrixStack(GLD_tdxHandleToViewportAttributes _hVpt)
+{
+	HIE_g_lNbMatrixInCameraStack=0;
+	POS_fn_vCopyMatrix(&HIE_g_a_stCameraMatrixStack[HIE_g_lNbMatrixInCameraStack] , &((( GLI_tdstSpecificAttributesFor3D *)_hVpt->p_vSpecificToXD)->p_stCam)->stMatrix);
+	HIE_g_lNbMatrixInCameraStack++;
+	HIE_M_vUpdateCameraMatrixStack();
+	return OK;
+}
+
 /* 0x00408F70 */
 ACP_tdxBool HIE_fn_bPushOnCameraMatrixStack( GEO_tdxHandleToMatrix _hMatrix )
 {

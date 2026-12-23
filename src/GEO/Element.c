@@ -13,6 +13,8 @@ GEO_tdstElementSpheres *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
 
 GEO_tdstElementIndexedTriangles *GEO_p_stAllocElementIndexedTriangles( ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV);
 
+extern float GEO_g_xZFar;
+
 void GEO_vSetFaceOfIndexedTriangles(
     ACP_tdxHandleOfObject  hObject,
     ACP_tdxHandleOfElement hElement,
@@ -202,4 +204,9 @@ void GEO_vSetGameMaterialOfIndexedCone(
 {
     GEO_tdstElementCones *p = (GEO_tdstElementCones *)hObject->d_stListOfElements[hElement];
     p->d_stListOfCones[xNumberOfCone].hMaterial = hMaterial;
+}
+
+float GEO_xGetZFar(void)
+{
+    return GEO_g_xZFar;
 }

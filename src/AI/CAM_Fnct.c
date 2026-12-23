@@ -431,6 +431,26 @@ tdstNodeInterpret *__cdecl CAM_fn_p_stGetSectorCameraType(
 	return(p_stTree);
 }
 
+tdstNodeInterpret* CAM_fn_p_stGetCameraOfViewport(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    tdeFuncId eFuncId;
+
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    switch (eFuncId)
+    {
+    case eFct_Cam_GetCameraOfViewport:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, p_stValue);
+        p_stValue->uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(p_stValue->uParam.lValue) == 0 ? 0 : (CAM_fn_hGetActiveCamera(p_stValue->uParam.lValue)->ulTypeOfLinkedObject != 2 ? 0 : CAM_fn_hGetActiveCamera(p_stValue->uParam.lValue)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+        return p_stTree;
+    case eFct_Cam_GetMainCamera:
+        p_stValue->uParam.p_stEngObjValue = CAM_fn_hGetActiveCamera(0) == 0 ? 0 : (CAM_fn_hGetActiveCamera(0)->ulTypeOfLinkedObject != 2 ? 0 : CAM_fn_hGetActiveCamera(0)->hLinkedObject.p_stCharacter); p_stValue->eType = E_vt_Perso;
+        return p_stTree;
+    default:
+        fn_vOnAIErm_M_UpdateLastError(0x27, 0);
+        return p_stTree;
+    }
+}
+
 /* 0x005013C0 */
 tdstNodeInterpret *__cdecl CAM_fn_p_stComputeTargetWithTgtPerso(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)

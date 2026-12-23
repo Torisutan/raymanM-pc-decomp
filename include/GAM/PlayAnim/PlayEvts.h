@@ -30,4 +30,26 @@ unsigned char GAM_fn_ucGetFirstCallOfEvent(tdstEvent* _p_stEvent);
 
 unsigned char GAM_fn_ucGetPeriodOfEvent(tdstEvent* _p_stEvent);
 
+typedef struct tdstSubAnim_
+{
+	LST2_M_StaticElementDeclaration(tdxHandleToSubAnim)
+	struct tdstAnim3d_ * p_stSubAnim;
+} tdstSubAnim;
+
+typedef struct tdstSubAnimInUse_
+{
+	struct tdstSubAnimInUse_ * hNextBrotherDyn;
+	struct tdstSubAnimInUse_ * hPrevBrotherDyn;
+	struct LST2_tdstAnchorTotdxHandleToSubAnimInUseDyn * hFatherDyn;
+	struct tdstSubAnim_ * p_stTheSubAnim;
+	unsigned char * d_ucEventActivation;
+	unsigned long ulStartFrame;
+	unsigned long ulCustombit;
+	unsigned long ulLoop;
+	float xFrameNumber;
+	unsigned char ucNextEvent;
+	unsigned char bStop;
+	unsigned char bMerge;
+} tdstSubAnimInUse;
+
 #endif

@@ -1,5 +1,9 @@
 #include "GAM/Always.h"
 #include "GAM/GameEng.h"
+#include "GAM/MainChar.h"
+
+extern int g_bMinimalLoading;
+extern int g_swAlwaysNumber;
 
 #include "GAM/Macros.h"
 
@@ -55,6 +59,24 @@ void fn_vLastDesinitAlwaysStructure(void)
     }
 }
 
+void fn_vKillAllAlwaysModel(void)
+{
+    tdstAlwaysModelList* h_AlwaysModelChild;
+    tdstAlwaysModelList* h_AlwaysModelNextChild;
+
+    h_AlwaysModelChild = g_stAlways.ALW_h_LstAlwaysModel.hFirstElementDyn;
+    h_AlwaysModelNextChild = (h_AlwaysModelChild != NULL) ? h_AlwaysModelChild->hNextBrotherDyn : NULL;
+    while (h_AlwaysModelChild != NULL)
+    {
+        if (g_bMinimalLoading == 0 && fn_bIsInFix(h_AlwaysModelChild->p_stAlwaysObject))
+        {
+            fn_vDesinitOneObject(h_AlwaysModelChild->p_stAlwaysObject, 1);
+        }
+        h_AlwaysModelChild = h_AlwaysModelNextChild;
+        h_AlwaysModelNextChild = (h_AlwaysModelChild != NULL) ? h_AlwaysModelChild->hNextBrotherDyn : NULL;
+    }
+}
+
 /* 0x0043EA90 */
 void __cdecl fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
 {
@@ -91,6 +113,12 @@ unsigned char __cdecl fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineO
 	}
 
 	return( FALSE );
+}
+
+HIE_tdstSuperObject* fn_p_stDemoAllocateAlways(int otObjectModelType, HIE_tdstSuperObject* p_stFatherSuperObject, HIE_tdstSuperObject* _hGenerator, unsigned short uwAction, MAT_tdstTransformation* p_stMatrix, short wAlwaysNumber)
+{
+    g_swAlwaysNumber = wAlwaysNumber;
+    return fn_p_stAllocateAlways(otObjectModelType, p_stFatherSuperObject, _hGenerator, uwAction, p_stMatrix);
 }
 
 void fn_vKillAllAlways()

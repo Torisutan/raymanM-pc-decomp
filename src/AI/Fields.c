@@ -17,6 +17,21 @@
 
 #include "AI/ProtFild.h"
 
+extern unsigned char AI_g_ucLastMarioPadUsed;
+extern short IPT_fn_vGetHAxisForPadNumber(unsigned char);
+extern void IPT_fn_vSetHAxisForPadNumber(unsigned char, short);
+extern short IPT_fn_wGetVAxisForPadNumber(unsigned char);
+extern void IPT_fn_vSetVAxisForPadNumber(unsigned char, short);
+
+extern void IPT_fn_vSetAnalogForceForPadNumber(unsigned char, float);
+extern void IPT_fn_vSetTrueAnalogForceForPadNumber(unsigned char, float);
+extern void IPT_fn_vSetRotationAngleForPadNumber(unsigned char, float);
+
+unsigned char fn_ucSetFieldDefaultFunction(void)
+{
+    return 0;
+}
+
 /* 0x00506CD0 */
 unsigned char __cdecl fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      tdstGetSetParam *p_stGetSetParam)
@@ -115,3 +130,45 @@ unsigned char __cdecl fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjP
 }
 
 #include "IPT/IPT.h"
+
+unsigned char fn_ucGetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    p_stGetSetParam->uParam.lValue = IPT_fn_vGetHAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}
+
+unsigned char fn_ucSetFieldPadHorizontalAxis(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    IPT_fn_vSetHAxisForPadNumber(AI_g_ucLastMarioPadUsed, (short)p_stGetSetParam->uParam.lValue);
+    return 1;
+}
+
+unsigned char fn_ucGetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    p_stGetSetParam->uParam.lValue = IPT_fn_wGetVAxisForPadNumber(AI_g_ucLastMarioPadUsed); p_stGetSetParam->eType = E_vt_Integer;
+    return 1;
+}
+
+unsigned char fn_ucSetFieldPadVerticalAxis(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    IPT_fn_vSetVAxisForPadNumber(AI_g_ucLastMarioPadUsed, (short)p_stGetSetParam->uParam.lValue);
+    return 1;
+}
+
+unsigned char fn_ucSetFieldPadAnalogForce(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    IPT_fn_vSetAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
+    return 1;
+}
+
+unsigned char fn_ucSetFieldPadTrueAnalogForce(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    IPT_fn_vSetTrueAnalogForceForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
+    return 1;
+}
+
+unsigned char fn_ucSetFieldPadRotationAngle(void* p_stContext, tdstGetSetParam* p_stGetSetParam)
+{
+    IPT_fn_vSetRotationAngleForPadNumber(AI_g_ucLastMarioPadUsed, *(float*)p_stGetSetParam);
+    return 1;
+}

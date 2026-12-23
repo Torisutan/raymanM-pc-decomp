@@ -17,6 +17,13 @@
 #include "GAM/Always.h"
 #include "GAM/ZeMem.h"
 #include "GAM/Actions/SectInfo.h"
+#include "GAM/MainChar.h"
+
+extern unsigned char fn_ucFindFamilyIdOfFamilyType(int otObjectFamilyType);
+extern void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId);
+extern struct stListOfFamiliesToLoad_ GAM_g_stTheListOfFamiliesToLoad;
+extern unsigned char fn_ucFindPersonalIdOfPersonalType(int otObjectPersonalType);
+extern struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
 #include "GAM/ToolCam.h"
 
@@ -175,3 +182,21 @@ void __cdecl fn_vInitAllObjectsWhenPlayerDead(void)
 #include "MMG/CpaMmg.h"
 #include "GEO/GeoMem.h"
 #include "AI/AI_Proto.h"
+
+void GAM_fn_vSetFamilyToLoad(tdstFamily* h_Family)
+{
+    unsigned char ucFamilyPermanentId;
+
+    ucFamilyPermanentId = fn_ucFindFamilyIdOfFamilyType(h_Family->otObjectFamilyType);
+
+    GAM_vAddIdToLoad(&GAM_g_stTheListOfFamiliesToLoad, ucFamilyPermanentId);
+}
+
+void GAM_fn_vSetActorToLoad(tdstEngineObject* p_stEngineObject)
+{
+    unsigned char ucActorPermanentId;
+
+    ucActorPermanentId = fn_ucFindPersonalIdOfPersonalType(p_stEngineObject->h_StandardGame->otObjectPersonalType);
+
+    GAM_vAddIdToLoad(&GAM_g_stTheListOfActorsToLoad, ucActorPermanentId);
+}

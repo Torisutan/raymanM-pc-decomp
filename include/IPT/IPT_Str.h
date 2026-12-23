@@ -57,22 +57,67 @@ typedef struct IPT_tdstEntryElement_
  unsigned char pc_bSaveInOptions;
 }IPT_tdstEntryElement;
 
+typedef struct IPT_tdstPadReadingOutput_
+{
+ MTH3D_tdstVector stGlobalVector;
+ short wHorizontalAxis;
+ short wVerticalAxis;
+ MTH_tdxReal xAnalogForce;
+ MTH_tdxReal xTrueAnalogForce;
+ MTH_tdxReal xRotationAngle;
+ long lSector;
+} IPT_tdstPadReadingOutput;
+
+#define IPT_C_NumberOfPadAndJoyCounter 76
+
+typedef struct IPT_tdstDevice_
+{
+ unsigned char ucValideAndActiveDevice;
+ struct stDevice *hDeviceHandle;
+ unsigned char ucPadAndJoyCounter[IPT_C_NumberOfPadAndJoyCounter];
+ signed char cJoystickXmin;
+ signed char cJoystickXmax;
+ signed char cJoystickYmin;
+ signed char cJoystickYmax;
+ signed char cJoystickXcenter;
+ signed char cJoystickYcenter;
+ struct IPT_tdstEntryElement_ *hJoystickAxeX;
+ struct IPT_tdstEntryElement_ *hJoystickAxeY;
+ struct IPT_tdstEntryElement_ *hJoystickAxeZ;
+ struct IPT_tdstEntryElement_ *hJoystickAxeR;
+ struct IPT_tdstEntryElement_ *hKeyUp;
+ struct IPT_tdstEntryElement_ *hKeyDown;
+ struct IPT_tdstEntryElement_ *hKeyLeft;
+ struct IPT_tdstEntryElement_ *hKeyRight;
+ struct IPT_tdstEntryElement_ *hKeySpeedUp;
+ unsigned char bCancelKeyboardInertia;
+ long hJoystickButtons[16];
+ long hKeyButtons[16];
+ IPT_tdstPadReadingOutput stPadReadingOutput;
+} IPT_tdstDevice;
+
 typedef struct IPT_tdstInput_
 {
  unsigned char ucOnePadActivate;
- unsigned char p_ucValideAndActiveDevice[IPT_E_NumberOfDeviceEvent];
- struct stDevice *a_hINODevice[IPT_E_NumberOfDeviceEvent];
+ IPT_tdstDevice a_stDevice[IPT_E_NumberOfDeviceEvent];
  unsigned char p_ucKeyboardCounter[256];
- unsigned char p_ucPadAndJoyCounter[IPT_E_NumberOfDeviceEvent][IPT_E_NumberOfPadAndJoyAction];
  unsigned char ucKeyboardType;
- unsigned char a_ucMouseButtonsCounter[9];
- unsigned char a_ucGap06E8[24];
+ unsigned char p_ucMouseButtonsCounter[9];
  unsigned long ulNumberOfEntryElement;
  struct IPT_tdstEntryElement_ *d_stEntryElementArray;
- LST2_M_DynamicAnchorDeclaration(IPT_tdxHandleToEntryElement) hEntryElement;
+ unsigned long ulNumberOfCommandElement;
+ struct IPT_tdstCommandElement_ *d_stCommandElementArray;
  short sEventHistoricSize;
  IPT_tdxHandleToHistoricElement hEventHistoric;
- unsigned char aucPcTail[0xB20 - 0x71C];
+ unsigned char bAtLeastOneActionIsValidated;
+ char szLineCommand[78];
+ char szInternLineCommand[78];
+ char szSearchedLineCommand[78];
+ char szLastLineCommand[10][78];
+ long lIndexInHistoricCommand;
+ struct IPT_tdstCommandElement_ *hSearchedCommand;
+ struct IPT_tdstEntryElement_ *hSwapCommandMode;
+ struct IPT_tdstEntryElement_ *hClearCommandMode;
 } IPT_tdstInput;
 
 typedef struct IPT_tdstKeyAndPadDefine_

@@ -68,4 +68,11 @@ extern CPA_EXPORT struct tdstEngineObject_ * fn_p_stGetFirstEngineObjectInMicroL
 
 extern CPA_EXPORT struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex);
 
+typedef struct _stVector
+{
+	float f32x;
+	float f32y;
+	float f32z;
+} _stVector;
+
 #endif
