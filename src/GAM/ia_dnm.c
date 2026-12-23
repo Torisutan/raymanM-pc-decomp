@@ -29,9 +29,128 @@
 #include "GAM/ia_dnm.h"
 #include "MEC/MecBase.h"
 
+extern ACP_tdxBool CAM_fn_bGetLightComputation(MS_tdxHandleToCineinfo _hCineinfo);
+extern void MAT_fn_vInvert(MAT_tdstTransformation *_hDest, MAT_tdstTransformation *_hSource);
+extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *_p_stDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stSource);
+extern void MAT_fn_vApplyOnVector(MTH3D_tdstVector *_p_stDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stSource);
+
 #include "GLI/Material.h"
 #include "INT/IntersGO.h"
 #include "GEO/GeoObj.h"
+
+extern void FUN_004E8510(void);
+extern void fn_vInitDistanceAct(void);
+extern void fn_vInitRecherchePerso(void);
+
+char gcGlobAleat = 0;
+
+void __cdecl fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject *p_stSuperObj, MTH3D_tdstVector *p_stVector,
+                                           unsigned long ulObstacleType, long lMultiTextureIndex)
+{
+    DNM_tdstReport      *p_stDynamReport;
+    MS_tdxHandleToDynam  h_Dynam;
+    DNM_tdstDynamics    *p_stDynamics;
+    DNM_tdstObstacle    *p_stObstacle;
+    GMT_tdxHandleToGameMaterial hGmt;
+
+    MTH3D_M_vNullVector(p_stVector);
+
+    if ((h_Dynam = M_GetMSHandle(p_stSuperObj, Dynam)) == NULL)
+        return;
+
+    if ((p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam)) == NULL)
+        return;
+
+    p_stDynamReport = DNM_M_p_stDynamicsGetReport(p_stDynamics);
+    if (!p_stDynamReport)
+        return;
+
+    switch (ulObstacleType)
+    {
+    default:
+        p_stObstacle = DNM_M_p_stReportGetObstacle(p_stDynamReport);
+        break;
+
+    case 1:
+        p_stObstacle = DNM_M_p_stReportGetGround(p_stDynamReport);
+        break;
+
+    case 2:
+        p_stObstacle = DNM_M_p_stReportGetWall(p_stDynamReport);
+        break;
+
+    case 3:
+        p_stObstacle = DNM_M_p_stReportGetCharacter(p_stDynamReport);
+        break;
+
+    case 4:
+        p_stObstacle = DNM_M_p_stReportGetWater(p_stDynamReport);
+        break;
+
+    case 5:
+        p_stObstacle = DNM_M_p_stReportGetCeil(p_stDynamReport);
+        break;
+    }
+
+    hGmt = DNM_M_hObstacleGetCollidedMaterial(p_stObstacle);
+    if (!GMT_fn_b_ulIsValid(hGmt))
+        return;
+
+    {
+
+        HIE_tdstSuperObject *p_stObjectCollided = DNM_M_p_stObstacleGetObject(p_stObstacle);
+
+        void *p_stInstanciatedPhysicalObject;
+        void *p_stPhysicalObject;
+        void *hVisualSet;
+        MTH_tdxReal xThreshold;
+        ACP_tdxHandleOfObject hObject;
+
+        p_stInstanciatedPhysicalObject = HIE_fn_hGetSuperObjectObject(p_stObjectCollided);
+
+        p_stPhysicalObject = IPO_fn_hGetPhysicalObject(p_stInstanciatedPhysicalObject);
+
+        hVisualSet = PO_fn_hGetVisualSet(p_stPhysicalObject);
+
+        GLI_vGetVisualSetLOD(hVisualSet, 0, &xThreshold, &hObject);
+
+        {
+            MTH3D_tdstVector vXYZSpeed, vGlobalSpeed;
+            POS_tdstCompletePosition mGlobalToPerso;
+            struct GLI_tdstDataOfElement_ stElement;
+            ACP_tdxIndex xNbFaceCollided;
+            MTH3D_tdstVector vContact, vNorm, vPt1, vPt2, vV12;
+            POS_tdstCompletePosition mGlobalToObst;
+
+            MAT_fn_vInvert(&mGlobalToObst, HIE_fn_hGetSuperObjectGlobalMatrix(p_stObjectCollided));
+
+            MAT_fn_vApplyOnVertex(&vContact, &mGlobalToObst, DNM_M_p_stObstacleGetContact(p_stObstacle));
+            MAT_fn_vApplyOnVector(&vNorm, &mGlobalToObst, DNM_M_p_stObstacleGetNorm(p_stObstacle));
+
+            MTH3D_M_vCopyVector(&vPt1, &vContact);
+            MTH3D_M_vCopyVector(&vPt2, &vContact);
+
+            MTH3D_M_vAddVector(&vPt1, &vPt1, &vNorm);
+            MTH3D_M_vSubVector(&vPt2, &vPt2, &vNorm);
+            MTH3D_M_vSubVector(&vV12, &vPt2, &vPt1);
+
+            INT_fn_bIntersectSegmentWithFaceOfGeometricObject(
+                &vPt1, &vPt2, &vV12, hObject, 1, &xNbFaceCollided, &stElement);
+
+            if (!xNbFaceCollided)
+                return;
+
+            if (!GEO_vGetFaceSurfaceSpeed(hObject, stElement.xElements, stElement.xIndexOfFace, &vXYZSpeed, lMultiTextureIndex))
+                return;
+
+            MAT_fn_vApplyOnVector(&vGlobalSpeed, HIE_fn_hGetSuperObjectGlobalMatrix(p_stObjectCollided), &vXYZSpeed);
+
+            MAT_fn_vInvert(&mGlobalToPerso, HIE_fn_hGetSuperObjectGlobalMatrix(p_stSuperObj));
+
+            MAT_fn_vApplyOnVector(p_stVector, &mGlobalToPerso, &vGlobalSpeed);
+        }
+    }
+}
 
 /* 0x00441E80 */
 void __cdecl fn_vSuperObjectSetLastCollidedCharacter(HIE_tdstSuperObject *hCharacter,
@@ -132,10 +251,6 @@ void __cdecl fn_vTransferSpeedInformationPLA_DNM(HIE_tdstSuperObject *p_SuperObj
         MEC_vImposeRelativeRotation(p_stDynamics, p_MthRotationMatrix);
 }
 
-extern void FUN_004E8510(void);
-extern void fn_vInitDistanceAct(void);
-extern void fn_vInitRecherchePerso(void);
-
 void __cdecl fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj)
 {
     AI_tdstMind         *p_stMind;
@@ -162,7 +277,7 @@ void __cdecl fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj)
 
         if ((h_Brain = M_GetMSHandle(p_stSuperObj, Brain)) != NULL)
             if ((p_stMind = M_pstGetMindOfBrain(h_Brain)) != NULL)
-                fn_bDoIntelligencePerso(p_stSuperObj);
+            fn_bDoIntelligencePerso(p_stSuperObj);
     }
 }
 
@@ -199,4 +314,34 @@ void __cdecl fn_vMakeCharacterMechanicallyReact(HIE_tdstSuperObject *p_stSuperOb
     }
 }
 
-char gcGlobAleat = 0;
+void __cdecl fn_vMakeCharacterReact(HIE_tdstSuperObject *p_stSuperObj)
+{
+    unsigned long              ulCurrentBits;
+    MS_tdxHandleToStandardGame hStdGame = M_GetMSHandle(p_stSuperObj, StandardGame);
+
+    ulCurrentBits = fn_ulStandardGameGetCustomBits(hStdGame);
+
+    if ((ulCurrentBits & (GAM_C_CustBitUnseenFrozen | GAM_C_CustBitOutOfVisibility))
+        != (GAM_C_CustBitUnseenFrozen | GAM_C_CustBitOutOfVisibility))
+    {
+
+        if (!((ulCurrentBits & GAM_C_CustBitNoAI)
+            || ((ulCurrentBits & GAM_C_CustBitNoAIWhenTooFar)
+        && fn_bStandardGameIsTooFar(hStdGame))))
+        {
+            fn_vMakeCharacterThink(p_stSuperObj);
+
+            if ((hStdGame = M_GetMSHandle(p_stSuperObj, StandardGame)) != NULL)
+                ulCurrentBits = fn_ulStandardGameGetCustomBits(hStdGame);
+        }
+
+        if (hStdGame
+        && !((ulCurrentBits & GAM_C_CustBitNoMechanic)
+        || ((ulCurrentBits & GAM_C_CustBitNoMecaWhenTooFar)
+        && fn_bStandardGameIsTooFar(hStdGame))))
+        {
+            if (M_GetMSHandle(p_stSuperObj, Cineinfo) == NULL || !CAM_fn_bGetLightComputation(M_GetMSHandle(p_stSuperObj, Cineinfo)))
+                fn_vMakeCharacterMechanicallyReact(p_stSuperObj);
+        }
+    }
+}

@@ -157,11 +157,12 @@ void GEO_xComputeObjectSphereBox(
     MTH3D_tdstVector        *p_stCenter,
     MTH_tdxReal             *p_xRadius);
 
-extern CPA_EXPORT void GEO_vGetFaceSurfaceSpeed(
+extern CPA_EXPORT ACP_tdxBool GEO_vGetFaceSurfaceSpeed(
 	ACP_tdxHandleOfObject hObject,
 	ACP_tdxIndex xElement,
 	ACP_tdxIndex xFace,
-	MTH3D_tdstVector * p_vSpeed);
+	MTH3D_tdstVector * p_vSpeed,
+	long _lMultiTextureIndex);
 
 extern CPA_EXPORT void
 GEO_vCreateObjectListOfParallelBox

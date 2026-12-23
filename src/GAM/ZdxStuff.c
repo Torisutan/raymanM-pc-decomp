@@ -261,7 +261,7 @@ ACP_tdxBool fn_bIsCharacterInZdd(COL_tdstCollideObject *_hGeoObj,POS_tdstComplet
    POS_fn_vMulMatrixVertex(&stPosition,&stMatrix,POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hCharacter)));
 
 
-   return( INT_fn_bGetInclusionPointInGeometricObject(&stPosition,_hGeoObj) );
+   return( INT_fn_bGetInclusionPointInCollideObject(&stPosition,_hGeoObj) );
 }
 
 

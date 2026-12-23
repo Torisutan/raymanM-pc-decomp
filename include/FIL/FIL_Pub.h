@@ -54,7 +54,7 @@ typedef struct FIL_tdstFileInConcatFile_
     unsigned char bUseConcatFile;
     FILE *p_stFile;
 
-    unsigned long ulUnknown_08;
+    unsigned long ulFileLength;
     unsigned long ulFileActualSeek;
     unsigned long ulFileEndSeek;
     unsigned long ulFileXorCode;

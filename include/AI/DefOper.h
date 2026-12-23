@@ -25,9 +25,9 @@
 
 	M_DEFINE_OPERATOR(eOperator_VectorPlusVector  ,"v+"  ,"Operator_VectorPlusVector"   ,fn_p_stVectorOperator ,USE_2_VECTORS_PARAM ,USE_VECTOR_PARAM)
     M_DEFINE_OPERATOR(eOperator_VectorMinusVector ,"v-"  ,"Operator_VectorMinusVector"  ,fn_p_stVectorOperator ,USE_2_VECTORS_PARAM,USE_VECTOR_PARAM)
-	M_DEFINE_OPERATOR(eOperator_VectorMulScalar   ,"v*"  ,"Operator_VectorMulScalar"    ,fn_p_stVectorOperator ,USE_VECTOR_PARAM USE_REAL_PARAM,USE_VECTOR_PARAM)
-    M_DEFINE_OPERATOR(eOperator_VectorDivScalar   ,"v/"  ,"Operator_VectorDivScalar"    ,fn_p_stVectorOperator ,USE_VECTOR_PARAM USE_REAL_PARAM,USE_VECTOR_PARAM)
 	M_DEFINE_OPERATOR(eOperator_VectorUnaryMinus  ,"v_"  ,"Operator_VectorUnaryMinus"    ,fn_p_stVectorOperator ,USE_VECTOR_PARAM,USE_VECTOR_PARAM)
+	M_DEFINE_OPERATOR(eOperator_VectorMulScalar   ,"v*"  ,"Operator_VectorMulScalar"    ,fn_p_stVectorScalarOperator ,USE_VECTOR_PARAM USE_REAL_PARAM,USE_VECTOR_PARAM)
+    M_DEFINE_OPERATOR(eOperator_VectorDivScalar   ,"v/"  ,"Operator_VectorDivScalar"    ,fn_p_stVectorScalarOperator ,USE_VECTOR_PARAM USE_REAL_PARAM,USE_VECTOR_PARAM)
 
 	M_DEFINE_OPERATOR(eOperator_SetVectorX       ,".X:="              ,".X:="        ,fn_p_stAffectOperator,USE_VECTOR_PARAM USE_REAL_PARAM,USE_REAL_PARAM)
     M_DEFINE_OPERATOR(eOperator_SetVectorY       ,".Y:="              ,".Y:="        ,fn_p_stAffectOperator,USE_VECTOR_PARAM USE_REAL_PARAM,USE_REAL_PARAM)

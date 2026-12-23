@@ -13,6 +13,130 @@
 
 extern tdstEngineStructure g_stEngineStructure;
 
+#include "AI/AI_Erm.h"
+
+tdstNodeInterpret *__cdecl fn_p_stComparisonCondition(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+    tdstGetSetParam    stParam1 = {0}, stParam2 = {0};
+    enum tdeCondId_    eCondId = M_eCondIdInterpret(p_stTree - 1);
+    long               lIsFloat;
+    MTH_tdxReal        xParam1, xParam2;
+
+    M_EvalNextTwoParameter();
+
+    lIsFloat = (long)M_GetSetParam_Type(&stParam1);
+    if (lIsFloat == (long)M_GetSetParam_Type(&stParam2))
+    {
+        if (lIsFloat == E_vt_Float)
+        {
+
+            xParam1 = M_GetSetParam_xValue(&stParam1);
+            xParam2 = M_GetSetParam_xValue(&stParam2);
+        }
+        else if (lIsFloat == E_vt_Vector)
+        {
+            switch (eCondId)
+            {
+            case eCond_Equal :
+                *p_lValue = MTH3D_M_bEqualVector(&M_GetSetParam_stVectorValue(&stParam1) , &M_GetSetParam_stVectorValue(&stParam2));
+                break;
+
+            case eCond_Different :
+                *p_lValue = !MTH3D_M_bEqualVector(&M_GetSetParam_stVectorValue(&stParam1) , &M_GetSetParam_stVectorValue(&stParam2));
+                break;
+
+            default:
+
+                *p_lValue=(long) FALSE;
+                break;
+            }
+            return(p_stTree);
+        }
+        else
+        {
+
+            switch (eCondId)
+            {
+            case eCond_Equal :
+                *p_lValue = (M_GetSetParam_lValue(&stParam1) == M_GetSetParam_lValue(&stParam2));
+                break;
+
+            case eCond_Different :
+                *p_lValue = (M_GetSetParam_lValue(&stParam1) != M_GetSetParam_lValue(&stParam2));
+                break;
+
+            case eCond_Lesser :
+                *p_lValue = (M_GetSetParam_lValue(&stParam1) < M_GetSetParam_lValue(&stParam2));
+                break;
+
+            case eCond_Greater :
+                *p_lValue = (M_GetSetParam_lValue(&stParam1) > M_GetSetParam_lValue(&stParam2));
+                break;
+
+            case eCond_LesserOrEqual :
+                *p_lValue = (M_GetSetParam_lValue(&stParam1) <= M_GetSetParam_lValue(&stParam2));
+                break;
+
+            case eCond_GreaterOrEqual:
+                *p_lValue = (M_GetSetParam_lValue(&stParam1) >= M_GetSetParam_lValue(&stParam2));
+                break;
+
+            default:
+                *p_lValue=(long) FALSE;
+                break;
+            }
+            return(p_stTree);
+        }
+    }
+    else
+    {
+
+        if (lIsFloat == E_vt_Float)
+        {
+            xParam1 = M_ReturnParam_xValue(&stParam1);
+            xParam2 = MTH_M_xLongToReal(M_GetSetParam_lValue(&stParam2));
+        }
+        else
+        {
+            xParam1 = MTH_M_xLongToReal(M_GetSetParam_lValue(&stParam1));
+            xParam2 = M_ReturnParam_xValue(&stParam2);
+        }
+    }
+
+    switch (eCondId)
+    {
+    case eCond_Equal :
+        *p_lValue = MTH_M_bEqual(xParam1, xParam2);
+        break;
+
+    case eCond_Different :
+        *p_lValue = MTH_M_bDifferent(xParam1, xParam2);
+        break;
+
+    case eCond_Lesser :
+        *p_lValue = MTH_M_bLess(xParam1, xParam2);
+        break;
+
+    case eCond_Greater :
+        *p_lValue = MTH_M_bGreater(xParam1, xParam2);
+        break;
+
+    case eCond_LesserOrEqual :
+        *p_lValue = MTH_M_bLessEqual(xParam1, xParam2);
+        break;
+
+    case eCond_GreaterOrEqual:
+        *p_lValue = MTH_M_bGreaterEqual(xParam1, xParam2);
+        break;
+
+    default:
+        *p_lValue=(long) FALSE;
+        break;
+    }
+    return(p_stTree);
+}
+
 tdstNodeInterpret* fn_p_stCheckAnimSmooth(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     HIE_tdstSuperObject* hNewSuperObjPerso;
@@ -134,4 +258,20 @@ tdstNodeInterpret* fn_p_stCheckSAV2LastError(HIE_tdstSuperObject* p_SuperObjPers
         fn_vOnAIErm_M_UpdateLastError(43, 0);
         return p_stTree;
     }
+}
+
+tdstNodeInterpret *fn_p_stCheckMCStatus(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, int *p_lValue)
+{
+	tdstGetSetParam stParam;
+
+	switch (M_eCondIdInterpret(p_stTree-1))
+	{
+	case eCond_SAV2_CheckMCStatus:
+		M_EvalNextParameter(&stParam);
+		return p_stTree;
+
+	default:
+		M_AIFatalError(E_uwAIFatalNotValidCondition);
+		return p_stTree;
+	}
 }

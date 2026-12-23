@@ -143,6 +143,7 @@ POS_fn_vMulMatrixMatrix ( POS_tdxHandleToPosition _hDest ,
                        POS_tdxHandleToPosition _hA ,
                        POS_tdxHandleToPosition _hB ) ;
 
+#define MAT_M_bTransformHasScale(_hTransform)	((_hTransform)->eType == MAT_eTransform_Scale || (_hTransform)->eType == MAT_eTransform_Zoom || (_hTransform)->eType == MAT_eTransform_RotationScale || (_hTransform)->eType == MAT_eTransform_RotationZoom || (_hTransform)->eType == MAT_eTransform_ComplexRotationScale)
 #define POS_fn_ulIsIdentityMatrix(_hMatrix)		((_hMatrix)->eType == MAT_eTransform_Identity)
 
 extern CPA_EXPORT void POS_fn_vRotatePositionAroundAxis(POS_tdxHandleToPosition _hPos,
@@ -219,10 +220,6 @@ POS_fn_vSetTransformMatrix ( POS_tdxHandleToPosition _hMatrix ,
 							 MTH3D_tdstVector *_p_stJ ,
 							 MTH3D_tdstVector *_p_stK );
 
-extern CPA_EXPORT void
-POS_fn_vSetTranslationVector ( POS_tdxHandleToPosition _hMatrix ,
-			                    MTH3D_tdstVector *_p_stTrs );
-
 static __inline
 void POS_fn_vSetTranslationVectorInlined( POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_stTrs )
 {
@@ -232,15 +229,69 @@ void POS_fn_vSetTranslationVectorInlined( POS_tdxHandleToPosition _hMatrix, MTH3
 	_hMatrix->stTransformMatrix.stCol_3.xW = 1.0f;
 }
 
-extern CPA_EXPORT void
-POS_fn_vGetTranslationVector( POS_tdxHandleToPosition _hMatrix ,
-			                    MTH3D_tdstVector *_p_stTrs );
+static __inline
+void POS_fn_vSetXTranslationInlined( POS_tdxHandleToPosition _hMatrix, MTH_tdxReal _xX )
+{
+	if (_hMatrix->eType == MAT_eTransform_Identity)
+		_hMatrix->eType = MAT_eTransform_Translation;
+	_hMatrix->stTransformMatrix.stCol_3.xX = _xX;
+}
+
+static __inline
+void POS_fn_vSetYTranslationInlined( POS_tdxHandleToPosition _hMatrix, MTH_tdxReal _xY )
+{
+	if (_hMatrix->eType == MAT_eTransform_Identity)
+		_hMatrix->eType = MAT_eTransform_Translation;
+	_hMatrix->stTransformMatrix.stCol_3.xY = _xY;
+}
+
+static __inline
+void POS_fn_vSetZTranslationInlined( POS_tdxHandleToPosition _hMatrix, MTH_tdxReal _xZ )
+{
+	if (_hMatrix->eType == MAT_eTransform_Identity)
+		_hMatrix->eType = MAT_eTransform_Translation;
+	_hMatrix->stTransformMatrix.stCol_3.xZ = _xZ;
+}
 
 static __inline
 MTH3D_tdstVector *POS_fn_p_stGetTranslationVector( POS_tdxHandleToPosition _hMatrix )
 {
 	return (MTH3D_tdstVector *)&_hMatrix->stTransformMatrix.stCol_3;
 }
+
+static __inline
+void POS_fn_vGetTranslationVector( POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_stTrs )
+{
+	MTH3D_tdstVector *p_stColumn = POS_fn_p_stGetTranslationVector( _hMatrix );
+	MTH3D_M_vCopyVector( _p_stTrs, p_stColumn );
+}
+
+static __inline
+void POS_fn_vSetTranslationVector( POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_stTrs )
+{
+	MTH4D_tdstVector *p_stColumn = (MTH4D_tdstVector *)POS_fn_p_stGetTranslationVector( _hMatrix );
+	if (_hMatrix->eType == MAT_eTransform_Identity)
+		_hMatrix->eType = MAT_eTransform_Translation;
+	MTH3D_M_vCopyVector( (MTH3D_tdstVector *)p_stColumn, _p_stTrs );
+	p_stColumn->xW = 1.0f;
+}
+
+extern void MAT_fn_vSetIdentity(MAT_tdstTransformation *_hTransform);
+extern void MAT_fn_vInvert(MAT_tdstTransformation *_hDest, MAT_tdstTransformation *_hSource);
+extern void MAT_fn_vCompose(MAT_tdstTransformation *_hDest, MAT_tdstTransformation *_hA, MAT_tdstTransformation *_hB);
+extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *_p_stDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stSource);
+extern void MAT_fn_vApplyOnVector(MTH3D_tdstVector *_p_stDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stSource);
+extern void MAT_fn_vRotateVector(MTH3D_tdstVector *_p_stDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stSource);
+extern void MAT_fn_vRotateAroundAxis(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stAxis, float _xAngle);
+extern void MAT_fn_vSetScale(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stScale);
+extern void MAT_fn_vScale(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stScale);
+extern void MAT_fn_vNormalize(MAT_tdstTransformation *_hTransform);
+extern void MAT_fn_vTranslate(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stTranslation);
+extern void MAT_fn_vSetRotationVectors(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stVecI, MTH3D_tdstVector *_p_stVecJ, MTH3D_tdstVector *_p_stVecK);
+extern void MAT_fn_vGetRotationVectors(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stVecI, MTH3D_tdstVector *_p_stVecJ, MTH3D_tdstVector *_p_stVecK);
+extern void MAT_fn_vGetRotationVectorBaseI(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stVecI);
+extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stVecJ);
+extern void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stVecK);
 
 extern CPA_EXPORT MTH_tdxReal POS_fn_xGetMaxScale(POS_tdxHandleToPosition _hMatrix );
 

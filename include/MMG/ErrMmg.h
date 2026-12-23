@@ -52,13 +52,12 @@ typedef enum e_uwMmgErrNumber_{
 
 	E_uwMmgPbCanNotInitMmg,
 	E_uwMmgPbCanNotUseDynMode,
-
+	E_uwMmgPbBagMode,
 #endif
 #ifdef D_CheckSystemForBlockWithoutFree
 
 	E_uwMmgPbAlignmentAllocationRequested,
 	E_uwMmgPbOverFlowBeforeOnTheRemainTag,
-	E_uwMmgPbNoAvailableFunctionForBlockWithoutFree,
 
 #endif
 	E_uwMmgStartOfWarning,
@@ -84,6 +83,9 @@ typedef enum e_uwMmgErrNumber_{
 	E_uwMmgPbDftChannelCannotBeFree,
 	E_uwMmgPbInvalChannel,
 	E_uwMmgInvalidGroup,
+#endif
+#ifdef D_CheckSystemForBlockWithoutFree
+	E_uwMmgPbNoAvailableFunctionForBlockWithoutFree,
 #endif
 	E_uwMmgErrNumber
 } e_uwMmgErrNumber;

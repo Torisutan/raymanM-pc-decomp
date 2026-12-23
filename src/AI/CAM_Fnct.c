@@ -23,6 +23,9 @@ struct tdstCineinfo_;
 #include "AI/CAM_Tool.h"
 #include "AI/CAM_Vis.h"
 #include "GAM/Macros.h"
+#include "GLI/Vpt3D.h"
+#include "GLI/Camera.h"
+#include "GLI/Specif/PC_BigGlobals.h"
 
 extern char cRefAxisIsAlreadyComputed;
 
@@ -617,5 +620,61 @@ tdstNodeInterpret* CAM_fn_p_stGetSetTransparencyFlag(HIE_tdstSuperObject* p_Supe
 
     lValue = CAM_fn_ucGetTransparencyFlag(hCineinfo);
     p_stValue->uParam.lValue = lValue; p_stValue->eType = E_vt_Integer;
+    return p_stTree;
+}
+
+extern void FUN_00424DD0(void* p_stCamera, long lNbPoints, GLI_tdstAligned3DVector* a_stSource, GLI_tdstAligned3DVector* a_stDest);
+extern void FUN_00424ED0(long lNbPoints, MTH3D_tdstVector* a_stSource, GLI_tdstAligned3DVector* a_stDest, void* p_stMatrix);
+
+void fn_vGetViewportCoordinates(MTH3D_tdstVector* pDestination2D, MTH3D_tdstVector* pWorldPoint, GLD_tdstViewportAttributes* _p_stViewport)
+{
+    GLI_tdstAligned3DVector stRotated;
+    GLI_tdstAligned3DVector stProjected;
+    struct GLI_tdstCamera_* p_stCamera;
+    float xRatioX;
+    float xRatioY;
+
+    p_stCamera = ((GLI_tdstSpecificAttributesFor3D*)_p_stViewport->p_vSpecificToXD)->p_stCam;
+    FUN_00424ED0(1, pWorldPoint, &stRotated, &p_stCamera->stMatrix);
+    FUN_00424DD0(p_stCamera, 1, &stRotated, &stProjected);
+    if (_p_stViewport->dwHeightInPercent != 0 && _p_stViewport->dwWidthInPercent != 0)
+    {
+        xRatioY = (float)(_p_stViewport->dwHeightInPercent / _p_stViewport->dwWidthInPercent);
+        xRatioX = 1.0f / xRatioY;
+        if (xRatioY < 1.0f)
+            xRatioY = 1.0f;
+        if (xRatioX < 1.0f)
+            xRatioX = 1.0f;
+    }
+    else
+    {
+        xRatioY = 1.0f;
+        xRatioX = 1.0f;
+    }
+    pDestination2D->xX = (stProjected.xX - _p_stViewport->dwLeftInPixForClip) / _p_stViewport->dwWidth * xRatioX * 100.0f;
+    pDestination2D->xY = (stProjected.xY - _p_stViewport->dwTopInPixForClip) / _p_stViewport->dwHeight * xRatioY * 100.0f;
+    pDestination2D->xZ = stProjected.xZ;
+}
+
+tdstNodeInterpret* CAM_fn_p_GetViewportCoordinates(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    GLD_tdstViewportAttributes* _p_stViewport;
+    MTH3D_tdstVector vWorldPoint;
+    MTH3D_tdstVector st2DVertex;
+    struct tdstCineinfo_* hCineInfo;
+    HIE_tdstSuperObject* hCamera;
+    tdstGetSetParam stValue;
+    tdeFuncId eFuncId;
+
+    eFuncId = (p_stTree - 1)->uId.eFuncId;
+    fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hCamera);
+    hCineInfo = hCamera->hLinkedObject.p_stCharacter->h_Cineinfo;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    _p_stViewport = &g_stEngineStructure.a_stViewportAttr[hCineInfo->hCurrent->eTypeOfViewport];
+    vWorldPoint.xX = stValue.uParam.stVectorValue.xX;
+    vWorldPoint.xY = stValue.uParam.stVectorValue.xY;
+    vWorldPoint.xZ = stValue.uParam.stVectorValue.xZ;
+    fn_vGetViewportCoordinates(&st2DVertex, &vWorldPoint, _p_stViewport);
+    MTH3D_M_vCopyVector(&p_stValue->uParam.stVectorValue, &st2DVertex); p_stValue->eType = E_vt_Vector;
     return p_stTree;
 }

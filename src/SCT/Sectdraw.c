@@ -24,11 +24,25 @@
 
 #define GEO_C_lCullingOut_PC 0x00
 
+extern void GLI_vSetModifierIntensity(long _lMulIntensity, long _lAddIntensity);
+extern MTH3D_tdstVector *COL_fn_pGetMinPointOfParallelBox(void *_hBox);
+extern MTH3D_tdstVector *COL_fn_pGetMaxPointOfParallelBox(void *_hBox);
+
 static BOOL bNotCreateDefaultMaterial = TRUE;
 
 extern HIE_tdstSuperObject* SECT_g_hActiveSectorList_Tail;
 extern HIE_tdstSuperObject* SECT_g_hActiveSectorList_Head;
 extern unsigned short SECT_g_uwActiveSectorList_NumberOfElements;
+
+#define SCT_PC_C_xBorderEpsilon 0.01f
+
+#include "GLI/light.h"
+#include "GEO/Culling.h"
+#include "SHW/ShwFunct.h"
+
+#include "GLI/GLI_Defn.h"
+
+extern ACP_tdxBool g_bInGameMenu;
 
 void SECT_fn_vAddSectorInList(HIE_tdstSuperObject* _hSectorSO)
 {
@@ -77,16 +91,6 @@ void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
 			GEO_C_lCullingOut);
 	}
 }
-
-#define SCT_PC_C_xBorderEpsilon 0.01f
-
-#include "GLI/light.h"
-#include "GEO/Culling.h"
-#include "SHW/ShwFunct.h"
-
-#include "GLI/GLI_Defn.h"
-
-extern ACP_tdxBool g_bInGameMenu;
 
 short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdstSuperObject *_hSprObjSector)
 {
@@ -139,4 +143,137 @@ void SECT_fn_vSendFogToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, HI
         }
     }
     GLI_vFogOff();
+}
+
+long SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt,
+                                        HIE_tdstSuperObject *_hSprObjSector, long _lDrawMask)
+{
+	SECT_tdxHandleOfSectorObject			hSectorObject;
+	MTH3D_tdstVector						*p_stBdvMinPoint;
+	MTH3D_tdstVector						*p_stBdvMaxPoint;
+	MTH3D_tdstVector						*p_stBorderMinPoint;
+	MTH3D_tdstVector						*p_stBorderMaxPoint;
+	long									lCullingResult = GEO_C_lCullingOut;
+	MTH3D_tdstVector						stDeltaMin, stDeltaMax;
+
+	hSectorObject =(SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+
+	SECT_fn_vSendFogToViewport(_p_stVpt, _hSprObjSector);
+
+	{
+		void * hParallelBox = (void *) _hSprObjSector->hVisualBoundingVolume;
+
+		p_stBorderMinPoint = SECT_fn_p_stGetMinPointInBorder(hSectorObject);
+		p_stBorderMaxPoint = SECT_fn_p_stGetMaxPointInBorder(hSectorObject);
+
+		if ( hParallelBox )
+		{
+
+			p_stBdvMinPoint = COL_fn_pGetMinPointOfParallelBox(hParallelBox);
+			p_stBdvMaxPoint = COL_fn_pGetMaxPointOfParallelBox(hParallelBox);
+
+			lCullingResult = GEO_lCullingBox(_p_stVpt, p_stBdvMinPoint, p_stBdvMaxPoint, GEO_C_lCullingOut);
+
+			MTH3D_M_vSubVector(&stDeltaMin, p_stBorderMinPoint, p_stBdvMinPoint);
+			MTH3D_M_vSubVector(&stDeltaMax, p_stBorderMaxPoint, p_stBdvMaxPoint);
+
+			if (!(MTH_M_bIsNullWithEpsilon(MTH3D_M_xNorm1Vector(&stDeltaMin), SCT_PC_C_xBorderEpsilon) &&
+				  MTH_M_bIsNullWithEpsilon(MTH3D_M_xNorm1Vector(&stDeltaMax), SCT_PC_C_xBorderEpsilon)))
+			{
+				long lMinInOut, lMaxInOut;
+
+				lMinInOut = (MTH_M_bLessZero(stDeltaMin.xX) ? 1 : -1) + (MTH_M_bLessZero(stDeltaMin.xY) ? 1 : -1) + (MTH_M_bLessZero(stDeltaMin.xZ) ? 1 : -1);
+				if ( (lMinInOut == -3) || (lMinInOut == 3) )
+				{
+
+					lMaxInOut = (MTH_M_bLessZero(stDeltaMax.xX) ? -1 : 1) + (MTH_M_bLessZero(stDeltaMax.xY) ? -1 : 1) + (MTH_M_bLessZero(stDeltaMax.xZ) ? -1 : 1);
+				}
+				else
+				{
+					lMaxInOut = 0;
+				}
+
+				if ( lMinInOut != lMaxInOut )
+				{
+					if (lCullingResult == GEO_C_lCullingOut)
+						lCullingResult = GEO_lCullingBox(_p_stVpt, p_stBorderMinPoint, p_stBorderMaxPoint, GEO_C_lCullingOut);
+				}
+				else if ( lMinInOut > 0 )
+				{
+					lCullingResult = GEO_lCullingBox(_p_stVpt, p_stBorderMinPoint, p_stBorderMaxPoint, GEO_C_lCullingOut);
+				}
+			}
+			if ( (lCullingResult != GEO_C_lCullingOut) || (unsigned char)((_hSprObjSector->ulFlags & HIE_C_Flag_ulCheckVisibleChildren) >> 10) )
+			{
+
+				HIE_fn_vSendStaticWorldToViewport(_p_stVpt, _hSprObjSector, _lDrawMask, lCullingResult);
+			}
+
+		}
+		else
+		{
+
+			lCullingResult = GEO_lCullingBox(_p_stVpt, p_stBorderMinPoint, p_stBorderMaxPoint, GEO_C_lCullingOut);
+		}
+	}
+	return lCullingResult;
+}
+
+void SCT_fn_vSendSectorWhereIAmToViewport(
+MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
+struct GLD_tdstViewportAttributes_ *_p_stVpt,
+HIE_tdstSuperObject *   _hSprObjSector ,
+long _lDrawMask
+)
+{
+    ACP_tdxIndex									xI;
+    SECT_tdxHandleOfSectorObject					hSectorObject;
+    SECT_tdxHandleOfElementLstGraphicInteraction	hGraphicInteractionChild;
+    long											*a_lCullingResultArray;
+
+    hSectorObject = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+
+    GLI_vSetModifierIntensity(hSectorObject->lModifierMulIntensity, hSectorObject->lModifierAddIntensity);
+    a_lCullingResultArray = alloca(sizeof(long) * (LST2_M_StaticGetNumberOfElements(&(hSectorObject->stListOfSectorsInGraphicInteraction)) +1 ));
+
+    SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(_p_stVpt, _hSprObjSector);
+    HIE_fn_bInitCameraMatrixStack(_p_stVpt);
+
+    if (!g_bInGameMenu)
+    {
+
+        a_lCullingResultArray[0] = SCT_fn_lSendSectorToViewportStatic(_p_stAbsolutePositionOfCamera,_p_stVpt,_hSprObjSector,_lDrawMask);
+
+    }
+
+    if (!g_bInGameMenu)
+    {
+
+        LST2_M_StaticForEachElementOf(&(hSectorObject->stListOfSectorsInGraphicInteraction),hGraphicInteractionChild,xI)
+        {
+
+            if ( !( (g_stEngineStructure.cCameraMode != C_CamModeLook) && (hGraphicInteractionChild->cDisplayMode == C_SECT_ModeLookOnly) ) )
+            {
+
+                a_lCullingResultArray[xI+1] = SCT_fn_lSendSectorToViewportStatic(_p_stAbsolutePositionOfCamera,_p_stVpt,hGraphicInteractionChild->hPointerOfSectorSO,_lDrawMask);
+            }
+        }
+    }
+
+    SCT_fn_vSendSectorToViewportDynamic(_p_stAbsolutePositionOfCamera,_p_stVpt,_hSprObjSector,_lDrawMask,a_lCullingResultArray[0]);
+
+    LST2_M_StaticForEachElementOf(&(hSectorObject->stListOfSectorsInGraphicInteraction),hGraphicInteractionChild,xI)
+    {
+
+        if ((g_bInGameMenu) || ( !( (g_stEngineStructure.cCameraMode != C_CamModeLook) && (hGraphicInteractionChild->cDisplayMode == C_SECT_ModeLookOnly) ) ))
+        {
+            SCT_fn_vSendSectorToViewportDynamic(_p_stAbsolutePositionOfCamera,
+            _p_stVpt,
+            hGraphicInteractionChild->hPointerOfSectorSO,
+            _lDrawMask,
+            a_lCullingResultArray[xI+1]);
+        }
+    }
+
+    GLI_vClearListOfLightInViewport (_p_stVpt);
 }

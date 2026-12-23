@@ -158,7 +158,7 @@ extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 void FUN_00414520(void);
 void FUN_00414440(GLI_tdstDrawMatrix *p_stMatrix);
 void FUN_00418720(void);
-extern float FUN_00528040(MAT_tdstTransformation *_hTransform);
+extern float MAT_fn_xGetXScale(MAT_tdstTransformation *_hTransform);
 extern struct GLI_tdstMultiMaterial_ *GLI_g_p_stCurrentMultiMaterial;
 extern struct GLI_tdstMaterial_ *GLI_g_hDefaultMaterial;
 extern void GEO_vGetGameMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, struct GMT_tdstGameMaterial_ **p_hMaterial);
@@ -250,7 +250,6 @@ extern void FUN_00418C90(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSi
 extern void FUN_00419210(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor, MTH3D_tdstVector *p_stAxisX, MTH3D_tdstVector *p_stAxisZ);
 extern void FUN_00419670(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, MTH3D_tdstVector *p_stC, MTH3D_tdstVector *p_stD, unsigned long ulColor);
 extern unsigned char FUN_0040E6D0(void);
-extern void FUN_0040E8E0(HRESULT hResult);
 extern IDirect3DIndexBuffer8 *FUN_00427450(long lNbQuads);
 extern long GLI_g_lNbVertexBuffersCreated;
 extern unsigned char GLI_g_bUnknown5C02DC;
@@ -450,7 +449,7 @@ void GLI_xSendObjectToViewportWithLights(struct GLD_tdstViewportAttributes_ *p_s
 
 void FUN_004141A0(void);
 
-void FUN_00413740(void)
+void GLI_xSendListToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     GLI_tdstInternalGlobalValuesFor3dEngine *p_stGlobals = GLI_BIG_GLOBALS;
     GLI_tdstDrawList *p_stList = (GLI_tdstDrawList *)p_stGlobals->pvUnknown_5A664;
@@ -547,7 +546,7 @@ void FUN_00413910(GLI_tdstDrawSpriteList *p_stList)
                 p_stCamMatrix = &(*(struct GLI_tdstCamera_ **)p_stGlobals->p_stVpt->p_vSpecificToXD)->stMatrix;
                 if (GLI_fn_bIsScaledMatrix(g_p_stCurrentMatrix))
                 {
-                    xScale = FUN_00528040(g_p_stCurrentMatrix);
+                    xScale = MAT_fn_xGetXScale(g_p_stCurrentMatrix);
                     stMatrix.a4_a4_f[0][0] = xScale * p_stCamMatrix->stTransformMatrix.stCol_0.xX;
                     stMatrix.a4_a4_f[0][1] = xScale * p_stCamMatrix->stTransformMatrix.stCol_1.xX;
                     stMatrix.a4_a4_f[0][2] = xScale * p_stCamMatrix->stTransformMatrix.stCol_2.xX;
@@ -923,20 +922,9 @@ void FUN_004169B0(void)
     }
 }
 
-extern void FUN_0041D400(void);
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char gs_a300_bLightIsUsed[300];
 extern float GLI_g_xAmbientAdd;
-extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *_p_stDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stSource);
-extern float MAT_fn_xGetMaxScale(MAT_tdstTransformation *_hTransform);
-extern void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstColor *p_stColor);
-extern void FUN_00418820(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor);
-extern void FUN_00418C90(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor);
-extern void FUN_00419210(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor, MTH3D_tdstVector *p_stAxisX, MTH3D_tdstVector *p_stAxisZ);
-extern void FUN_00419670(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, MTH3D_tdstVector *p_stC, MTH3D_tdstVector *p_stD, unsigned long ulColor);
-extern unsigned char FUN_0040E6D0(void);
-extern void FUN_0040E8E0(HRESULT hResult);
-extern IDirect3DIndexBuffer8 *FUN_00427450(long lNbQuads);
 extern long GLI_g_lNbVertexBuffersCreated;
 extern unsigned char GLI_g_bUnknown5C02DC;
 extern unsigned char GLI_g_bUnknown5C02DD;
@@ -960,20 +948,9 @@ long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight)
     return 0;
 }
 
-extern void FUN_0041D400(void);
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char gs_a300_bLightIsUsed[300];
 extern float GLI_g_xAmbientAdd;
-extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *_p_stDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stSource);
-extern float MAT_fn_xGetMaxScale(MAT_tdstTransformation *_hTransform);
-extern void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstColor *p_stColor);
-extern void FUN_00418820(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor);
-extern void FUN_00418C90(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor);
-extern void FUN_00419210(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor, MTH3D_tdstVector *p_stAxisX, MTH3D_tdstVector *p_stAxisZ);
-extern void FUN_00419670(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, MTH3D_tdstVector *p_stC, MTH3D_tdstVector *p_stD, unsigned long ulColor);
-extern unsigned char FUN_0040E6D0(void);
-extern void FUN_0040E8E0(HRESULT hResult);
-extern IDirect3DIndexBuffer8 *FUN_00427450(long lNbQuads);
 extern long GLI_g_lNbVertexBuffersCreated;
 extern unsigned char GLI_g_bUnknown5C02DC;
 extern unsigned char GLI_g_bUnknown5C02DD;
@@ -1041,13 +1018,13 @@ void FUN_004170A0(struct GLI_tdstLight_ **d_p_stLight, ACP_tdxHandleOfObject hOb
         FUN_00414660(GLI_M_ulColorOfBytes(0xFF, (p_stColor->xR < 1.0f ? p_stColor->xR : 1.0f) * 255.0f, (p_stColor->xG < 1.0f ? p_stColor->xG : 1.0f) * 255.0f, (p_stColor->xB < 1.0f ? p_stColor->xB : 1.0f) * 255.0f));
 }
 
-void FUN_00417420(long lParam1, long lParam2)
+void GLI_vSetModifierIntensity(long lParam1, long lParam2)
 {
-    if (GLI_BIG_GLOBALS->lUnknown_5A6C8 != lParam1 || GLI_BIG_GLOBALS->lUnknown_5A6CC != lParam2)
+    if (GLI_BIG_GLOBALS->lModifierMulIntensity != lParam1 || GLI_BIG_GLOBALS->lModifierAddIntensity != lParam2)
     {
-        GLI_BIG_GLOBALS->lUnknown_5A6C8 = lParam1;
+        GLI_BIG_GLOBALS->lModifierMulIntensity = lParam1;
         GLI_g_lUnknown5AE7FC = lParam1;
-        GLI_BIG_GLOBALS->lUnknown_5A6CC = lParam2;
+        GLI_BIG_GLOBALS->lModifierAddIntensity = lParam2;
     }
 }
 
@@ -1283,20 +1260,9 @@ void FUN_00417650(void)
     GLI_g_hShadowMaterial->a_stMultiMaterial[0].c_Operator = 3;
 }
 
-extern void FUN_0041D400(void);
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char gs_a300_bLightIsUsed[300];
 extern float GLI_g_xAmbientAdd;
-extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *_p_stDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stSource);
-extern float MAT_fn_xGetMaxScale(MAT_tdstTransformation *_hTransform);
-extern void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstColor *p_stColor);
-extern void FUN_00418820(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor);
-extern void FUN_00418C90(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor);
-extern void FUN_00419210(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSizeY, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulColor, MTH3D_tdstVector *p_stAxisX, MTH3D_tdstVector *p_stAxisZ);
-extern void FUN_00419670(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, MTH3D_tdstVector *p_stC, MTH3D_tdstVector *p_stD, unsigned long ulColor);
-extern unsigned char FUN_0040E6D0(void);
-extern void FUN_0040E8E0(HRESULT hResult);
-extern IDirect3DIndexBuffer8 *FUN_00427450(long lNbQuads);
 extern long GLI_g_lNbVertexBuffersCreated;
 extern unsigned char GLI_g_bUnknown5C02DC;
 extern unsigned char GLI_g_bUnknown5C02DD;

@@ -75,8 +75,8 @@ typedef struct GLI_tdstInternalGlobalValuesFor3dEngine_
     long lDisplayMenuIsDetected;
 
     float xGlobalAlpha;
-    long lUnknown_5A6C8;
-    long lUnknown_5A6CC;
+    long lModifierMulIntensity;
+    long lModifierAddIntensity;
     short wUnknown_5A6D0;
 }
 GLI_tdstInternalGlobalValuesFor3dEngine;

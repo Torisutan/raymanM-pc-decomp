@@ -88,6 +88,20 @@ extern unsigned char CINE_fn_bIsCinePlaying(CINE_tdstCine* hCine);
 
 #include "MEC/dnmcame.h"
 
+extern unsigned char IPT_fn_bIsValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
+extern unsigned char IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
+extern unsigned char IPT_fn_bIsInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
+extern unsigned char IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
+extern int INO_fn_wIsJoyConnected(int JoyNb);
+unsigned char IPT_fn_bIsValidJoystick(long lJoystick);
+
+#if !defined(_AI_EXCLUDE_NEVER_USED_)
+#endif
+
+#include "AI/ActParam.h"
+#include "AI/CAM_Tool.h"
+#include "MEC/DNMMth.h"
+
 /* 0x00502690 */
 ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat,
                                                GMT_tdxMask xTestMask)
@@ -671,65 +685,65 @@ tdstNodeInterpret *__cdecl fn_p_stTimeCondition(
 
 tdstNodeInterpret *__cdecl fn_p_stValidityCondition(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-	tdstGetSetParam stParam;
-	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
+    tdstGetSetParam stParam;
+    enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
 
-	M_EvalNextParameter(&stParam);
+    M_EvalNextParameter(&stParam);
 
-	switch(eCondId)
-	{
-	case eCond_IsValidWayPoint:
-		*p_lValue=(long) ((M_GetSetParam_WayPointValue(&stParam))!=NULL);
-		return(p_stTree);
-		break;
+    switch(eCondId)
+    {
+    case eCond_IsValidWayPoint:
+        *p_lValue=(long) ((M_GetSetParam_WayPointValue(&stParam))!=NULL);
+        return(p_stTree);
+        break;
 
-	case eCond_IsValidVMT:
-		*p_lValue=(long) ((stParam.uParam.hVisualMaterial)!=NULL);
-		return(p_stTree);
-		break;
+    case eCond_IsValidVMT:
+        *p_lValue=(long) ((stParam.uParam.hVisualMaterial)!=NULL);
+        return(p_stTree);
+        break;
 
-	case eCond_IsValidSuperObject:
-		*p_lValue=(long) ((M_GetSetParam_SuperObjectValue(&stParam))!=NULL);
-		return(p_stTree);
-		break;
+    case eCond_IsValidSuperObject:
+        *p_lValue=(long) ((M_GetSetParam_SuperObjectValue(&stParam))!=NULL);
+        return(p_stTree);
+        break;
 
-	case eCond_IsGraphValid:
-		*p_lValue=(long) (stParam.uParam.hGraph!=NULL);
-		return(p_stTree);
-		break;
+    case eCond_IsGraphValid:
+        *p_lValue=(long) (stParam.uParam.hGraph!=NULL);
+        return(p_stTree);
+        break;
 
-	case eCond_IsValidGMT:
-		*p_lValue=(long) ((M_GetSetParam_hGameMaterial(&stParam))!=NULL);
-		return(p_stTree);
-		break;
+    case eCond_IsValidGMT:
+        *p_lValue=(long) ((M_GetSetParam_hGameMaterial(&stParam))!=NULL);
+        return(p_stTree);
+        break;
 
-	case eCond_IsValidAction:
-		*p_lValue=(long) ((M_GetSetParam_ActionValue(&stParam))!=NULL);
-		return(p_stTree);
-		break;
+    case eCond_IsValidAction:
+        *p_lValue=(long) ((M_GetSetParam_ActionValue(&stParam))!=NULL);
+        return(p_stTree);
+        break;
 
-	case eCond_IsValidText:
-		*p_lValue = (long) ( M_GetSetParam_hText(&stParam) != -1 );
-		return(p_stTree);
-		break;
+    case eCond_IsValidText:
+        *p_lValue = (long) ( M_GetSetParam_hText(&stParam) != -1 );
+        return(p_stTree);
+        break;
 
-	case eCond_IsValidObject:
-		{
-			MS_tdxHandleToStandardGame hStdGame;
-			struct tdstEngineObject_ *hObject = M_GetSetParam_p_stEngineObjValue(&stParam);
-			*p_lValue = (long) (	( hObject != NULL )
-								&& ( (hStdGame = hObject->h_StandardGame) != NULL )
-								&& !fn_bf1StandardGameGetIsDesactivateAtAll(hStdGame)
-							 );
-		}
-		return(p_stTree);
-		break;
+    case eCond_IsValidObject:
+        {
+            MS_tdxHandleToStandardGame hStdGame;
+            struct tdstEngineObject_ *hObject = M_GetSetParam_p_stEngineObjValue(&stParam);
+            *p_lValue = (long) (	( hObject != NULL )
+            && ( (hStdGame = hObject->h_StandardGame) != NULL )
+            && !fn_bf1StandardGameGetIsDesactivateAtAll(hStdGame)
+            );
+        }
+        return(p_stTree);
+        break;
 
-	default:
-		break;
-	}
-	*p_lValue=(long) FALSE;
-	return(p_stTree);
+    default:
+        break;
+    }
+    *p_lValue=(long) FALSE;
+    return(p_stTree);
 }
 
 /* 0x00503990 */
@@ -878,13 +892,13 @@ tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
 
 tdstNodeInterpret *fn_p_stLipsSynchroCondition(HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-	enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
+    enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
 
     HIE_tdxHandleToSuperObject hNewSuperObjPerso;
-	fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId),p_SuperObjPerso,&hNewSuperObjPerso);
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId),p_SuperObjPerso,&hNewSuperObjPerso);
 
-	*p_lValue = (long)fn_bIsDiscussionOver(hNewSuperObjPerso);
-	return p_stTree;
+    *p_lValue = (long)fn_bIsDiscussionOver(hNewSuperObjPerso);
+    return p_stTree;
 }
 
 /* 0x00503C40 */
@@ -1134,13 +1148,6 @@ tdstNodeInterpret* fn_p_stAlwaysActiveCond(HIE_tdstSuperObject* p_SuperObjPerso,
     return p_stTree;
 }
 
-extern unsigned char IPT_fn_bIsValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
-extern unsigned char IPT_fn_bIsJustValidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
-extern unsigned char IPT_fn_bIsInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
-extern unsigned char IPT_fn_bIsJustInvalidatedPadButton(unsigned char ucPadNumber, unsigned char ucButtonNumber);
-extern int INO_fn_wIsJoyConnected(int JoyNb);
-unsigned char IPT_fn_bIsValidJoystick(long lJoystick);
-
 tdstNodeInterpret* fn_p_stInputCondition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {
     tdeCondId eCondId;
@@ -1215,6 +1222,100 @@ tdstNodeInterpret* fn_p_stCineIsPlaying(HIE_tdstSuperObject* p_SuperObjPerso, td
         *p_lValue = 0;
         return p_stTree;
     }
+}
+
+tdstNodeInterpret *__cdecl fn_p_stZDMCollideWithObstacle(
+HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+    tdstGetSetParam stParam;
+    HIE_tdstSuperObject *hNewSuperObjPerso;
+    GMT_tdxMask xTestMask;
+    unsigned long ulSurfState;
+    DNM_tdstReport *p_stDynamReport;
+
+    enum tdeCondId_ eCondId=M_eCondIdInterpret(p_stTree-1);
+
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId), p_SuperObjPerso, &hNewSuperObjPerso);
+    if ((p_stDynamReport=fn_pstGetDNMReport(hNewSuperObjPerso))==NULL)
+    {
+        *p_lValue = (long)FALSE;
+        return p_stTree;
+    }
+
+    M_EvalNextParameter(&stParam);
+    ulSurfState = DNM_M_ulReportGetSurfaceState(p_stDynamReport);
+
+    xTestMask = (GMT_tdxMask) M_GetSetParam_xMaskValue(&stParam);
+    *p_lValue = FALSE;
+
+    switch (eCondId)
+    {
+    case eCond_IsZDMCollideWithObstacle :
+        if (ulSurfState!=C_WOT_ulNoObstacle)
+            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetObstacle(p_stDynamReport)), xTestMask);
+        break;
+
+    case eCond_IsZDMCollideWithWall :
+        if (ulSurfState & C_WOT_ulWall)
+            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetWall(p_stDynamReport)), xTestMask);
+        break;
+
+    case eCond_IsZDMCollideWithGround :
+        if (ulSurfState & (C_WOT_ulGround ))
+            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetGround(p_stDynamReport)), xTestMask);
+        break;
+
+    case eCond_IsZDMCollideWithCeiling :
+        if (ulSurfState & ( C_WOT_ulCeiling))
+            *p_lValue = (long)fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetCeil(p_stDynamReport)), xTestMask);
+        break;
+    default:
+        break;
+    }
+    return(p_stTree);
+}
+
+tdstNodeInterpret *__cdecl fn_p_stCustomBitsCond(
+HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+    tdstGetSetParam stParam;
+    HIE_tdstSuperObject *hNewSuperObjPerso;
+    enum tdeCondId_ eCondId = M_eCondIdInterpret(p_stTree-1);
+
+    fn_vGetUltraOperatorPerso(fn_ucGetConditionUltraOperator(eCondId),p_SuperObjPerso,&hNewSuperObjPerso);
+
+    M_EvalNextParameter(&stParam);
+
+    switch ( eCondId )
+    {
+    case eCond_IsCustomBitSet:
+        {
+            short wBit = (short)(M_GetSetParam_lValue(&stParam) - 1);
+            if (wBit < 32)
+                *p_lValue = (M_GetMSHandle(hNewSuperObjPerso,StandardGame)->ulCustomBits & (1 << wBit)) ? TRUE : FALSE;
+            else
+                *p_lValue = (M_GetMSHandle(hNewSuperObjPerso,StandardGame)->ulAICustomBits & (1 << (wBit - 32))) ? TRUE : FALSE;
+        }
+        break;
+
+    case eCond_IsCurrentStateCustomBitSet:
+        {
+            unsigned long		ulMask;
+            tdxHandleToState	h_State;
+
+            ulMask  = (unsigned long)M_GetSetParam_CapsValue(&stParam);
+
+            h_State = fn_h3dDataGetCurrentState(M_GetMSHandle(hNewSuperObjPerso,3dData));
+            *p_lValue = ( (h_State && (fn_ucGetStateCustomBits(h_State) & ulMask)) ? TRUE : FALSE);
+        }
+        break;
+
+    default:
+        *p_lValue = FALSE;
+        break;
+    }
+
+    return p_stTree;
 }
 
 /* 0x005044A0 */
@@ -1610,16 +1711,9 @@ tdstNodeInterpret *__cdecl fn_p_stIsOf(
 	return(p_stTree);
 }
 
-#if !defined(_AI_EXCLUDE_NEVER_USED_)
-#endif
-
-#include "AI/ActParam.h"
-#include "AI/CAM_Tool.h"
-#include "MEC/DNMMth.h"
-
 tdstNodeInterpret *__cdecl fn_p_stIsIsShapnessMax(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
-	*p_lValue = 1;
-	return(p_stTree);
+    *p_lValue = 1;
+    return(p_stTree);
 }

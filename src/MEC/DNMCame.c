@@ -37,6 +37,16 @@
 
 #define CAM_C_MaxDNMNormals 5
 
+extern void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation *_hMatrix, MTH3D_tdstVector *_p_stVector);
+
+DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraParsing ( DNM_tdstDynamics *_p_stDynamics, HIE_tdxHandleToSuperObject _h_SupObj, DNM_tdstParsingDatas *_p_stExternData, DNM_tdxHandleToMecIdentityCard _h_MecIdCard, MTH_tdxReal _xDT);
+
+DNM_tdstMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle ( DNM_tdstMecObstacle *_p_stObstacle, DNM_tdstDynamics *_p_stDynamics, DNM_tdstParsingDatas *_p_stExternData, HIE_tdstSuperObject *_hSupObj, MTH3D_tdstVector *_p_stWantedPosition, MTH3D_tdstVector *_p_stNewPosition, MTH_tdxReal _xDT);
+
+DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraUpdate ( DNM_tdstDynamics *_p_stDynamics, DNM_tdstParsingDatas *_p_stExternData, HIE_tdstSuperObject *_h_SupObj, DNM_tdstMecObstacle *_p_stObstacle, MTH3D_tdstVector *_p_stNewPosition, MTH3D_tdstVector *_p_stNewTarget);
+
+extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation *_hMatrix, MTH3D_tdstVector *_p_stVector);
+
 /* 0x0052A1A0 */
 MTH_tdxReal CAM_fn_xComputeHorizontalAngle(
 	MTH3D_tdstVector	*_p_stOrgVector,
@@ -299,6 +309,231 @@ MTH_tdxReal __cdecl DNM_fn_xDynamicsCameraAngleParsing (
 	return xRetAngle;
 }
 
+DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraParsing (
+	DNM_tdstDynamics *_p_stDynamics,
+	HIE_tdxHandleToSuperObject _h_SupObj,
+	DNM_tdstParsingDatas *_p_stExternData,
+	DNM_tdxHandleToMecIdentityCard _h_MecIdCard,
+	MTH_tdxReal _xDT)
+{
+	DNM_tdstReport *p_stReport;
+	tdstMACDPID *p_stDNMMACDPID;
+	MTH3D_tdstVector stPreviousPos;
+	MTH3D_tdstVector stShiftingSrc, stShiftingResult;
+	MTH3D_tdstVector stTempVector, stYVector;
+	POS_tdstCompletePosition *p_stGlobalMatrix;
+	MTH_tdxReal xSpeed, xAngle, xNorm;
+	MTH3D_tdstVector stTempVector1, stTempVector2;
+	MTH_tdstRotation stRotation;
+	MTH3D_tdstVector stDNMTempVector;
+
+	p_stReport = DNM_M_p_stDynamicsGetReport(_p_stDynamics);
+	p_stDNMMACDPID = DNM_M_p_stDynamicsGetExternalDatas(_p_stDynamics);
+
+	p_stGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(_h_SupObj);
+	MTH3D_M_vCopyVector(&stPreviousPos, (MTH3D_tdstVector *)&p_stGlobalMatrix->stTransformMatrix.stCol_3);
+
+	MTH3D_M_vCopyVector(&stShiftingSrc, M_p_stMACDPIDGetMovePos(p_stDNMMACDPID));
+
+	xSpeed = M_xMACDPIDGetLinearSpeed(p_stDNMMACDPID);
+	xSpeed = MTH_M_xMul(xSpeed, _xDT);
+
+	MTH3D_M_vCopyVector(&stTempVector, DNM_M_p_stReportGetLastMove(p_stReport));
+	MTH3D_M_vCopyVector(&stTempVector1, DNM_M_p_stCPDGetPosition(_p_stExternData));
+
+	DNM_fn_vDynamicsCameraPositionParsing
+	(
+		xSpeed,
+		M_xMACDPIDGetLinearIncreaseSpeed(p_stDNMMACDPID),
+		M_xMACDPIDGetLinearDecreaseSpeed(p_stDNMMACDPID),
+
+		MTH3D_M_xNormVector(&stTempVector),
+		(char) (M_uwMACDPIDGetFlags(p_stDNMMACDPID) & DNM_CAM_C_NoLinearParsing),
+		(char) (M_uwMACDPIDGetFlags(p_stDNMMACDPID) & DNM_CAM_C_NoLinearInertia),
+		&stPreviousPos,
+		&stShiftingSrc,
+		&stTempVector1,
+		&stShiftingResult
+	);
+	MTH3D_M_vCopyVector(DNM_M_p_stCPDGetPosition(_p_stExternData), &stTempVector1);
+
+	if(!(M_uwMACDPIDGetFlags(p_stDNMMACDPID) & DNM_CAM_C_NoAngularParsing))
+	{
+		xSpeed = M_xMACDPIDGetAngularSpeed(p_stDNMMACDPID);
+		xSpeed = MTH_M_xMul(xSpeed, _xDT);
+
+		MTH3D_M_vSubVector(&stTempVector, M_p_stMACDPIDGetPosReferencePoint(p_stDNMMACDPID), &stPreviousPos);
+		if (!MEC_fn_bIsNullVector(&stTempVector))
+			MTH3D_M_vNormalizeVector(&stTempVector, &stTempVector);
+
+		MTH3D_M_vCopyVector(&stTempVector1, M_p_stMACDPIDGetPosReferencePoint(p_stDNMMACDPID));
+		MTH3D_M_vCopyVector(&stTempVector2, DNM_M_p_stCPDGetPosition(_p_stExternData));
+
+		MTH3D_M_vSubVector(&stTempVector1, &stTempVector1, &stTempVector2);
+		xNorm = MTH3D_M_xNormVector(&stTempVector1);
+
+		if (!MTH_M_bEqualZero(xNorm))
+			MTH3D_M_vDivScalarVector(&stTempVector1, &stTempVector1, xNorm);
+
+		MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, &stTempVector, &stTempVector1);
+		xAngle = MTH_M_xRotationGetAngle(&stRotation);
+
+		DNM_M_xCPDGetLastAngleMoveCam(_p_stExternData) =
+			DNM_fn_xDynamicsCameraAngleParsing
+			(
+				xSpeed,
+				M_xMACDPIDGetAngularIncreaseSpeed(p_stDNMMACDPID),
+				M_xMACDPIDGetAngularDecreaseSpeed(p_stDNMMACDPID),
+				xAngle,
+				DNM_M_xCPDGetLastAngleMoveCam(_p_stExternData),
+				(char) (M_uwMACDPIDGetFlags(p_stDNMMACDPID) & DNM_CAM_C_NoAngularParsing),
+				(char) (M_uwMACDPIDGetFlags(p_stDNMMACDPID) & DNM_CAM_C_NoAngularInertia)
+			);
+
+		if(DNM_M_xCPDGetLastAngleMoveCam(_p_stExternData))
+		{
+			stRotation.m_xAngle = DNM_M_xCPDGetLastAngleMoveCam(_p_stExternData);
+			MTH_p_stRotationMulVector(&stRotation, &stTempVector, &stTempVector);
+		}
+
+		MTH3D_M_vMulScalarVector(&stTempVector, xNorm, &stTempVector);
+		MTH3D_M_vNegVector(&stTempVector, &stTempVector);
+
+		MTH3D_M_vAddVector(DNM_M_p_stCPDGetPosition(_p_stExternData), &stTempVector, M_p_stMACDPIDGetPosReferencePoint(p_stDNMMACDPID));
+	}
+
+	if
+	(
+		(!(M_uwMACDPIDGetFlags(p_stDNMMACDPID) & DNM_CAM_C_NoLinearParsing))
+	||	(!(M_uwMACDPIDGetFlags(p_stDNMMACDPID) & DNM_CAM_C_NoAngularParsing))
+	)
+	{
+		MTH3D_M_vSubVector(&stTempVector, DNM_M_p_stCPDGetPosition(_p_stExternData), &stPreviousPos);
+		DNM_fn_vDynamicsTakeCareOfLastMove(&stTempVector, DNM_M_p_stReportGetLastMove(p_stReport), M_xMACDPIDGetCutAngleFactorPos(p_stDNMMACDPID));
+		MTH3D_M_vAddVector(DNM_M_p_stCPDGetPosition(_p_stExternData), &stTempVector, &stPreviousPos);
+	}
+
+	if(M_uwMACDPIDGetFlags(p_stDNMMACDPID) & DNM_CAM_C_FixedOrientation)
+	{
+
+		MAT_fn_vGetRotationVectorBaseJ(p_stGlobalMatrix, &stYVector);
+		MTH3D_M_vNegVector(&stYVector, &stYVector);
+		MTH3D_M_vCopyVector(&stTempVector, (MTH3D_tdstVector *)&p_stGlobalMatrix->stTransformMatrix.stCol_3);
+
+		MTH3D_M_vAddVector(DNM_M_p_stCPDGetTarget(_p_stExternData), &stYVector, &stTempVector);
+
+		MTH3D_M_vNullVector(&stShiftingResult);
+		MTH3D_M_vCopyVector(&stDNMTempVector, &stShiftingResult);
+		DNM_M_vReportSetLastTgtMove(p_stReport, &stDNMTempVector);
+	}
+
+	else
+	{
+
+		MTH3D_M_vCopyVector(&stPreviousPos, DNM_M_p_stCPDGetTarget(_p_stExternData));
+
+		MTH3D_M_vSubVector(&stShiftingSrc, M_p_stMACDPIDGetTarget(p_stDNMMACDPID), &stPreviousPos);
+
+		xSpeed = M_xMACDPIDGetTargetSpeed(p_stDNMMACDPID);
+		xSpeed = MTH_M_xMul(xSpeed, _xDT);
+
+		MTH3D_M_vCopyVector(&stTempVector, DNM_M_p_stReportGetLastTgtMove(p_stReport));
+		MTH3D_M_vCopyVector(&stTempVector1, DNM_M_p_stCPDGetTarget(_p_stExternData));
+		DNM_fn_vDynamicsCameraPositionParsing
+		(
+			xSpeed,
+			M_xMACDPIDGetTargetIncreaseSpeed(p_stDNMMACDPID),
+			M_xMACDPIDGetTargetDecreaseSpeed(p_stDNMMACDPID),
+			MTH3D_M_xNormVector(&stTempVector),
+			(char) (M_uwMACDPIDGetFlags(p_stDNMMACDPID) & DNM_CAM_C_NoTargetParsing),
+			(char) (M_uwMACDPIDGetFlags(p_stDNMMACDPID) & DNM_CAM_C_NoTargetInertia),
+			&stPreviousPos,
+			&stShiftingSrc,
+			&stTempVector1,
+			&stShiftingResult
+		);
+
+		DNM_fn_vDynamicsTakeCareOfLastMove(&stShiftingResult, DNM_M_p_stReportGetLastTgtMove(p_stReport), M_xMACDPIDGetCutAngleFactorTgt(p_stDNMMACDPID));
+		MTH3D_M_vAddVector(DNM_M_p_stCPDGetTarget(_p_stExternData), &stShiftingResult, &stPreviousPos);
+		DNM_M_vReportSetLastTgtMove(p_stReport, &stShiftingResult);
+	}
+
+	return _p_stDynamics;
+}
+
+long CAM_lHaveITakeSThgIntoTheMug(
+	DNM_tdstMecObstacle			*_p_stResultObstacle,
+	HIE_tdstSuperObject *_p_stSupObj,
+	POS_tdstCompletePosition	*_p_stStartPosition,
+	POS_tdstCompletePosition	*_p_stEndPosition)
+{
+	long lCounter;
+	long lCollision;
+	DNM_tdstMecObstacle *p_stObstacle;
+	DNM_tdstMecObstacle *p_stReturnObstacle = NULL;
+	GMT_tdxHandleToGameMaterial hGameMat;
+	GMT_tdxHandleToCollideMaterial hCollMat;
+	GMT_tdxMask xCollMask;
+	ACP_tdxBool bWater;
+	char bLessDetected = 0;
+	MTH3D_tdstVector stStartVec, stTempVec;
+
+	POS_fn_vGetTranslationVector(_p_stStartPosition, &stStartVec);
+	POS_fn_vGetTranslationVector(_p_stEndPosition, &stTempVec);
+
+	lCollision = COL_lHaveITakeSThgIntoTheMug ( g_a_stObstacle, _p_stSupObj, _p_stStartPosition, _p_stEndPosition );
+
+	for (lCounter=0; lCounter<lCollision; lCounter++)
+	{
+		bWater = FALSE;
+
+		p_stObstacle = g_a_stObstacle+lCounter;
+
+		hGameMat = DNM_M_hObstacleGetCollidedMaterial(p_stObstacle);
+		if (GMT_fn_b_ulIsValid(hGameMat))
+		{
+			hCollMat = GMT_fn_hGetCollideMaterial(hGameMat);
+			if (hCollMat != (GMT_tdxHandleToCollideMaterial)GMT_C_InvalidCollideMaterial)
+			{
+				xCollMask = GMT_fn_hGetCollideMaterialIdentifier(hCollMat);
+				bWater = ((xCollMask & 0xC000) != 0);
+			}
+		}
+
+		if (!bWater)
+		{
+			MTH3D_M_vSubVector(&stTempVec, DNM_M_p_stObstacleGetContact(p_stObstacle), &stStartVec);
+			if(MTH_M_bLessEqual(MTH3D_M_xDotProductVector(&stTempVec, DNM_M_p_stObstacleGetNorm(p_stObstacle)), MTH_C_ZERO))
+			{
+				if(MTH_M_bGreaterEqual(DNM_M_xObstacleGetRate(p_stObstacle),MTH_C_ZERO))
+				{
+					if
+					(
+
+						MTH_M_bLessEqual(MTH3D_M_xDotProductVector(DNM_M_pObstacleGetZoneMove(p_stObstacle), DNM_M_p_stObstacleGetNorm(p_stObstacle)), MTH_M_xConstFloatToReal(-0.005f)
+					))
+					{
+						*_p_stResultObstacle = *p_stObstacle;
+						return 1;
+					}
+				}
+				else
+				{
+					bLessDetected = 1;
+					p_stReturnObstacle = p_stObstacle;
+				}
+			}
+		}
+	}
+
+	if(bLessDetected)
+	{
+		*_p_stResultObstacle = *p_stReturnObstacle;
+		return 1;
+	}
+	return 0;
+}
+
 /* 0x0052B4D0 */
 ACP_tdxBool __cdecl CAM_fn_bVectorIsNull (MTH3D_tdstVector *_p_stVector, MTH_tdxReal _xEpsilon)
 {
@@ -336,11 +571,301 @@ char __cdecl CAM_fn_cNormalHere (MTH3D_tdstVector *_p_stArray, MTH3D_tdstVector 
 	return 0;
 }
 
-DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraParsing ( DNM_tdstDynamics *_p_stDynamics, HIE_tdxHandleToSuperObject _h_SupObj, DNM_tdstParsingDatas *_p_stExternData, DNM_tdxHandleToMecIdentityCard _h_MecIdCard, MTH_tdxReal _xDT);
+DNM_tdstMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle (
+	DNM_tdstMecObstacle *_p_stObstacle,
+	DNM_tdstDynamics *_p_stDynamics,
+	DNM_tdstParsingDatas *_p_stExternData,
+	HIE_tdstSuperObject *_hSupObj,
+	MTH3D_tdstVector *_p_stWantedPosition,
+	MTH3D_tdstVector *_p_stNewPosition,
+	MTH_tdxReal _xDT)
+{
+	DNM_tdstReport *p_stReport;
+	tdstMACDPID *p_stMACDPID;
+	MTH_tdstRotation stRotation;
+	long lNbCollisions;
+	MTH_tdxReal xAngle, xNorm, xNormTempVector;
+	MTH3D_tdstVector a_stNormals[CAM_C_MaxDNMNormals];
+	MTH3D_tdstVector a_stCross[CAM_C_MaxDNMNormals];
+	unsigned int uiNumNormals = 0, uiNumCross = 0;
+	char cWantSecond, cNormalHere;
 
-DNM_tdstMecObstacle * __cdecl DNM_p_stObstacleCameraObstacle ( DNM_tdstMecObstacle *_p_stObstacle, DNM_tdstDynamics *_p_stDynamics, DNM_tdstParsingDatas *_p_stExternData, HIE_tdstSuperObject *_hSupObj, MTH3D_tdstVector *_p_stWantedPosition, MTH3D_tdstVector *_p_stNewPosition, MTH_tdxReal _xDT);
+	MTH3D_tdstVector a_stVectors[11];
+	MTH3D_tdstVector *p_stObstacleNorm = a_stVectors;
+	MTH3D_tdstVector *p_stProjectionVector = a_stVectors + 1;
+	MTH3D_tdstVector *p_stTempVector = a_stVectors + 2;
+	MTH3D_tdstVector *p_stTempVector1 = a_stVectors + 3;
+	MTH3D_tdstVector *p_stComputedCurrentPosition = a_stVectors + 4;
+	MTH3D_tdstVector *p_stComputedWantedPosition = a_stVectors + 5;
+	MTH3D_tdstVector *p_stLastMoveVector = a_stVectors + 6;
+	MTH3D_tdstVector *p_stCurrentPosition = a_stVectors + 7;
+	MTH3D_tdstVector *p_stImpactVector = a_stVectors + 8;
+	MTH3D_tdstVector *p_stProjectedVector = a_stVectors + 9;
 
-DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraUpdate ( DNM_tdstDynamics *_p_stDynamics, DNM_tdstParsingDatas *_p_stExternData, HIE_tdstSuperObject *_h_SupObj, DNM_tdstMecObstacle *_p_stObstacle, MTH3D_tdstVector *_p_stNewPosition, MTH3D_tdstVector *_p_stNewTarget);
+	POS_tdstCompletePosition stBeginMatrix;
+	POS_tdstCompletePosition stEndMatrix;
+	MTH3D_tdstVector stDNMTempVector;
+
+	(void)_p_stExternData;
+
+	p_stReport = DNM_M_p_stDynamicsGetReport(_p_stDynamics);
+	p_stMACDPID = DNM_M_p_stDynamicsGetExternalDatas(_p_stDynamics);
+
+	{
+		MTH3D_tdstVector *p_stTranslation = POS_fn_p_stGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(_hSupObj));
+		MTH3D_M_vCopyVector(p_stCurrentPosition, p_stTranslation);
+	}
+
+	MTH3D_M_vCopyVector(p_stComputedCurrentPosition, p_stCurrentPosition);
+	MTH3D_M_vCopyVector(p_stComputedWantedPosition, _p_stWantedPosition);
+
+	MTH3D_M_vCopyVector(p_stLastMoveVector, DNM_M_p_stReportGetLastMove(p_stReport));
+	if (!MEC_fn_bIsNullVector(p_stLastMoveVector))
+		MTH3D_M_vNormalizeVector(p_stLastMoveVector, p_stLastMoveVector);
+
+	DNM_M_bReportSetCollisionFlagToFalse(p_stReport);
+	DNM_M_ulReportSetSurfaceState(p_stReport, 0);
+	cWantSecond = 0;
+
+	if (M_uwMACDPIDGetFlags(p_stMACDPID) & DNM_CAM_C_NoObstacle)
+	{
+		MTH3D_M_vCopyVector(p_stComputedCurrentPosition, _p_stWantedPosition);
+	}
+	else
+	{
+		MAT_fn_vSetIdentity(&stBeginMatrix);
+		MAT_fn_vSetIdentity(&stEndMatrix);
+
+		if ( ! MTH_bCompareVectors(p_stComputedCurrentPosition, p_stComputedWantedPosition, MTH_M_xConstFloatToReal(0.02f)) ||
+		     ! (M_uwMACDPIDGetFlags(p_stMACDPID) & DNM_CAM_C_NoCollisionWhenNotMoving) )
+		{
+			do
+			{
+				POS_fn_vSetTranslationVectorInlined(&stBeginMatrix, p_stComputedCurrentPosition);
+				POS_fn_vSetTranslationVectorInlined(&stEndMatrix, p_stComputedWantedPosition);
+
+				lNbCollisions = CAM_lHaveITakeSThgIntoTheMug(_p_stObstacle, _hSupObj, &stBeginMatrix, &stEndMatrix);
+
+				if(lNbCollisions <= 0)
+				{
+					MTH3D_M_vCopyVector(p_stComputedCurrentPosition, p_stComputedWantedPosition);
+					break;
+				}
+
+				DNM_M_ObstacleSetNorm(&p_stReport->m_stObstacle, DNM_M_p_stObstacleGetNorm(_p_stObstacle));
+				MTH3D_M_vCopyVector(p_stObstacleNorm, DNM_M_p_stObstacleGetNorm(_p_stObstacle));
+
+				MTH3D_M_vSubVector(p_stTempVector, _p_stWantedPosition, p_stCurrentPosition);
+				xNormTempVector = MTH3D_M_xNormVector(p_stTempVector);
+
+				if(!(DNM_M_bReportCollision(p_stReport)) && ! MTH_M_bIsNull(xNormTempVector))
+				{
+					DNM_M_bReportSetWallFlagToFalse(p_stReport);
+
+					xAngle = MTH_M_xDiv(MTH3D_M_xDotProductVector(p_stTempVector, p_stObstacleNorm), xNormTempVector);
+					if (MTH_M_bLess(xAngle, MTH_M_xConstFloatToReal(-0.7f)))
+					{
+						MTH3D_M_vSubVector(p_stTempVector1, M_p_stMACDPIDGetPosReferencePoint(p_stMACDPID), p_stCurrentPosition);
+						MTH3D_M_vMulScalarVector(p_stTempVector, MTH_M_xInv(xNormTempVector), p_stTempVector);
+						MTH3D_M_vNormalizeVector(p_stTempVector1, p_stTempVector1);
+						xAngle = MTH3D_M_xDotProductVector(p_stTempVector, p_stTempVector1);
+						if (MTH_M_bGreater(xAngle, MTH_M_xConstFloatToReal(0.7f)))
+							DNM_M_bReportSetWallFlagToTrue(p_stReport);
+					}
+				}
+
+				DNM_M_bReportSetCollisionFlagToTrue(p_stReport);
+				DNM_M_ulReportSetSurfaceState(p_stReport, C_WOT_ulWall);
+
+				if(MTH_M_bLess(DNM_M_xObstacleGetRate(_p_stObstacle), MTH_C_ZERO))
+				{
+					DNM_M_bReportSetCollisionFlagToTrue(p_stReport);
+					xAngle = MTH3D_M_xNormVector(&_p_stObstacle->m_stTranslation);
+					MTH3D_M_vMulScalarVector(&stDNMTempVector, MTH_M_xInv(xAngle), &_p_stObstacle->m_stTranslation);
+					xAngle = MTH_M_xAdd(xAngle, MTH_M_xConstFloatToReal(0.02f));
+					MTH3D_M_vMulScalarVector(&stDNMTempVector, xAngle, &stDNMTempVector);
+					MTH3D_M_vAddVector(p_stComputedCurrentPosition, &stDNMTempVector, p_stComputedWantedPosition);
+					break;
+				}
+
+				MTH3D_M_vSubVector(p_stImpactVector, p_stComputedWantedPosition, p_stComputedCurrentPosition);
+				MTH3D_M_vMulScalarVector(p_stImpactVector, DNM_M_xObstacleGetRate(_p_stObstacle), p_stImpactVector);
+				MTH3D_M_vAddVector(p_stImpactVector, p_stImpactVector, p_stComputedCurrentPosition);
+
+				cNormalHere = CAM_fn_cNormalHere(a_stNormals, p_stObstacleNorm, uiNumNormals);
+				if(!cNormalHere)
+				{
+					if(uiNumNormals == CAM_C_MaxDNMNormals)
+					{
+						MTH3D_M_vCopyVector(p_stComputedCurrentPosition, p_stCurrentPosition);
+						break;
+					}
+
+					MTH3D_M_vCopyVector(&a_stNormals[uiNumNormals], p_stObstacleNorm);
+					uiNumNormals++;
+
+					MTH3D_M_vSubVector(p_stProjectionVector, p_stImpactVector, DNM_M_p_stObstacleGetContact(_p_stObstacle));
+					MTH3D_M_vNormalizeVector(p_stProjectionVector, p_stProjectionVector);
+
+					MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, p_stProjectionVector, p_stObstacleNorm);
+					xAngle = MTH_M_xRotationGetAngle(&stRotation);
+					if (MTH_M_bLess(xAngle, MTH_C_PiBy6))
+						MTH3D_M_vCopyVector(p_stProjectionVector, p_stObstacleNorm);
+
+					MTH3D_M_vSubVector(p_stTempVector, p_stImpactVector, p_stComputedCurrentPosition);
+					if(!MEC_fn_bIsNullVector(p_stTempVector))
+					{
+						xNormTempVector = MTH3D_M_xNormVector(p_stTempVector);
+						xNorm = MTH_M_xSub(xNormTempVector, MTH_M_xConstFloatToReal(0.02f));
+						if (MTH_M_bLessZero(xNorm))
+						{	MTH3D_M_vNullVector(p_stTempVector);	}
+						else
+							MTH3D_M_vMulScalarVector(p_stTempVector, MTH_M_xDiv(xNorm, xNormTempVector), p_stTempVector);
+						MTH3D_M_vCopyVector((a_stVectors + 10), p_stComputedCurrentPosition);
+						MTH3D_M_vAddVector(p_stComputedCurrentPosition, p_stComputedCurrentPosition, p_stTempVector);
+					}
+
+					MTH3D_M_vSubVector(p_stProjectedVector, _p_stWantedPosition, p_stComputedCurrentPosition);
+					MTH_fn_vVectorPlaneProjection(p_stProjectedVector, p_stProjectedVector, p_stProjectionVector, p_stProjectionVector);
+
+					if((!MEC_fn_bIsNullVector(p_stLastMoveVector)) && (!MEC_fn_bIsNullVector(p_stProjectedVector)))
+					{
+						MTH3D_M_vNormalizeVector(p_stTempVector, p_stProjectedVector);
+						MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, p_stTempVector, p_stLastMoveVector);
+						xAngle = MTH_M_xRotationGetAngle(&stRotation);
+						if (MTH_M_bGreater(xAngle, MYH_C_PiMinusPiBy6))
+							cWantSecond = 1;
+					}
+				}
+
+				if((cWantSecond) || (cNormalHere))
+				{
+					if ((uiNumNormals <= 1)
+					||  (MTH3D_M_bEqualVector(p_stObstacleNorm, &a_stNormals[uiNumNormals - 1]))
+					||  (uiNumCross == CAM_C_MaxDNMNormals))
+					{
+						DNM_M_bReportSetWallFlagToTrue(p_stReport);
+						break;
+					}
+
+					MTH3D_M_vCopyVector(p_stProjectedVector, _p_stWantedPosition);
+					MTH3D_M_vSubVector(p_stProjectedVector, p_stProjectedVector, p_stComputedCurrentPosition);
+
+					MTH3D_M_vCrossProductVector(p_stTempVector, &a_stNormals[uiNumNormals - 1], p_stObstacleNorm);
+					MTH3D_M_vNormalizeVector(p_stTempVector, p_stTempVector);
+
+					if(CAM_fn_cNormalHere(a_stCross, p_stTempVector, uiNumCross))
+						break;
+
+					MTH3D_M_vCopyVector(&a_stCross[uiNumCross], p_stTempVector);
+					uiNumCross++;
+
+					MTH_fn_vVectorPlaneProjection(p_stTempVector1, p_stProjectedVector, p_stTempVector, p_stTempVector);
+					MTH3D_M_vSubVector(p_stProjectedVector, p_stProjectedVector, p_stTempVector1);
+				}
+
+				if (MTH3D_M_bIsNullVector(p_stProjectedVector))
+				{
+					MTH3D_M_vNullVector(p_stLastMoveVector);
+				}
+				else
+				{
+					MTH3D_M_vAddVector(p_stComputedWantedPosition, p_stComputedCurrentPosition, p_stProjectedVector);
+					MTH3D_M_vNormalizeVector(p_stLastMoveVector, p_stProjectedVector);
+				}
+
+				if (MTH_bCompareVectors(p_stComputedCurrentPosition, p_stComputedWantedPosition, MTH_M_xConstFloatToReal(0.02f)))
+					break;
+
+			} while(1);
+		}
+	}
+
+	MTH3D_M_vSubVector(p_stTempVector, p_stComputedCurrentPosition, p_stCurrentPosition);
+	DNM_M_vReportSetLastMove(p_stReport, p_stTempVector);
+
+	xAngle = MTH_C_ZERO;
+	MTH3D_M_vSubVector(p_stTempVector, M_p_stMACDPIDGetPosReferencePoint(p_stMACDPID), p_stCurrentPosition);
+	if(!MEC_fn_bIsNullVector(p_stTempVector))
+	{
+		MTH3D_M_vNormalizeVector(p_stTempVector, p_stTempVector);
+		MTH3D_M_vSubVector(p_stTempVector1, M_p_stMACDPIDGetPosReferencePoint(p_stMACDPID), p_stComputedCurrentPosition);
+		if(!MEC_fn_bIsNullVector(p_stTempVector1))
+		{
+			MTH3D_M_vNormalizeVector(p_stTempVector1, p_stTempVector1);
+			MTH_p_stRotationComputeRotationWith2Vectors(&stRotation, p_stTempVector, p_stTempVector1);
+			xAngle = MTH_M_xRotationGetAngle(&stRotation);
+		}
+	}
+	DNM_M_xCPDGetLastAngleMoveCam(_p_stExternData) = xAngle;
+
+	MTH3D_M_vCopyVector(_p_stNewPosition, p_stComputedCurrentPosition);
+
+	return _p_stObstacle;
+}
+
+void __cdecl CAM_fn_vComputeCameraSystemAxis (DNM_tdstDynamics *_p_stDynamics, HIE_tdxHandleToSuperObject _h_SupObj, MTH3D_tdstVector *_p_stNewPosition, MTH3D_tdstVector *_p_stNewTarget, MTH3D_tdstVector *_p_stAxisX, MTH3D_tdstVector *_p_stAxisY, MTH3D_tdstVector *_p_stAxisZ)
+{
+    MTH3D_tdstVector stXVector, stYVector;
+
+    MTH3D_M_vSubVector(_p_stAxisY, _p_stNewPosition, _p_stNewTarget);
+    SAF_M_AssertWithMsg(!MEC_fn_bIsNullVector(_p_stAxisY), "Position = Target impossible !");
+
+    MTH3D_M_vCopyVector(&stYVector,_p_stAxisY);
+
+    if (!MEC_fn_bIsNullVector(_p_stAxisY))
+        MTH3D_M_vNormalizeVector(_p_stAxisY, _p_stAxisY);
+
+    MTH_fn_vVectorPlaneProjection(&stYVector, &stYVector, _p_stAxisZ, _p_stAxisZ);
+
+    if (MTH_M_bLess(MTH3D_M_xNormVector(&stYVector), MTH_M_xConstFloatToReal(0.2f)))
+        MAT_fn_vGetRotationVectorBaseK(HIE_fn_hGetSuperObjectGlobalMatrix(_h_SupObj), _p_stAxisZ);
+
+    MTH3D_M_vCrossProductVectorWithoutBuffer(_p_stAxisX, _p_stAxisY, _p_stAxisZ);
+    if (MTH3D_M_bIsNullVector(_p_stAxisX))
+    {
+        MAT_fn_vGetRotationVectorBaseK(HIE_fn_hGetSuperObjectGlobalMatrix(_h_SupObj), _p_stAxisZ);
+        MTH3D_M_vCrossProductVectorWithoutBuffer(_p_stAxisX, _p_stAxisY, _p_stAxisZ);
+    }
+    MTH3D_M_vNormalizeVector(_p_stAxisX, _p_stAxisX);
+
+    MTH3D_M_vCrossProductVectorWithoutBuffer(_p_stAxisZ, _p_stAxisX, _p_stAxisY);
+    MTH3D_M_vNormalizeVector(_p_stAxisZ, _p_stAxisZ);
+}
+
+DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraUpdate (
+	DNM_tdstDynamics *_p_stDynamics,
+	DNM_tdstParsingDatas *_p_stExternData,
+	HIE_tdstSuperObject *_h_SupObj,
+	DNM_tdstMecObstacle *_p_stObstacle,
+	MTH3D_tdstVector *_p_stNewPosition,
+	MTH3D_tdstVector *_p_stNewTarget)
+{
+	MTH3D_tdstVector stXVector, stYVector, stZVector;
+	POS_tdxHandleToPosition hMatrix;
+	tdstMACDPID *p_stMACDPID;
+
+	(void)_p_stExternData;
+	(void)_p_stObstacle;
+
+	p_stMACDPID = DNM_M_p_stDynamicsGetExternalDatas(_p_stDynamics);
+	hMatrix = HIE_fn_hGetSuperObjectMatrix(_h_SupObj);
+
+	if(!(M_uwMACDPIDGetFlags(p_stMACDPID) & DNM_CAM_C_FixedOrientation))
+	{
+		MTH3D_M_vCopyVector(&stZVector, M_p_stMACDPIDGetRefAxisZ(p_stMACDPID));
+
+		CAM_fn_vComputeCameraSystemAxis(_p_stDynamics, _h_SupObj, _p_stNewPosition, _p_stNewTarget, &stXVector, &stYVector, &stZVector);
+
+		POS_fn_vSetRotationMatrix(hMatrix, &stXVector, &stYVector, &stZVector);
+	}
+
+	POS_fn_vSetTranslationVector(hMatrix, _p_stNewPosition);
+
+	*HIE_fn_hGetSuperObjectGlobalMatrix(_h_SupObj) = *hMatrix;
+
+	return _p_stDynamics;
+}
 
 /* 0x0052CAC0 */
 DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraMechanics(

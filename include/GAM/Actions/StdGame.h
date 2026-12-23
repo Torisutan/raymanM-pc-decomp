@@ -267,6 +267,14 @@ void fn_vStandardGameSetCustomBits(MS_tdxHandleToStandardGame _hStdGame,unsigned
     { _hStdGame->ulCustomBits = _ulCustomBits; }
 
 INLINE
+unsigned long fn_ulStandardGameGetAICustomBits(MS_tdxHandleToStandardGame _hStdGame)
+    { return _hStdGame->ulAICustomBits; }
+
+INLINE
+void fn_vStandardGameSetAICustomBits(MS_tdxHandleToStandardGame _hStdGame,unsigned long _ulAICustomBits)
+    { _hStdGame->ulAICustomBits = _ulAICustomBits; }
+
+INLINE
 unsigned char fn_ucStandardGameGetTransparencyZoneMin(MS_tdxHandleToStandardGame _hStdGame)
 	{ return _hStdGame->ucTransparencyZoneMin; }
 

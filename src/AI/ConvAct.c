@@ -12,9 +12,13 @@ tdstMetaActionEntry a_stMetaActionTable[eNbMetaAction] =
 
     { fn_p_stExecuteActionInit,          fn_ucExecuteAction,                 "A"      },
 
+    { fn_p_stExecuteActionInit,          fn_ucExecuteAction,                 "AL"     },
+
     { fn_p_stDefaultActionInit,          fn_ucWaitEndOfAction,               ""       },
 
     { fn_p_stDefaultActionInit,          fn_ucWaitEndOfAnim,                 ""       },
+
+    { fn_p_stSpeakAndWaitEndInit,        fn_ucSpeakAndWaitEnd,               "9"      },
 
     { fn_p_stCamCineInit,                fn_ucCamCineMoveAToBTgtC,           "VVVLLL" },
 
@@ -47,5 +51,5 @@ tdp_fn_p_stMetaActionInitFunctionPtr __cdecl fn_p_fn_pGetMetaActionInitFunctionP
 
 tdp_fn_ucMetaActionFunctionPtr __cdecl fn_p_fn_pGetMetaActionFunctionPtr(enum tdeMetaActionId_ eMetaActionId)
 {
-  return(a_stMetaActionTable[eMetaActionId].p_fn_ucMetaActionFunction);
+    return(a_stMetaActionTable[eMetaActionId].p_fn_ucMetaActionFunction);
 }

@@ -60,6 +60,49 @@
 
 
 
+
+
+SAI_tdxHandleToListEntry __cdecl SAI_fn_hCreateAListEntry(void)
+{
+    SAI_tdxHandleToListEntry hListEntry;
+
+    hListEntry = (SAI_tdxHandleToListEntry)HMU_fn_p_vMalloc(sizeof(struct SAI_tdstListEntry_), 1);
+    if (hListEntry==NULL)
+        M_SAIFatalError(E_uwSAI_CreateAListEntry);
+    memset(hListEntry,0,sizeof(struct SAI_tdstListEntry_));
+
+    hListEntry->ucMemoryLevel = HMU_fn_ucGetActualNormalMemoryBlockUsed();
+
+    return(hListEntry);
+}
+
+
+void __cdecl SAI_fn_vIsolateAllListEntryByMemoryLevel(
+    SAI_tdstInternalStructure *p_stInternalStructure, unsigned char ucMemoryLevel)
+{
+    SAI_tdstListEntry *p_stPreviousListEntry = NULL;
+    SAI_tdstListEntry *p_stListEntry         = p_stInternalStructure->p_stFirstEntry;
+
+    while (p_stListEntry)
+    {
+        if (p_stListEntry->ucMemoryLevel == ucMemoryLevel)
+        {
+
+            if (p_stPreviousListEntry)
+                p_stPreviousListEntry->p_stNextEntry = p_stListEntry->p_stNextEntry;
+            else
+                p_stInternalStructure->p_stFirstEntry = p_stListEntry->p_stNextEntry;
+
+            if (p_stListEntry->p_stNextEntry == NULL)
+                p_stInternalStructure->p_stLastEntry = p_stPreviousListEntry;
+        }
+        else
+            p_stPreviousListEntry = p_stListEntry;
+
+        p_stListEntry = p_stListEntry->p_stNextEntry;
+    }
+}
+
 /* 0x0053BED0 */
 SAI_tdeFlags __cdecl SAI_fn_eVerifyFlags(SAI_tdeFlags eFlags)
 {

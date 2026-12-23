@@ -77,6 +77,7 @@ extern CPA_EXPORT void fn_vSetGLIDisplayFlag(unsigned long *p_DisplayMode,tdeEng
 
 extern CPA_EXPORT void fn_vChangeViewPortPercent
 (
+	unsigned char	_ucVPIndex,
 	unsigned long	_ulMode,
 	unsigned long	_ulWhat,
 	unsigned long	_ulWidth,
@@ -88,7 +89,7 @@ extern CPA_EXPORT void fn_vChangeViewPortPercent
 	int				_iPosX,
 	int				_iPosY
 );
-extern CPA_EXPORT void fn_vChangeViewportRatio ( unsigned long ulMode, MTH_tdxReal xRatio) ;
+extern CPA_EXPORT void fn_vChangeViewportRatio ( unsigned char _ucVPIndex, unsigned long ulMode, MTH_tdxReal xRatio) ;
 
 extern CPA_EXPORT void GAM_fn_vActualizeAllGameViewportSize(void);
 extern CPA_EXPORT void GAM_fn_vCreateGameDeviceAndViewPorts(void);

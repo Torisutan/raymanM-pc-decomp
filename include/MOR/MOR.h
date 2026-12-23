@@ -26,8 +26,8 @@ ACP_tdxIndex MOR_fn_xPrepareMorph (HIE_tdxHandleToSuperObject _hActorSuperObject
 ACP_tdxIndex MOR_fn_xStopMorph    (HIE_tdxHandleToSuperObject _hActorSuperObject , unsigned short _xChannelNumber);
 
 ACP_tdxIndex MOR_fn_xMorphing (HIE_tdxHandleToSuperObject _hActorSuperObject ,
-                               ACP_tdxIndex _xStartIndexInObjectTable , ACP_tdxIndex _xEndIndexInObjectTable   ,
-							   int _iRatio , ACP_tdxIndex _xChannelIndex);
+                               ACP_tdxIndex _xStartIndexInObjectTable , ACP_tdxIndex *_xEndIndexInObjectTable   ,
+							   unsigned char _ucNbTargets, MTH_tdxReal *_xRatio , ACP_tdxIndex _xChannelIndex , unsigned char _ucMorphType);
 
 void MOR_fn_vCleanMorph (MOR_tdstMorphStruct * _mp);
 

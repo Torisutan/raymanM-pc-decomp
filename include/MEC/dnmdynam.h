@@ -76,6 +76,7 @@
 #define DNM_C_ActorMove					0x01000000
 #define DNM_C_ForceSafeWalk				0x02000000
 #define DNM_C_DontUseNewMechanic		0x04000000
+#define DNM_C_OnSlideGround				0x08000000
 
 typedef struct DNM_stDynamicsBaseBlock
 {

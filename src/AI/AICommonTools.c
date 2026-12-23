@@ -139,11 +139,21 @@ extern void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject* hSO);
 extern void MAT_fn_vGetRotationVectorBaseI(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stVecI);
 extern void MAT_fn_vGetRotationVectors(MAT_tdstTransformation* _hMatrix, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK);
 
-extern void FUN_005238a0(MAT_tdstTransformation* _hMatrix, MTH3D_tdstVector* _p_stVector);
+extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation* _hMatrix, MTH3D_tdstVector* _p_stVector);
 
-void FUN_00506420(MTH3D_tdstVector* p_stVector, HIE_tdstSuperObject* p_SuperObjPerso)
+extern void fn_vComputeCollideResult(HIE_tdstSuperObject* hSender);
+
+extern MTH3D_tdstVector vVectorZ;
+extern MTH3D_tdstVector g_stCollideParameterPoint;
+extern MTH3D_tdstVector g_stCollideParameterVector;
+extern unsigned long g_ulMode;
+extern unsigned long g_ulCollideTimeCounter;
+extern HIE_tdstSuperObject* g_hSuperObjectHit;
+extern GMT_tdxHandleToGameMaterial g_hColMatHit;
+
+void fn_GetPersoSighting(MTH3D_tdstVector* p_stVector, HIE_tdstSuperObject* p_SuperObjPerso)
 {
-    FUN_005238a0(p_SuperObjPerso->hGlobalMatrix, p_stVector);
+    MAT_fn_vGetRotationVectorBaseJ(p_SuperObjPerso->hGlobalMatrix, p_stVector);
     MTH3D_M_vNegVector(p_stVector, p_stVector);
 }
 
@@ -194,4 +204,88 @@ int fn_bCollideWithGround(HIE_tdstSuperObject* hPerso)
         return 0;
     }
     return (p_stDynamReport->m_ulCurrSurfaceState & 1) == 1;
+}
+
+float fn_xAngleVectorXOY(MTH3D_tdstVector* stVectorU, MTH3D_tdstVector* stVectorV)
+{
+    MTH3D_tdstVector vUtemp;
+    MTH3D_tdstVector vUtemp2;
+    float xAngle;
+    float xCos;
+
+    vUtemp.xX = stVectorU->xX;
+    vUtemp.xY = stVectorU->xY;
+    vUtemp2.xX = stVectorV->xX;
+    vUtemp2.xY = stVectorV->xY;
+    vUtemp.xZ = vUtemp2.xZ = 0.0f;
+    if (MTH3D_M_bIsNullVector(&vUtemp) || MTH3D_M_bIsNullVector(&vUtemp2))
+        return 0.0f;
+
+    MTH3D_M_vQuickNormalizeVector(&vUtemp, &vUtemp);
+    MTH3D_M_vQuickNormalizeVector(&vUtemp2, &vUtemp2);
+
+    xCos = MTH3D_M_xDotProductVector(&vUtemp2, &vUtemp);
+    if (xCos > 1.0f)
+        xCos = 1.0f;
+    else if (xCos < -1.0f)
+        xCos = -1.0f;
+    xAngle = MTH_M_xACos(xCos);
+    if (MTH_M_bLessZero(vUtemp.xX * vUtemp2.xY - vUtemp.xY * vUtemp2.xX))
+        xAngle = MTH_M_xNeg(xAngle);
+    return xAngle;
+}
+
+float fn_xAngleVectorVertical(MTH3D_tdstVector* stVectorU, MTH3D_tdstVector* stVectorV)
+{
+    float xCos;
+    float xAngle;
+    MTH3D_tdstVector vU;
+    MTH3D_tdstVector vV;
+    MTH3D_tdstVector vN;
+    MTH3D_tdstVector vW;
+    MTH3D_tdstVector vTemp;
+
+    if (stVectorU->xX == 0.0f && stVectorU->xY == 0.0f)
+    {
+        if (stVectorV->xX == 0.0f && stVectorV->xY == 0.0f)
+            return 0.0f;
+        MTH3D_M_vCopyVector(&vU, stVectorV);
+        MTH3D_M_vCopyVector(&vV, stVectorU);
+    }
+    else
+    {
+        MTH3D_M_vCopyVector(&vU, stVectorU);
+        MTH3D_M_vCopyVector(&vV, stVectorV);
+    }
+
+    MTH3D_M_vQuickNormalizeVector(&vU, &vU);
+    MTH3D_M_vQuickNormalizeVector(&vV, &vV);
+
+    MTH3D_M_vCrossProductVectorASM(&vN, &vU, &vVectorZ);
+
+    xCos = MTH3D_M_xDotProductVector(&vV, &vN);
+    MTH3D_M_vMulScalarVector(&vTemp, xCos, &vN);
+    MTH3D_M_vSubVectorASM(&vW, &vV, &vTemp);
+    MTH3D_M_vQuickNormalizeVector(&vW, &vW);
+
+    xCos = MTH3D_M_xDotProductVector(&vU, &vW);
+    if (xCos > 1.0f)
+        xCos = 1.0f;
+    else if (xCos < -1.0f)
+        xCos = -1.0f;
+    xAngle = MTH_M_xACos(xCos);
+    if (stVectorU->xZ < stVectorV->xZ)
+        xAngle = MTH_M_xNeg(xAngle);
+    return xAngle;
+}
+
+void fn_CollisionRayCast(HIE_tdstSuperObject* hSender, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned long ulMode)
+{
+    MTH3D_M_vCopyVector(&g_stCollideParameterPoint, p_vPoint);
+    MTH3D_M_vCopyVector(&g_stCollideParameterVector, p_vDirection);
+    g_ulMode = ulMode;
+    g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+    g_hSuperObjectHit = 0;
+    g_hColMatHit = 0;
+    fn_vComputeCollideResult(hSender);
 }

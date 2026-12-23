@@ -4,6 +4,38 @@
 #include "GAM/ZeMem.h"
 #include "GAM/Micros.h"
 
+void __cdecl fn_vLastDesinitFamilyStructure(void)
+{
+    tdstFamily       *p_stThisFamily;
+    tdstFamily       *p_stNextFamily;
+    LST2_M_DynamicAnchorDeclaration(tdxHandleToFamilyList) *p_stFather;
+
+    p_stThisFamily = g_stEngineStructure.hFamilyList.hFirstElementDyn;
+
+    p_stNextFamily = (p_stThisFamily != NULL) ? p_stThisFamily->hNextBrotherDyn : NULL;
+    while (p_stThisFamily != NULL)
+    {
+        if (p_stThisFamily->hNextBrotherDyn != NULL)
+            p_stThisFamily->hNextBrotherDyn->hPrevBrotherDyn = p_stThisFamily->hPrevBrotherDyn;
+        if (p_stThisFamily->hPrevBrotherDyn != NULL)
+            p_stThisFamily->hPrevBrotherDyn->hNextBrotherDyn = p_stThisFamily->hNextBrotherDyn;
+        p_stFather = p_stThisFamily->hFatherDyn;
+        if (p_stFather != NULL)
+        {
+            p_stFather->lNumberOfElementsDyn = p_stFather->lNumberOfElementsDyn + -1;
+            if (p_stThisFamily->hFatherDyn->hFirstElementDyn == p_stThisFamily)
+                p_stThisFamily->hFatherDyn->hFirstElementDyn = p_stThisFamily->hNextBrotherDyn;
+            if (p_stThisFamily->hFatherDyn->hLastElementDyn == p_stThisFamily)
+                p_stThisFamily->hFatherDyn->hLastElementDyn = p_stThisFamily->hPrevBrotherDyn;
+        }
+        p_stThisFamily->hNextBrotherDyn = NULL;
+        p_stThisFamily->hPrevBrotherDyn = NULL;
+        p_stThisFamily->hFatherDyn = NULL;
+        p_stThisFamily = p_stNextFamily;
+        p_stNextFamily = (p_stThisFamily != NULL) ? p_stThisFamily->hNextBrotherDyn : NULL;
+    }
+}
+
 void fn_vDesinitFamilyStructureForPriority(unsigned char ucPriority)
 {
     tdstFamily* p_stThisFamily;

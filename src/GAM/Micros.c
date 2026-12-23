@@ -30,6 +30,83 @@ extern int fn_s32ObjectTypeAnimationVY(int s32_ObjectId);
 extern int fn_s32ObjectTypeAnimationVZ(int s32_ObjectId);
 extern int fn_bObjectTypeAnimationVelocity(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
 
+void __cdecl RetObjetSonoreExtraCoefAnim(long indice, SND_tduRefEvt evt, long *pitch, long *pan, long *vol)
+{
+    DNM_tdstDynamics *p_stDynamics;
+    MTH3D_tdstVector stVertex;
+    long rTmpPitch, rTmpVol, rTmpPan;
+
+    if (((HIE_tdstSuperObject *)indice)->ulTypeOfLinkedObject != HIE_C_ulActor)
+    {
+        HIE_tdstSuperObject *hFather = ((HIE_tdstSuperObject *)indice)->hFatherDyn;
+
+        while (hFather && hFather->ulTypeOfLinkedObject != HIE_C_ulActor)
+            hFather = hFather->hFatherDyn;
+        indice = (long)hFather;
+        if (!indice)
+        {
+            *pitch = 0;
+            *pan = 0;
+            *vol = 0;
+            return;
+        }
+    }
+
+    rTmpPitch = C_SNDREAL_0;
+    for (; pitch && rTmpPitch == C_SNDREAL_0;)
+    {
+        if (!M_GetMSHandle((HIE_tdstSuperObject *)indice, Dynam))
+        {
+            *pitch = C_SNDREAL_0;
+            break;
+        }
+        if ((p_stDynamics = fn_p_stDynamGetDynamics(M_GetMSHandle((HIE_tdstSuperObject *)indice, Dynam))) == NULL)
+        {
+            *pitch = C_SNDREAL_0;
+            break;
+        }
+
+        MTH3D_M_vCopyVector(&stVertex, DNM_M_pDynamicsGetPreviousSpeed(p_stDynamics));
+
+        rTmpPitch = M_Fixed1616ToRealSnd(MTH_M_xRealToFixed16_16(MTH3D_M_xNormVector(&stVertex)));
+
+        if (rTmpPitch > M_DoubleToRealSnd(200.0))
+            rTmpPitch = M_DoubleToRealSnd(200.0);
+        else
+            if (rTmpPitch < M_DoubleToRealSnd(0.1))
+                rTmpPitch = M_DoubleToRealSnd(0.1);
+        *pitch = rTmpPitch >> 7;
+    }
+
+    rTmpVol = C_SNDREAL_0;
+    for (; vol && rTmpVol ==  C_SNDREAL_0;)
+    {
+
+        rTmpVol = C_SNDREAL_1;
+
+        if (rTmpVol > M_DoubleToRealSnd(127.0))
+            rTmpVol = M_DoubleToRealSnd(127.0);
+        else
+            if (rTmpVol < C_SNDREAL_0)
+                break;
+        *vol = rTmpVol;
+    }
+
+    rTmpPan = C_SNDREAL_0;
+    for (; pan && rTmpPan ==  C_SNDREAL_0;)
+    {
+
+        rTmpPan = C_SNDREAL_1;
+
+        if (rTmpPan > M_DoubleToRealSnd(127.0))
+            rTmpPan = M_DoubleToRealSnd(127.0);
+        else
+            if (rTmpPan < C_SNDREAL_0)
+                break;
+        *pan = rTmpPan;
+    }
+}
+
 HIE_tdstSuperObject* fn_hGetSuperObjectActorHandle(int s32_ObjectId)
 {
     HIE_tdstSuperObject* h_Object;

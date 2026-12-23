@@ -126,7 +126,7 @@ typedef struct tdstNodeInterpret_
 #define M_lPersoIdInterpret(p_Tree)				(M_GetSetParam_lPersoId(p_Tree))
 #define M_lKeyLinkInterpret(p_Tree)				(M_GetSetParam_lValue(p_Tree))
 #define M_p_stPersoRefInterpret(p_Tree)			(M_GetSetParam_p_stEngineObjValue(p_Tree))
-#define M_ucVarIdInterpret(p_Tree)				(M_GetSetParam_lValue(p_Tree))
+#define M_ucVarIdInterpret(p_Tree)				(M_GetSetParam_ucValue(p_Tree))
 #define M_lZdxIdInterpret(p_Tree)				(M_GetSetParam_lZdxId(p_Tree))
 #define M_p_stVectorInterpret(p_Tree)			(M_GetSetParam_p_stVectorValue(p_Tree))
 #define M_lWayPointInterpret(p_Tree)			(M_GetSetParam_WayPointValue(p_Tree))

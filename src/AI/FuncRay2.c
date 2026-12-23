@@ -30,6 +30,11 @@ extern float g_DistanceActMax;
 
 extern HIE_tdstSuperObject* g_hCharacterMaskedForResearch;
 
+#include "AI/AI_Erm.h"
+
+#include "AI/AI_Erm.h"
+extern WP_tdHandleOfGraph WPG_fn_hGetNearestGraph(MTH3D_tdstVector *_p_stPos);
+
 void fn_vInitDistanceAct(void)
 {
     g_DistanceActMin = 0.0f;
@@ -46,6 +51,16 @@ void fn_vSetDistanceActMax(float xDistACT)
     g_DistanceActMax = xDistACT;
 }
 
+float FUN_004dc6e0(void)
+{
+    return g_DistanceActMin;
+}
+
+float FUN_004dc6f0(void)
+{
+    return g_DistanceActMax;
+}
+
 void fn_vInitRecherchePerso(void)
 {
     g_hCharacterMaskedForResearch = NULL;
@@ -58,6 +73,83 @@ void fn_vSetCharacterMaskedForResearch(HIE_tdstSuperObject* hCharacter)
 
 extern void MAT_M_vSetTranslation(MAT_tdstTransformation* h, MTH3D_tdstVector* v);
 extern HIE_tdstSuperObject* fn_hGetNearestActorInSectorWithAnyCustombit(HIE_tdstSuperObject* _hMe, HIE_tdstSuperObject* _hSector, unsigned int _ulFilterCustomBits, tdeFuncId _eFuncId);
+
+long FUN_004dd420(HIE_tdstSuperObject *hCharacter)
+{
+    return g_hCharacterMaskedForResearch == hCharacter;
+}
+
+tdstNodeInterpret *fn_p_stGetCloserNetwork(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+	WP_tdHandleOfGraph hGraph;
+	MTH3D_tdstVector stPos;
+	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
+
+	M_EvalNextParameter(p_stValue);
+	stPos = M_GetSetParam_stVertexValue(p_stValue);
+
+	switch (eFuncId)
+	{
+	case eFunc_GetCloserNetwork:
+		hGraph = WPG_fn_hGetNearestGraph(&stPos);
+		M_Full_GetSetParam_Graph(p_stValue, hGraph);
+		return p_stTree;
+
+	default:
+		M_AIFatalError(E_uwAIFatalNotValidFunction);
+		return p_stTree;
+	}
+	return p_stTree;
+}
+
+tdstNodeInterpret *fn_p_stGetSPOCoordinates(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+	tdstGetSetParam stParam;
+	HIE_tdstSuperObject *hSpo;
+	MTH3D_tdstVector stResult;
+	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
+
+	M_EvalNextParameter(&stParam);
+	hSpo = M_GetSetParam_SuperObjectValue(&stParam);
+	MTH3D_M_vNullVector(&stResult);
+
+	if (hSpo != NULL)
+	{
+		switch (eFuncId)
+		{
+		case eFunc_GetSPOCoordinates:
+			{
+				MTH3D_tdstVector *p_stVector = (MTH3D_tdstVector *)&hSpo->hLocalMatrix->stTransformMatrix.stCol_3;
+				MTH3D_M_vCopyVector(&stResult, p_stVector);
+			}
+			break;
+		case eFunc_GetSPOSighting:
+			{
+				MTH3D_tdstVector *p_stVector = (MTH3D_tdstVector *)&hSpo->hLocalMatrix->stTransformMatrix.stCol_1;
+				MTH3D_M_vCopyVector(&stResult, p_stVector);
+				MTH3D_M_vNegVector(&stResult, &stResult);
+			}
+			break;
+		case eFunc_GetSPOHorizon:
+			{
+				MTH3D_tdstVector *p_stVector = (MTH3D_tdstVector *)&hSpo->hLocalMatrix->stTransformMatrix.stCol_0;
+				MTH3D_M_vCopyVector(&stResult, p_stVector);
+			}
+			break;
+		case eFunc_GetSPOBanking:
+			{
+				MTH3D_tdstVector *p_stVector = (MTH3D_tdstVector *)&hSpo->hLocalMatrix->stTransformMatrix.stCol_2;
+				MTH3D_M_vCopyVector(&stResult, p_stVector);
+			}
+			break;
+		default:
+			M_AIFatalError(E_uwAIFatalNotValidFunction);
+			break;
+		}
+	}
+	M_Full_GetSetParam_p_stVertex(p_stValue, &stResult);
+	return p_stTree;
+}
 
 tdstNodeInterpret* fn_p_stCINEGetGenerateEvent(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {

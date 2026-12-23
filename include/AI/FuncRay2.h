@@ -3,6 +3,8 @@
 
 #include "MTH/MTH3D.h"
 
+#include "GAM/PlayAnim/PlayEvts.h"
+
 typedef struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn
 {
 	struct CINE_tdstCineActor_ * hFirstElementDyn;
@@ -20,5 +22,57 @@ typedef struct CINE_tdstCine_
 	long lGenerateEvent;
 	char szName[255];
 } CINE_tdstCine;
+
+struct tdstEngineObject_;
+struct tdstState_;
+struct tdstComport_;
+
+typedef struct CINE_tdstCineActor_
+{
+	tdstSubAnim stSubAnim;
+	struct tdstSubAnimInUse_ * hSubAnimInUse;
+	char szAnimation[255];
+	struct tdstEngineObject_ * p_stActor;
+	struct tdstState_ * p_stStateAfterCine;
+	struct tdstState_ * p_stStateDuringCine;
+	struct tdstState_ * p_stTmpStateForActor;
+	unsigned char bSkipIA;
+	unsigned char bSkipMeca;
+	unsigned char bPreviousIAState;
+	unsigned char bPreviousMecaState;
+	unsigned char ucRepeatAnimation;
+	signed char scSpeedAnim;
+	unsigned char bMoveActorAtTheBegin;
+	struct HIE_tdstSuperObject_ * hSPORef;
+	unsigned char bMoveActorAtTheEnd;
+	unsigned short usChannel;
+	unsigned char bPlayingAnim;
+	unsigned char bIsASubAnim;
+	unsigned char bChangeComportBegin;
+	struct tdstComport_ * p_stIntelBegin;
+	unsigned char bChangeReflexBegin;
+	struct tdstComport_ * p_stReflexBegin;
+	unsigned char bChangeComportEnd;
+	struct tdstComport_ * p_stIntelEnd;
+	unsigned char bChangeReflexEnd;
+	struct tdstComport_ * p_stReflexEnd;
+	unsigned char bUseSoundRequestBegin;
+	unsigned char bUseVoiceRequestBegin;
+	unsigned char bUseMusicRequestBegin;
+	unsigned char bUseAmbianceRequestBegin;
+	void * pSoundRequestBegin;
+	void * pVoiceRequestBegin;
+	void * pMusicRequestBegin;
+	void * pAmbianceRequestBegin;
+	unsigned char bUseSoundRequestEnd;
+	unsigned char bUseVoiceRequestEnd;
+	unsigned char bUseMusicRequestEnd;
+	unsigned char bUseAmbianceRequestEnd;
+	void * pSoundRequestEnd;
+	void * pVoiceRequestEnd;
+	void * pMusicRequestEnd;
+	void * pAmbianceRequestEnd;
+	struct CINE_tdstCine_ * pCine;
+} CINE_tdstCineActor;
 
 #endif

@@ -47,6 +47,15 @@ void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject)
 void MSWay_fn_vInitPath (MS_tdxHandleToMSWay hWay);
 
 
+MS_tdxHandleToMSWay fn_h_MSWayRealAlloc()
+{
+  MS_tdxHandleToMSWay h_MSWay;
+
+  h_MSWay = (MS_tdxHandleToMSWay)M_p_GameMallocInHLM(fn_ulMSWaySizeOf());
+  MSWay_fn_vInitPath (h_MSWay);
+  return(h_MSWay);
+}
+
 /* 0x00443FB0 */
 void fn_vMSWayInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
 {

@@ -23,6 +23,51 @@
 #include "GEO/Culling.h"
 #include "GAM/GameEng.h"
 
+void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdstCompletePosition *_p_stSourceMatrix,
+                                            POS_tdstCompletePosition *_p_stMirrorMatrix,
+                                            MTH3D_tdstVector         *_p_stReflectedPoint,
+                                            MTH3D_tdstVector         *_p_stPlaneNormal,
+                                            MTH3D_tdstVector         *_p_stPlanePoint)
+{
+    POS_tdstCompletePosition stInvSource;
+    POS_tdstCompletePosition stReflection;
+    POS_tdstCompletePosition stTmp;
+    MTH3D_tdstVector         stReflected;
+    MTH_tdxReal              t;
+    MTH3D_tdstVector         stTrans;
+    MTH3D_tdstMatrix         stSymmetry;
+    MTH_tdxReal              xXX, xYY, xZZ, xXY, xXZ, xYZ;
+
+    MAT_fn_vSetIdentity(&stInvSource);
+    MAT_fn_vInvert(&stInvSource, _p_stSourceMatrix);
+    MAT_fn_vSetIdentity(&stReflection);
+
+    xXX = MTH_M_xSub(MTH_C_ONE, MTH_M_xMul(MTH_C_2, MTH_M_xMul(_p_stPlaneNormal->xX, _p_stPlaneNormal->xX)));
+    xYY = MTH_M_xSub(MTH_C_ONE, MTH_M_xMul(MTH_C_2, MTH_M_xMul(_p_stPlaneNormal->xY, _p_stPlaneNormal->xY)));
+    xZZ = MTH_M_xSub(MTH_C_ONE, MTH_M_xMul(MTH_C_2, MTH_M_xMul(_p_stPlaneNormal->xZ, _p_stPlaneNormal->xZ)));
+    xXY = MTH_M_xMul(MTH_M_xMul(_p_stPlaneNormal->xX, _p_stPlaneNormal->xY), -2.0f);
+    xXZ = MTH_M_xMul(MTH_M_xMul(_p_stPlaneNormal->xX, _p_stPlaneNormal->xZ), -2.0f);
+    xYZ = MTH_M_xMul(MTH_M_xMul(_p_stPlaneNormal->xY, _p_stPlaneNormal->xZ), -2.0f);
+    MTH3D_M_vSetVectorElements(&stSymmetry.stCol_0, xXX, xXY, xXZ);
+    MTH3D_M_vSetVectorElements(&stSymmetry.stCol_1, xXY, xYY, xYZ);
+    MTH3D_M_vSetVectorElements(&stSymmetry.stCol_2, xXZ, xYZ, xZZ);
+    POS_fn_vSetRotationMatrix(&stReflection, &stSymmetry.stCol_0, &stSymmetry.stCol_1, &stSymmetry.stCol_2);
+
+    MTH3D_M_vCopyVector(&stTrans, POS_fn_p_stGetTranslationVector(&stInvSource));
+    MTH3D_M_vSubVector(&stReflected, &stTrans, _p_stPlanePoint);
+    t = MTH_M_xMul(MTH3D_M_xDotProductVector(&stReflected, _p_stPlaneNormal), -2.0f);
+    MTH3D_M_vMulScalarVector(&stReflected, t, _p_stPlaneNormal);
+    MTH3D_M_vAddVector(&stReflected, &stReflected, &stTrans);
+
+    stTmp = stInvSource;
+    MAT_fn_vCompose(&stInvSource, &stReflection, &stTmp);
+    POS_fn_vSetTranslationVector(&stInvSource, &stReflected);
+    MTH3D_M_vCopyVector(_p_stReflectedPoint, &stReflected);
+
+    MAT_fn_vSetIdentity(_p_stMirrorMatrix);
+    MAT_fn_vInvert(_p_stMirrorMatrix, &stInvSource);
+}
+
 void FUN_0053ceb0(HIE_tdstSuperObject* _hCamera, float _xX, float _xY, float _xZ)
 {
     MTH3D_tdstVector stPosition;

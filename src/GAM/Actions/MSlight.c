@@ -131,6 +131,98 @@ MTH_tdxReal fn_xMSLightGetOffsetY(MS_tdxHandleToMSLight h_MSLight)
 }
 
 
+GEO_tdstGeometricObject *__cdecl fn_pCreateSphere(MTH_tdxReal x, MTH_tdxReal y, MTH_tdxReal z, MTH_tdxReal xRadius)
+{
+    GEO_tdstGeometricObject *p_stSphere;
+    MTH3D_tdstVector         stCenter;
+    short                    hElement;
+    ACP_tdxHandleOfMaterial  hMaterial;
+    GEO_tdstColor            stColor;
+
+    GEO_vCreateGeometricObject(&p_stSphere, 1, 1);
+    MTH3D_M_vSetVectorElements(&stCenter, x, y, z);
+    GEO_vSetPointOfObject(p_stSphere, &stCenter, 0);
+
+    GEO_vCreateElementSpheres(p_stSphere, &hElement, 1);
+    GEO_vSetCenterPointOfIndexedSphere(p_stSphere, hElement, 0, 0);
+    GEO_vSetRadiusOfIndexedSphere(p_stSphere, hElement, 0, xRadius);
+
+    GLI_xCreateMaterial(&hMaterial);
+
+    stColor.xR = (float)0.100000;
+    stColor.xG = (float)0.100000;
+    stColor.xB = (float)0.100000;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialAmbientCoef(hMaterial, &stColor);
+    stColor.xR = (float)0.700000;
+    stColor.xG = (float)0.700000;
+    stColor.xB = (float)0.700000;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialDiffuseCoef(hMaterial, &stColor);
+    stColor.xR = (float)0.7;
+    stColor.xG = (float)0.7;
+    stColor.xB = (float)0.7;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialSpecularCoef(hMaterial, 0, &stColor);
+    stColor.xR = (float)0.8;
+    stColor.xG = (float)0.8;
+    stColor.xB = (float)0.8;
+    stColor.xA = (float)-4e+8;
+    GLI_xSetMaterialColor(hMaterial, &stColor);
+
+    GLI_xSetMaterialType(hMaterial, 2042);
+    GEO_vSetGameMaterialOfIndexedSphere(p_stSphere, hElement, 0, hMaterial);
+    GEO_vEndModifyObject(p_stSphere);
+    return p_stSphere;
+}
+
+
+GEO_tdstGeometricObject *__cdecl fn_pCreateCone(MTH_tdxReal xS, MTH_tdxReal yS, MTH_tdxReal zS, MTH_tdxReal xRadius)
+{
+    GEO_tdstGeometricObject *p_stSphere;
+    MTH3D_tdstVector         stCenter;
+    short                    hElement;
+    ACP_tdxHandleOfMaterial  hMaterial;
+    GEO_tdstColor            stColor;
+
+    GEO_vCreateGeometricObject(&p_stSphere, 2, 1);
+    MTH3D_M_vSetVectorElements(&stCenter, xS, yS, zS);
+    GEO_vSetPointOfObject(p_stSphere, &stCenter, 0);
+    MTH3D_M_vSetVectorElements(&stCenter,xS-MTH_M_xConstFloatToReal(0.1f),yS,zS);
+    GEO_vSetPointOfObject(p_stSphere, &stCenter, 1);
+    GEO_vCreateElementCones(p_stSphere, &hElement, 1);
+    GEO_vSetPointsOfIndexedCone(p_stSphere, hElement, 0, 1, 0);
+    GEO_vSetRadiusOfIndexedCone(p_stSphere, hElement, 0, xRadius);
+    GLI_xCreateMaterial(&hMaterial);
+
+    stColor.xR = (float)0;
+    stColor.xG = (float)0;
+    stColor.xB = (float)0;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialAmbientCoef(hMaterial, &stColor);
+    stColor.xR = (float)0;
+    stColor.xG = (float)0;
+    stColor.xB = (float)0;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialDiffuseCoef(hMaterial, &stColor);
+    stColor.xR = (float)0;
+    stColor.xG = (float)0;
+    stColor.xB = (float)0;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialSpecularCoef(hMaterial, 0, &stColor);
+    stColor.xR = (float)0;
+    stColor.xG = (float)0;
+    stColor.xB = (float)0;
+    stColor.xA = (float)0;
+    GLI_xSetMaterialColor(hMaterial, &stColor);
+
+    GLI_xSetMaterialType(hMaterial, 2042);
+    GEO_vSetGameMaterialOfIndexedCone(p_stSphere, hElement, 0, hMaterial);
+    GEO_vEndModifyObject(p_stSphere);
+    return p_stSphere;
+}
+
+
 unsigned int fn_ulLightSizeOf(void)
 {
     return 0x40;

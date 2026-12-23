@@ -37,7 +37,6 @@ typedef struct CAM_Shooter_
 	struct HIE_tdstSuperObject_ * pTargetSkin;
 	struct HIE_tdstSuperObject_ * pMultiControl;
 	struct HIE_tdstSuperObject_ * apMainActors[4];
-	struct HIE_tdstSuperObject_ * apSkins[4];
 	short iNumberOfMainActors;
 	struct GLD_tdstViewportAttributes_ * p_stViewport;
 	struct tdstCineinfo_ * hCineInfo;
@@ -65,7 +64,6 @@ typedef struct CAM_Shooter_
 	MTH3D_tdstVector vRayCastOrigin;
 	MTH3D_tdstVector vRayCastDirection;
 	MTH3D_tdstVector vCameraSighting;
-	MTH3D_tdstVector vOldSighting;
 	MTH3D_tdstVector* vCameraPosition;
 	long iIndexSector;
 	float xTheta_Default;
@@ -83,7 +81,6 @@ typedef struct CAM_Shooter_
 	float xShift;
 	float xAlphaLock;
 	float xThetaLock;
-	float xStartAlignAngle;
 	struct tdstComport_ * pMAComport_Climb;
 	struct tdstComport_ * pMAComport_Fall;
 	struct tdstComport_ * pMAComport_Reborn;
@@ -119,11 +116,10 @@ typedef struct CAM_Shooter_
 	long iViewportIndex;
 	unsigned char iMode;
 	MTH3D_tdstVector vCeilingCollisionPoint;
-	__int64 iOldInputAxisZ;
+	long iOldInputAxisZ;
 	unsigned long m_ulOldButtons;
+	long lUnknown278;
 	unsigned long m_ulJustPressedButtons;
-	__int64 llUnknown2A0;
-
 	struct GMT_tdstGameMaterial_ * hWaterGMT;
 	float xViewFinderWidth_2;
 	float xViewFinderHeight_2;

@@ -68,6 +68,113 @@ void __cdecl GEO_fn_vMorphAddInMainLoop(void);
 
 extern ACP_tdxBool g_bInGameMenu;
 
+void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject* hSuperObj, HIE_tdstSuperObject* hMainChar, MTH3D_tdstVector* p_stMainCharTranslation)
+{
+    struct tdstStandardGame_* hStdGame;
+    tdstEngineObject* p_stObj;
+    HIE_tdstSuperObject* hPrevChild;
+    HIE_tdstSuperObject* hNextChild;
+    HIE_tdstSuperObject* hChild;
+
+    if (hSuperObj->ulTypeOfLinkedObject == 2)
+    {
+        p_stObj = hSuperObj->hLinkedObject.p_stCharacter;
+        hStdGame = hSuperObj->hLinkedObject.p_stCharacter->h_StandardGame;
+        if (hStdGame == NULL
+            || (!hSuperObj->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType
+                && ((p_stObj->h_StandardGame->ucMiscFlags & 4) != 4
+                    || p_stObj->h_StandardGame->ulLastTrame == g_stEngineStructure.stEngineTimer.ulTrameNumber)))
+        {
+            return;
+        }
+        HIE_fn_vPushMatrix(hSuperObj);
+        if (!hStdGame->ucPlatFormType)
+        {
+            if (!g_stEngineStructure.bEngineFrozen || (hStdGame->ulCustomBits & 0x100000))
+            {
+                if (hSuperObj == hMainChar)
+                    hStdGame->ucMiscFlags &= ~0x80;
+                else if (hStdGame->ulCustomBits & 0x4C0000)
+                    GAM_fn_vUpdateTooFarFlag(hSuperObj);
+                fn_vTreatCharactersInSector(hSuperObj);
+            }
+            HIE_fn_bPopMatrix();
+            HIE_fn_vPushMatrix(hSuperObj);
+            if (hSuperObj == MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()))
+            {
+                for (hChild = hSuperObj->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
+                {
+                    if (hChild->ulTypeOfLinkedObject == 2)
+                    {
+                        if (!CAM_fn_bSuperObjectIsACamera(hChild))
+                            fn_vTreatDynamicHierarchy(hChild, hMainChar, p_stMainCharTranslation);
+                    }
+                }
+            }
+        }
+        else
+        {
+            for (hChild = hSuperObj->hLastElementDyn, hPrevChild = HIE_fn_hForceGetSuperObjectPrevBrother(hChild); hChild != NULL; hChild = hPrevChild, hPrevChild = HIE_fn_hForceGetSuperObjectPrevBrother(hPrevChild))
+            {
+                if (hChild->ulTypeOfLinkedObject == 2)
+                {
+                    if (!CAM_fn_bSuperObjectIsACamera(hSuperObj))
+                        fn_vTreatDynamicHierarchy(hChild, hMainChar, p_stMainCharTranslation);
+                }
+            }
+        }
+    }
+    else
+    {
+        HIE_fn_vPushMatrix(hSuperObj);
+        for (hChild = hSuperObj->hFirstElementDyn, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hChild); hChild != NULL; hChild = hNextChild, hNextChild = HIE_fn_hForceGetSuperObjectNextBrother(hNextChild))
+        {
+            if (hChild->ulTypeOfLinkedObject == 2)
+            {
+                if (!CAM_fn_bSuperObjectIsACamera(hChild))
+                    fn_vTreatDynamicHierarchy(hChild, hMainChar, p_stMainCharTranslation);
+            }
+        }
+    }
+    HIE_fn_bPopMatrix();
+}
+
+void fn_vTreatCameraHierarchy(HIE_tdstSuperObject* hSuperObj, unsigned char bForcedActivity)
+{
+    HIE_tdstSuperObject* hSprObjCamera;
+    struct tdstStandardGame_* hStdGame;
+    unsigned char bTmp;
+    tdstEngineObject* p_stObj;
+    HIE_tdstSuperObject* hChild;
+
+    bTmp = 0;
+    HIE_fn_vPushMatrix(hSuperObj);
+    if (hSuperObj->ulTypeOfLinkedObject == 2
+        && (!g_stEngineStructure.bEngineFrozen || (hSuperObj->hLinkedObject.p_stCharacter->h_StandardGame->ulCustomBits & 0x100000)))
+    {
+        p_stObj = hSuperObj->hLinkedObject.p_stCharacter;
+        if (bForcedActivity)
+            bTmp = 1;
+        if ((p_stObj->h_StandardGame->ucMiscFlags & 2) == 2
+            && p_stObj->h_StandardGame->ulLastTrame != g_stEngineStructure.stEngineTimer.ulTrameNumber)
+        {
+            hSprObjCamera = CAM_fn_hGetActiveCamera(0);
+            if (hSprObjCamera != NULL)
+                CAM_fn_hCineInfoGetSuperObjectTargeted(hSprObjCamera->hLinkedObject.p_stCharacter->h_Cineinfo->hCurrent);
+            hStdGame = hSuperObj->hLinkedObject.p_stCharacter->h_StandardGame;
+            if (hStdGame != NULL && (hStdGame->ulCustomBits & 0x4C0000))
+                GAM_fn_vUpdateTooFarFlag(hSuperObj);
+            fn_vTreatCharactersInSector(hSuperObj);
+            bTmp = 1;
+        }
+        HIE_fn_bPopMatrix();
+        HIE_fn_vPushMatrix(hSuperObj);
+    }
+    for (hChild = hSuperObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+        fn_vTreatCameraHierarchy(hChild, bTmp);
+    HIE_fn_bPopMatrix();
+}
+
 /* 0x0043DF90 */
 void __cdecl fn_vReputCharacterSuperObjectAtTheWorld(struct HIE_tdstSuperObject_ *h_SupObject)
 {

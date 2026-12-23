@@ -23,7 +23,7 @@ BOOL PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos,
 
 	MTH3D_M_vAddVector(&stSouris3D, p_stCameraPos, p_stVertex12);
 
-    bTest = INT_fn_bIntersectSegmentWithFaceOfGeometricObject(p_stCameraPos,
+    bTest = INT_fn_bIntersectSegmentWithFaceOfCollideObject(p_stCameraPos,
 		&stSouris3D,
 		p_stVertex12,
 		p_stObject,

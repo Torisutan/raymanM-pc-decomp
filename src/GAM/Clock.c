@@ -55,6 +55,10 @@
 #include "GAM/Basic.h"
 #include "FIL/Specif/PC_Ini.h"
 #include "FIL/Specif/PC_Ini.h"
+
+SYSTEMTIME g_stLocalTime;
+long g_lLocalTimeCounter = 0;
+char g_bSlowEngine = 0;
 /* 0x00437A80 */
 void fn_vFirstInitEngineClock(void)
 {
@@ -103,6 +107,68 @@ void fn_vStartEngineClock(void)
 void fn_vStopEngineClock(void)
 {
     TMR_fn_wStopTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
+}
+
+void fn_vActualizeEngineClock(void)
+{
+    static unsigned long s_ulTimeRemainder;
+    unsigned long i;
+    struct _stTimerCount stCurrentTimerCount;
+    unsigned long ulDeltaTime;
+
+    g_lLocalTimeCounter++;
+    if (g_lLocalTimeCounter >= 60)
+    {
+        GetLocalTime(&g_stLocalTime);
+        g_lLocalTimeCounter = 0;
+    }
+
+    if (g_bSlowEngine)
+    {
+        fn_vLoadEngineClock();
+        Sleep(33);
+        fn_vSaveEngineClock();
+    }
+
+    g_stEngineStructure.stEngineTimer.ulTrameNumber++;
+
+    if (a_lCheatCodeVariable[CHEAT_CODE_DELTA_TIME])
+    {
+        (*a_p_fnCheatCodeFonction[CHEAT_CODE_DELTA_TIME])();
+    }
+
+    TMR_fn_wReadTimer(g_stEngineStructure.stEngineTimer.sTimerHandle, &stCurrentTimerCount);
+
+    if ( stCurrentTimerCount.m_ulHighPart == g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulHighPart )
+    {
+        ulDeltaTime = stCurrentTimerCount.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+    }
+    else
+    {
+        if ( stCurrentTimerCount.m_ulLowPart >= g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart )
+            ulDeltaTime = stCurrentTimerCount.m_ulLowPart - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart;
+        else
+        {
+            ulDeltaTime = stCurrentTimerCount.m_ulLowPart + (0xffffffff - g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart + 1);
+        }
+    }
+    ulDeltaTime += s_ulTimeRemainder;
+    g_stEngineStructure.stEngineTimer.ulDeltaTimerCount = ulDeltaTime / g_stEngineStructure.stEngineTimer.ulTickPerMS;
+    s_ulTimeRemainder = ulDeltaTime % g_stEngineStructure.stEngineTimer.ulTickPerMS;
+
+    g_stEngineStructure.stEngineTimer.stRealTimeCount = stCurrentTimerCount;
+
+    g_stEngineStructure.stEngineTimer.ulCurrentTimerCount += g_stEngineStructure.stEngineTimer.ulDeltaTimerCount;
+
+    g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime = fn_ulDetermineUsefulDT();
+
+    for (i = 2; i < C_NumberOfCounter; i++)
+    {
+        if (g_stEngineStructure.stEngineTimer.a_ulCounter[i] == i - 1)
+            g_stEngineStructure.stEngineTimer.a_ulCounter[i] = 0;
+        else
+            g_stEngineStructure.stEngineTimer.a_ulCounter[i]++;
+    }
 }
 
 /* 0x00437D80 */

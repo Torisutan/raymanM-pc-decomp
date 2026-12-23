@@ -16,7 +16,7 @@ ACP_tdxBool INT_fn_bDetectIntersectSegmentWithFaceOfGeometricObject(
     MTH3D_tdstVector        *p_stVectAB,
     GEO_tdstGeometricObject *p_stGeomObj);
 
-ACP_tdxBool INT_fn_bGetInclusionPointInGeometricObject(
+ACP_tdxBool INT_fn_bGetInclusionPointInCollideObject(
     MTH3D_tdstVector        *p_stPoint,
     GEO_tdstGeometricObject *p_stGeomObj);
 
@@ -31,6 +31,14 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj(
 #include "cpa_expt.h"
 struct GLI_tdstDataOfElement_;
 extern CPA_EXPORT ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfGeometricObject ( MTH3D_tdstVector *p_stVertexA,
+                                                         MTH3D_tdstVector *p_stVertexB,
+                                                         MTH3D_tdstVector *p_stVectAB,
+                                                         GEO_tdstGeometricObject *p_stGeomObj,
+                                                         ACP_tdxIndex xNbMaxElements,
+                                                         ACP_tdxIndex *p_xNbElements,
+                                                         struct GLI_tdstDataOfElement_ *d_stDataOfElement );
+
+extern CPA_EXPORT ACP_tdxBool INT_fn_bIntersectSegmentWithFaceOfCollideObject ( MTH3D_tdstVector *p_stVertexA,
                                                          MTH3D_tdstVector *p_stVertexB,
                                                          MTH3D_tdstVector *p_stVectAB,
                                                          GEO_tdstGeometricObject *p_stGeomObj,

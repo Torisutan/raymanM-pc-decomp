@@ -18,8 +18,6 @@ extern "C"
 
 typedef __int64 tdLong64;
 
-#pragma pack(push, 4)
-
 typedef struct tdstPointerData_
 {
  void *p_vPointer;
@@ -60,8 +58,6 @@ typedef struct SAI_tdstListEntry_
  unsigned char  ucMemoryLevel;
  unsigned char  ucDummy;
 } SAI_tdstListEntry;
-
-#pragma pack(pop)
 
 typedef SAI_tdstListEntry *SAI_tdxHandleToListEntry;
 

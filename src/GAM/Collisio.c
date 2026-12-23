@@ -56,9 +56,66 @@ void fn_vNewTestStaticCollideFor2Characters(HIE_tdstSuperObject *hCharacter,
     GMT_fn_hGetMechanicsMaterial((GMT_tdxHandleToGameMaterial)(_hGameMat))
 extern COL_tdstCollisionCase *COL_g_stCollisionCaseReal;
 
+#define COL_PC_C_ulCustomBit_Projectile  0x00000008u
+
+#define COL_PC_HIE_C_ulPO                0x00000008u
+#define COL_PC_HIE_C_Flag_ulHidden       0x00000002u
+
 ACP_tdxBool fn_bIsGeometricObjectValidForCollision(ACP_tdxHandleOfObject _hGeoObj)
 {
     return (ACP_tdxBool)(GEO_xGetGeometricObjectNumberOfPoints(_hGeoObj) >= 1);
+}
+
+long __cdecl COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstacle,
+                                          HIE_tdstSuperObject *_p_stSupObj,
+                                          POS_tdstCompletePosition *_p_stStartPosition,
+                                          POS_tdstCompletePosition *_p_stEndPosition)
+{
+    static MTH_tdxReal xSlideCoef   = MTH_C_ZERO;
+    static MTH_tdxReal xReboundCoef = MTH_C_ZERO;
+
+    ACP_tdxIndex i;
+    long lResult = 0;
+    long lParameter2 = 0;
+
+    if (g_ucIsEdInGhostMode && CAM_fn_bSuperObjectIsACamera(_p_stSupObj))
+    {
+        DNM_M_eObstacleSetType(&_a_stResultObstacle[0], 0);
+        return 0;
+    }
+
+    if (M_GetMSHandle (_p_stSupObj , CollSet) && CS_fn_hGetZdxList (COL_PC_C_ucTypeZdm , _p_stSupObj))
+    {
+        DNM_tdstMecObstacle *p_stCurrentResultObstacle;
+
+        COL_g_stCollisionCaseReal = (COL_tdstCollisionCase *)_a_stResultObstacle;
+        COL_g_lNbElementsInTable  = 0;
+
+        COL_fn_vNewStaticCollisionForCharacter (_p_stSupObj, fn_h_SectInfoGetCurrentSector(M_GetMSHandle(_p_stSupObj,SectInfo)), _p_stStartPosition, _p_stEndPosition);
+
+        for (i = 0, p_stCurrentResultObstacle = _a_stResultObstacle;
+             i < COL_g_lNbElementsInTable;
+             i++, p_stCurrentResultObstacle++)
+        {
+            lParameter2 = ((COL_tdstCollisionCase *)p_stCurrentResultObstacle)->sParameter2;
+
+            if ((lParameter2 & 0x1) == COL_PC_C_wMobileObject)
+                DNM_M_eObstacleSetType(p_stCurrentResultObstacle, DNM_ObsType_Mobile);
+            else
+                DNM_M_eObstacleSetType(p_stCurrentResultObstacle, DNM_ObsType_Scenery);
+
+            if (lParameter2 & 0x2)
+                DNM_M_eObstacleSetType(p_stCurrentResultObstacle,
+                    DNM_M_eObstacleGetType(p_stCurrentResultObstacle) | DNM_ObsType_DoubleEdge);
+
+            DNM_M_xObstacleSetSlide(p_stCurrentResultObstacle, xSlideCoef);
+            DNM_M_xObstacleSetRebound(p_stCurrentResultObstacle, xReboundCoef);
+
+            lResult = i + 1;
+        }
+    }
+
+    return lResult;
 }
 
 /* 0x00541640 */
@@ -87,7 +144,201 @@ void fn_vCollideStaticCharacterWithStaticPhysicals(
     }
 }
 
-#define COL_PC_C_ulCustomBit_Projectile  0x00000008u
+void __cdecl COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject *_hCharacter,
+                                                   HIE_tdstSuperObject *_hSector,
+                                                   POS_tdstCompletePosition *_p_stStartMatrix,
+                                                   POS_tdstCompletePosition *_p_stEndMatrix)
+{
+    MS_tdxHandleToCollSet hCollSet;
+    SECT_tdxHandleOfElementLstCharacter hCharacterList;
+    SECT_tdxHandleOfElementLstCollisionInteraction hCollisionList;
+    ACP_tdxHandleOfObject hDynamicZDM;
+    HIE_tdstSuperObject *hStaticCharacter;
+    GEO_tdxHandleToParallelBox hParallelBoxStatic = NULL;
+    GEO_tdxHandleToBoundingSphere hBoundingSphereStatic = NULL;
+    MTH3D_tdstVector stMove;
+    GEO_tdstParallelBox stBackupParallelBox;
+    MTH_tdxReal xBackupSphereRadius = MTH_C_ONE;
 
-#define COL_PC_HIE_C_ulPO                0x00000008u
-#define COL_PC_HIE_C_Flag_ulHidden       0x00000002u
+    long i, j;
+
+    hDynamicZDM = fn_hMakeOneObjectFromManyZdx(C_ucTypeZdm, _hCharacter);
+
+    hCollSet = M_GetMSHandle(_hCharacter, CollSet);
+
+    MTH3D_M_vSubVector(&stMove, (MTH3D_tdstVector *)&_p_stEndMatrix->stTransformMatrix.stCol_3, (MTH3D_tdstVector *)&_p_stStartMatrix->stTransformMatrix.stCol_3);
+
+    if (HIE_fn_SO_bHasABoxBoundingVolume(_hCharacter))
+    {
+        hParallelBoxStatic = (GEO_tdxHandleToParallelBox)_hCharacter->hCollideBoundingVolume;
+        memcpy(&stBackupParallelBox, hParallelBoxStatic, sizeof(GEO_tdstParallelBox));
+        if (MTH_M_bGreaterZero(MTH3D_M_xGetXofVector(&stMove)))
+            MTH3D_M_vSetXofVector(&(hParallelBoxStatic->stMaxPoint), MTH_M_xAdd(MTH3D_M_xGetXofVector(&(hParallelBoxStatic->stMaxPoint)), MTH3D_M_xGetXofVector(&stMove)))
+        else
+            MTH3D_M_vSetXofVector(&(hParallelBoxStatic->stMinPoint), MTH_M_xAdd(MTH3D_M_xGetXofVector(&(hParallelBoxStatic->stMinPoint)), MTH3D_M_xGetXofVector(&stMove)))
+
+        if (MTH_M_bGreaterZero(MTH3D_M_xGetYofVector(&stMove)))
+            MTH3D_M_vSetYofVector(&(hParallelBoxStatic->stMaxPoint), MTH_M_xAdd(MTH3D_M_xGetYofVector(&(hParallelBoxStatic->stMaxPoint)), MTH3D_M_xGetYofVector(&stMove)))
+        else
+            MTH3D_M_vSetYofVector(&(hParallelBoxStatic->stMinPoint), MTH_M_xAdd(MTH3D_M_xGetYofVector(&(hParallelBoxStatic->stMinPoint)), MTH3D_M_xGetYofVector(&stMove)))
+
+        if (MTH_M_bGreaterZero(MTH3D_M_xGetZofVector(&stMove)))
+            MTH3D_M_vSetZofVector(&(hParallelBoxStatic->stMaxPoint), MTH_M_xAdd(MTH3D_M_xGetZofVector(&(hParallelBoxStatic->stMaxPoint)), MTH3D_M_xGetZofVector(&stMove)))
+        else
+            MTH3D_M_vSetZofVector(&(hParallelBoxStatic->stMinPoint), MTH_M_xAdd(MTH3D_M_xGetZofVector(&(hParallelBoxStatic->stMinPoint)), MTH3D_M_xGetZofVector(&stMove)))
+    }
+    else
+    {
+        hBoundingSphereStatic = (GEO_tdxHandleToBoundingSphere)_hCharacter->hCollideBoundingVolume;
+        xBackupSphereRadius = hBoundingSphereStatic->xRadius;
+        hBoundingSphereStatic->xRadius = MTH_M_xAdd(hBoundingSphereStatic->xRadius, MTH3D_M_xNormVector(&stMove));
+    }
+
+    if (! fn_bCollSetGetCharacterNoCollisionWithProjectile         (hCollSet) ||
+        ! fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter (hCollSet) ||
+        ! fn_bCollSetGetCharacterNoCollisionWithMainCharacter      (hCollSet))
+    {
+
+        SECT_M_ForEachCharListInSector ( _hSector, hCharacterList, i )
+        {
+            hStaticCharacter = SECT_GetCharacterInList ( hCharacterList ) ;
+            if ( _hCharacter != hStaticCharacter )
+            {
+                fn_vNewTestStaticCollideFor2Characters (
+                    _hCharacter , hDynamicZDM , hStaticCharacter ,
+                    _p_stStartMatrix , _p_stEndMatrix
+                ) ;
+            }
+        }
+
+        if (! fn_bCollSetGetCharacterNoCollisionWithOtherSectors (hCollSet))
+        {
+            SECT_M_ForEachCollisionNodeInCollisionInteractionList ( _hSector , hCollisionList , i )
+            {
+                SECT_M_ForEachCharListInSector ( SECT_GetSectorInCollisionList ( hCollisionList ) , hCharacterList, j )
+                {
+                    hStaticCharacter = SECT_GetCharacterInList ( hCharacterList ) ;
+
+                    if ( _hCharacter != hStaticCharacter )
+                    {
+                        fn_vNewTestStaticCollideFor2Characters (
+                            _hCharacter , hDynamicZDM , hStaticCharacter ,
+                            _p_stStartMatrix , _p_stEndMatrix
+                        ) ;
+                    }
+                }
+            }
+        }
+    }
+
+    if (! fn_bCollSetGetCharacterNoCollisionWithMap (hCollSet) && ! SECT_fn_bIsThisSectorVirtual (_hSector))
+    {
+
+        COL_fn_vStaticCollisionWithPartOfTreeForSector (_hCharacter, _hSector, hDynamicZDM, _p_stStartMatrix, _p_stEndMatrix);
+
+        if (! fn_bCollSetGetCharacterNoCollisionWithOtherSectors (hCollSet))
+        {
+            SECT_M_ForEachCollisionNodeInCollisionInteractionList ( _hSector, hCollisionList, i )
+            {
+                HIE_tdstSuperObject *hSectorToCollide = SECT_GetSectorInCollisionList (hCollisionList);
+                if (! SECT_fn_bIsThisSectorVirtual (hSectorToCollide))
+                {
+                    COL_fn_vStaticCollisionWithPartOfTreeForSector (_hCharacter, hSectorToCollide, hDynamicZDM,
+                        _p_stStartMatrix, _p_stEndMatrix);
+                }
+            }
+        }
+    }
+
+    if (HIE_fn_SO_bHasABoxBoundingVolume(_hCharacter))
+    {
+        hParallelBoxStatic = (GEO_tdxHandleToParallelBox)_hCharacter->hCollideBoundingVolume;
+        memcpy(hParallelBoxStatic, &stBackupParallelBox, sizeof(GEO_tdstParallelBox));
+    }
+    else
+    {
+        hBoundingSphereStatic = (GEO_tdxHandleToBoundingSphere)_hCharacter->hCollideBoundingVolume;
+        hBoundingSphereStatic->xRadius = xBackupSphereRadius;
+    }
+
+    return;
+
+}
+
+void __cdecl COL_fn_vStaticCollisionWithPartOfTreeForSector(HIE_tdstSuperObject *_p_stEngineObj,
+HIE_tdstSuperObject *_p_stSuperObj,
+ACP_tdxHandleOfObject _p_stDynamicGeoColl,
+POS_tdstCompletePosition *_p_stStartMatrix,
+POS_tdstCompletePosition *_p_stEndMatrix)
+{
+    unsigned long p;
+    HIE_tdstSuperObject *pChild;
+    void *p_stStaticGeoColl;
+    void *hPhysicalObject;
+    void *hPhyCollSet;
+    GEO_tdxHandleToBoundingSphere hBoundingVolumeCharacter = NULL;
+    GEO_tdxHandleToParallelBox hParallelBoxStatic = NULL;
+    GEO_tdxHandleToBoundingSphere hBoundingSphereStatic = NULL;
+    void *hBoundingVolumeStatic;
+    long lType;
+
+    if (HIE_fn_SO_bIsNotPickable(_p_stSuperObj))
+    {
+        return;
+    }
+
+    hBoundingVolumeCharacter = _p_stEngineObj->hCollideBoundingVolume;
+    if (HIE_fn_SO_bHasABoxBoundingVolume(_p_stSuperObj))
+    {
+        hParallelBoxStatic = (GEO_tdxHandleToParallelBox)(_p_stSuperObj->hCollideBoundingVolume);
+        hBoundingVolumeStatic = (void *)hParallelBoxStatic;
+    }
+    else
+    {
+        hBoundingSphereStatic = (GEO_tdxHandleToBoundingSphere)(_p_stSuperObj->hCollideBoundingVolume);
+        hBoundingVolumeStatic = (void *)hBoundingSphereStatic;
+    }
+
+    if (hBoundingVolumeCharacter && hBoundingVolumeStatic)
+    {
+        if (! COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(hBoundingVolumeCharacter, _p_stEndMatrix,
+        hBoundingVolumeStatic, HIE_fn_hGetSuperObjectGlobalMatrix(_p_stSuperObj),
+        (ACP_tdxBool) HIE_fn_SO_bHasNoTransformationMatrix(_p_stSuperObj),
+        (ACP_tdxBool) HIE_fn_SO_bHasZoomInsteadOfScale(_p_stEngineObj),
+        (ACP_tdxBool) HIE_fn_SO_bHasABoxBoundingVolume(_p_stSuperObj)))
+        {
+            if (HIE_fn_SO_bCheckChildren(_p_stSuperObj))
+            {
+                HIE_M_ForEachChildOf(_p_stSuperObj, pChild, p)
+                {
+                    COL_fn_vStaticCollisionWithPartOfTreeForSector(_p_stEngineObj, pChild, _p_stDynamicGeoColl, _p_stStartMatrix, _p_stEndMatrix);
+                }
+                return;
+            }
+            else
+                return;
+        }
+    }
+
+    lType = HIE_fn_ulGetSuperObjectType(_p_stSuperObj);
+
+    if (lType & (HIE_C_ulIPO | HIE_C_ulIPO_Mirror))
+    {
+        hPhysicalObject = IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_p_stSuperObj));
+        hPhyCollSet = PO_fn_hGetCollideSet(hPhysicalObject);
+        if (hPhyCollSet)
+        {
+            p_stStaticGeoColl = PCS_fn_hGetZdrGeoObjOfPhysicalCollSet(hPhyCollSet);
+            COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(_p_stDynamicGeoColl, _p_stStartMatrix, _p_stEndMatrix,
+            (ACP_tdxHandleOfObject)p_stStaticGeoColl, HIE_fn_hGetSuperObjectGlobalMatrix(_p_stSuperObj),
+            (void *) _p_stSuperObj, COL_PC_C_wStaticObject,
+            (ACP_tdxBool) HIE_fn_SO_bHasNoTransformationMatrix(_p_stSuperObj),
+            (ACP_tdxBool) HIE_fn_SO_bHasZoomInsteadOfScale(_p_stEngineObj));
+        }
+    }
+
+    HIE_M_ForEachChildOf(_p_stSuperObj, pChild, p)
+    {
+        COL_fn_vStaticCollisionWithPartOfTreeForSector(_p_stEngineObj, pChild, _p_stDynamicGeoColl, _p_stStartMatrix, _p_stEndMatrix);
+    }
+}

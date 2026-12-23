@@ -24,6 +24,8 @@ int MaxMorphTask = -1;
 
 #include "GLI/VisuSet.h"
 
+extern void FUN_00412C10(GEO_tdstGeometricObject *p_stObj);
+
 void MOR_fn_vCleanMorph (MOR_tdstMorphStruct * mp)
 {
 	if( mp -> bInUse == FALSE)
@@ -131,6 +133,63 @@ extern void FUN_0053a740(MOR_tdstMorphStruct *mp);
 void FUN_0053AD50(ACP_tdxIndex _xIndex)
 {
     FUN_0053a740(&MorphList[_xIndex]);
+}
+
+void __cdecl MOR_fn_vDeleteGeometricObject(ACP_tdxHandleOfObject *_ppGeometricObject)
+{
+    GEO_tdstGeometricObject **ppGeo = (GEO_tdstGeometricObject **)_ppGeometricObject;
+    GEO_tdstGeometricObject  *pGeo  = *ppGeo;
+    long i;
+
+    pGeo->d_stListOfEdgesDI = NULL;
+    pGeo->xNbEdgesDI = 0;
+    FUN_00412C10(pGeo);
+
+    for (i = 0; i < pGeo->xNbElements; i++)
+    {
+        switch (pGeo->d_xListOfElementsTypes[i])
+        {
+        case GEO_C_xElementPoints:
+            HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
+            break;
+        case GEO_C_xElementLines:
+            HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
+            break;
+        case GEO_C_xElementFaceMapDescriptors:
+            HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
+            break;
+        case GEO_C_xElementSprites:
+            HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
+            break;
+        case GEO_C_xElementSpheres:
+            HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
+            break;
+        case GEO_C_xElementAlignedBoxes:
+            HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
+            break;
+        case GEO_C_xElementCones:
+            HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
+            break;
+        case GEO_C_xElementTMeshes:
+            HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
+            break;
+        case GEO_C_xElementIndexedTriangles:
+            HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
+            break;
+        case 12:
+            HMU_fn_vFree((void **)&pGeo->d_stListOfElements[i], 1);
+            break;
+        }
+    }
+
+    HMU_fn_vFree((void **)&pGeo->d_stListOfPoints, 1);
+    HMU_fn_vFree((void **)&pGeo->d_stListOfPointsNormals, 1);
+    HMU_fn_vFree((void **)&pGeo->d_xListOfElementsTypes, 1);
+    HMU_fn_vFree((void **)&pGeo->d_stListOfElements, 1);
+    if (pGeo->xNbEdges)
+        HMU_fn_vFree((void **)&pGeo->d_stListOfEdges, 1);
+    HMU_fn_vFree((void **)&pGeo, 1);
+    *ppGeo = NULL;
 }
 
 /* 0x0053B2D0 */

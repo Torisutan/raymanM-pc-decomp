@@ -112,6 +112,36 @@ void __cdecl fn_vDestroyConcatFileHandle(FIL_tdxHandleToConcatFile hConcatFile)
     HMU_fn_vFree((void **)&hConcatFile, 1);
 }
 
+unsigned char __cdecl FIL_fn_bSetConcatPathElement(FIL_tdxHandleToConcatFile hConcatFile,
+                                                    unsigned long ulPathNumber,
+                                                    char *p_szPathName)
+{
+    unsigned char bResult;
+
+    bResult = 0;
+    if (ulPathNumber < hConcatFile->ulNumberOfPath) {
+        hConcatFile->d_szPathList[ulPathNumber] = (char *)HMU_fn_p_vMalloc(strlen(p_szPathName) + 1, 1);
+        strcpy(hConcatFile->d_szPathList[ulPathNumber], p_szPathName);
+        bResult = 1;
+    }
+    return bResult;
+}
+
+unsigned char __cdecl FIL_fn_bSetConcatFileElement(FIL_tdxHandleToConcatFile hConcatFile,
+                                                    unsigned long ulFileNumber,
+                                                    char *p_szFileName)
+{
+    unsigned char bResult;
+
+    bResult = 0;
+    if (ulFileNumber < hConcatFile->ulNumberOfFile) {
+        hConcatFile->d_stConcatFileElement[ulFileNumber].p_szFileName = (char *)HMU_fn_p_vMalloc(strlen(p_szFileName) + 1, 1);
+        strcpy(hConcatFile->d_stConcatFileElement[ulFileNumber].p_szFileName, p_szFileName);
+        bResult = 1;
+    }
+    return bResult;
+}
+
 /* 0x0044A300 */
 void __cdecl FIL_fn_vBuildConcatCompleteFileName(char *szCompleteFilename,
                                                   FIL_tdxHandleToConcatFile hConcatFile,
@@ -309,6 +339,106 @@ void __cdecl FIL_fn_vCloseConcatFile(FIL_tdxHandleToConcatFile *hConcatFile)
     }
 }
 
+FIL_tdxHandleToFileInConcatFile __cdecl FIL_fn_hOpenFileInConcatFile(
+    FIL_tdxHandleToConcatFile hConcatFile,
+    char *p_szPath,
+    char *p_szFilename)
+{
+    unsigned char bFound;
+    char *pcBasename;
+    char *pcSlash;
+    FIL_tdstFileInConcatFile *pHandle;
+    unsigned long uLen;
+    FILE *pFile;
+    unsigned long ulIdx;
+    char szCompleteName[260];
+
+    pHandle = NULL;
+    bFound  = 0;
+
+    while ((pcSlash = strchr(p_szFilename, '/')) != NULL)
+        *pcSlash = '\\';
+
+    pcBasename = strrchr(p_szFilename, '\\');
+    if (pcBasename == NULL)
+        pcBasename = p_szFilename;
+    else
+        pcBasename++;
+
+    if (hConcatFile != NULL)
+    {
+        for (ulIdx = 0; (ulIdx < hConcatFile->ulNumberOfFile) && !bFound; ulIdx++)
+        {
+            if (_stricmp(pcBasename, hConcatFile->d_stConcatFileElement[ulIdx].p_szFileName) == 0)
+            {
+
+                FIL_fn_vBuildConcatCompleteFileName(szCompleteName, hConcatFile, ulIdx);
+                if (_stricmp(p_szFilename, szCompleteName) == 0)
+                {
+                    bFound  = 1;
+                    pHandle = (FIL_tdstFileInConcatFile *)HMU_fn_p_vMalloc(sizeof(FIL_tdstFileInConcatFile), 1);
+                    pHandle->bUseConcatFile   = 1;
+                    pHandle->p_stFile         = hConcatFile->p_stFile;
+                    pHandle->ulFileLength     = hConcatFile->d_stConcatFileElement[ulIdx].ulFileLength;
+                    pHandle->ulFileActualSeek = hConcatFile->d_stConcatFileElement[ulIdx].lOffset;
+                    pHandle->ulFileEndSeek    = hConcatFile->d_stConcatFileElement[ulIdx].lOffset + hConcatFile->d_stConcatFileElement[ulIdx].ulFileLength;
+                    if (hConcatFile->bUseXorCode == 0 && hConcatFile->bUseCheckSum == 0)
+                    {
+                        pHandle->ulFileXorCode  = 0;
+                        pHandle->ulFileCheckSum = 0;
+                    }
+                    else
+                    {
+                        pHandle->ulFileXorCode  = hConcatFile->d_stConcatFileElement[ulIdx].ulXorCode;
+                        pHandle->ulFileCheckSum = hConcatFile->d_stConcatFileElement[ulIdx].ulCheckSum;
+                    }
+                    pHandle->ulCacheCheckSum = 0;
+                    if (hConcatFile->d_stConcatFileElement[ulIdx].ulFileLength > 0x40000)
+                    {
+                        pHandle->p_ucCache   = (unsigned char *)HMU_fn_p_vMalloc(0x40000, 1);
+                        pHandle->ulCacheSize = 0x40000;
+                    }
+                    else
+                    {
+                        pHandle->p_ucCache   = (unsigned char *)HMU_fn_p_vMalloc(hConcatFile->d_stConcatFileElement[ulIdx].ulFileLength, 1);
+                        pHandle->ulCacheSize = hConcatFile->d_stConcatFileElement[ulIdx].ulFileLength;
+                    }
+                    pHandle->ulCacheSeek = pHandle->ulCacheSize;
+                }
+            }
+        }
+    }
+
+    if (!bFound) {
+        sprintf(szCompleteName, "%s\\%s", p_szPath, p_szFilename);
+        uLen  = FIL_fn_ulGetFileSize(szCompleteName);
+        pFile = fopen(szCompleteName, "rb");
+        if (pFile != NULL) {
+            pHandle = (FIL_tdstFileInConcatFile *)HMU_fn_p_vMalloc(sizeof(FIL_tdstFileInConcatFile), 1);
+            pHandle->bUseConcatFile   = 0;
+            pHandle->p_stFile         = pFile;
+            pHandle->ulFileActualSeek = 0;
+            pHandle->ulFileEndSeek    = uLen;
+            pHandle->ulFileXorCode    = 0;
+            pHandle->ulFileCheckSum   = 0;
+            pHandle->ulCacheCheckSum  = 0;
+            if (uLen > 0x40000)
+            {
+                pHandle->p_ucCache   = (unsigned char *)HMU_fn_p_vMalloc(0x40000, 1);
+                pHandle->ulCacheSize = 0x40000;
+            }
+            else
+            {
+                pHandle->p_ucCache   = (unsigned char *)HMU_fn_p_vMalloc(uLen, 1);
+                pHandle->ulCacheSize = uLen;
+            }
+            pHandle->ulCacheSeek = pHandle->ulCacheSize;
+        }
+    }
+
+    return pHandle;
+}
+
 unsigned long __cdecl FIL_vFillCacheFromFile(FIL_tdstFileInConcatFile *hHandleToFile)
 {
     unsigned long ulBytesRead;
@@ -359,4 +489,50 @@ void __cdecl FIL_fn_vCloseFileInConcatFile(FIL_tdxHandleToFileInConcatFile *hHan
         HMU_fn_vFree((void **)hHandleToFile, 1);
         *hHandleToFile = NULL;
     }
+}
+
+#define FIL_M_ulMin(a, b) (((a) <= (b)) ? (a) : (b))
+
+long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNumber,
+                                          FIL_tdxHandleToFileInConcatFile hHandleToFile)
+{
+    unsigned long ulBytesAsked;
+    unsigned long ulBytesNeeded;
+    long          lItemsRead;
+    unsigned char *pOut;
+
+    lItemsRead = 0;
+    if (hHandleToFile != NULL)
+    {
+        ulBytesAsked = lSize * lNumber;
+        if ((long)ulBytesAsked > 0)
+        {
+
+            ulBytesNeeded = FIL_M_ulMin(ulBytesAsked, hHandleToFile->ulFileEndSeek - hHandleToFile->ulFileActualSeek - hHandleToFile->ulCacheSeek + hHandleToFile->ulCacheSize);
+            lItemsRead = (long)ulBytesNeeded / lSize;
+            pOut = (unsigned char *)p_vBuffer;
+            while (ulBytesNeeded)
+            {
+                if (ulBytesNeeded + hHandleToFile->ulCacheSeek <= hHandleToFile->ulCacheSize)
+                {
+
+                    memcpy(pOut, hHandleToFile->p_ucCache + hHandleToFile->ulCacheSeek, ulBytesNeeded);
+                    hHandleToFile->ulCacheSeek += ulBytesNeeded;
+                    pOut += ulBytesNeeded;
+                    ulBytesNeeded = 0;
+                }
+                else if (hHandleToFile->ulCacheSeek < hHandleToFile->ulCacheSize)
+                {
+
+                    memcpy(pOut, hHandleToFile->p_ucCache + hHandleToFile->ulCacheSeek, hHandleToFile->ulCacheSize - hHandleToFile->ulCacheSeek);
+                    ulBytesNeeded -= hHandleToFile->ulCacheSize - hHandleToFile->ulCacheSeek;
+                    pOut += hHandleToFile->ulCacheSize - hHandleToFile->ulCacheSeek;
+                    hHandleToFile->ulCacheSeek = hHandleToFile->ulCacheSize;
+                }
+                else
+                    FIL_vFillCacheFromFile(hHandleToFile);
+            }
+        }
+    }
+    return lItemsRead;
 }

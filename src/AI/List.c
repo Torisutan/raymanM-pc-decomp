@@ -121,7 +121,9 @@ Bool fn_bFindPersoInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_Perso)
     if (p_List->ucNbElt==0)
         return 0;
 
-    for (ucPosition=0; (ucPosition < p_List->ucNbElt) && ( p_List->p_hTabElt[ucPosition] != p_Perso); ucPosition++) {};
+    ucPosition = 0;
+    while ((ucPosition < p_List->ucNbElt) && ( p_List->p_hTabElt[ucPosition] != p_Perso))
+        ucPosition++;
     return ((Bool) (ucPosition < p_List->ucNbElt) );
 }
 

@@ -228,6 +228,113 @@ long TMR_PC_g_ulCpuSignature;
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+extern unsigned long FUN_0053EEC0(void);
+extern long FUN_0053F280(void);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* 0x0053E570 */
 void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
 {
@@ -261,44 +368,6 @@ void fn_vSubTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
         stOp1->m_ulHighPart -= stOp2->m_ulHighPart;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* 0x0053E600 */
 short TMR_fn_wInitLibrary( void )
@@ -338,11 +407,6 @@ short TMR_fn_wInitLibrary( void )
 
     return (0);
 }
-
-
-
-
-
 
 /* 0x0053E6A0 */
 short __stdcall TMR_fn_wCreateTimer( short wTimerType )
@@ -384,8 +448,6 @@ short __stdcall TMR_fn_wCreateTimer( short wTimerType )
 
     return (i);
 }
-
-
 
 /* 0x0053E7D0 */
 short __stdcall TMR_fn_wStartTimer( short wTimerHandle )
@@ -430,14 +492,6 @@ short __stdcall TMR_fn_wStartTimer( short wTimerHandle )
 
     return (0);
 }
-
-
-
-
-
-
-
-
 
 /* 0x0053E900 */
 short __stdcall TMR_fn_wStopTimer( short wTimerHandle )
@@ -493,8 +547,6 @@ short __stdcall TMR_fn_wStopTimer( short wTimerHandle )
     return (0);
 }
 
-
-
 /* 0x0053EA50 */
 short __stdcall TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stValue )
 {
@@ -525,8 +577,6 @@ short __stdcall TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stVal
 
     return (0);
 }
-
-
 
 /* 0x0053EB20 */
 short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCount)
@@ -596,9 +646,6 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCo
     return (0);
 }
 
-
-
-
 /* 0x0053ECC0 */
 short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
 {
@@ -635,13 +682,6 @@ short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
     return (0);
 }
 
-
-
-
-
-
-
-
 /* 0x0053EDB0 */
 short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency )
 {
@@ -666,28 +706,55 @@ short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p
 }
 
 
+unsigned long __cdecl TMR_PC_fn_ulCalibrateTscFreq(void)
+{
+    unsigned __int64 u64Start;
+    unsigned __int64 u64End;
+    DWORD            ulT0;
+    DWORD            ulElapsed;
+    unsigned long    ulStartLo;
+    unsigned long    ulEndLo;
+    unsigned long    ulDelta;
 
+    ulT0 = timeGetTime();
+    TMR_PC_fn_vReadTSC(&u64Start);
+    do {
+        ulElapsed = timeGetTime() - ulT0;
+    } while (ulElapsed < 1000);
+    TMR_PC_fn_vReadTSC(&u64End);
 
+    ulStartLo = (unsigned long)u64Start;
+    ulEndLo   = (unsigned long)u64End;
+    if (ulEndLo > ulStartLo) {
+        ulDelta = ulEndLo - ulStartLo;
+    } else {
+        ulDelta = (ulEndLo - ulStartLo) - 1;
+    }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    if (ulDelta < 63000000)  return 60000000;
+    if (ulDelta < 68000000)  return 66600000;
+    if (ulDelta < 80000000)  return 75000000;
+    if (ulDelta < 94000000)  return 90000000;
+    if (ulDelta < 106000000) return 100000000;
+    if (ulDelta < 125000000) return 120000000;
+    if (ulDelta < 138000000) return 133300000;
+    if (ulDelta < 155000000) return 150000000;
+    if (ulDelta < 170000000) return 166600000;
+    if (ulDelta < 185000000) return 180000000;
+    if (ulDelta < 205000000) return 200000000;
+    if (ulDelta < 240000000) return 233300000;
+    if (ulDelta < 272000000) return 266600000;
+    if (ulDelta < 310000000) return 300000000;
+    if (ulDelta < 340000000) return 333300000;
+    if (ulDelta < 356000000) return 350000000;
+    if (ulDelta < 380000000) return 366600000;
+    if (ulDelta < 425000000) return 400000000;
+    if (ulDelta < 475000000) return 450000000;
+    if (ulDelta < 525000000) return 500000000;
+    if (ulDelta < 575000000) return 550000000;
+    if (ulDelta < 625000000) ulDelta = 600000000;
+    return ulDelta;
+}
 
 /* 0x0053F070 */
 void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
@@ -724,13 +791,6 @@ void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
         TMR_PC_g_bTimerPeriodSet = 1;
     }
 }
-
-
-
-
-
-extern unsigned long FUN_0053EEC0(void);
-extern long FUN_0053F280(void);
 
 
 unsigned long fn_ulTimerTickPerSecond(short xType)
@@ -777,21 +837,6 @@ unsigned long __cdecl fn_ulTimerEventTickPerSecond(short channel)
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 extern void __cdecl TMR_PC_fn_vReadTSC(unsigned __int64 *p_uOut);
 extern int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void);
 void __cdecl fn_vTimerGetCounter(short i_TypeOfCount, void *p_vTarget)
@@ -823,4 +868,73 @@ void fn_vTimerWait(unsigned long ulTicksToWait)
 
     while (timeGetTime() - ulStart < ulTicksToWait)
         ;
+}
+
+
+int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void)
+{
+    int bResult = 0;
+    long lCpuType;
+
+    if (TMR_PC_fn_bHasCPUID())
+    {
+        TMR_PC_g_ulCpuSignature = TMR_PC_fn_ulGetCPUSignature();
+        TMR_PC_fn_ulReadCpuVendorString();
+
+        if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "GenuineIntel") == 0)
+        {
+            switch ((TMR_PC_g_ulCpuSignature >> 8) & 0xf)
+            {
+            case 4:
+                lCpuType = 486;
+                break;
+            case 5:
+                lCpuType = 586;
+                bResult = 1;
+                break;
+            case 6:
+                lCpuType = 686;
+                bResult = 1;
+                break;
+            }
+        }
+        else if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "AuthenticAMD") == 0)
+        {
+            switch (TMR_PC_g_ulCpuSignature & 0xff0)
+            {
+            case 0x500:
+                lCpuType = 486;
+                break;
+            case 0x510:
+                lCpuType = 586;
+                break;
+            case 0x520:
+            case 0x530:
+            case 0x560:
+            case 0x570:
+            case 0x580:
+            case 0x590:
+                lCpuType = 586;
+                bResult = 1;
+                break;
+            }
+        }
+        else if (strcmp((const char *)TMR_PC_g_aucCpuVendor, "CyrixInstead") == 0)
+        {
+            switch ((TMR_PC_g_ulCpuSignature >> 8) & 0xf)
+            {
+            case 4:
+                lCpuType = 486;
+                break;
+            case 5:
+                lCpuType = 586;
+                break;
+            case 6:
+                lCpuType = 686;
+                bResult = 1;
+                break;
+            }
+        }
+    }
+    return bResult;
 }

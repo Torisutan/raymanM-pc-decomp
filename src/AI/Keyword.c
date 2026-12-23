@@ -31,6 +31,25 @@ extern tdst_WhileInfo a_stWhileInfo[50];
 extern int iNumWhile;
 
 
+tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(
+    tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit);
+
+char gcSimulateRelease = 1;
+
+
+char gcSimulateNotU64 = 0;
+
+
+
+
+
+
+
+#include "GAM/ObjType.h"
+#include "GAM/Macros.h"
+#include "AI/AI_Struc.h"
+
+
 tdstNodeInterpret* fn_p_stNoActionKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.p_stMacro = NULL;
@@ -48,19 +67,12 @@ tdstNodeInterpret *__cdecl fn_p_stMeKeyWord(
 }
 
 
-
-tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(
-    tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit);
-
-
-
 tdstNodeInterpret* fn_p_stMainActorKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.p_stEngObjValue = (MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->ulTypeOfLinkedObject != 2) ? NULL : MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode())->hLinkedObject.p_stCharacter;
     p_stValue->eType = E_vt_Perso;
     return p_stTree;
 }
-
 
 
 tdstNodeInterpret* fn_p_stNoInputKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
@@ -77,7 +89,6 @@ tdstNodeInterpret* fn_p_stNoSuperObjectKeyWord(HIE_tdstSuperObject* p_SuperObjPe
     p_stValue->eType = E_vt_SuperObject;
     return p_stTree;
 }
-
 
 
 tdstNodeInterpret* fn_p_stNoSOLinksWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
@@ -120,7 +131,6 @@ tdstNodeInterpret* fn_p_stEmptyTextKeyWord(HIE_tdstSuperObject* p_SuperObjPerso,
 }
 
 
-
 tdstNodeInterpret* fn_p_stCapsNullKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.ulValue = 0;
@@ -145,7 +155,6 @@ tdstNodeInterpret* fn_p_stNoGMTKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tds
 }
 
 
-
 tdstNodeInterpret* fn_p_stNoVMTKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
     p_stValue->uParam.hVisualMaterial = NULL;
@@ -155,10 +164,10 @@ tdstNodeInterpret* fn_p_stNoVMTKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tds
 
 
 tdstNodeInterpret *__cdecl fn_p_stElseKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
-	p_stTree--;
-	return fn_p_stSkipThenElseParameter(p_stTree, p_stTree);
+    p_stTree--;
+    return fn_p_stSkipThenElseParameter(p_stTree, p_stTree);
 }
 
 /* 0x00501BD0 */
@@ -176,13 +185,6 @@ tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(tdstNodeInterpret *p_stT
 	return p_stTree;
 }
 
-
-char gcSimulateRelease = 1;
-
-
-char gcSimulateNotU64 = 0;
-
-
 /* 0x00501C10 */
 tdstNodeInterpret *__cdecl fn_p_stIfDebug(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
@@ -197,7 +199,6 @@ tdstNodeInterpret *__cdecl fn_p_stIfDebug(
 	M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
     return(p_stTree);
 }
-
 
 /* 0x00501C50 */
 tdstNodeInterpret *__cdecl fn_p_stIfNotU64(
@@ -215,17 +216,100 @@ tdstNodeInterpret *__cdecl fn_p_stIfNotU64(
 }
 
 
+tdstNodeInterpret *__cdecl fn_p_stIfKeyWord(
+HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+    tdstNodeInterpret	*p_stTreeInit=p_stTree-1;
+    char				cMax;
+    char				cInvert = 0;
+
+    if(M_eKeyWordIdInterpret(p_stTreeInit) == eKeyWord_If)
+    {
+        M_EvalNextParameter(p_stValue);
+    }
+    else
+    {
+        switch(M_eKeyWordIdInterpret(p_stTreeInit))
+        {
+        case eKeyWord_IfNot2:
+            cInvert = 1;
+        case eKeyWord_If2:
+            cMax = gcGlobAleat & 0x01;
+            goto ComIf;
+        case eKeyWord_IfNot4:
+            cInvert = 1;
+        case eKeyWord_If4:
+            cMax = gcGlobAleat & 0x03;
+            goto ComIf;
+        case eKeyWord_IfNot8:
+            cInvert = 1;
+        case eKeyWord_If8:
+            cMax = gcGlobAleat & 0x07;
+            goto ComIf;
+        case eKeyWord_IfNot16:
+            cInvert = 1;
+        case eKeyWord_If16:
+            cMax = gcGlobAleat & 0x0F;
+            goto ComIf;
+        case eKeyWord_IfNot32:
+            cInvert = 1;
+        case eKeyWord_If32:
+            cMax = gcGlobAleat & 0x1F;
+            goto ComIf;
+        case eKeyWord_IfNot64:
+            cInvert = 1;
+        case eKeyWord_If64:
+            cMax = gcGlobAleat & 0x3F;
+            goto ComIf;
+            ComIf:
+            if(cMax)
+            {
+                M_GetSetParam_lValue(p_stValue) = 0;
+                p_stTree = fn_p_stSkipThenElseParameter(p_stTreeInit, p_stTree);
+            }
+            else
+            {
+                M_EvalNextParameter(p_stValue);
+                if (cInvert)
+                    M_GetSetParam_lValue(p_stValue) = M_GetSetParam_lValue(p_stValue) != 0 ? 0 : 1;
+            }
+            break;
+
+        case eKeyWord_IfNot:
+            M_EvalNextParameter(p_stValue);
+            M_GetSetParam_lValue(p_stValue) = M_GetSetParam_lValue(p_stValue) != 0 ? 0 : 1;
+            break;
+
+        default:
+            break;
+
+        }
+    }
 
 
 
 
+    if (M_GetSetParam_lValue(p_stValue) != 0)
+        {
+        p_stTree++;
+    }
+    else
+        {
+        if (!M_IsTheEndOfTree(p_stTree))
+            p_stTree = fn_p_stSkipThenElseParameter(p_stTree, p_stTreeInit);
 
-
-
-#include "GAM/ObjType.h"
-#include "GAM/Macros.h"
-#include "AI/AI_Struc.h"
-
+        if (M_DepthInterpret(p_stTree) == M_DepthInterpret(p_stTreeInit))
+        {
+            if (   (M_GetTypeInterpret(p_stTree) == E_ti_KeyWord)
+                && (M_eKeyWordIdInterpret(p_stTree) == eKeyWord_Else))
+            {
+                p_stTree++;
+            }
+        }
+    }
+    M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
+    return(p_stTree);
+}
 
 
 tdstNodeInterpret* fn_p_stSkipWhile(tdstNodeInterpret* p_stTreeInit)
@@ -261,6 +345,23 @@ tdstNodeInterpret* fn_p_stSkipWhile(tdstNodeInterpret* p_stTreeInit)
 }
 
 
+tdstNodeInterpret* fn_p_stWhileKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
+{
+    tdstNodeInterpret* p_stTreeInit = p_stTree - 1;
+    tdstGetSetParam stValue = { 0 };
+    tdst_WhileInfo* p_stWhileInfo = &a_stWhileInfo[iNumWhile];
+
+    p_stWhileInfo->TreeInit = p_stTreeInit;
+    p_stWhileInfo->TreeCondition = p_stTree;
+    p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stValue);
+    if (!stValue.uParam.lValue) return fn_p_stSkipWhile(p_stTreeInit);
+    p_stWhileInfo->Tree = p_stTree;
+    iNumWhile++;
+    p_stValue->uParam.lValue = 0;
+    p_stValue->eType = E_vt_MetaActionReturn;
+    return p_stTree;
+}
+
 
 tdstNodeInterpret* fn_p_stThenKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {
@@ -283,53 +384,53 @@ tdstNodeInterpret* fn_p_stEndWhileKeyWord(HIE_tdstSuperObject* p_SuperObjPerso, 
 
 
 tdstNodeInterpret *__cdecl fn_p_stEngineGotoKeyWord(
-    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
-	char szForErrorString[200];
-	tdstNodeInterpret *p_stTempTree;
-	long lValue;
+    char szForErrorString[200];
+    tdstNodeInterpret *p_stTempTree;
+    long lValue;
 
-	M_EvalNextParameter(p_stValue);
-	lValue = M_ReturnParam_lValue(p_stValue);
+    M_EvalNextParameter(p_stValue);
+    lValue = M_ReturnParam_lValue(p_stValue);
 
-	M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
+    M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
 
-	if (lValue == 0)
-	{
-		sprintf(szForErrorString,"parameter zero in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
-		M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
-	}
-	else
-		if (lValue < 0)
-		{
-			tdstNodeInterpret *p_stBeginTree = M_GetNodeInterpret(M_GetRuleN(g_p_stIntelligence, g_ucNRule));
-			p_stTempTree = p_stTree+lValue;
-			if (p_stTempTree < p_stBeginTree)
-			{
-				sprintf(szForErrorString,"out of interpret tree (negative) in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
-				M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
-			}
-			else
-				return p_stTempTree;
-		}
-		else
+    if (lValue == 0)
+    {
+        sprintf(szForErrorString,"parameter zero in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
+        M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
+    }
+    else
+        if (lValue < 0)
+    {
+        tdstNodeInterpret *p_stBeginTree = M_GetNodeInterpret(M_GetRuleN(g_p_stIntelligence, g_ucNRule));
+        p_stTempTree = p_stTree+lValue;
+        if (p_stTempTree < p_stBeginTree)
+        {
+            sprintf(szForErrorString,"out of interpret tree (negative) in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
+            M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
+        }
+        else
+            return p_stTempTree;
+    }
+    else
 
-		{
-			long i;
-			p_stTempTree = p_stTree;
-			for (i = 0; i < lValue; i++)
-			{
-				if (M_IsTheEndOfTree(p_stTempTree))
-				{
-					sprintf(szForErrorString,"out of interpret tree (positive) in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
-					M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
-					return p_stTree;
-				}
-				else
-					p_stTempTree++;
-			}
-			return p_stTempTree;
+    {
+        long i;
+        p_stTempTree = p_stTree;
+        for (i = 0; i < lValue; i++)
+        {
+            if (M_IsTheEndOfTree(p_stTempTree))
+            {
+                sprintf(szForErrorString,"out of interpret tree (positive) in %s", AI_M_szGetSuperObjectName(p_SuperObjPerso));
+                M_AIWarningErrorAndNeverStopForDebug(E_uwAIWarningEngineGoto,C_ucErmOpenInfoWindow,szForErrorString);
+                return p_stTree;
+            }
+            else
+                p_stTempTree++;
+        }
+        return p_stTempTree;
 
-		}
-		return(p_stTree);
+    }
+    return(p_stTree);
 }

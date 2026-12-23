@@ -69,6 +69,24 @@ void __cdecl fn_vStdGamePlayerFreeInitValueSAI(MS_tdxHandleToStandardGame h_StdG
 void __cdecl fn_vStdGamePlayerSavedValueSAI(MS_tdxHandleToStandardGame h_StdGame);
 
 
+MS_tdxHandleToStandardGame __cdecl fn_h_StdGameRealAlloc(void)
+{
+    MS_tdxHandleToStandardGame h_StdGame;
+
+    h_StdGame = (MS_tdxHandleToStandardGame)M_p_GameMallocInHLM(fn_ulStdGameSizeOf());
+    fn_vStandardGameSetAICustomBits(h_StdGame,0);
+    fn_vStandardGameSetTransparencyZoneMin(h_StdGame,C_TRANSPARENCY_ZONE_MIN);
+    fn_vStandardGameSetTransparencyZoneMax(h_StdGame,C_TRANSPARENCY_ZONE_MAX);
+    fn_vStandardGameSetIsDesactivateAtAll(h_StdGame,0);
+    fn_vStandardGameSetIsActivable(h_StdGame,1);
+    fn_vStandardGameSetHitPoints(h_StdGame,0);
+    fn_vStandardGameSetHitPointsMax(h_StdGame,0);
+    fn_vStandardGameSetTooFarLimit(h_StdGame,C_TOOFARLIMIT_INIT);
+    fn_vStandardGameSetInitFlagWhenOutOfZone(h_StdGame,5);
+    fn_vStandardGameSetInitFlagWhenDeadOrTaken(h_StdGame,2);
+    return(h_StdGame);
+}
+
 
 void fn_vStdGameFree(tdstEngineObject* p_stObject)
 {

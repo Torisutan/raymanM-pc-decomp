@@ -18,6 +18,11 @@
 #include "HIE/HieSpObj.h"
 #include "SND/sndtype.h"
 
+extern int g_lSoundObjectTypeVoice;
+extern unsigned short g_DEMO_AutoPlay;
+extern int SND_CALL SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
+extern unsigned char FUN_004488D0(tdstEvent *_p_stEvent);
+#include "AI/FuncRay2.h"
 /* 0x00448060 */
 void fn_vInitAllEvents(HIE_tdstSuperObject *p_stSuperObject, unsigned short uwFirstFrame)
 {
@@ -241,6 +246,86 @@ void fn_vPlayEventsSinceLastOneNoLoop( HIE_tdstSuperObject *p_stSuperObject )
 
 static long GAM_PC_g_lSnapShotCounter;
 
+void __cdecl fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperObject *p_stSuperObject)
+{
+    SND_tduRefEvt SoundEvt;
+
+	switch( GAM_fn_ucGetTypeOfEvent(p_stEvent) )
+	{
+	case C_ucSOUND_EVENT :
+		{
+			long lChannel, lType, lSemaphore, lPriority;
+
+			if (p_stEvent->uwIsLocalized)
+			{
+				lChannel = (long)fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(p_stSuperObject,3dData)),p_stEvent->uwChannelNumber);
+				if (!lChannel)
+					lChannel = -1;
+			}
+			else
+				lChannel = -1;
+			lType = g_lSoundObjectTypeAnim;
+			SoundEvt.pstPtr=GAM_fn_p_xGetEventOfEvent(p_stEvent);
+			lPriority = FUN_004488D0(p_stEvent);
+			lSemaphore = GAM_fn_ulGetBinaryEventIdOfEvent(p_stEvent);
+			if (lSemaphore != -3)
+				lType = g_lSoundObjectTypeVoice;
+			if (!g_DEMO_AutoPlay)
+				SND_fn_s32SendRequestSemaphoreSound(lSemaphore,(long)p_stSuperObject,lChannel,lType,SoundEvt,lPriority,NULL);
+		}
+		break;
+
+	case C_ucGENERATE_EVENT :
+		{
+			MS_tdxHandleTo3dData h3dData = M_GetMSHandle(p_stSuperObject,3dData);
+
+			if (h3dData->h_CurrentCineActor && h3dData->h_CurrentCineActor->pCine)
+				h3dData->h_CurrentCineActor->pCine->lGenerateEvent = (long)GAM_fn_p_xGetEventOfEvent(p_stEvent);
+		}
+		break;
+
+	case C_ucGENERIC_EVENT :
+		{
+			long lEvent;
+			unsigned char ucTypeOfEvent;
+			HIE_tdstSuperObject *hSupObjTakenObject;
+
+			lEvent=(long)GAM_fn_p_xGetEventOfEvent(p_stEvent);
+			ucTypeOfEvent=(unsigned char)(lEvent&0xff);
+
+			if ( (ucTypeOfEvent >= C_ucEvent_User0) && (ucTypeOfEvent <= C_ucEvent_User7) )
+			{
+				MTH3D_tdstVector stPosition;
+
+				hSupObjTakenObject = fn_hGetSuperObjectInChannel(fn_h3dDataGetChannelSOList(M_GetMSHandle(p_stSuperObject,3dData)),p_stEvent->uwChannelNumber);
+				if ( hSupObjTakenObject )
+				{
+					unsigned long ulCustomBits = fn_ulStandardGameGetCustomBitsSO(p_stSuperObject);
+
+					if(!(ulCustomBits & GAM_C_CustBitNeedModuleMatrices))
+					{
+						fn_vStandardGameSetCustomBitsSO(p_stSuperObject,ulCustomBits|GAM_C_CustBitNeedModuleMatrices);
+						PLA_fn_vRefreshGlobalMatrixUnderCharacter(p_stSuperObject);
+						fn_vStandardGameSetCustomBitsSO(p_stSuperObject,ulCustomBits);
+					}
+
+					POS_fn_vGetTranslationVector(HIE_fn_hGetSuperObjectGlobalMatrix(hSupObjTakenObject), &stPosition);
+					fn_v3dDataSetUserEventFlag
+						(
+						M_GetMSHandle(p_stSuperObject,3dData),
+						(unsigned char) (ucTypeOfEvent - C_ucEvent_User0),
+						TRUE,
+						&stPosition
+						);
+				}
+			}
+		}
+		break;
+	default :
+		break;
+	}
+}
+
 unsigned short __cdecl fn_uwGetNbEngineFrameSinceLastMechEvent(HIE_tdstSuperObject *p_stSuperObject)
 {
     return M_GetMSHandle(p_stSuperObject, 3dData)->uwNbEngineFrameSinceLastMechEvent;
@@ -321,9 +406,6 @@ void fn_vDesInitAllSubEvents(HIE_tdstSuperObject *_hCharacter, tdstSubAnimInUse 
 
 extern HIE_tdstSuperObject* fn_hGetChannelSuperObject(tdst3dData* h_3dData, unsigned short uwChannel);
 extern int g_lSoundObjectTypeAmbiance;
-extern int g_lSoundObjectTypeVoice;
-extern unsigned short g_DEMO_AutoPlay;
-extern int SND_CALL SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 
 void fn_vPlaySubEventsSinceLastOneNoLoop(HIE_tdstSuperObject* _hCharacter, tdstSubAnimInUse* hNewSubAnimInUse)
 {

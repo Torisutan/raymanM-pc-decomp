@@ -19,6 +19,38 @@
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/light.h"
 
+GEO_tdxHandleToVisualSet GLI_p_stCreateTMPVisualSet(long lNbLOD)
+{
+    GEO_tdstVisualSet *p_stLocalVS;
+    ACP_tdxIndex xLodCounter;
+
+    p_stLocalVS = (GEO_tdstVisualSet *)TMP_M_p_Malloc(sizeof(GEO_tdstVisualSet));
+    if (p_stLocalVS == NULL) return(NULL);
+
+    p_stLocalVS->lNumberOfRLI = 0;
+    p_stLocalVS->d_hRLI = NULL;
+
+    p_stLocalVS->d_xThresholdsTable = (MTH_tdxReal *)TMP_M_p_Malloc(sizeof(MTH_tdxReal) * lNbLOD);
+    if (p_stLocalVS->d_xThresholdsTable == NULL) return(NULL);
+
+    p_stLocalVS->d_p_stLodDefinitions = (struct GEO_tdstGeometricObject_ **)TMP_M_p_Malloc(sizeof(struct GEO_tdstGeometricObject_ *) * lNbLOD);
+    if (p_stLocalVS->d_p_stLodDefinitions == NULL) return(NULL);
+
+    p_stLocalVS->xNbLodDefinitions = lNbLOD;
+
+    for (xLodCounter = 0;
+    xLodCounter < lNbLOD;
+    xLodCounter ++)
+    {
+      p_stLocalVS->d_xThresholdsTable[xLodCounter] = 0.0;
+      p_stLocalVS->d_p_stLodDefinitions[xLodCounter] = NULL;
+    }
+
+    p_stLocalVS->xType = 0;
+
+    return (p_stLocalVS);
+}
+
 long GLI_lGetVisualSetNumbertOfLOD ( GEO_tdxHandleToVisualSet p_stVisualSet )
 {
     return p_stVisualSet->xNbLodDefinitions;
@@ -80,11 +112,6 @@ void FUN_00416870(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *
     if (_hVS->d_p_stLodDefinitions[sIndex] != NULL)
         GLI_xSendObjectToViewportWithLights(_hVpt, _hVS->d_p_stLodDefinitions[sIndex], _lDrawMask);
 }
-
-extern void FUN_00413240(void *p_v);
-extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *_p_stDest, POS_tdstCompletePosition *_hTransform, MTH3D_tdstVector *_p_stVertex);
-extern void *ISI_fn_dGetVertexRLILODLightMapU(ACP_tdxHandleToRadiosity hRLI, short xLOD);
-extern void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, long lDrawModeMask, unsigned long ulSuperObjectFlag);
 
 void GLI_lSendVisualSetToViewportWithRLI2(struct GLD_tdstViewportAttributes_ *_hVpt, GEO_tdstVisualSet *_hVS, MTH3D_tdstVector *_p_stCenter, long _lDrawMask, ACP_tdxHandleToRadiosity hISI)
 {

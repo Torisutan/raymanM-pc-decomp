@@ -52,10 +52,18 @@ static __inline unsigned char fn_ucToTableElement ( int _n )
 	return ( unsigned char ) _n ;
 }
 
+extern void MAT_fn_vSetScale(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_stScale);
+
 #include "GAM/Actions/3dData.h"
 
 MTH_tdxReal TFMT_ga_fLetterScale[TFMT_MAX_WIDTHTABLEELMENT] ;
 unsigned long TFMT_ga_ulNbScale = 0 ;
+
+#define GetLetterSpacing(n) (TFMT_ga_fLetterSpacing[(n)])
+
+HIE_tdxHandleToSuperObject __cdecl PLA_fn_hFindNextFreeSupObj(void);
+
+void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChannelIndex, short wSourceObject, MTH_tdxReal xBaseCharX, MTH_tdxReal xBaseCharZ, MTH_tdxReal xCurCharWidth, MTH_tdxReal xRandomPosRadius, MTH_tdxReal xCurCharZoom);
 
 /* 0x0043B560 */
 void __cdecl TFMT_vSetDefaultValuesCharacter(
@@ -297,6 +305,222 @@ char *TFMT_pszReadNextChar2(
     return _pszCurrentChar;
 }
 
+char *__cdecl TFMT_pszReadNextChar(tdstTfmtStatus *_p_stStatus,
+                                          HIE_tdstSuperObject *_hSuperObjPerso,
+                                          char *_pszCurrentChar,
+                                          unsigned char *_p_ucReturnedChar,
+                                          ACP_tdxBool *_p_bLineBreak)
+{
+    unsigned char ucChar ;
+
+    * _p_bLineBreak = FALSE ;
+    if ( _pszCurrentChar && ( ( ucChar = * ( _pszCurrentChar ++ ) ) != 0 ) )
+    {
+
+        while ( ucChar == '/' )
+        {
+            switch ( *_pszCurrentChar )
+            {
+            case 'L':
+            case 'l':
+                *_p_bLineBreak = TRUE;
+                _p_stStatus->xBaseCharX = _p_stStatus->xBaseToAddX = MTH_C_ZERO;
+                _p_stStatus->xBaseCharZ -= _p_stStatus->xLineHeight;
+                break;
+
+            case 'Z':
+            case 'z':
+                _pszCurrentChar ++;
+                _p_stStatus->xCharZoom = MTH_M_xDiv(MTH_M_xLongToReal(atoi(_pszCurrentChar)), MTH_M_xLongToReal(1000));
+                break;
+
+            case 'W':
+            case 'w':
+                _pszCurrentChar ++;
+                _p_stStatus->xCharWidth = MTH_M_xMul(_p_stStatus->xCharZoom, MTH_M_xDiv(MTH_M_xLongToReal(atoi(_pszCurrentChar)), MTH_M_xLongToReal(1000)));
+                break;
+
+            case 'H':
+            case 'h':
+                _pszCurrentChar ++;
+                _p_stStatus->xLineHeight = MTH_M_xMul(_p_stStatus->xCharZoom, MTH_M_xDiv(MTH_M_xLongToReal(atoi(_pszCurrentChar)), MTH_M_xLongToReal(1000)));
+                break;
+
+            case 'C':
+            case 'c':
+                _p_stStatus->hSourceObjectTable = fn_hGetObjectsTableOfFamilyByIndex(
+                    fn_h3dDataGetFamily(M_GetMSHandle(_hSuperObjPerso,3dData)),
+                    (ACP_tdxIndex) atoi(++ _pszCurrentChar)
+                );
+                break;
+
+            case 'o':
+            case 'O':
+                _pszCurrentChar ++;
+                OffsetObjectTable = atoi(_pszCurrentChar);
+                break;
+
+            case 'J':
+            case 'j':
+                _p_stStatus->cJustificationMode = *(++ _pszCurrentChar);
+                break;
+
+            case 'R':
+            case 'r':
+                {
+                    long lValue = atoi(++ _pszCurrentChar);
+                    _p_stStatus->xRandomPosRadius = MTH_M_xDiv(MTH_M_xLongToReal(lValue), MTH_M_xLongToReal(1000));
+
+                    RDN_fn_vSetRandomSeed(gs_hRandomHandleForTFMT, (long)lValue);
+                }
+                break;
+
+            case '/':
+                ucChar = '/';
+                _pszCurrentChar ++;
+                break;
+
+            case ':':
+                ucChar = ':';
+                _pszCurrentChar ++;
+                break;
+            }
+
+            while ( *(++ _pszCurrentChar) != ':' ) {}
+            ucChar = *(++ _pszCurrentChar);
+
+            if ( ! *_p_bLineBreak )
+                _pszCurrentChar ++;
+        }
+
+        if ( (_p_stStatus->xBaseCharX == MTH_C_ZERO) && (ucChar == ' ') )
+            while ( (ucChar = *(_pszCurrentChar ++)) == ' ' ) {}
+
+        _p_stStatus->xBaseCharX += _p_stStatus->xBaseToAddX;
+
+        if ( ! *_p_bLineBreak )
+        {
+            if ( _p_stStatus->xCharWidth )
+            {
+                _p_stStatus->xBaseToAddX = _p_stStatus->xCharWidth;
+            }
+            else
+            {
+                MTH_tdxReal xZoom ;
+                unsigned char ucTemp ;
+
+                xZoom = _p_stStatus->xCharZoom ;
+                if ( MTH_M_bEqualZero (xZoom) ) {
+                    if ( TFMT_ga_ulNbScale )
+                        xZoom = TFMT_ga_fLetterScale[0] ;
+                    else
+                        xZoom = MTH_C_ONE ;
+                }
+                ucTemp = fn_ucToTableElement ( ucChar ) ;
+                _p_stStatus->xBaseToAddX = MTH_M_xMul ( xZoom , GetLetterSpacing(ucTemp) ) ;
+            }
+        }
+    }
+    else
+    {
+
+        *_p_bLineBreak = TRUE;
+        *_p_ucReturnedChar = '\0' ;
+        return NULL;
+    }
+    *_p_ucReturnedChar = ucChar;
+    return _pszCurrentChar;
+}
+
+long TFMT_lProcessFormater(tdstTfmtStatus *p_stStatus, char *szString,
+                                  ACP_tdxBool *p_bLineBreak, ACP_tdxBool *p_bStartLine)
+{
+    long i = 1;
+
+    switch (*(szString++))
+    {
+    case 'C':
+    case 'c':
+        p_stStatus->cJustificationMode = 'c';
+        break;
+
+    case 'H':
+    case 'h':
+
+        p_stStatus->xLineHeight = MTH_M_xDiv(MTH_M_xLongToReal(atoi(szString)), MTH_M_xLongToReal(1000));
+        break;
+
+    case 'L':
+    case 'l':
+        *p_bLineBreak = TRUE;
+        *p_bStartLine = TRUE;
+        p_stStatus->xBaseCharX = p_stStatus->xBaseToAddX = MTH_C_ZERO;
+        p_stStatus->xBaseCharZ -= p_stStatus->xLineHeight;
+        break;
+
+    case 'W':
+    case 'w':
+
+        p_stStatus->xCharWidth = MTH_M_xDiv(MTH_M_xLongToReal(atoi(szString)), MTH_M_xLongToReal(1000));
+        break;
+
+    case 'Z':
+    case 'z':
+
+        p_stStatus->xCharZoom = MTH_M_xDiv(MTH_M_xLongToReal(atoi(szString)), MTH_M_xLongToReal(1000));
+        break;
+
+    case 'o':
+    case 'O':
+        OffsetObjectTable = atoi(szString);
+        break;
+    }
+    while (*szString != ':')
+    {
+        szString++;
+        i++;
+    }
+    return (++i);
+}
+
+void __cdecl TEXT_vComputeLengthOgString(char *p_szString, tdstTfmtStatus *p_stStatus)
+{
+    register long lNbChar = 0;
+    MTH_tdxReal xZoom, xMaxScreenWidth = MTH_C_ZERO;
+    ACP_tdxBool bLineBreak = FALSE, bStartLine = FALSE;
+
+    while (*p_szString)
+    {
+        if (*p_szString == '/')
+        {
+
+            ++p_szString;
+            p_szString += TFMT_lProcessFormater(p_stStatus, p_szString, &bLineBreak, &bStartLine);
+            if (bLineBreak)
+            {
+                xMaxScreenWidth = MTH_M_xMax(xMaxScreenWidth, p_stStatus->xScreenWidth);
+                p_stStatus->xScreenWidth = MTH_C_ZERO;
+                bLineBreak = FALSE;
+            }
+        }
+        else
+        {
+            xZoom = p_stStatus->xCharZoom;
+            if (MTH_M_bEqualZero(xZoom))
+            {
+                if (TFMT_ga_ulNbScale)
+                    xZoom = TFMT_ga_fLetterScale[(lNbChar % TFMT_ga_ulNbScale)];
+                else
+                    xZoom = MTH_C_ONE;
+            }
+            lNbChar++;
+            p_stStatus->xScreenWidth += MTH_M_xMul(xZoom, p_stStatus->xCharWidth ? p_stStatus->xCharWidth : GetLetterSpacing(fn_ucToTableElement(*p_szString)));
+            p_szString++;
+        }
+    }
+    p_stStatus->xScreenWidth = MTH_M_xMax(p_stStatus->xScreenWidth, xMaxScreenWidth);
+}
+
 /* 0x0043C420 */
 void __cdecl fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Current3dData, unsigned short uwNbChannels)
 {
@@ -309,9 +533,84 @@ void __cdecl fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Curren
     fn_v3dDataSetFirstActiveChannel(h_Current3dData, hChannelArray);
 }
 
-HIE_tdxHandleToSuperObject __cdecl PLA_fn_hFindNextFreeSupObj(void);
+void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChannelIndex,
+short wSourceObject, MTH_tdxReal xBaseCharX,
+MTH_tdxReal xBaseCharZ, MTH_tdxReal xCurCharWidth,
+MTH_tdxReal xRandomPosRadius, MTH_tdxReal xCurCharZoom)
+{
+    MS_tdxHandleTo3dData          h_Current3dData;
+    CHN_tdxHandleToChannelArray   hChannelArray;
+    tdstAChannel                  *p_stChannel;
+    HIE_tdstSuperObject           *p_stSO_Child;
+    POS_tdstCompletePosition      *hChannelLocalMatrix;
+    MTH3D_tdstVector              stTransformation;
+    struct tdstObjectsTableElement_ *d_stCurrentObjectsTable;
 
-void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChannelIndex, short wSourceObject, MTH_tdxReal xBaseCharX, MTH_tdxReal xBaseCharZ, MTH_tdxReal xCurCharWidth, MTH_tdxReal xRandomPosRadius, MTH_tdxReal xCurCharZoom);
+    h_Current3dData         = M_GetMSHandle(p_stSO, 3dData);
+
+    d_stCurrentObjectsTable = fn_h3dDataGetCurrentObjectsTable(h_Current3dData)->d_stObjectsTable;
+    hChannelArray           = fn_h3dDataGetChannelSOList(h_Current3dData);
+
+    p_stSO_Child = PLA_fn_hFindNextFreeSupObj();
+
+    if (p_stSO_Child->hNextBrotherDyn != NULL)
+        p_stSO_Child->hNextBrotherDyn->hPrevBrotherDyn = p_stSO_Child->hPrevBrotherDyn;
+    if (p_stSO_Child->hPrevBrotherDyn != NULL)
+        p_stSO_Child->hPrevBrotherDyn->hNextBrotherDyn = p_stSO_Child->hNextBrotherDyn;
+    if (p_stSO_Child->hFatherDyn != NULL)
+    {
+        p_stSO_Child->hFatherDyn->lNumberOfElementsDyn--;
+        if (p_stSO_Child->hFatherDyn->hFirstElementDyn == p_stSO_Child)
+            p_stSO_Child->hFatherDyn->hFirstElementDyn = p_stSO_Child->hNextBrotherDyn;
+        if (p_stSO_Child->hFatherDyn->hLastElementDyn == p_stSO_Child)
+            p_stSO_Child->hFatherDyn->hLastElementDyn = p_stSO_Child->hPrevBrotherDyn;
+    }
+    p_stSO_Child->hNextBrotherDyn = NULL;
+    p_stSO_Child->hPrevBrotherDyn = NULL;
+    p_stSO_Child->hFatherDyn      = NULL;
+    p_stSO_Child->hNextBrotherDyn = NULL;
+    p_stSO_Child->hPrevBrotherDyn = p_stSO->hLastElementDyn;
+    p_stSO_Child->hFatherDyn      = p_stSO;
+    if (p_stSO->hFirstElementDyn == NULL)
+        p_stSO->hFirstElementDyn = p_stSO_Child;
+    else
+        p_stSO->hLastElementDyn->hNextBrotherDyn = p_stSO_Child;
+    p_stSO->hLastElementDyn = p_stSO_Child;
+    p_stSO->lNumberOfElementsDyn++;
+
+    p_stChannel = &hChannelArray[wChannelIndex];
+    p_stChannel->bControlledChannel = TRUE;
+    POS_fn_vSetIdentityMatrix(HIE_fn_hGetSuperObjectMatrix(p_stSO_Child));
+    p_stChannel->hSupObject = p_stSO_Child;
+
+    HIE_M_vSetSuperObjectMember(p_stSO_Child, ulTypeOfLinkedObject, (d_stCurrentObjectsTable + wSourceObject)->h_Target ? HIE_C_ulPO : HIE_C_ulSuperObject);
+    HIE_M_vSetSuperObjectMember(p_stSO_Child, hLinkedObject.p_Void, (d_stCurrentObjectsTable + wSourceObject)->h_Target);
+    HIE_fn_vSetSuperObjectTransparenceLevel(p_stSO_Child, MTH_M_xLongToReal(255));
+
+    if (wChannelIndex)
+    {
+        hChannelArray[wChannelIndex-1].p_stNextActiveChannel = p_stChannel;
+    }
+
+    if (p_stSO_Child != NULL)
+    {
+
+        hChannelLocalMatrix = HIE_fn_hGetSuperObjectMatrix(p_stSO_Child);
+
+        MTH3D_M_vSetVectorElements(&stTransformation,
+        MTH_M_xAdd(MTH_M_xAdd(xBaseCharX, RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(xRandomPosRadius), xRandomPosRadius)),
+        MTH_M_xMul(xCurCharWidth, MTH_M_xConstFloatToReal(0.5f))),
+        MTH_C_ZERO,
+        MTH_M_xAdd(xBaseCharZ, RND_fn_xGetRealRandomValue(gs_hRandomHandleForTFMT, MTH_M_xNeg(xRandomPosRadius), xRandomPosRadius)));
+        POS_fn_vSetTranslationVectorInlined(hChannelLocalMatrix, &stTransformation);
+
+        if (MTH_M_xAbs(xCurCharZoom - MTH_C_ONE) > 0.0001f)
+        {
+            MTH3D_M_vSetVectorElements(&stTransformation, xCurCharZoom, xCurCharZoom, xCurCharZoom);
+            MAT_fn_vSetScale(hChannelLocalMatrix, &stTransformation);
+        }
+    }
+}
 
 /* 0x0043C650 */
 unsigned long TFMT_wPositionModulesAccordingToText2(
