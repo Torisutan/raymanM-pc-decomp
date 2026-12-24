@@ -18,6 +18,7 @@ public:
     bool FUN_0056FBB0(int iType);
     void FUN_0056FBF0(void);
     void FUN_0056FC90(void);
+    void FUN_0056FD50(const char *szText);
     char          m_a256_cName[256];
     int           m_iTime;
     int          *m_p_iTypes;

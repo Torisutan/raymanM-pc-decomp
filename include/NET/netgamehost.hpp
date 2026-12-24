@@ -1,6 +1,7 @@
 #ifndef NET_NETGAMEHOST_HPP
 #define NET_NETGAMEHOST_HPP
 
+#include "NET/netgamedb.hpp"
 #include "NET/netgamehostlists.hpp"
 #include "NET/netgamelog.hpp"
 #include "NET/netgamemoduleapi.hpp"
@@ -9,7 +10,7 @@ bool __stdcall FUN_00567AC0(void);
 bool __stdcall FUN_00567AF0(void);
 bool __stdcall FUN_00567B90(char *szName);
 bool __stdcall FUN_00567BB0(char *szName);
-void __stdcall FUN_00567A70(void);
+bool __stdcall FUN_00567A70(void);
 
 class clServerMessage : public virtual ExtAlloc::OverrideAllocOperators
 {
@@ -25,8 +26,8 @@ public:
 class CUnknown0055BC50 : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown0055BC50(const char *szGame, const char *szName, int iUnknown2, const char *szUnknown3, int iUnknown4, int iUnknown5, const char *szUnknown6, int iUnknown7) throw();
-    CUnknown0055BC50(const char *szGame, const char *szName, const char *szUnknown2, int iPort, int iTimeout, int iLevel, int iMode, int iUnknown7, int iUnknown8) throw();
+    CUnknown0055BC50(const char *szGame, const char *szName, int iUnknown2, const char *szUnknown3, int iUnknown4, int iUnknown5, const char *szUnknown6, int iUnknown7);
+    CUnknown0055BC50(const char *szGame, const char *szName, const char *szUnknown2, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iUnknown8);
     ~CUnknown0055BC50();
     bool FUN_0055CFE0(void);
     void FUN_0055D030(unsigned char ucReason, const char *szReason);
@@ -35,6 +36,8 @@ public:
     void FUN_0055D110(const char *szName);
     bool FUN_0055D1B0(const char *szName);
     int  FUN_0055D1C0(void);
+    bool FUN_0055D240(clAsyncDBQuery *po_Query);
+    bool FUN_0055D280(clSimpleResultSet *po_Result);
     bool FUN_0055E520(void);
     bool FUN_0055E7F0(unsigned short uwPlayer, clGameMessage *po_Message);
     char *FUN_0055E9F0(unsigned short *p_uwPlayer, unsigned char *p_ucType, int *p_iSize);
@@ -63,22 +66,24 @@ public:
     bool FUN_0055F5B0(unsigned short uwId);
     bool FUN_0055F610(unsigned short uwId);
     bool FUN_0055F6D0(void);
+    bool FUN_0055F710(void);
+    bool FUN_0055F870(void);
     char           m_a33_cName[33];
     char           m_a161_cGame[161];
     unsigned short m_uwPort;
     clPlayerList  *m_poPlayers;
-    void          *m_pvUnknownCC;
-    void          *m_pvUnknownD0;
+    clBaseList    *m_poBases;
+    CUnknown00560D60 *m_poValues;
     clScoreList   *m_poScores;
-    void          *m_pvUnknownD8;
+    clStoredProcList *m_poProcs;
     unsigned short m_uwMaster;
     char           m_a18_cMaster[18];
     clPointerList<clServerMessage *> m_oMessages;
     bool           m_bUnknownFC;
     clExpectedPlayers m_oExpected;
-    int            m_a3_iUnknown10C[3];
-    int            m_a3_iUnknown118[3];
-    int            m_a3_iUnknown124[3];
+    clPointerList<clAsyncDBQuery *>    m_oQueries;
+    clPointerList<clAsyncDBQuery *>    m_oUnknown118;
+    clPointerList<clSimpleResultSet *> m_oResults;
     int            m_iUnknown130;
     int            m_iFlags;
     unsigned short m_uwNbMax;

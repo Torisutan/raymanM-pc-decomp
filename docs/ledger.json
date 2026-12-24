@@ -405,6 +405,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00402EA0": {
+  "name": "CUnknown00598630::fv_vUnknown18",
+  "src": "src/NET/netserverway.cpp",
+  "len": 1,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00402EB0": {
   "name": "GMT_fn_vInitFor3DOS",
   "src": "src/GMT/GmtInit.c",
@@ -36889,6 +36896,909 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0054F7D0": {
+  "name": "FUN_0054F7D0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F800": {
+  "name": "FUN_0054F800",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F820": {
+  "name": "FUN_0054F820",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F840": {
+  "name": "FUN_0054F840",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F860": {
+  "name": "FUN_0054F860",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F880": {
+  "name": "FUN_0054F880",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F8A0": {
+  "name": "FUN_0054F8A0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F8C0": {
+  "name": "FUN_0054F8C0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F8E0": {
+  "name": "FUN_0054F8E0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F900": {
+  "name": "FUN_0054F900",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F920": {
+  "name": "FUN_0054F920",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F940": {
+  "name": "FUN_0054F940",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F960": {
+  "name": "FUN_0054F960",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F980": {
+  "name": "FUN_0054F980",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F9A0": {
+  "name": "FUN_0054F9A0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F9C0": {
+  "name": "FUN_0054F9C0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054F9E0": {
+  "name": "FUN_0054F9E0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FA00": {
+  "name": "FUN_0054FA00",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FA20": {
+  "name": "FUN_0054FA20",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FA40": {
+  "name": "FUN_0054FA40",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FA60": {
+  "name": "FUN_0054FA60",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FA80": {
+  "name": "FUN_0054FA80",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FAA0": {
+  "name": "FUN_0054FAA0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FAB0": {
+  "name": "FUN_0054FAB0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FAD0": {
+  "name": "FUN_0054FAD0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FAF0": {
+  "name": "FUN_0054FAF0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FB10": {
+  "name": "FUN_0054FB10",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FB20": {
+  "name": "FUN_0054FB20",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FB40": {
+  "name": "FUN_0054FB40",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FB60": {
+  "name": "FUN_0054FB60",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 14,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FB70": {
+  "name": "FUN_0054FB70",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FB90": {
+  "name": "FUN_0054FB90",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FBB0": {
+  "name": "FUN_0054FBB0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FBD0": {
+  "name": "FUN_0054FBD0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FBF0": {
+  "name": "FUN_0054FBF0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FC10": {
+  "name": "FUN_0054FC10",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FC30": {
+  "name": "FUN_0054FC30",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FC50": {
+  "name": "FUN_0054FC50",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FC70": {
+  "name": "FUN_0054FC70",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FC90": {
+  "name": "FUN_0054FC90",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FCB0": {
+  "name": "FUN_0054FCB0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FCD0": {
+  "name": "FUN_0054FCD0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FCF0": {
+  "name": "FUN_0054FCF0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FD10": {
+  "name": "FUN_0054FD10",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FD30": {
+  "name": "FUN_0054FD30",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FD50": {
+  "name": "FUN_0054FD50",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FD70": {
+  "name": "FUN_0054FD70",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FD90": {
+  "name": "FUN_0054FD90",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FDB0": {
+  "name": "FUN_0054FDB0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FDD0": {
+  "name": "FUN_0054FDD0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FDF0": {
+  "name": "FUN_0054FDF0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FE10": {
+  "name": "FUN_0054FE10",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FE30": {
+  "name": "FUN_0054FE30",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FE50": {
+  "name": "FUN_0054FE50",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FE70": {
+  "name": "FUN_0054FE70",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FE90": {
+  "name": "FUN_0054FE90",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FEB0": {
+  "name": "FUN_0054FEB0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 76,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FF00": {
+  "name": "FUN_0054FF00",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FF20": {
+  "name": "FUN_0054FF20",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 120,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054FFA0": {
+  "name": "FUN_0054FFA0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 161,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550050": {
+  "name": "FUN_00550050",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 76,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005500A0": {
+  "name": "FUN_005500A0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005500E0": {
+  "name": "FUN_005500E0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 110,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550150": {
+  "name": "FUN_00550150",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550160": {
+  "name": "FUN_00550160",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550170": {
+  "name": "FUN_00550170",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550180": {
+  "name": "FUN_00550180",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550190": {
+  "name": "FUN_00550190",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005501A0": {
+  "name": "FUN_005501A0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005501B0": {
+  "name": "FUN_005501B0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005501C0": {
+  "name": "FUN_005501C0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005501D0": {
+  "name": "FUN_005501D0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005501E0": {
+  "name": "FUN_005501E0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005501F0": {
+  "name": "FUN_005501F0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550200": {
+  "name": "FUN_00550200",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550210": {
+  "name": "FUN_00550210",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550220": {
+  "name": "FUN_00550220",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 471,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550AB0": {
+  "name": "FUN_00550AB0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 246,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550BB0": {
+  "name": "FUN_00550BB0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 95,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550C10": {
+  "name": "FUN_00550C10",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 241,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550D10": {
+  "name": "FUN_00550D10",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 69,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550D60": {
+  "name": "FUN_00550D60",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 86,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550DC0": {
+  "name": "FUN_00550DC0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550DE0": {
+  "name": "FUN_00550DE0",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550E00": {
+  "name": "FUN_00550E00",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 14,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550E10": {
+  "name": "FUN_00550E10",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550E20": {
+  "name": "FUN_00550E20",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550E30": {
+  "name": "FUN_00550E30",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550E40": {
+  "name": "FUN_00550E40",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550E50": {
+  "name": "FUN_00550E50",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550E70": {
+  "name": "FUN_00550E70",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550E80": {
+  "name": "FUN_00550E80",
+  "src": "src/ORB/ORBApi.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550E90": {
+  "name": "CUnknown00550E90::CUnknown00550E90",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 296,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550FC0": {
+  "name": "??_GCUnknown00550E90@@UAEPAXI@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00550FE0": {
+  "name": "??1?$CUnknownMap@JPAVCUnknown005540F0@@@@QAE@XZ",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 165,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551090": {
+  "name": "??1?$CUnknownMap@JPAVCUnknown00552FD0@@@@QAE@XZ",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 165,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551140": {
+  "name": "??1?$CUnknownMap@JPAVCUnknown005533E0@@@@QAE@XZ",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 165,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005511F0": {
+  "name": "??1?$CUnknownMap@JPAVCUnknown00553C10@@@@QAE@XZ",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 165,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005512A0": {
+  "name": "??1?$CUnknownMap@JPAVCUnknown00554000@@@@QAE@XZ",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 165,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551350": {
+  "name": "??1?$CUnknownMap@JPAVCUnknown00552F40@@@@QAE@XZ",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 165,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551400": {
+  "name": "CUnknown00550E90::~CUnknown00550E90",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 550,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551630": {
+  "name": "CUnknown00550E90::FUN_00551630",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 248,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551730": {
+  "name": "CUnknown00550E90::FUN_00551730",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 143,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005517C0": {
+  "name": "CUnknown00550E90::FUN_005517C0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 247,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005518C0": {
+  "name": "CUnknown00550E90::FUN_005518C0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 124,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551940": {
+  "name": "CUnknown00550E90::FUN_00551940",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 195,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551A10": {
+  "name": "CUnknown00550E90::FUN_00551A10",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 199,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551AE0": {
+  "name": "CUnknown00550E90::FUN_00551AE0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 195,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551BB0": {
+  "name": "CUnknown00550E90::FUN_00551BB0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 278,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551CD0": {
+  "name": "CUnknown00550E90::FUN_00551CD0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 195,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551DA0": {
+  "name": "CUnknown00550E90::FUN_00551DA0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 264,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551EB0": {
+  "name": "CUnknown00550E90::FUN_00551EB0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 195,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00551F80": {
+  "name": "CUnknown00550E90::FUN_00551F80",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 166,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552030": {
+  "name": "CUnknown00550E90::FUN_00552030",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 206,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552100": {
+  "name": "CUnknown00550E90::FUN_00552100",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 130,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552190": {
+  "name": "CUnknown00550E90::FUN_00552190",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005521E0": {
+  "name": "CUnknown00550E90::FUN_005521E0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552230": {
+  "name": "CUnknown00550E90::FUN_00552230",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552280": {
+  "name": "CUnknown00550E90::FUN_00552280",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005522D0": {
+  "name": "CUnknown00550E90::FUN_005522D0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552320": {
+  "name": "CUnknown00550E90::FUN_00552320",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552370": {
+  "name": "CUnknown00550E90::FUN_00552370",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 50,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005523B0": {
+  "name": "CUnknown00550E90::FUN_005523B0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005523D0": {
+  "name": "CUnknown00550E90::FUN_005523D0",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552420": {
+  "name": "CUnknown00550E90::FUN_00552420",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 70,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552470": {
+  "name": "CUnknown00550E90::FUN_00552470",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 47,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005524A0": {
+  "name": "?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown00554000@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@@@_STL@@QAEXXZ",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 92,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552500": {
+  "name": "?clear@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@@@@_STL@@QAEXXZ",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 92,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552560": {
+  "name": "??0?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@@@@_STL@@QAE@ABU?$less@J@1@ABV?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@@@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 67,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x005525E0": {
   "name": "?_M_empty_initialize@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$smap@IUCUUID@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEXXZ",
   "src": "src/SND/sndcwavresdata.cpp",
@@ -36900,6 +37810,426 @@
   "name": "?_M_lower_bound@?$_Rb_tree@HHU?$_Identity@H@_STL@@U?$less@H@2@V?$Allocator@H@ExtAlloc@@@_STL@@ABEPAU?$_Rb_tree_node@H@2@ABH@Z",
   "src": "src/NET/netgamearena.cpp",
   "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552630": {
+  "name": "?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown005540F0@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown005540F0@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown005540F0@@@_STL@@@@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCUnknown005540F0@@@_STL@@@2@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552670": {
+  "name": "?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown00552FD0@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown00552FD0@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00552FD0@@@_STL@@@@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCUnknown00552FD0@@@_STL@@@2@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005526B0": {
+  "name": "?insert_unique@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown00554000@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@@@_STL@@QAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@2@@2@U32@ABU?$pair@$$CBJPAVCUnknown00554000@@@2@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 1313,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552BE0": {
+  "name": "?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown005533E0@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown005533E0@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown005533E0@@@_STL@@@@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCUnknown005533E0@@@_STL@@@2@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552C20": {
+  "name": "?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown00553C10@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown00553C10@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00553C10@@@_STL@@@@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCUnknown00553C10@@@_STL@@@2@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552C60": {
+  "name": "?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown00554000@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@2@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552CA0": {
+  "name": "?_M_erase@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@@@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBJPAVCUnknown00552F40@@@_STL@@@2@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552CE0": {
+  "name": "?clear@?$_List_base@PAUHIE_tdstSuperObject_@@V?$CUnknownAllocator@PAUHIE_tdstSuperObject_@@@@@_STL@@QAEXXZ",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 55,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552D20": {
+  "name": "?insert_unique@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown00554000@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBJPAVCUnknown00554000@@@2@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 371,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552EA0": {
+  "name": "?_M_insert@?$_Rb_tree@JU?$pair@$$CBJPAVCUnknown00554000@@@_STL@@U?$_Select1st@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@2@U?$less@J@2@V?$CUnknownAllocator@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@@@_STL@@AAE?AU?$_Rb_tree_iterator@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBJPAVCUnknown00554000@@@_STL@@@2@@2@PAU_Rb_tree_node_base@2@0ABU?$pair@$$CBJPAVCUnknown00554000@@@2@0@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 157,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552F40": {
+  "name": "CUnknown00552F40::CUnknown00552F40",
+  "src": "src/ORB/ORBWindow.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552F60": {
+  "name": "??_GCUnknown00552F40@@UAEPAXI@Z",
+  "src": "src/ORB/ORBWindow.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552F90": {
+  "name": "CUnknown00552F40::~CUnknown00552F40",
+  "src": "src/ORB/ORBWindow.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552FA0": {
+  "name": "CUnknown00552F40::FUN_00552FA0",
+  "src": "src/ORB/ORBWindow.cpp",
+  "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552FB0": {
+  "name": "CUnknown00552F40::FUN_00552FB0",
+  "src": "src/ORB/ORBWindow.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00552FD0": {
+  "name": "CUnknown00552FD0::CUnknown00552FD0",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 132,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553060": {
+  "name": "??_GCUnknown00552FD0@@UAEPAXI@Z",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553090": {
+  "name": "CUnknown00552FD0::~CUnknown00552FD0",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 168,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553140": {
+  "name": "CUnknown00552FD0::FUN_00553140",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 263,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553250": {
+  "name": "CUnknown00552FD0::FUN_00553250",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 168,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553300": {
+  "name": "CUnknown00552FD0::FUN_00553300",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553320": {
+  "name": "CUnknown00552FD0::FUN_00553320",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553350": {
+  "name": "CUnknown00552FD0::FUN_00553350",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553370": {
+  "name": "CUnknown00552FD0::FUN_00553370",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553390": {
+  "name": "CUnknown00552FD0::FUN_00553390",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005533B0": {
+  "name": "CUnknown00552FD0::FUN_005533B0",
+  "src": "src/ORB/ORBOrbit.cpp",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005533E0": {
+  "name": "CUnknown005533E0::CUnknown005533E0",
+  "src": "src/ORB/ORBDisc.cpp",
+  "len": 185,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005534A0": {
+  "name": "??_GCUnknown005533E0@@UAEPAXI@Z",
+  "src": "src/ORB/ORBDisc.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005534D0": {
+  "name": "CUnknown005533E0::~CUnknown005533E0",
+  "src": "src/ORB/ORBDisc.cpp",
+  "len": 181,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553590": {
+  "name": "CUnknown005533E0::FUN_00553590",
+  "src": "src/ORB/ORBDisc.cpp",
+  "len": 260,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005536A0": {
+  "name": "CUnknown005533E0::FUN_005536A0",
+  "src": "src/ORB/ORBDisc.cpp",
+  "len": 168,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553750": {
+  "name": "CUnknown005533E0::FUN_00553750",
+  "src": "src/ORB/ORBDisc.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553770": {
+  "name": "CUnknown005533E0::FUN_00553770",
+  "src": "src/ORB/ORBDisc.cpp",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005537A0": {
+  "name": "CUnknown005533E0::FUN_005537A0",
+  "src": "src/ORB/ORBDisc.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005537C0": {
+  "name": "CUnknown005533E0::FUN_005537C0",
+  "src": "src/ORB/ORBDisc.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005537E0": {
+  "name": "CUnknown005533E0::FUN_005537E0",
+  "src": "src/ORB/ORBDisc.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553BF0": {
+  "name": "?_M_create_node@?$list@PAUHIE_tdstSuperObject_@@V?$CUnknownAllocator@PAUHIE_tdstSuperObject_@@@@@_STL@@IAEPAU?$_List_node@PAUHIE_tdstSuperObject_@@@2@ABQAUHIE_tdstSuperObject_@@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553C10": {
+  "name": "CUnknown00553C10::CUnknown00553C10",
+  "src": "src/ORB/ORBButSet.cpp",
+  "len": 68,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553C60": {
+  "name": "??_GCUnknown00553C10@@UAEPAXI@Z",
+  "src": "src/ORB/ORBButSet.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553C90": {
+  "name": "CUnknown00553C10::~CUnknown00553C10",
+  "src": "src/ORB/ORBButSet.cpp",
+  "len": 168,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553D40": {
+  "name": "??1?$CUnknownList@PAUHIE_tdstSuperObject_@@@@QAE@XZ",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 80,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553D90": {
+  "name": "CUnknown00553C10::FUN_00553D90",
+  "src": "src/ORB/ORBButSet.cpp",
+  "len": 260,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553EA0": {
+  "name": "CUnknown00553C10::FUN_00553EA0",
+  "src": "src/ORB/ORBButSet.cpp",
+  "len": 168,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553F50": {
+  "name": "CUnknown00553C10::FUN_00553F50",
+  "src": "src/ORB/ORBButSet.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553F70": {
+  "name": "CUnknown00553C10::FUN_00553F70",
+  "src": "src/ORB/ORBButSet.cpp",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553FA0": {
+  "name": "CUnknown00553C10::FUN_00553FA0",
+  "src": "src/ORB/ORBButSet.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553FC0": {
+  "name": "CUnknown00553C10::FUN_00553FC0",
+  "src": "src/ORB/ORBButSet.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00553FE0": {
+  "name": "CUnknown00553C10::FUN_00553FE0",
+  "src": "src/ORB/ORBButSet.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00554000": {
+  "name": "CUnknown00554000::CUnknown00554000",
+  "src": "src/ORB/ORBButton.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00554060": {
+  "name": "??_GCUnknown00554000@@UAEPAXI@Z",
+  "src": "src/ORB/ORBButton.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00554090": {
+  "name": "CUnknown00554000::~CUnknown00554000",
+  "src": "src/ORB/ORBButton.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005540A0": {
+  "name": "CUnknown00554000::FUN_005540A0",
+  "src": "src/ORB/ORBButton.cpp",
+  "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005540B0": {
+  "name": "CUnknown00554000::FUN_005540B0",
+  "src": "src/ORB/ORBButton.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005540D0": {
+  "name": "CUnknown00554000::FUN_005540D0",
+  "src": "src/ORB/ORBButton.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005540F0": {
+  "name": "CUnknown005540F0::CUnknown005540F0",
+  "src": "src/ORB/ORBPage.cpp",
+  "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00554120": {
+  "name": "??_GCUnknown005540F0@@UAEPAXI@Z",
+  "src": "src/ORB/ORBPage.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00554150": {
+  "name": "CUnknown005540F0::~CUnknown005540F0",
+  "src": "src/ORB/ORBPage.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00554170": {
+  "name": "CUnknown005540F0::FUN_00554170",
+  "src": "src/ORB/ORBPage.cpp",
+  "len": 140,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00554200": {
+  "name": "CUnknown005540F0::FUN_00554200",
+  "src": "src/ORB/ORBPage.cpp",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00554230": {
+  "name": "CUnknown005540F0::FUN_00554230",
+  "src": "src/ORB/ORBPage.cpp",
+  "len": 13,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -38282,6 +39612,76 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055C980": {
+  "name": "??_D?$clPointerList@PAVclServerMessage@@@@QAEXXZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055C990": {
+  "name": "??_DclExpectedPlayers@@QAEXXZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055C9A0": {
+  "name": "??_D?$clPointerList@PAVclAsyncDBQuery@@@@QAEXXZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055C9B0": {
+  "name": "??_D?$clPointerList@PAVclSimpleResultSet@@@@QAEXXZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055C9C0": {
+  "name": "??_G?$clPointerList@PAVclServerMessage@@@@UAEPAXI@Z",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055CA00": {
+  "name": "clExpectedPlayers::~clExpectedPlayers",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055CA90": {
+  "name": "??_G?$clPointerList@PAVclAsyncDBQuery@@@@UAEPAXI@Z",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055CAB0": {
+  "name": "??_G?$clPointerList@PAVclSimpleResultSet@@@@UAEPAXI@Z",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055CAD0": {
+  "name": "??_G?$clPointerList@PAVclExpectedPlayer@@@@UAEPAXI@Z",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055CE10": {
+  "name": "CUnknown0055BC50::~CUnknown0055BC50",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 464,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055CFE0": {
   "name": "CUnknown0055BC50::FUN_0055CFE0",
   "src": "src/NET/netgamehost.cpp",
@@ -38331,6 +39731,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055D240": {
+  "name": "CUnknown0055BC50::FUN_0055D240",
+  "src": "src/NET/netgamehostdb.cpp",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055D280": {
+  "name": "CUnknown0055BC50::FUN_0055D280",
+  "src": "src/NET/netgamehostdb.cpp",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055D2C0": {
   "name": "?erase@?$clPointerMap@HPAVclConnectElem@@@@UAE?AU?$_Rb_tree_iterator@U?$pair@$$CBHPAVclConnectElem@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBHPAVclConnectElem@@@_STL@@@2@@_STL@@U23@@Z",
   "src": "src/NET/netgameconnectlist.cpp",
@@ -38352,10 +39766,101 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055D630": {
+  "name": "??1?$clPointerList@PAVclExpectedPlayer@@@@UAE@XZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055D700": {
+  "name": "??1?$clPointerList@PAVclServerMessage@@@@UAE@XZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055D790": {
+  "name": "??1?$clPointerList@PAVclAsyncDBQuery@@@@UAE@XZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055D820": {
   "name": "?clear@?$clPointerList@PAVclData@@@@UAEXXZ",
   "src": "src/NET/netgamelogin.cpp",
   "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055D850": {
+  "name": "?pop_front@?$clPointerList@PAVclAsyncDBQuery@@@@UAEXXZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 66,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055D8A0": {
+  "name": "?pop_back@?$clPointerList@PAVclAsyncDBQuery@@@@UAEXXZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055D900": {
+  "name": "?erase@?$clPointerList@PAVclAsyncDBQuery@@@@UAE?AU?$_List_iterator@PAVclAsyncDBQuery@@U?$_Nonconst_traits@PAVclAsyncDBQuery@@@_STL@@@_STL@@U23@@Z",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055D950": {
+  "name": "?erase@?$clPointerList@PAVclAsyncDBQuery@@@@UAE?AU?$_List_iterator@PAVclAsyncDBQuery@@U?$_Nonconst_traits@PAVclAsyncDBQuery@@@_STL@@@_STL@@U23@0@Z",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 121,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DA10": {
+  "name": "??1?$clPointerList@PAVclSimpleResultSet@@@@UAE@XZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DAA0": {
+  "name": "?pop_front@?$clPointerList@PAVclSimpleResultSet@@@@UAEXXZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 66,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DAF0": {
+  "name": "?pop_back@?$clPointerList@PAVclSimpleResultSet@@@@UAEXXZ",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DB50": {
+  "name": "?erase@?$clPointerList@PAVclSimpleResultSet@@@@UAE?AU?$_List_iterator@PAVclSimpleResultSet@@U?$_Nonconst_traits@PAVclSimpleResultSet@@@_STL@@@_STL@@U23@@Z",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DBA0": {
+  "name": "?erase@?$clPointerList@PAVclSimpleResultSet@@@@UAE?AU?$_List_iterator@PAVclSimpleResultSet@@U?$_Nonconst_traits@PAVclSimpleResultSet@@@_STL@@@_STL@@U23@0@Z",
+  "src": "src/NET/netgamehostexit.cpp",
+  "len": 121,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DDD0": {
+  "name": "clAsyncDBQuery::~clAsyncDBQuery",
+  "src": "src/NET/netgamedbsetquery.cpp",
+  "len": 5,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -38621,6 +40126,13 @@
  "0x0055F610": {
   "name": "CUnknown0055BC50::FUN_0055F610",
   "src": "src/NET/netgamehost.cpp",
+  "len": 60,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055F6D0": {
+  "name": "CUnknown0055BC50::FUN_0055F6D0",
+  "src": "src/NET/netgamehostdb.cpp",
   "len": 60,
   "verdict": "EXACT",
   "diffs": 0
@@ -39024,6 +40536,41 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00560D60": {
+  "name": "CUnknown00560D60::CUnknown00560D60",
+  "src": "src/NET/netgamedbvalues.cpp",
+  "len": 175,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00560E10": {
+  "name": "CUnknown00560D60::~CUnknown00560D60",
+  "src": "src/NET/netgamedbvalues.cpp",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00560E30": {
+  "name": "CUnknown00560D60::FUN_00560E30",
+  "src": "src/NET/netgamedbvalues.cpp",
+  "len": 57,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00560E70": {
+  "name": "CUnknown00560D60::FUN_00560E70",
+  "src": "src/NET/netgamedbvalues.cpp",
+  "len": 116,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00560EF0": {
+  "name": "CUnknown00560D60::FUN_00560EF0",
+  "src": "src/NET/netgamedbvalues.cpp",
+  "len": 109,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00560F60": {
   "name": "clScore::clScore",
   "src": "src/NET/netgamescores.cpp",
@@ -39178,6 +40725,258 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x005618B0": {
+  "name": "clDBMessage::clDBMessage",
+  "src": "src/NET/netgamedbmessage.cpp",
+  "len": 156,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00561950": {
+  "name": "clDBMessage::~clDBMessage",
+  "src": "src/NET/netgamedbmessage.cpp",
+  "len": 14,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00561960": {
+  "name": "clDBInfo::clDBInfo",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 106,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005619D0": {
+  "name": "CUnknown005619D0::CUnknown005619D0",
+  "src": "src/NET/netgamedbconnect.cpp",
+  "len": 266,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00561AE0": {
+  "name": "??_D?$clPointerList@PAVclDBMessage@@@@QAEXXZ",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00561AF0": {
+  "name": "??_G?$clPointerList@PAVclDBMessage@@@@UAEPAXI@Z",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00561B10": {
+  "name": "CUnknown005619D0::FUN_00561B10",
+  "src": "src/NET/netgamedbopen.cpp",
+  "len": 443,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00561CD0": {
+  "name": "CUnknown005619D0::FUN_00561CD0",
+  "src": "src/NET/netgamedb.cpp",
+  "len": 354,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00561E40": {
+  "name": "CUnknown005619D0::FUN_00561E40",
+  "src": "src/NET/netgamedb.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00561E80": {
+  "name": "CUnknown005619D0::FUN_00561E80",
+  "src": "src/NET/netgamedb.cpp",
+  "len": 487,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562070": {
+  "name": "CUnknown005619D0::FUN_00562070",
+  "src": "src/NET/netgamedb.cpp",
+  "len": 97,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005620E0": {
+  "name": "CUnknown005619D0::FUN_005620E0",
+  "src": "src/NET/netgamedb.cpp",
+  "len": 79,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562130": {
+  "name": "clBaseList::clBaseList",
+  "src": "src/NET/netgamedbsetquery.cpp",
+  "len": 95,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562190": {
+  "name": "??_GclBaseList@@UAEPAXI@Z",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005621B0": {
+  "name": "clBaseList::~clBaseList",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 236,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005622A0": {
+  "name": "??_G?$clPointerList@PAVclDBInfo@@@@UAEPAXI@Z",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005622C0": {
+  "name": "clBaseList::FUN_005622C0",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 352,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562420": {
+  "name": "clBaseList::FUN_00562420",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562430": {
+  "name": "clBaseList::FUN_00562430",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562440": {
+  "name": "clBaseList::FUN_00562440",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562450": {
+  "name": "clBaseList::FUN_00562450",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 112,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005624C0": {
+  "name": "clBaseList::FUN_005624C0",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005624F0": {
+  "name": "clBaseList::FUN_005624F0",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562510": {
+  "name": "clBaseList::FUN_00562510",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 120,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562590": {
+  "name": "clBaseList::FUN_00562590",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005625B0": {
+  "name": "clBaseList::FUN_005625B0",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 106,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562620": {
+  "name": "clBaseList::FUN_00562620",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 267,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562730": {
+  "name": "clBaseList::FUN_00562730",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 62,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562770": {
+  "name": "CUnknown005619D0::~CUnknown005619D0",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 168,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562820": {
+  "name": "clBaseList::FUN_00562820",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562830": {
+  "name": "??1?$clPointerList@PAVclDBMessage@@@@UAE@XZ",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005628C0": {
+  "name": "?pop_front@?$clPointerList@PAVclDBMessage@@@@UAEXXZ",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 66,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562910": {
+  "name": "?pop_back@?$clPointerList@PAVclDBMessage@@@@UAEXXZ",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562970": {
+  "name": "?erase@?$clPointerList@PAVclDBMessage@@@@UAE?AU?$_List_iterator@PAVclDBMessage@@U?$_Nonconst_traits@PAVclDBMessage@@@_STL@@@_STL@@U23@@Z",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005629C0": {
+  "name": "?erase@?$clPointerList@PAVclDBMessage@@@@UAE?AU?$_List_iterator@PAVclDBMessage@@U?$_Nonconst_traits@PAVclDBMessage@@@_STL@@@_STL@@U23@0@Z",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 121,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562A40": {
+  "name": "??1?$clPointerList@PAVclDBInfo@@@@UAE@XZ",
+  "src": "src/NET/netgamedbbases.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00562AD0": {
   "name": "?pop_back@?$clPointerList@PAVCCallback@@@@UAEXXZ",
   "src": "src/NET/netgameplayers.cpp",
@@ -39196,6 +40995,223 @@
   "name": "clExpectedPlayers::FUN_00562BE0",
   "src": "src/NET/netgamescores.cpp",
   "len": 94,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562C40": {
+  "name": "CUnknown00562C40::CUnknown00562C40",
+  "src": "src/NET/netgamedbresult.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562C70": {
+  "name": "CUnknown00562C40::CUnknown00562C40",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 197,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562D40": {
+  "name": "CUnknown00562C40::~CUnknown00562C40",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562D60": {
+  "name": "CUnknown00562C40::FUN_00562D60",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 8,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562D70": {
+  "name": "CUnknown00562C40::FUN_00562D70",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 528,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562F80": {
+  "name": "CUnknown00562F80::CUnknown00562F80",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562FB0": {
+  "name": "CUnknown00562F80::~CUnknown00562F80",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00562FD0": {
+  "name": "CUnknown00562F80::FUN_00562FD0",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 475,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005631B0": {
+  "name": "CUnknown00562F80::FUN_005631B0",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 186,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00563BA0": {
+  "name": "CUnknown00563BA0::CUnknown00563BA0",
+  "src": "src/NET/netgamedbsetquery.cpp",
+  "len": 408,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00563E50": {
+  "name": "clSimpleResultSet::clSimpleResultSet",
+  "src": "src/NET/netgamedbresultset.cpp",
+  "len": 132,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00563EE0": {
+  "name": "clSimpleResultSet::~clSimpleResultSet",
+  "src": "src/NET/netgamedbresultset.cpp",
+  "len": 23,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00563F00": {
+  "name": "clAsyncDBQuery::clAsyncDBQuery",
+  "src": "src/NET/netgamedbasyncquery.cpp",
+  "len": 116,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564300": {
+  "name": "clField::clField",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 103,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564370": {
+  "name": "clField::~clField",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 14,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564380": {
+  "name": "clField::FUN_00564380",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 79,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005643D0": {
+  "name": "clField::FUN_005643D0",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 72,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564420": {
+  "name": "clFieldList::clFieldList",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 100,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564490": {
+  "name": "??_GclFieldList@@UAEPAXI@Z",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005644B0": {
+  "name": "clFieldList::~clFieldList",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564540": {
+  "name": "??_G?$clPointerList@PAVclField@@@@UAEPAXI@Z",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564560": {
+  "name": "clFieldList::FUN_00564560",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 360,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005646D0": {
+  "name": "clFieldList::FUN_005646D0",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 512,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005648D0": {
+  "name": "clFieldList::FUN_005648D0",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 128,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564950": {
+  "name": "clFieldList::FUN_00564950",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 59,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564990": {
+  "name": "clFieldList::FUN_00564990",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 189,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564A50": {
+  "name": "??1?$clPointerList@PAVclField@@@@UAE@XZ",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564AE0": {
+  "name": "?pop_front@?$clPointerList@PAVclField@@@@UAEXXZ",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 66,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564B30": {
+  "name": "?pop_back@?$clPointerList@PAVclField@@@@UAEXXZ",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564B90": {
+  "name": "?erase@?$clPointerList@PAVclField@@@@UAE?AU?$_List_iterator@PAVclField@@U?$_Nonconst_traits@PAVclField@@@_STL@@@_STL@@U23@@Z",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564BE0": {
+  "name": "?erase@?$clPointerList@PAVclField@@@@UAE?AU?$_List_iterator@PAVclField@@U?$_Nonconst_traits@PAVclField@@@_STL@@@_STL@@U23@0@Z",
+  "src": "src/NET/netgamedbfields.cpp",
+  "len": 121,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -39707,6 +41723,202 @@
   "name": "?_M_create_node@?$_Rb_tree@HU?$pair@$$CBHV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@_STL@@U?$_Select1st@U?$pair@$$CBHV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@_STL@@@2@U?$less@H@2@V?$Allocator@U?$pair@$$CBHV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@_STL@@@ExtAlloc@@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBHV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@_STL@@@2@ABU?$pair@$$CBHV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@2@@Z",
   "src": "src/NET/netgameping.cpp",
   "len": 148,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005679E0": {
+  "name": "FUN_005679E0",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 140,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567A70": {
+  "name": "FUN_00567A70",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567AC0": {
+  "name": "FUN_00567AC0",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567AD0": {
+  "name": "FUN_00567AD0",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567AF0": {
+  "name": "FUN_00567AF0",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567B10": {
+  "name": "FUN_00567B10",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567B30": {
+  "name": "FUN_00567B30",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567B50": {
+  "name": "FUN_00567B50",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567B70": {
+  "name": "FUN_00567B70",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567B90": {
+  "name": "FUN_00567B90",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567BB0": {
+  "name": "FUN_00567BB0",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567BD0": {
+  "name": "CUnknown005684D0::~CUnknown005684D0",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567BE0": {
+  "name": "CUnknown00567BE0::CUnknown00567BE0",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 166,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567C90": {
+  "name": "CUnknown00567BE0::FUN_00567C90",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 66,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567CE0": {
+  "name": "CUnknown00567BE0::FUN_00567CE0",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 53,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567D20": {
+  "name": "CUnknown00567BE0::FUN_00567D20",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567D30": {
+  "name": "CUnknown00567BE0::FUN_00567D30",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567D40": {
+  "name": "CUnknown00567BE0::FUN_00567D40",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567D60": {
+  "name": "CUnknown00567BE0::FUN_00567D60",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00567D80": {
+  "name": "CUnknown00567BE0::FUN_00567D80",
+  "src": "src/NET/netgamelobbyreceive.cpp",
+  "len": 743,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00568070": {
+  "name": "CUnknown00567BE0::FUN_00568070",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00568090": {
+  "name": "CUnknown00567BE0::FUN_00568090",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 74,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005680E0": {
+  "name": "CUnknown00567BE0::FUN_005680E0",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00568110": {
+  "name": "CUnknown00567BE0::FUN_00568110",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 280,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00568230": {
+  "name": "CUnknown00567BE0::FUN_00568230",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 265,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00568340": {
+  "name": "CUnknown00567BE0::FUN_00568340",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 265,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005684D0": {
+  "name": "CUnknown005684D0::FUN_005684D0",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00568510": {
+  "name": "CUnknown005684D0::FUN_00568510",
+  "src": "src/NET/netgamelobby.cpp",
+  "len": 164,
   "verdict": "EXACT",
   "diffs": 0
  },

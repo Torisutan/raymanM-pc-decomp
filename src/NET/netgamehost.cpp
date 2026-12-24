@@ -30,7 +30,7 @@ void __stdcall FUN_0055B9B0(const char *szMaster)
         g_poUnknown00766214->FUN_0055D0C0(szMaster);
 }
 
-bool __stdcall FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int iUnknown2, const char *szUnknown3, int iUnknown4, int iUnknown5, const char *szUnknown6, int iUnknown7)
+bool __stdcall FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int iUnknown2, const char *szUnknown3, int iUnknown4, int iUnknown5, const char *szUnknown6, int iUnknown7) throw()
 {
     CUnknown0055BC50 *po_New = new CUnknown0055BC50(szUnknown0, szUnknown1, iUnknown2, szUnknown3, iUnknown4, iUnknown5, szUnknown6, iUnknown7);
 
@@ -38,9 +38,9 @@ bool __stdcall FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int 
     return true;
 }
 
-unsigned short __stdcall FUN_0055BA30(const char *szUnknown0, const char *szUnknown1, const char *szUnknown2, int iUnknown3, int iUnknown4, int iUnknown5, int iUnknown6, int iUnknown7, int iUnknown8)
+unsigned short __stdcall FUN_0055BA30(const char *szUnknown0, const char *szUnknown1, const char *szUnknown2, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iUnknown8) throw()
 {
-    g_poUnknown00766214 = new CUnknown0055BC50(szUnknown0, szUnknown1, szUnknown2, iUnknown3, iUnknown4, iUnknown5, iUnknown6, iUnknown7, iUnknown8);
+    g_poUnknown00766214 = new CUnknown0055BC50(szUnknown0, szUnknown1, szUnknown2, iPort, iTimeout, szLog, iLevel, bMessages, iUnknown8);
     return g_poUnknown00766214->m_uwPort;
 }
 
