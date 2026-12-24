@@ -37,7 +37,11 @@ public:
     CClassInfo *FUN_00478FD0(const sstring &ro_Name);
     CClassInfo *FUN_00479050(const sstring &ro_Name, const CClassInfo *po_Base, unsigned int uiObjectSize, unsigned int uiVersion, CClassInfo::tdfnCreate fn_poCreate, CClassInfo::tdfnRead fn_poRead);
     sstring m_oUnknown0;
-    smap<sstring, CClassInfo *, less<sstring> > m_oClasses;
+
+    struct tdoClasses : public smap<sstring, CClassInfo *, less<sstring> >
+    {
+    };
+    tdoClasses m_oClasses;
 };
 }
 

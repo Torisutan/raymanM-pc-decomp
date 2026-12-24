@@ -12,6 +12,12 @@ SND_M_SingleInst(CEventResType)
 
 CEventResType &DAT_00627208 = SND_M_LookupSingleInst(CEventResType);
 
+/* 0x0047F890 */
+usnd::CEventResType::CEventResType(void) : CResType("CEventResData", "Event")
+{
+    m_oCommands.f_vAddCommand(0, "void Trigger()", false);
+}
+
 /* 0x0047F9F0 */
 CEventResType &usnd::CEventResType::fs_roGetInst(void)
 {

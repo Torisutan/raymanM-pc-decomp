@@ -40,3 +40,10 @@ CClassInfo *usnd::CClassFactory::FUN_00478FD0(const sstring &ro_Name)
         return 0;
     return (*it).second;
 }
+
+/* 0x00478DE0 */
+usnd::CClassFactory::~CClassFactory()
+{
+    for (CClassInfoMap::iterator it = m_oClasses.begin(); it != m_oClasses.end(); ++it)
+        delete (*it).second;
+}

@@ -2,6 +2,11 @@
 
 using namespace usnd;
 
+CSndVarType::tdeType usnd::CSndVarType::f_eGetType(void) const
+{
+    return m_eType;
+}
+
 /* 0x004852A0 */
 usnd::CSndVarType::CSndVarType(tdeType eType, const sstring &ro_Name) : m_eType(eType), m_oName(ro_Name)
 {

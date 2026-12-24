@@ -123,7 +123,9 @@ public:
     virtual void fv_vVarAccessed(CVar &ro_Var);
 };
 
-typedef sset<CVarNotifTarget *, less<CVarNotifTarget *> > CVarNotifTargets;
+struct CVarNotifTargets : public sset<CVarNotifTarget *, less<CVarNotifTarget *> >
+{
+};
 
 class CVar
 {
@@ -156,6 +158,7 @@ public:
         eBaseType = 0
     };
     CSndVarType(tdeType eType, const sstring &ro_Name);
+    tdeType f_eGetType(void) const;
     virtual CVarData *fv_poCreateVarData(void) const = 0;
     virtual void fv_vWriteVarDataToFlow(const CVarData &ro_Data, CDestFlow &ro_Flow) const;
     virtual void fv_vReadVarDataFromFlow(CVarData &ro_Data, CSrcFlow &ro_Flow) const = 0;
@@ -178,6 +181,7 @@ public:
         eChar = 4
     };
     CBaseVarType(tdeBaseType eBaseType, const sstring &ro_Name);
+    tdeBaseType f_eGetBaseType(void) const;
     virtual void fv_vWriteVarDataToFlow(const CVarData &ro_Data, CDestFlow &ro_Flow) const;
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow) const;
     tdeBaseType m_eBaseType;

@@ -25,7 +25,8 @@ template <class T, class A> struct sstring_base
     static void _S_deallocate(T *poPtr, size_t uiCount)
     {
         if (poPtr != 0)
-            A::deallocate(poPtr, uiCount);
+            if (uiCount != 0)
+                salloc::deallocate(poPtr, uiCount * sizeof(T));
     }
     size_t max_size(void) const { return (size_t)-1 / sizeof(T) - 1; }
     void _M_allocate_block(size_t uiSize)
@@ -43,7 +44,12 @@ template <class T, class A> struct sstring_base
     sstring_base(const A &ro_Alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
     sstring_base(const A &ro_Alloc, size_t uiSize) : _M_start(0), _M_finish(0), _M_end_of_storage(0) { _M_allocate_block(uiSize); }
     ~sstring_base() { _M_deallocate_block(); }
-    void _M_throw_length_error(void) const { throw _STL::length_error(_STL::string("basic_string")); }
+    void _M_throw_length_error(void) const
+    {
+        _STL::string o_Text("basic_string");
+
+        throw _STL::length_error(o_Text);
+    }
 };
 
 template <class T, class A> struct sbasic_string : public sstring_base<T, A>
@@ -90,9 +96,10 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     sbasic_string &operator=(const sbasic_string &ro_String)
     {
         if (&ro_String != this)
-            assign(ro_String._M_start, ro_String._M_finish);
+            assign(ro_String.begin(), ro_String.end());
         return *this;
     }
+    sbasic_string &operator=(const T *czString) { return assign(czString, czString + strlen(czString)); }
     sbasic_string &assign(const T *czFirst, const T *czLast)
     {
         size_t uiSize = czLast - czFirst;
@@ -140,12 +147,24 @@ template <class T, class A> inline bool operator==(const sbasic_string<T, A> &ro
     return ro_Left.size() == ro_Right.size() && memcmp(ro_Left._M_start, ro_Right._M_start, ro_Left.size()) == 0;
 }
 
-template <class T, class A> inline sbasic_string<T, A> operator+(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
+template <class T, class A> inline bool operator>(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
 {
-    sbasic_string<T, A> o_Result(ro_Left);
+    return ro_Right < ro_Left;
+}
 
-    o_Result.append(ro_Right._M_start, ro_Right._M_finish);
-    return o_Result;
+template <class T, class A> inline bool operator<=(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
+{
+    return !(ro_Right < ro_Left);
+}
+
+template <class T, class A> inline bool operator>=(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
+{
+    return !(ro_Left < ro_Right);
+}
+
+template <class T, class A> inline bool operator!=(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
+{
+    return !(ro_Left == ro_Right);
 }
 
 struct sstring : public sbasic_string<char, sallocator<char> >
@@ -154,8 +173,17 @@ struct sstring : public sbasic_string<char, sallocator<char> >
     sstring(void) {}
     sstring(const char *czString) : Base(czString) {}
     sstring(const Base &ro_String) : Base(ro_String) {}
+    sstring &operator=(const char *czString) { Base::operator=(czString); return *this; }
     sstring &operator=(const Base &ro_String) { Base::operator=(ro_String); return *this; }
 };
+
+inline sstring operator+(const sstring &ro_Left, const sstring &ro_Right)
+{
+    sstring o_Result(ro_Left);
+
+    o_Result.append(ro_Right._M_start, ro_Right._M_finish);
+    return o_Result;
+}
 }
 
 #endif

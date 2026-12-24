@@ -6,15 +6,91 @@
 
 namespace usnd
 {
+
+class CCmdDescr
+{
+public:
+    CCmdDescr(unsigned int uiId, const sstring &ro_Declaration, bool bUnknown);
+    CCmdDescr(const CCmdDescr &ro_Command);
+    unsigned int f_uiGetId(void) const { return m_uiId; }
+    bool f_bGetUnknown10(void) const { return m_bUnknown10; }
+    unsigned int m_uiId;
+    sstring      m_oDeclaration;
+    bool         m_bUnknown10;
+};
+
+typedef slist<const CCmdDescr *> CCmdDescrList;
+
+class CCmdInterface;
+
+typedef smap<unsigned int, CCmdDescr, less<unsigned int> > CCmdDescrMapBase;
+
+struct CCmdDescrMap1 : public CCmdDescrMapBase
+{
+    CCmdDescrMap1(const less<unsigned int> &ro_Pred = less<unsigned int>(), const sallocator<V> &ro_Alloc = sallocator<V>()) : CCmdDescrMapBase(ro_Pred, ro_Alloc) {}
+};
+
+struct CCmdDescrMap : public CCmdDescrMap1
+{
+    CCmdDescrMap(void) {}
+};
+
+typedef smap<sstring, const CCmdInterface *, less<sstring> > CCmdInterfacePtrMap;
+
+struct CCmdInterfacePtrMap1 : public CCmdInterfacePtrMap
+{
+    CCmdInterfacePtrMap1(const less<sstring> &ro_Pred = less<sstring>(), const sallocator<V> &ro_Alloc = sallocator<V>()) : CCmdInterfacePtrMap(ro_Pred, ro_Alloc) {}
+};
+
+struct CInterfaceMap : public CCmdInterfacePtrMap1
+{
+    CInterfaceMap(void) {}
+};
+
+struct CSubInterfaceMap1 : public CCmdInterfacePtrMap
+{
+    CSubInterfaceMap1(void) : CCmdInterfacePtrMap(less<sstring>(), sallocator<V>()) {}
+};
+
+struct CSubInterfaceMap : public CSubInterfaceMap1
+{
+    CSubInterfaceMap(void) {}
+};
+
 class CCmdInterface
 {
 public:
     CCmdInterface(const sstring &ro_Name);
-    ~CCmdInterface();
-    void FUN_00482660(unsigned int uiId, const sstring &ro_Declaration, bool bUnknown);
-    void FUN_004826E0(const CCmdInterface &ro_Interface);
-    char    a36_cUnknown[36];
-    sstring m_oName;
+    void f_vAddCommand(unsigned int uiId, const sstring &ro_Declaration, bool bUnknown);
+    void FUN_004828E0(const CCmdDescr &ro_Command);
+    void f_vInsertInterface(const CCmdInterface &ro_Interface);
+    void FUN_00482A00(CCmdDescrList &ro_List) const;
+    void FUN_00482A80(CCmdDescrList &ro_List) const;
+    const CCmdInterface *FUN_00482B00(const sstring &ro_Name) const;
+
+    mutable CCmdDescrMap     m_oCommands;
+    mutable CInterfaceMap    m_oInterfaces;
+    mutable CSubInterfaceMap m_oSubInterfaces;
+    sstring                     m_oName;
+};
+
+struct CStdInterfaceMap : public smap<sstring, CCmdInterface, less<sstring> >
+{
+};
+
+class CStdCmdInterfaces
+{
+public:
+    CStdCmdInterfaces(void);
+    ~CStdCmdInterfaces();
+    static CStdCmdInterfaces &fs_roGetInst(void);
+    CCmdInterface *f_poGetInterface(const sstring &ro_Name);
+    void FUN_00484280(const CCmdInterface &ro_Interface);
+    CStdInterfaceMap m_oInterfaces;
+};
+
+struct CResTypeMap : public CCmdDescrMapBase
+{
 };
 
 class CResType
@@ -22,7 +98,7 @@ class CResType
 public:
     CResType(const sstring &ro_DataClassName, const sstring &ro_Name);
     ~CResType();
-    char          a12_cUnknown[12];
+    CResTypeMap   m_oUnknown00;
     CCmdInterface m_oCommands;
     sstring       m_oDataClassName;
 };

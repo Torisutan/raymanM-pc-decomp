@@ -21,3 +21,15 @@ void usnd::CVar::f_vAddNotifTarget(CVarNotifTarget &ro_Target)
 {
     m_oTargets.insert(&ro_Target);
 }
+
+/* 0x00476430 */
+usnd::CVar::CVar(const sstring &ro_Name) : m_oName(ro_Name)
+{
+}
+
+/* 0x00476620 */
+usnd::CVar::~CVar()
+{
+    for (CVarNotifTargets::iterator it = m_oTargets.begin(); it != m_oTargets.end(); it++)
+        (*it)->fv_vVarDestroyed(*this);
+}
