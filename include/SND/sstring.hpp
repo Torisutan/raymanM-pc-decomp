@@ -3,6 +3,7 @@
 
 #include <string.h>
 #include "SND/smap.hpp"
+#include "SND/stlexcept.hpp"
 
 namespace usnd
 {
@@ -11,6 +12,8 @@ inline char *_S_copy(const char *czFirst, const char *czLast, char *czResult)
     memmove(czResult, czFirst, czLast - czFirst);
     return czResult + (czLast - czFirst);
 }
+
+template <class T> inline const T &smin(const T &ro_A, const T &ro_B) { return ro_B < ro_A ? ro_B : ro_A; }
 
 template <class T, class A> struct sstring_base
 {
@@ -21,7 +24,7 @@ template <class T, class A> struct sstring_base
     static T *_S_allocate(size_t uiCount) { return uiCount == 0 ? 0 : A::allocate(uiCount); }
     static void _S_deallocate(T *poPtr, size_t uiCount)
     {
-        if (poPtr != 0 && uiCount != 0)
+        if (poPtr != 0)
             A::deallocate(poPtr, uiCount);
     }
     size_t max_size(void) const { return (size_t)-1 / sizeof(T) - 1; }
@@ -40,7 +43,7 @@ template <class T, class A> struct sstring_base
     sstring_base(const A &ro_Alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
     sstring_base(const A &ro_Alloc, size_t uiSize) : _M_start(0), _M_finish(0), _M_end_of_storage(0) { _M_allocate_block(uiSize); }
     ~sstring_base() { _M_deallocate_block(); }
-    void _M_throw_length_error(void) const;
+    void _M_throw_length_error(void) const { throw _STL::length_error(_STL::string("basic_string")); }
 };
 
 template <class T, class A> struct sbasic_string : public sstring_base<T, A>
@@ -116,7 +119,26 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
         return czFirst;
     }
     sbasic_string &append(const T *czFirst, const T *czLast);
+    sbasic_string &operator+=(const T *czString) { return append(czString, czString + strlen(czString)); }
+    static int _M_compare(const T *czFirst1, const T *czLast1, const T *czFirst2, const T *czLast2)
+    {
+        int iSize1 = czLast1 - czFirst1;
+        int iSize2 = czLast2 - czFirst2;
+        int iResult = memcmp(czFirst1, czFirst2, smin(iSize1, iSize2));
+
+        return iResult != 0 ? iResult : (iSize1 < iSize2 ? -1 : (iSize1 > iSize2 ? 1 : 0));
+    }
 };
+
+template <class T, class A> inline bool operator<(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
+{
+    return sbasic_string<T, A>::_M_compare(ro_Left._M_start, ro_Left._M_finish, ro_Right._M_start, ro_Right._M_finish) < 0;
+}
+
+template <class T, class A> inline bool operator==(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
+{
+    return ro_Left.size() == ro_Right.size() && memcmp(ro_Left._M_start, ro_Right._M_start, ro_Left.size()) == 0;
+}
 
 template <class T, class A> inline sbasic_string<T, A> operator+(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
 {

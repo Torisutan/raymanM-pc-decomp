@@ -19,6 +19,12 @@ template <class T> struct sListNode : public sListLink
 template <class T> struct slist_base
 {
     typedef sListNode<T> Node;
+    slist_base(void)
+    {
+        _Head = sallocator<Node>::allocate(1);
+        _Head->m_poNext = _Head;
+        _Head->m_poPrev = _Head;
+    }
     slist_base(const sallocator<T> &)
     {
         try
@@ -64,6 +70,8 @@ template <class T> struct slist : public slist_base<T>
         sListLink *_Ptr;
     };
     slist(void) : slist_base<T>(sallocator<T>()) {}
+
+    slist(int) {}
     iterator begin(void) { return iterator((Node *)_Head->m_poNext); }
     iterator end(void) { return iterator(_Head); }
     size_t size(void) const

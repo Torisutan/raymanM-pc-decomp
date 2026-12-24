@@ -10436,6 +10436,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00460C70": {
+  "name": "_STL::__Named_exception::what",
+  "src": "src/SND/sndcclassinfo.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00460CC0": {
+  "name": "??_Glength_error@_STL@@UAEPAXI@Z",
+  "src": "src/SND/sndcclassinfo.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00460FB0": {
   "name": "?_M_terminate_string@?$sbasic_string@DU?$sallocator@D@usnd@@@usnd@@QAEXXZ",
   "src": "src/SND/sndvolume.cpp",
@@ -10545,6 +10559,13 @@
   "name": "SND_fn_vSynchroSound",
   "src": "src/SND/snd3d.cpp",
   "len": 132,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00462050": {
+  "name": "usnd::sstring::sstring",
+  "src": "src/SND/snd3d.cpp",
+  "len": 94,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10716,6 +10737,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00464EB0": {
+  "name": "??0?$sstring_base@DU?$sallocator@D@usnd@@@usnd@@QAE@ABU?$sallocator@D@1@I@Z",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 67,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00465430": {
   "name": "?_M_construct_null@?$sbasic_string@DU?$sallocator@D@usnd@@@usnd@@QAEXPAD@Z",
   "src": "src/SND/sndvolume.cpp",
@@ -10723,10 +10751,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00465570": {
+  "name": "_STL::logic_error::logic_error",
+  "src": "src/SND/sndcclassinfo.cpp",
+  "len": 59,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00465B70": {
   "name": "CLinkTypeActor::CLinkTypeActor",
   "src": "src/SND/sndclinktypeactor.cpp",
   "len": 234,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00465C60": {
+  "name": "??_GCLinkTypeActor@@UAEPAXI@Z",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 30,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10741,6 +10783,13 @@
   "name": "CLinkTypeActor::mfn_poGetActorFromIdInTypeActorInstance",
   "src": "src/SND/sndclinktypeactor.cpp",
   "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00465F50": {
+  "name": "??_GCLinkActor@@UAEPAXI@Z",
+  "src": "src/SND/sndclinkactor.cpp",
+  "len": 30,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10863,6 +10912,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00467A00": {
+  "name": "CExtraEventActor::mfn_bPlay",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 678,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00467CB0": {
+  "name": "FUN_00467CB0",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 423,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00467E90": {
   "name": "CExtraEventActor::mfn_bExecute",
   "src": "src/SND/sndcextraeventactor.cpp",
@@ -10881,6 +10944,34 @@
   "name": "?_M_allocate_block@?$sstring_base@DU?$sallocator@D@usnd@@@usnd@@QAEXI@Z",
   "src": "src/SND/sndvolume.cpp",
   "len": 70,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046AC80": {
+  "name": "fs_roGetSingleInstCIdObjPtrMgr",
+  "src": "src/SND/sndcidobjptrmgr.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046B0B0": {
+  "name": "CIdObjPtrMgr::fs_roGetInst",
+  "src": "src/SND/sndcidobjptrmgr.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046B7B0": {
+  "name": "?FUN_00470FB0@?$TSingleInst@VCIdObjPtrMgr@@@usnd@@SAAAVCIdObjPtrMgr@@PBD@Z",
+  "src": "src/SND/sndcidobjptrmgr.cpp",
+  "len": 290,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046BBE0": {
+  "name": "?_M_create_node@?$stree@PAVCVarNotifTarget@usnd@@UsNothing@2@U?$less@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@QAVCVarNotifTarget@usnd@@UsNothing@2@@usnd@@@2@ABU?$spair@QAVCVarNotifTarget@usnd@@UsNothing@2@@2@@Z",
+  "src": "src/SND/sndcvar.cpp",
+  "len": 28,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -10930,6 +11021,13 @@
   "name": "CLinkActor::mfn_poGetExtraEventActorInstance",
   "src": "src/SND/sndclinkactor.cpp",
   "len": 64,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C8A0": {
+  "name": "CLinkActor::mfn_poAddExtraEventActorInstance",
+  "src": "src/SND/sndclinkactor.cpp",
+  "len": 599,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11129,6 +11227,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046E850": {
+  "name": "CLinkCallbackResObjCont::CLinkCallbackResObjCont",
+  "src": "src/SND/snd3d.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046ED60": {
   "name": "?insert@?$slist@H@usnd@@QAE?AUiterator@12@U312@ABH@Z",
   "src": "src/SND/sndcsoundsemaphorecont.cpp",
@@ -11143,6 +11248,111 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004704E0": {
+  "name": "fs_roGetSingleInstCMicroManager",
+  "src": "src/SND/sndcmicromanager.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004706A0": {
+  "name": "CMicroManager::fs_roGetInst",
+  "src": "src/SND/sndcmicromanager.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470890": {
+  "name": "usnd::CFlowContextManager::f_eGetWritingMode",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004709B0": {
+  "name": "?FUN_00470FB0@?$TSingleInst@VCMicroManager@@@usnd@@SAAAVCMicroManager@@PBD@Z",
+  "src": "src/SND/sndcmicromanager.cpp",
+  "len": 290,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470AF0": {
+  "name": "fs_roGetSingleInstCFlowContextManager",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470B60": {
+  "name": "usnd::CFlowContextManager::CFlowContextManager",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470BB0": {
+  "name": "usnd::CFlowContextManager::~CFlowContextManager",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 148,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470C50": {
+  "name": "usnd::CFlowContextManager::fv_poGetFlowContext",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 89,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470E20": {
+  "name": "usnd::CFlowContextManager::fv_vRegisterFlowContext",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 266,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470F30": {
+  "name": "usnd::CFlowContextManager::fv_bInEditor",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470F40": {
+  "name": "usnd::CFlowContextManager::fv_vSetEditorMode",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470F50": {
+  "name": "usnd::CFlowContextManager::fs_roGetInst",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470F80": {
+  "name": "?_Erase@?$stree@PAVCFlow@usnd@@PAVCFlowContext@2@U?$less@PAVCFlow@usnd@@@2@@usnd@@QAEXPAU?$sTreeNode@U?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@usnd@@@2@@Z",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470FB0": {
+  "name": "?FUN_00470FB0@?$TSingleInst@VCFlowContextManager@usnd@@@usnd@@SAAAVCFlowContextManager@2@PBD@Z",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 290,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004710F0": {
+  "name": "?_Insert@?$stree@PAVCFlow@usnd@@PAVCFlowContext@2@U?$less@PAVCFlow@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeLink@2@0ABU?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@@Z",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 442,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00471A50": {
   "name": "?_M_create_node@?$slist@H@usnd@@QAEPAU?$sListNode@H@2@ABH@Z",
   "src": "src/SND/sndclinkactor.cpp",
@@ -11154,6 +11364,328 @@
   "name": "usnd::sstring::~sstring",
   "src": "src/SND/snd3d.cpp",
   "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476710": {
+  "name": "usnd::CVar::f_vValueChanged",
+  "src": "src/SND/sndcvar.cpp",
+  "len": 82,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476770": {
+  "name": "usnd::CVar::f_vValueAccessed",
+  "src": "src/SND/sndcvar.cpp",
+  "len": 83,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004767D0": {
+  "name": "usnd::CVar::f_vAddNotifTarget",
+  "src": "src/SND/sndcvar.cpp",
+  "len": 147,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004769F0": {
+  "name": "?_Insert@?$stree@PAVCVarNotifTarget@usnd@@UsNothing@2@U?$less@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeLink@2@0ABU?$spair@QAVCVarNotifTarget@usnd@@UsNothing@2@@2@@Z",
+  "src": "src/SND/sndcvar.cpp",
+  "len": 442,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476BB0": {
+  "name": "usnd::CBoolVarType::CBoolVarType",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 206,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476C80": {
+  "name": "usnd::CBoolVarType::fs_roGetInst",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476CF0": {
+  "name": "usnd::CBoolVarType::fv_poCreateVarData",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476D50": {
+  "name": "?fv_vWriteVarDataToFlow@?$TBaseVarType@_N@usnd@@UBEXABVCVarData@2@AAVCDestFlow@2@@Z",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 107,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476DC0": {
+  "name": "?fv_vReadVarDataFromFlow@?$TBaseVarType@_N@usnd@@UBEXAAVCVarData@2@AAVCSrcFlow@2@@Z",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476DF0": {
+  "name": "?fv_poCreateVar@?$TBaseVarType@_N@usnd@@UBEPAVCVar@2@ABUsstring@2@PBVCVarData@2@@Z",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 129,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476E80": {
+  "name": "?fv_vWriteVarValueToFlow@?$TBaseVarType@_N@usnd@@UBEXABVCVar@2@AAVCDestFlow@2@@Z",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 103,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476EF0": {
+  "name": "??_G?$TTypedVarData@_N@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476F10": {
+  "name": "usnd::CIntVarType::CIntVarType",
+  "src": "src/SND/sndcintvartype.cpp",
+  "len": 205,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476FE0": {
+  "name": "usnd::CIntVarType::fs_roGetInst",
+  "src": "src/SND/sndcintvartype.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477030": {
+  "name": "usnd::CIntVarType::fv_poCreateVarData",
+  "src": "src/SND/sndcintvartype.cpp",
+  "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477090": {
+  "name": "?fv_vWriteVarDataToFlow@?$TBaseVarType@H@usnd@@UBEXABVCVarData@2@AAVCDestFlow@2@@Z",
+  "src": "src/SND/sndcintvartype.cpp",
+  "len": 105,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477100": {
+  "name": "?fv_vReadVarDataFromFlow@?$TBaseVarType@H@usnd@@UBEXAAVCVarData@2@AAVCSrcFlow@2@@Z",
+  "src": "src/SND/sndcintvartype.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477120": {
+  "name": "?fv_poCreateVar@?$TBaseVarType@H@usnd@@UBEPAVCVar@2@ABUsstring@2@PBVCVarData@2@@Z",
+  "src": "src/SND/sndcintvartype.cpp",
+  "len": 129,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004771B0": {
+  "name": "?fv_vWriteVarValueToFlow@?$TBaseVarType@H@usnd@@UBEXABVCVar@2@AAVCDestFlow@2@@Z",
+  "src": "src/SND/sndcintvartype.cpp",
+  "len": 101,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477220": {
+  "name": "??_G?$TTypedVar@_N@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477980": {
+  "name": "usnd::CFloatVarType::CFloatVarType",
+  "src": "src/SND/sndcfloatvartype.cpp",
+  "len": 206,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477A50": {
+  "name": "usnd::CFloatVarType::fs_roGetInst",
+  "src": "src/SND/sndcfloatvartype.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477AA0": {
+  "name": "usnd::CFloatVarType::fv_poCreateVarData",
+  "src": "src/SND/sndcfloatvartype.cpp",
+  "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477B00": {
+  "name": "?fv_vWriteVarDataToFlow@?$TBaseVarType@M@usnd@@UBEXABVCVarData@2@AAVCDestFlow@2@@Z",
+  "src": "src/SND/sndcfloatvartype.cpp",
+  "len": 117,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477B80": {
+  "name": "?fv_vReadVarDataFromFlow@?$TBaseVarType@M@usnd@@UBEXAAVCVarData@2@AAVCSrcFlow@2@@Z",
+  "src": "src/SND/sndcfloatvartype.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477BA0": {
+  "name": "?fv_poCreateVar@?$TBaseVarType@M@usnd@@UBEPAVCVar@2@ABUsstring@2@PBVCVarData@2@@Z",
+  "src": "src/SND/sndcfloatvartype.cpp",
+  "len": 129,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477C30": {
+  "name": "?fv_vWriteVarValueToFlow@?$TBaseVarType@M@usnd@@UBEXABVCVar@2@AAVCDestFlow@2@@Z",
+  "src": "src/SND/sndcfloatvartype.cpp",
+  "len": 113,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477CB0": {
+  "name": "usnd::CClassInfo::CClassInfo",
+  "src": "src/SND/sndcclassinfo.cpp",
+  "len": 334,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477E00": {
+  "name": "usnd::CClassInfo::~CClassInfo",
+  "src": "src/SND/sndcclassinfo.cpp",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477E20": {
+  "name": "usnd::CClassInfo::f_bIs",
+  "src": "src/SND/sndcclassinfo.cpp",
+  "len": 47,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477E50": {
+  "name": "usnd::CClassInfo::f_bIsKindOf",
+  "src": "src/SND/sndcclassinfo.cpp",
+  "len": 58,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477E90": {
+  "name": "usnd::CClassInfo::f_poCreateObj",
+  "src": "src/SND/sndcclassinfo.cpp",
+  "len": 3,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00478AF0": {
+  "name": "usnd::CFlowContext::CFlowContext",
+  "src": "src/SND/sndcflowcontext.cpp",
+  "len": 337,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00478C50": {
+  "name": "usnd::CFlowContext::~CFlowContext",
+  "src": "src/SND/sndcflowcontext.cpp",
+  "len": 91,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00478CB0": {
+  "name": "usnd::CFlowContext::fs_poGetFlowContext",
+  "src": "src/SND/sndcflowcontext.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00478CD0": {
+  "name": "usnd::CFlowContext::f_bInEditor",
+  "src": "src/SND/sndcflowcontext.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00478CE0": {
+  "name": "fs_roGetSingleInstCClassFactory",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00478D50": {
+  "name": "usnd::CClassFactory::CClassFactory",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 144,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00478F80": {
+  "name": "usnd::CClassFactory::fs_roGetInst",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00478FB0": {
+  "name": "usnd::CClassFactory::f_poCreateObj",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00478FD0": {
+  "name": "usnd::CClassFactory::FUN_00478FD0",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 125,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00479230": {
+  "name": "?FUN_00470FB0@?$TSingleInst@VCClassFactory@usnd@@@usnd@@SAAAVCClassFactory@2@PBD@Z",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 285,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047A890": {
+  "name": "fs_roGetSingleInstCLanguageMng",
+  "src": "src/SND/sndclanguagemng.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047A900": {
+  "name": "usnd::CLanguageMng::CLanguageMng",
+  "src": "src/SND/sndclanguagemng.cpp",
+  "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047A910": {
+  "name": "usnd::CLanguageMng::fs_roGetInst",
+  "src": "src/SND/sndclanguagemng.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047A940": {
+  "name": "?FUN_00470FB0@?$TSingleInst@VCLanguageMng@usnd@@@usnd@@SAAAVCLanguageMng@2@PBD@Z",
+  "src": "src/SND/sndclanguagemng.cpp",
+  "len": 290,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11178,6 +11710,41 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047FEA0": {
+  "name": "usnd::CVarData::CVarData",
+  "src": "src/SND/sndcvardata.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047FEC0": {
+  "name": "??_GCVarData@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcvardata.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047FEE0": {
+  "name": "usnd::CVarData::~CVarData",
+  "src": "src/SND/sndcvardata.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047FEF0": {
+  "name": "usnd::CVarData::f_vWriteToFlow",
+  "src": "src/SND/sndcvardata.cpp",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047FF10": {
+  "name": "usnd::CVarData::f_vReadFromFlow",
+  "src": "src/SND/sndcvardata.cpp",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00484880": {
   "name": "usnd::salloc::_S_dealloc",
   "src": "src/SND/sndclinkmicrocont.cpp",
@@ -11185,10 +11752,171 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00484E00": {
+  "name": "usnd::CBaseVarType::CBaseVarType",
+  "src": "src/SND/sndcbasevartype.cpp",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00484E30": {
+  "name": "usnd::CBaseVarType::fv_vWriteVarDataToFlow",
+  "src": "src/SND/sndcbasevartype.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00484E40": {
+  "name": "usnd::CBaseVarType::fv_vWriteToFlow",
+  "src": "src/SND/sndcbasevartype.cpp",
+  "len": 102,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004852A0": {
+  "name": "usnd::CSndVarType::CSndVarType",
+  "src": "src/SND/sndcsndvartype.cpp",
+  "len": 314,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004853E0": {
+  "name": "usnd::CSndVarType::fv_vWriteVarDataToFlow",
+  "src": "src/SND/sndcsndvartype.cpp",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004853F0": {
+  "name": "usnd::CSndVarType::fv_vWriteToFlow",
+  "src": "src/SND/sndcsndvartype.cpp",
+  "len": 90,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488950": {
+  "name": "usnd::CCharVarType::CCharVarType",
+  "src": "src/SND/sndccharvartype.cpp",
+  "len": 206,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488A20": {
+  "name": "usnd::CCharVarType::fs_roGetInst",
+  "src": "src/SND/sndccharvartype.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488A70": {
+  "name": "usnd::CCharVarType::fv_poCreateVarData",
+  "src": "src/SND/sndccharvartype.cpp",
+  "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488AD0": {
+  "name": "?fv_vWriteVarDataToFlow@?$TBaseVarType@D@usnd@@UBEXABVCVarData@2@AAVCDestFlow@2@@Z",
+  "src": "src/SND/sndccharvartype.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488B00": {
+  "name": "?fv_vReadVarDataFromFlow@?$TBaseVarType@D@usnd@@UBEXAAVCVarData@2@AAVCSrcFlow@2@@Z",
+  "src": "src/SND/sndccharvartype.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488B20": {
+  "name": "?fv_poCreateVar@?$TBaseVarType@D@usnd@@UBEPAVCVar@2@ABUsstring@2@PBVCVarData@2@@Z",
+  "src": "src/SND/sndccharvartype.cpp",
+  "len": 129,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488BB0": {
+  "name": "?fv_vWriteVarValueToFlow@?$TBaseVarType@D@usnd@@UBEXABVCVar@2@AAVCDestFlow@2@@Z",
+  "src": "src/SND/sndccharvartype.cpp",
+  "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488BE0": {
+  "name": "usnd::CStringVarType::CStringVarType",
+  "src": "src/SND/sndcstringvartype.cpp",
+  "len": 206,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488CB0": {
+  "name": "usnd::CStringVarType::fs_roGetInst",
+  "src": "src/SND/sndcstringvartype.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488D00": {
+  "name": "?fv_poCreateVarData@?$TBaseVarType@Usstring@usnd@@@usnd@@UBEPAVCVarData@2@XZ",
+  "src": "src/SND/sndcstringvartype.cpp",
+  "len": 168,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00488DB0": {
+  "name": "?fv_vWriteVarDataToFlow@?$TBaseVarType@Usstring@usnd@@@usnd@@UBEXABVCVarData@2@AAVCDestFlow@2@@Z",
+  "src": "src/SND/sndcstringvartype.cpp",
+  "len": 219,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004890F0": {
+  "name": "?fv_vWriteVarValueToFlow@?$TBaseVarType@Usstring@usnd@@@usnd@@UBEXABVCVar@2@AAVCDestFlow@2@@Z",
+  "src": "src/SND/sndcstringvartype.cpp",
+  "len": 210,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00489420": {
+  "name": "??_G?$TTypedVarData@Usstring@usnd@@@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcstringvartype.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00489460": {
+  "name": "??1?$TTypedVarData@Usstring@usnd@@@usnd@@UAE@XZ",
+  "src": "src/SND/sndcstringvartype.cpp",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E450": {
+  "name": "??1?$TTypedVarData@_N@usnd@@UAE@XZ",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E480": {
+  "name": "??1?$TTypedVar@_N@usnd@@UAE@XZ",
+  "src": "src/SND/sndcboolvartype.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00494BF0": {
   "name": "??1?$slist@PAVCResObj@@@usnd@@QAE@XZ",
   "src": "src/SND/snd3d.cpp",
   "len": 54,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A5B50": {
+  "name": "??Musnd@@YA_NABU?$sbasic_string@DU?$sallocator@D@usnd@@@0@0@Z",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 98,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -22459,6 +23187,13 @@
   "name": "COL_fn_vStaticCollisionWithPartOfTreeForSector",
   "src": "src/GAM/Collisio.c",
   "len": 248,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054BA70": {
+  "name": "??0?$sstring_base@DU?$sallocator@D@usnd@@@usnd@@QAE@ABU?$sallocator@D@1@@Z",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 15,
   "verdict": "EXACT",
   "diffs": 0
  },

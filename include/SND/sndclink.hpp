@@ -7,33 +7,11 @@ extern "C" {
 
 #include "SND/slist.hpp"
 #include "SND/sstring.hpp"
+#include "SND/sndvar.hpp"
+
+using namespace usnd;
 
 extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
-
-#define SND_M_UsndNewDelete \
-    void *operator new(size_t ui_Size) { return usnd_malloc(ui_Size); } \
-    void operator delete(void *pv_Ptr) { usnd_free(pv_Ptr); }
-
-template <class T> class TTypedVar
-{
-public:
-    virtual ~TTypedVar();
-    void f_vValueChanged(void);
-    void FUN_00476770(void);
-    void f_vSetValue(T oValue) { m_oValue = oValue; f_vValueChanged(); }
-    T f_oGetValue(void) { FUN_00476770(); return m_oValue; }
-    char  a28_cUnknown[28];
-    T     m_oValue;
-};
-
-class CGlobalVarAccess
-{
-public:
-    static CGlobalVarAccess &fs_roGetInst(void);
-    virtual TTypedVar<float> *fv_poGetVar(const char *sz_Name);
-    virtual TTypedVar<float> *fv_poUnknown1(const usnd::sstring &ro_Name, void *pv_Type, int iUnknown);
-    unsigned char FUN_0046F430(const usnd::sstring &ro_Name);
-};
 
 class CBoolRefParam
 {
@@ -54,14 +32,31 @@ public:
 struct CUUID
 {
     int operator==(const CUUID &ro_Id) const { return m_uiHighWord == ro_Id.m_uiHighWord && m_uiLowWord == ro_Id.m_uiLowWord; }
+    CUUID(void) {}
+    CUUID(unsigned int uiHighWord, unsigned int uiLowWord) : m_uiHighWord(uiHighWord), m_uiLowWord(uiLowWord) {}
     unsigned int m_uiHighWord;
     unsigned int m_uiLowWord;
+};
+
+class CResObj;
+
+class CClassInfo
+{
+public:
+    unsigned char FUN_00477E50(const usnd::sstring &ro_Name);
 };
 
 class CResData
 {
 public:
-    void *pvUnknown;
+    virtual ~CResData();
+    virtual CClassInfo &fv_roGetClassInfo(void) const;
+    virtual void fv_vUnknown2(void);
+    virtual void fv_vUnknown3(void);
+    virtual void fv_vUnknown4(void);
+    virtual void fv_vUnknown5(void);
+    virtual void fv_vUnknown6(void);
+    virtual CResObj *fv_poCreateResObj(void) const;
     CUUID m_oId;
     char  a20_cUnknown[20];
 };
@@ -92,11 +87,35 @@ public:
     CIdObjPtr *m_pTargetRes;
 };
 
+typedef usnd::smap<usnd::sstring, unsigned int, usnd::less<usnd::sstring> > CHandlerMap;
+
+class CProgramResData : public CResData
+{
+public:
+    char        a96_cUnknown[96];
+    CHandlerMap m_oHandlerIds;
+};
+
+class CIdObjPtrMgr
+{
+public:
+    CIdObjPtrMgr(void);
+    ~CIdObjPtrMgr();
+    static CIdObjPtrMgr &fs_roGetInst(void);
+    CResData *f_poGetIdObj(const CUUID &ro_Id);
+};
+
+struct stMiniStackDesc
+{
+    int  iType;
+    int *piValue;
+};
+
 class CActorProgramContext
 {
 public:
-    virtual void fv_vAddRunningObj(void);
-    virtual void fv_vUnknown1(void);
+    virtual void fv_vAddRunningObj(CResObj &ro_Obj, const usnd::sstring &ro_Name, int iUnknown, CResObj *po_Parent);
+    virtual void fv_vRemoveRunningObj(CResObj &ro_Obj);
     virtual void fv_vUnknown2(const usnd::sstring &ro_Name, usnd::slist<CResObj *> &ro_Objs);
     virtual void fv_uiGetAllRunningObjs(usnd::slist<CResObj *> &ro_Objs);
     virtual void fv_vUnknown4(void);
@@ -104,6 +123,7 @@ public:
     virtual void fv_vAddRunningObjRef(CResObj &ro_Obj);
     virtual void fv_vReleaseRunningObjRef(CResObj &ro_Obj);
     virtual unsigned char fv_bAreThereRunningObjs(void);
+    CVarAccess &FUN_0046D3C0(void);
 };
 
 class CLinkTypeActor;
@@ -128,23 +148,48 @@ struct C3DParam
     C3DDirection m_oDir;
 };
 
+class CModifier
+{
+public:
+    virtual void fv_vUnknown0(void);
+    virtual void fv_vUnknown1(void);
+    virtual void fv_vUnknown2(void);
+    virtual void f_vAddVar(TTypedVar<float> &ro_Var, float f_Coeff);
+};
+
 class CActorObj
 {
 public:
     virtual ~CActorObj();
     virtual void fv_vExecCmd(int s32_CmdId, void *pv_Param);
     virtual void fv_vSetPos(float f_X, float f_Y, float f_Z);
+    virtual void fv_vCallHandler(const usnd::sstring &ro_Name, void *pv_Data);
     C3DParam &f_roGet3DParams(void);
     void f_vRefresh(void);
     unsigned char f_bExecCmd(int s32_CmdId, void *pv_Param) { fv_vExecCmd(s32_CmdId, pv_Param); return 1; }
     CActorProgramContext &FUN_004649C0(void);
+    void FUN_00464D80(const usnd::sstring &ro_Info);
+    char      a56_cUnknown[56];
+    CModifier m_oPitchModifier;
+    char      a88_cUnknown[88];
+    CModifier m_oVolModifier;
 };
 
 class CExtraEventActor
 {
 public:
     SND_M_UsndNewDelete
+    CExtraEventActor(CActorObj *po_ActorObj, CLinkTypeActor *po_ActorType, int s32_ACPObjectId, int s32_ACPChannelId, int e_ExtraCoeff,
+        float f_CoeffA, float f_CoeffB, float f_CoeffC, float f_CoeffD);
     ~CExtraEventActor();
+    unsigned char mfn_bIsValid(void)
+    {
+        unsigned char b_Answer = ms32ACPObjectId == -1;
+
+        if (!b_Answer)
+            b_Answer = mstRollOff.rDistBackGround && mstRollOff.rDistSatur;
+        return b_Answer;
+    }
     unsigned char mfn_bApplyRollOff(void);
     unsigned char mfn_bApplySectorActivation(void);
     unsigned char mfn_bApplyAllParams(unsigned char bForce);
@@ -294,6 +339,7 @@ public:
 class CLinkCallbackResObjCont : public usnd::slist<CLinkCallbackResObj *>
 {
 public:
+    CLinkCallbackResObjCont(void) : usnd::slist<CLinkCallbackResObj *>(0) {}
     static CLinkCallbackResObjCont &mfn_roGetInstance(void)
     {
         static CLinkCallbackResObjCont o_LinkCallbackResObjCont;
@@ -315,6 +361,8 @@ public:
 class CMicroManager
 {
 public:
+    CMicroManager(void);
+    ~CMicroManager();
     static CMicroManager &fs_roGetInst(void);
     int             lUnknown;
     CMicrophoneCont m_oMicrophones;

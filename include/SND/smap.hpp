@@ -267,7 +267,11 @@ template <class T> struct sallocator
     sallocator(const sallocator<T> &) {}
     ~sallocator() {}
     static T *allocate(unsigned int uiCount) { return (T *)salloc::allocate(uiCount * sizeof(T)); }
-    static void deallocate(T *poPtr, unsigned int uiCount) { salloc::deallocate(poPtr, uiCount * sizeof(T)); }
+    static void deallocate(T *poPtr, unsigned int uiCount)
+    {
+        if (uiCount != 0)
+            salloc::deallocate(poPtr, uiCount * sizeof(T));
+    }
 };
 
 template <class T> struct less
@@ -502,6 +506,25 @@ template <class K, class T, class CMP> struct smap
     iterator find(const K &ro_Key) { return _Tr.find(ro_Key); }
     void erase(iterator o_It) { _Tr.erase(o_It); }
     spair<iterator, bool> insert(const spair<const K, T> &ro_Value) { return _Tr.insert(ro_Value); }
+    _Imp _Tr;
+};
+
+struct sNothing
+{
+};
+
+template <class K, class CMP> struct sset
+{
+    typedef stree<K, sNothing, CMP> _Imp;
+    typedef typename _Imp::iterator iterator;
+    iterator begin(void) { return _Tr.begin(); }
+    iterator end(void) { return _Tr.end(); }
+    spair<iterator, bool> insert(const spair<K const, sNothing> &ro_Value)
+    {
+        spair<iterator, bool> o_Pair = _Tr.insert(ro_Value);
+
+        return spair<iterator, bool>(o_Pair.first, o_Pair.second);
+    }
     _Imp _Tr;
 };
 }

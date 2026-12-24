@@ -4,8 +4,6 @@
 
 extern double dB[128];
 
-extern void *FUN_00477A50(void);
-
 void FUN_0046CD60(char *sz_Buffer, int s32_Value)
 {
     if (s32_Value == 0)
@@ -63,7 +61,7 @@ unsigned char fn_bCreateVolumeModifier(const char *sz_Name, float f32x_Volume)
     {
         usnd::sstring o_Name(sz_Name);
 
-        po_FloatVar = CGlobalVarAccess::fs_roGetInst().fv_poUnknown1(o_Name, FUN_00477A50(), 0);
+        po_FloatVar = (TTypedVar<float> *)CGlobalVarAccess::fs_roGetInst().fv_poCreateVar(o_Name, CFloatVarType::fs_roGetInst(), 0);
     }
     if (po_FloatVar)
     {
@@ -80,7 +78,7 @@ int fn_s32GetVolumeModifier(const char *sz_Name)
     TTypedVar<float> *po_FloatVar;
     int s32_Answer = -1;
 
-    po_FloatVar = ro_GlobVar.fv_poGetVar(sz_Name);
+    po_FloatVar = (TTypedVar<float> *)ro_GlobVar.fv_poGetVar(sz_Name);
     if (po_FloatVar)
         s32_Answer = s32FindIndexOfDbValue(po_FloatVar->f_oGetValue());
     return s32_Answer;
@@ -93,7 +91,7 @@ unsigned char fn_bSetVolumeModifier(const char *sz_Name, int s32_Value)
     TTypedVar<float> *po_FloatVar;
     unsigned char b_Answer = 0;
 
-    po_FloatVar = ro_GlobVar.fv_poGetVar(sz_Name);
+    po_FloatVar = (TTypedVar<float> *)ro_GlobVar.fv_poGetVar(sz_Name);
     if (po_FloatVar)
     {
         po_FloatVar->f_vSetValue(int2dB(s32_Value));

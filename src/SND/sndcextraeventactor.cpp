@@ -1,13 +1,22 @@
 #include <math.h>
 #include "SND/sndclink.hpp"
 
-extern float int2dB(int s32_volume);
-extern usnd::smap<int, CExtraEventActor *, usnd::less<int> > &FUN_00476180(void);
+extern "C" void __stdcall SND_fn_vGetDefaultRollOff(RollOffParam *rolloff);
+
+class CEventActorMap : public usnd::smap<int, CExtraEventActor *, usnd::less<int> >
+{
+public:
+    unsigned char FUN_00476260(CVar *po_Var, CExtraEventActor *po_Actor);
+};
+
+extern CEventActorMap &FUN_00476180(void);
+
+extern unsigned char FUN_00467CB0(const CResData &ro_ResData, CActorProgramContext &ro_Context);
 
 /* 0x00467560 */
 CExtraEventActor::~CExtraEventActor()
 {
-    usnd::smap<int, CExtraEventActor *, usnd::less<int> > &ro_Actors = FUN_00476180();
+    CEventActorMap &ro_Actors = FUN_00476180();
     usnd::smap<int, CExtraEventActor *, usnd::less<int> >::iterator it;
 
     for (it = ro_Actors.begin(); it != ro_Actors.end(); it++)
@@ -158,6 +167,96 @@ unsigned char CExtraEventActor::mfn_bApplyPositionAndVelocity(void)
                 case 4:
                     mpoVolumeModifier->f_vSetValue(f32_Value);
                     mpoPitchModifier->f_vSetValue(fDist * mfCoeffC + mfCoeffD);
+                    break;
+                }
+            }
+        }
+    }
+    return b_Answer;
+}
+
+/* 0x00467A00 */
+unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, int s32_EventId, void (__stdcall *pfn_Proc)(int))
+{
+    unsigned char b_Answer = 0;
+    CResData *po_ResData;
+
+    ms32RefreshChannel = 0;
+    po_ResData = ro_EventResData.m_pTargetRes ? ro_EventResData.m_pTargetRes->m_poObj : NULL;
+    if (po_ResData)
+    {
+        CActorProgramContext &ro_Context = mpoActorObj->FUN_004649C0();
+
+        if (FUN_00467CB0(*po_ResData, ro_Context))
+        {
+            usnd::sstring o_Name;
+            CResObj *po_ResObj = po_ResData->fv_poCreateResObj();
+
+            if (po_ResObj && FUN_0046D310(s32_EventId, o_Name))
+            {
+                ro_Context.fv_vAddRunningObj(*po_ResObj, o_Name, 0, NULL);
+                if (ro_EventResData.m_eEventType != 6)
+                {
+                    po_ResObj->fv_vExecCmd(0, NULL);
+                    if (pfn_Proc)
+                        CLinkCallbackResObjCont::mfn_roGetInstance().FUN_0046D910(*mpoActorObj, *po_ResObj, s32_EventId, pfn_Proc);
+                }
+                else
+                {
+                    int s32_StopLowWord = 0;
+                    int s32_StopHighWord = 0;
+                    int s32_PlayLowWord = 0;
+                    int s32_PlayHighWord = 0;
+                    stMiniStackDesc st_Stack[4] = {
+                        {1, &s32_StopLowWord},
+                        {1, &s32_StopHighWord},
+                        {1, &s32_PlayLowWord},
+                        {1, &s32_PlayHighWord},
+                    };
+                    CEventResData *po_EventResData;
+                    static usnd::sstring o_Handler("OnGetStopNGoIds");
+
+                    mpoActorObj->fv_vCallHandler(o_Handler, st_Stack);
+                    ro_Context.fv_vRemoveRunningObj(*po_ResObj);
+                    CUUID o_StopId(s32_StopHighWord, s32_StopLowWord);
+                    CUUID o_PlayId(s32_PlayHighWord, s32_PlayLowWord);
+                    CIdObjPtrMgr &ro_Mgr = CIdObjPtrMgr::fs_roGetInst();
+                    po_EventResData = (CEventResData *)ro_Mgr.f_poGetIdObj(o_PlayId);
+                    mfn_bExecute(1, o_StopId);
+                    if (po_EventResData)
+                        mfn_bPlay(*po_EventResData, s32_EventId, pfn_Proc);
+                }
+                b_Answer = 1;
+            }
+        }
+    }
+    return b_Answer;
+}
+
+unsigned char FUN_00467CB0(const CResData &ro_ResData, CActorProgramContext &ro_Context)
+{
+    CClassInfo &ro_ClassInfo = ro_ResData.fv_roGetClassInfo();
+    unsigned char b_Answer = 1;
+    static usnd::sstring o_ProgramResData("CProgramResData");
+
+    if (ro_ClassInfo.FUN_00477E50(o_ProgramResData))
+    {
+        static usnd::sstring o_IsTheme("OnIsTheme");
+        CProgramResData &ro_Program = (CProgramResData &)ro_ResData;
+        CHandlerMap::iterator it_Handler = ro_Program.m_oHandlerIds.find(o_IsTheme);
+        unsigned int uiHandlerId = it_Handler == ro_Program.m_oHandlerIds.end() ? ro_Program.m_oHandlerIds.size() : (*it_Handler).second;
+
+        if (uiHandlerId != ro_Program.m_oHandlerIds.size())
+        {
+            usnd::slist<CResObj *> o_ResObjs;
+            usnd::slist<CResObj *>::iterator it;
+
+            ro_Context.fv_uiGetAllRunningObjs(o_ResObjs);
+            for (it = o_ResObjs.begin(); it != o_ResObjs.end(); it++)
+            {
+                if (ro_ResData.m_oId == (*it)->FUN_0046D3C0().m_oId)
+                {
+                    b_Answer = 0;
                     break;
                 }
             }
