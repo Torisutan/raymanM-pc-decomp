@@ -13,6 +13,7 @@ class CProgramHdr
 {
 public:
     CProgramHdr(void);
+    void f_vSetDefaultValues(void);
     unsigned int m_uiUnknown00;
     unsigned int m_uiUnknown04;
     unsigned int m_uiMainStackSize;
@@ -30,7 +31,11 @@ public:
     unsigned int m_uiMainPos;
     unsigned int m_uiMainSize;
     unsigned int m_uiHandlersPos;
-    unsigned int m_a5_uiUnknown44[5];
+    unsigned int m_uiHandlersSize;
+    unsigned int m_uiUnknown48;
+    unsigned int m_uiUnknown4C;
+    unsigned int m_uiUnknown50;
+    unsigned int m_uiUnknown54;
     unsigned int m_uiUnknown58;
     unsigned int m_uiUnknown5C;
     CHandlerMap  m_oHandlerIds;

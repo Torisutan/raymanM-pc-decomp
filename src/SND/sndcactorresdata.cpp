@@ -1,4 +1,4 @@
-#include "SND/sndrestype.hpp"
+#include "SND/sndclink.hpp"
 
 using namespace usnd;
 
@@ -26,4 +26,78 @@ const CClassInfo &usnd::CActorResData::fv_roGetClassInfo(void) const
 CResType &usnd::CActorResData::fv_roGetResType(void)
 {
     return CActorResType::fs_roGetInst();
+}
+
+/* 0x00471BF0 */
+usnd::CActorResData::CActorResData(void) : m_b3D(true), m_oRolloff(CRolloffParam::ms_DefaultParams), m_poVarAccess(NULL)
+{
+    FUN_004A5F20(&CGlobalVarAccess::fs_roGetInst());
+}
+
+/* 0x00471E40 */
+usnd::CActorResData::~CActorResData()
+{
+    FUN_004723D0();
+}
+
+/* 0x00471F80 */
+CResObj *usnd::CActorResData::fv_poCreateResObj(void)
+{
+    CActorObj *po_Obj = new CActorObj(*this);
+
+    if (DAT_006271E4)
+        DAT_006271E4->fv_vUnknown0(*this, po_Obj);
+    for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
+    {
+        CResObj *po_Program = (*it)->fv_poCreateResObj();
+        CActorProgramContext &ro_Context = po_Obj->FUN_004649C0();
+
+        ro_Context.fv_vAddRunningObj(*po_Program, "Program", true, po_Obj);
+    }
+    return po_Obj;
+}
+
+void usnd::CActorResData::FUN_00472110(const CUUID &ro_Id)
+{
+    m_oPrograms.insert(CIdObjPtr<CProgramResData>(ro_Id));
+}
+
+void usnd::CActorResData::FUN_004723D0(void)
+{
+    for (CVarDataMap::iterator it = m_oVars.begin(); it != m_oVars.end(); ++it)
+        delete (*it).second;
+    m_oVars.clear();
+}
+
+/* 0x00472660 */
+void usnd::CActorResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
+{
+    CResData::fv_vWriteToFlow(ro_Flow);
+    if (fv_roGetClassInfo().m_uiVersion > 1)
+        WriteToFlow(ro_Flow, m_oUnknown14);
+    WriteToFlow(ro_Flow, m_oPrograms.size());
+    for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
+        (*it).f_vWriteToFlow(ro_Flow);
+    WriteToFlow(ro_Flow, m_oVars.size());
+    for (CVarDataMap::iterator itVar = m_oVars.begin(); itVar != m_oVars.end(); itVar++)
+    {
+        CVarData *po_Data = (*itVar).second;
+
+        WriteToFlow(ro_Flow, (*itVar).first);
+        po_Data->f_vWriteToFlow(ro_Flow);
+    }
+    m_oRolloff.f_vWriteToFlow(ro_Flow);
+    WriteToFlow(ro_Flow, m_b3D);
+}
+
+/* 0x004728E0 */
+void usnd::CActorResData::fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs)
+{
+    for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); ++it)
+    {
+        CProgramResData *po_Obj = *it;
+
+        if (po_Obj)
+            ro_Objs.push_back(po_Obj);
+    }
 }

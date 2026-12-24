@@ -145,6 +145,12 @@ public:
         if (!(DAT_00626B8C == m_oId) && --m_iNbReferences == 0 && m_poObj == NULL)
             CIdObjPtrMgr::fs_roGetInst().f_vRemoveElement(*this);
     }
+
+    void f_vAddReference(void)
+    {
+        if (!(DAT_00626B8C == m_oId))
+            ++m_iNbReferences;
+    }
     CLookupElement(void) { f_vReset(); }
     void f_vReset(void);
     static CLookupElement ms_NULL;
@@ -161,15 +167,18 @@ public:
         if (po_Obj)
             m_poElement = &CIdObjPtrMgr::fs_roGetInst().f_roFindOrCreateLUTElement(po_Obj->m_oId);
     }
+    explicit CIdObjPtr(const CUUID &ro_Id) : m_poElement(&CIdObjPtrMgr::fs_roGetInst().f_roAddIdObjReference(ro_Id)) {}
+    CIdObjPtr(const CIdObjPtr &ro_Ptr) : m_poElement(ro_Ptr.m_poElement) { m_poElement->f_vAddReference(); }
     ~CIdObjPtr() { m_poElement->FUN_00471740(); }
     operator T *(void) const { return m_poElement ? (T *)m_poElement->m_poObj : NULL; }
-    T *operator->(void) const { return m_poElement ? (T *)m_poElement->m_poObj : NULL; }
+    T *operator->(void) const { return (T *)m_poElement->m_poObj; }
     CIdObjPtr &operator=(const T *po_Obj)
     {
         m_poElement->FUN_00471740();
         m_poElement = po_Obj ? &CIdObjPtrMgr::fs_roGetInst().f_roAddIdObjReference(po_Obj->m_oId) : &CLookupElement::ms_NULL;
         return *this;
     }
+    bool operator<(const CIdObjPtr &ro_Ptr) const { return m_poElement < ro_Ptr.m_poElement; }
     const CUUID &f_roGetId(void) const { return m_poElement->m_oId; }
     void f_vSetId(const CUUID &ro_Id)
     {

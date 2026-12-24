@@ -10,6 +10,8 @@ extern "C" {
 #include "SND/sndvar.hpp"
 #include "SND/sndrestype.hpp"
 #include "SND/sndcboolrefparam.hpp"
+#include "SND/sndcrolloffparam.hpp"
+#include "SND/sndcactormodifiers.hpp"
 #include "SND/sndcactorprogramcontext.hpp"
 #include "SND/sndcwavresdata.hpp"
 
@@ -27,6 +29,8 @@ class CLinkTypeActor;
 
 struct V3Ds
 {
+    V3Ds(void) : fX(0.0f), fY(0.0f), fZ(0.0f) {}
+    V3Ds(float f_X, float f_Y, float f_Z);
     float fX;
     float fY;
     float fZ;
@@ -34,50 +38,31 @@ struct V3Ds
 
 struct C3DDirection
 {
+    C3DDirection(void);
     V3Ds m_oFront;
     V3Ds m_oTop;
 };
 
 struct C3DParam
 {
+    C3DParam(void) : m_oSpeed(0.0f, 0.0f, 0.0f) {}
     V3Ds         m_oPos;
     V3Ds         m_oSpeed;
     C3DDirection m_oDir;
 };
 
-class CRolloffParam
+struct CUnknownMap1 : public CHandlerMap
 {
-public:
-    CRolloffParam(void) {}
-    CRolloffParam(float f_Saturation, float f_Stabilisation, float f_Volume);
-    float m_fStabilisationDistance;
-    float m_fSaturationDistance;
-    float m_fStabilisationVolume;
 };
 
-class CModifier
+struct CUnknownMap : public CUnknownMap1
 {
-public:
-    virtual void fv_vUnknown0(void);
-    virtual void fv_vUnknown1(void);
-    virtual void fv_vUnknown2(void);
-    virtual void f_vAddVar(TTypedVar<float> &ro_Var, float f_Coeff);
-    virtual void fv_vUnknown4(void);
-    virtual void fv_vUnknown5(void);
-    void FUN_00475DF0(float fValue);
-
-    float f_fGetValue(void) const { return m_fValue; }
-    float f_fTakeValue(void) { m_bChanged = false; return m_fValue; }
-    float m_fUnknown04;
-    char  a12_cUnknown[12];
-    float m_fBaseValue;
-    float m_fValue;
-    bool  m_bChanged;
 };
 
 class CActorObj : public CResObj
 {
 public:
+    CActorObj(CActorResData &ro_ResData);
     virtual ~CActorObj();
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
     virtual void fv_vSetPos(float f_X, float f_Y, float f_Z);
@@ -95,15 +80,15 @@ public:
     void FUN_00464D80(const usnd::sstring &ro_Info);
     void FUN_00464E60(void);
     C3DParam             m_o3DParams;
-    CModifier            m_oPitchModifier;
+    CPitchActorModifier  m_oPitchModifier;
     CRolloffParam        m_oRolloff;
     C2DParams            m_o2DParams;
     bool                 m_b3DChanged;
     bool                 m_bPositioned;
     sstring              m_oInfo;
     bool                 m_b2DValid;
-    CHandlerMap          m_oUnknown8C;
-    CModifier            m_oVolModifier;
+    CUnknownMap          m_oUnknown8C;
+    CVolumeActorModifier m_oVolModifier;
     CActorProgramContext m_oContext;
 };
 

@@ -1,7 +1,6 @@
 #ifndef SND_SNDCACTORPROGRAMCONTEXT_HPP
 #define SND_SNDCACTORPROGRAMCONTEXT_HPP
 
-#include <string.h>
 #include "SND/sndcprogramcontext.hpp"
 #include "SND/sndcresobjstate.hpp"
 #include "SND/sndthread.hpp"
@@ -10,12 +9,6 @@ class CActorObj;
 
 namespace usnd
 {
-struct CStringIsLess
-{
-    bool operator()(const char *sz_Left, const char *sz_Right) const { return strcmp(sz_Left, sz_Right) < 0; }
-};
-
-typedef smap<const char *, CVar *, CStringIsLess> CVarPtrMap;
 
 class CUnknown00626EE0
 {

@@ -5,6 +5,8 @@
 #include "SND/sndresdata.hpp"
 #include "SND/slist.hpp"
 #include "SND/sndcprogramhdr.hpp"
+#include "SND/sndcrolloffparam.hpp"
+#include "SND/sndvar.hpp"
 
 namespace usnd
 {
@@ -139,6 +141,14 @@ public:
     CEventResObj(CResData &ro_ResData);
 };
 
+class CProgramResData;
+
+typedef sset<CIdObjPtr<CProgramResData>, less<CIdObjPtr<CProgramResData> > > CProgramSet;
+
+struct CVarDataMap : public smap<sstring, CVarData *, less<sstring> >
+{
+};
+
 class CActorResData : public CResData
 {
 public:
@@ -152,8 +162,15 @@ public:
     virtual CResObj *fv_poCreateResObj(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CRTTIClass *fs_poCreateObj(void);
-    bool m_b3D;
-    char a40_cUnknown[40];
+    void FUN_00472110(const CUUID &ro_Id);
+    void FUN_00472250(CVarData *po_Data, const sstring &ro_Name);
+    void FUN_004723D0(void);
+    void FUN_004A5F20(CVarAccess *po_VarAccess);
+    bool          m_b3D;
+    CProgramSet   m_oPrograms;
+    CVarDataMap   m_oVars;
+    CRolloffParam m_oRolloff;
+    CVarAccess   *m_poVarAccess;
 };
 
 class CProgramResData : public CResData
@@ -170,6 +187,9 @@ public:
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CRTTIClass *fs_poCreateObj(void);
     unsigned char *f_pcGetDataPtr(void);
+    unsigned int FUN_00473D30(void) const;
+    bool FUN_00473D50(void);
+    void FUN_00473DB0(const CUUID &ro_Id);
     CProgramHdr             m_oHdr;
     slist< CIdObjPtr<CResData> > m_oUnknownEC;
     bool                    m_bUnknownF0;

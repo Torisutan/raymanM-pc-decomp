@@ -12,6 +12,7 @@ extern "C" unsigned int FUN_004854A0(void *pv_Data, unsigned int uiSize, unsigne
 extern "C" unsigned int FUN_004854B0(const void *pv_Data, unsigned int uiSize, unsigned int uiCount, FILE *p_File);
 extern "C" int FUN_004854C0(FILE *p_File);
 extern "C" void FUN_00468070(void *pv_Dest, const void *pv_Src, unsigned int uiSize);
+extern "C" void FUN_004680A0(void *pv_Dest, int iValue, unsigned int uiSize);
 
 namespace usnd
 {

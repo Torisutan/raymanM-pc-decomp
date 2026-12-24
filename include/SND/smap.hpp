@@ -342,13 +342,22 @@ template <class V> struct sTreeNode : public sTreeLink
     V m_oValue;
 };
 
-template <class IT> inline void _Distance(IT o_First, IT o_Last, unsigned int &ro_uiCount)
+struct bidirectional_iterator_tag
+{
+};
+
+template <class IT> inline void _Distance2(IT o_First, IT o_Last, unsigned int &ro_uiCount, bidirectional_iterator_tag)
 {
     while (o_First != o_Last)
     {
         ++o_First;
         ++ro_uiCount;
     }
+}
+
+template <class IT> inline void _Distance(IT o_First, IT o_Last, unsigned int &ro_uiCount)
+{
+    _Distance2(o_First, o_Last, ro_uiCount, bidirectional_iterator_tag());
 }
 
 template <class T, class A> struct salloc_proxy : public A
@@ -668,6 +677,7 @@ template <class K, class CMP> struct sset
     sset(void) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
+    unsigned int size(void) const { return _Tr.size(); }
     spair<iterator, bool> insert(const K &ro_Value)
     {
         spair<iterator, bool> o_Pair = _Tr.insert(ro_Value);

@@ -2,6 +2,7 @@
 #define SND_SNDVAR_HPP
 
 #include <string.h>
+#include <string.h>
 #include "SND/sstring.hpp"
 #include "SND/sndcflowcontext.hpp"
 #include "SND/sndflow.hpp"
@@ -34,7 +35,10 @@ inline float SwapFloat(float f)
 inline void WriteToFlow(CDestFlow &ro_Flow, unsigned int uiValue)
 {
     if (CFlowContextManager::fs_roGetInst().f_eGetWritingMode() == 1)
-        uiValue = SwapUnsigned(uiValue);
+    {
+        unsigned int ui = uiValue;
+        uiValue = ((ui & 0xFF0000) | (ui >> 16)) >> 8 | ((ui & 0xFF00) | (ui << 16)) << 8;
+    }
     ro_Flow.fv_uiWrite(&uiValue, 4, 1);
 }
 
@@ -118,9 +122,9 @@ public:
 class CVarNotifTarget
 {
 public:
-    virtual void fv_vVarChanged(CVar &ro_Var);
-    virtual void fv_vVarDestroyed(CVar &ro_Var);
-    virtual void fv_vVarAccessed(CVar &ro_Var);
+    virtual void fv_vVarChanged(CVar &ro_Var) = 0;
+    virtual void fv_vVarDestroyed(CVar &ro_Var) = 0;
+    virtual void fv_vVarAccessed(CVar &ro_Var) = 0;
 };
 
 struct CVarNotifTargets : public sset<CVarNotifTarget *, less<CVarNotifTarget *> >
@@ -137,6 +141,7 @@ public:
     void f_vValueChanged(void);
     void f_vValueAccessed(void);
     void f_vAddNotifTarget(CVarNotifTarget &ro_Target);
+    void FUN_00476870(CVarNotifTarget &ro_Target);
     const CSndVarType *m_poType;
     CVarNotifTargets   m_oTargets;
     sstring            m_oName;
@@ -277,15 +282,40 @@ public:
 class CVarAccess
 {
 public:
-    virtual CVar *fv_poGetVar(const char *sz_Name);
-    virtual CVar *fv_poCreateVar(const sstring &ro_Name, const CSndVarType &ro_Type, const CVarData *po_Data);
+    virtual CVar *fv_poGetVar(const char *sz_Name) = 0;
+    virtual CVar *fv_poCreateVar(const sstring &ro_Name, const CSndVarType &ro_Type, const CVarData *po_Data) = 0;
+};
+
+struct CStringIsLess
+{
+    bool operator()(const char *sz_Left, const char *sz_Right) const { return strcmp(sz_Left, sz_Right) < 0; }
+};
+
+typedef smap<const char *, CVar *, CStringIsLess> CVarPtrMap;
+
+struct CGlobalVarMap : public CVarPtrMap
+{
 };
 
 class CGlobalVarAccess : public CVarAccess
 {
 public:
+    CGlobalVarAccess(void);
+    ~CGlobalVarAccess();
+    virtual CVar *fv_poGetVar(const char *sz_Name);
+    virtual CVar *fv_poCreateVar(const sstring &ro_Name, const CSndVarType &ro_Type, const CVarData *po_Data);
     static CGlobalVarAccess &fs_roGetInst(void);
     unsigned char FUN_0046F430(const sstring &ro_Name);
+    CGlobalVarMap m_oVars;
+};
+
+class CVarFactory
+{
+public:
+    ~CVarFactory() {}
+    static CVarFactory &fs_roGetInst(void);
+    const CSndVarType *f_poReadVarTypeFromFlow(CSrcFlow &ro_Flow);
+    CVarData *f_poReadVarDataFromFlow(CSrcFlow &ro_Flow);
 };
 }
 

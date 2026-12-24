@@ -33,3 +33,8 @@ usnd::CVar::~CVar()
     for (CVarNotifTargets::iterator it = m_oTargets.begin(); it != m_oTargets.end(); it++)
         (*it)->fv_vVarDestroyed(*this);
 }
+
+void usnd::CVar::FUN_00476870(CVarNotifTarget &ro_Target)
+{
+    m_oTargets.erase(&ro_Target);
+}

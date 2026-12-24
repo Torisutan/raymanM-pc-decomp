@@ -119,6 +119,21 @@ template <class T> struct slist : public slist_base<T>
         return iterator((Node *)po_Next);
     }
     void push_back(const T &ro_Value) { insert(end(), ro_Value); }
+    void remove(const T &ro_Value)
+    {
+        iterator o_First = begin();
+        iterator o_Last = end();
+
+        while (o_First != o_Last)
+        {
+            iterator o_Next = o_First;
+            ++o_Next;
+            if (*o_First == ro_Value)
+                erase(o_First);
+            o_First = o_Next;
+        }
+    }
+    void pop_front(void) { erase(begin()); }
     void push_front(const T &ro_Value) { insert(begin(), ro_Value); }
 };
 }

@@ -1,9 +1,13 @@
 #ifndef SND_SNDCWAVRESDATA_HPP
 #define SND_SNDCWAVRESDATA_HPP
 
+#include <string.h>
 #include <windows.h>
 #include "SND/smap.hpp"
+#include "SND/sndthread.hpp"
 #include "SND/sndrestype.hpp"
+#include "SND/sndsampledata.hpp"
+#include "SND/snddsound.hpp"
 
 namespace usnd
 {
@@ -75,20 +79,10 @@ public:
     void *m_pvUnknown40;
 };
 
-struct sUnknown0047DA30
-{
-    int            m_iUnknown0;
-    unsigned int   m_uiNbChannels;
-    unsigned int   m_uiFrequency;
-    unsigned char  m_ucNbBits;
-    unsigned short m_uwNbBlockBytes;
-};
-
-class CUnknown00584818
+class CUnknown00584818 : public CUnknown00584760
 {
 public:
     SND_M_UsndNewDelete
-    virtual void fv_vUnknown0(void *pv_Data, unsigned int uiSize, int iUnknown) = 0;
     virtual ~CUnknown00584818() {}
     virtual void *fv_pvUnknown8(void) = 0;
     virtual void fv_vUnknownC(void *pv_Handle) = 0;
@@ -107,20 +101,70 @@ public:
 class CUnknown0046FD30 : public CUnknown00584818
 {
 public:
-    CUnknown0046FD30(unsigned int uiNbSamples, const sUnknown0047DA30 &ro_Format)
-        : m_oFormat(ro_Format), m_uiUnknown14(0xFFFFFFFF), m_uiNbSamples(uiNbSamples), m_bUnknown1C(false) {}
     virtual void fv_vUnknown38(float f_Pan, void *pv_Handle) = 0;
     virtual float fv_fUnknown3C(void *pv_Handle) = 0;
     virtual void fv_vUnknown40(float f_Unknown, void *pv_Handle) {}
     virtual float fv_fUnknown44(void *pv_Handle) { return 0.5f; }
-    void FUN_0047E610(void);
-    sUnknown0047DA30 m_oFormat;
-    unsigned int     m_uiUnknown14;
-    unsigned int     m_uiNbSamples;
-    bool             m_bUnknown1C;
 };
 
-class CUnknown0047DEA0
+class CUnknown0047DC80
+{
+public:
+    SND_M_UsndNewDelete
+    CUnknown0047DC80(void *pv_Data, unsigned int uiNbSamples, const sUnknown0047DA30 &ro_Format)
+        : m_lNbUsers(0), m_p_ucData((unsigned char *)pv_Data), m_uiSize(ro_Format.m_uwNbBlockBytes * uiNbSamples), m_oBuffers(0)
+    {
+        f_vSetFormat(ro_Format);
+    }
+
+    CUnknown0047DC80(unsigned int uiNbSamples, const sUnknown0047DA30 &ro_Format)
+        : m_lNbUsers(0), m_p_ucData(NULL), m_uiSize(ro_Format.m_uwNbBlockBytes * uiNbSamples)
+    {
+        f_vSetFormat(ro_Format);
+    }
+    ~CUnknown0047DC80();
+    void f_vSetFormat(const sUnknown0047DA30 &ro_Format)
+    {
+        memset(&m_stFormat, 0, sizeof(m_stFormat));
+        m_stFormat.wFormatTag = WAVE_FORMAT_PCM;
+        m_stFormat.nChannels = (WORD)ro_Format.m_uiNbChannels;
+        m_stFormat.nSamplesPerSec = ro_Format.m_uiFrequency;
+        m_stFormat.wBitsPerSample = ro_Format.m_ucNbBits;
+        m_stFormat.nBlockAlign = m_stFormat.wBitsPerSample / 8 * m_stFormat.nChannels;
+        m_stFormat.nAvgBytesPerSec = m_stFormat.nBlockAlign * m_stFormat.nSamplesPerSec;
+    }
+    CUnknown0047DC80 *f_poAddUser(void)
+    {
+        InterlockedIncrement(&m_lNbUsers);
+        return this;
+    }
+    void f_vRemoveUser(void) { if (InterlockedDecrement(&m_lNbUsers) < 0) delete this; }
+    unsigned char *f_p_ucGetData(void)
+    {
+        if (!m_p_ucData)
+            m_p_ucData = (unsigned char *)usnd_malloc(m_uiSize);
+        return m_p_ucData;
+    }
+    void f_vAddBuffer(IDirectSoundBuffer *p_stBuffer) { m_oBuffers.push_front(p_stBuffer); }
+    IDirectSoundBuffer *f_p_stGetBuffer(void)
+    {
+        IDirectSoundBuffer *p_stBuffer = NULL;
+
+        if (!m_oBuffers.empty())
+        {
+            p_stBuffer = m_oBuffers.front();
+            m_oBuffers.pop_front();
+        }
+        return p_stBuffer;
+    }
+    long           m_lNbUsers;
+    unsigned char *m_p_ucData;
+    unsigned int   m_uiSize;
+    WAVEFORMATEX   m_stFormat;
+    slist<IDirectSoundBuffer *> m_oBuffers;
+};
+
+class CUnknown0047DFF0
 {
 public:
     static const int ms_iUnknown0058439C;
@@ -129,22 +173,84 @@ public:
     static const int ms_iUnknown005843A8;
     static const int ms_iUnknown005843AC;
     static const int ms_iUnknown005843B0;
-    virtual ~CUnknown0047DEA0();
+    SND_M_UsndNewDelete
+    CUnknown0047DFF0(CUnknown0047DC80 *po_Samples)
+        : m_p_stBuffer(NULL), m_uiPos(0), m_lState(ms_iUnknown005843B0), m_pfn_vProc(NULL), m_pvUser(NULL), m_poSamples(po_Samples->f_poAddUser()),
+          m_poNext(NULL), m_bUnknown20(false), m_fVolume(1.0f), m_fPitch(1.0f), m_bUnknown2C(false)
+    {
+        ms_oUnknown00626CA8.f_vEnter();
+        ms_oUnknown00626CA0.push_front(this);
+        ms_oUnknown00626CA8.f_vLeave();
+    }
+    virtual ~CUnknown0047DFF0() { m_poSamples->f_vRemoveUser(); }
+    virtual bool fv_bUnknown4(void);
+    virtual bool fv_bUnknown8(bool bUnknown);
+    virtual unsigned int fv_uiUnknownC(void);
     bool FUN_0047DD40(int iFrom, int iTo)
     {
         return InterlockedCompareExchange((void **)&m_lState, (void *)iTo, (void *)iFrom) == (void *)iFrom ? true : false;
     }
-    void *m_pvUnknown4;
-    void *m_pvUnknown8;
-    long  m_lState;
-    void (*m_pfn_vProc)(void *);
-    void *m_pvUser;
-    void *m_pvUnknown18;
-    int   m_iUnknown1C;
-    bool  m_bUnknown20;
-    float m_fVolume;
-    float m_fPitch;
-    bool  m_bUnknown2C;
+    void f_vStop(void)
+    {
+        if (FUN_0047DD40(ms_iUnknown005843A0, ms_iUnknown005843AC) || FUN_0047DD40(ms_iUnknown005843A4, ms_iUnknown005843AC))
+            return;
+        if (FUN_0047DD40(ms_iUnknown0058439C, ms_iUnknown005843B0))
+        {
+            if (m_pfn_vProc)
+                m_pfn_vProc(m_pvUser);
+        }
+        else if (FUN_0047DD40(ms_iUnknown005843A8, ms_iUnknown005843B0))
+        {
+            if (m_pfn_vProc)
+                m_pfn_vProc(m_pvUser);
+        }
+    }
+    void f_vSetProc(void (*pfn_vProc)(void *), void *pv_User)
+    {
+        m_pvUser = pv_User;
+        m_pfn_vProc = pfn_vProc;
+    }
+    bool f_bIsRunning(void) { return InterlockedExchangeAdd(&m_lState, 0) != ms_iUnknown005843B0 ? true : false; }
+    void f_vReleaseBuffer(void)
+    {
+        m_p_stBuffer->Stop();
+
+        unsigned int uiPos = fn_uiGetPos(m_p_stBuffer);
+
+        m_uiPos = uiPos;
+        m_poSamples->f_vAddBuffer(m_p_stBuffer);
+        m_p_stBuffer = NULL;
+    }
+    void f_vCallProc(void)
+    {
+        if (m_pfn_vProc)
+            m_pfn_vProc(m_pvUser);
+    }
+    bool f_bUpdate(void)
+    {
+        return fn_bSetVolume(m_p_stBuffer, m_fVolume) && fn_bSetFrequency(m_p_stBuffer, m_poSamples->m_stFormat.nSamplesPerSec * m_fPitch);
+    }
+    IDirectSoundBuffer *m_p_stBuffer;
+    unsigned int        m_uiPos;
+    long                m_lState;
+    void              (*m_pfn_vProc)(void *);
+    void               *m_pvUser;
+    CUnknown0047DC80   *m_poSamples;
+    CUnknown0047DFF0   *m_poNext;
+    bool                m_bUnknown20;
+    float               m_fVolume;
+    float               m_fPitch;
+    bool                m_bUnknown2C;
+    static slist<CUnknown0047DFF0 *> ms_oUnknown00626CA0;
+    static CCritSect                 ms_oUnknown00626CA8;
+};
+
+class CUnknown0047DEA0 : public CUnknown0047DFF0
+{
+public:
+    CUnknown0047DEA0(CUnknown0047DC80 *po_Samples) : CUnknown0047DFF0(po_Samples), m_fPan(0.5f) {}
+    virtual bool fv_bUnknown8(bool bUnknown);
+    virtual unsigned int fv_uiUnknownC(void);
     float m_fPan;
 };
 
@@ -152,7 +258,7 @@ class CUnknown0047DA30 : public CUnknown0046FD30
 {
 public:
     CUnknown0047DA30(unsigned int uiNbSamples, const sUnknown0047DA30 &ro_Format);
-    virtual void fv_vUnknown0(void *pv_Data, unsigned int uiSize, int iUnknown);
+    virtual void fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown);
     virtual ~CUnknown0047DA30();
     virtual void *fv_pvUnknown8(void);
     virtual void fv_vUnknownC(void *pv_Handle);
@@ -169,9 +275,107 @@ public:
     virtual void fv_vUnknown38(float f_Pan, void *pv_Handle);
     virtual float fv_fUnknown3C(void *pv_Handle);
     virtual bool fv_bUnknown48(void);
+    void FUN_0047E610(void);
+    CUnknown0047DEA0 *f_poGetSound(void)
+    {
+        CUnknown0047DEA0 *po_Sound = m_oSounds.front();
+
+        m_oSounds.pop_front();
+        return po_Sound;
+    }
+    sUnknown0047DA30 m_oFormat;
+    unsigned int     m_uiUnknown14;
+    unsigned int              m_uiNbSamples;
+    bool                      m_bUnknown1C;
     slist<CUnknown0047DEA0 *> m_oSounds;
-    void *m_pvUnknown24;
-    void *m_pvUnknown28;
+    CUnknown0058476C         *m_poSource;
+    CUnknown0047DC80         *m_poSamples;
+};
+
+class CUnknown0048EB10;
+
+class CUnknown0048EE80 : public CUnknown0047DFF0
+{
+public:
+    CUnknown0048EE80(CUnknown0047DC80 *po_Samples)
+        : CUnknown0047DFF0(po_Samples), m_fPan(0.5f), m_poStream(NULL), m_hEvent(NULL), m_iNbBytes(0), m_bSecondHalf(true),
+          m_bSilent(false)
+    {
+        m_hEvent = CreateEvent(NULL, FALSE, FALSE, NULL);
+    }
+    virtual ~CUnknown0048EE80() { CloseHandle(m_hEvent); }
+    virtual bool fv_bUnknown4(void);
+    virtual bool fv_bUnknown8(bool bUnknown);
+    virtual unsigned int fv_uiUnknownC(void);
+    bool FUN_0048F2E0(unsigned int uiSize);
+    static bool fs_bSetNotify(IDirectSoundBuffer *p_stBuffer, DSBPOSITIONNOTIFY *a_stNotify, unsigned int uiNb)
+    {
+        bool bOk = true;
+        IDirectSoundNotify *p_stNotify = NULL;
+
+        if (p_stBuffer->QueryInterface(IID_IDirectSoundNotify, (void **)&p_stNotify) < 0 || p_stNotify->SetNotificationPositions(uiNb, a_stNotify) < 0)
+            bOk = false;
+        if (p_stNotify)
+            p_stNotify->Release();
+        return bOk;
+    }
+    bool f_bStart(CUnknown0048EB10 *po_Stream)
+    {
+        m_oCritSect.f_vEnter();
+        m_poStream = po_Stream;
+        m_bSecondHalf = true;
+        m_oCritSect.f_vLeave();
+        m_bUnknown2C = true;
+        return FUN_0047DD40(ms_iUnknown005843B0, ms_iUnknown0058439C);
+    }
+    void f_vSetStream(CUnknown0048EB10 *po_Stream)
+    {
+        m_oCritSect.f_vEnter();
+        m_poStream = po_Stream;
+        m_oCritSect.f_vLeave();
+    }
+    void f_vSetSilent(bool bSilent)
+    {
+        m_oCritSect.f_vEnter();
+        m_bSilent = bSilent;
+        m_oCritSect.f_vLeave();
+    }
+    float             m_fPan;
+    CUnknown0048EB10 *m_poStream;
+    HANDLE            m_hEvent;
+    int               m_iNbBytes;
+    bool              m_bSecondHalf;
+    bool              m_bSilent;
+    CCritSect         m_oCritSect;
+};
+
+class CUnknown0048EB10 : public CUnknown0046FD30
+{
+public:
+    CUnknown0048EB10(unsigned int uiNbSamples, const sUnknown0047DA30 &ro_Format);
+    virtual void fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown);
+    virtual ~CUnknown0048EB10();
+    virtual void *fv_pvUnknown8(void);
+    virtual void fv_vUnknownC(void *pv_Handle);
+    virtual bool fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
+    virtual bool fv_bUnknown14(void *pv_Handle);
+    virtual void fv_vUnknown18(void *pv_Handle);
+    virtual void fv_vUnknown1C(void *pv_Handle);
+    virtual void fv_vUnknown20(void *pv_Handle);
+    virtual bool fv_bUnknown24(void *pv_Handle);
+    virtual void fv_vUnknown28(float f_Volume, void *pv_Handle);
+    virtual float fv_fUnknown2C(void *pv_Handle);
+    virtual void fv_vUnknown30(float f_Pitch, void *pv_Handle);
+    virtual float fv_fUnknown34(void *pv_Handle);
+    virtual void fv_vUnknown38(float f_Pan, void *pv_Handle);
+    virtual float fv_fUnknown3C(void *pv_Handle);
+    unsigned int FUN_0048EBD0(void *pv_Data);
+    sUnknown0047DA30 m_oFormat;
+    unsigned int     m_uiUnknown14;
+    unsigned int      m_uiNbSamples;
+    CUnknown0048EE80 *m_poSound;
+    CUnknown0058476C *m_poSource;
+    CUnknown0047DC80 *m_poSamples;
 };
 
 class CPCWavResData : public CWavResData

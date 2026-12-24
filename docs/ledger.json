@@ -10737,6 +10737,41 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00464330": {
+  "name": "CUnknown00464330::CUnknown00464330",
+  "src": "src/SND/sndcunknown00464330ctor.cpp",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00464340": {
+  "name": "CUnknown00464330::FUN_00464340",
+  "src": "src/SND/sndcunknown00464330.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00464390": {
+  "name": "CUnknown00464330::FUN_00464390",
+  "src": "src/SND/sndcunknown00464330.cpp",
+  "len": 234,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00464480": {
+  "name": "CActorObj::CActorObj",
+  "src": "src/SND/sndcactorobjctor.cpp",
+  "len": 342,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004645E0": {
+  "name": "V3Ds::V3Ds",
+  "src": "src/SND/sndv3ds.cpp",
+  "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00464800": {
   "name": "CActorObj::fv_vExecCmd",
   "src": "src/SND/sndcactorobj.cpp",
@@ -11500,6 +11535,62 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046E4A0": {
+  "name": "usnd::FUN_0046E4A0",
+  "src": "src/SND/snddsound.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E4C0": {
+  "name": "usnd::FUN_0046E4C0",
+  "src": "src/SND/snddsound.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E4E0": {
+  "name": "usnd::FUN_0046E4E0",
+  "src": "src/SND/snddsound.cpp",
+  "len": 176,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E590": {
+  "name": "usnd::FUN_0046E590",
+  "src": "src/SND/snddsound.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E5B0": {
+  "name": "usnd::FUN_0046E5B0",
+  "src": "src/SND/snddsound.cpp",
+  "len": 117,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E630": {
+  "name": "usnd::FUN_0046E630",
+  "src": "src/SND/snddsound.cpp",
+  "len": 236,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E720": {
+  "name": "usnd::FUN_0046E720",
+  "src": "src/SND/snddsound.cpp",
+  "len": 183,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E7E0": {
+  "name": "FUN_0046E7E0",
+  "src": "src/SND/snddsound.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046E850": {
   "name": "CLinkCallbackResObjCont::CLinkCallbackResObjCont",
   "src": "src/SND/snd3d.cpp",
@@ -11507,10 +11598,87 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046E8D0": {
+  "name": "usnd::FUN_0046E8D0",
+  "src": "src/SND/snddsound.cpp",
+  "len": 69,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E950": {
+  "name": "FUN_0046E950",
+  "src": "src/SND/snddsound.cpp",
+  "len": 970,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046ED20": {
+  "name": "?push_front@?$slist@PAUIDirectSoundBuffer@@@usnd@@QAEXABQAUIDirectSoundBuffer@@@Z",
+  "src": "src/SND/snddsound.cpp",
+  "len": 63,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046ED60": {
   "name": "?insert@?$slist@H@usnd@@QAE?AUiterator@12@U312@ABH@Z",
   "src": "src/SND/sndcsoundsemaphorecont.cpp",
   "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046EE00": {
+  "name": "usnd::CRolloffParam::CRolloffParam",
+  "src": "src/SND/sndcrolloffparamctor.cpp",
+  "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046EE90": {
+  "name": "usnd::CRolloffParam::f_vWriteToFlow",
+  "src": "src/SND/sndcrolloffparam.cpp",
+  "len": 297,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046EFC0": {
+  "name": "usnd::CRolloffParam::f_vReadFromFlow",
+  "src": "src/SND/sndcrolloffparam.cpp",
+  "len": 55,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046F000": {
+  "name": "usnd::CGlobalVarAccess::CGlobalVarAccess",
+  "src": "src/SND/sndcglobalvaraccess.cpp",
+  "len": 80,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046F050": {
+  "name": "usnd::CGlobalVarAccess::~CGlobalVarAccess",
+  "src": "src/SND/sndcglobalvaraccess.cpp",
+  "len": 248,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046F210": {
+  "name": "usnd::CGlobalVarAccess::fv_poCreateVar",
+  "src": "src/SND/sndcglobalvaraccess.cpp",
+  "len": 455,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046F3E0": {
+  "name": "usnd::CGlobalVarAccess::fs_roGetInst",
+  "src": "src/SND/sndcglobalvaraccess.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046F430": {
+  "name": "usnd::CGlobalVarAccess::FUN_0046F430",
+  "src": "src/SND/sndcglobalvaraccess.cpp",
+  "len": 369,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11850,10 +12018,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00471BF0": {
+  "name": "usnd::CActorResData::CActorResData",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 211,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00471CD0": {
   "name": "usnd::CActorResData::fv_roGetClassInfo",
   "src": "src/SND/sndcactorresdata.cpp",
   "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471E40": {
+  "name": "usnd::CActorResData::~CActorResData",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 291,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11864,10 +12046,45 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00471F80": {
+  "name": "usnd::CActorResData::fv_poCreateResObj",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 400,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00472110": {
+  "name": "usnd::CActorResData::FUN_00472110",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 308,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004723B0": {
   "name": "usnd::sstring::~sstring",
   "src": "src/SND/snd3d.cpp",
   "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004723D0": {
+  "name": "usnd::CActorResData::FUN_004723D0",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 168,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00472660": {
+  "name": "usnd::CActorResData::fv_vWriteToFlow",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 554,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004728E0": {
+  "name": "usnd::CActorResData::fv_vGetReferencedObjects",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 166,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11920,10 +12137,31 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00473D30": {
+  "name": "usnd::CProgramResData::FUN_00473D30",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00473D50": {
+  "name": "usnd::CProgramResData::FUN_00473D50",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 76,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00473DA0": {
   "name": "usnd::CProgramResData::f_pcGetDataPtr",
   "src": "src/SND/sndcprogramresdata.cpp",
   "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00473DB0": {
+  "name": "usnd::CProgramResData::FUN_00473DB0",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 201,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12067,10 +12305,38 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00474D50": {
+  "name": "usnd::CVolumeActorModifier::CVolumeActorModifier",
+  "src": "src/SND/sndcvolumeactormodifier.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00474D70": {
+  "name": "usnd::CVolumeActorModifier::fv_vRecomputeResult",
+  "src": "src/SND/sndcvolumeactormodifier.cpp",
+  "len": 108,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00474DE0": {
   "name": "usnd::C2DParams::C2DParams",
   "src": "src/SND/sndc2dparams.cpp",
   "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00474E00": {
+  "name": "usnd::CPitchActorModifier::CPitchActorModifier",
+  "src": "src/SND/sndcpitchactormodifier.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00474E20": {
+  "name": "usnd::CPitchActorModifier::fv_vRecomputeResult",
+  "src": "src/SND/sndcpitchactormodifier.cpp",
+  "len": 108,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12123,6 +12389,62 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004757C0": {
+  "name": "usnd::CActorModifiers::CVarModifier::CVarModifier",
+  "src": "src/SND/sndcvarmodifier.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004757E0": {
+  "name": "usnd::CActorModifiers::CActorModifiers",
+  "src": "src/SND/sndcactormodifiers.cpp",
+  "len": 93,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00475840": {
+  "name": "usnd::CActorModifiers::~CActorModifiers",
+  "src": "src/SND/sndcactormodifiers.cpp",
+  "len": 246,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004759D0": {
+  "name": "usnd::CActorModifiers::fv_vAddModifier",
+  "src": "src/SND/sndcactormodifiers.cpp",
+  "len": 318,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00475B10": {
+  "name": "usnd::CActorModifiers::fv_vRemoveModifier",
+  "src": "src/SND/sndcactormodifiers.cpp",
+  "len": 366,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00475C80": {
+  "name": "usnd::CActorModifiers::fv_vVarChanged",
+  "src": "src/SND/sndcactormodifiers.cpp",
+  "len": 8,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00475C90": {
+  "name": "usnd::CActorModifiers::fv_vVarDestroyed",
+  "src": "src/SND/sndcactormodifiers.cpp",
+  "len": 352,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00475DF0": {
+  "name": "usnd::CActorModifiers::f_vSetDirectValue",
+  "src": "src/SND/sndcactormodifiers.cpp",
+  "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00476430": {
   "name": "usnd::CVar::CVar",
   "src": "src/SND/sndcvar.cpp",
@@ -12162,6 +12484,13 @@
   "name": "usnd::CVar::f_vAddNotifTarget",
   "src": "src/SND/sndcvar.cpp",
   "len": 147,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00476870": {
+  "name": "usnd::CVar::FUN_00476870",
+  "src": "src/SND/sndcvar.cpp",
+  "len": 333,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12288,6 +12617,27 @@
   "name": "??_G?$TTypedVar@_N@usnd@@UAEPAXI@Z",
   "src": "src/SND/sndcboolvartype.cpp",
   "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477240": {
+  "name": "usnd::CObjectVarTypes::CObjectVarTypes",
+  "src": "src/SND/sndcobjectvartypes.cpp",
+  "len": 63,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477280": {
+  "name": "usnd::CObjectVarTypes::fs_roGetInst",
+  "src": "src/SND/sndcobjectvartypes.cpp",
+  "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004772D0": {
+  "name": "usnd::CObjectVarTypes::~CObjectVarTypes",
+  "src": "src/SND/sndcobjectvartypes.cpp",
+  "len": 150,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12456,6 +12806,13 @@
   "name": "?FUN_00470FB0@?$TSingleInst@VCClassFactory@usnd@@@usnd@@SAAAVCClassFactory@2@PBD@Z",
   "src": "src/SND/sndcclassfactory.cpp",
   "len": 285,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004795E0": {
+  "name": "usnd::CSrcFlowHelper::fs_vRead",
+  "src": "src/SND/sndcsrcflowhelper.cpp",
+  "len": 272,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12725,6 +13082,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047BB50": {
+  "name": "usnd::CWavResData::fv_vWriteToFlow",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 596,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047BDF0": {
   "name": "usnd::CWavResData::fv_vGetReferencedObjects",
   "src": "src/SND/sndcwavresdata.cpp",
@@ -12872,10 +13236,206 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047D7C0": {
+  "name": "??_GCUnknown00584770@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcflowsamples.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047D7F0": {
+  "name": "usnd::CUnknown0047D7E0::fv_vUnknown0",
+  "src": "src/SND/sndcsampleblocks.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047D810": {
+  "name": "usnd::CUnknown0047D7E0::fv_vGetData",
+  "src": "src/SND/sndcsampleblocks.cpp",
+  "len": 176,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047D8C0": {
+  "name": "usnd::CUnknown00487250::fv_vUnknown0",
+  "src": "src/SND/sndcsampleblocks.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047D990": {
+  "name": "usnd::CUnknown0047D990::CUnknown0047D990",
+  "src": "src/SND/sndcflowsamples.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047D9B0": {
+  "name": "??_GCUnknown0047D990@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcflowsamples.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047D9D0": {
+  "name": "usnd::CUnknown0047D990::~CUnknown0047D990",
+  "src": "src/SND/sndcflowsamples.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047D9E0": {
+  "name": "usnd::CUnknown0047D990::fv_vGetData",
+  "src": "src/SND/sndcflowsamples.cpp",
+  "len": 78,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DA30": {
+  "name": "usnd::CUnknown0047DA30::CUnknown0047DA30",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 103,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DAA0": {
+  "name": "usnd::CUnknown00584818::fv_bUnknown10",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DAB0": {
+  "name": "??_GCUnknown0046FD30@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DAD0": {
+  "name": "usnd::CUnknown0046FD30::~CUnknown0046FD30",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DAE0": {
+  "name": "??_GCUnknown00584818@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DB00": {
+  "name": "usnd::CUnknown0046FD30::fv_fUnknown44",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DB10": {
+  "name": "??_GCUnknown0047DA30@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DB30": {
+  "name": "usnd::CUnknown0047DA30::~CUnknown0047DA30",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 333,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DC80": {
+  "name": "usnd::CUnknown0047DC80::~CUnknown0047DC80",
+  "src": "src/SND/sndcpcstaticsound.cpp",
+  "len": 179,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DD40": {
+  "name": "usnd::CUnknown0047DFF0::FUN_0047DD40",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047DD60": {
   "name": "usnd::CUnknown0047DA30::fv_vUnknown0",
   "src": "src/SND/sndcpcstaticsample.cpp",
   "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DD80": {
+  "name": "usnd::CUnknown0047DA30::fv_bUnknown48",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 274,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DEA0": {
+  "name": "usnd::CUnknown0047DA30::fv_pvUnknown8",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 332,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047DFF0": {
+  "name": "??_GCUnknown0047DFF0@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 67,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E040": {
+  "name": "usnd::CUnknown0047DFF0::fv_uiUnknownC",
+  "src": "src/SND/sndcpcstaticsound.cpp",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E050": {
+  "name": "usnd::CUnknown0047DFF0::fv_bUnknown4",
+  "src": "src/SND/sndcpcstaticsound.cpp",
+  "len": 221,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E130": {
+  "name": "usnd::CUnknown0047DFF0::fv_bUnknown8",
+  "src": "src/SND/sndcpcstaticsound.cpp",
+  "len": 127,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E1B0": {
+  "name": "??_GCUnknown0047DEA0@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E290": {
+  "name": "usnd::CUnknown0047DEA0::fv_uiUnknownC",
+  "src": "src/SND/sndcpcstaticsound.cpp",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E2A0": {
+  "name": "usnd::CUnknown0047DEA0::fv_bUnknown8",
+  "src": "src/SND/sndcpcstaticsound.cpp",
+  "len": 194,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E370": {
+  "name": "usnd::CUnknown0047DA30::fv_vUnknownC",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 192,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12964,9 +13524,16 @@
   "diffs": 0
  },
  "0x0047E610": {
-  "name": "usnd::CUnknown0046FD30::FUN_0047E610",
+  "name": "usnd::CUnknown0047DA30::FUN_0047E610",
   "src": "src/SND/sndcpcstaticsample.cpp",
   "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E620": {
+  "name": "?erase@?$slist@PAVCUnknown0047DEA0@usnd@@@usnd@@QAE?AUiterator@12@U312@@Z",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 34,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -13145,6 +13712,27 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047FCA0": {
+  "name": "usnd::CVarFactory::f_poReadVarDataFromFlow",
+  "src": "src/SND/sndcvarfactory.cpp",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047FCD0": {
+  "name": "usnd::CVarFactory::fs_roGetInst",
+  "src": "src/SND/sndcvarfactory.cpp",
+  "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047FD10": {
+  "name": "usnd::CVarFactory::f_poReadVarTypeFromFlow",
+  "src": "src/SND/sndcvarfactory.cpp",
+  "len": 400,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047FEA0": {
   "name": "usnd::CVarData::CVarData",
   "src": "src/SND/sndcvardata.cpp",
@@ -13177,6 +13765,20 @@
   "name": "usnd::CVarData::f_vReadFromFlow",
   "src": "src/SND/sndcvardata.cpp",
   "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047FF30": {
+  "name": "usnd::CProgramHdr::CProgramHdr",
+  "src": "src/SND/sndcprogramhdr.cpp",
+  "len": 110,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00480040": {
+  "name": "usnd::CProgramHdr::f_vSetDefaultValues",
+  "src": "src/SND/sndcprogramhdr.cpp",
+  "len": 85,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -13502,6 +14104,48 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00485060": {
+  "name": "usnd::CObjectVarType::fv_poCreateVarData",
+  "src": "src/SND/sndcobjectvartype.cpp",
+  "len": 93,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004850C0": {
+  "name": "usnd::CObjectVarType::fv_vWriteVarDataToFlow",
+  "src": "src/SND/sndcobjectvartype.cpp",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004850E0": {
+  "name": "usnd::CObjectVarType::fv_vReadVarDataFromFlow",
+  "src": "src/SND/sndcobjectvartype.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485100": {
+  "name": "usnd::CObjectVarType::fv_poCreateVar",
+  "src": "src/SND/sndcobjectvartype.cpp",
+  "len": 140,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485190": {
+  "name": "usnd::CObjectVarType::fv_vWriteVarValueToFlow",
+  "src": "src/SND/sndcobjectvartype.cpp",
+  "len": 126,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485210": {
+  "name": "usnd::CObjectVarType::fv_vWriteToFlow",
+  "src": "src/SND/sndcobjectvartype.cpp",
+  "len": 131,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004852A0": {
   "name": "usnd::CSndVarType::CSndVarType",
   "src": "src/SND/sndcsndvartype.cpp",
@@ -13709,6 +14353,118 @@
   "name": "usnd::CUnknown00487240::FUN_00487240",
   "src": "src/SND/sndcpcwavresobj.cpp",
   "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487250": {
+  "name": "usnd::CUnknown00487250::~CUnknown00487250",
+  "src": "src/SND/sndcsampleskip.cpp",
+  "len": 14,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487260": {
+  "name": "usnd::CUnknown00487250::fv_vGetData",
+  "src": "src/SND/sndcsampleskip.cpp",
+  "len": 119,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004872E0": {
+  "name": "usnd::CUnknown004872E0::CUnknown004872E0",
+  "src": "src/SND/sndcmpegsamples.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487300": {
+  "name": "??_GCUnknown004872E0@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcmpegsamples.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487320": {
+  "name": "usnd::CUnknown004872E0::~CUnknown004872E0",
+  "src": "src/SND/sndcmpegsamples.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487330": {
+  "name": "??_GCUnknown00487330@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcmpegsamples.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487350": {
+  "name": "usnd::CUnknown004872E0::fv_uiRead",
+  "src": "src/SND/sndcmpegsamples.cpp",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487370": {
+  "name": "usnd::CUnknown00487370::CUnknown00487370",
+  "src": "src/SND/sndcmpegsamples.cpp",
+  "len": 195,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487440": {
+  "name": "??_GCUnknown00487370@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcmpegsamples.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487460": {
+  "name": "usnd::CUnknown00487370::~CUnknown00487370",
+  "src": "src/SND/sndcmpegsamples.cpp",
+  "len": 115,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004875D0": {
+  "name": "usnd::CUnknown004875D0::CUnknown004875D0",
+  "src": "src/SND/sndcsamplebuffer.cpp",
+  "len": 151,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487670": {
+  "name": "usnd::CUnknown004875D0::~CUnknown004875D0",
+  "src": "src/SND/sndcsamplebuffer.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487690": {
+  "name": "usnd::CUnknown004875D0::FUN_00487690",
+  "src": "src/SND/sndcsamplebuffer.cpp",
+  "len": 126,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00487710": {
+  "name": "usnd::CUnknown004875D0::FUN_00487710",
+  "src": "src/SND/sndcsamplebuffer.cpp",
+  "len": 132,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004877A0": {
+  "name": "usnd::CUnknown004875D0::fv_vUnknown0",
+  "src": "src/SND/sndcsamplebuffer.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004877C0": {
+  "name": "usnd::CUnknown004875D0::fv_vGetData",
+  "src": "src/SND/sndcsamplebuffer.cpp",
+  "len": 152,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -14762,10 +15518,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0048E3F0": {
+  "name": "usnd::CObjectVarData::CObjectVarData",
+  "src": "src/SND/sndcobjectvardata.cpp",
+  "len": 86,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0048E450": {
   "name": "??1?$TTypedVarData@_N@usnd@@UAE@XZ",
   "src": "src/SND/sndcboolvartype.cpp",
   "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E460": {
+  "name": "usnd::CObjectVar::CObjectVar",
+  "src": "src/SND/sndcobjectvarctor.cpp",
+  "len": 32,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -14787,6 +15557,293 @@
   "name": "usnd::CObjectVar::f_vSetValue",
   "src": "src/SND/sndcobjectvar.cpp",
   "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E4E0": {
+  "name": "usnd::CUnknown0048E4E0::CUnknown0048E4E0",
+  "src": "src/SND/sndcsampledump.cpp",
+  "len": 47,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E510": {
+  "name": "usnd::CUnknown0048E4E0::~CUnknown0048E4E0",
+  "src": "src/SND/sndcsampledump.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E530": {
+  "name": "usnd::CUnknown0048E4E0::fv_vGetData",
+  "src": "src/SND/sndcsampledump.cpp",
+  "len": 70,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E580": {
+  "name": "usnd::CUnknown0048E4E0::fv_vUnknown0",
+  "src": "src/SND/sndcsampledump.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E5A0": {
+  "name": "usnd::CUnknown0048E5A0::CUnknown0048E5A0",
+  "src": "src/SND/sndcringbuffer.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E5C0": {
+  "name": "usnd::CUnknown0048E5A0::~CUnknown0048E5A0",
+  "src": "src/SND/sndcringbuffer.cpp",
+  "len": 105,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E630": {
+  "name": "usnd::CUnknown0048E5A0::FUN_0048E630",
+  "src": "src/SND/sndcringbuffer.cpp",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E680": {
+  "name": "usnd::CUnknown0048E5A0::FUN_0048E680",
+  "src": "src/SND/sndcringbuffer.cpp",
+  "len": 70,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E6D0": {
+  "name": "usnd::CUnknown0048E5A0::FUN_0048E6D0",
+  "src": "src/SND/sndcringbuffer.cpp",
+  "len": 100,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E740": {
+  "name": "usnd::CUnknown0048E5A0::FUN_0048E740",
+  "src": "src/SND/sndcringbuffer.cpp",
+  "len": 78,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E790": {
+  "name": "usnd::CUnknown0048E5A0::FUN_0048E790",
+  "src": "src/SND/sndcringbuffer.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E7B0": {
+  "name": "usnd::CUnknown0048E7B0::CUnknown0048E7B0",
+  "src": "src/SND/sndcsampleahead.cpp",
+  "len": 133,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E840": {
+  "name": "usnd::CUnknown0048E7B0::~CUnknown0048E7B0",
+  "src": "src/SND/sndcsampleahead.cpp",
+  "len": 97,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E8B0": {
+  "name": "usnd::CUnknown0048E7B0::fv_vGetData",
+  "src": "src/SND/sndcsampleahead.cpp",
+  "len": 255,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E9B0": {
+  "name": "usnd::CUnknown0048E7B0::fv_vUnknown0",
+  "src": "src/SND/sndcsampleahead.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048E9D0": {
+  "name": "usnd::CUnknown0048E7B0::fv_vNotify",
+  "src": "src/SND/sndcsampleahead.cpp",
+  "len": 59,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EA10": {
+  "name": "usnd::CUnknown0048E7B0::FUN_0048EA10",
+  "src": "src/SND/sndcsampleahead.cpp",
+  "len": 64,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EA50": {
+  "name": "usnd::CUnknown0048E7B0::FUN_0048EA50",
+  "src": "src/SND/sndcsampleahead.cpp",
+  "len": 117,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EAD0": {
+  "name": "usnd::CUnknown0048E7B0::FUN_0048EAD0",
+  "src": "src/SND/sndcsampleahead.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EAF0": {
+  "name": "usnd::CUnknown0048E7B0::FUN_0048EAF0",
+  "src": "src/SND/sndcsampleahead.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EB10": {
+  "name": "usnd::CUnknown0048EB10::CUnknown0048EB10",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 71,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EB60": {
+  "name": "??_GCUnknown0048EB10@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EB80": {
+  "name": "usnd::CUnknown0048EB10::~CUnknown0048EB10",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 78,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EC80": {
+  "name": "usnd::CUnknown0048EB10::fv_vUnknown0",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 17,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048ECA0": {
+  "name": "usnd::CUnknown0048EB10::fv_pvUnknown8",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 436,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EE60": {
+  "name": "??_GCUnknown0048EE80@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EF60": {
+  "name": "usnd::CUnknown0048EE80::fv_uiUnknownC",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048EF70": {
+  "name": "usnd::CUnknown0048EE80::fv_bUnknown4",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 261,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F380": {
+  "name": "usnd::CUnknown0048EB10::fv_vUnknownC",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 69,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F3D0": {
+  "name": "usnd::CUnknown0048EB10::fv_bUnknown14",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 83,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F430": {
+  "name": "usnd::CUnknown0048EB10::fv_bUnknown10",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F450": {
+  "name": "usnd::CUnknown0048EB10::fv_vUnknown18",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 181,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F510": {
+  "name": "usnd::CUnknown0048EB10::fv_vUnknown1C",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F540": {
+  "name": "usnd::CUnknown0048EB10::fv_vUnknown20",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F570": {
+  "name": "usnd::CUnknown0048EB10::fv_bUnknown24",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F590": {
+  "name": "usnd::CUnknown0048EB10::fv_vUnknown28",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F5A0": {
+  "name": "usnd::CUnknown0048EB10::fv_fUnknown2C",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F5B0": {
+  "name": "usnd::CUnknown0048EB10::fv_vUnknown30",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F5C0": {
+  "name": "usnd::CUnknown0048EB10::fv_fUnknown34",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F5D0": {
+  "name": "usnd::CUnknown0048EB10::fv_vUnknown38",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048F5E0": {
+  "name": "usnd::CUnknown0048EB10::fv_fUnknown3C",
+  "src": "src/SND/sndcpcstreamsample.cpp",
+  "len": 9,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -26424,6 +27481,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00548B50": {
+  "name": "usnd::CUnknown0046FD30::fv_vUnknown40",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 3,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0054BA70": {
   "name": "??0?$sstring_base@DU?$sallocator@D@usnd@@@usnd@@QAE@ABU?$sallocator@D@1@@Z",
   "src": "src/SND/sndcextraeventactor.cpp",
@@ -26589,6 +27653,13 @@
   "name": "?begin@?$stree@HU?$spair@$$CBHPAVCLinkTypeActor@@@usnd@@U_Kfn@?$smap@HPAVCLinkTypeActor@@U?$less@H@usnd@@@2@U?$less@H@2@@usnd@@QAE?AUiterator@12@XZ",
   "src": "src/SND/snd3d.cpp",
   "len": 14,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00576500": {
+  "name": "?begin@?$slist@PAVCUnknown0047DEA0@usnd@@@usnd@@QAE?AUiterator@12@XZ",
+  "src": "src/SND/sndcpcstaticsample.cpp",
+  "len": 13,
   "verdict": "EXACT",
   "diffs": 0
  },

@@ -61,14 +61,14 @@ void CActorObj::fv_vSetPos(float f_X, float f_Y, float f_Z)
 
 void CActorObj::FUN_00464970(float fVolume)
 {
-    m_oVolModifier.FUN_00475DF0(fVolume);
+    m_oVolModifier.f_vSetDirectValue(fVolume);
     fVolume = m_oVolModifier.f_fTakeValue();
     FUN_004648C0(6, &fVolume);
 }
 
 float CActorObj::FUN_004649B0(void)
 {
-    return m_oVolModifier.m_fBaseValue;
+    return m_oVolModifier.m_fDirectValue;
 }
 
 CActorProgramContext &CActorObj::FUN_004649C0(void)

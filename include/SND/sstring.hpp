@@ -125,6 +125,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
         }
         return czFirst;
     }
+    void reserve(size_t uiSize);
     sbasic_string &append(const T *czFirst, const T *czLast);
     sbasic_string &operator+=(const T *czString) { return append(czString, czString + strlen(czString)); }
     static int _M_compare(const T *czFirst1, const T *czLast1, const T *czFirst2, const T *czLast2)

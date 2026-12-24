@@ -61,3 +61,28 @@ void usnd::CProgramResData::fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs
             ro_Objs.push_back(po_Obj);
     }
 }
+
+unsigned int usnd::CProgramResData::FUN_00473D30(void) const
+{
+    if (m_oHdr.m_uiHandlersPos == -1)
+        return 0;
+    return m_oHdr.m_uiHandlersPos + m_oHdr.m_uiHandlersSize;
+}
+
+bool usnd::CProgramResData::FUN_00473D50(void)
+{
+    unsigned int uiSize = FUN_00473D30();
+
+    if (m_p_ucData)
+        usnd_free(m_p_ucData);
+    m_p_ucData = NULL;
+    if (!uiSize)
+        return true;
+    m_p_ucData = (unsigned char *)usnd_malloc(uiSize);
+    return m_p_ucData != NULL;
+}
+
+void usnd::CProgramResData::FUN_00473DB0(const CUUID &ro_Id)
+{
+    m_oUnknownEC.push_back(CIdObjPtr<CResData>(ro_Id));
+}
