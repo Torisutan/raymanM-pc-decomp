@@ -43,21 +43,33 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
     switch (uwOperand)
     {
     case eOperandInt:
-        ri_Value = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+    {
+        int oValue = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        ri_Value = oValue;
+    }
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandLocal:
     case 14:
-        ri_Value = *(int *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+    {
+        int oValue = *(int *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        ri_Value = oValue;
+    }
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandProgGlobal:
     case 8:
-        ri_Value = *(int *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+    {
+        int oValue = *(int *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        ri_Value = oValue;
+    }
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandParam:
-        ri_Value = *(int *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+    {
+        int oValue = *(int *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        ri_Value = oValue;
+    }
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
@@ -82,7 +94,8 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eInt)
             {
-                int oValue = poVar->f_oGetValue();
+                poVar->f_vValueAccessed();
+                int oValue = poVar->m_oValue;
                 ri_Value = oValue;
                 bOk = true;
             }
@@ -114,7 +127,8 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eInt)
             {
-                int oValue = poVar->f_oGetValue();
+                poVar->f_vValueAccessed();
+                int oValue = poVar->m_oValue;
                 ri_Value = oValue;
                 bOk = true;
             }
@@ -143,7 +157,8 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eInt)
             {
-                int oValue = poVar->f_oGetValue();
+                poVar->f_vValueAccessed();
+                int oValue = poVar->m_oValue;
                 ri_Value = oValue;
                 bOk = true;
             }
@@ -232,7 +247,8 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eFloat)
             {
-                float oValue = poVar->f_oGetValue();
+                poVar->f_vValueAccessed();
+                float oValue = poVar->m_oValue;
                 rf_Value = oValue;
                 bOk = true;
             }
@@ -264,7 +280,8 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eFloat)
             {
-                float oValue = poVar->f_oGetValue();
+                poVar->f_vValueAccessed();
+                float oValue = poVar->m_oValue;
                 rf_Value = oValue;
                 bOk = true;
             }
@@ -293,7 +310,8 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eFloat)
             {
-                float oValue = poVar->f_oGetValue();
+                poVar->f_vValueAccessed();
+                float oValue = poVar->m_oValue;
                 rf_Value = oValue;
                 bOk = true;
             }
@@ -453,21 +471,41 @@ void usnd::CBaseProgInstrs::fs_vReadChar(CProgExecContext &ro_Context, unsigned 
     switch (uwOperand)
     {
     case eOperandChar:
-        ruc_Value = *(unsigned char *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+    {
+        unsigned char *poValue = (unsigned char *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        unsigned char oValue = *poValue;
+        char cValue = oValue;
+        ruc_Value = cValue;
+    }
         ro_Context.m_uiCodePos += 3;
         return;
     case eOperandLocal:
     case 14:
-        ruc_Value = *(unsigned char *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+    {
+        unsigned char *poValue = (unsigned char *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        unsigned char oValue = *poValue;
+        char cValue = oValue;
+        ruc_Value = cValue;
+    }
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandProgGlobal:
     case 8:
-        ruc_Value = *(unsigned char *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+    {
+        unsigned char *poValue = (unsigned char *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        unsigned char oValue = *poValue;
+        char cValue = oValue;
+        ruc_Value = cValue;
+    }
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandParam:
-        ruc_Value = *(unsigned char *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+    {
+        unsigned char *poValue = (unsigned char *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        unsigned char oValue = *poValue;
+        char cValue = oValue;
+        ruc_Value = cValue;
+    }
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
@@ -583,21 +621,41 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
     switch (uwOperand)
     {
     case eOperandBool:
-        rb_Value = *(unsigned char *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2] != 0;
+    {
+        unsigned char *poValue = (unsigned char *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        unsigned char oValue = *poValue;
+        bool bValue = oValue != 0;
+        rb_Value = bValue;
+    }
         ro_Context.m_uiCodePos += 3;
         return;
     case eOperandLocal:
     case 14:
-        rb_Value = *(unsigned char *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]] != 0;
+    {
+        unsigned char *poValue = (unsigned char *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        unsigned char oValue = *poValue;
+        bool bValue = oValue != 0;
+        rb_Value = bValue;
+    }
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandProgGlobal:
     case 8:
-        rb_Value = *(unsigned char *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]] != 0;
+    {
+        unsigned char *poValue = (unsigned char *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        unsigned char oValue = *poValue;
+        bool bValue = oValue != 0;
+        rb_Value = bValue;
+    }
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandParam:
-        rb_Value = *(unsigned char *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]] != 0;
+    {
+        unsigned char *poValue = (unsigned char *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        unsigned char oValue = *poValue;
+        bool bValue = oValue != 0;
+        rb_Value = bValue;
+    }
         ro_Context.m_uiCodePos += 6;
         return;
     case eOperandOutParam:
@@ -621,7 +679,8 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eBool)
             {
-                bool oValue = poVar->f_oGetValue();
+                poVar->f_vValueAccessed();
+                bool oValue = poVar->m_oValue;
                 rb_Value = oValue;
                 bOk = true;
             }
@@ -653,7 +712,8 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
 
             if (poVar && poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eBool)
             {
-                bool oValue = poVar->f_oGetValue();
+                poVar->f_vValueAccessed();
+                bool oValue = poVar->m_oValue;
                 rb_Value = oValue;
                 bOk = true;
             }
@@ -682,7 +742,8 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
 
             if (poVar && poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eBool)
             {
-                bool oValue = poVar->f_oGetValue();
+                poVar->f_vValueAccessed();
+                bool oValue = poVar->m_oValue;
                 rb_Value = oValue;
                 bOk = true;
             }

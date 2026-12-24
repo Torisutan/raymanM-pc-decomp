@@ -109,7 +109,7 @@ class clScore : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     clScore(unsigned short uwId, const char *p_cData, int iSize);
-    ~clScore() { if (m_p_cData) FUN_0049CB70(m_p_cData); }
+    ~clScore();
     void FUN_00560FD0(const char *p_cData, int iSize);
     unsigned short m_uwId;
     char          *m_p_cData;

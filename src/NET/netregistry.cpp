@@ -41,7 +41,7 @@ CUnknown005480F0 CUnknown007661E0::FUN_00545F80(CUnknown005450F0 *po_Object)
 
     m_oLast.m_ulFlag = (m_oLast.m_ulFlag + 1) & 0xFF;
     oNumber = m_oLast;
-    m_oWaiting[oNumber.m_ulFlag] = po_Object;
+    m_oWaiting[oNumber] = po_Object;
     return oNumber;
 }
 
@@ -89,14 +89,34 @@ void CUnknown007661E0::fv_vUnknown0(unsigned long ulTime)
         (*oIt).second->fv_vUnknown14(ulTime);
 }
 
-bool CUnknown007661E0::FUN_00546420(unsigned long ulType)
+bool CUnknown007661E0::FUN_00546420(CUnknown00546460 oType)
 {
-    return m_oTypes.find(ulType) == m_oTypes.end();
+    return m_oTypes.find(oType) == m_oTypes.end();
+}
+
+void CUnknown007661E0::FUN_00546460(CUnknown00546460 oType, tdstUnknown00545740 *p_stType)
+{
+    m_oTypes[oType] = p_stType;
+
+    CUnknown005451A0 *po_Bits = new CUnknown005451A0(p_stType->m_oElements.size() * 48 + 66);
+    unsigned long     ulNb = p_stType->m_oElements.size();
+
+    FUN_00544B60(po_Bits, 0, 3);
+    fn_vUnknownInlinedByte(po_Bits, oType);
+    fn_vUnknownInlinedPieces(po_Bits, ulNb, 5);
+    fn_vUnknownInlinedByte(po_Bits, p_stType->m_ulUnknown0);
+    for (tdstUnknown00545740Element *p_stElement = p_stType->m_oElements.begin(); p_stElement != p_stType->m_oElements.end(); ++p_stElement)
+    {
+        fn_vUnknownInlinedPieces(po_Bits, p_stElement->m_oNbBits.m_ulFlag, 6);
+        fn_vUnknownInlinedByte(po_Bits, p_stElement->m_ulFlags);
+        FUN_00544B60(po_Bits, p_stElement->m_ulUnknown8, 2);
+    }
+    FUN_00548080(po_Bits);
 }
 
 tdstUnknown00545740 *CUnknown007661E0::FUN_00546630(unsigned long ulType)
 {
-    CUnknownMap<unsigned long, tdstUnknown00545740 *>::iterator oIt = m_oTypes.find(ulType);
+    CUnknownMap<CUnknown00546460, tdstUnknown00545740 *>::iterator oIt = m_oTypes.find(ulType);
 
     if (oIt != m_oTypes.end())
         return (*oIt).second;
@@ -144,7 +164,7 @@ void CUnknown007661E0::FUN_00546770(CUnknown00544800 *po_Bits)
     oNumber.m_ulFlag = FUN_005448A0(po_Bits, 8);
 
     long                                                    lPlayer = FUN_005448A0(po_Bits, 8);
-    CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined2C(oNumber);
+    CUnknownMap<CUnknown005480F0, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined2C(oNumber);
 
     if (oIt != m_oWaiting.end())
     {
@@ -243,7 +263,7 @@ void CUnknown007661E0::FUN_00546A10(CUnknown00544800 *po_Bits)
     }
 }
 
-tdstUnknown00545740::tdstUnknown00545740(CUnknown005480F0 oUnknown0, unsigned long ulUnknown4) : m_oUnknown0(oUnknown0), m_ulUnknown4(ulUnknown4)
+tdstUnknown00545740::tdstUnknown00545740(unsigned long ulUnknown0, CUnknown0054CEA0 oFlags) : m_ulUnknown0(ulUnknown0), m_oFlags(oFlags)
 {
 }
 

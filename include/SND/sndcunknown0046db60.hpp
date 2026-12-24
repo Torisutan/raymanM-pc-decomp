@@ -30,7 +30,7 @@ public:
             else
             {
                 ro_Result = *this;
-                ro_Result.append(ro_Name.begin(), ro_Name.end());
+                ro_Result += ro_Name;
             }
         }
         return bFound;
@@ -45,13 +45,23 @@ public:
     ~CUnknown0046DB60() { FUN_0046E000(); }
     bool FUN_004622D0(const char *szDirectory) { return FUN_0046DD30(CUnknown00462A20(sstring(szDirectory))); }
     bool FUN_004623F0(const char *szDirectory) { return FUN_0046E060(CUnknown00462A20(sstring(szDirectory))); }
-    bool FUN_00462510(char *szPath, const char *szName);
+    bool FUN_00462510(char *szPath, const char *szName)
+    {
+        CUnknown00462A20 o_Result = sstring("");
+
+        return f_bSearch(o_Result, CUnknown00462A20(sstring(szName))) && strcpy(szPath, o_Result.c_str());
+    }
     bool FUN_004628C0(const char *szDirectory);
     static bool fs_bUnknown0046DA30(CUnknown00462A20 *poDirectory, const CUnknown00462A20 &ro_Name, CUnknown00462A20 &ro_Result);
     static bool fs_bUnknown0046DA60(CUnknown00462A20 *poDirectory, const CUnknown00462A20 &ro_Name, CUnknown00462A20 &ro_Result);
     bool FUN_0046DCE0(CUnknown00462A20 &ro_Result, const CUnknown00462A20 &ro_Name, tdfnCallback pfnCallback);
     bool FUN_0046DD30(CUnknown00462A20 &ro_Name);
     void FUN_0046E000(void);
+
+    bool f_bSearch(CUnknown00462A20 &ro_Result, const CUnknown00462A20 &ro_Name)
+    {
+        return FUN_0046DCE0(ro_Result, ro_Name, fs_bUnknown0046DA60) || m_oUnknown4.FUN_004626A0(ro_Name, ro_Result);
+    }
     bool FUN_0046E060(CUnknown00462A20 &ro_Name);
     slist<CUnknown00462A20 *> m_oDirectories;
     CUnknown00462A20          m_oUnknown4;

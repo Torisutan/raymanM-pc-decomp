@@ -43,6 +43,35 @@ int CUnknown004AE770::FUN_004AE8A0(unsigned char ucType, const char *szSender, c
     return 1;
 }
 
+int CUnknown004AE770::FUN_004AE9B0(unsigned char ucType, const char *szTarget, char *p_cText, unsigned int uiSize, int bRemove)
+{
+    iterator oIt;
+    int      bSame;
+
+    if (!m_bOpen)
+        return 0;
+    FUN_004AEC30();
+    for (oIt = begin(); oIt != end(); ++oIt)
+    {
+        bSame = (strcmp((*oIt).a128_cTarget, szTarget) == 0) & ((*oIt).ucType == ucType);
+        if (bSame & (strcmp((*oIt).a128_cSender, m_a128_cName) == 0 || strcmp((*oIt).a128_cSender, "") == 0))
+        {
+            if (strlen((*oIt).a1024_cText) + 1 > uiSize)
+                return 0;
+            strcpy(p_cText, (*oIt).a1024_cText);
+            if (bRemove)
+            {
+                erase(oIt);
+                FUN_004AED90();
+                return 1;
+            }
+            FUN_004AED90();
+            return 1;
+        }
+    }
+    return 0;
+}
+
 int CUnknown004AE770::FUN_004AEB50(void)
 {
     DWORD ulError;

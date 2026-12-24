@@ -8,6 +8,11 @@ extern "C"
 
 extern "C" void FUN_00402EA0(HIE_tdstSuperObject *hPerso, int iError);
 
+inline CUnknown0049BC00::CUnknown0049BC00(CUnknown00595640 *po_Value, unsigned long ulVarId, CUnknown005480F0 oFlag, unsigned char ucNumber, int iUnknown14, int iTimeOut)
+    : CUnknown004A2060(ulVarId, oFlag, ucNumber, iUnknown14, iTimeOut), m_poValue(po_Value)
+{
+}
+
 CUnknown004A1580::CUnknown004A1580(void) : CUnknown007661E0(0), m_poVars(NULL), m_hPerso(NULL), m_poNew(NULL)
 {
     DAT_006276B0 = this;
@@ -26,6 +31,49 @@ CUnknown004A2C40 *CUnknown004A1580::FUN_004A16D0(unsigned long ulId)
     if (oIt == m_oObjects.end())
         return NULL;
     return (CUnknown004A2C40 *)(*oIt).second;
+}
+
+bool CUnknown004A1580::FUN_004A1720(HIE_tdstSuperObject *hPerso)
+{
+    tdstEngineObject *p_stObject = hPerso->hLinkedObject.p_stCharacter;
+
+    if (!p_stObject->h_Unknown_2C)
+    {
+        FUN_00402EA0(hPerso, 3);
+        return false;
+    }
+
+    CUnknown004A2C40 *po_Shared = (CUnknown004A2C40 *)p_stObject->h_Unknown_2C->hUnknown14;
+
+    if (po_Shared && po_Shared->fn_bUnknownInlined())
+    {
+        FUN_00402EA0(hPerso, 6);
+        return false;
+    }
+    if (m_poVars || m_hPerso)
+    {
+        FUN_00402EA0(hPerso, 8);
+        return false;
+    }
+    unsigned long ulType = p_stObject->h_StandardGame->otObjectModelType;
+
+    m_poVars = new CUnknown004A1F30(ulType, !fn_ucIsAnAlwaysObject(p_stObject));
+    m_hPerso = hPerso;
+    if (p_stObject->h_Unknown_2C->cUnknown05 || p_stObject->h_Unknown_2C->cUnknown07)
+    {
+        int iType;
+
+        if (p_stObject->h_Unknown_2C->cUnknown05)
+            iType = p_stObject->h_Unknown_2C->cUnknown07 ? 3 : 1;
+        else
+            iType = 2;
+        FUN_004A1A00(hPerso, new CUnknown004A2280((unsigned long)-1, hPerso, iType));
+    }
+    if (p_stObject->h_Unknown_2C->lUnknown00 & 2)
+        FUN_004A1A00(hPerso, new CUnknown0049BC00(new CUnknown00595690(32, (long *)&p_stObject->h_StandardGame->ulCustomBits), (unsigned long)-2, 0, 0, 0, 0));
+    if (p_stObject->h_Unknown_2C->lUnknown00 & 4)
+        FUN_004A1A00(hPerso, new CUnknown0049BC00(new CUnknown00595690(32, (long *)&p_stObject->h_StandardGame->ulAICustomBits), (unsigned long)-3, 0, 0, 0, 0));
+    return true;
 }
 
 void CUnknown004A1580::FUN_004A1A00(HIE_tdstSuperObject *hPerso, CUnknown004A2060 *po_Var)
@@ -96,8 +144,8 @@ void CUnknown004A1580::FUN_004A1B50(HIE_tdstSuperObject *hPerso)
             po_Shared->fv_vUnknown1C(po_Vars, p_stObject);
         else
         {
-            if (FUN_00546420(po_Vars->m_ulType))
-                FUN_00546460(po_Vars->m_ulType, po_Vars->m_p_stType.release());
+            if (FUN_00546420(po_Vars->m_oType))
+                FUN_00546460(po_Vars->m_oType, po_Vars->m_p_stType.release());
             FUN_004A1C20(m_hPerso, m_poVars);
         }
         m_hPerso = NULL;

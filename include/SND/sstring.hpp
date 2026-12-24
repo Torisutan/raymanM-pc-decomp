@@ -70,6 +70,7 @@ template <class I1, class I2, class P> I1 ssearch(I1 o_First1, I1 o_Last1, I2 o_
     return o_First1;
 }
 
+template <class T> inline const T &smax(const T &ro_A, const T &ro_B) { return ro_A < ro_B ? ro_B : ro_A; }
 template <class T> inline const T &smin(const T &ro_A, const T &ro_B) { return ro_B < ro_A ? ro_B : ro_A; }
 
 template <class T, class A> struct sstring_base
@@ -81,9 +82,8 @@ template <class T, class A> struct sstring_base
     static T *_S_allocate(size_t uiCount) { return uiCount == 0 ? 0 : A::allocate(uiCount); }
     static void _S_deallocate(T *poPtr, size_t uiCount)
     {
-        if (poPtr != 0)
-            if (uiCount != 0)
-                salloc::deallocate(poPtr, uiCount * sizeof(T));
+        if (poPtr != 0 && uiCount != 0)
+            salloc::deallocate(poPtr, uiCount);
     }
     size_t max_size(void) const { return (size_t)-1 / sizeof(T) - 1; }
     void _M_allocate_block(size_t uiSize)
@@ -97,7 +97,12 @@ template <class T, class A> struct sstring_base
         else
             _M_throw_length_error();
     }
-    void _M_deallocate_block(void) { _S_deallocate(_M_start, _M_end_of_storage - _M_start); }
+    void _M_deallocate_block(void)
+    {
+        size_t uiCount = _M_end_of_storage - _M_start;
+
+        _S_deallocate(_M_start, uiCount);
+    }
     sstring_base(const A &ro_Alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
     sstring_base(const A &ro_Alloc, size_t uiSize) : _M_start(0), _M_finish(0), _M_end_of_storage(0) { _M_allocate_block(uiSize); }
     A get_allocator(void) const { return A(); }
@@ -108,6 +113,10 @@ template <class T, class A> struct sstring_base
 
         throw _STL::length_error(o_Text);
     }
+    void _M_throw_out_of_range(void) const
+    {
+        throw _STL::out_of_range(_STL::string("basic_string"));
+    }
 };
 
 template <class T, class A> struct sbasic_string : public sstring_base<T, A>
@@ -115,11 +124,19 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     explicit sbasic_string(const A &ro_Alloc = A()) : sstring_base<T, A>(ro_Alloc, 8) { _M_terminate_string(); }
     sbasic_string(const T *czString, const A &ro_Alloc = A()) : sstring_base<T, A>(ro_Alloc) { _M_range_initialize(czString, czString + strlen(czString)); }
     sbasic_string(const sbasic_string &ro_String) : sstring_base<T, A>(ro_String.get_allocator()) { _M_range_initialize(ro_String._M_start, ro_String._M_finish); }
-    ~sbasic_string() {}
+    static void _S_destroy(T *poFirst, T *poLast) {}
+    ~sbasic_string() { _S_destroy(_M_start, _M_finish + 1); }
     A get_allocator(void) const { return sstring_base<T, A>::get_allocator(); }
     T *begin(void) const { return _M_start; }
     T *end(void) const { return _M_finish; }
     size_t size(void) const { return _M_finish - _M_start; }
+    size_t capacity(void) const { return (_M_end_of_storage - _M_start) - 1; }
+    T &at(size_t uiPos)
+    {
+        if (uiPos >= size())
+            _M_throw_out_of_range();
+        return *(_M_start + uiPos);
+    }
     bool empty(void) const { return _M_start == _M_finish; }
     const T *c_str(void) const { return _M_start; }
     void _M_construct_null(T *p_oPos)
@@ -169,6 +186,13 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
         }
         return czFirst;
     }
+    sbasic_string &erase(size_t uiPos, size_t uiCount)
+    {
+        if (uiPos > size())
+            _M_throw_out_of_range();
+        erase(begin() + uiPos, begin() + uiPos + smin(uiCount, size() - uiPos));
+        return *this;
+    }
     size_t find(const sbasic_string &ro_String, size_t uiPos = 0) const
     {
         const T *czString = ro_String._M_start;
@@ -185,6 +209,9 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     }
     void reserve(size_t uiSize);
     sbasic_string &append(const T *czFirst, const T *czLast);
+    sbasic_string &append(size_t uiCount, T cChar);
+    sbasic_string &append(const sbasic_string &ro_String) { return append(ro_String._M_start, ro_String._M_finish); }
+    sbasic_string &operator+=(const sbasic_string &ro_String) { return append(ro_String); }
     sbasic_string &operator+=(const T *czString) { return append(czString, czString + strlen(czString)); }
     static int _M_compare(const T *czFirst1, const T *czLast1, const T *czFirst2, const T *czLast2)
     {
@@ -241,6 +268,72 @@ template <class T, class A> sbasic_string<T, A> &sbasic_string<T, A>::assign(con
         append(czFirst + size(), czLast);
     }
     return *this;
+}
+
+inline char *_S_fill_n(char *czFirst, size_t uiCount, char cChar)
+{
+    for (; uiCount > 0; --uiCount, ++czFirst)
+        *czFirst = cChar;
+    return czFirst;
+}
+
+template <class T> inline T *_S_uninitialized_copy(const T *poFirst, const T *poLast, T *poResult)
+{
+    for (int i = poLast - poFirst; i > 0; --i)
+    {
+        *poResult = *poFirst;
+        ++poFirst;
+        ++poResult;
+    }
+    return poResult;
+}
+
+template <class T, class A> sbasic_string<T, A> &sbasic_string<T, A>::append(size_t uiCount, T cChar)
+{
+    if (uiCount > max_size() || size() > max_size() - uiCount)
+        _M_throw_length_error();
+    if (size() + uiCount > capacity())
+        reserve(size() + smax(size(), uiCount));
+    if (uiCount > 0)
+    {
+        _S_fill_n(_M_finish + 1, uiCount - 1, cChar);
+        try
+        {
+            _M_construct_null(_M_finish + uiCount);
+        }
+        catch (...)
+        {
+            throw;
+        }
+        *_M_finish = cChar;
+        _M_finish += uiCount;
+    }
+    return *this;
+}
+
+template <class T, class A> void sbasic_string<T, A>::reserve(size_t uiSize)
+{
+    if (uiSize > max_size())
+        _M_throw_length_error();
+
+    size_t uiNew = smax(uiSize, size()) + 1;
+    T     *p_oStart = _S_allocate(uiNew);
+    T     *p_oFinish = p_oStart;
+
+    try
+    {
+        p_oFinish = _S_uninitialized_copy((const T *)_M_start, (const T *)_M_finish, p_oStart);
+        _M_construct_null(p_oFinish);
+    }
+    catch (...)
+    {
+        _S_deallocate(p_oStart, uiNew);
+        throw;
+    }
+    _M_deallocate_block();
+    _M_start = p_oStart;
+    _M_finish = p_oFinish;
+    _M_end_of_storage = p_oStart + uiNew;
 }
 
 struct sstring : public sbasic_string<char, sallocator<char> >

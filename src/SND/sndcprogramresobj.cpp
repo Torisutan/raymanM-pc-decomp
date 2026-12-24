@@ -11,6 +11,13 @@ usnd::CTimers::~CTimers()
 {
 }
 
+void usnd::CTimers::FUN_00480F60(unsigned int uiId)
+{
+    m_oTimers.erase(uiId);
+    if (uiId < m_uiNextId)
+        m_uiNextId = uiId;
+}
+
 unsigned int usnd::CTimers::FUN_004810E0(unsigned int uiDelay, CNotifTarget *po_Target)
 {
     unsigned int uiId = m_uiNextId;

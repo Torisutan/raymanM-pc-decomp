@@ -18,7 +18,7 @@ template <class _Tp> class allocator
 public:
     allocator() {}
     allocator(const allocator<_Tp> &) {}
-    static _Tp *allocate(size_t __n) { return __n != 0 ? (_Tp *)__node_alloc::allocate(__n * sizeof(_Tp)) : 0; }
+    static _Tp *allocate(size_t __n) { return __n == 0 ? 0 : (_Tp *)__node_alloc::allocate(__n * sizeof(_Tp)); }
     static void deallocate(_Tp *__p, size_t __n) { if (__p != 0) __node_alloc::deallocate(__p, __n * sizeof(_Tp)); }
 };
 
@@ -77,13 +77,17 @@ public:
             throw;
         }
     }
+    static _CharT *_S_copy(const _CharT *__f, const _CharT *__l, _CharT *__r)
+    {
+        memmove(__r, __f, __l - __f);
+        return __r + (__l - __f);
+    }
     void _M_range_initialize(const _CharT *__f, const _CharT *__l)
     {
         size_t __n = __l - __f;
 
         _M_allocate_block(__n + 1);
-        memmove(_M_start, __f, __n);
-        _M_finish = _M_start + __n;
+        _M_finish = _S_copy(__f, __l, _M_start);
         _M_terminate_string();
     }
     const _CharT *c_str() const { return _M_start; }
@@ -116,6 +120,12 @@ class length_error : public logic_error
 {
 public:
     length_error(const string &__arg) : logic_error(__arg) {}
+};
+
+class out_of_range : public logic_error
+{
+public:
+    out_of_range(const string &__arg) : logic_error(__arg) {}
 };
 
 template <class _Tp, class _Alloc> void _String_base<_Tp, _Alloc>::_M_throw_length_error() const

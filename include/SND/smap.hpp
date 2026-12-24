@@ -285,7 +285,6 @@ template <class T1, class T2> struct spair
 {
     spair(void) {}
     spair(const T1 &ro_First, const T2 &ro_Second) : first(ro_First), second(ro_Second) {}
-    spair(const spair<T1, T2> &ro_Pair) : first(ro_Pair.first), second(ro_Pair.second) {}
     T1 first;
     T2 second;
 };
@@ -492,6 +491,7 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
                 po_Node = (Node *)po_Node->m_poRight;
         return iterator(po_Up);
     }
+    static const K &_S_key(sTreeLink *po_Link) { return KFN::_Get(((Node *)po_Link)->m_oValue); }
     iterator find(const K &ro_Key)
     {
         Node *po_Up = _HeadLink;
@@ -502,7 +502,7 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
             else
                 po_Node = (Node *)po_Node->m_poRight;
         iterator o_It = iterator(po_Up);
-        return (o_It == end() || key_compare(ro_Key, KFN::_Get(((Node *)o_It._Ptr)->m_oValue))) ? end() : o_It;
+        return (o_It == end() || key_compare(ro_Key, _S_key(o_It._Ptr))) ? end() : o_It;
     }
     iterator upper_bound(const K &ro_Key)
     {
@@ -559,29 +559,28 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     iterator _Insert(sTreeLink *po_X, sTreeLink *po_Y, const V &ro_Value)
     {
         Node *po_Child = (Node *)po_X;
-        Node *po_Up = (Node *)po_Y;
         Node *po_New;
 
-        if (po_Up == _HeadLink || po_Child != 0 || key_compare(KFN::_Get(ro_Value), KFN::_Get(po_Up->m_oValue)))
+        if (po_Y == _HeadLink || po_Child != 0 || key_compare(KFN::_Get(ro_Value), KFN::_Get(((Node *)po_Y)->m_oValue)))
         {
             po_New = _M_create_node(ro_Value);
-            po_Up->m_poLeft = po_New;
-            if (po_Up == _HeadLink)
+            po_Y->m_poLeft = po_New;
+            if (po_Y == _HeadLink)
             {
                 _HeadLink->m_poParent = po_New;
                 _HeadLink->m_poRight = po_New;
             }
-            else if (po_Up == _HeadLink->m_poLeft)
+            else if (po_Y == _HeadLink->m_poLeft)
                 _HeadLink->m_poLeft = po_New;
         }
         else
         {
             po_New = _M_create_node(ro_Value);
-            po_Up->m_poRight = po_New;
-            if (po_Up == _HeadLink->m_poRight)
+            po_Y->m_poRight = po_New;
+            if (po_Y == _HeadLink->m_poRight)
                 _HeadLink->m_poRight = po_New;
         }
-        po_New->m_poParent = po_Up;
+        po_New->m_poParent = po_Y;
         po_New->m_poLeft = 0;
         po_New->m_poRight = 0;
         _Rb_tree_rebalance(po_New, _HeadLink->m_poParent);
@@ -599,6 +598,41 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
             po_Node = key_compare(KFN::_Get(ro_Value), KFN::_Get(po_Node->m_oValue)) ? (Node *)po_Node->m_poLeft : (Node *)po_Node->m_poRight;
         }
         return _Insert(po_Node, po_Up, ro_Value);
+    }
+
+    iterator insert_equal(iterator o_It, const V &ro_Value)
+    {
+        sTreeLink *po_Pos = o_It._Ptr;
+
+        if (po_Pos == _HeadLink->m_poLeft)
+        {
+            if (size() > 0 && !key_compare(_S_key(po_Pos), KFN::_Get(ro_Value)))
+                return _Insert(po_Pos, po_Pos, ro_Value);
+            else
+                return insert_equal(ro_Value);
+        }
+        else if (po_Pos == _HeadLink)
+        {
+            if (!key_compare(KFN::_Get(ro_Value), _S_key(_HeadLink->m_poRight)))
+                return _Insert(0, _HeadLink->m_poRight, ro_Value);
+            else
+                return insert_equal(ro_Value);
+        }
+        else
+        {
+            iterator o_Before = o_It;
+
+            --o_Before;
+            if (!key_compare(KFN::_Get(ro_Value), _S_key(o_Before._Ptr)) && !key_compare(_S_key(po_Pos), KFN::_Get(ro_Value)))
+            {
+                if (o_Before._Ptr->m_poRight == 0)
+                    return _Insert(0, o_Before._Ptr, ro_Value);
+                else
+                    return _Insert(po_Pos, po_Pos, ro_Value);
+            }
+            else
+                return insert_equal(ro_Value);
+        }
     }
     spair<iterator, bool> insert(const V &ro_Value)
     {
@@ -696,7 +730,9 @@ template <class K, class T, class CMP> struct smap
         return (*o_It).second;
     }
     iterator insert(iterator o_It, const V &ro_Value) { return _Tr.insert(o_It, ro_Value); }
-    void erase(iterator o_It) { _Tr.erase(o_It); }
+
+    void _Erase_at(iterator o_It) { _Tr.erase(o_It); }
+    void erase(iterator o_It) { _Erase_at(o_It); }
     unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
     spair<iterator, bool> insert(const V &ro_Value) { return _Tr.insert(ro_Value); }
     _Imp _Tr;
@@ -719,6 +755,7 @@ template <class K, class T, class CMP> struct smultimap
     void clear(void) { _Tr.clear(); }
     iterator upper_bound(const K &ro_Key) { return _Tr.upper_bound(ro_Key); }
     iterator insert(const V &ro_Value) { return _Tr.insert_equal(ro_Value); }
+    iterator insert(iterator o_It, const V &ro_Value) { return _Tr.insert_equal(o_It, ro_Value); }
     _Imp _Tr;
 };
 

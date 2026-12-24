@@ -2,6 +2,12 @@
 
 using namespace usnd;
 
+/* 0x00484EB0 */
+usnd::CObjectVarType::CObjectVarType(const sstring &ro_ObjectTypeName)
+    : CSndVarType((tdeType)3, "Object"), m_oObjectTypeName(ro_ObjectTypeName)
+{
+}
+
 /* 0x00485060 */
 CVarData *usnd::CObjectVarType::fv_poCreateVarData(void) const
 {

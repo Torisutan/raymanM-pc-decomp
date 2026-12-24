@@ -9,3 +9,9 @@ clServerMessage::clServerMessage(unsigned short uwPlayer, unsigned char ucType, 
     m_ucType = ucType;
     m_uwPlayer = uwPlayer;
 }
+
+clServerMessage::~clServerMessage()
+{
+    if (m_p_cData)
+        FUN_0049CB70(m_p_cData);
+}

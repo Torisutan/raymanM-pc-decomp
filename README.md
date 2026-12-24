@@ -7,14 +7,14 @@ LINK 6.00.8447, `-O2 -Gy`).
 
 ## Status
 
-**`RaymanM.exe`**: 7361 game functions (1,281,805 bytes; C++ unwind funclets, import thunks and the statically linked D3DX8 and IJG JPEG libraries excluded). **6149 are byte-exact** (66.60% of the code) and 1 more are written but not yet exact.
+**`RaymanM.exe`**: 7360 game functions (1,282,496 bytes; C++ unwind funclets, import thunks and the statically linked D3DX8 and IJG JPEG libraries excluded). **6319 are byte-exact** (68.78% of the code) and 1 more are written but not yet exact.
 
 | Module | Written | Byte-exact | Exact bytes |
 |---|---:|---:|---:|
-| NET | 1741 | 1741 | 184,238 |
-| SND | 1135 | 1135 | 119,764 |
-| AI | 956 | 956 | 196,154 |
-| GAM | 833 | 832 | 84,482 |
+| NET | 1872 | 1872 | 201,672 |
+| SND | 1171 | 1171 | 130,044 |
+| AI | 957 | 957 | 196,564 |
+| GAM | 835 | 834 | 84,860 |
 | GLI | 308 | 308 | 40,987 |
 | ORB | 189 | 189 | 14,594 |
 | IPT | 175 | 175 | 16,835 |
@@ -49,7 +49,7 @@ LINK 6.00.8447, `-O2 -Gy`).
 | GliGlou | 2 | 2 | 31 |
 | PIC | 1 | 1 | 259 |
 
-_Generated on 2026-12-24._
+_Generated on 2026-12-25._
 
 Progress is also published as an objdiff report (`docs/progress/report.json`) for
 [recomp.fyi](https://recomp.fyi).

@@ -55,6 +55,17 @@ template <class T> struct slist_base
     Node *_Head;
 };
 
+struct sbidirectional_tag {};
+template <class I> inline void __sdistance(I o_First, I o_Last, size_t &ro_Count, sbidirectional_tag)
+{
+    while (o_First != o_Last)
+    {
+        ++o_First;
+        ++ro_Count;
+    }
+}
+template <class I> inline void sdistance(I o_First, I o_Last, size_t &ro_Count) { __sdistance(o_First, o_Last, ro_Count, sbidirectional_tag()); }
+
 template <class T> struct slist : public slist_base<T>
 {
     typedef sListNode<T> Node;
@@ -70,16 +81,29 @@ template <class T> struct slist : public slist_base<T>
         bool operator!=(const iterator &ro_It) const { return _Ptr != ro_It._Ptr; }
         sListLink *_Ptr;
     };
+    struct const_iterator
+    {
+        const_iterator(void) {}
+        const_iterator(Node *po_Node) : _Ptr(po_Node) {}
+        const_iterator(const iterator &ro_It) : _Ptr(ro_It._Ptr) {}
+        const T &operator*(void) const { return ((Node *)_Ptr)->m_oValue; }
+        const_iterator &operator++(void) { _Ptr = _Ptr->m_poNext; return *this; }
+        bool operator==(const const_iterator &ro_It) const { return _Ptr == ro_It._Ptr; }
+        bool operator!=(const const_iterator &ro_It) const { return _Ptr != ro_It._Ptr; }
+        sListLink *_Ptr;
+    };
     slist(void) : slist_base<T>(sallocator<T>()) {}
 
     slist(int) {}
     iterator begin(void) { return iterator((Node *)_Head->m_poNext); }
     iterator end(void) { return iterator(_Head); }
+    const_iterator begin(void) const { return const_iterator((Node *)_Head->m_poNext); }
+    const_iterator end(void) const { return const_iterator(_Head); }
     size_t size(void) const
     {
         size_t uiCount = 0;
-        for (sListLink *po_Node = _Head->m_poNext; po_Node != _Head; po_Node = po_Node->m_poNext)
-            uiCount++;
+
+        sdistance(begin(), end(), uiCount);
         return uiCount;
     }
     T &front(void) { return *begin(); }

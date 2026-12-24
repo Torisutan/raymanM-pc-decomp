@@ -64,6 +64,11 @@ float         FUN_00544EC0(CUnknown00544800 *po_Bits, unsigned int uiNbBits, uns
 void          FUN_00544F10(CUnknown00544A40 *po_Bits, float fValue, unsigned int uiNbBits, unsigned int uiNbDecimalBits);
 }
 
+inline void fn_vUnknownInlinedByte(CUnknown00544A40 *po_Bits, unsigned long ulValue)
+{
+    FUN_00544B60(po_Bits, ulValue, 8);
+}
+
 inline void fn_vUnknownInlinedPieces(CUnknown00544A40 *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
 {
     do

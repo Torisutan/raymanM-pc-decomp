@@ -26,6 +26,25 @@ void *usnd::CUnknown0048EB10::fv_pvUnknown8(void)
     return m_poSound;
 }
 
+bool usnd::CUnknown0048EE80::FUN_0048F2E0(unsigned int uiSize)
+{
+    unsigned char *p_ucData = m_poSamples->f_p_ucGetData();
+
+    m_bSecondHalf = !m_bSecondHalf;
+    m_oCritSect.f_vEnter();
+    if (m_bSilent)
+    {
+        m_iNbBytes += uiSize;
+        usnd_memset(p_ucData, 0, uiSize);
+    }
+    else if (m_poStream)
+        m_iNbBytes += m_poStream->FUN_0048EBD0(p_ucData);
+    else
+        usnd_memset(p_ucData, 0, uiSize);
+    m_oCritSect.f_vLeave();
+    return FUN_0046E720(m_p_stBuffer, m_bSecondHalf ? uiSize : 0, p_ucData, uiSize);
+}
+
 void usnd::CUnknown0048EB10::fv_vUnknownC(void *pv_Handle)
 {
     fv_vUnknown18(pv_Handle);

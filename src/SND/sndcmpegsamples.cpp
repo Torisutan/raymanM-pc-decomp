@@ -33,3 +33,46 @@ usnd::CUnknown00487370::~CUnknown00487370()
         delete m_poDecoder;
     }
 }
+
+void usnd::CUnknown00487370::fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int uiUnknown, int *pi_End)
+{
+    if (m_poDecoder)
+    {
+        if (m_uiPos == m_uiNbSamples)
+            return;
+        usnd_memset(ro_Data.m_pvData, 0, ro_Data.m_p_stFormat->m_uwNbBlockBytes * ro_Data.m_uiNbSamples);
+
+        unsigned int uiNb = m_poDecoder->FUN_0048F950(ro_Data.f_pvGetData(), ro_Data.f_roGetFormat().m_uiNbChannels);
+
+        if (!uiNb)
+        {
+            ro_Data.m_uiNbSamples = 0;
+            if (pi_End)
+                *pi_End = 1;
+            m_uiPos = m_uiNbSamples;
+            return;
+        }
+        if (uiNb == 576)
+        {
+            void *pv_Data = ro_Data.f_pvGetSample(576);
+
+            uiNb = m_poDecoder->FUN_0048F950(pv_Data, ro_Data.m_p_stFormat->m_uiNbChannels) + 576;
+        }
+        m_uiPos += uiNb;
+        if (m_uiPos > m_uiNbSamples)
+        {
+            ro_Data.m_uiNbSamples = m_uiNbSamples - m_uiPos + 1152;
+            m_uiPos = m_uiNbSamples;
+        }
+        else
+        {
+            if (pi_End)
+                *pi_End = 0;
+            return;
+        }
+    }
+    else
+        ro_Data.m_uiNbSamples = 0;
+    if (pi_End)
+        *pi_End = 1;
+}

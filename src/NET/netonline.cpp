@@ -100,6 +100,28 @@ void __stdcall FUN_0049E230(unsigned char ucResult, int iError)
     M_poOnline->FUN_0049ED10(p_stEvent);
 }
 
+void __stdcall FUN_0049E310(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *)
+{
+    tdstUnknown0049E310 *p_stSession = new tdstUnknown0049E310;
+
+    p_stSession->m_iId = iId;
+    p_stSession->m_iUnknown4 = 0;
+    p_stSession->m_oName = szName;
+    p_stSession->m_iUnknown20 = iUnknown20;
+    p_stSession->m_iUnknown24 = iUnknown24;
+    p_stSession->m_iUnknown28 = iUnknown28;
+    p_stSession->m_iUnknown2C = iUnknown2C;
+    p_stSession->m_oUnknown30 = szUnknown30;
+    p_stSession->m_iUnknown3C = iUnknown3C;
+    p_stSession->m_oUnknown40 = szUnknown40;
+    p_stSession->m_oUnknown4C = szUnknown4C;
+
+    CUnknown0049E590 *po_Online = M_poOnline;
+    po_Online->m_oById[iId] = p_stSession;
+    po_Online->m_oSessions.push_back(p_stSession);
+    po_Online->fn_vSetChangedInlined();
+}
+
 void __stdcall FUN_0049E570(char *, int, int, int, int, int, int, char *, int, char *, char *)
 {
 }

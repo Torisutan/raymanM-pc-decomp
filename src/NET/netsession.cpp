@@ -24,6 +24,13 @@ extern "C" void FUN_0049B380(long lMode)
     FUN_0049CFD0()->FUN_0049D0E0(lMode);
 }
 
+extern "C" void FUN_0049B3A0(char *szText)
+{
+    ((CUnknown0049F290 *)DAT_006276AC)->FUN_0049F5D0();
+    ((CUnknown0049F290 *)DAT_006276AC)->FUN_0049F760();
+    ((CUnknown0049F290 *)DAT_006276AC)->m_oUnknown20 = szText;
+}
+
 extern "C" long FUN_0049B430(void)
 {
     return ((CUnknown0049F290 *)DAT_006276AC)->m_oGames.size();
@@ -84,6 +91,26 @@ extern "C" void FUN_0049B5B0(char *szText1, char *szText2)
 {
     if (FUN_0049B660() == 3)
         ((CUnknown0049F290 *)DAT_006276AC)->FUN_0049F930(szText1, szText2);
+}
+
+extern "C" long FUN_0049B5D0(long lGame, char *szName, char *szValue)
+{
+    if (FUN_0049B660() == 3 && lGame < (long)((CUnknown0049F290 *)DAT_006276AC)->m_oGames.size())
+    {
+        CUnknown0049FD40 *po_Game = ((CUnknown0049F290 *)DAT_006276AC)->m_oGames[lGame];
+
+        if (po_Game)
+        {
+            tdNetString oValue;
+
+            if (po_Game->FUN_0049FD40(szName, oValue))
+            {
+                strcpy(szValue, oValue.c_str());
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
 extern "C" long FUN_0049B660(void)

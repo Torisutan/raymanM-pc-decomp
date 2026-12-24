@@ -103,7 +103,7 @@ public:
     bool          m_bRepeat;
 };
 
-struct CTimerMap : public smap<unsigned int, CTimer, less<unsigned int> >
+struct CTimerMap : public smap<int, CTimer, less<int> >
 {
 };
 

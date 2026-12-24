@@ -74,12 +74,14 @@ template <class K> class set : public _STL::set<K, _STL::less<K>, Allocator<K> >
 {
 public:
     set(void) {}
+    set(const set<K> &r_o) : _STL::set<K, _STL::less<K>, Allocator<K> >(r_o) {}
 };
 
 template <class T> class list : public _STL::list<T, Allocator<T> >, public virtual OverrideAllocOperators
 {
 public:
     list(void) {}
+    list(const list<T> &r_o) : _STL::list<T, Allocator<T> >(r_o) {}
 };
 }
 

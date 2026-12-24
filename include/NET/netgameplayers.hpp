@@ -8,7 +8,7 @@ class CData : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     CData(unsigned short uwUnknown4, unsigned char ucUnknown6, const char *p_cData, int iSize);
-    ~CData() { if (m_p_cData) FUN_0049CB70(m_p_cData); }
+    ~CData();
     unsigned short m_uwUnknown4;
     unsigned char  m_ucUnknown6;
     char          *m_p_cData;

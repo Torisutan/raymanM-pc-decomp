@@ -26,6 +26,9 @@ struct sUnknown0047DA30
 
 struct sUnknown0047D810
 {
+    void *f_pvGetData(void) const { return m_pvData; }
+    void *f_pvGetSample(unsigned int uiSample) const { return (unsigned char *)m_pvData + m_p_stFormat->m_uwNbBlockBytes * uiSample; }
+    const sUnknown0047DA30 &f_roGetFormat(void) const { return *m_p_stFormat; }
     void                   *m_pvData;
     unsigned int            m_uiNbSamples;
     const sUnknown0047DA30 *m_p_stFormat;
@@ -275,6 +278,15 @@ public:
     void FUN_00486740(tdoMarkers o_Markers);
     void FUN_00486880(void);
     void FUN_004A6360(unsigned int uiPos);
+
+    tdoMarkers::iterator f_oGetNext(void)
+    {
+        tdoMarkers::iterator o_It = m_oMarkers.begin();
+
+        if (m_oMarkers.size() != 0 && ((*o_It).first != 0 || m_uiPos != 0 || !m_bBegin || o_It == m_oMarkers.end()))
+            o_It = m_oMarkers.upper_bound(m_uiPos);
+        return o_It;
+    }
     unsigned int f_uiGetPos(void);
     unsigned int      m_uiPos;
     unsigned int      m_uiUnknownC;

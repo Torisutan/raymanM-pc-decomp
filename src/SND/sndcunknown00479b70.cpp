@@ -26,3 +26,38 @@ void usnd::CUnknown00479B70::FUN_00479E60(CSrcFlow &ro_Flow)
 usnd::CUnknown0047A030::CUnknown0047A030(void)
 {
 }
+
+void usnd::CUnknown0047A030::FUN_0047A0A0(CSrcFlow &ro_Flow)
+{
+    unsigned int ui_Nb;
+    unsigned int ui_NbKeys;
+    unsigned int i;
+
+    ro_Flow.fv_uiRead(&ui_Nb, sizeof(unsigned int), 1);
+    for (i = 0; i < ui_Nb; i++)
+    {
+        CUUID o_Id;
+
+        o_Id.f_vReadFromFlow(ro_Flow);
+        m_oUnknownC.insert(o_Id);
+    }
+    ro_Flow.fv_uiRead(&ui_NbKeys, sizeof(unsigned int), 1);
+
+    smultimap<unsigned int, CUUID, less<unsigned int> >::iterator o_End = m_oUnknown0.end();
+
+    for (i = 0; i < ui_NbKeys; i++)
+    {
+        unsigned int ui_Key = 0;
+        unsigned int j;
+
+        ro_Flow.fv_uiRead(&ui_Key, sizeof(unsigned int), 1);
+        ro_Flow.fv_uiRead(&ui_Nb, sizeof(unsigned int), 1);
+        for (j = 0; j < ui_Nb; j++)
+        {
+            CUUID o_Id;
+
+            o_Id.f_vReadFromFlow(ro_Flow);
+            m_oUnknown0.insert(o_End, spair<const unsigned int, CUUID>(ui_Key, o_Id));
+        }
+    }
+}

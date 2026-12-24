@@ -63,31 +63,6 @@ public:
     long         m_lOld;
 };
 
-class CUnknown0054CEA0
-{
-public:
-    NET_M_UnknownNewDelete
-    CUnknown0054CEA0(void);
-    CUnknown0054CEA0(unsigned long ulFlags) : m_ulFlags(ulFlags) {}
-    CUnknown0054CEA0 operator&(const CUnknown0054CEA0 &r_oOther) const
-    {
-        CUnknown0054CEA0 oFlags(m_ulFlags & r_oOther.m_ulFlags);
-
-        return oFlags;
-    }
-    void fn_vUnknownInlinedRemoveDefault(void)
-    {
-        CUnknown0054CEA0 oDefault;
-
-        oDefault.fn_vUnknownInlinedInvert();
-        m_ulFlags &= oDefault.m_ulFlags;
-    }
-    void fn_vUnknownInlinedInvert(void) { m_ulFlags = ~m_ulFlags; }
-    bool fn_bUnknownInlinedAny(void) const { return m_ulFlags != 0; }
-    void fn_vUnknownInlinedSet(unsigned long ulFlags) { m_ulFlags |= ulFlags; }
-    unsigned long m_ulFlags;
-};
-
 CUnknown00544800 *FUN_0054CEB0(CUnknown00544800 *po_Bits, CUnknown0054CEA0 &r_oFlags);
 CUnknown00544A40 *FUN_0054CED0(CUnknown00544A40 *po_Bits, CUnknown0054CEA0 &r_oFlags);
 

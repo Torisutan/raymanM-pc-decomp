@@ -618,6 +618,7 @@ struct CUnknown004AC200
     unsigned char m_ucUnknown5;
     clDataList   *m_poData;
     bool          m_bUnknownC;
+    int fn_iGetIdInlined(void) { return m_iUnknown0; }
 };
 
 class CUnknown00595B80 : public virtual ExtAlloc::OverrideAllocOperators
@@ -638,6 +639,10 @@ struct CUnknown004AB8E0
     ExtAlloc::list<int>      m_oUnknownAC;
     ExtAlloc::set<int>       m_oUnknownB4;
     long                     m_lUnknownC4;
+    void fn_vSetStateInlined(unsigned char ucState)
+    {
+        m_ucUnknownA8 = ucState;
+    }
 };
 
 class CServerPingEx : public virtual ExtAlloc::OverrideAllocOperators
@@ -728,6 +733,10 @@ public:
     void FUN_004AC200(void);
     int  FUN_004AC250(int iUnknown);
     void FUN_004AC2C0(int iUnknown);
+    bool fn_bOpenInlined(char *szAddress, unsigned short uwPort, int iUnknown2, int iUnknown3, int iId, int iUnknown5)
+    {
+        return FUN_00565840(szAddress, uwPort, iUnknown2, iUnknown3, iId, iUnknown5);
+    }
     void FUN_004AC9C0(int iUnknown);
     void FUN_004ACA50(void);
     bool FUN_004ACB70(int iUnknown0, unsigned char ucType, unsigned char ucUnknown2, clDataList *po_Data);

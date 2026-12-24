@@ -1,5 +1,6 @@
 #include "NET/netonline.hpp"
 #include <stdlib.h>
+#include <string.h>
 
 #define M_poLan ((CUnknown0049F290 *)DAT_006276AC)
 
@@ -149,4 +150,61 @@ tdstUnknown0049F6F0 *CUnknown0049F290::FUN_0049FCB0(const char *szName)
             return *oIt;
     }
     return NULL;
+}
+
+bool CUnknown0049FD40::FUN_0049FD40(const char *szName, tdNetString &r_oValue)
+{
+    char a256_cNumber[256];
+
+    if (!stricmp(szName, "Name"))
+    {
+        r_oValue = m_oUnknown0;
+        return true;
+    }
+    if (!stricmp(szName, "IP"))
+    {
+        r_oValue = m_oUnknown14;
+        return true;
+    }
+    if (!stricmp(szName, "Port"))
+    {
+        itoa(m_iUnknown2C, a256_cNumber, 10);
+        r_oValue.resize(strlen(a256_cNumber) + 1);
+        r_oValue = a256_cNumber;
+        return true;
+    }
+    if (!stricmp(szName, "NbPlayer"))
+    {
+        itoa(m_iUnknown10, a256_cNumber, 10);
+        r_oValue.resize(strlen(a256_cNumber) + 1);
+        r_oValue = a256_cNumber;
+        return true;
+    }
+    if (!stricmp(szName, "NbMaxPlayer"))
+    {
+        itoa(m_iUnknownC, a256_cNumber, 10);
+        r_oValue.resize(strlen(a256_cNumber) + 1);
+        r_oValue = a256_cNumber;
+        return true;
+    }
+
+    int iPos = m_oUnknown20.find_first_of(szName);
+
+    if (iPos != -1)
+    {
+        int iStart = m_oUnknown20.find('=', iPos);
+
+        if (iStart != -1)
+        {
+            int iEnd = m_oUnknown20.find('|', iStart);
+
+            if (iEnd != -1 && iEnd > iStart)
+            {
+                r_oValue = m_oUnknown20.substr(iStart + 1, iEnd - iStart - 1);
+                return true;
+            }
+        }
+    }
+    r_oValue = "";
+    return false;
 }

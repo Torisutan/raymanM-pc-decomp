@@ -1,4 +1,5 @@
 #include "SND/sndcwavresdata.hpp"
+#include "SND/sndclanguagemng.hpp"
 
 using namespace usnd;
 
@@ -28,6 +29,63 @@ const CClassInfo &usnd::CWavResData::fv_roGetClassInfo(void) const
 CResType &usnd::CWavResData::fv_roGetResType(void)
 {
     return CWavResType::fs_roGetInst();
+}
+
+/* 0x0047B910 */
+void usnd::CWavResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
+{
+    CResData::fv_vReadFromFlow(ro_Flow);
+    if (m_uiVersion > 1)
+    {
+        sstring o_Unknown;
+
+        ReadFromFlow(ro_Flow, o_Unknown);
+        m_oUnknown14 = o_Unknown;
+    }
+    ReadFromFlow(ro_Flow, m_fUnknown20);
+    ReadFromFlow(ro_Flow, m_fUnknown28);
+    ReadFromFlow(ro_Flow, m_fUnknown24);
+    ReadFromFlow(ro_Flow, m_bUnknown2C);
+    if (m_uiVersion > 1)
+    {
+        ReadFromFlow(ro_Flow, m_bUnknown49);
+        ReadFromFlow(ro_Flow, m_bUnknown48);
+    }
+    else
+    {
+        unsigned int uiUnknown;
+
+        ReadFromFlow(ro_Flow, uiUnknown);
+        ReadFromFlow(ro_Flow, uiUnknown);
+        ReadFromFlow(ro_Flow, uiUnknown);
+        ReadFromFlow(ro_Flow, uiUnknown);
+        ReadFromFlow(ro_Flow, uiUnknown);
+    }
+    m_oWaveFileId.f_vReadFromFlow(ro_Flow);
+    ReadFromFlow(ro_Flow, m_bUnknown38);
+    if (m_bUnknown38)
+    {
+        unsigned int uiNb;
+
+        m_oWaveFileIds.clear();
+        ReadFromFlow(ro_Flow, uiNb);
+        for (unsigned int ui = 0; ui < uiNb; ui++)
+        {
+            CUUID o_Id;
+            unsigned int uiLanguage;
+
+            ReadFromFlow(ro_Flow, uiLanguage);
+            o_Id.f_vReadFromFlow(ro_Flow);
+            m_oWaveFileIds.insert(spair<const unsigned int, CUUID>(uiLanguage, o_Id));
+        }
+
+        unsigned int uiLanguage = CLanguageMng::fs_roGetInst().f_uiGetCurrentLanguage();
+        smap<unsigned int, CUUID, less<unsigned int> >::iterator it = m_oWaveFileIds.find(uiLanguage);
+
+        if (it == m_oWaveFileIds.end())
+            it = m_oWaveFileIds.begin();
+        m_oWaveFileId = (*it).second;
+    }
 }
 
 /* 0x0047BDF0 */

@@ -16,7 +16,7 @@ class clServerMessage : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     clServerMessage(unsigned short uwPlayer, unsigned char ucType, const char *p_cData, int iSize);
-    ~clServerMessage() { if (m_p_cData) FUN_0049CB70(m_p_cData); }
+    ~clServerMessage();
     unsigned short m_uwPlayer;
     unsigned char  m_ucType;
     char          *m_p_cData;

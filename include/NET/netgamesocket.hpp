@@ -171,7 +171,7 @@ class clSendElement : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     clSendElement(unsigned char ucUnknown4, unsigned char ucUnknown5, short wUnknown6, char *p_cData, int iSize);
-    ~clSendElement() { FUN_0049CB70(m_p_cData); }
+    ~clSendElement();
     unsigned char m_ucUnknown4;
     unsigned char m_ucUnknown5;
     short         m_wUnknown6;

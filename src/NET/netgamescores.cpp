@@ -18,6 +18,12 @@ clScore::clScore(unsigned short uwId, const char *p_cData, int iSize)
     }
 }
 
+clScore::~clScore()
+{
+    if (m_p_cData)
+        FUN_0049CB70(m_p_cData);
+}
+
 void clScore::FUN_00560FD0(const char *p_cData, int iSize)
 {
     if (iSize == m_iSize)

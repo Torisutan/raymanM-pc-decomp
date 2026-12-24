@@ -121,6 +121,16 @@ CIdObj *usnd::CIdObjPtrMgr::f_poGetIdObj(const CUUID &ro_Id)
     return (*o_It).second.second->m_poObj;
 }
 
+/* 0x0046B400 */
+void usnd::CIdObjPtrMgr::f_vRemoveElement(CLookupElement &ro_Element)
+{
+    tdoElements::iterator o_It = m_oElements.find(ro_Element.m_oId);
+
+    (*o_It).second.first->FUN_0046ADC0(*(*o_It).second.second);
+    ro_Element.f_vReset();
+    m_oElements.erase(o_It);
+}
+
 /* 0x0046B690 */
 CLookupElement &usnd::CIdObjPtrMgr::f_roAddIdObjReference(const CUUID &ro_Id)
 {

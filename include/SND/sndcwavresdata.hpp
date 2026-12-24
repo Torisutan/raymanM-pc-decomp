@@ -470,6 +470,7 @@ class CUnknown0047D610 : public CUnknown00486020
 {
 public:
     CUnknown0047D610(CPCWavResData &ro_ResData);
+    virtual ~CUnknown0047D610() {}
 };
 
 class CUnknown0047D480 : public CUnknown00486020, public CNotifTarget

@@ -19,7 +19,7 @@ struct tdstUnknown0049E310
     tdstUnknown0049E310(void) {}
     int         m_iId;
     int         m_iUnknown4;
-    tdNetString m_oUnknown8;
+    CUnknownVector<int> m_oUnknown8;
     tdNetString m_oName;
     int         m_iUnknown20;
     int         m_iUnknown24;
@@ -58,6 +58,7 @@ public:
         delete p_stSession;
         m_bChanged = true;
     }
+    void fn_vSetChangedInlined(void) { m_bChanged = true; }
     void fn_vSetConnectedInlined(bool bConnected) { m_bConnected = bConnected; }
     tdNetString                             m_oName;
     tdNetString                             m_oUnknown10;

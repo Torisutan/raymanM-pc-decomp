@@ -34,3 +34,12 @@ void usnd::CProgramHdr::f_vSetDefaultValues(void)
     m_uiUnknown58 = -1;
     m_uiUnknown5C = 0;
 }
+
+unsigned int usnd::CProgramHdr::FUN_004804C0(const sstring &ro_Name)
+{
+    CHandlerMap::iterator it = m_oHandlerIds.find(ro_Name);
+
+    if (it == m_oHandlerIds.end())
+        return m_oHandlerIds.size();
+    return (*it).second;
+}

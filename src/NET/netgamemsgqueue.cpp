@@ -120,6 +120,12 @@ clSendElement::clSendElement(unsigned char ucUnknown4, unsigned char ucUnknown5,
     m_iSize = iSize;
 }
 
+clSendElement::~clSendElement()
+{
+    if (m_p_cData)
+        FUN_0049CB70(m_p_cData);
+}
+
 clSendMsgQueue::clSendMsgQueue(void)
 {
     m_wNb = 0;

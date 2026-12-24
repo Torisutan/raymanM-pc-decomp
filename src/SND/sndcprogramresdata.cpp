@@ -64,6 +64,89 @@ void usnd::CProgramResData::fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs
     }
 }
 
+/* 0x004733E0 */
+void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
+{
+    unsigned int uiVersion;
+
+    CResData::fv_vReadFromFlow(ro_Flow);
+    uiVersion = m_uiVersion;
+    if (uiVersion == 4)
+    {
+        sstring o_Unknown;
+
+        ReadFromFlow(ro_Flow, o_Unknown);
+        m_oUnknown14 = o_Unknown;
+    }
+    else
+        m_oUnknown14 = sstring("");
+    m_bUnknownF0 = false;
+    if (uiVersion < 3)
+        return;
+
+    unsigned int uiHdrSize;
+
+    ReadFromFlow(ro_Flow, uiHdrSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown00);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown04);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiMainStackSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiConstrStackSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiDestrStackSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiNbHandlers);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiNbFns);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiGlobalsSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiStringsPos);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiStringsSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiDestrPos);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiDestrSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiConstrPos);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiConstrSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiMainPos);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiMainSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiHandlersPos);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiHandlersSize);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown48);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown4C);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown50);
+    ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown54);
+    if (uiVersion < 6)
+    {
+        unsigned int uiUnknown;
+
+        ReadFromFlow(ro_Flow, uiUnknown);
+        ReadFromFlow(ro_Flow, uiUnknown);
+    }
+    else
+    {
+        ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown58);
+        ReadFromFlow(ro_Flow, m_oHdr.m_uiUnknown5C);
+    }
+
+    unsigned int uiSize = FUN_00473D30();
+    bool bAllocated = FUN_00473D50();
+
+    if (uiSize == 0)
+    {
+        m_bUnknownF0 = false;
+        return;
+    }
+    for (unsigned int ui = 0; ui < uiSize; ui++)
+        ReadFromFlow(ro_Flow, m_p_ucData[ui]);
+    m_bUnknownF0 = bAllocated;
+
+    unsigned int uiNb;
+
+    ReadFromFlow(ro_Flow, uiNb);
+    for (unsigned int uiObj = 0; uiObj < uiNb; uiObj++)
+    {
+        CUUID o_Id;
+
+        o_Id.f_vReadFromFlow(ro_Flow);
+        FUN_00473DB0(o_Id);
+    }
+    m_oHdr.f_vInitHandlers(m_p_ucData);
+}
+
 unsigned int usnd::CProgramResData::FUN_00473D30(void) const
 {
     if (m_oHdr.m_uiHandlersPos == -1)
