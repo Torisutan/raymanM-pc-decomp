@@ -4,6 +4,7 @@
 #include <winsock2.h>
 #include <stdio.h>
 #include "NET/netgamestl.hpp"
+#include "NET/netgameapi.hpp"
 
 class clSessionCallbacks
 {
@@ -192,7 +193,7 @@ class clLoginCallbacks
 {
 public:
     virtual void fv_vUnknown0(unsigned char ucUnknown0, char *szUnknown1, char *szUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, char *szUnknown6, char *szUnknown7, int iUnknown8) = 0;
-    virtual void fv_vUnknown1(unsigned char ucUnknown0, char *szUnknown1, unsigned char ucUnknown2, int iUnknown3) = 0;
+    virtual void fv_vUnknown1(unsigned char ucUnknown0, char *szUnknown1, unsigned short ucUnknown2, int iUnknown3) = 0;
     virtual void fv_vUnknown2(unsigned char ucUnknown0, int iUnknown1) = 0;
     virtual void fv_vUnknown3(unsigned char ucUnknown0, int iUnknown1) = 0;
     virtual void fv_vUnknown4(int iUnknown0, char *szUnknown1) = 0;
@@ -206,7 +207,7 @@ class clLoginCB : public virtual ExtAlloc::OverrideAllocOperators, public clLogi
 public:
     clLoginCB(void);
     virtual void fv_vUnknown0(unsigned char ucUnknown0, char *szUnknown1, char *szUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, char *szUnknown6, char *szUnknown7, int iUnknown8);
-    virtual void fv_vUnknown1(unsigned char ucUnknown0, char *szUnknown1, unsigned char ucUnknown2, int iUnknown3);
+    virtual void fv_vUnknown1(unsigned char ucUnknown0, char *szUnknown1, unsigned short ucUnknown2, int iUnknown3);
     virtual void fv_vUnknown2(unsigned char ucUnknown0, int iUnknown1);
     virtual void fv_vUnknown3(unsigned char ucUnknown0, int iUnknown1);
     virtual void fv_vUnknown4(int iUnknown0, char *szUnknown1);
@@ -215,7 +216,7 @@ public:
     virtual void fv_vUnknown7(unsigned char ucUnknown0, int iUnknown1);
     virtual ~clLoginCB();
     void FUN_004A6360(void (__stdcall *pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int));
-    void FUN_004A6370(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned char, int));
+    void FUN_004A6370(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned short, int));
     void FUN_004A6380(void (__stdcall *pf_vUnknown)(unsigned char, int));
     void FUN_004A6390(void (__stdcall *pf_vUnknown)(unsigned char, int));
     void FUN_004A63A0(void (__stdcall *pf_vUnknown)(int, char *));
@@ -224,7 +225,7 @@ public:
     void FUN_004A63D0(void (__stdcall *pf_vUnknown)(unsigned char, int));
 
     void (__stdcall *m_pf_vUnknown0)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int);
-    void (__stdcall *m_pf_vUnknown1)(unsigned char, char *, unsigned char, int);
+    void (__stdcall *m_pf_vUnknown1)(unsigned char, char *, unsigned short, int);
     void (__stdcall *m_pf_vUnknown2)(unsigned char, int);
     void (__stdcall *m_pf_vUnknown3)(unsigned char, int);
     void (__stdcall *m_pf_vUnknown4)(int, char *);
@@ -560,7 +561,7 @@ public:
     bool FUN_004AAC90(unsigned char *p_ucUnknown0, int *p_iUnknown1);
     bool FUN_004AACC0(unsigned char *p_ucUnknown0, int *p_iUnknown1);
     bool FUN_004A9020(void (__stdcall *pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int));
-    bool FUN_004AA450(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned char, int));
+    bool FUN_004AA450(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned short, int));
     bool FUN_004A9040(void (__stdcall *pf_vUnknown)(unsigned char, int));
     bool FUN_004A9060(void (__stdcall *pf_vUnknown)(unsigned char, int));
     bool FUN_004AA4B0(void (__stdcall *pf_vUnknown)(int, char *));
@@ -742,7 +743,7 @@ public:
 class CUnknown005958F0 : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown005958F0(void)
+    CUnknown005958F0(void) : m_oResults(_STL::less<int>())
     {
         m_poMessage = NULL;
         m_poConnection = NULL;
@@ -873,7 +874,7 @@ public:
     bool FUN_004A4B70(char *szName);
     bool FUN_004A4BA0(void);
     bool FUN_004A4BB0(void (__stdcall *pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int));
-    bool FUN_004A4BD0(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned char, int));
+    bool FUN_004A4BD0(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned short, int));
     bool FUN_004A4BF0(void (__stdcall *pf_vUnknown)(unsigned char, int));
     bool FUN_004A4C10(void (__stdcall *pf_vUnknown)(unsigned char, int));
     bool FUN_004A4C30(void (__stdcall *pf_vUnknown)(int, char *));
@@ -920,52 +921,5 @@ public:
     CMsgQueue         m_oSessionQueue;
     CUnknown005958F0 *m_poSession;
 };
-
-bool __stdcall FUN_004A3E60(char *szText);
-bool __stdcall FUN_004A3EB0(void);
-bool __stdcall FUN_004A3EE0(void);
-bool __stdcall FUN_004A3EF0(const char *szAddress, unsigned short uwPort);
-bool __stdcall FUN_004A3F10(void);
-bool __stdcall FUN_004A3F20(char *szUnknown0, char *szUnknown1, char *szUnknown2);
-bool __stdcall FUN_004A3F30(char *szName);
-bool __stdcall FUN_004A3F40(void);
-bool __stdcall FUN_004A3F50(void (__stdcall *pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int));
-bool __stdcall FUN_004A3F60(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned char, int));
-bool __stdcall FUN_004A3F70(void (__stdcall *pf_vUnknown)(unsigned char, int));
-bool __stdcall FUN_004A3F80(void (__stdcall *pf_vUnknown)(unsigned char, int));
-bool __stdcall FUN_004A3F90(void (__stdcall *pf_vUnknown)(int, char *));
-bool __stdcall FUN_004A3FA0(void (__stdcall *pf_vUnknown)(void));
-bool __stdcall FUN_004A3FB0(void (__stdcall *pf_vUnknown)(unsigned char, int));
-bool __stdcall FUN_004A3FC0(void (__stdcall *pf_vUnknown)(unsigned char, int));
-bool __stdcall FUN_004A3FD0(void);
-bool __stdcall FUN_004A3FE0(void);
-bool __stdcall FUN_004A3FF0(void);
-bool __stdcall FUN_004A4000(char *szUnknown);
-bool __stdcall FUN_004A4010(void (__stdcall *pf_vUnknown)(unsigned char, int, int));
-bool __stdcall FUN_004A4020(void (__stdcall *pf_vUnknown)(unsigned char, int, char *, int));
-bool __stdcall FUN_004A4030(void (__stdcall *pf_vUnknown)(int));
-bool __stdcall FUN_004A4040(void (__stdcall *pf_vUnknown)(int, char *, int));
-bool __stdcall FUN_004A4050(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *));
-bool __stdcall FUN_004A4060(void (__stdcall *pf_vUnknown)(int, int));
-bool __stdcall FUN_004A4070(void (__stdcall *pf_vUnknown)(unsigned char, int, int));
-bool __stdcall FUN_004A4080(void (__stdcall *pf_vUnknown)(unsigned char, int));
-bool __stdcall FUN_004A4090(void (__stdcall *pf_vUnknown)(int, char *));
-bool __stdcall FUN_004A40A0(void (__stdcall *pf_vUnknown)(int, char *, char *));
-bool __stdcall FUN_004A40B0(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *, char *));
-bool __stdcall FUN_004A40C0(void (__stdcall *pf_vUnknown)(int, int));
-bool __stdcall FUN_004A40D0(void (__stdcall *pf_vUnknown)(char *, int, unsigned char));
-bool __stdcall FUN_004A40E0(void (__stdcall *pf_vUnknown)(char *, int));
-bool __stdcall FUN_004A40F0(void (__stdcall *pf_vUnknown)(int, char *));
-bool __stdcall FUN_004A4100(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, char *, int, char *, char *, int));
-bool __stdcall FUN_004A4110(void (__stdcall *pf_vUnknown)(int, int));
-bool __stdcall FUN_004A4120(void (__stdcall *pf_vUnknown)(int));
-bool __stdcall FUN_004A4130(void (__stdcall *pf_vUnknown)(unsigned char, int, int));
-bool __stdcall FUN_004A4140(void (__stdcall *pf_vUnknown)(int, char *, int, char *));
-bool __stdcall FUN_004A4150(void (__stdcall *pf_vUnknown)(char *, int, unsigned char));
-bool __stdcall FUN_004A4160(void (__stdcall *pf_vUnknown)(int, unsigned char));
-bool __stdcall FUN_004A4170(void (__stdcall *pf_vUnknown)(int, int));
-bool __stdcall FUN_004A4180(void (__stdcall *pf_vUnknown)(void));
-void __stdcall FUN_004A4190(void);
-bool __stdcall FUN_004A41C0(void);
 
 #endif

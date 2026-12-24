@@ -22,7 +22,7 @@ void clLoginCB::fv_vUnknown0(unsigned char ucUnknown0, char *szUnknown1, char *s
         m_pf_vUnknown0(ucUnknown0, szUnknown1, szUnknown2, szUnknown3, szUnknown4, szUnknown5, szUnknown6, szUnknown7, iUnknown8);
 }
 
-void clLoginCB::fv_vUnknown1(unsigned char ucUnknown0, char *szUnknown1, unsigned char ucUnknown2, int iUnknown3)
+void clLoginCB::fv_vUnknown1(unsigned char ucUnknown0, char *szUnknown1, unsigned short ucUnknown2, int iUnknown3)
 {
     if (m_pf_vUnknown1)
         m_pf_vUnknown1(ucUnknown0, szUnknown1, ucUnknown2, iUnknown3);
@@ -64,7 +64,7 @@ void clLoginCB::fv_vUnknown7(unsigned char ucUnknown0, int iUnknown1)
         m_pf_vUnknown7(ucUnknown0, iUnknown1);
 }
 
-void clLoginCB::FUN_004A6370(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned char, int))
+void clLoginCB::FUN_004A6370(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned short, int))
 {
     m_pf_vUnknown1 = pf_vUnknown;
 }

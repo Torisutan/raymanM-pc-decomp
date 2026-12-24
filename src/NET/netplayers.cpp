@@ -21,16 +21,24 @@ CUnknown005984E0 *CUnknown00598678::fv_poUnknown40(unsigned long ulPlayer, const
 
 long CUnknown00598678::fv_lUnknown4(unsigned long ulPlayer)
 {
-    _STL::map<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.find(ulPlayer);
+    CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.find(ulPlayer);
 
     if (oIt == m_oPlayers.end())
         FUN_0054E500("Client invalid or disconnected");
-    return _STL::distance(m_oPlayers.begin(), oIt);
+    CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oFirst = m_oPlayers.begin();
+    long lNb = 0;
+
+    while (oFirst != oIt)
+    {
+        ++oFirst;
+        ++lNb;
+    }
+    return lNb;
 }
 
 bool CUnknown00598678::fv_bUnknownC(unsigned long ulPlayer)
 {
-    _STL::map<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.find(ulPlayer);
+    CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.find(ulPlayer);
 
     if (oIt == m_oPlayers.end())
         return false;
@@ -39,7 +47,7 @@ bool CUnknown00598678::fv_bUnknownC(unsigned long ulPlayer)
 
 CUnknown005984E0 *CUnknown00598678::fv_poUnknown8(unsigned long ulPlayer)
 {
-    _STL::map<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.find(ulPlayer);
+    CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.find(ulPlayer);
 
     if (oIt == m_oPlayers.end())
         FUN_0054E500("Client invalid or disconnected");
@@ -55,7 +63,7 @@ long CUnknown00598678::fv_lUnknown1C(unsigned long ulPlayer)
 {
     if (ulPlayer != 0xFF)
     {
-        for (_STL::map<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
+        for (CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
         {
             if ((*oIt).first == ulPlayer)
                 return (*oIt).second->m_ulUnknown14;
@@ -67,7 +75,7 @@ long CUnknown00598678::fv_lUnknown1C(unsigned long ulPlayer)
 
 long CUnknown00598678::fv_lUnknown20(unsigned long ulUnknown)
 {
-    for (_STL::map<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
+    for (CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
     {
         if ((*oIt).second->m_ulUnknown14 == ulUnknown)
             return (*oIt).first;
@@ -77,7 +85,7 @@ long CUnknown00598678::fv_lUnknown20(unsigned long ulUnknown)
 
 void CUnknown00598678::fv_vUnknown44(unsigned long ulPlayer)
 {
-    _STL::map<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.find(ulPlayer);
+    CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.find(ulPlayer);
 
     if (oIt != m_oPlayers.end())
     {

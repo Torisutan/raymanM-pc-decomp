@@ -4,8 +4,7 @@
 #include <stddef.h>
 
 #include <math.h>
-#include "NET/netmap.hpp"
-#include "NET/netstring.hpp"
+#include "NET/netstl.hpp"
 
 extern "C"
 {
@@ -63,36 +62,69 @@ CUnknown006275C0 *FUN_0049CFD0(void);
 class CUnknown0049FD40
 {
 public:
-    char *f_szUnknown14(void) { return m_szUnknown10[1]; }
-    int   m_iUnknown0;
-    int   m_iUnknown4;
-    int   m_iUnknown8;
-    char  m_cUnknownC;
-    char *m_szUnknown10[2];
-    int   m_aiUnknown18[5];
-    int   m_iUnknown2C;
+    NET_M_UnknownNewDelete
+    char *f_szUnknown14(void) { return (char *)m_oUnknown14.c_str(); }
+    tdNetString m_oUnknown0;
+    int         m_iUnknownC;
+    int         m_iUnknown10;
+    tdNetString m_oUnknown14;
+    tdNetString m_oUnknown20;
+    int         m_iUnknown2C;
 };
 
-class CUnknown0049F290
+struct tdstUnknown0049F6F0
+{
+    NET_M_UnknownNewDelete
+    tdNetString m_oName;
+    tdNetString m_oValue;
+};
+
+extern class CUnknown005956FC *DAT_006276AC;
+
+class CUnknown005956FC
+{
+public:
+    NET_M_UnknownNewDelete
+    CUnknown005956FC(void) { DAT_006276AC = this; }
+    virtual ~CUnknown005956FC() { DAT_006276AC = NULL; }
+    virtual void fv_vUnknown4(void) = 0;
+    virtual void fv_vUnknown8(char *szAddress, unsigned short uwPort, char *szName, char *szPassword) = 0;
+    virtual void fv_vUnknownC(void) = 0;
+    virtual void fv_vUnknown10(void) = 0;
+    virtual void fv_vUnknown14(void) = 0;
+    virtual bool fv_bUnknown18(int *p_iType, int *p_iValue, tdNetString *p_oText) = 0;
+};
+
+class CUnknown0049F290 : public CUnknown005956FC
 {
 public:
     NET_M_UnknownNewDelete
     CUnknown0049F290(void);
     virtual ~CUnknown0049F290();
     virtual void fv_vUnknown4(void);
-    virtual void fv_vUnknown8(void);
-    virtual void fv_vUnknownC(void);
-    virtual void fv_vUnknown10(void);
-    virtual void fv_vUnknown14(void);
-    int  FUN_0049F800(void);
-    void FUN_0049F820(char *szText1, char *szText2, int iNbPlayers);
-    void FUN_0049F930(char *szText1, char *szText2);
-    int                              m_aiUnknown4[3];
-    int                              m_iUnknown10;
-    _STL::vector<CUnknown0049FD40 *> m_oGames;
-    int                              m_aiUnknown20[12];
-    bool                             m_bUnknown50;
-    int                              m_iUnknown54;
+    virtual void fv_vUnknown8(char *szAddress, unsigned short uwPort, char *szName, char *szPassword) {}
+    virtual void fv_vUnknownC(void) {}
+    virtual void fv_vUnknown10(void) {}
+    virtual void fv_vUnknown14(void) {}
+    virtual bool fv_bUnknown18(int *p_iType, int *p_iValue, tdNetString *p_oText);
+    void                 fn_vAddInlined(CUnknown0049FD40 *po_Game) { m_oGames.push_back(po_Game); }
+    void                 FUN_0049F5D0(void);
+    int                  FUN_0049F760(void);
+    CUnknown0049FD40    *FUN_0049F770(const char *szName);
+    int                  FUN_0049F800(void);
+    void                 FUN_0049F820(char *szText1, char *szText2, int iNbPlayers);
+    void                 FUN_0049F930(char *szName, char *szValue);
+    void                 FUN_0049FBA0(void);
+    tdstUnknown0049F6F0 *FUN_0049FCB0(const char *szName);
+    tdNetString                           m_oUnknown4;
+    int                                   m_iUnknown10;
+    CUnknownVector<CUnknown0049FD40 *>    m_oGames;
+    tdNetString                           m_oUnknown20;
+    tdNetString                           m_oUnknown2C;
+    tdNetString                           m_oUnknown38;
+    CUnknownVector<tdstUnknown0049F6F0 *> m_oSettings;
+    bool                                  m_bUnknown50;
+    int                                   m_iNbMaxPlayers;
 };
 
 class CUnknown005480F0
@@ -142,8 +174,8 @@ public:
     double FUN_005426B0(void);
     double FUN_00542730(void);
     double FUN_00542780(void);
-    _STL::vector<tdstUnknown00548100>  m_oUnknown8;
-    _STL::vector<tdstUnknown00548240>  m_oUnknown14;
+    CUnknownVector<tdstUnknown00548100>  m_oUnknown8;
+    CUnknownVector<tdstUnknown00548240>  m_oUnknown14;
     unsigned long m_ulUnknown20;
     unsigned long m_ulUnknown24;
     unsigned long m_ulUnknown28;
@@ -178,11 +210,6 @@ template <class M> inline void fn_vUnknownInlined(M &r_oMap)
     _STL::for_each(r_oMap.begin(), r_oMap.end(), tdstUnknownDelete());
 }
 
-namespace _STL
-{
-class runtime_error;
-}
-
 class CUnknown005984E0
 {
 public:
@@ -190,7 +217,7 @@ public:
     CUnknown005984E0(const char *szName) : m_oName(szName), m_ulUnknown10(0), m_ulUnknown14(0) {}
     virtual ~CUnknown005984E0() {}
     void FUN_0054DA70(unsigned long ulUnknown10, unsigned long ulUnknown14);
-    _STL::string  m_oName;
+    tdNetString  m_oName;
     unsigned long m_ulUnknown10;
     unsigned long m_ulUnknown14;
 };
@@ -216,7 +243,7 @@ public:
     virtual void fv_vUnknown2C(unsigned long ulPlayer, class CUnknown00544A40 *po_Bits) {}
     void FUN_0054E4A0(unsigned long ulPlayer, class CUnknown00544800 *po_Bits);
     CUnknown00598678 *m_poSession;
-    _STL::string      m_oName;
+    tdNetString      m_oName;
 };
 
 class CUnknown0049B500 : public CUnknown0059852C
@@ -261,7 +288,7 @@ public:
     unsigned long     m_ulUnknownC;
     bool              m_bUnknown10;
     CUnknown0059852C *m_poWay;
-    _STL::map<unsigned long, CUnknown005984E0 *> m_oPlayers;
+    CUnknownMap<unsigned long, CUnknown005984E0 *> m_oPlayers;
 };
 
 class CUnknown00598460;
@@ -281,7 +308,7 @@ public:
     virtual void fv_vUnknown8(class CUnknown00544A40 *po_Bits);
     virtual void fv_vUnknownC(unsigned long ulType, class CUnknown00544800 *po_Bits);
     void FUN_00547E40(unsigned long ulType, CUnknown00598460 *po_Message);
-    _STL::map<unsigned long, CUnknown00598460 *> m_oMessages;
+    CUnknownMap<unsigned long, CUnknown00598460 *> m_oMessages;
 };
 
 class CUnknown004A20D0
@@ -309,7 +336,7 @@ struct tdstUnknown00545740
     int FUN_00546390(unsigned long ulNbBits, unsigned long ulFlags, unsigned long ulUnknown8, int iUnknown);
     CUnknown005480F0                         m_oUnknown0;
     unsigned long                            m_ulUnknown4;
-    _STL::vector<tdstUnknown00545740Element> m_oElements;
+    CUnknownVector<tdstUnknown00545740Element> m_oElements;
 };
 
 class CUnknown005450F0
@@ -359,8 +386,8 @@ public:
     class CUnknown004A2060 *fn_poUnknownInlined(unsigned long ulVarId);
     unsigned long                           m_ulType;
     _STL::auto_ptr<tdstUnknown00545740>     m_p_stType;
-    _STL::vector<class CUnknown004A2060 *>  m_oVars;
-    _STL::map<unsigned long, unsigned long> m_oIndices;
+    CUnknownVector<class CUnknown004A2060 *>  m_oVars;
+    CUnknownMap<unsigned long, unsigned long> m_oIndices;
 };
 
 class CUnknown004A2C40 : public CUnknown005450F0
@@ -466,9 +493,9 @@ public:
     void                 FUN_00545F30(unsigned long ulId, CUnknown005450F0 *po_Object);
     CUnknown005480F0     FUN_00545F80(CUnknown005450F0 *po_Object);
     void                 FUN_00546010(unsigned long ulId);
-    _STL::map<unsigned long, CUnknown005450F0 *>::iterator fn_oUnknownInlined14(const CUnknown005480F0 &r_oId) { return m_oObjects.find(r_oId.m_ulFlag); }
-    _STL::map<unsigned long, CUnknown0059574C *>::iterator fn_oUnknownInlined20(const CUnknown005480F0 &r_oId) { return m_oFactories.find(r_oId.m_ulFlag); }
-    _STL::map<unsigned long, CUnknown005450F0 *>::iterator fn_oUnknownInlined2C(const CUnknown005480F0 &r_oId) { return m_oWaiting.find(r_oId.m_ulFlag); }
+    CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator fn_oUnknownInlined14(const CUnknown005480F0 &r_oId) { return m_oObjects.find(r_oId.m_ulFlag); }
+    CUnknownMap<unsigned long, CUnknown0059574C *>::iterator fn_oUnknownInlined20(const CUnknown005480F0 &r_oId) { return m_oFactories.find(r_oId.m_ulFlag); }
+    CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator fn_oUnknownInlined2C(const CUnknown005480F0 &r_oId) { return m_oWaiting.find(r_oId.m_ulFlag); }
     void                 FUN_00546200(CUnknown005480F0 oKind, CUnknown0059574C *po_Factory);
     bool                 FUN_00546420(unsigned long ulType);
     void                 FUN_00546460(unsigned long ulType, tdstUnknown00545740 *p_stType);
@@ -480,10 +507,10 @@ public:
     void                 FUN_00546970(class CUnknown00544800 *po_Bits);
     void                 fn_vUnknownMode0(class CUnknown00544800 *po_Bits);
     void                 FUN_00546A10(class CUnknown00544800 *po_Bits);
-    _STL::map<unsigned long, CUnknown005450F0 *>    m_oObjects;
-    _STL::map<unsigned long, CUnknown0059574C *>    m_oFactories;
-    _STL::map<unsigned long, CUnknown005450F0 *>    m_oWaiting;
-    _STL::map<unsigned long, tdstUnknown00545740 *> m_oTypes;
+    CUnknownMap<unsigned long, CUnknown005450F0 *>    m_oObjects;
+    CUnknownMap<unsigned long, CUnknown0059574C *>    m_oFactories;
+    CUnknownMap<unsigned long, CUnknown005450F0 *>    m_oWaiting;
+    CUnknownMap<unsigned long, tdstUnknown00545740 *> m_oTypes;
     CUnknown005480F0                                m_oLast;
     int                                             m_iUnknown48;
 };
@@ -529,7 +556,6 @@ inline CUnknown004A2060 *CUnknown004A1F30::fn_poUnknownInlined(unsigned long ulV
     return m_oVars[m_oIndices[ulVarId]];
 }
 
-extern CUnknown0049F290 *DAT_006276AC;
 extern CUnknown004A1580 *DAT_006276B0;
 extern CUnknown006276B4 *DAT_006276B4;
 extern CUnknown00598480 *DAT_0062757C;
@@ -542,8 +568,8 @@ unsigned long FUN_005426A0(void);
 void FUN_0054E500(const char *szText);
 void FUN_00548500(int iError);
 void FUN_0054E500(const char *szText);
-bool __stdcall FUN_004A3E60(char *szText);
+extern "C" bool __stdcall FUN_004A3E60(char *szText);
 void FUN_004AE720(void);
-bool __stdcall FUN_004A3EB0(void);
+extern "C" bool __stdcall FUN_004A3EB0(void);
 
 #endif

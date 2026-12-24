@@ -22,7 +22,7 @@ void CUnknown005426B0::FUN_00541DA0(void)
     m_ulUnknown28 = 0;
     m_ulUnknown2C = 0;
 
-    _STL::vector<tdstUnknown00548100> &r_oUnknown8 = m_oUnknown8;
+    CUnknownVector<tdstUnknown00548100> &r_oUnknown8 = m_oUnknown8;
 
     _STL::for_each(r_oUnknown8.begin(), r_oUnknown8.end(), tdstUnknownDeleteBits());
     _STL::for_each(m_oUnknown14.begin(), m_oUnknown14.end(), tdstUnknownDeleteBits());

@@ -1,6 +1,6 @@
 #include "NET/netgame.hpp"
 
-void __stdcall FUN_005542A0(int *p_iUnknown0, int *p_iUnknown1);
+bool __stdcall FUN_005542A0(unsigned long *p_ulAddress, unsigned long *p_ulMask);
 
 void CUnknown005958F0::FUN_004A6770(unsigned char ucType)
 {
@@ -136,14 +136,14 @@ bool CUnknown005958F0::FUN_004A6D40(void)
 
 bool CUnknown005958F0::FUN_004A6D90(int iUnknown)
 {
-    int iUnknown1 = 0;
-    int iUnknown0 = 0;
+    unsigned long ulMask = 0;
+    unsigned long ulAddress = 0;
 
-    FUN_005542A0(&iUnknown0, &iUnknown1);
+    FUN_005542A0(&ulAddress, &ulMask);
     clDataList oList;
 
-    oList.FUN_00557DB0(&iUnknown1, 4);
-    oList.FUN_00557DB0(&iUnknown0, 4);
+    oList.FUN_00557DB0(&ulMask, 4);
+    oList.FUN_00557DB0(&ulAddress, 4);
     if (m_poArena->FUN_004ACB70(iUnknown, 0xCE, 2, &oList))
         return true;
     else

@@ -103,7 +103,7 @@ bool CUnknown00595900::FUN_004AA360(void)
     return true;
 }
 
-bool CUnknown00595900::FUN_004AA450(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned char, int))
+bool CUnknown00595900::FUN_004AA450(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned short, int))
 {
     m_poCallbacks->FUN_004A6370(pf_vUnknown);
     return true;

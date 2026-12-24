@@ -287,7 +287,7 @@ bool CUnknown00595908::FUN_004A4BB0(void (__stdcall *pf_vUnknown)(unsigned char,
     return true;
 }
 
-bool CUnknown00595908::FUN_004A4BD0(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned char, int))
+bool CUnknown00595908::FUN_004A4BD0(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned short, int))
 {
     m_poLogin->FUN_004AA450(pf_vUnknown);
     return true;

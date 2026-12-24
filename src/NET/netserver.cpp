@@ -79,13 +79,13 @@ void CUnknown005986F0::fv_vUnknown3C(unsigned long ulPlayer, const char *szName)
 
     unsigned long ulNumber = FUN_0054EB10(ulPlayer);
 
-    for (_STL::map<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
+    for (CUnknownMap<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
         (*oIt).second->fv_vUnknown8(ulPlayer, ulNumber);
 }
 
 void CUnknown005986F0::fv_vUnknown44(unsigned long ulPlayer)
 {
-    for (_STL::map<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
+    for (CUnknownMap<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
         (*oIt).second->fv_vUnknownC(ulPlayer);
     FUN_0054EB40(ulPlayer);
     CUnknown00598678::fv_vUnknown44(ulPlayer);
@@ -104,12 +104,12 @@ void CUnknown005986F0::FUN_0054ECC0(unsigned long ulType, CUnknown005956A0 *po_H
 
 void CUnknown005986F0::fv_vUnknown34(unsigned long ulTime, bool bUnknown)
 {
-    for (_STL::map<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
+    for (CUnknownMap<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
     {
         if ((*oIt).second->FUN_0054E610(ulTime))
             (*oIt).second->fv_vUnknown0(ulTime);
     }
-    for (_STL::map<unsigned long, CUnknown005984E0 *>::iterator oIt2 = m_oPlayers.begin(); oIt2 != m_oPlayers.end(); ++oIt2)
+    for (CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt2 = m_oPlayers.begin(); oIt2 != m_oPlayers.end(); ++oIt2)
         ((CUnknown005986D8 *)(*oIt2).second)->FUN_00541EA0();
     CUnknown00598678::fv_vUnknown34(ulTime, bUnknown);
 }
@@ -124,7 +124,7 @@ void CUnknown005986F0::FUN_0054EE10(unsigned long ulType, unsigned long ulPlayer
     {
         bool bFirst = true;
 
-        for (_STL::map<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
+        for (CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
         {
             if (bFirst)
                 bFirst = false;
@@ -152,7 +152,7 @@ void CUnknown005986F0::FUN_0054F040(unsigned long ulType, unsigned long ulPlayer
     {
         bool bFirst = true;
 
-        for (_STL::map<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
+        for (CUnknownMap<unsigned long, CUnknown005984E0 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
         {
             if (bFirst)
                 bFirst = false;
@@ -167,7 +167,7 @@ void CUnknown005986F0::FUN_0054F040(unsigned long ulType, unsigned long ulPlayer
 
 CUnknown005956A0 *CUnknown005986F0::FUN_0054F170(unsigned long ulType)
 {
-    _STL::map<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.find(ulType);
+    CUnknownMap<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.find(ulType);
 
     if (oIt == m_oHandlers.end())
         FUN_0054E500("Unknown port ID received");
@@ -183,13 +183,13 @@ void CUnknown005986F0::fv_vUnknown50(unsigned long ulPlayer)
 {
     CUnknown00598678::fv_vUnknown3C(ulPlayer, "Administrator");
     m_ulUnknown30 = ulPlayer;
-    for (_STL::map<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
+    for (CUnknownMap<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
         (*oIt).second->fv_vUnknown10(ulPlayer);
 }
 
 void CUnknown005986F0::fv_vUnknown54(unsigned long ulPlayer)
 {
-    for (_STL::map<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
+    for (CUnknownMap<unsigned long, CUnknown005956A0 *>::iterator oIt = m_oHandlers.begin(); oIt != m_oHandlers.end(); ++oIt)
         (*oIt).second->fv_vUnknown14(ulPlayer);
     m_ulUnknown30 = 0;
     CUnknown00598678::fv_vUnknown44(ulPlayer);

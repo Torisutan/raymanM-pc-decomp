@@ -140,7 +140,8 @@ template <class K, class T> class clPointerMap : public ExtAlloc::map<K, T>
 public:
     typedef _STL::map<K, T, _STL::less<K>, ExtAlloc::Allocator<_STL::pair<const K, T> > > tMap;
     typedef typename tMap::iterator iterator;
-    clPointerMap(const _STL::less<K> &r_o = _STL::less<K>()) : ExtAlloc::map<K, T>(r_o) {}
+    clPointerMap(void) {}
+    clPointerMap(const _STL::less<K> &r_o) : ExtAlloc::map<K, T>(r_o) {}
     virtual ~clPointerMap() { clear(); }
     virtual void clear(void) { erase(begin(), end()); }
     virtual iterator erase(iterator oIt)

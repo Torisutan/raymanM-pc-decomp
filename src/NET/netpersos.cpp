@@ -21,7 +21,7 @@ CUnknown004A1580::~CUnknown004A1580()
 
 CUnknown004A2C40 *CUnknown004A1580::FUN_004A16D0(unsigned long ulId)
 {
-    _STL::map<unsigned long, CUnknown005450F0 *>::iterator oIt = m_oObjects.find(ulId);
+    CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator oIt = m_oObjects.find(ulId);
 
     if (oIt == m_oObjects.end())
         return NULL;

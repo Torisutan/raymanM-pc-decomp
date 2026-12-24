@@ -28,7 +28,7 @@ public:
     CUnknown00544A40(unsigned int uiNbBits);
     void FUN_00542290(unsigned long ulValue, unsigned int uiNbBits);
     void FUN_00545010(unsigned char *p_ucData, unsigned int uiFirstBit, unsigned int uiNbBits);
-    _STL::vector<unsigned char> m_oData;
+    CUnknownVector<unsigned char> m_oData;
     unsigned long               m_ulCurrent;
     unsigned int                m_uiNbCurrent;
 };

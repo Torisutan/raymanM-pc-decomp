@@ -62,7 +62,7 @@ bool __stdcall FUN_004A3F50(void (__stdcall *pf_vUnknown)(unsigned char, char *,
     return g_poClient->FUN_004A4BB0(pf_vUnknown);
 }
 
-bool __stdcall FUN_004A3F60(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned char, int))
+bool __stdcall FUN_004A3F60(void (__stdcall *pf_vUnknown)(unsigned char, char *, unsigned short, int))
 {
     return g_poClient->FUN_004A4BD0(pf_vUnknown);
 }

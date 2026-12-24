@@ -26,7 +26,7 @@ void CUnknown007661E0::fv_vUnknown8(void)
 
 void CUnknown007661E0::FUN_00545F30(unsigned long ulId, CUnknown005450F0 *po_Object)
 {
-    _STL::pair<_STL::map<unsigned long, CUnknown005450F0 *>::iterator, bool> oResult = m_oObjects.insert(_STL::pair<const unsigned long, CUnknown005450F0 *>(ulId, po_Object));
+    _STL::pair<CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator, bool> oResult = m_oObjects.insert(_STL::pair<const unsigned long, CUnknown005450F0 *>(ulId, po_Object));
 
     if (!oResult.second)
     {
@@ -85,7 +85,7 @@ void CUnknown007661E0::FUN_00546200(CUnknown005480F0 oKind, CUnknown0059574C *po
 
 void CUnknown007661E0::fv_vUnknown0(unsigned long ulTime)
 {
-    for (_STL::map<unsigned long, CUnknown005450F0 *>::iterator oIt = m_oObjects.begin(); oIt != m_oObjects.end(); ++oIt)
+    for (CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator oIt = m_oObjects.begin(); oIt != m_oObjects.end(); ++oIt)
         (*oIt).second->fv_vUnknown14(ulTime);
 }
 
@@ -96,7 +96,7 @@ bool CUnknown007661E0::FUN_00546420(unsigned long ulType)
 
 tdstUnknown00545740 *CUnknown007661E0::FUN_00546630(unsigned long ulType)
 {
-    _STL::map<unsigned long, tdstUnknown00545740 *>::iterator oIt = m_oTypes.find(ulType);
+    CUnknownMap<unsigned long, tdstUnknown00545740 *>::iterator oIt = m_oTypes.find(ulType);
 
     if (oIt != m_oTypes.end())
         return (*oIt).second;
@@ -113,7 +113,7 @@ void CUnknown007661E0::FUN_00546680(CUnknown00544800 *po_Bits)
     oType.m_ulFlag = FUN_005448A0(po_Bits, 8);
 
     long                                                    lPlayer = FUN_005448A0(po_Bits, 8);
-    _STL::map<unsigned long, CUnknown0059574C *>::iterator oIt = fn_oUnknownInlined20(oType);
+    CUnknownMap<unsigned long, CUnknown0059574C *>::iterator oIt = fn_oUnknownInlined20(oType);
 
     if (oIt == m_oFactories.end())
         FUN_0054E500("No factory registered for this slot type");
@@ -144,7 +144,7 @@ void CUnknown007661E0::FUN_00546770(CUnknown00544800 *po_Bits)
     oNumber.m_ulFlag = FUN_005448A0(po_Bits, 8);
 
     long                                                    lPlayer = FUN_005448A0(po_Bits, 8);
-    _STL::map<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined2C(oNumber);
+    CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined2C(oNumber);
 
     if (oIt != m_oWaiting.end())
     {
@@ -176,7 +176,7 @@ void CUnknown007661E0::FUN_00546870(CUnknown00544800 *po_Bits)
 
     oId.m_ulFlag = FUN_005448A0(po_Bits, 16);
 
-    _STL::map<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined14(oId);
+    CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined14(oId);
 
     if (oIt == m_oObjects.end())
         FUN_0054E500("Received update for non-existing slot");
@@ -194,7 +194,7 @@ void CUnknown007661E0::FUN_00546900(CUnknown00544800 *po_Bits)
 
     oId.m_ulFlag = FUN_005448A0(po_Bits, 16);
 
-    _STL::map<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined14(oId);
+    CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined14(oId);
 
     if (oIt == m_oObjects.end())
         FUN_0054E500("Received update for non-existing slot");
@@ -211,7 +211,7 @@ void CUnknown007661E0::FUN_00546970(CUnknown00544800 *po_Bits)
 
     oId.m_ulFlag = FUN_005448A0(po_Bits, 16);
 
-    _STL::map<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined14(oId);
+    CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined14(oId);
 
     if (oIt != m_oObjects.end())
     {
@@ -232,7 +232,7 @@ void CUnknown007661E0::FUN_00546A10(CUnknown00544800 *po_Bits)
     oId.m_ulFlag = FUN_005448A0(po_Bits, 16);
 
     long                                                    lPlayer = FUN_005448A0(po_Bits, 8);
-    _STL::map<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined14(oId);
+    CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator oIt = fn_oUnknownInlined14(oId);
 
     if (oIt != m_oObjects.end())
     {

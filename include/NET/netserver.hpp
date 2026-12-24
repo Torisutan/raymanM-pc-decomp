@@ -46,7 +46,7 @@ public:
     void FUN_0054EE10(unsigned long ulType, unsigned long ulPlayer, CUnknown00544A40 *po_Bits, unsigned long ulUnknown1, unsigned long ulUnknown2);
     void FUN_0054F040(unsigned long ulType, unsigned long ulPlayer, CUnknown00544A40 *po_Bits);
     CUnknown005956A0 *FUN_0054F170(unsigned long ulType);
-    _STL::map<unsigned long, CUnknown005956A0 *> m_oHandlers;
+    CUnknownMap<unsigned long, CUnknown005956A0 *> m_oHandlers;
     unsigned long m_ulUnknown30;
     short         m_awPlayers[4];
     void fn_vUnknownInlinedClear(void)
@@ -82,7 +82,7 @@ public:
     virtual void fv_vUnknown20(CUnknown00544A40 *po_Bits);
     virtual void fv_vUnknown28(unsigned long ulPlayer, CUnknown00544A40 *po_Bits);
     void FUN_0054F570(unsigned char *p_ucData, unsigned int uiNbBytes);
-    _STL::vector<unsigned char> m_oData;
+    CUnknownVector<unsigned char> m_oData;
     CUnknown00598750           *m_poOther;
 };
 
@@ -136,7 +136,7 @@ public:
     unsigned long m_ulType;
     unsigned long m_ulUnknown8;
     unsigned long m_ulUnknownC;
-    _STL::map<unsigned long, CUnknown00547710 *> m_oFlags;
+    CUnknownMap<unsigned long, CUnknown00547710 *> m_oFlags;
 };
 
 extern CUnknown00598620 *DAT_007661F4;

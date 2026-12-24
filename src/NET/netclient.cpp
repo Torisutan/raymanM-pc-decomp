@@ -48,7 +48,7 @@ void CUnknown00598480::fv_vUnknown34(unsigned long ulTime, bool bUnknown)
 {
     if (bUnknown)
     {
-        for (_STL::map<unsigned long, CUnknown00598460 *>::iterator oIt = m_oMessages.begin(); oIt != m_oMessages.end(); ++oIt)
+        for (CUnknownMap<unsigned long, CUnknown00598460 *>::iterator oIt = m_oMessages.begin(); oIt != m_oMessages.end(); ++oIt)
         {
             if ((*oIt).second->FUN_005479E0(ulTime))
                 (*oIt).second->fv_vUnknown0(ulTime);
@@ -70,7 +70,7 @@ void CUnknown00598480::fv_vUnknown8(CUnknown00544A40 *po_Bits)
 
 void CUnknown00598480::fv_vUnknownC(unsigned long ulType, CUnknown00544800 *po_Bits)
 {
-    _STL::map<unsigned long, CUnknown00598460 *>::iterator oIt = m_oMessages.find(ulType);
+    CUnknownMap<unsigned long, CUnknown00598460 *>::iterator oIt = m_oMessages.find(ulType);
 
     if (oIt == m_oMessages.end())
         FUN_0054E500("Unknown port ID received");
@@ -84,7 +84,7 @@ void CUnknown00598480::fv_vUnknown4C(unsigned long ulPlayer, CUnknown00544800 *p
 
 void CUnknown00598480::fv_vUnknown5C(void)
 {
-    for (_STL::map<unsigned long, CUnknown00598460 *>::iterator oIt = m_oMessages.begin(); oIt != m_oMessages.end(); ++oIt)
+    for (CUnknownMap<unsigned long, CUnknown00598460 *>::iterator oIt = m_oMessages.begin(); oIt != m_oMessages.end(); ++oIt)
         (*oIt).second->fv_vUnknown8();
     FUN_00541DA0();
     CUnknown00598678::fv_vUnknown5C();

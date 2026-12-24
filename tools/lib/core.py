@@ -27,6 +27,8 @@ RM_DEFS = ["/Dinline=__inline", "/DWIN32", "/D_DLL_COMPILATION_MODE", "/DRAYMAN2
 # RaymanM.exe Rich header: c2 13.00.9044 (VC6 SP5 + Processor Pack), LINK 6.00.8447.
 VC6 = LOCAL.get("vc6", "")  # Visual C++ 6.0 SP5 + Processor Pack root (holds VC98/ and Common/)
 STLPORT = LOCAL.get("stlport", "")  # STLport 4.1b6 `stlport/` headers: retail's C++ was built with them in front of VC6's
+NO_EH = {"netgame.cpp", "netgameshareapi.cpp", "netgamelanapi.cpp"}
+VC6_STL = {"netgameshare.cpp", "netgameshareapi.cpp"}  # retail compiled these with the containers of VC6 itself (note N206)
 VC6_BIN = [os.path.join(VC6, "VC98", "Bin"), os.path.join(VC6, "Common", "MSDev98", "Bin")]
 CC_FLAGS = ["/nologo", "/c"] + os.environ.get("RM_CC_FLAGS", "/O2 /Gy /MD").split()  # see docs/toolchain.md
 
@@ -158,10 +160,10 @@ def compile_c(src, outdir, extra=(), include=(), flags=None):
     env = dict(os.environ)
     env["PATH"] = os.pathsep.join(VC6_BIN + [env.get("PATH", "")])
     cpp = src.lower().endswith(".cpp")
-    env["INCLUDE"] = ";".join(list(include) + ([STLPORT] if cpp and STLPORT else []) + [os.path.join(VC6, "VC98", "Include")])
+    env["INCLUDE"] = ";".join(list(include) + ([STLPORT] if cpp and STLPORT and os.path.basename(src).lower() not in VC6_STL else []) + [os.path.join(VC6, "VC98", "Include")])
     obj = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0] + ".obj")
-    # retail's C++ has exception frames, except the functions netgame.cpp exports (docs/toolchain.md)
-    cxx = ["-GX"] if cpp and os.path.basename(src).lower() != "netgame.cpp" else []
+    # retail's C++ has exception frames, except the files with the C interfaces of the game service (docs/toolchain.md)
+    cxx = ["-GX"] if cpp and os.path.basename(src).lower() not in NO_EH else []
     if cpp and os.path.basename(src).startswith("netgame"):
         cxx.append("-Gz")  # the game service library: its templates without _STLP_CALL are __stdcall
     cmd = [os.path.join(VC6_BIN[0], "CL.EXE")] + (flags or CC_FLAGS) + cxx + list(extra) + ["/Fo" + obj, src]
