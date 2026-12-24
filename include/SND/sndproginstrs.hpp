@@ -1,15 +1,16 @@
 #ifndef SND_SNDPROGINSTRS_HPP
 #define SND_SNDPROGINSTRS_HPP
 
+#include "SND/slist.hpp"
 #include "SND/sndvar.hpp"
+#include "SND/sndcprogramcontext.hpp"
+#include "SND/sndcprogramresobj.hpp"
+#include "SND/sndcresobjstate.hpp"
+#include "SND/sndthread.hpp"
 
 namespace usnd
 {
 class CResObj;
-class CProgExecContext;
-
-typedef void (*tdpfn_vProgInstr)(CProgExecContext &ro_Context);
-typedef tdpfn_vProgInstr (*tdpfn_poGetFn)(unsigned short uwInstr);
 
 enum tdeOperand
 {
@@ -19,71 +20,12 @@ enum tdeOperand
     eOperandBool = 4,
     eOperandEnum = 5,
     eOperandString = 6,
-    eOperandLocal = 7,
-    eOperandParam = 11,
-    eOperandProgGlobal = 13,
-    eOperandOutParam = 15
+    eOperandProgGlobal = 7,
+    eOperandLocal = 13,
+    eOperandOutParam = 15,
+    eOperandParam = 16,
+    eOperandHdlr = 17
 };
-
-class CHdlrMgr;
-
-class CProgramHdr
-{
-public:
-    unsigned int m_uiUnknown00;
-    unsigned int m_uiUnknown04;
-    unsigned int m_uiMainStackSize;
-    unsigned int m_uiConstrStackSize;
-    unsigned int m_uiDestrStackSize;
-    unsigned int m_a3_uiUnknown14[3];
-    unsigned int m_uiStringsPos;
-    unsigned int m_uiStringsSize;
-    unsigned int m_uiDestrPos;
-    unsigned int m_uiDestrSize;
-    unsigned int m_uiConstrPos;
-    unsigned int m_uiConstrSize;
-    unsigned int m_uiMainPos;
-    unsigned int m_uiMainSize;
-    unsigned int m_a6_uiUnknown40[6];
-    unsigned int m_uiUnknown58;
-    unsigned int m_uiUnknown5C;
-};
-
-struct tdstHandlerHdr
-{
-    unsigned int m_uiCodePos;
-    unsigned int m_uiCodeSize;
-    unsigned int m_uiStackSize;
-};
-
-class CHandler
-{
-public:
-    virtual ~CHandler();
-    unsigned int    m_uiUnknown04;
-    tdstHandlerHdr *m_p_stHdr;
-};
-
-class CProgGlobals
-{
-public:
-    CHdlrMgr &f_roGetHdlrMgr(void);
-    unsigned char *m_p_ucGlobals;
-    unsigned int   m_uiUnknown04;
-};
-
-class CProgramContext
-{
-public:
-    CVarAccess *f_poGetVarAccess04(void);
-    CVarAccess *f_poGetVarAccess08(void);
-};
-
-struct tdstLock;
-tdstLock *FUN_0047B450(void);
-void FUN_0047B490(tdstLock *p_stLock);
-unsigned int FUN_0047B4B0(tdstLock *p_stLock);
-void FUN_0047B4E0(tdstLock *p_stLock);
 
 class CProgExecContextAllocator
 {
@@ -109,7 +51,7 @@ class CProgExecContext
 public:
     ~CProgExecContext();
     bool f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CProgGlobals &ro_Globals, unsigned char *p_ucParams);
-    bool f_bSetForHdlr(CHandler &ro_Handler);
+    bool f_bSetForHdlr(CProgHdlr &ro_Handler);
     bool f_bSetForMain(CProgramHdr &ro_Hdr);
     bool f_bSetForConstr(CProgramHdr &ro_Hdr);
     bool f_bSetForDestr(CProgramHdr &ro_Hdr);
@@ -118,12 +60,15 @@ public:
     void FUN_0048E090(CProgExecContext &ro_Context);
     bool FUN_0048E0B0(CProgramHdr &ro_Hdr);
     CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn);
+
+    int f_iGetOperand(void) { return *(int *)&m_p_ucCode[m_uiCodePos + 2]; }
+    unsigned char *f_p_ucGetParams(void) { if (m_uiBasePos < m_uiStackSize) return &m_p_ucStack[m_uiBasePos]; return 0; }
     const tdpfn_poGetFn &m_ro_pfnGetFn;
     CHdlrMgr            *m_poHdlrMgr;
-    unsigned int         m_uiUnknown08;
+    tdstHandlerHdr      *m_p_stFnHdrs;
     unsigned int         m_uiStackPos;
     unsigned int         m_uiCodePos;
-    unsigned int         m_uiUnknown14;
+    unsigned int         m_uiCallerBasePos;
     unsigned char       *m_p_ucStack;
     char                *m_czStrings;
     unsigned char       *m_p_ucGlobals;
@@ -136,7 +81,7 @@ public:
     unsigned char       *m_p_ucParams;
     unsigned int         m_uiBasePos;
     unsigned char       *m_p_ucUnknown44;
-    void                *m_poUnknown48;
+    CProgExecContext    *m_poCaller;
     CVarAccess          *m_poVarAccess4C;
     CVarAccess          *m_poVarAccess50;
 };
@@ -279,17 +224,21 @@ public:
 class CProgInstrs : public CBaseProgInstrs
 {
 public:
+    static const tdpfn_vProgInstr m_saFnLUT[151];
+    static tdpfn_vProgInstr fs_poGetFn(unsigned short uwInstr);
     static void fs_vAddChar(CProgExecContext &ro_Context);
     static void fs_vAddFloat(CProgExecContext &ro_Context);
     static void fs_vAddInt(CProgExecContext &ro_Context);
     static void fs_vAddSP(CProgExecContext &ro_Context);
     static void fs_vAddString(CProgExecContext &ro_Context);
+    static void fs_vAllHandlerCall(CProgExecContext &ro_Context);
     static void fs_vAndChar(CProgExecContext &ro_Context);
     static void fs_vAndInt(CProgExecContext &ro_Context);
     static void fs_vAssignBool(CProgExecContext &ro_Context);
     static void fs_vAssignChar(CProgExecContext &ro_Context);
     static void fs_vAssignEnum(CProgExecContext &ro_Context);
     static void fs_vAssignFloat(CProgExecContext &ro_Context);
+    static void fs_vAssignHdlrPtr(CProgExecContext &ro_Context);
     static void fs_vAssignInt(CProgExecContext &ro_Context);
     static void fs_vAssignNullObj(CProgExecContext &ro_Context);
     static void fs_vAssignObj(CProgExecContext &ro_Context);
@@ -324,6 +273,7 @@ public:
     static void fs_vGtFloat(CProgExecContext &ro_Context);
     static void fs_vGtInt(CProgExecContext &ro_Context);
     static void fs_vGtString(CProgExecContext &ro_Context);
+    static void fs_vHandlerCall(CProgExecContext &ro_Context);
     static void fs_vIncChar(CProgExecContext &ro_Context);
     static void fs_vIncFloat(CProgExecContext &ro_Context);
     static void fs_vIncInt(CProgExecContext &ro_Context);
@@ -367,12 +317,17 @@ public:
     static void fs_vNotInt(CProgExecContext &ro_Context);
     static void fs_vOrChar(CProgExecContext &ro_Context);
     static void fs_vOrInt(CProgExecContext &ro_Context);
+    static void fs_vProcCall(CProgExecContext &ro_Context);
+    static void fs_vProgHandlerCall(CProgExecContext &ro_Context);
     static void fs_vPushBool(CProgExecContext &ro_Context);
     static void fs_vPushChar(CProgExecContext &ro_Context);
     static void fs_vPushEnum(CProgExecContext &ro_Context);
     static void fs_vPushFloat(CProgExecContext &ro_Context);
+    static void FUN_0048D510(CProgExecContext &ro_Context);
     static void fs_vPushInt(CProgExecContext &ro_Context);
     static void fs_vPushObj(CProgExecContext &ro_Context);
+    static void FUN_0048D6F0(CProgExecContext &ro_Context);
+    static void FUN_0048DA10(CProgExecContext &ro_Context);
     static void fs_vPushString(CProgExecContext &ro_Context);
     static void fs_vRetHdlr(CProgExecContext &ro_Context);
     static void fs_vStoreBP(CProgExecContext &ro_Context);

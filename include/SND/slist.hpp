@@ -46,6 +46,7 @@ template <class T> struct slist_base
         {
             Node *po_Old = po_Node;
             po_Node = (Node *)po_Node->m_poNext;
+            sallocator<T>::destroy(&po_Old->m_oValue);
             sallocator<Node>::deallocate(po_Old, 1);
         }
         _Head->m_poNext = _Head;

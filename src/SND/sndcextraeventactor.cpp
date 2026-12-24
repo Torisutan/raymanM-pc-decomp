@@ -243,10 +243,10 @@ unsigned char FUN_00467CB0(const CResData &ro_ResData, CActorProgramContext &ro_
     {
         static usnd::sstring o_IsTheme("OnIsTheme");
         CProgramResData &ro_Program = (CProgramResData &)ro_ResData;
-        CHandlerMap::iterator it_Handler = ro_Program.m_oHandlerIds.find(o_IsTheme);
-        unsigned int uiHandlerId = it_Handler == ro_Program.m_oHandlerIds.end() ? ro_Program.m_oHandlerIds.size() : (*it_Handler).second;
+        CHandlerMap::iterator it_Handler = ro_Program.m_oHdr.m_oHandlerIds.find(o_IsTheme);
+        unsigned int uiHandlerId = it_Handler == ro_Program.m_oHdr.m_oHandlerIds.end() ? ro_Program.m_oHdr.m_oHandlerIds.size() : (*it_Handler).second;
 
-        if (uiHandlerId != ro_Program.m_oHandlerIds.size())
+        if (uiHandlerId != ro_Program.m_oHdr.m_oHandlerIds.size())
         {
             usnd::slist<CResObj *> o_ResObjs;
             usnd::slist<CResObj *>::iterator it;

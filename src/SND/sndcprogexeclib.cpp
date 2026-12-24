@@ -33,6 +33,20 @@ void usnd::CProgExecLib::fs_vfRandom(CProgExecContext &ro_Context, unsigned char
     }
 }
 
+/* 0x00494230 */
+void usnd::CProgExecLib::fs_vfAbs(CProgExecContext &ro_Context, unsigned char *p_ucParams)
+{
+    CFloatPtr o_Dest(ro_Context);
+
+    if (o_Dest.f_bWriteAccess())
+    {
+        float fSrc = *(float *)p_ucParams;
+        float fValue = fSrc < 0.0f ? -fSrc : fSrc;
+
+        o_Dest.f_vWrite(fValue);
+    }
+}
+
 /* 0x00494280 */
 void usnd::CProgExecLib::fs_viAbs(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {

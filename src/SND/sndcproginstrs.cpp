@@ -4,6 +4,77 @@
 
 using namespace usnd;
 
+const tdpfn_vProgInstr usnd::CProgInstrs::m_saFnLUT[151] =
+{
+    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vJmp, fs_vJmpTrue,
+    fs_vJmpFalse, fs_vNegInt, fs_vNegFloat, fs_vNegChar, fs_vNotInt,
+    fs_vNotChar, fs_vLogNotBool, fs_vLogNotInt, fs_vLogNotFloat, fs_vLogNotChar,
+    fs_vErrorFn, fs_vAssignInt, fs_vAssignChar, fs_vAssignFloat, fs_vAssignString,
+    fs_vAddInt, fs_vAddFloat, fs_vAddChar, fs_vAddString, fs_vMulInt,
+    fs_vMulFloat, fs_vMulChar, fs_vSubInt, fs_vSubFloat, fs_vSubChar,
+    fs_vDivInt, fs_vDivFloat, fs_vDivChar, fs_vEqInt, fs_vEqEnum,
+    fs_vEqFloat, fs_vEqChar, fs_vEqString, fs_vNeInt, fs_vNeEnum,
+    fs_vNeFloat, fs_vNeChar, fs_vNeString, fs_vLtInt, fs_vLtEnum,
+    fs_vLtFloat, fs_vLtChar, fs_vLtString, fs_vLeInt, fs_vLeEnum,
+    fs_vLeFloat, fs_vLeChar, fs_vLeString, fs_vGtInt, fs_vGtEnum,
+    fs_vGtFloat, fs_vGtChar, fs_vGtString, fs_vGeInt, fs_vGeEnum,
+    fs_vGeFloat, fs_vGeChar, fs_vGeString, fs_vErrorFn, fs_vErrorFn,
+    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
+    FUN_0048DA10, fs_vPushInt, fs_vPushEnum, fs_vPushFloat, fs_vPushChar,
+    fs_vPushBool, fs_vPushString, FUN_0048D510, fs_vPushObj, fs_vErrorFn,
+    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
+    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vOrInt, fs_vOrChar,
+    fs_vAndInt, fs_vAndChar, fs_vXorInt, fs_vXorChar, fs_vAssignEnum,
+    fs_vAssignObj, fs_vAddSP, fs_vSubSP, fs_vAssignBool, fs_vProgHandlerCall,
+    fs_vAssignNullObj, fs_vConstrString, fs_vDestrString, fs_vErrorFn, fs_vErrorFn,
+    fs_vErrorFn, fs_vErrorFn, fs_vProcCall, fs_vProcCall, fs_vHandlerCall,
+    fs_vMethodCall, fs_vStoreBP, fs_vInt2Float, fs_vInt2String, fs_vChar2String,
+    fs_vChar2Int, fs_vChar2Float, fs_vFloat2String, fs_vLibFnCall, fs_vLibProcCall,
+    fs_vIncChar, fs_vIncInt, fs_vIncFloat, fs_vIncString, fs_vDecChar,
+    fs_vDecInt, fs_vDecFloat, fs_vAllHandlerCall, fs_vRetHdlr, fs_vErrorFn,
+    fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
+    fs_vRetHdlr, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn,
+    fs_vAssignHdlrPtr, fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vBool2String,
+    fs_vEqBool, fs_vNeBool, fs_vEqNULLObj, fs_vNeNULLObj, fs_vErrorFn,
+    FUN_0048D6F0
+};
+
+/* 0x00489700 */
+tdpfn_vProgInstr usnd::CProgInstrs::fs_poGetFn(unsigned short uwInstr)
+{
+    return m_saFnLUT[uwInstr];
+}
+
+bool FUN_00489720(CProgExecContext &ro_New, CProgExecContext &ro_Context, unsigned int uiFn)
+{
+    tdstHandlerHdr *p_stHdr = &ro_Context.m_p_stFnHdrs[uiFn];
+
+    if (ro_New.m_p_ucStack)
+        usnd_free(ro_New.m_p_ucStack);
+    ro_New.m_p_ucStack = (unsigned char *)usnd_malloc(p_stHdr->m_uiStackSize);
+    ro_New.m_p_ucUnknown44 = ro_New.m_p_ucStack;
+    if (!ro_New.m_p_ucStack)
+        return false;
+    ro_New.m_poHdlrMgr = ro_Context.m_poHdlrMgr;
+    ro_New.m_poContext = ro_Context.m_poContext;
+    ro_New.m_uiStackSize = p_stHdr->m_uiStackSize;
+    ro_New.m_uiCodePos = 0;
+    ro_New.m_uiStackPos = 0;
+    ro_New.m_uiCodeSize = p_stHdr->m_uiCodeSize;
+    ro_New.m_p_ucCode = &ro_Context.m_p_ucProgram[p_stHdr->m_uiCodePos];
+
+    unsigned int uiBase = ro_Context.m_uiBasePos;
+
+    ro_New.m_uiCallerBasePos = uiBase;
+    if (uiBase < ro_Context.m_uiStackSize)
+        ro_New.m_p_ucParams = &ro_Context.m_p_ucStack[uiBase];
+    else
+        ro_New.m_p_ucParams = 0;
+    ro_New.m_poCaller = &ro_Context;
+    ro_New.FUN_0048E090(ro_Context);
+    return true;
+}
+
 /* 0x004897D0 */
 void usnd::CProgInstrs::fs_vAddChar(CProgExecContext &ro_Context)
 {
@@ -77,6 +148,21 @@ void usnd::CProgInstrs::fs_vAddSP(CProgExecContext &ro_Context)
     fs_vReadInt(ro_Context, iSize);
     memset(&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos], 0, iSize);
     ro_Context.m_uiStackPos += iSize;
+}
+
+/* 0x00489AD0 */
+void usnd::CProgInstrs::fs_vAllHandlerCall(CProgExecContext &ro_Context)
+{
+    sstring oName;
+    int iOffset = ro_Context.f_iGetOperand();
+
+    ro_Context.m_uiCodePos += 6;
+    oName = sstring(ro_Context.m_czStrings + iOffset);
+
+    void *pv_Params = ro_Context.m_uiBasePos < ro_Context.m_uiStackSize ? &ro_Context.m_p_ucStack[ro_Context.m_uiBasePos] : 0;
+
+    if (ro_Context.m_poContext)
+        ro_Context.m_poContext->fv_vCallHandler(oName, pv_Params);
 }
 
 /* 0x00489C40 */
@@ -704,6 +790,24 @@ void usnd::CProgInstrs::fs_vGtString(CProgExecContext &ro_Context)
         o_Dest.f_vWrite(oValue1 > oValue2);
 }
 
+/* 0x0048B8A0 */
+void usnd::CProgInstrs::fs_vHandlerCall(CProgExecContext &ro_Context)
+{
+    sstring oName;
+    int iOffset = ro_Context.f_iGetOperand();
+
+    ro_Context.m_uiCodePos += 6;
+    oName = sstring(ro_Context.m_czStrings + iOffset);
+
+    void *pv_Params = ro_Context.m_uiBasePos < ro_Context.m_uiStackSize ? &ro_Context.m_p_ucStack[ro_Context.m_uiBasePos] : 0;
+    CResObj *poObj = ro_Context.m_poResObj;
+    tdstHandlerCall stCall;
+
+    stCall.m_poName = &oName;
+    stCall.m_pvParams = pv_Params;
+    poObj->fv_vExecCmd(0x3EB, &stCall);
+}
+
 /* 0x0048BA20 */
 void usnd::CProgInstrs::fs_vIncChar(CProgExecContext &ro_Context)
 {
@@ -1295,6 +1399,61 @@ void usnd::CProgInstrs::fs_vOrInt(CProgExecContext &ro_Context)
         o_Dest.f_vWrite(iValue1 | iValue2);
 }
 
+/* 0x0048D1A0 */
+void usnd::CProgInstrs::fs_vProcCall(CProgExecContext &ro_Context)
+{
+    CProgExecContext oContext(*ro_Context.m_poResObj, ro_Context.m_ro_pfnGetFn);
+    unsigned int uiFn = *(unsigned int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+
+    ro_Context.m_uiCodePos += 6;
+    if (FUN_00489720(oContext, ro_Context, uiFn))
+    {
+        while (true)
+        {
+            if (oContext.m_uiCodePos >= oContext.m_uiCodeSize)
+                break;
+
+            unsigned short uwInstr = *(unsigned short *)&oContext.m_p_ucCode[oContext.m_uiCodePos];
+            tdpfn_vProgInstr pfn_vInstr = oContext.m_ro_pfnGetFn(uwInstr);
+
+            pfn_vInstr(oContext);
+        }
+    }
+}
+
+/* 0x0048D240 */
+void usnd::CProgInstrs::fs_vProgHandlerCall(CProgExecContext &ro_Context)
+{
+    sstring oName;
+    CResObj *poObj = 0;
+
+    ro_Context.m_uiCodePos += 2;
+    fs_vReadObj(ro_Context, poObj);
+
+    int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
+
+    ro_Context.m_uiCodePos += 4;
+    if (poObj)
+    {
+        oName = sstring(ro_Context.m_czStrings + iOffset);
+
+        tdstHandlerCall stCall;
+
+        stCall.m_pvParams = ro_Context.f_p_ucGetParams();
+        stCall.m_poName = &oName;
+        if (poObj != ro_Context.m_poResObj)
+            poObj->fv_vExecCmd(5, &stCall);
+        else
+            poObj->fv_vExecCmd(0x3EB, &stCall);
+    }
+    else
+    {
+        sstring oText("Handler call on NULL ResObj Ptr!!!");
+
+        fs_vWarning(ro_Context, oText);
+    }
+}
+
 /* 0x0048D410 */
 void usnd::CProgInstrs::fs_vPushBool(CProgExecContext &ro_Context)
 {
@@ -1328,6 +1487,32 @@ void usnd::CProgInstrs::fs_vPushEnum(CProgExecContext &ro_Context)
     ro_Context.m_uiStackPos += 2;
 }
 
+void usnd::CProgInstrs::FUN_0048D510(CProgExecContext &ro_Context)
+{
+    ro_Context.m_uiCodePos += 2;
+    if (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos] == eOperandHdlr)
+    {
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        const char *czName = ro_Context.m_czStrings + iOffset;
+
+        ro_Context.m_uiCodePos += 6;
+
+        sstring oName(czName);
+        CHandler *poHdlr = ro_Context.m_poHdlrMgr->fv_poGetHdlr(oName);
+
+        ro_Context.m_poContext->fv_vAddRunningObjRef(*ro_Context.m_poResObj);
+        *(CHandler **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = poHdlr;
+        ro_Context.m_uiStackPos += 8;
+    }
+    else
+    {
+        sstring oText("Internal error: Hdlr pointer expected!");
+
+        fs_vError(ro_Context, oText);
+        ro_Context.m_uiCodePos += 6;
+    }
+}
+
 /* 0x0048D670 */
 void usnd::CProgInstrs::fs_vPushInt(CProgExecContext &ro_Context)
 {
@@ -1336,6 +1521,20 @@ void usnd::CProgInstrs::fs_vPushInt(CProgExecContext &ro_Context)
     ro_Context.m_uiCodePos += 2;
     fs_vReadInt(ro_Context, iValue1);
     *(int *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = iValue1;
+    ro_Context.m_uiStackPos += 4;
+}
+
+/* 0x0048D4D0 */
+void usnd::CProgInstrs::fs_vPushFloat(CProgExecContext &ro_Context)
+{
+    float fValue1;
+
+    ro_Context.m_uiCodePos += 2;
+    fs_vReadFloat(ro_Context, fValue1);
+
+    float fValue = fValue1;
+
+    *(float *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = fValue;
     ro_Context.m_uiStackPos += 4;
 }
 

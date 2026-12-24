@@ -5,7 +5,7 @@ using namespace usnd;
 
 /* 0x0048DD00 */
 usnd::CProgExecContext::CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn)
-    : m_ro_pfnGetFn(ro_pfnGetFn), m_poHdlrMgr(0), m_uiStackPos(0), m_uiCodePos(0), m_uiUnknown14(0), m_p_ucStack(0), m_czStrings(0), m_p_ucGlobals(0), m_p_ucCode(0), m_p_ucProgram(0), m_uiCodeSize(0), m_uiStackSize(0), m_poContext(0), m_poResObj(&ro_ResObj), m_p_ucParams(0), m_uiBasePos(0), m_p_ucUnknown44(0), m_poUnknown48(0), m_poVarAccess4C(0), m_poVarAccess50(0)
+    : m_ro_pfnGetFn(ro_pfnGetFn), m_poHdlrMgr(0), m_uiStackPos(0), m_uiCodePos(0), m_uiCallerBasePos(0), m_p_ucStack(0), m_czStrings(0), m_p_ucGlobals(0), m_p_ucCode(0), m_p_ucProgram(0), m_uiCodeSize(0), m_uiStackSize(0), m_poContext(0), m_poResObj(&ro_ResObj), m_p_ucParams(0), m_uiBasePos(0), m_p_ucUnknown44(0), m_poCaller(0), m_poVarAccess4C(0), m_poVarAccess50(0)
 {
 }
 
@@ -23,7 +23,7 @@ bool usnd::CProgExecContext::f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucPro
     m_p_ucParams = p_ucParams;
     m_poHdlrMgr = &ro_Globals.f_roGetHdlrMgr();
     m_p_ucGlobals = ro_Globals.m_p_ucGlobals;
-    m_uiUnknown08 = ro_Globals.m_uiUnknown04;
+    m_p_stFnHdrs = ro_Globals.m_p_stFnHdrs;
     if (ro_Hdr.m_uiStringsSize)
         m_czStrings = (char *)&p_ucProgram[ro_Hdr.m_uiStringsPos];
     m_p_ucProgram = p_ucProgram;
@@ -31,7 +31,7 @@ bool usnd::CProgExecContext::f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucPro
 }
 
 /* 0x0048DDC0 */
-bool usnd::CProgExecContext::f_bSetForHdlr(CHandler &ro_Handler)
+bool usnd::CProgExecContext::f_bSetForHdlr(CProgHdlr &ro_Handler)
 {
     m_uiStackSize = 0;
     if (m_p_ucStack)
@@ -42,7 +42,7 @@ bool usnd::CProgExecContext::f_bSetForHdlr(CHandler &ro_Handler)
     if (!m_p_ucProgram)
         return false;
 
-    tdstHandlerHdr *p_stHdr = ro_Handler.m_p_stHdr;
+    tdstNamedHandlerHdr *p_stHdr = ro_Handler.m_p_stHdr;
 
     m_uiStackPos = 0;
     m_uiCodePos = 0;
@@ -188,7 +188,7 @@ void usnd::CProgExecContext::FUN_0048E090(CProgExecContext &ro_Context)
 {
     m_p_ucGlobals = ro_Context.m_p_ucGlobals;
     m_czStrings = ro_Context.m_czStrings;
-    m_uiUnknown08 = ro_Context.m_uiUnknown08;
+    m_p_stFnHdrs = ro_Context.m_p_stFnHdrs;
     m_p_ucProgram = ro_Context.m_p_ucProgram;
 }
 

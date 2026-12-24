@@ -5,6 +5,7 @@
 
 extern "C" void *usnd_malloc(unsigned int uiSize);
 extern "C" void usnd_free(void *pvPtr);
+extern "C" void *usnd_memset(void *pv_Dest, int iValue, unsigned int uiSize);
 
 namespace usnd
 {
@@ -282,6 +283,7 @@ template <class T> struct less
 
 template <class T1, class T2> struct spair
 {
+    spair(void) {}
     spair(const T1 &ro_First, const T2 &ro_Second) : first(ro_First), second(ro_Second) {}
     spair(const spair<T1, T2> &ro_Pair) : first(ro_Pair.first), second(ro_Pair.second) {}
     T1 first;
@@ -650,6 +652,7 @@ template <class K, class T, class CMP> struct smap
     }
     iterator insert(iterator o_It, const V &ro_Value) { return _Tr.insert(o_It, ro_Value); }
     void erase(iterator o_It) { _Tr.erase(o_It); }
+    unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
     spair<iterator, bool> insert(const V &ro_Value) { return _Tr.insert(ro_Value); }
     _Imp _Tr;
 };

@@ -133,6 +133,7 @@ public:
     SND_M_UsndNewDelete
     CVar(const sstring &ro_Name);
     virtual ~CVar();
+    const CSndVarType *f_poGetType(void) const { return m_poType; }
     void f_vValueChanged(void);
     void f_vValueAccessed(void);
     void f_vAddNotifTarget(CVarNotifTarget &ro_Target);
@@ -148,6 +149,17 @@ public:
     void f_vSetValue(T oValue) { m_oValue = oValue; f_vValueChanged(); }
     T f_oGetValue(void) { f_vValueAccessed(); return m_oValue; }
     T m_oValue;
+};
+
+class CResObj;
+
+class CObjectVar : public CVar
+{
+public:
+    CObjectVar(const sstring &ro_Name);
+    CResObj *f_poGetValue(void);
+    void f_vSetValue(CResObj *poValue);
+    CResObj *m_poValue;
 };
 
 class CSndVarType

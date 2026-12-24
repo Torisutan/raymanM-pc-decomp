@@ -1,4 +1,5 @@
 #include "SND/sndrestype.hpp"
+#include "SND/sndcprogramresobj.hpp"
 
 using namespace usnd;
 
@@ -36,4 +37,27 @@ CResObj *usnd::CProgramResData::fv_poCreateResObj(void)
     if (DAT_006271E4)
         DAT_006271E4->fv_vUnknown0(*this, po_Obj);
     return po_Obj;
+}
+
+/* 0x004730E0 */
+usnd::CProgramResData::CProgramResData(void) : m_oUnknownEC(0), m_bUnknownF0(false), m_p_ucData(0)
+{
+}
+
+/* 0x00473DA0 */
+unsigned char *usnd::CProgramResData::f_pcGetDataPtr(void)
+{
+    return m_p_ucData;
+}
+
+/* 0x00473E80 */
+void usnd::CProgramResData::fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs)
+{
+    for (slist< CIdObjPtr<CResData> >::iterator it = m_oUnknownEC.begin(); it != m_oUnknownEC.end(); ++it)
+    {
+        CResData *po_Obj = *it;
+
+        if (po_Obj)
+            ro_Objs.push_back(po_Obj);
+    }
 }

@@ -3,6 +3,8 @@
 
 #include "SND/smap.hpp"
 #include "SND/sndresdata.hpp"
+#include "SND/slist.hpp"
+#include "SND/sndcprogramhdr.hpp"
 
 namespace usnd
 {
@@ -154,8 +156,6 @@ public:
     char a40_cUnknown[40];
 };
 
-typedef smap<sstring, unsigned int, less<sstring> > CHandlerMap;
-
 class CProgramResData : public CResData
 {
 public:
@@ -169,16 +169,11 @@ public:
     virtual CResObj *fv_poCreateResObj(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CRTTIClass *fs_poCreateObj(void);
-    char        a96_cUnknown[96];
-    CHandlerMap m_oHandlerIds;
-    char        a108_cUnknown[108];
-};
-
-class CProgramResObj : public CResObj
-{
-public:
-    CProgramResObj(CProgramResData &ro_ResData);
-    char a52_cUnknown[52];
+    unsigned char *f_pcGetDataPtr(void);
+    CProgramHdr             m_oHdr;
+    slist< CIdObjPtr<CResData> > m_oUnknownEC;
+    bool                    m_bUnknownF0;
+    unsigned char          *m_p_ucData;
 };
 
 class CUnknown006271E4

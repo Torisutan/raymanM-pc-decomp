@@ -9,46 +9,18 @@ extern "C" {
 #include "SND/sstring.hpp"
 #include "SND/sndvar.hpp"
 #include "SND/sndrestype.hpp"
+#include "SND/sndcboolrefparam.hpp"
+#include "SND/sndcactorprogramcontext.hpp"
+#include "SND/sndcwavresdata.hpp"
 
 using namespace usnd;
 
 extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long s32_TypeId, long s32_HandleId);
 
-class CBoolRefParam
-{
-public:
-    CBoolRefParam(void);
-    CBoolRefParam(int *p_iValue);
-    char f_bGetValue(void);
-    void f_vSetValue(char bValue);
-    int uiRefType;
-    union
-    {
-        int             *p_iValue;
-        TTypedVar<char> *poVar;
-    } m_uValue;
-    int m_uiValue;
-};
-
 struct stMiniStackDesc
 {
     int  iType;
     int *piValue;
-};
-
-class CActorProgramContext
-{
-public:
-    virtual void fv_vAddRunningObj(CResObj &ro_Obj, const usnd::sstring &ro_Name, int iUnknown, CResObj *po_Parent);
-    virtual void fv_vRemoveRunningObj(CResObj &ro_Obj);
-    virtual void fv_vUnknown2(const usnd::sstring &ro_Name, usnd::slist<CResObj *> &ro_Objs);
-    virtual void fv_uiGetAllRunningObjs(usnd::slist<CResObj *> &ro_Objs);
-    virtual void fv_vUnknown4(void);
-    virtual void fv_vUnknown5(void);
-    virtual void fv_vAddRunningObjRef(CResObj &ro_Obj);
-    virtual void fv_vReleaseRunningObjRef(CResObj &ro_Obj);
-    virtual unsigned char fv_bAreThereRunningObjs(void);
-    CVarAccess &FUN_0046D3C0(void);
 };
 
 class CLinkTypeActor;
@@ -73,6 +45,16 @@ struct C3DParam
     C3DDirection m_oDir;
 };
 
+class CRolloffParam
+{
+public:
+    CRolloffParam(void) {}
+    CRolloffParam(float f_Saturation, float f_Stabilisation, float f_Volume);
+    float m_fStabilisationDistance;
+    float m_fSaturationDistance;
+    float m_fStabilisationVolume;
+};
+
 class CModifier
 {
 public:
@@ -80,24 +62,49 @@ public:
     virtual void fv_vUnknown1(void);
     virtual void fv_vUnknown2(void);
     virtual void f_vAddVar(TTypedVar<float> &ro_Var, float f_Coeff);
+    virtual void fv_vUnknown4(void);
+    virtual void fv_vUnknown5(void);
+    void FUN_00475DF0(float fValue);
+
+    float f_fGetValue(void) const { return m_fValue; }
+    float f_fTakeValue(void) { m_bChanged = false; return m_fValue; }
+    float m_fUnknown04;
+    char  a12_cUnknown[12];
+    float m_fBaseValue;
+    float m_fValue;
+    bool  m_bChanged;
 };
 
-class CActorObj
+class CActorObj : public CResObj
 {
 public:
     virtual ~CActorObj();
-    virtual void fv_vExecCmd(int s32_CmdId, void *pv_Param);
+    virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
     virtual void fv_vSetPos(float f_X, float f_Y, float f_Z);
     virtual void fv_vCallHandler(const usnd::sstring &ro_Name, void *pv_Data);
+    virtual void f_vInternalCallHandler(const usnd::sstring &ro_Name, void *pv_Data);
+    void FUN_004648C0(unsigned int uiCmd, void *pv_Param);
     C3DParam &f_roGet3DParams(void);
+    void FUN_00464970(float fVolume);
+    float FUN_004649B0(void);
     void f_vRefresh(void);
+    C2DParams &FUN_00464A50(void);
+    void f_vRefreshObjState(CResObjState &ro_State, bool bForce);
     unsigned char f_bExecCmd(int s32_CmdId, void *pv_Param) { fv_vExecCmd(s32_CmdId, pv_Param); return 1; }
     CActorProgramContext &FUN_004649C0(void);
     void FUN_00464D80(const usnd::sstring &ro_Info);
-    char      a56_cUnknown[56];
-    CModifier m_oPitchModifier;
-    char      a88_cUnknown[88];
-    CModifier m_oVolModifier;
+    void FUN_00464E60(void);
+    C3DParam             m_o3DParams;
+    CModifier            m_oPitchModifier;
+    CRolloffParam        m_oRolloff;
+    C2DParams            m_o2DParams;
+    bool                 m_b3DChanged;
+    bool                 m_bPositioned;
+    sstring              m_oInfo;
+    bool                 m_b2DValid;
+    CHandlerMap          m_oUnknown8C;
+    CModifier            m_oVolModifier;
+    CActorProgramContext m_oContext;
 };
 
 class CExtraEventActor
@@ -180,16 +187,6 @@ struct _stVector
     float f32x;
     float f32y;
     float f32z;
-};
-
-class CRolloffParam
-{
-public:
-    CRolloffParam(void) {}
-    CRolloffParam(float f_Saturation, float f_Stabilisation, float f_Volume);
-    float m_fStabilisationDistance;
-    float m_fSaturationDistance;
-    float m_fStabilisationVolume;
 };
 
 class CLinkTypeActorCont : public usnd::smap<int, CLinkTypeActor *, usnd::less<int> >
@@ -289,7 +286,8 @@ public:
     CMicroManager(void);
     ~CMicroManager();
     static CMicroManager &fs_roGetInst(void);
-    int             lUnknown;
+    virtual void fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff);
+    virtual unsigned int fv_uiGetNbMicrophones(void);
     CMicrophoneCont m_oMicrophones;
 };
 
