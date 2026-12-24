@@ -26,6 +26,7 @@ RM_DEFS = ["/Dinline=__inline", "/DWIN32", "/D_DLL_COMPILATION_MODE", "/DRAYMAN2
 
 # RaymanM.exe Rich header: c2 13.00.9044 (VC6 SP5 + Processor Pack), LINK 6.00.8447.
 VC6 = LOCAL.get("vc6", "")  # Visual C++ 6.0 SP5 + Processor Pack root (holds VC98/ and Common/)
+STLPORT = LOCAL.get("stlport", "")  # STLport 4.1b6 `stlport/` headers: retail's C++ was built with them in front of VC6's
 VC6_BIN = [os.path.join(VC6, "VC98", "Bin"), os.path.join(VC6, "Common", "MSDev98", "Bin")]
 CC_FLAGS = ["/nologo", "/c"] + os.environ.get("RM_CC_FLAGS", "/O2 /Gy /MD").split()  # see docs/toolchain.md
 
@@ -156,9 +157,13 @@ def compile_c(src, outdir, extra=(), include=(), flags=None):
     os.makedirs(outdir, exist_ok=True)
     env = dict(os.environ)
     env["PATH"] = os.pathsep.join(VC6_BIN + [env.get("PATH", "")])
-    env["INCLUDE"] = ";".join(list(include) + [os.path.join(VC6, "VC98", "Include")])
+    cpp = src.lower().endswith(".cpp")
+    env["INCLUDE"] = ";".join(list(include) + ([STLPORT] if cpp and STLPORT else []) + [os.path.join(VC6, "VC98", "Include")])
     obj = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0] + ".obj")
-    cxx = ["-GX"] if src.lower().endswith(".cpp") else []  # retail's C++ has exception frames
+    # retail's C++ has exception frames, except the functions netgame.cpp exports (docs/toolchain.md)
+    cxx = ["-GX"] if cpp and os.path.basename(src).lower() != "netgame.cpp" else []
+    if cpp and os.path.basename(src).startswith("netgame"):
+        cxx.append("-Gz")  # the game service library: its templates without _STLP_CALL are __stdcall
     cmd = [os.path.join(VC6_BIN[0], "CL.EXE")] + (flags or CC_FLAGS) + cxx + list(extra) + ["/Fo" + obj, src]
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
     ok = p.returncode == 0 and os.path.exists(obj)

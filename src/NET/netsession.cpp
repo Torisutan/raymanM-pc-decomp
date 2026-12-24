@@ -359,14 +359,14 @@ extern "C" float FUN_0049CB10(void)
     return (float)DAT_0062757C->FUN_00542780();
 }
 
-void *__stdcall FUN_0049CB30(size_t uiSize)
+extern "C" void *__stdcall FUN_0049CB30(size_t uiSize)
 {
     if (DAT_006276AC)
         return uiSize ? HMU_fn_p_vMalloc(uiSize, 1) : NULL;
     return malloc(uiSize);
 }
 
-void __stdcall FUN_0049CB70(void *p_vMem)
+extern "C" void __stdcall FUN_0049CB70(void *p_vMem)
 {
     if (p_vMem)
         HMU_fn_vFree(&p_vMem, 1);
