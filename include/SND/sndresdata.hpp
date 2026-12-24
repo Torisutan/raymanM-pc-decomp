@@ -3,6 +3,7 @@
 
 #include "SND/sndcclassinfo.hpp"
 #include "SND/slist.hpp"
+#include "SND/smap.hpp"
 
 namespace usnd
 {
@@ -13,6 +14,7 @@ struct CUUID
     CUUID(const CUUID &ro_Id);
     CUUID(unsigned int uiHighWord, unsigned int uiLowWord) : m_uiHighWord(uiHighWord), m_uiLowWord(uiLowWord) {}
     int operator==(const CUUID &ro_Id) const { return m_uiHighWord == ro_Id.m_uiHighWord && m_uiLowWord == ro_Id.m_uiLowWord; }
+    bool operator<(const CUUID &ro_Id) const;
     void f_vGenerate(void);
     void f_vReadFromFlow(CSrcFlow &ro_Flow);
     void f_vWriteToFlow(CDestFlow &ro_Flow) const;
@@ -79,7 +81,7 @@ public:
     SND_M_UsndNewDelete
     CResObj(CResData &ro_ResData, CResType &ro_ResType);
     virtual ~CResObj();
-    virtual void fv_vExecCmd(int s32_CmdId, void *pv_Param);
+    virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
     CResData &f_roGetResData(void);
     CResType &m_roResType;
     CResData &m_roResData;
@@ -90,17 +92,43 @@ class CLookupElement;
 class CIdObjPtrMgr
 {
 public:
+
+    class CLookupTable
+    {
+    public:
+        SND_M_UsndNewDelete
+        CLookupTable(unsigned int uiNbElements);
+        ~CLookupTable();
+        CLookupElement *FUN_0046AD50(void);
+        bool FUN_0046AD90(void);
+        bool FUN_0046ADA0(void);
+        void FUN_0046ADC0(CLookupElement &ro_Element);
+        CLookupElement *m_po_Elements;
+        unsigned int    m_uiNbElements;
+        unsigned int    m_uiNbUsed;
+    };
+
+    typedef spair<CLookupTable *, CLookupElement *> tdoPlace;
+    struct tdoTables : public sset<CLookupTable *, less<CLookupTable *> >
+    {
+    };
+    struct tdoElements : public smap<CUUID, tdoPlace, less<CUUID> >
+    {
+    };
+
     CIdObjPtrMgr(void);
     ~CIdObjPtrMgr();
     static CIdObjPtrMgr &fs_roGetInst(void);
     void f_vAddIdObj(CIdObj &ro_Obj);
     void f_vRemoveIdObj(CIdObj &ro_Obj);
-    CResData *f_poGetIdObj(const CUUID &ro_Id);
+    CIdObj *f_poGetIdObj(const CUUID &ro_Id);
     CLookupElement &f_roFindOrCreateLUTElement(const CUUID &ro_Id);
     CLookupElement &f_roAddIdObjReference(const CUUID &ro_Id);
-    char a24_cUnknown[24];
-    bool m_bUnknown18;
+    void FUN_0046B2B0(sset<CUUID, less<CUUID> > &ro_Ids);
     void f_vRemoveElement(CLookupElement &ro_Element);
+    tdoTables   m_oTables;
+    tdoElements m_oElements;
+    bool        m_bUnknown18;
 };
 }
 
@@ -114,11 +142,13 @@ class CLookupElement
 public:
     void FUN_00471740(void)
     {
-        if (!(DAT_00626B8C == m_oId) && --m_uiNbReferences == 0 && m_poObj == NULL)
+        if (!(DAT_00626B8C == m_oId) && --m_iNbReferences == 0 && m_poObj == NULL)
             CIdObjPtrMgr::fs_roGetInst().f_vRemoveElement(*this);
     }
+    CLookupElement(void) { f_vReset(); }
+    void f_vReset(void);
     static CLookupElement ms_NULL;
-    unsigned int m_uiNbReferences;
+    int          m_iNbReferences;
     CUUID        m_oId;
     CIdObj      *m_poObj;
 };

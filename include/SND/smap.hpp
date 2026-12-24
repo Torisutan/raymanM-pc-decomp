@@ -339,6 +339,17 @@ template <class V> struct sTreeNode : public sTreeLink
     V m_oValue;
 };
 
+template <class T> inline void _Destroy(T *poPtr) { poPtr->~T(); }
+
+template <class IT> inline void _Distance(IT o_First, IT o_Last, unsigned int &ro_uiCount)
+{
+    while (o_First != o_Last)
+    {
+        ++o_First;
+        ++ro_uiCount;
+    }
+}
+
 template <class T, class A> struct salloc_proxy : public A
 {
     salloc_proxy(const A &ro_Alloc, T *poPtr) : A(ro_Alloc), _M_data(poPtr) {}
@@ -353,9 +364,8 @@ template <class V> struct stree_base
     sTreeNode<V> *_HeadLink;
 };
 
-template <class K, class T, class CMP> struct stree : protected stree_base< spair<const K, T> >
+template <class K, class V, class KFN, class CMP> struct stree : protected stree_base<V>
 {
-    typedef spair<const K, T> V;
     typedef sTreeNode<V> Node;
     struct iterator : public iterator_base
     {
@@ -377,7 +387,11 @@ template <class K, class T, class CMP> struct stree : protected stree_base< spai
         _HeadLink->m_poLeft = _HeadLink;
         _HeadLink->m_poRight = _HeadLink;
     }
-    ~stree() { clear(); }
+    stree(void) : stree_base<V>(sallocator<V>()), _Size(0), key_compare(CMP()) { _M_empty_initialize(); }
+    ~stree() { _Free(); }
+
+    void _Free(void) { _Free2(); }
+    void _Free2(void) { clear(); }
     iterator begin(void) { return (Node *)_HeadLink->m_poLeft; }
     iterator end(void) { return _HeadLink; }
     iterator lower_bound(const K &ro_Key)
@@ -385,7 +399,7 @@ template <class K, class T, class CMP> struct stree : protected stree_base< spai
         Node *po_Up = _HeadLink;
         Node *po_Node = (Node *)_HeadLink->m_poParent;
         while (po_Node != 0)
-            if (!key_compare(po_Node->m_oValue.first, ro_Key))
+            if (!key_compare(KFN::_Get(po_Node->m_oValue), ro_Key))
                 po_Up = po_Node, po_Node = (Node *)po_Node->m_poLeft;
             else
                 po_Node = (Node *)po_Node->m_poRight;
@@ -396,20 +410,51 @@ template <class K, class T, class CMP> struct stree : protected stree_base< spai
         Node *po_Up = _HeadLink;
         Node *po_Node = (Node *)_HeadLink->m_poParent;
         while (po_Node != 0)
-            if (!key_compare(po_Node->m_oValue.first, ro_Key))
+            if (!key_compare(KFN::_Get(po_Node->m_oValue), ro_Key))
                 po_Up = po_Node, po_Node = (Node *)po_Node->m_poLeft;
             else
                 po_Node = (Node *)po_Node->m_poRight;
         iterator o_It = iterator(po_Up);
-        return (o_It == end() || key_compare(ro_Key, ((Node *)o_It._Ptr)->m_oValue.first)) ? end() : o_It;
+        return (o_It == end() || key_compare(ro_Key, KFN::_Get(((Node *)o_It._Ptr)->m_oValue))) ? end() : o_It;
+    }
+    iterator upper_bound(const K &ro_Key)
+    {
+        Node *po_Up = _HeadLink;
+        Node *po_Node = (Node *)_HeadLink->m_poParent;
+        while (po_Node != 0)
+            if (key_compare(ro_Key, KFN::_Get(po_Node->m_oValue)))
+                po_Up = po_Node, po_Node = (Node *)po_Node->m_poLeft;
+            else
+                po_Node = (Node *)po_Node->m_poRight;
+        return iterator(po_Up);
+    }
+    spair<iterator, iterator> equal_range(const K &ro_Key) { return spair<iterator, iterator>(lower_bound(ro_Key), upper_bound(ro_Key)); }
+    unsigned int erase(const K &ro_Key)
+    {
+        spair<iterator, iterator> o_Range = equal_range(ro_Key);
+        unsigned int uiCount = 0;
+        _Distance(o_Range.first, o_Range.second, uiCount);
+        erase(o_Range.first, o_Range.second);
+        return uiCount;
+    }
+    void erase(iterator o_First, iterator o_Last)
+    {
+        if (o_First == begin() && o_Last == end())
+            clear();
+        else
+            while (o_First != o_Last)
+                erase(o_First++);
     }
     void erase(iterator o_It)
     {
         _M_destroy_node((Node *)_Rb_tree_rebalance_for_erase(o_It._Ptr, _HeadLink->m_poParent, _HeadLink->m_poLeft, _HeadLink->m_poRight));
         --_Size;
     }
-    void _M_put_node(Node *po_Node) { sallocator<Node>::deallocate(po_Node, 1); }
-    void _M_destroy_node(Node *po_Node) { _M_put_node(po_Node); }
+    void _M_destroy_node(Node *po_Node)
+    {
+        _Destroy(&po_Node->m_oValue);
+        sallocator<Node>::deallocate(po_Node, 1);
+    }
     Node *_M_create_node(const V &ro_Value)
     {
         Node *po_Node = sallocator<Node>::allocate(1);
@@ -430,7 +475,7 @@ template <class K, class T, class CMP> struct stree : protected stree_base< spai
         Node *po_Up = (Node *)po_Y;
         Node *po_New;
 
-        if (po_Up == _HeadLink || po_Child != 0 || key_compare(ro_Value.first, po_Up->m_oValue.first))
+        if (po_Up == _HeadLink || po_Child != 0 || key_compare(KFN::_Get(ro_Value), KFN::_Get(po_Up->m_oValue)))
         {
             po_New = _M_create_node(ro_Value);
             po_Up->m_poLeft = po_New;
@@ -464,7 +509,7 @@ template <class K, class T, class CMP> struct stree : protected stree_base< spai
         while (po_Node != 0)
         {
             po_Up = po_Node;
-            bLess = key_compare(ro_Value.first, po_Node->m_oValue.first);
+            bLess = key_compare(KFN::_Get(ro_Value), KFN::_Get(po_Node->m_oValue));
             po_Node = bLess ? (Node *)po_Node->m_poLeft : (Node *)po_Node->m_poRight;
         }
         iterator o_It = iterator(po_Up);
@@ -473,7 +518,7 @@ template <class K, class T, class CMP> struct stree : protected stree_base< spai
                 return spair<iterator, bool>(_Insert(po_Node, po_Up, ro_Value), true);
             else
                 --o_It;
-        if (key_compare(((Node *)o_It._Ptr)->m_oValue.first, ro_Value.first))
+        if (key_compare(KFN::_Get(((Node *)o_It._Ptr)->m_oValue), KFN::_Get(ro_Value)))
             return spair<iterator, bool>(_Insert(po_Node, po_Up, ro_Value), true);
         return spair<iterator, bool>(o_It, false);
     }
@@ -505,36 +550,42 @@ template <class K, class T, class CMP> struct stree : protected stree_base< spai
 
 template <class K, class T, class CMP> struct smap
 {
-    typedef stree<K, T, CMP> _Imp;
+    typedef spair<const K, T> V;
+    struct _Kfn
+    {
+        static const K &_Get(const V &ro_Value) { return ro_Value.first; }
+    };
+    typedef stree<K, V, _Kfn, CMP> _Imp;
     typedef typename _Imp::iterator iterator;
-    smap(void) : _Tr(CMP(), sallocator<spair<const K, T> >()) {}
+    smap(void) : _Tr(CMP(), sallocator<V>()) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
     void clear(void) { _Tr.clear(); }
     iterator find(const K &ro_Key) { return _Tr.find(ro_Key); }
     void erase(iterator o_It) { _Tr.erase(o_It); }
-    spair<iterator, bool> insert(const spair<const K, T> &ro_Value) { return _Tr.insert(ro_Value); }
+    spair<iterator, bool> insert(const V &ro_Value) { return _Tr.insert(ro_Value); }
     _Imp _Tr;
-};
-
-struct sNothing
-{
 };
 
 template <class K, class CMP> struct sset
 {
-    typedef stree<K, sNothing, CMP> _Imp;
+    struct _Kfn
+    {
+        static const K &_Get(const K &ro_Value) { return ro_Value; }
+    };
+    typedef stree<K, K, _Kfn, CMP> _Imp;
     typedef typename _Imp::iterator iterator;
-    sset(void) : _Tr(CMP(), sallocator<spair<const K, sNothing> >()) {}
+    sset(void) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
-    spair<iterator, bool> insert(const spair<K const, sNothing> &ro_Value)
+    spair<iterator, bool> insert(const K &ro_Value)
     {
         spair<iterator, bool> o_Pair = _Tr.insert(ro_Value);
 
         return spair<iterator, bool>(o_Pair.first, o_Pair.second);
     }
+    unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
     _Imp _Tr;
 };
 }

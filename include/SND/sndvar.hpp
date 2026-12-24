@@ -4,32 +4,12 @@
 #include <string.h>
 #include "SND/sstring.hpp"
 #include "SND/sndcflowcontext.hpp"
+#include "SND/sndflow.hpp"
 
 namespace usnd
 {
 class CSndVarType;
 class CVar;
-
-class CFlow
-{
-public:
-    virtual ~CFlow();
-    virtual unsigned int fv_uiUnknown1(void);
-    virtual unsigned int fv_uiUnknown2(int iOffset, int iFrom);
-};
-
-class CDestFlow : public virtual CFlow
-{
-public:
-    virtual void fv_vUnknown0(const void *pv_Data, unsigned int uiSize, unsigned int uiCount);
-};
-
-class CSrcFlow : public virtual CFlow
-{
-public:
-    virtual void fv_vUnknown0(void);
-    virtual void fv_vUnknown1(void *pv_Data, unsigned int uiSize, unsigned int uiCount);
-};
 
 inline unsigned int SwapUnsigned(unsigned int ui)
 {
@@ -55,26 +35,26 @@ inline void WriteToFlow(CDestFlow &ro_Flow, unsigned int uiValue)
 {
     if (CFlowContextManager::fs_roGetInst().f_eGetWritingMode() == 1)
         uiValue = SwapUnsigned(uiValue);
-    ro_Flow.fv_vUnknown0(&uiValue, 4, 1);
+    ro_Flow.fv_uiWrite(&uiValue, 4, 1);
 }
 
 inline void WriteToFlow(CDestFlow &ro_Flow, int iValue)
 {
     if (CFlowContextManager::fs_roGetInst().f_eGetWritingMode() == 1)
         iValue = SwapSigned(iValue);
-    ro_Flow.fv_vUnknown0(&iValue, 4, 1);
+    ro_Flow.fv_uiWrite(&iValue, 4, 1);
 }
 
 inline void WriteToFlow(CDestFlow &ro_Flow, float fValue)
 {
     if (CFlowContextManager::fs_roGetInst().f_eGetWritingMode() == 1)
         fValue = SwapFloat(fValue);
-    ro_Flow.fv_vUnknown0(&fValue, 4, 1);
+    ro_Flow.fv_uiWrite(&fValue, 4, 1);
 }
 
 inline void WriteToFlow(CDestFlow &ro_Flow, char cValue)
 {
-    ro_Flow.fv_vUnknown0(&cValue, 1, 1);
+    ro_Flow.fv_uiWrite(&cValue, 1, 1);
 }
 
 inline void WriteToFlow(CDestFlow &ro_Flow, bool bValue)
@@ -88,7 +68,7 @@ inline void WriteToFlow(CDestFlow &ro_Flow, const sstring &ro_String)
 
     WriteToFlow(ro_Flow, uiSize);
     if (uiSize)
-        ro_Flow.fv_vUnknown0(ro_String.begin(), ro_String.size(), 1);
+        ro_Flow.fv_uiWrite(ro_String.begin(), ro_String.size(), 1);
 }
 
 class CSrcFlowHelper
@@ -99,14 +79,14 @@ public:
 
 template <class T> inline void ReadFromFlow(CSrcFlow &ro_Flow, T &ro_Value)
 {
-    ro_Flow.fv_vUnknown1(&ro_Value, sizeof(T), 1);
+    ro_Flow.fv_uiRead(&ro_Value, sizeof(T), 1);
 }
 
 inline void ReadFromFlow(CSrcFlow &ro_Flow, bool &rb_Value)
 {
     unsigned int uiValue;
 
-    ro_Flow.fv_vUnknown1(&uiValue, 4, 1);
+    ro_Flow.fv_uiRead(&uiValue, 4, 1);
     rb_Value = uiValue != 0;
 }
 
@@ -141,12 +121,6 @@ public:
     virtual void fv_vVarChanged(CVar &ro_Var);
     virtual void fv_vVarDestroyed(CVar &ro_Var);
     virtual void fv_vVarAccessed(CVar &ro_Var);
-};
-
-template <> struct spair<CVarNotifTarget *const, sNothing>
-{
-    spair(CVarNotifTarget *const &ro_First) : first(ro_First) {}
-    CVarNotifTarget *const first;
 };
 
 typedef sset<CVarNotifTarget *, less<CVarNotifTarget *> > CVarNotifTargets;

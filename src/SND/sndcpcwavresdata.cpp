@@ -69,7 +69,7 @@ void usnd::CPCWavResData::FUN_0046FF90(void)
 {
     if (m_poUnknown54)
     {
-        m_poUnknown54->fv_vDelete(1);
+        delete m_poUnknown54;
         m_poUnknown54 = NULL;
     }
 }
