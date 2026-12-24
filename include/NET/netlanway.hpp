@@ -2,21 +2,7 @@
 #define NET_NETLANWAY_HPP
 
 #include "NET/netserver.hpp"
-
-int __stdcall FUN_0055A020(void);
-int __stdcall FUN_0055A0C0(void);
-int __stdcall FUN_0055A0F0(const char *szAddress, int iPort);
-int __stdcall FUN_0055A100(void);
-int __stdcall FUN_0055A110(void);
-int __stdcall FUN_0055A120(const char *szName, int iUnknown);
-int __stdcall FUN_0055A140(unsigned long ulChannel, unsigned long ulMode, const unsigned char *p_ucData, unsigned long ulNbBytes);
-int __stdcall FUN_0055A200(void (__stdcall *pf_vUnknown)(unsigned short uwPlayer, unsigned char ucUnknown, bool bUnknown));
-int __stdcall FUN_0055A210(void (__stdcall *pf_vUnknown)(unsigned short uwPlayer, const char *szName));
-int __stdcall FUN_0055A220(void (__stdcall *pf_vUnknown)(unsigned short uwPlayer));
-int __stdcall FUN_0055A230(void (__stdcall *pf_vUnknown)(void));
-int __stdcall FUN_0055A240(void (__stdcall *pf_vUnknown)(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes), int iChannel);
-int __stdcall FUN_0055A260(int iChannel);
-int __stdcall FUN_0055A280(void);
+#include "NET/netgameplayersapi.hpp"
 
 class CUnknown005984E8 : public CUnknown0059852C
 {

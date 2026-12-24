@@ -1,4 +1,7 @@
+#define _CRTIMP
+#include <string.h>
 #include "SND/sndclink.hpp"
+
 
 long FUN_00461690(long bSet, long lHandle)
 {
@@ -101,6 +104,7 @@ extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32
     FUN_00461690(1, s32_Answer);
     return s32_Answer;
 }
+
 
 extern "C" long __stdcall SND_fn_bReaffectChannelSound(long s32_ObjectId, long s32_ChannelId, long s32_TypeId, long s32_NewChannelId)
 {
@@ -218,6 +222,7 @@ extern "C" long __stdcall SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
     return b_Answer;
 }
 
+
 extern "C" void SND_fn_vStopSoundFromHandle(long s32_HandleId)
 {
     usnd::sstring o_Name;
@@ -250,6 +255,7 @@ extern "C" void SND_fn_vStopSoundFromHandle(long s32_HandleId)
     }
 }
 
+
 extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
 {
     usnd::sstring o_Name;
@@ -281,6 +287,7 @@ extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
         }
     }
 }
+
 
 extern "C" void SND_fn_vResumeSoundFromHandle(long s32_HandleId)
 {
@@ -321,4 +328,39 @@ extern "C" void SND_fn_vSynchroSound(void)
     CLinkMicroCont::mfn_roGetInstance().mfn_bSynchroMicroInstance();
     CLinkTypeActorCont::mfn_roGetInstance().FUN_004640C0();
     CSoundSemaphoreCont::mfn_roGetInstance().mfn_bSynchroSoundSemaphore();
+}
+
+
+extern "C" SndReal SND_fn_rGetPosSound(long handle)
+{
+    return -1;
+}
+
+static long gs_lUnknown005B1860 = 1;
+
+
+extern "C" void __stdcall FUN_00461FF0(long lValue)
+{
+    gs_lUnknown005B1860 = lValue;
+}
+
+
+extern "C" long __stdcall FUN_00462000(void)
+{
+    return gs_lUnknown005B1860;
+}
+
+
+extern "C" void FUN_00462010(char *szName, unsigned int uiMaxSize)
+{
+    strncpy(szName, "SNDHARMONX", uiMaxSize);
+}
+
+extern "C" void FUN_00467FA0(char *szMessage, const char *szFile, int iLine);
+
+
+extern "C" void __stdcall SND_fn_vDisplayError(unsigned short uwErrNum, char *message)
+{
+#line 579 "X:\\CPA\\tempgrp\\snd\\src\\snd3d.cpp"
+    FUN_00467FA0(message, __FILE__, __LINE__);
 }

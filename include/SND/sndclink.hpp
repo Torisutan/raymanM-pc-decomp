@@ -14,6 +14,7 @@ extern "C" {
 #include "SND/sndcactormodifiers.hpp"
 #include "SND/sndcactorprogramcontext.hpp"
 #include "SND/sndcwavresdata.hpp"
+#include "SND/sndcmicromanager.hpp"
 
 using namespace usnd;
 
@@ -26,30 +27,6 @@ struct stMiniStackDesc
 };
 
 class CLinkTypeActor;
-
-struct V3Ds
-{
-    V3Ds(void) : fX(0.0f), fY(0.0f), fZ(0.0f) {}
-    V3Ds(float f_X, float f_Y, float f_Z);
-    float fX;
-    float fY;
-    float fZ;
-};
-
-struct C3DDirection
-{
-    C3DDirection(void);
-    V3Ds m_oFront;
-    V3Ds m_oTop;
-};
-
-struct C3DParam
-{
-    C3DParam(void) : m_oSpeed(0.0f, 0.0f, 0.0f) {}
-    V3Ds         m_oPos;
-    V3Ds         m_oSpeed;
-    C3DDirection m_oDir;
-};
 
 struct CUnknownMap1 : public CHandlerMap
 {
@@ -254,26 +231,6 @@ public:
     }
     CLinkCallbackResObj *FUN_0046D910(CActorObj &ro_ActorObj, CResObj &ro_ResObj, int s32_Param, void (__stdcall *pfn_Proc)(int));
     unsigned char mfn_bSynchroCallbackInstance(void);
-};
-
-class CMicrophone;
-
-class CMicrophoneCont
-{
-public:
-    CMicrophone *f_poCreateMicrophone(void);
-    unsigned char f_bDeleteMicrophone(CMicrophone *po_Microphone);
-};
-
-class CMicroManager
-{
-public:
-    CMicroManager(void);
-    ~CMicroManager();
-    static CMicroManager &fs_roGetInst(void);
-    virtual void fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff);
-    virtual unsigned int fv_uiGetNbMicrophones(void);
-    CMicrophoneCont m_oMicrophones;
 };
 
 class CLinkMicro

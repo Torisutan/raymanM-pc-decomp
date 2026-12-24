@@ -122,7 +122,6 @@ extern void GLI_fn_vInitInstantFadeIn(unsigned int);
 extern unsigned char g_bFrozenWhenStart;
 extern int bChangedGamedataDirectory;
 extern char szLastFixLoaded[];
-extern void FUN_00462810(void);
 extern void IPT_fn_vDesinitInput(void);
 extern void PLD_fn_vUnLoadFix(void);
 extern unsigned char fn_bEndOfGame(void);
@@ -192,7 +191,7 @@ void fn_vChooseTheGoodInit(void)
             sprintf(szPath, "%sBIN/fix.lvl", FIL_PATH_BUFFER(0));
             if (_stricmp(szLastFixLoaded, szPath))
             {
-                FUN_00462810();
+                SND_fn_vPurgeDataDirectory();
                 FUN_0042BFD0();
                 IPT_fn_vDesinitInput();
                 PLD_fn_vUnLoadFix();

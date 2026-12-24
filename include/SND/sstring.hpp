@@ -13,6 +13,63 @@ inline char *_S_copy(const char *czFirst, const char *czLast, char *czResult)
     return czResult + (czLast - czFirst);
 }
 
+struct sequal_char
+{
+    bool operator()(const char &ro_A, const char &ro_B) const { return ro_A == ro_B; }
+};
+
+template <class I1, class I2, class P> I1 ssearch(I1 o_First1, I1 o_Last1, I2 o_First2, I2 o_Last2, P o_Pred)
+{
+    if (o_First1 == o_Last1 || o_First2 == o_Last2)
+        return o_First1;
+
+    I2 o_Tmp(o_First2);
+    ++o_Tmp;
+    if (o_Tmp == o_Last2)
+    {
+        while (o_First1 != o_Last1 && !o_Pred(*o_First1, *o_First2))
+            ++o_First1;
+        return o_First1;
+    }
+
+    I2 o_P1, o_P;
+
+    o_P1 = o_First2;
+    ++o_P1;
+
+    I1 o_Current = o_First1;
+
+    while (o_First1 != o_Last1)
+    {
+        while (o_First1 != o_Last1)
+        {
+            if (o_Pred(*o_First1, *o_First2))
+                break;
+            ++o_First1;
+        }
+        while (o_First1 != o_Last1 && !o_Pred(*o_First1, *o_First2))
+            ++o_First1;
+        if (o_First1 == o_Last1)
+            return o_Last1;
+
+        o_P = o_P1;
+        o_Current = o_First1;
+        if (++o_Current == o_Last1)
+            return o_Last1;
+
+        while (o_Pred(*o_Current, *o_P))
+        {
+            if (++o_P == o_Last2)
+                return o_First1;
+            if (++o_Current == o_Last1)
+                return o_Last1;
+        }
+
+        ++o_First1;
+    }
+    return o_First1;
+}
+
 template <class T> inline const T &smin(const T &ro_A, const T &ro_B) { return ro_B < ro_A ? ro_B : ro_A; }
 
 template <class T, class A> struct sstring_base
@@ -43,6 +100,7 @@ template <class T, class A> struct sstring_base
     void _M_deallocate_block(void) { _S_deallocate(_M_start, _M_end_of_storage - _M_start); }
     sstring_base(const A &ro_Alloc) : _M_start(0), _M_finish(0), _M_end_of_storage(0) {}
     sstring_base(const A &ro_Alloc, size_t uiSize) : _M_start(0), _M_finish(0), _M_end_of_storage(0) { _M_allocate_block(uiSize); }
+    A get_allocator(void) const { return A(); }
     ~sstring_base() { _M_deallocate_block(); }
     void _M_throw_length_error(void) const
     {
@@ -58,7 +116,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     sbasic_string(const T *czString, const A &ro_Alloc = A()) : sstring_base<T, A>(ro_Alloc) { _M_range_initialize(czString, czString + strlen(czString)); }
     sbasic_string(const sbasic_string &ro_String) : sstring_base<T, A>(ro_String.get_allocator()) { _M_range_initialize(ro_String._M_start, ro_String._M_finish); }
     ~sbasic_string() {}
-    A get_allocator(void) const { return A(); }
+    A get_allocator(void) const { return sstring_base<T, A>::get_allocator(); }
     T *begin(void) const { return _M_start; }
     T *end(void) const { return _M_finish; }
     size_t size(void) const { return _M_finish - _M_start; }
@@ -110,6 +168,20 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
             _M_finish += czFirst - czLast;
         }
         return czFirst;
+    }
+    size_t find(const sbasic_string &ro_String, size_t uiPos = 0) const
+    {
+        const T *czString = ro_String._M_start;
+        size_t   uiCount = ro_String.size();
+
+        if (uiPos + uiCount > size())
+            return (size_t)-1;
+        else
+        {
+            const T *czResult = ssearch((const T *)_M_start + uiPos, (const T *)_M_finish, czString, czString + uiCount, sequal_char());
+
+            return czResult != _M_finish ? czResult - _M_start : (size_t)-1;
+        }
     }
     void reserve(size_t uiSize);
     sbasic_string &append(const T *czFirst, const T *czLast);

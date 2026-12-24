@@ -257,7 +257,7 @@ _Rb_tree_rebalance_for_erase(sTreeLink* __z,
 
 struct salloc
 {
-    static void *allocate(unsigned int uiSize) { return usnd_malloc(uiSize); }
+    static void *allocate(unsigned int uiSize, const void *pvHint = 0) { return uiSize != 0 ? usnd_malloc(uiSize) : 0; }
     static void _S_dealloc(void *pvPtr, unsigned int uiSize) { usnd_free(pvPtr); }
     static void deallocate(void *pvPtr, unsigned int uiSize) { _S_dealloc(pvPtr, uiSize); }
 };
