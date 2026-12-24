@@ -542,8 +542,8 @@ unsigned long FUN_005426A0(void);
 void FUN_0054E500(const char *szText);
 void FUN_00548500(int iError);
 void FUN_0054E500(const char *szText);
-int __stdcall FUN_004A3E60(char *szText);
+bool __stdcall FUN_004A3E60(char *szText);
 void FUN_004AE720(void);
-int __stdcall FUN_004A3EB0(void);
+bool __stdcall FUN_004A3EB0(void);
 
 #endif
