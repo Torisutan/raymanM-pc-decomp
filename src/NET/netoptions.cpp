@@ -1,5 +1,12 @@
 #include "NET/netsession.hpp"
+#include "NET/netsharedserver.hpp"
+#include "NET/netserverway.hpp"
+#include "NET/netlanway.hpp"
+#include <stdio.h>
 #include <string.h>
+
+extern "C" long FUN_0049B710(void);
+extern "C" void FUN_00402EA0(const char *szText, ...);
 
 static tdstUnknown0049B360 DAT_00627694(255);
 CUnknown006275C0 DAT_006275C0;
@@ -130,6 +137,63 @@ void CUnknown006275C0::FUN_0049D180(int iMode)
     }
 }
 
+bool CUnknown006275C0::FUN_0049D970(int iUnknown)
+{
+    char cState = 0;
+    int  iState;
+    char szText[256];
+
+    for (;;)
+    {
+        iState = DAT_0062757C->fv_iUnknown2C();
+        if (iState == 0)
+        {
+            sprintf(szText, "[NETSER] Connect with ID %d", FUN_0049B710());
+            FUN_00402EA0(szText);
+            if (m_iMode != 3)
+                FUN_0049CFD0()->FUN_0049D070(DAT_0062757C->fv_bUnknown24());
+
+            CUnknown0054CEA0 oFlags;
+
+            oFlags.fn_vUnknownInlinedSet(1);
+            DAT_007661F4->FUN_0054CF80(oFlags);
+            return true;
+        }
+        if (iState == 1)
+        {
+            if (cState != 1)
+            {
+                sprintf(szText, "[NETSER] Trying to connect to %s (Port %i)", FUN_0049CFD0()->FUN_0049D050(), FUN_0049CFD0()->FUN_0049D060());
+                FUN_00402EA0(szText);
+                cState = 1;
+            }
+        }
+        else if (iState == 2)
+        {
+            if (cState != 2)
+            {
+                FUN_00402EA0("[NETSER] Waiting for Player ID...");
+                cState = 2;
+            }
+        }
+        else
+        {
+            if (DAT_0062757C)
+                delete DAT_0062757C;
+            DAT_0062757C = NULL;
+            return false;
+        }
+        if (GetAsyncKeyState(VK_ESCAPE))
+        {
+            DAT_0062757C->fv_bUnknown30();
+            if (DAT_0062757C)
+                delete DAT_0062757C;
+            DAT_0062757C = NULL;
+            return false;
+        }
+    }
+}
+
 void CUnknown006275C0::FUN_0049DAC0(void)
 {
     if (DAT_0062757C)
@@ -148,4 +212,9 @@ void CUnknown006275C0::FUN_0049DAC0(void)
             break;
         }
     }
+}
+
+void CUnknown006275C0::FUN_0049DB10(int iUnknown)
+{
+    m_cUnknownB1 = iUnknown;
 }

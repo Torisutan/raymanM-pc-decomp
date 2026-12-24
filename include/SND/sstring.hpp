@@ -62,6 +62,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     T *begin(void) const { return _M_start; }
     T *end(void) const { return _M_finish; }
     size_t size(void) const { return _M_finish - _M_start; }
+    bool empty(void) const { return _M_start == _M_finish; }
     const T *c_str(void) const { return _M_start; }
     void _M_construct_null(T *p_oPos)
     {
@@ -100,22 +101,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
         return *this;
     }
     sbasic_string &operator=(const T *czString) { return assign(czString, czString + strlen(czString)); }
-    sbasic_string &assign(const T *czFirst, const T *czLast)
-    {
-        size_t uiSize = czLast - czFirst;
-
-        if (uiSize <= size())
-        {
-            memcpy(_M_start, czFirst, uiSize);
-            erase(_M_start + uiSize, _M_finish);
-        }
-        else
-        {
-            memcpy(_M_start, czFirst, size());
-            append(czFirst + size(), czLast);
-        }
-        return *this;
-    }
+    sbasic_string &assign(const T *czFirst, const T *czLast);
     T *erase(T *czFirst, T *czLast)
     {
         if (czFirst != czLast)
@@ -166,6 +152,23 @@ template <class T, class A> inline bool operator>=(const sbasic_string<T, A> &ro
 template <class T, class A> inline bool operator!=(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
 {
     return !(ro_Left == ro_Right);
+}
+
+template <class T, class A> sbasic_string<T, A> &sbasic_string<T, A>::assign(const T *czFirst, const T *czLast)
+{
+    size_t uiSize = czLast - czFirst;
+
+    if (uiSize <= size())
+    {
+        memcpy(_M_start, czFirst, uiSize);
+        erase(_M_start + uiSize, _M_finish);
+    }
+    else
+    {
+        memcpy(_M_start, czFirst, size());
+        append(czFirst + size(), czLast);
+    }
+    return *this;
 }
 
 struct sstring : public sbasic_string<char, sallocator<char> >

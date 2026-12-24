@@ -6,6 +6,32 @@ struct tdstUnknownDeleteBits
     template <class _Tp> void operator()(_Tp &r_stMessage) { delete r_stMessage.m_po_Bits; }
 };
 
+CUnknown005426B0::CUnknown005426B0(void)
+    : m_oUnknown20(1)
+{
+    m_ulUnknown24 = 0;
+    m_ulUnknown28 = 0;
+    m_ulUnknown2C = 0;
+    m_ulUnknown30 = 0;
+    m_ulUnknown34 = 0;
+    m_ulUnknown40 = 0;
+    m_ulUnknown3C = 0;
+    m_ulUnknown44 = 0;
+    m_ulUnknown48 = 0;
+    m_ulUnknown4C = 0;
+    m_ulNbUnknown50 = 0;
+    m_ulNbUnknown54 = 0;
+    m_ulStart = 0;
+    m_ulNbUnknown70 = 0;
+    m_ulStart2 = 0;
+    m_ulLastRead = 0;
+    m_ulLastRead2 = 0;
+    fn_vUnknownInlinedNop();
+    fn_vUnknownInlinedNop();
+    fn_vUnknownInlinedNop();
+    fn_vUnknownInlinedNop();
+}
+
 CUnknown005426B0::~CUnknown005426B0()
 {
 }
@@ -17,7 +43,7 @@ unsigned long CUnknown005426B0::FUN_00541D90(void)
 
 void CUnknown005426B0::FUN_00541DA0(void)
 {
-    m_ulUnknown20 = 1;
+    m_oUnknown20 = 1;
     m_ulUnknown24 = 0;
     m_ulUnknown28 = 0;
     m_ulUnknown2C = 0;

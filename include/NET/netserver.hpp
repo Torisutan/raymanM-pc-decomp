@@ -24,7 +24,7 @@ public:
     bool                    m_bUnknown1C;
 };
 
-class CUnknown005956A0;
+class CUnknown005956C0;
 
 class CUnknown005986F0 : public CUnknown00598678
 {
@@ -42,11 +42,11 @@ public:
     virtual void fv_vUnknown54(unsigned long ulPlayer);
     long FUN_0054EB10(unsigned long ulPlayer);
     void FUN_0054EB40(unsigned long ulPlayer);
-    void FUN_0054ECC0(unsigned long ulType, CUnknown005956A0 *po_Handler);
+    void FUN_0054ECC0(unsigned long ulType, CUnknown005956C0 *po_Handler);
     void FUN_0054EE10(unsigned long ulType, unsigned long ulPlayer, CUnknown00544A40 *po_Bits, unsigned long ulUnknown1, unsigned long ulUnknown2);
     void FUN_0054F040(unsigned long ulType, unsigned long ulPlayer, CUnknown00544A40 *po_Bits);
-    CUnknown005956A0 *FUN_0054F170(unsigned long ulType);
-    CUnknownMap<unsigned long, CUnknown005956A0 *> m_oHandlers;
+    CUnknown005956C0 *FUN_0054F170(unsigned long ulType);
+    CUnknownMap<unsigned long, CUnknown005956C0 *> m_oHandlers;
     unsigned long m_ulUnknown30;
     short         m_awPlayers[4];
     void fn_vUnknownInlinedClear(void)
@@ -106,7 +106,7 @@ public:
     virtual void fv_vUnknown34(unsigned long ulTime, bool bUnknown);
     virtual void fv_vUnknown3C(unsigned long ulPlayer, const char *szName);
     virtual CUnknown005984E0 *fv_poUnknown40(unsigned long ulPlayer, const char *szName);
-    void FUN_0054CDC0(unsigned long ulType, CUnknown005956A0 *po_Handler, CUnknown00598460 *po_Message);
+    void FUN_0054CDC0(unsigned long ulType, CUnknown005956C0 *po_Handler, CUnknown00598460 *po_Message);
     CUnknown00598678 *fn_poUnknownInlinedSession(void) { return &m_oSession; }
     CUnknown0059852C *fn_poUnknownInlinedWay(void) { return &m_oWay; }
     CUnknown00598480 m_oSession;
@@ -117,30 +117,71 @@ class CUnknown00547710 : public CUnknown0054CEA0
 {
 public:
     CUnknown00547710(void) {}
+    void fn_vUnknownInlinedSet(CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New) { m_ulFlags = po_New->m_ulFlags; }
 };
 
-class CUnknown005956A0
+extern CUnknown005986F0 *DAT_00766200;
+
+class CUnknown005956C0
 {
 public:
+    NET_M_UnknownNewDelete
+    CUnknown005956C0(void) : m_ulUnknown8(0), m_ulUnknownC(100) {}
     void fn_vUnknownInlinedType(unsigned long ulType) { m_ulType = ulType; }
     void fn_vUnknownInlinedNop(void) {}
-    virtual void fv_vUnknown0(unsigned long ulTime);
-    virtual void fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
-    virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown);
-    virtual void fv_vUnknownC(unsigned long ulPlayer);
-    virtual void fv_vUnknown10(unsigned long ulPlayer);
-    virtual void fv_vUnknown14(unsigned long ulPlayer);
-    virtual void fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New);
-    virtual ~CUnknown005956A0() {}
+    virtual void fv_vUnknown0(unsigned long ulTime) {}
+    virtual void fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits) = 0;
+    virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown) = 0;
+    virtual void fv_vUnknownC(unsigned long ulPlayer) = 0;
+    virtual void fv_vUnknown10(unsigned long ulPlayer) = 0;
+    virtual void fv_vUnknown14(unsigned long ulPlayer) = 0;
+    virtual void fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New) {}
+    virtual ~CUnknown005956C0() {}
     bool FUN_0054E610(unsigned long ulTime);
+    void fn_vUnknownInlinedSendTo(unsigned long ulPlayer, CUnknown00544A40 *po_Bits) { DAT_00766200->FUN_0054F040(m_ulType, ulPlayer, po_Bits); }
+    void FUN_0054B610(unsigned long ulPlayer, CUnknown00544A40 *po_Bits, unsigned long ulUnknown1, unsigned long ulUnknown2) { DAT_00766200->FUN_0054EE10(m_ulType, ulPlayer, po_Bits, ulUnknown1, ulUnknown2); }
     unsigned long m_ulType;
     unsigned long m_ulUnknown8;
     unsigned long m_ulUnknownC;
-    CUnknownMap<unsigned long, CUnknown00547710 *> m_oFlags;
+};
+
+template <class T> class CUnknown0059859C : public CUnknown005956C0
+{
+public:
+    virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown) { m_oPlayers.insert(_STL::pair<const unsigned long, T *>(ulPlayer, new T)); }
+    virtual void fv_vUnknownC(unsigned long ulPlayer)
+    {
+        CUnknownMap<unsigned long, T *>::iterator oIt = m_oPlayers.find(ulPlayer);
+
+        delete (*oIt).second;
+        m_oPlayers.erase(oIt);
+    }
+    virtual void fv_vUnknown14(unsigned long ulPlayer) { fv_vUnknownC(ulPlayer); }
+    virtual void fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New) { (*m_oPlayers.find(ulPlayer)).second->fn_vUnknownInlinedSet(po_Old, po_New); }
+    CUnknownMap<unsigned long, T *> m_oPlayers;
+};
+
+class CUnknown005956A0 : public CUnknown0059859C<CUnknown00547710>
+{
+public:
+    virtual void fv_vUnknown0(unsigned long ulTime);
+    virtual void fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
+    virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown);
+    virtual void fv_vUnknown10(unsigned long ulPlayer);
+};
+
+class CUnknown0059855C : public CUnknown005956C0
+{
+public:
+    CUnknown0059855C(void);
+    virtual void fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
+    virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown) {}
+    virtual void fv_vUnknownC(unsigned long ulPlayer) {}
+    virtual void fv_vUnknown10(unsigned long ulPlayer) {}
+    virtual void fv_vUnknown14(unsigned long ulPlayer) {}
 };
 
 extern CUnknown00598620 *DAT_007661F4;
-extern CUnknown005986F0 *DAT_00766200;
 extern unsigned long     DAT_007661F0;
 extern unsigned long     DAT_00766204;
 

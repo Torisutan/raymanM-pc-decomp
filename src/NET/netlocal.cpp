@@ -90,7 +90,7 @@ void CUnknown005985C0::fv_vUnknown34(unsigned long ulTime, bool bUnknown)
     fn_poUnknownInlinedSession()->fv_vUnknown34(ulTime, bUnknown);
 }
 
-void CUnknown005985C0::FUN_0054CDC0(unsigned long ulType, CUnknown005956A0 *po_Handler, CUnknown00598460 *po_Message)
+void CUnknown005985C0::FUN_0054CDC0(unsigned long ulType, CUnknown005956C0 *po_Handler, CUnknown00598460 *po_Message)
 {
     FUN_0054ECC0(ulType, po_Handler);
     m_oSession.FUN_00547E40(ulType, po_Message);

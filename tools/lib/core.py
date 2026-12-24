@@ -206,10 +206,11 @@ def obj_functions(obj):
     return out
 
 
-def init_functions(obj, coff):
+def init_functions(obj, coff, names=None):
     """The `_$E<n>` helpers VC6 writes for a global that is set up at run time, as in obj_functions.
     <n> changes with every edit of the file, so they are named after the global (a static one also after the file):
-    X$init (listed in .CRT$XCU), X$construct, X$atexit (registers the destructor), X$destruct."""
+    X$init (listed in .CRT$XCU), X$construct, X$atexit (registers the destructor), X$destruct.
+    names, a dict, gets {_$E<n>: that name}."""
     _data, sections, symbols = coff
     kinds = {s["name"]: s for s in symbols}
     helpers = {s["name"] for s in symbols if s["sclass"] == 3 and s["secnum"] > 0 and s["name"].startswith("_$E")}
@@ -220,6 +221,7 @@ def init_functions(obj, coff):
         return raw[:end], [r["off"] for r in relocs], [(r["off"], r["target"]) for r in relocs]
 
     out = {}
+    names = {} if names is None else names
     if not helpers:
         return out
     code = {h: load(h) for h in helpers}
@@ -227,6 +229,11 @@ def init_functions(obj, coff):
     for init in sorted(helpers - called):
         parts = [t for _off, t in code[init][2] if t in helpers]
         if not parts:
+            # destroys a static variable of a function, which registers it at run time
+            data = [t for _off, t in code[init][2] if t.startswith("?") and "@?" in t and kinds[t]["typ"] != 0x20]
+            if len(set(data)) == 1:
+                out[data[0] + "$destruct"] = code[init]
+                names[init] = data[0] + "$destruct"
             continue
         roles = {init: "init", parts[0]: "construct"}
         for reg in parts[1:]:
@@ -241,6 +248,7 @@ def init_functions(obj, coff):
             var += "@" + os.path.splitext(os.path.basename(obj))[0]
         for sym, role in roles.items():
             out["%s$%s" % (var, role)] = code[sym]
+            names[sym] = "%s$%s" % (var, role)
     return out
 
 
@@ -385,9 +393,16 @@ def read_lines(path, a, b):
 
 
 # ---------------------------------------------------------------- measurement (one path for every tool)
-def symbol_refs(code, targets, pe, va):
+def static_data(obj):
+    """Names of the variables only this object sees: another file may have its own one with the same name."""
+    _data, _sections, symbols = objfn._read_coff(obj)
+    return {s["name"] for s in symbols if s["sclass"] == 3 and s["secnum"] > 0 and s["typ"] != 0x20}
+
+
+def symbol_refs(code, targets, pe, va, statics=(), unit=""):
     """[(symbol, retail address)] for the relocations of an EXACT function: what each name it uses resolves to.
-    masked_diff skips these fields, so only comparing them between functions shows a wrong callee or global."""
+    masked_diff skips these fields, so only comparing them between functions shows a wrong callee or global.
+    A name in `statics` belongs to one file and gets "@unit"."""
     out = []
     for off, sym in targets:
         if off < 1 or sym.startswith(("$", "_$", ".", "__real", "__imp_")) or fn_name(sym).startswith("?"):  # numbered per TU, strings, function statics
@@ -397,7 +412,8 @@ def symbol_refs(code, targets, pe, va):
         branch = code[off - 1] in (0xE8, 0xE9) or (off > 1 and code[off - 2] == 0x0F and 0x80 <= code[off - 1] <= 0x8F)
         addr = near if branch and pe.is_code(near) else int.from_bytes(raw, "little") - ours
         # constructors and STLport's function templates keep the decorated name: only it tells overloads apart
-        out.append((sym if sym.startswith("??0") or "@_STL@@Y" in sym else fn_name(sym), addr & 0xFFFFFFFF))
+        name = sym if sym.startswith("??0") or "@_STL@@Y" in sym else fn_name(sym)
+        out.append((name + "@" + unit if sym in statics else name, addr & 0xFFFFFFFF))
     return out
 
 
@@ -413,7 +429,8 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
         obj, log = compile_c(os.path.abspath(src), tmp, RM_DEFS + list(defs), list(inc) + RM_INCLUDE)
         if not obj:
             return {n: ("CCERR", None, None) for n in want}, log
-        fns, consts = obj_functions(obj), obj_constants(obj)
+        fns, consts, statics = obj_functions(obj), obj_constants(obj), static_data(obj)
+    unit = os.path.splitext(os.path.basename(src))[0]
     out = {}
     for name, va in want.items():
         f = fns.get(name) or fns.get(fn_name(name))
@@ -428,7 +445,7 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
                 hints[name] = "constant " + "; ".join(wrong[:3])
             continue
         if d == 0 and refs is not None:
-            refs += [(s, a, name) for s, a in symbol_refs(f[0], f[2], pe, va)]
+            refs += [(s, a, name) for s, a in symbol_refs(f[0], f[2], pe, va, statics, unit)]
         if d and hints is not None:
             hints[name] = diff_hint(f[0], f[1], pe, va)
     return out, log

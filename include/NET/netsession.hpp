@@ -44,6 +44,7 @@ public:
     void  FUN_0049D160(int iMode);
     void  FUN_0049D180(int iMode);
     bool  FUN_0049D210(int iUnknown);
+    bool  FUN_0049D970(int iUnknown);
     void  FUN_0049DAC0(void);
     void  FUN_0049DB10(int iUnknown);
     void  FUN_004A5EA0(int iUnknown);
@@ -141,6 +142,7 @@ struct tdstUnknown00548100
     CUnknown005480F0        m_oType;
     class CUnknown00544A40 *m_po_Bits;
     void FUN_0054EF70(void);
+    void fn_vUnknownInlinedDelete(void) { delete m_po_Bits; }
 };
 
 struct tdstUnknown00548240
@@ -154,6 +156,14 @@ struct tdstUnknown00548240
     CUnknown005480F0        m_oUnknown8;
     unsigned long           m_ulUnknownC;
     void FUN_0054EF70(void);
+    void FUN_005422C0(void) { delete m_po_Bits; }
+};
+
+class CUnknownInlinedNumber
+{
+public:
+    CUnknownInlinedNumber(unsigned long ulNumber) : m_ulNumber(ulNumber) {}
+    unsigned long m_ulNumber;
 };
 
 class CUnknown005426B0
@@ -174,9 +184,10 @@ public:
     double FUN_005426B0(void);
     double FUN_00542730(void);
     double FUN_00542780(void);
+    void fn_vUnknownInlinedNop(void) {}
     CUnknownVector<tdstUnknown00548100>  m_oUnknown8;
     CUnknownVector<tdstUnknown00548240>  m_oUnknown14;
-    unsigned long m_ulUnknown20;
+    CUnknownInlinedNumber m_oUnknown20;
     unsigned long m_ulUnknown24;
     unsigned long m_ulUnknown28;
     unsigned long m_ulUnknown2C;
@@ -558,7 +569,7 @@ inline CUnknown004A2060 *CUnknown004A1F30::fn_poUnknownInlined(unsigned long ulV
 
 extern CUnknown004A1580 *DAT_006276B0;
 extern CUnknown006276B4 *DAT_006276B4;
-extern CUnknown00598480 *DAT_0062757C;
+extern CUnknown00598678 *DAT_0062757C;
 extern CUnknown007661E0 *DAT_007661E0;
 extern CUnknown00598480 *DAT_007661E4;
 

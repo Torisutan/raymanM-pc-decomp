@@ -113,6 +113,13 @@ void FUN_005449F0(CUnknown00544800 *po_Bits, unsigned int uiNbBits)
         FUN_005448A0(po_Bits, uiNbBits);
 }
 
+CUnknown00544A40::CUnknown00544A40(unsigned int uiNbBits)
+{
+    m_oData.reserve((uiNbBits + 7) >> 3);
+    m_ulCurrent = 0;
+    m_uiNbCurrent = 0;
+}
+
 void FUN_00544B00(CUnknown00544A40 *po_Bits, unsigned long ulValue)
 {
     FUN_00544B60(po_Bits, ulValue >> 16, 16);

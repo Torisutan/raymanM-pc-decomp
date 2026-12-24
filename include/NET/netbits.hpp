@@ -39,6 +39,8 @@ public:
     CUnknown005451A0(unsigned int uiNbBits) : CUnknown00544A40(uiNbBits) {}
 };
 
+extern "C"
+{
 long          FUN_00544830(CUnknown00544800 *po_Bits);
 long          FUN_00544870(CUnknown00544800 *po_Bits, unsigned int uiNbBits);
 unsigned long FUN_005448A0(CUnknown00544800 *po_Bits, int iNbBits);
@@ -60,6 +62,7 @@ int           FUN_00544DE0(CUnknown00544800 *po_Bits);
 void          FUN_00544DF0(CUnknown00544A40 *po_Bits);
 float         FUN_00544EC0(CUnknown00544800 *po_Bits, unsigned int uiNbBits, unsigned int uiNbDecimalBits);
 void          FUN_00544F10(CUnknown00544A40 *po_Bits, float fValue, unsigned int uiNbBits, unsigned int uiNbDecimalBits);
+}
 
 inline void fn_vUnknownInlinedPieces(CUnknown00544A40 *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
 {
@@ -72,6 +75,57 @@ inline void fn_vUnknownInlinedPieces(CUnknown00544A40 *po_Bits, unsigned long ul
 
         FUN_00544B60(po_Bits, bMore, 1);
     } while (ulValue);
+}
+
+inline unsigned long fn_ulUnknownInlinedPiecesOf(CUnknown00544800 *po_Bits, unsigned int uiNbBits)
+{
+    int           iShift = 0;
+    unsigned long ulValue = 0;
+
+    do
+    {
+        ulValue |= FUN_005448A0(po_Bits, uiNbBits) << iShift;
+        iShift += uiNbBits;
+    } while (FUN_005448A0(po_Bits, 1));
+    return ulValue;
+}
+
+inline void fn_vUnknownInlinedBit(CUnknown00544A40 *po_Bits, bool bValue)
+{
+    FUN_00544B60(po_Bits, bValue, 1);
+}
+
+inline void fn_vUnknownInlinedPiecesTo(CUnknown00544A40 *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
+{
+    do
+    {
+        FUN_00544B60(po_Bits, ulValue & ((1 << uiNbBits) - 1), uiNbBits);
+        ulValue >>= uiNbBits;
+        fn_vUnknownInlinedBit(po_Bits, ulValue != 0);
+    } while (ulValue);
+}
+
+inline void fn_vUnknownInlinedPiecesOf(CUnknown00544A40 *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
+{
+    do
+    {
+        po_Bits->FUN_00542290(ulValue & ((1 << uiNbBits) - 1), uiNbBits);
+        ulValue >>= uiNbBits;
+        fn_vUnknownInlinedBit(po_Bits, ulValue != 0);
+    } while (ulValue);
+}
+
+inline unsigned long fn_ulUnknownInlinedPieces(CUnknown00544800 *po_Bits, unsigned int uiNbBits)
+{
+    int           iShift = 0;
+    unsigned long ulValue = 0;
+
+    do
+    {
+        ulValue |= po_Bits->FUN_00542600(uiNbBits) << iShift;
+        iShift += uiNbBits;
+    } while (FUN_005448A0(po_Bits, 1));
+    return ulValue;
 }
 
 #endif

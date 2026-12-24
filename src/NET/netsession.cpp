@@ -344,21 +344,21 @@ extern "C" float FUN_0049CAD0(void)
 {
     if (!DAT_0062757C)
         return 0.0f;
-    return (float)DAT_0062757C->FUN_005426B0();
+    return (float)((CUnknown00598480 *)DAT_0062757C)->FUN_005426B0();
 }
 
 extern "C" char FUN_0049CAF0(void)
 {
     if (!DAT_0062757C)
         return 0;
-    return (char)DAT_0062757C->FUN_00542730();
+    return (char)((CUnknown00598480 *)DAT_0062757C)->FUN_00542730();
 }
 
 extern "C" float FUN_0049CB10(void)
 {
     if (!DAT_0062757C)
         return 0.0f;
-    return (float)DAT_0062757C->FUN_00542780();
+    return (float)((CUnknown00598480 *)DAT_0062757C)->FUN_00542780();
 }
 
 extern "C" void *__stdcall FUN_0049CB30(size_t uiSize)

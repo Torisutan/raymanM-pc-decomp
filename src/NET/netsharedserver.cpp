@@ -1,0 +1,347 @@
+#include "NET/netsharedserver.hpp"
+
+void FUN_0054E500(const char *szText);
+
+tdstUnknown00548C80::tdstUnknown00548C80(unsigned long ulType) : m_ulType(ulType), m_ulUnknown4(0), m_ulUnknown8(0), m_ulNbBits(0)
+{
+}
+
+tdstUnknown00548CA0::tdstUnknown00548CA0(void) : m_ulOwner(0), m_ulNbBits(0)
+{
+    fn_vUnknownInlinedClear();
+}
+
+inline void fn_vUnknownInlinedFree(void *p_vMem)
+{
+    HMU_fn_vFree(&p_vMem, 0);
+}
+
+tdstUnknown00548CA0::~tdstUnknown00548CA0()
+{
+    fn_vUnknownInlinedFree(m_p_ucData);
+    fn_vUnknownInlinedFree(m_p_ucVars);
+}
+
+CUnknown0059857C::CUnknown0059857C(void)
+{
+}
+
+void CUnknown0059857C::fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+{
+    switch (FUN_005448A0(po_Bits, 3))
+    {
+    case 0:
+        FUN_0054AC60(ulPlayer, po_Bits);
+        break;
+    case 1:
+        FUN_005499B0(ulPlayer, po_Bits);
+        break;
+    case 2:
+        FUN_00549C60(ulPlayer, po_Bits);
+        break;
+    case 3:
+        FUN_0054A310(ulPlayer, po_Bits);
+        break;
+    case 4:
+        FUN_0054A450(ulPlayer, po_Bits);
+        break;
+    case 5:
+        FUN_0054AFB0(ulPlayer, po_Bits);
+        break;
+    }
+}
+
+void CUnknown0054AC50::FUN_0054AC50(CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New)
+{
+    m_ulFlags = po_New->m_ulFlags;
+}
+
+void CUnknown0059857C::FUN_00549560(CUnknownSet<unsigned long> &r_oPlayers, tdstUnknown00548CA0 *p_stObject, unsigned char ucHas)
+{
+    for (CUnknownMap<unsigned long, CUnknown0054AC50 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
+    {
+        if (((p_stObject->m_oPlayers.find((*oIt).first) != p_stObject->m_oPlayers.end()) ? 1 : 0) == ucHas && (*(*oIt).second & p_stObject->m_oFlags).fn_bUnknownInlinedAny())
+            r_oPlayers.insert((*oIt).first);
+    }
+}
+
+void CUnknown0059857C::FUN_00549670(unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject)
+{
+    CUnknownSet<unsigned long> oPlayers;
+
+    FUN_00549560(oPlayers, p_stObject, false);
+    fn_vUnknownInlinedSend(oPlayers, tdstUnknown005498C0(ulSlot, p_stObject));
+    p_stObject->m_oPlayers.insert(oPlayers.begin(), oPlayers.end());
+}
+
+CUnknown005451A0 *tdstUnknown005498C0::fn_po_Bits(void)
+{
+    CUnknown005451A0 *po_Bits = new CUnknown005451A0(m_p_stObject->m_ulNbBits + 0x61);
+    unsigned long     ulOwner = m_p_stObject->FUN_0054B6F0();
+
+    FUN_00544B60(po_Bits, 1, 3);
+    FUN_00544B00(po_Bits, m_p_stObject->m_oId.m_ulFlag);
+    FUN_00544B60(po_Bits, m_ulSlot, 16);
+    FUN_00544B60(po_Bits, m_p_stObject->m_p_stType->m_ulType, 8);
+    FUN_00544B60(po_Bits, m_p_stObject->m_p_stType->m_ulUnknown4, 8);
+    FUN_00544B60(po_Bits, ulOwner, 8);
+    if (!m_p_stObject->m_oName.empty())
+        FUN_00544D20(po_Bits, m_p_stObject->m_oName.begin(), 8);
+    else if (m_p_stObject->m_p_ucData)
+        FUN_00544CC0(po_Bits, m_p_stObject->m_p_ucData, m_p_stObject->m_ulNbBits);
+    return po_Bits;
+}
+
+CUnknown005451A0 *tdstUnknown0054A180::fn_po_Bits(void)
+{
+    CUnknown005451A0 *po_Bits = new CUnknown005451A0(0x43);
+
+    FUN_00544B60(po_Bits, 2, 3);
+    FUN_00544B00(po_Bits, m_p_stObject->m_oId.m_ulFlag);
+    FUN_00544B60(po_Bits, m_ulSlot, 16);
+    FUN_00544B60(po_Bits, m_ulLocal, 8);
+    FUN_00544B60(po_Bits, m_p_stObject->FUN_0054B6F0(), 8);
+    return po_Bits;
+}
+
+CUnknown005451A0 *tdstUnknown0054A220::fn_po_Bits(void)
+{
+    CUnknown005451A0 *po_Bits = new CUnknown005451A0(m_p_stObject->m_p_stType->m_ulNbBits + 0x18);
+    unsigned long     ulLast = m_p_stObject->m_p_stType->m_oElements.size() - 1;
+
+    FUN_00544B60(po_Bits, 3, 3);
+    FUN_00544B60(po_Bits, m_ulSlot, 16);
+    FUN_00544B60(po_Bits, ulLast, 5);
+    FUN_00544CC0(po_Bits, m_p_stObject->m_p_ucVars, m_p_stObject->m_p_stType->m_ulNbBits);
+    return po_Bits;
+}
+
+void CUnknown0059857C::FUN_0054A310(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+{
+    CUnknown005480F0 oSlot;
+
+    oSlot.m_ulFlag = FUN_005448A0(po_Bits, 16);
+
+    unsigned long ulSection = FUN_005448A0(po_Bits, 5);
+    CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.find(oSlot.m_ulFlag);
+
+    if (oIt == m_oObjects.end())
+        FUN_0054E500("Update received for non-existent slot");
+
+    tdstUnknown00548CA0 *p_stObject = (*oIt).second;
+    tdstUnknown00548C80 *p_stType = p_stObject->m_p_stType;
+
+    if (ulSection >= p_stType->m_oElements.size())
+        FUN_0054E500("Update received with invalid section ID");
+    po_Bits->FUN_00544F60(p_stObject->m_p_ucVars, p_stType->m_oElements[ulSection].m_ulUnknown0, p_stType->m_oElements[ulSection + 1].m_ulUnknown0 - p_stType->m_oElements[ulSection].m_ulUnknown0);
+    p_stObject->fn_vUnknownInlinedChanged(ulSection);
+}
+
+void CUnknown0059857C::FUN_0054A450(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+{
+    CUnknown005480F0 oSlot;
+
+    oSlot.m_ulFlag = FUN_005448A0(po_Bits, 16);
+
+    CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oObject = m_oObjects.find(oSlot.m_ulFlag);
+
+    if (oObject != m_oObjects.end())
+    {
+        tdstUnknown00548CA0 *p_stObject = (*oObject).second;
+
+        p_stObject->m_oPlayers.erase(ulPlayer);
+
+        CUnknownSet<unsigned long> oPlayers;
+
+        FUN_00549560(oPlayers, p_stObject, true);
+        fn_vUnknownInlinedSend(oPlayers, tdstUnknown0054A670(oSlot.m_ulFlag));
+        for (CUnknownSet<unsigned long>::iterator oIt = oPlayers.begin(); oIt != oPlayers.end(); ++oIt)
+            p_stObject->m_oPlayers.erase(*oIt);
+        FUN_0054A6E0(oObject);
+        fn_vUnknownInlinedNop();
+    }
+}
+
+CUnknown005451A0 *tdstUnknown0054A670::fn_po_Bits(void)
+{
+    CUnknown005451A0 *po_Bits = new CUnknown005451A0(0x13);
+
+    FUN_00544B60(po_Bits, 5, 3);
+    FUN_00544B60(po_Bits, m_ulSlot, 16);
+    return po_Bits;
+}
+
+void CUnknown0059857C::FUN_0054A6E0(CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oObject)
+{
+    unsigned long        ulSlot = (*oObject).first;
+    tdstUnknown00548CA0 *p_stObject = (*oObject).second;
+    unsigned long        ulPlayer = DAT_00766200->m_ulUnknown30;
+
+    if (p_stObject->m_oPlayers.size() == 1 && p_stObject->m_oPlayers.find(ulPlayer) != p_stObject->m_oPlayers.end())
+    {
+        tdstUnknown0054A670 stMessage(ulSlot);
+
+        fn_vUnknownInlinedSendTo(ulPlayer, stMessage.fn_po_Bits());
+        p_stObject->m_oPlayers.clear();
+    }
+    if (p_stObject->m_oPlayers.size() == 0)
+        m_oObjects.erase(oObject);
+    else
+        p_stObject->m_bUnknown28 = true;
+}
+
+void CUnknown0059857C::fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New)
+{
+    CUnknown0054CEA0 oNew = *po_New;
+
+    oNew.fn_vUnknownInlinedRemoveDefault();
+
+    if (oNew.fn_bUnknownInlinedAny())
+    {
+        for (CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.begin(); oIt != m_oObjects.end();)
+        {
+            CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oObject = oIt++;
+            unsigned long        ulSlot = (*oObject).first;
+            tdstUnknown00548CA0 *p_stObject = (*oObject).second;
+
+            if (p_stObject->m_oName.empty() && (p_stObject->m_oFlags & oNew).fn_bUnknownInlinedAny())
+            {
+                int iHas = (p_stObject->m_oPlayers.find(ulPlayer) != p_stObject->m_oPlayers.end()) ? 1 : 0;
+
+                if (!p_stObject->m_bUnknown28)
+                {
+                    if (!iHas)
+                        fn_vUnknownInlinedObject(ulPlayer, ulSlot, p_stObject);
+                    fn_vUnknownInlinedVars(ulPlayer, ulSlot, p_stObject);
+                }
+                else if (iHas)
+                {
+                    fn_vUnknownInlinedSendTo(ulPlayer, tdstUnknown0054A670(ulSlot).fn_po_Bits());
+                    p_stObject->m_oPlayers.erase(ulPlayer);
+                    FUN_0054A6E0(oObject);
+                    fn_vUnknownInlinedNop();
+                }
+            }
+        }
+    }
+
+    CUnknown0054CEA0 oOld = *po_Old;
+
+    oOld.fn_vUnknownInlinedRemoveDefault();
+    CUnknown0059859C<CUnknown0054AC50>::fv_vUnknown18(ulPlayer, po_Old, po_New);
+}
+
+void CUnknown0059857C::FUN_0054AC60(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+{
+    CUnknown005480F0 oType;
+
+    oType.m_ulFlag = po_Bits->FUN_00542600(8);
+
+    unsigned long ulNbElements = fn_ulUnknownInlinedPieces(po_Bits, 5);
+
+    if (!fn_bUnknownInlinedHasType(oType.m_ulFlag))
+    {
+        tdstUnknown00548C80 *p_stType = new tdstUnknown00548C80(oType.m_ulFlag);
+        unsigned long        ulBit = 0;
+
+        p_stType->m_ulUnknown4 = FUN_005448A0(po_Bits, 8);
+        for (unsigned long ulElement = 0; ulElement < ulNbElements; ulElement++)
+        {
+            unsigned long ulNbBits = fn_ulUnknownInlinedPieces(po_Bits, 6);
+            unsigned long ulUnknown4 = FUN_005448A0(po_Bits, 8);
+            unsigned long ulUnknown8 = FUN_005448A0(po_Bits, 2);
+
+            p_stType->fn_vUnknownInlinedAdd(ulBit, ulUnknown4, ulUnknown8);
+            ulBit += ulNbBits;
+        }
+        p_stType->m_ulNbBits = ulBit;
+        p_stType->fn_vUnknownInlinedAdd(ulBit, 0, 0);
+        fn_vUnknownInlinedType(oType.m_ulFlag, p_stType);
+    }
+    else
+    {
+        FUN_005449F0(po_Bits, 8);
+        for (unsigned long ulElement = 0; ulElement < ulNbElements; ulElement++)
+        {
+            fn_ulUnknownInlinedPieces(po_Bits, 6);
+            FUN_005448A0(po_Bits, 8);
+            FUN_005448A0(po_Bits, 2);
+        }
+    }
+}
+
+void CUnknown0059857C::FUN_0054AFB0(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
+{
+    CUnknown005480F0 oSlot;
+
+    oSlot.m_ulFlag = FUN_005448A0(po_Bits, 16);
+
+    bool bTake = FUN_005448A0(po_Bits, 1) != 0;
+    CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.find(oSlot.m_ulFlag);
+
+    if (oIt != m_oObjects.end())
+    {
+        tdstUnknown00548CA0 *p_stObject = (*oIt).second;
+
+        if (bTake)
+        {
+            if (p_stObject->FUN_0054B6F0() == 0)
+                FUN_0054B040(oSlot.m_ulFlag, p_stObject, ulPlayer, 0);
+        }
+        else if (p_stObject->FUN_0054B6F0() == ulPlayer)
+            FUN_0054B040(oSlot.m_ulFlag, p_stObject, 0, ulPlayer);
+    }
+}
+
+void CUnknown0059857C::FUN_0054B040(unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject, unsigned long ulOwner, unsigned long ulPlayer)
+{
+    CUnknownSet<unsigned long> oPlayers;
+
+    FUN_00549560(oPlayers, p_stObject, true);
+    if (ulPlayer)
+        oPlayers.erase(ulPlayer);
+    fn_vUnknownInlinedSend(oPlayers, tdstUnknown0054B040(ulSlot, ulOwner));
+    p_stObject->fn_vUnknownInlinedOwner(ulOwner);
+    fn_vUnknownInlinedNop();
+}
+
+void CUnknown0059857C::fv_vUnknown0(unsigned long ulTime)
+{
+    for (CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.begin(); oIt != m_oObjects.end(); ++oIt)
+    {
+        tdstUnknown00548CA0 *p_stObject = (*oIt).second;
+
+        for (CUnknownSet<unsigned long>::iterator oSection = p_stObject->m_oUnknown38.begin(); oSection != p_stObject->m_oUnknown38.end(); ++oSection)
+            FUN_0054B330(p_stObject->FUN_0054B6F0(), (*oIt).first, *oSection, p_stObject);
+        p_stObject->m_oUnknown38.clear();
+    }
+}
+
+void CUnknown0059857C::FUN_0054B330(unsigned long ulPlayer, unsigned long ulSlot, CUnknown005480F0 oSection, tdstUnknown00548CA0 *p_stObject)
+{
+    CUnknownSet<unsigned long> oPlayers;
+
+    FUN_00549560(oPlayers, p_stObject, true);
+    oPlayers.erase(ulPlayer);
+    fn_vUnknownInlinedNop();
+
+    tdstUnknown0054B640 stMessage(ulSlot, p_stObject, oSection.m_ulFlag);
+
+    if (stMessage.m_p_stElement->m_ulUnknown4 & 1)
+        fn_vUnknownInlinedSend(oPlayers, stMessage);
+    else
+        fn_vUnknownInlinedSend(oPlayers, stMessage, stMessage.m_p_stElement->m_ulUnknown8);
+}
+
+CUnknown005451A0 *tdstUnknown0054B640::fn_po_Bits(void)
+{
+    unsigned long     ulFirst = m_p_stElement[0].m_ulUnknown0;
+    unsigned long     ulNbBits = m_p_stElement[1].m_ulUnknown0 - ulFirst;
+    CUnknown005451A0 *po_Bits = new CUnknown005451A0(ulNbBits + 0x18);
+
+    FUN_00544B60(po_Bits, 4, 3);
+    FUN_00544B60(po_Bits, m_ulSlot, 16);
+    FUN_00544B60(po_Bits, m_ulSection, 5);
+    po_Bits->FUN_00545010(m_p_stObject->m_p_ucVars, ulFirst, ulNbBits);
+    return po_Bits;
+}

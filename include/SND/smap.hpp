@@ -711,7 +711,8 @@ template <class K, class T, class CMP> struct smultimap
     };
     typedef stree<K, V, _Kfn, CMP> _Imp;
     typedef typename _Imp::iterator iterator;
-    smultimap(void) : _Tr(CMP(), sallocator<V>()) {}
+    smultimap(void) {}
+    smultimap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : _Tr(ro_Pred, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -730,6 +731,8 @@ template <class K, class CMP> struct sset
     typedef stree<K, K, _Kfn, CMP> _Imp;
     typedef typename _Imp::iterator iterator;
     sset(void) {}
+
+    sset(int) : _Tr(CMP(), sallocator<K>()) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -740,6 +743,8 @@ template <class K, class CMP> struct sset
         return spair<iterator, bool>(o_Pair.first, o_Pair.second);
     }
     unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
+    iterator find(const K &ro_Key) { return _Tr.find(ro_Key); }
+    void clear(void) { _Tr.clear(); }
     _Imp _Tr;
 };
 }

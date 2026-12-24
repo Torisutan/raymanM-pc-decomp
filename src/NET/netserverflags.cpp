@@ -10,7 +10,7 @@ void CUnknown005956A0::fv_vUnknown0(unsigned long ulTime)
 
 void CUnknown005956A0::fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown)
 {
-    m_oFlags.insert(_STL::pair<const unsigned long, CUnknown00547710 *>(ulPlayer, new CUnknown00547710));
+    m_oPlayers.insert(_STL::pair<const unsigned long, CUnknown00547710 *>(ulPlayer, new CUnknown00547710));
 
     CUnknown005451A0 *po_Bits = new CUnknown005451A0(8);
 

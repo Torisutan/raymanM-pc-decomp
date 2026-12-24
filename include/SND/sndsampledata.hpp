@@ -259,6 +259,7 @@ struct CMarkerNotifInfo
 
 struct tdoMarkers : public smultimap<unsigned int, CMarkerNotifInfo, less<unsigned int> >
 {
+    tdoMarkers(void) : smultimap<unsigned int, CMarkerNotifInfo, less<unsigned int> >(less<unsigned int>(), sallocator<V>()) {}
 };
 
 class CUnknown00486080 : public CUnknown00584760, public CUnknown0058476C
