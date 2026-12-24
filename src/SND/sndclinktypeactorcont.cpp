@@ -2,6 +2,9 @@
 #include <string.h>
 #include "SND/sndclink.hpp"
 
+RollOffParam  CLinkTypeActorCont::moACPRolloff;
+CRolloffParam CLinkTypeActorCont::moRolloff(10.0f, 100.0f, -100.0f);
+
 /* 0x00463900 */
 int fn_bObjectPosition(int s32_Unused0, int s32_Unused1, struct _stVector *pst_Vector)
 {

@@ -2,6 +2,8 @@
 
 using namespace usnd;
 
+const CClassInfo &usnd::CRefIdObj::ms_oClassInfo = fs_roGetPrivateClassInfo();
+
 /* 0x0047BFE0 */
 const CClassInfo &usnd::CRefIdObj::fs_roGetPrivateClassInfo(void)
 {

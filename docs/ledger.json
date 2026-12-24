@@ -10674,6 +10674,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00463960": {
+  "name": "CLinkTypeActorCont::moRolloff$init",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463970": {
+  "name": "CLinkTypeActorCont::moRolloff$construct",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00463990": {
   "name": "CLinkTypeActorCont::CLinkTypeActorCont",
   "src": "src/SND/sndclinktypeactorcont.cpp",
@@ -11101,6 +11115,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046ACC0": {
+  "name": "DAT_00626B7C$init",
+  "src": "src/SND/sndcidobjptrmgr.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046ACD0": {
+  "name": "DAT_00626B7C$construct",
+  "src": "src/SND/sndcidobjptrmgr.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046ACF0": {
   "name": "usnd::CIdObjPtrMgr::CLookupTable::CLookupTable",
   "src": "src/SND/sndcidobjptrmgr.cpp",
@@ -11224,6 +11252,20 @@
   "name": "?_M_create_node@?$stree@PAVCVarNotifTarget@usnd@@PAV12@U_Kfn@?$sset@PAVCVarNotifTarget@usnd@@U?$less@PAVCVarNotifTarget@usnd@@@2@@2@U?$less@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@PAVCVarNotifTarget@usnd@@@2@ABQAVCVarNotifTarget@2@@Z",
   "src": "src/SND/sndcvar.cpp",
   "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C190": {
+  "name": "usnd::CUUID::ms_NULL$init",
+  "src": "src/SND/sndcuuid.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C1A0": {
+  "name": "usnd::CUUID::ms_NULL$construct",
+  "src": "src/SND/sndcuuid.cpp",
+  "len": 13,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11605,10 +11647,66 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046E800": {
+  "name": "usnd::CUnknown0047DFF0::ms_oUnknown00626CA0$init",
+  "src": "src/SND/snddsound.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E810": {
+  "name": "usnd::CUnknown0047DFF0::ms_oUnknown00626CA0$construct",
+  "src": "src/SND/snddsound.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E820": {
+  "name": "usnd::CUnknown0047DFF0::ms_oUnknown00626CA0$atexit",
+  "src": "src/SND/snddsound.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E830": {
+  "name": "usnd::CUnknown0047DFF0::ms_oUnknown00626CA0$destruct",
+  "src": "src/SND/snddsound.cpp",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046E850": {
   "name": "CLinkCallbackResObjCont::CLinkCallbackResObjCont",
   "src": "src/SND/snd3d.cpp",
   "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E870": {
+  "name": "usnd::CUnknown0047DFF0::ms_oUnknown00626CA8$init",
+  "src": "src/SND/snddsound.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E880": {
+  "name": "usnd::CUnknown0047DFF0::ms_oUnknown00626CA8$construct",
+  "src": "src/SND/snddsound.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E890": {
+  "name": "usnd::CUnknown0047DFF0::ms_oUnknown00626CA8$atexit",
+  "src": "src/SND/snddsound.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046E8A0": {
+  "name": "usnd::CUnknown0047DFF0::ms_oUnknown00626CA8$destruct",
+  "src": "src/SND/snddsound.cpp",
+  "len": 39,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11637,6 +11735,20 @@
   "name": "?insert@?$slist@H@usnd@@QAE?AUiterator@12@U312@ABH@Z",
   "src": "src/SND/sndcsoundsemaphorecont.cpp",
   "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046EDD0": {
+  "name": "usnd::CRolloffParam::ms_DefaultParams$init",
+  "src": "src/SND/sndcrolloffparam.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046EDE0": {
+  "name": "usnd::CRolloffParam::ms_DefaultParams$construct",
+  "src": "src/SND/sndcrolloffparam.cpp",
+  "len": 26,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11700,6 +11812,20 @@
   "name": "?_M_create_node@?$stree@PAVCFlow@usnd@@U?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@U_Kfn@?$smap@PAVCFlow@usnd@@PAVCFlowContext@2@U?$less@PAVCFlow@usnd@@@2@@2@U?$less@PAVCFlow@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@usnd@@@2@ABU?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@@Z",
   "src": "src/SND/sndcflowcontextmanager.cpp",
   "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046F9A0": {
+  "name": "usnd::CPCWavResData::ms_oClassInfo$init",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046F9B0": {
+  "name": "usnd::CPCWavResData::ms_oClassInfo$construct",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11787,6 +11913,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00470060": {
+  "name": "usnd::CPCWaveFileIdObj::ms_oClassInfo$init",
+  "src": "src/SND/sndcpcwavefileidobj.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470070": {
+  "name": "usnd::CPCWaveFileIdObj::ms_oClassInfo$construct",
+  "src": "src/SND/sndcpcwavefileidobj.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00470080": {
   "name": "usnd::CPCWaveFileIdObj::fs_roGetPrivateClassInfo",
   "src": "src/SND/sndcpcwavefileidobj.cpp",
@@ -11843,6 +11983,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00470520": {
+  "name": "DAT_00626CFC$init",
+  "src": "src/SND/sndcmicromanager.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470530": {
+  "name": "DAT_00626CFC$construct",
+  "src": "src/SND/sndcmicromanager.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004706A0": {
   "name": "CMicroManager::fs_roGetInst",
   "src": "src/SND/sndcmicromanager.cpp",
@@ -11868,6 +12022,20 @@
   "name": "fs_roGetSingleInstCFlowContextManager",
   "src": "src/SND/sndcflowcontextmanager.cpp",
   "len": 51,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470B30": {
+  "name": "DAT_00626D08$init",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470B40": {
+  "name": "DAT_00626D08$construct",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 19,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11938,6 +12106,20 @@
   "name": "?_Insert@?$stree@PAVCFlow@usnd@@U?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@U_Kfn@?$smap@PAVCFlow@usnd@@PAVCFlowContext@2@U?$less@PAVCFlow@usnd@@@2@@2@U?$less@PAVCFlow@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeLink@2@0ABU?$spair@QAVCFlow@usnd@@PAVCFlowContext@2@@2@@Z",
   "src": "src/SND/sndcflowcontextmanager.cpp",
   "len": 442,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004712E0": {
+  "name": "usnd::CEventResData::ms_oClassInfo$init",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004712F0": {
+  "name": "usnd::CEventResData::ms_oClassInfo$construct",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12032,6 +12214,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00471A70": {
+  "name": "usnd::CActorResData::ms_oClassInfo$init",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471A80": {
+  "name": "usnd::CActorResData::ms_oClassInfo$construct",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00471A90": {
   "name": "usnd::CActorResData::fs_roGetPrivateClassInfo",
   "src": "src/SND/sndcactorresdata.cpp",
@@ -12120,6 +12316,20 @@
   "name": "?deallocate@?$sallocator@U?$sTreeNode@PAVCLookupTable@CIdObjPtrMgr@usnd@@@usnd@@@usnd@@SAXPAU?$sTreeNode@PAVCLookupTable@CIdObjPtrMgr@usnd@@@2@I@Z",
   "src": "src/SND/sndcidobjptrmgr.cpp",
   "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00472F50": {
+  "name": "usnd::CProgramResData::ms_oClassInfo$init",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00472F60": {
+  "name": "usnd::CProgramResData::ms_oClassInfo$construct",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12365,6 +12575,20 @@
   "name": "usnd::CPitchActorModifier::fv_vRecomputeResult",
   "src": "src/SND/sndcpitchactormodifier.cpp",
   "len": 108,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00474ED0": {
+  "name": "DAT_00626EF8$init",
+  "src": "src/SND/sndcactorrestype.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00474EE0": {
+  "name": "DAT_00626EF8$construct",
+  "src": "src/SND/sndcactorrestype.cpp",
+  "len": 19,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12788,6 +13012,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00478D20": {
+  "name": "DAT_00626F98$init",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00478D30": {
+  "name": "DAT_00626F98$construct",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00478D50": {
   "name": "usnd::CClassFactory::CClassFactory",
   "src": "src/SND/sndcclassfactory.cpp",
@@ -12970,6 +13208,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047A8D0": {
+  "name": "DAT_006271AC$init",
+  "src": "src/SND/sndclanguagemng.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047A8E0": {
+  "name": "DAT_006271AC$construct",
+  "src": "src/SND/sndclanguagemng.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047A900": {
   "name": "usnd::CLanguageMng::CLanguageMng",
   "src": "src/SND/sndclanguagemng.cpp",
@@ -12988,6 +13240,27 @@
   "name": "?FUN_00470FB0@?$TSingleInst@VCLanguageMng@usnd@@@usnd@@SAAAVCLanguageMng@2@PBD@Z",
   "src": "src/SND/sndclanguagemng.cpp",
   "len": 290,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047AA70": {
+  "name": "usnd::CLookupElement::ms_NULL$init",
+  "src": "src/SND/sndclookupelement.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047AA80": {
+  "name": "usnd::CLookupElement::ms_NULL$construct",
+  "src": "src/SND/sndclookupelement.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047AAA0": {
+  "name": "usnd::CLookupElement::CLookupElement",
+  "src": "src/SND/sndclookupelement.cpp",
+  "len": 35,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -13075,6 +13348,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047B590": {
+  "name": "usnd::CWavResData::ms_oClassInfo$init",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047B5A0": {
+  "name": "usnd::CWavResData::ms_oClassInfo$construct",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047B5B0": {
   "name": "usnd::CWavResData::fs_roGetPrivateClassInfo",
   "src": "src/SND/sndcwavresdata.cpp",
@@ -13124,6 +13411,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047BFC0": {
+  "name": "usnd::CRefIdObj::ms_oClassInfo$init",
+  "src": "src/SND/sndcrefidobj.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047BFD0": {
+  "name": "usnd::CRefIdObj::ms_oClassInfo$construct",
+  "src": "src/SND/sndcrefidobj.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047BFE0": {
   "name": "usnd::CRefIdObj::fs_roGetPrivateClassInfo",
   "src": "src/SND/sndcrefidobj.cpp",
@@ -13170,6 +13471,20 @@
   "name": "usnd::CRefIdObj::fv_vSetId",
   "src": "src/SND/sndcrefidobj.cpp",
   "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C200": {
+  "name": "usnd::CResData::ms_oClassInfo$init",
+  "src": "src/SND/sndcresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C210": {
+  "name": "usnd::CResData::ms_oClassInfo$construct",
+  "src": "src/SND/sndcresdata.cpp",
+  "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -13705,6 +14020,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047E810": {
+  "name": "usnd::CWaveFileIdObj::ms_oClassInfo$init",
+  "src": "src/SND/sndcwavefileidobj.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E820": {
+  "name": "usnd::CWaveFileIdObj::ms_oClassInfo$construct",
+  "src": "src/SND/sndcwavefileidobj.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047E830": {
   "name": "usnd::CWaveFileIdObj::fs_roGetPrivateClassInfo",
   "src": "src/SND/sndcwavefileidobj.cpp",
@@ -13751,6 +14080,20 @@
   "name": "usnd::CWaveFileIdObj::fv_vWriteToFlow",
   "src": "src/SND/sndcwavefileidobj.cpp",
   "len": 827,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F460": {
+  "name": "usnd::CIdObj::ms_oClassInfo$init",
+  "src": "src/SND/sndcidobj.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F470": {
+  "name": "usnd::CIdObj::ms_oClassInfo$construct",
+  "src": "src/SND/sndcidobj.cpp",
+  "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -13821,6 +14164,20 @@
   "name": "usnd::CEventResObj::~CEventResObj",
   "src": "src/SND/sndceventrestype.cpp",
   "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F860": {
+  "name": "DAT_00627208$init",
+  "src": "src/SND/sndceventrestype.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F870": {
+  "name": "DAT_00627208$construct",
+  "src": "src/SND/sndceventrestype.cpp",
+  "len": 19,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -13912,6 +14269,20 @@
   "name": "usnd::CProgramHdr::f_vSetDefaultValues",
   "src": "src/SND/sndcprogramhdr.cpp",
   "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00480980": {
+  "name": "DAT_00627290$init",
+  "src": "src/SND/sndcprogramrestype.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00480990": {
+  "name": "DAT_00627290$construct",
+  "src": "src/SND/sndcprogramrestype.cpp",
+  "len": 19,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -14349,10 +14720,38 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00485840": {
+  "name": "DAT_006272F8$init",
+  "src": "src/SND/sndcwavrestype.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485850": {
+  "name": "DAT_006272F8$construct",
+  "src": "src/SND/sndcwavrestype.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00485C00": {
   "name": "usnd::CWavResType::fs_roGetInst",
   "src": "src/SND/sndcwavrestype.cpp",
   "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485EB0": {
+  "name": "usnd::CRTTIClass::ms_oClassInfo$init",
+  "src": "src/SND/sndcrtticlass.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485EC0": {
+  "name": "usnd::CRTTIClass::ms_oClassInfo$construct",
+  "src": "src/SND/sndcrtticlass.cpp",
+  "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -14976,6 +15375,55 @@
   "name": "usnd::CProgGlobals::f_roGetHdlrMgr",
   "src": "src/SND/sndcprogglobals.cpp",
   "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00489670": {
+  "name": "usnd::CPrgDbgCtrl::ms_oUnknown00627450$init",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00489680": {
+  "name": "usnd::CPrgDbgCtrl::ms_oUnknown00627450$construct",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00489690": {
+  "name": "usnd::CPrgDbgCtrl::ms_oUnknown00627450$atexit",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004896A0": {
+  "name": "usnd::CPrgDbgCtrl::ms_oUnknown00627450$destruct",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 31,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004896C0": {
+  "name": "usnd::CDefPrgDbgInterf::CDefPrgDbgInterf",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004896D0": {
+  "name": "??_GCDefPrgDbgInterf@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004896F0": {
+  "name": "usnd::CPrgDbgCtrl::fs_roGetInst",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 6,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -16260,6 +16708,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00490090": {
+  "name": "usnd::CDefPrgDbgInterf::~CDefPrgDbgInterf",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004900A0": {
   "name": "usnd::CBaseProgInstrs::fs_vErrorFn",
   "src": "src/SND/sndcbaseproginstrs.cpp",
@@ -16729,6 +17184,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004977C0": {
+  "name": "usnd::CUnknown00497730::FUN_004977C0",
+  "src": "src/SND/sndmpegfilter.cpp",
+  "len": 3674,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00498620": {
+  "name": "usnd::CUnknown00497730::FUN_00498620",
+  "src": "src/SND/sndmpegfilter.cpp",
+  "len": 3168,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00499280": {
   "name": "usnd::CUnknown00497730::FUN_00499280",
   "src": "src/SND/sndmpegfilter.cpp",
@@ -17030,6 +17499,34 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0049A5D0": {
+  "name": "usnd::CPrgDbgInterf::~CPrgDbgInterf",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049A5E0": {
+  "name": "??_GCPrgDbgInterf@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049A600": {
+  "name": "usnd::CUnknown0049A600::CUnknown0049A600",
+  "src": "src/SND/sndunknown49A600.cpp",
+  "len": 15,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049A610": {
+  "name": "usnd::CUnknown0049A610::FUN_0049A610",
+  "src": "src/SND/sndmpegcrc.cpp",
+  "len": 72,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0049A660": {
   "name": "usnd::CUnknown0049A660::CUnknown0049A660",
   "src": "src/SND/sndmpegreserve.cpp",
@@ -17083,6 +17580,804 @@
   "name": "usnd::FUN_0049A820",
   "src": "src/SND/sndmpeghuffman.cpp",
   "len": 551,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049AA50": {
+  "name": "usnd::FUN_0049AA50",
+  "src": "src/SND/sndmpegmdct.cpp",
+  "len": 2294,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B350": {
+  "name": "DAT_00627578@netsession$init",
+  "src": "src/NET/netsession.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B360": {
+  "name": "DAT_00627578@netsession$construct",
+  "src": "src/NET/netsession.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B370": {
+  "name": "FUN_0049B370",
+  "src": "src/NET/netsession.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B380": {
+  "name": "FUN_0049B380",
+  "src": "src/NET/netsession.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B430": {
+  "name": "FUN_0049B430",
+  "src": "src/NET/netsession.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B450": {
+  "name": "FUN_0049B450",
+  "src": "src/NET/netsession.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B470": {
+  "name": "FUN_0049B470",
+  "src": "src/NET/netsession.cpp",
+  "len": 140,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B500": {
+  "name": "FUN_0049B500",
+  "src": "src/NET/netsession.cpp",
+  "len": 133,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B590": {
+  "name": "FUN_0049B590",
+  "src": "src/NET/netsession.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B5B0": {
+  "name": "FUN_0049B5B0",
+  "src": "src/NET/netsession.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B660": {
+  "name": "FUN_0049B660",
+  "src": "src/NET/netsession.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B680": {
+  "name": "FUN_0049B680",
+  "src": "src/NET/netsession.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B6A0": {
+  "name": "FUN_0049B6A0",
+  "src": "src/NET/netsession.cpp",
+  "len": 91,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B700": {
+  "name": "FUN_0049B700",
+  "src": "src/NET/netsession.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B710": {
+  "name": "FUN_0049B710",
+  "src": "src/NET/netsession.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B730": {
+  "name": "FUN_0049B730",
+  "src": "src/NET/netsession.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B750": {
+  "name": "FUN_0049B750",
+  "src": "src/NET/netsession.cpp",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B780": {
+  "name": "FUN_0049B780",
+  "src": "src/NET/netsession.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B7A0": {
+  "name": "FUN_0049B7A0",
+  "src": "src/NET/netsession.cpp",
+  "len": 49,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B7E0": {
+  "name": "FUN_0049B7E0",
+  "src": "src/NET/netsession.cpp",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B810": {
+  "name": "FUN_0049B810",
+  "src": "src/NET/netsession.cpp",
+  "len": 47,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B840": {
+  "name": "FUN_0049B840",
+  "src": "src/NET/netsession.cpp",
+  "len": 54,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049B880": {
+  "name": "FUN_0049B880",
+  "src": "src/NET/netvars.cpp",
+  "len": 655,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BB10": {
+  "name": "CUnknown00595640::fv_iUnknown0",
+  "src": "src/NET/netvars.cpp",
+  "len": 3,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BB20": {
+  "name": "CUnknown00595640::fv_bUnknown4",
+  "src": "src/NET/netvars.cpp",
+  "len": 3,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BB30": {
+  "name": "CUnknown0049BB30::CUnknown0049BB30",
+  "src": "src/NET/netvars.cpp",
+  "len": 54,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BB70": {
+  "name": "CUnknown0049BB30::fv_iUnknown10",
+  "src": "src/NET/netvars.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BB80": {
+  "name": "CUnknown0049BB30::fv_bHasChanged",
+  "src": "src/NET/netvars.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BB90": {
+  "name": "CUnknown0049BB30::fv_vUnknown4",
+  "src": "src/NET/netvars.cpp",
+  "len": 8,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BBA0": {
+  "name": "??_GCUnknown0049BB30@@UAEPAXI@Z",
+  "src": "src/NET/netvars.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BBD0": {
+  "name": "CUnknown0049BB30::~CUnknown0049BB30",
+  "src": "src/NET/netvars.cpp",
+  "len": 46,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BC00": {
+  "name": "CUnknown0049BC00::CUnknown0049BC00",
+  "src": "src/NET/netvars.cpp",
+  "len": 54,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BC40": {
+  "name": "CUnknown0049BC00::fv_bHasChanged",
+  "src": "src/NET/netvars.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BC60": {
+  "name": "CUnknown0049BC00::fv_vUnknown8",
+  "src": "src/NET/netvars.cpp",
+  "len": 8,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BC70": {
+  "name": "??_GCUnknown0049BC00@@UAEPAXI@Z",
+  "src": "src/NET/netvars.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BCA0": {
+  "name": "CUnknown0049BC00::~CUnknown0049BC00",
+  "src": "src/NET/netvars.cpp",
+  "len": 46,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BCD0": {
+  "name": "CUnknown00595630::fv_iUnknown0",
+  "src": "src/NET/netvars.cpp",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BCF0": {
+  "name": "CUnknown00595630::fv_bUnknown4",
+  "src": "src/NET/netvars.cpp",
+  "len": 50,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BD30": {
+  "name": "CUnknown00595630::fv_vUnknown8",
+  "src": "src/NET/netvars.cpp",
+  "len": 117,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BDB0": {
+  "name": "CUnknown00595630::fv_vUnknownC",
+  "src": "src/NET/netvars.cpp",
+  "len": 93,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BE10": {
+  "name": "FUN_0049BE10",
+  "src": "src/NET/netvars.cpp",
+  "len": 354,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049BF80": {
+  "name": "FUN_0049BF80",
+  "src": "src/NET/netvars.cpp",
+  "len": 607,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C1E0": {
+  "name": "CUnknown00595680::fv_iUnknown0",
+  "src": "src/NET/netvars.cpp",
+  "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C1F0": {
+  "name": "CUnknown00595680::fv_bUnknown4",
+  "src": "src/NET/netvars.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C210": {
+  "name": "CUnknown00595680::fv_vUnknown8",
+  "src": "src/NET/netvars.cpp",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C240": {
+  "name": "CUnknown00595680::fv_vUnknownC",
+  "src": "src/NET/netvars.cpp",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C270": {
+  "name": "FUN_0049C270",
+  "src": "src/NET/netvars.cpp",
+  "len": 257,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C380": {
+  "name": "FUN_0049C380",
+  "src": "src/NET/netvars.cpp",
+  "len": 579,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C5D0": {
+  "name": "CUnknown00595690::fv_bUnknown4",
+  "src": "src/NET/netvars.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C5F0": {
+  "name": "CUnknown00595690::fv_vUnknown8",
+  "src": "src/NET/netvars.cpp",
+  "len": 53,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C630": {
+  "name": "CUnknown00595690::fv_vUnknownC",
+  "src": "src/NET/netvars.cpp",
+  "len": 56,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C670": {
+  "name": "FUN_0049C670",
+  "src": "src/NET/netvars.cpp",
+  "len": 243,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C770": {
+  "name": "FUN_0049C770",
+  "src": "src/NET/netvars.cpp",
+  "len": 59,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C7B0": {
+  "name": "FUN_0049C7B0",
+  "src": "src/NET/netvars.cpp",
+  "len": 59,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C7F0": {
+  "name": "FUN_0049C7F0",
+  "src": "src/NET/netsession.cpp",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C840": {
+  "name": "FUN_0049C840",
+  "src": "src/NET/netsession.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C870": {
+  "name": "FUN_0049C870",
+  "src": "src/NET/netsession.cpp",
+  "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C8A0": {
+  "name": "FUN_0049C8A0",
+  "src": "src/NET/netsession.cpp",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C8C0": {
+  "name": "FUN_0049C8C0",
+  "src": "src/NET/netsession.cpp",
+  "len": 29,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C8E0": {
+  "name": "FUN_0049C8E0",
+  "src": "src/NET/netsession.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C900": {
+  "name": "FUN_0049C900",
+  "src": "src/NET/netsession.cpp",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C920": {
+  "name": "FUN_0049c920",
+  "src": "src/NET/netsession.cpp",
+  "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C940": {
+  "name": "FUN_0049c940",
+  "src": "src/NET/netsession.cpp",
+  "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C970": {
+  "name": "FUN_0049C970",
+  "src": "src/NET/netsession.cpp",
+  "len": 16,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C980": {
+  "name": "FUN_0049C980",
+  "src": "src/NET/netsession.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C9A0": {
+  "name": "FUN_0049C9A0",
+  "src": "src/NET/netsession.cpp",
+  "len": 67,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049C9F0": {
+  "name": "FUN_0049C9F0",
+  "src": "src/NET/netsession.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CA20": {
+  "name": "FUN_0049CA20",
+  "src": "src/NET/netsession.cpp",
+  "len": 137,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CAB0": {
+  "name": "FUN_0049CAB0",
+  "src": "src/NET/netsession.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CAD0": {
+  "name": "FUN_0049CAD0",
+  "src": "src/NET/netsession.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CAF0": {
+  "name": "FUN_0049CAF0",
+  "src": "src/NET/netsession.cpp",
+  "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CB10": {
+  "name": "FUN_0049CB10",
+  "src": "src/NET/netsession.cpp",
+  "len": 24,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CB30": {
+  "name": "FUN_0049CB30",
+  "src": "src/NET/netsession.cpp",
+  "len": 49,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CB70": {
+  "name": "FUN_0049CB70",
+  "src": "src/NET/netsession.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CF70": {
+  "name": "DAT_00627694@netoptions$init",
+  "src": "src/NET/netoptions.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CF80": {
+  "name": "DAT_00627694@netoptions$construct",
+  "src": "src/NET/netoptions.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CF90": {
+  "name": "DAT_006275C0$init",
+  "src": "src/NET/netoptions.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CFA0": {
+  "name": "DAT_006275C0$construct",
+  "src": "src/NET/netoptions.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CFB0": {
+  "name": "DAT_006275C0$atexit",
+  "src": "src/NET/netoptions.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CFC0": {
+  "name": "DAT_006275C0$destruct",
+  "src": "src/NET/netoptions.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CFD0": {
+  "name": "FUN_0049CFD0",
+  "src": "src/NET/netoptions.cpp",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049CFE0": {
+  "name": "CUnknown006275C0::CUnknown006275C0",
+  "src": "src/NET/netoptions.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D000": {
+  "name": "CUnknown006275C0::~CUnknown006275C0",
+  "src": "src/NET/netoptions.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D020": {
+  "name": "CUnknown006275C0::FUN_0049D020",
+  "src": "src/NET/netoptions.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D030": {
+  "name": "CUnknown006275C0::FUN_0049D030",
+  "src": "src/NET/netoptions.cpp",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D050": {
+  "name": "CUnknown006275C0::FUN_0049D050",
+  "src": "src/NET/netoptions.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D060": {
+  "name": "CUnknown006275C0::FUN_0049D060",
+  "src": "src/NET/netoptions.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D070": {
+  "name": "CUnknown006275C0::FUN_0049D070",
+  "src": "src/NET/netoptions.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D080": {
+  "name": "CUnknown006275C0::FUN_0049D080",
+  "src": "src/NET/netoptions.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D090": {
+  "name": "CUnknown006275C0::FUN_0049D090",
+  "src": "src/NET/netoptions.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D0A0": {
+  "name": "CUnknown006275C0::FUN_0049D0A0",
+  "src": "src/NET/netoptions.cpp",
+  "len": 22,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D0C0": {
+  "name": "CUnknown006275C0::FUN_0049D0C0",
+  "src": "src/NET/netoptions.cpp",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D0D0": {
+  "name": "CUnknown006275C0::FUN_0049D0D0",
+  "src": "src/NET/netoptions.cpp",
+  "len": 3,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D0E0": {
+  "name": "CUnknown006275C0::FUN_0049D0E0",
+  "src": "src/NET/netoptions.cpp",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D110": {
+  "name": "CUnknown006275C0::FUN_0049D110",
+  "src": "src/NET/netoptions.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D160": {
+  "name": "CUnknown006275C0::FUN_0049D160",
+  "src": "src/NET/netoptions.cpp",
+  "len": 32,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049D180": {
+  "name": "CUnknown006275C0::FUN_0049D180",
+  "src": "src/NET/netoptions.cpp",
+  "len": 143,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049DAC0": {
+  "name": "CUnknown006275C0::FUN_0049DAC0",
+  "src": "src/NET/netoptions.cpp",
+  "len": 79,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A2030": {
+  "name": "CUnknown00595690::fv_iUnknown0",
+  "src": "src/NET/netvars.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A2060": {
+  "name": "CUnknown004A2060::CUnknown004A2060",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 63,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A20A0": {
+  "name": "??_GCUnknown004A2060@@UAEPAXI@Z",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A20D0": {
+  "name": "CUnknown004A2060::~CUnknown004A2060",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A20E0": {
+  "name": "CUnknown004A20E0::CUnknown004A20E0",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 50,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A2120": {
+  "name": "??_GCUnknown004A21C0@@UAEPAXI@Z",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 44,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A2150": {
+  "name": "CUnknown004A20E0::fv_iUnknown10",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A2160": {
+  "name": "CUnknown004A20E0::fv_bHasChanged",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A2180": {
+  "name": "CUnknown004A20E0::fv_vUnknown4",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A21A0": {
+  "name": "CUnknown004A20E0::fv_vUnknown8",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 20,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A21C0": {
+  "name": "CUnknown004A21C0::CUnknown004A21C0",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 50,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A2200": {
+  "name": "CUnknown004A21C0::~CUnknown004A21C0",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A2210": {
+  "name": "CUnknown004A21C0::fv_bHasChanged",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A2230": {
+  "name": "CUnknown004A21C0::fv_vUnknown4",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A2260": {
+  "name": "CUnknown004A21C0::fv_vUnknown8",
+  "src": "src/NET/netsharedvar.cpp",
+  "len": 32,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -28370,6 +29665,195 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x005426A0": {
+  "name": "FUN_005426A0",
+  "src": "src/NET/netclock.cpp",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005426B0": {
+  "name": "CUnknown005426B0::FUN_005426B0",
+  "src": "src/NET/netclock.cpp",
+  "len": 123,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00542730": {
+  "name": "CUnknown005426B0::FUN_00542730",
+  "src": "src/NET/netclock.cpp",
+  "len": 72,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00542780": {
+  "name": "CUnknown005426B0::FUN_00542780",
+  "src": "src/NET/netclock.cpp",
+  "len": 120,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544800": {
+  "name": "CUnknown00544800::CUnknown00544800",
+  "src": "src/NET/netbits.cpp",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544830": {
+  "name": "FUN_00544830",
+  "src": "src/NET/netbits.cpp",
+  "len": 52,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544870": {
+  "name": "FUN_00544870",
+  "src": "src/NET/netbits.cpp",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005448A0": {
+  "name": "FUN_005448A0",
+  "src": "src/NET/netbits.cpp",
+  "len": 127,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544920": {
+  "name": "FUN_00544920",
+  "src": "src/NET/netbits.cpp",
+  "len": 65,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544970": {
+  "name": "FUN_00544970",
+  "src": "src/NET/netbits.cpp",
+  "len": 76,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005449C0": {
+  "name": "FUN_005449C0",
+  "src": "src/NET/netbits.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005449F0": {
+  "name": "FUN_005449F0",
+  "src": "src/NET/netbits.cpp",
+  "len": 70,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544B00": {
+  "name": "FUN_00544B00",
+  "src": "src/NET/netbits.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544B30": {
+  "name": "FUN_00544B30",
+  "src": "src/NET/netbits.cpp",
+  "len": 35,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544B60": {
+  "name": "FUN_00544B60",
+  "src": "src/NET/netbits.cpp",
+  "len": 291,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544C90": {
+  "name": "FUN_00544C90",
+  "src": "src/NET/netbits.cpp",
+  "len": 43,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544CC0": {
+  "name": "FUN_00544CC0",
+  "src": "src/NET/netbits.cpp",
+  "len": 82,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544D20": {
+  "name": "FUN_00544D20",
+  "src": "src/NET/netbits.cpp",
+  "len": 52,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544D60": {
+  "name": "FUN_00544D60",
+  "src": "src/NET/netbits.cpp",
+  "len": 61,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544DA0": {
+  "name": "FUN_00544DA0",
+  "src": "src/NET/netbits.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544DC0": {
+  "name": "FUN_00544DC0",
+  "src": "src/NET/netbits.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544DE0": {
+  "name": "FUN_00544DE0",
+  "src": "src/NET/netbits.cpp",
+  "len": 13,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544DF0": {
+  "name": "FUN_00544DF0",
+  "src": "src/NET/netbits.cpp",
+  "len": 204,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544EC0": {
+  "name": "FUN_00544EC0",
+  "src": "src/NET/netbits.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544F10": {
+  "name": "FUN_00544F10",
+  "src": "src/NET/netbits.cpp",
+  "len": 73,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00544F60": {
+  "name": "CUnknown00544800::FUN_00544F60",
+  "src": "src/NET/netbits.cpp",
+  "len": 169,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00545010": {
+  "name": "CUnknown00544A40::FUN_00545010",
+  "src": "src/NET/netbits.cpp",
+  "len": 155,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00548B50": {
   "name": "usnd::CUnknown0046FD30::fv_vUnknown40",
   "src": "src/SND/sndcpcstaticsample.cpp",
@@ -28535,6 +30019,13 @@
   "name": "COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes",
   "src": "src/COL/CsSphElt.c",
   "len": 537,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0056FD50": {
+  "name": "usnd::CDefPrgDbgInterf::fv_vNewPrgObj",
+  "src": "src/SND/sndcprgdbgctrl.cpp",
+  "len": 3,
   "verdict": "EXACT",
   "diffs": 0
  },

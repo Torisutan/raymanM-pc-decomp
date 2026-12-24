@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-CUUID DAT_00626B8C(0, 0);
+CUUID usnd::CUUID::ms_NULL(0, 0);
 
 /* 0x0046C1B0 */
 usnd::CUUID::CUUID(void)

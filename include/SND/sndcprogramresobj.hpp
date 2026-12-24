@@ -153,12 +153,22 @@ public:
 class CPrgDbgInterf
 {
 public:
-    CPrgDbgInterf(void);
     virtual ~CPrgDbgInterf();
     virtual void fv_vHdlrCall(CProgExecContext &ro_Context, const sstring &ro_Name) = 0;
     virtual void fv_vNewPrgObj(CResObj *po_ResObj) = 0;
     virtual void fv_vSetPrgDbgMode(unsigned int uiMode) = 0;
     virtual void fv_vOutput(CProgExecContext &ro_Context, const sstring &ro_Text) = 0;
+};
+
+class CDefPrgDbgInterf : public CPrgDbgInterf
+{
+public:
+    CDefPrgDbgInterf(void);
+    virtual ~CDefPrgDbgInterf();
+    virtual void fv_vHdlrCall(CProgExecContext &ro_Context, const sstring &ro_Name);
+    virtual void fv_vNewPrgObj(CResObj *po_ResObj);
+    virtual void fv_vSetPrgDbgMode(unsigned int uiMode);
+    virtual void fv_vOutput(CProgExecContext &ro_Context, const sstring &ro_Text);
 };
 
 class CPrgDbgCtrl
@@ -167,6 +177,7 @@ public:
     static CPrgDbgCtrl &fs_roGetInst(void);
     CPrgDbgInterf &f_roGetInterf(void) { return *ms_poInterf; }
     static CPrgDbgInterf *ms_poInterf;
+    static CDefPrgDbgInterf ms_oUnknown00627450;
 };
 }
 

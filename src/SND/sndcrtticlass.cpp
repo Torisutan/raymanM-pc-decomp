@@ -18,6 +18,8 @@ const CClassInfo &usnd::CRTTIClass::fv_roGetClassInfo(void) const
     return fs_roGetPrivateClassInfo();
 }
 
+const CClassInfo &usnd::CRTTIClass::ms_oClassInfo = fs_roGetPrivateClassInfo();
+
 /* 0x00485F20 */
 const CClassInfo &usnd::CRTTIClass::fs_roGetPrivateClassInfo(void)
 {

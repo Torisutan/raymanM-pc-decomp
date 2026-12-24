@@ -126,7 +126,7 @@ CLookupElement &usnd::CIdObjPtrMgr::f_roAddIdObjReference(const CUUID &ro_Id)
 {
     CLookupElement &ro_Element = f_roFindOrCreateLUTElement(ro_Id);
 
-    if (!(DAT_00626B8C == ro_Element.m_oId))
+    if (!(CUUID::ms_NULL == ro_Element.m_oId))
         ro_Element.m_iNbReferences++;
     return ro_Element;
 }

@@ -2,6 +2,8 @@
 
 using namespace usnd;
 
+const CClassInfo &usnd::CPCWaveFileIdObj::ms_oClassInfo = fs_roGetPrivateClassInfo();
+
 /* 0x00470080 */
 const CClassInfo &usnd::CPCWaveFileIdObj::fs_roGetPrivateClassInfo(void)
 {

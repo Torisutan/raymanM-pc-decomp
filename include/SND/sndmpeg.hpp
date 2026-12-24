@@ -97,6 +97,11 @@ public:
     CUnknown004975B0(unsigned int uiNbChannels, CUnknown0048F6F0 *po_Args);
     ~CUnknown004975B0();
     float *FUN_00497630(unsigned int *p_uiSize);
+    void f_vAppend(unsigned int uiChannel, float fSample)
+    {
+        *(float *)((char *)m_p_fBuffer + m_a2_uiPos[uiChannel]) = fSample;
+        m_a2_uiPos[uiChannel] += m_uiNbChannels << 2;
+    }
     void FUN_0056FD50(int iUnknown);
     unsigned int m_a2_uiPos[2];
     unsigned int m_uiNbChannels;
@@ -359,6 +364,14 @@ void FUN_0049AA50(float *p_fIn, float *p_fOut, int iBlockType);
 
 extern const float g_a8192_fMpegPowers[8192];
 extern const float g_a64_fMpegScales[64];
+
+class CUnknown0049A600
+{
+public:
+    CUnknown0049A600(unsigned int uiUnknown);
+    bool         m_bUnknown0;
+    unsigned int m_uiUnknown4;
+};
 }
 
 #endif

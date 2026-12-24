@@ -195,6 +195,45 @@ def obj_functions(obj):
             end = max([len(raw.rstrip(b"\x90\xcc"))] + [r["off"] + 4 for r in relocs])
             raw = raw[:end]  # drop /Gy alignment padding
             out[name] = (raw, [r["off"] for r in relocs], [(r["off"], r["target"]) for r in relocs])
+    out.update(init_functions(obj, coff))
+    return out
+
+
+def init_functions(obj, coff):
+    """The `_$E<n>` helpers VC6 writes for a global that is set up at run time, as in obj_functions.
+    <n> changes with every edit of the file, so they are named after the global (a static one also after the file):
+    X$init (listed in .CRT$XCU), X$construct, X$atexit (registers the destructor), X$destruct."""
+    _data, sections, symbols = coff
+    kinds = {s["name"]: s for s in symbols}
+    helpers = {s["name"] for s in symbols if s["sclass"] == 3 and s["secnum"] > 0 and s["name"].startswith("_$E")}
+
+    def load(sym):
+        raw, relocs, _sec = objfn.extract(obj, sym, coff)
+        end = max([len(raw.rstrip(b"\x90\xcc"))] + [r["off"] + 4 for r in relocs])
+        return raw[:end], [r["off"] for r in relocs], [(r["off"], r["target"]) for r in relocs]
+
+    out = {}
+    if not helpers:
+        return out
+    code = {h: load(h) for h in helpers}
+    called = {t for c in code.values() for _off, t in c[2] if t in helpers}
+    for init in sorted(helpers - called):
+        parts = [t for _off, t in code[init][2] if t in helpers]
+        if not parts:
+            continue
+        roles = {init: "init", parts[0]: "construct"}
+        for reg in parts[1:]:
+            roles[reg] = "atexit"
+            roles.update({t: "destruct" for _off, t in code[reg][2] if t in helpers})
+        data = [t for _off, t in code[parts[0]][2]
+                if kinds[t]["typ"] != 0x20 and "@?" not in t and not t.startswith(("__imp_", "__real@", "_$S", "$SG", "??_"))]
+        if not data:
+            continue
+        var = fn_name(data[-1])
+        if kinds[data[-1]]["sclass"] == 3:
+            var += "@" + os.path.splitext(os.path.basename(obj))[0]
+        for sym, role in roles.items():
+            out["%s$%s" % (var, role)] = code[sym]
     return out
 
 

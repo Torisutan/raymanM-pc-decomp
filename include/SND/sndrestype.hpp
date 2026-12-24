@@ -161,6 +161,7 @@ public:
     virtual CResType &fv_roGetResType(void);
     virtual CResObj *fv_poCreateResObj(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static const CClassInfo &ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     void FUN_00472110(const CUUID &ro_Id);
     void FUN_00472250(CVarData *po_Data, const sstring &ro_Name);
@@ -185,6 +186,7 @@ public:
     virtual CResType &fv_roGetResType(void);
     virtual CResObj *fv_poCreateResObj(void);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
+    static const CClassInfo &ms_oClassInfo;
     static CRTTIClass *fs_poCreateObj(void);
     unsigned char *f_pcGetDataPtr(void);
     unsigned int FUN_00473D30(void) const;

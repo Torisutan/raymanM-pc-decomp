@@ -2,6 +2,8 @@
 
 using namespace usnd;
 
+const CClassInfo &usnd::CPCWavResData::ms_oClassInfo = fs_roGetPrivateClassInfo();
+
 /* 0x0046F9C0 */
 const CClassInfo &usnd::CPCWavResData::fs_roGetPrivateClassInfo(void)
 {
@@ -31,7 +33,7 @@ const CClassInfo &usnd::CPCWavResData::fv_roGetClassInfo(void) const
 usnd::CPCWavResData::~CPCWavResData()
 {
     FUN_0046FF90();
-    if (!(DAT_00626B8C == m_oWaveFile.f_roGetId()))
+    if (!(CUUID::ms_NULL == m_oWaveFile.f_roGetId()))
     {
         delete (CWaveFileIdObj *)m_oWaveFile;
         m_oWaveFile = NULL;

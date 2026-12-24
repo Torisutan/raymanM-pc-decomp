@@ -204,7 +204,7 @@ void fn_vStandardGameSetIsActive(MS_tdxHandleToStandardGame h_StdGame,unsigned c
 
 INLINE
 enum tdeObjectinitInit_ fn_eStandardGameGetInitFlagWhenOutOfZone(MS_tdxHandleToStandardGame h_StdGame)
-    { return(h_StdGame->eInitFlagWhenOutOfZone); }
+    { return (enum tdeObjectinitInit_)(h_StdGame->eInitFlagWhenOutOfZone); }
 
 INLINE
 void fn_vStandardGameSetInitFlagWhenOutOfZone(MS_tdxHandleToStandardGame h_StdGame,enum tdeObjectinitInit_ eInitFlagWhenOutOfZone)
@@ -212,7 +212,7 @@ void fn_vStandardGameSetInitFlagWhenOutOfZone(MS_tdxHandleToStandardGame h_StdGa
 
 INLINE
 enum tdeObjectinitInit_ fn_eStandardGameGetInitFlagWhenDeadOrTaken(MS_tdxHandleToStandardGame h_StdGame)
-    { return(h_StdGame->eInitFlagWhenDeadOrTaken); }
+    { return (enum tdeObjectinitInit_)(h_StdGame->eInitFlagWhenDeadOrTaken); }
 
 INLINE
 void fn_vStandardGameSetInitFlagWhenDeadOrTaken(MS_tdxHandleToStandardGame h_StdGame,enum tdeObjectinitInit_ eInitFlagWhenDeadOrTaken)

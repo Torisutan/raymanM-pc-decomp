@@ -138,7 +138,7 @@ bool usnd::FUN_0046E720(IDirectSoundBuffer *p_stBuffer, unsigned int uiPos, void
     return p_stBuffer->Unlock(pv_Part1, ulSize1, pv_Part2, ulSize2) >= 0 ? true : false;
 }
 
-slist<CUnknown0047DFF0 *> usnd::CUnknown0047DFF0::ms_oUnknown00626CA0(0);
+slist<CUnknown0047DFF0 *> usnd::CUnknown0047DFF0::ms_oUnknown00626CA0;
 CCritSect usnd::CUnknown0047DFF0::ms_oUnknown00626CA8;
 
 const int usnd::CUnknown0047DFF0::ms_iUnknown0058439C = 1;

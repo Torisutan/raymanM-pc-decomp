@@ -3,6 +3,8 @@
 
 using namespace usnd;
 
+const CClassInfo &usnd::CProgramResData::ms_oClassInfo = fs_roGetPrivateClassInfo();
+
 /* 0x00472F70 */
 const CClassInfo &usnd::CProgramResData::fs_roGetPrivateClassInfo(void)
 {
