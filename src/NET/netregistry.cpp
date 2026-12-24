@@ -1,16 +1,6 @@
 #include "NET/netshared.hpp"
 #include <stdlib.h>
 
-struct tdstUnknownDelete
-{
-    template <class T> void operator()(T &r_oPair) { delete r_oPair.second; }
-};
-
-template <class M> inline void fn_vUnknownInlined(M &r_oMap)
-{
-    _STL::for_each(r_oMap.begin(), r_oMap.end(), tdstUnknownDelete());
-}
-
 CUnknown007661E0::CUnknown007661E0(int iUnknown) : m_iUnknown48(iUnknown)
 {
     DAT_007661E0 = this;

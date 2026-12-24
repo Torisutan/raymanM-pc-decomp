@@ -7,6 +7,7 @@ class CUnknown00544800
 {
 public:
     CUnknown00544800(unsigned char *p_ucData, unsigned int uiNbBytes);
+    unsigned long FUN_00542600(unsigned int uiNbBits);
     void FUN_00544F60(unsigned char *p_ucData, unsigned int uiFirstBit, unsigned int uiNbBits);
     unsigned char *m_p_ucData;
     int            m_iNbBits;
@@ -14,12 +15,18 @@ public:
     int            m_iNbCurrent;
 };
 
-class CUnknown00544A40
+class CUnknownNetMemory
 {
 public:
     void *operator new(size_t uiSize) { return HMU_fn_p_vMalloc(uiSize, 1); }
     void operator delete(void *p_vMem) { if (p_vMem) HMU_fn_vFree(&p_vMem, 1); }
+};
+
+class CUnknown00544A40 : public CUnknownNetMemory
+{
+public:
     CUnknown00544A40(unsigned int uiNbBits);
+    void FUN_00542290(unsigned long ulValue, unsigned int uiNbBits);
     void FUN_00545010(unsigned char *p_ucData, unsigned int uiFirstBit, unsigned int uiNbBits);
     _STL::vector<unsigned char> m_oData;
     unsigned long               m_ulCurrent;
@@ -46,6 +53,7 @@ void          FUN_00544C90(CUnknown00544A40 *po_Bits, const unsigned char *p_ucD
 void          FUN_00544CC0(CUnknown00544A40 *po_Bits, const unsigned char *p_ucData, unsigned int uiNbBits);
 void          FUN_00544D20(CUnknown00544A40 *po_Bits, const char *szText, unsigned int uiNbBits);
 void          FUN_00544D60(CUnknown00544A40 *po_Bits, CUnknown00544A40 *po_Other);
+unsigned char *fn_p_ucUnknown00544A40Data(CUnknown00544A40 *po_Bits);
 unsigned int  FUN_00544DA0(CUnknown00544A40 *po_Bits);
 unsigned int  FUN_00544DC0(CUnknown00544A40 *po_Bits);
 int           FUN_00544DE0(CUnknown00544800 *po_Bits);

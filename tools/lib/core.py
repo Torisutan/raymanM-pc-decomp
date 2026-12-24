@@ -389,8 +389,8 @@ def symbol_refs(code, targets, pe, va):
         near = va + off + 4 + int.from_bytes(raw, "little", signed=True)
         branch = code[off - 1] in (0xE8, 0xE9) or (off > 1 and code[off - 2] == 0x0F and 0x80 <= code[off - 1] <= 0x8F)
         addr = near if branch and pe.is_code(near) else int.from_bytes(raw, "little") - ours
-        # constructors keep the decorated name: only it tells overloads apart
-        out.append((sym if sym.startswith("??0") else fn_name(sym), addr & 0xFFFFFFFF))
+        # constructors and STLport's function templates keep the decorated name: only it tells overloads apart
+        out.append((sym if sym.startswith("??0") or "@_STL@@Y" in sym else fn_name(sym), addr & 0xFFFFFFFF))
     return out
 
 

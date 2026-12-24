@@ -5,6 +5,7 @@
 
 #include <math.h>
 #include "NET/netmap.hpp"
+#include "NET/netstring.hpp"
 
 extern "C"
 {
@@ -94,13 +95,67 @@ public:
     int                              m_iUnknown54;
 };
 
+class CUnknown005480F0
+{
+public:
+    CUnknown005480F0(void) : m_ulFlag(0) {}
+    CUnknown005480F0(unsigned long ulFlag);
+    unsigned long m_ulFlag;
+};
+
+struct tdstUnknown00548100
+{
+    tdstUnknown00548100(const CUnknown005480F0 &r_oType, class CUnknown00544A40 *po_Bits) : m_oType(r_oType), m_po_Bits(po_Bits) {}
+    CUnknown005480F0        m_oType;
+    class CUnknown00544A40 *m_po_Bits;
+    void FUN_0054EF70(void);
+};
+
+struct tdstUnknown00548240
+{
+    tdstUnknown00548240(const CUnknown005480F0 &r_oType, class CUnknown00544A40 *po_Bits, const CUnknown005480F0 &r_oUnknown8, unsigned long ulUnknownC)
+        : m_oType(r_oType), m_po_Bits(po_Bits), m_oUnknown8(r_oUnknown8), m_ulUnknownC(ulUnknownC)
+    {
+    }
+    CUnknown005480F0        m_oType;
+    class CUnknown00544A40 *m_po_Bits;
+    CUnknown005480F0        m_oUnknown8;
+    unsigned long           m_ulUnknownC;
+    void FUN_0054EF70(void);
+};
+
 class CUnknown005426B0
 {
 public:
+    void fn_vUnknownInlinedAdd(const tdstUnknown00548100 &r_stMessage) { m_oUnknown8.push_back(r_stMessage); }
+    void fn_vUnknownInlinedAdd(const tdstUnknown00548240 &r_stMessage) { m_oUnknown14.push_back(r_stMessage); }
+    CUnknown005426B0(void);
+    virtual ~CUnknown005426B0();
+    virtual void fv_vUnknown4(class CUnknown00544A40 *po_Bits) = 0;
+    virtual void fv_vUnknown8(class CUnknown00544A40 *po_Bits) = 0;
+    virtual void fv_vUnknownC(unsigned long ulType, class CUnknown00544800 *po_Bits) = 0;
+    unsigned long FUN_00541D90(void);
+    void          FUN_00541DA0(void);
+    void          FUN_00541EA0(void);
+    void          FUN_00542320(class CUnknown00544800 *po_Bits);
+    unsigned long FUN_00542630(void);
     double FUN_005426B0(void);
     double FUN_00542730(void);
     double FUN_00542780(void);
-    int           m_aiUnknown0[20];
+    _STL::vector<tdstUnknown00548100>  m_oUnknown8;
+    _STL::vector<tdstUnknown00548240>  m_oUnknown14;
+    unsigned long m_ulUnknown20;
+    unsigned long m_ulUnknown24;
+    unsigned long m_ulUnknown28;
+    unsigned long m_ulUnknown2C;
+    unsigned long m_ulUnknown30;
+    unsigned long m_ulUnknown34;
+    int           m_iUnknown38;
+    unsigned long m_ulUnknown3C;
+    unsigned long m_ulUnknown40;
+    unsigned long m_ulUnknown44;
+    unsigned long m_ulUnknown48;
+    unsigned long m_ulUnknown4C;
     unsigned long m_ulNbUnknown50;
     unsigned long m_ulNbUnknown54;
     unsigned long m_ulStart;
@@ -113,47 +168,120 @@ public:
     double        m_dRate2;
 };
 
-struct tdstUnknown0049B500
+struct tdstUnknownDelete
 {
-    int m_aiUnknown0[15];
+    template <class T> void operator()(T &r_oPair) { delete r_oPair.second; }
+};
+
+template <class M> inline void fn_vUnknownInlined(M &r_oMap)
+{
+    _STL::for_each(r_oMap.begin(), r_oMap.end(), tdstUnknownDelete());
+}
+
+namespace _STL
+{
+class runtime_error;
+}
+
+class CUnknown005984E0
+{
+public:
+    NET_M_UnknownNewDelete
+    CUnknown005984E0(const char *szName) : m_oName(szName), m_ulUnknown10(0), m_ulUnknown14(0) {}
+    virtual ~CUnknown005984E0() {}
+    void FUN_0054DA70(unsigned long ulUnknown10, unsigned long ulUnknown14);
+    _STL::string  m_oName;
+    unsigned long m_ulUnknown10;
+    unsigned long m_ulUnknown14;
+};
+
+class CUnknown00598678;
+
+class CUnknown0059852C
+{
+public:
+    NET_M_UnknownNewDelete
+    CUnknown0059852C(void) : m_poSession(NULL) {}
+    virtual ~CUnknown0059852C() {}
+    virtual void fv_vUnknown4(CUnknown00598678 *po_Session) { m_poSession = po_Session; }
+    virtual void fv_vUnknown8(void) { m_poSession = NULL; }
+    virtual void fv_vUnknownC(void) = 0;
+    virtual bool fv_bUnknown10(void) = 0;
+    virtual void fv_vUnknown14(void) = 0;
+    virtual void fv_vUnknown18(void) = 0;
+    virtual void fv_vUnknown1C(unsigned long ulPlayer) {}
+    virtual void fv_vUnknown20(class CUnknown00544A40 *po_Bits) {}
+    virtual void fv_vUnknown24(class CUnknown00544A40 *po_Bits) {}
+    virtual void fv_vUnknown28(unsigned long ulPlayer, class CUnknown00544A40 *po_Bits) {}
+    virtual void fv_vUnknown2C(unsigned long ulPlayer, class CUnknown00544A40 *po_Bits) {}
+    void FUN_0054E4A0(unsigned long ulPlayer, class CUnknown00544800 *po_Bits);
+    CUnknown00598678 *m_poSession;
+    _STL::string      m_oName;
+};
+
+class CUnknown0049B500 : public CUnknown0059852C
+{
+public:
+    int m_aiUnknown14[10];
     int m_iUnknown3C;
 };
 
-struct tdstUnknown0049CA20
-{
-    int   m_iUnknown0;
-    char *m_szUnknown4;
-};
-
-class CUnknown0054E860
+class CUnknown00598678
 {
 public:
-    virtual ~CUnknown0054E860();
-    virtual void fv_vUnknown4(void);
-    virtual tdstUnknown0049CA20 *fv_poUnknown8(long lPlayer);
-    virtual bool fv_bUnknownC(long lPlayer);
+    NET_M_UnknownNewDelete
+    CUnknown00598678(CUnknown0059852C *po_Way);
+    virtual ~CUnknown00598678();
+    virtual long fv_lUnknown4(unsigned long ulPlayer);
+    virtual CUnknown005984E0 *fv_poUnknown8(unsigned long ulPlayer);
+    virtual bool fv_bUnknownC(unsigned long ulPlayer);
     virtual long fv_lUnknown10(void);
     virtual long fv_lUnknown14(void);
-    virtual void fv_vUnknown18(void);
-    virtual void fv_vUnknown1C(void);
-    virtual long fv_lUnknown20(long lPlayer);
-    virtual void fv_vUnknown24(void);
+    virtual void fv_vUnknown18(unsigned long ulUnknown);
+    virtual long fv_lUnknown1C(unsigned long ulPlayer);
+    virtual long fv_lUnknown20(unsigned long ulUnknown);
+    virtual bool fv_bUnknown24(void);
     virtual long fv_lUnknown28(void);
-    virtual void fv_vUnknown2C(void);
-    virtual void fv_vUnknown30(void);
+    virtual int fv_iUnknown2C(void);
+    virtual bool fv_bUnknown30(void);
     virtual void fv_vUnknown34(unsigned long ulTime, bool bUnknown);
-    virtual long fv_lUnknown38(void);
-    int                  m_iUnknown4;
-    int                  m_aiUnknown8[3];
-    tdstUnknown0049B500 *m_p_stUnknown14;
-    int                  m_aiUnknown18[4];
+    virtual long fv_lUnknown38(void) = 0;
+    virtual void fv_vUnknown3C(unsigned long ulPlayer, const char *szName);
+    virtual CUnknown005984E0 *fv_poUnknown40(unsigned long ulPlayer, const char *szName);
+    virtual void fv_vUnknown44(unsigned long ulPlayer);
+    virtual void fv_vUnknown48(void);
+    virtual void fv_vUnknown4C(unsigned long ulPlayer, class CUnknown00544800 *po_Bits) = 0;
+    virtual void fv_vUnknown50(unsigned long ulPlayer) {}
+    virtual void fv_vUnknown54(unsigned long ulPlayer) {}
+    virtual void fv_vUnknown58(void) {}
+    virtual void fv_vUnknown5C(void);
+    void FUN_0054E150(unsigned long ulPlayer, unsigned long ulUnknown, const char *szName);
+    int               m_iState;
+    unsigned long     m_ulUnknown8;
+    unsigned long     m_ulUnknownC;
+    bool              m_bUnknown10;
+    CUnknown0059852C *m_poWay;
+    _STL::map<unsigned long, CUnknown005984E0 *> m_oPlayers;
 };
 
-class CUnknown0054C9F0 : public CUnknown0054E860
+class CUnknown00598460;
+
+class CUnknown00598480 : public CUnknown00598678, public CUnknown005426B0
 {
 public:
-    virtual ~CUnknown0054C9F0();
-    CUnknown005426B0 m_oUnknown28;
+    CUnknown00598480(CUnknown0059852C *po_Way);
+    virtual ~CUnknown00598480();
+    virtual long fv_lUnknown28(void);
+    virtual void fv_vUnknown34(unsigned long ulTime, bool bUnknown);
+    virtual long fv_lUnknown38(void);
+    virtual CUnknown005984E0 *fv_poUnknown40(unsigned long ulPlayer, const char *szName);
+    virtual void fv_vUnknown4C(unsigned long ulPlayer, class CUnknown00544800 *po_Bits);
+    virtual void fv_vUnknown5C(void);
+    virtual void fv_vUnknown4(class CUnknown00544A40 *po_Bits);
+    virtual void fv_vUnknown8(class CUnknown00544A40 *po_Bits);
+    virtual void fv_vUnknownC(unsigned long ulType, class CUnknown00544800 *po_Bits);
+    void FUN_00547E40(unsigned long ulType, CUnknown00598460 *po_Message);
+    _STL::map<unsigned long, CUnknown00598460 *> m_oMessages;
 };
 
 class CUnknown004A20D0
@@ -161,14 +289,6 @@ class CUnknown004A20D0
 public:
     CUnknown004A20D0(int iUnknown1, int iUnknown2, unsigned char ucUnknown, int iUnknown3, int iUnknown4);
     ~CUnknown004A20D0();
-};
-
-class CUnknown005480F0
-{
-public:
-    CUnknown005480F0(void) : m_ulFlag(0) {}
-    CUnknown005480F0(unsigned long ulFlag);
-    unsigned long m_ulFlag;
 };
 
 struct tdstUnknown00545740Element
@@ -304,18 +424,21 @@ public:
 class CUnknown00598460
 {
 public:
+    void fn_vUnknownInlinedSession(CUnknown00598480 *po_Session) { m_poSession = po_Session; }
+    void fn_vUnknownInlinedType(unsigned long ulType) { m_iUnknown4 = ulType; }
     NET_M_UnknownNewDelete
-    CUnknown00598460(void) : m_poSession(NULL), m_iUnknownC(0), m_iUnknown10(100) {}
+    CUnknown00598460(void) : m_poSession(NULL), m_ulUnknownC(0), m_ulUnknown10(100) {}
     virtual void fv_vUnknown0(unsigned long ulTime) {}
     virtual void fv_vUnknown4(class CUnknown00544800 *po_Bits) = 0;
     virtual void fv_vUnknown8(void) = 0;
     virtual ~CUnknown00598460() {}
+    bool FUN_005479E0(unsigned long ulTime);
     void FUN_00547FE0(class CUnknown00544A40 *po_Bits, unsigned long ulUnknown1, unsigned long ulUnknown2);
     void FUN_00548080(class CUnknown00544A40 *po_Bits);
     int               m_iUnknown4;
-    CUnknown0054E860 *m_poSession;
-    int               m_iUnknownC;
-    int               m_iUnknown10;
+    CUnknown00598480 *m_poSession;
+    unsigned long     m_ulUnknownC;
+    unsigned long     m_ulUnknown10;
 };
 
 class CUnknown0059574C
@@ -386,18 +509,13 @@ class CUnknown0054D980 : public CUnknown00598460
 {
 public:
     CUnknown0054D980(void);
-    virtual void fv_vUnknown0(unsigned long ulTime);
-    virtual void fv_vUnknown8(void);
+    virtual void fv_vUnknown0(unsigned long ulTime) {}
+    virtual void fv_vUnknown8(void) {}
     virtual ~CUnknown0054D980();
+    virtual void fv_vUnknown10(char *szText);
 };
 
-class CUnknown0054D9E0 : public CUnknown0054D980
-{
-public:
-    void FUN_0054D9E0(char *szText);
-};
-
-class CUnknown006276B4 : public CUnknown0054D9E0
+class CUnknown006276B4 : public CUnknown0054D980
 {
 public:
     CUnknown006276B4(void);
@@ -414,13 +532,15 @@ inline CUnknown004A2060 *CUnknown004A1F30::fn_poUnknownInlined(unsigned long ulV
 extern CUnknown0049F290 *DAT_006276AC;
 extern CUnknown004A1580 *DAT_006276B0;
 extern CUnknown006276B4 *DAT_006276B4;
-extern CUnknown0054C9F0 *DAT_0062757C;
+extern CUnknown00598480 *DAT_0062757C;
 extern CUnknown007661E0 *DAT_007661E0;
-extern CUnknown0054E860 *DAT_007661E4;
+extern CUnknown00598480 *DAT_007661E4;
 
 extern CUnknown006275C0 *DAT_00627698;
 
 unsigned long FUN_005426A0(void);
+void FUN_0054E500(const char *szText);
+void FUN_00548500(int iError);
 void FUN_0054E500(const char *szText);
 int __stdcall FUN_004A3E60(char *szText);
 void FUN_004AE720(void);

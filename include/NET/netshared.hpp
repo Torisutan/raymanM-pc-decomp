@@ -66,6 +66,7 @@ public:
 class CUnknown0054CEA0
 {
 public:
+    NET_M_UnknownNewDelete
     CUnknown0054CEA0(void);
     unsigned long m_ulFlags;
 };

@@ -225,5 +225,5 @@ void CUnknown006276B4::fv_vUnknown4(CUnknown00544800 *po_Bits)
 
 void CUnknown006276B4::fv_vUnknown10(char *szText)
 {
-    FUN_0054D9E0(szText);
+    CUnknown0054D980::fv_vUnknown10(szText);
 }

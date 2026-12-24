@@ -64,7 +64,7 @@ extern "C" long FUN_0049B500(char *szText1, char *szText2, long lNbPlayers)
         FUN_0049CFD0()->FUN_0049DB10(1);
         if (FUN_0049B680())
         {
-            DAT_006276AC->m_iUnknown10 = DAT_0062757C->m_p_stUnknown14->m_iUnknown3C;
+            DAT_006276AC->m_iUnknown10 = ((CUnknown0049B500 *)DAT_0062757C->m_poWay)->m_iUnknown3C;
             DAT_006276AC->m_bUnknown50 = true;
             DAT_006276AC->FUN_0049F820(szText1, szText2, (unsigned char)lNbPlayers);
             return 1;
@@ -105,7 +105,7 @@ extern "C" void FUN_0049B6A0(void)
     if (DAT_006276AC)
     {
         DAT_006276AC->fv_vUnknown4();
-        if (DAT_0062757C && DAT_0062757C->m_iUnknown4 == 3)
+        if (DAT_0062757C && DAT_0062757C->m_iState == 3)
         {
             if (DAT_00627580 == 0)
             {
@@ -280,7 +280,7 @@ extern "C" void FUN_0049c940(HIE_tdstSuperObject *hPerso, long bUnknown)
 extern "C" long FUN_0049C970(void)
 {
     if (DAT_0062757C)
-        return DAT_0062757C->m_iUnknown4;
+        return DAT_0062757C->m_iState;
     return 0;
 }
 
@@ -328,7 +328,7 @@ extern "C" char *FUN_0049CA20(unsigned char ucPlayer)
     }
     if (!DAT_0062757C->fv_bUnknownC(lPlayer))
         return "< Unknown >";
-    return DAT_0062757C->fv_poUnknown8(lPlayer)->m_szUnknown4;
+    return DAT_0062757C->fv_poUnknown8(lPlayer)->m_oName._M_start;
 }
 
 extern "C" long FUN_0049CAB0(void)
@@ -342,21 +342,21 @@ extern "C" float FUN_0049CAD0(void)
 {
     if (!DAT_0062757C)
         return 0.0f;
-    return (float)DAT_0062757C->m_oUnknown28.FUN_005426B0();
+    return (float)DAT_0062757C->FUN_005426B0();
 }
 
 extern "C" char FUN_0049CAF0(void)
 {
     if (!DAT_0062757C)
         return 0;
-    return (char)DAT_0062757C->m_oUnknown28.FUN_00542730();
+    return (char)DAT_0062757C->FUN_00542730();
 }
 
 extern "C" float FUN_0049CB10(void)
 {
     if (!DAT_0062757C)
         return 0.0f;
-    return (float)DAT_0062757C->m_oUnknown28.FUN_00542780();
+    return (float)DAT_0062757C->FUN_00542780();
 }
 
 void *__stdcall FUN_0049CB30(size_t uiSize)

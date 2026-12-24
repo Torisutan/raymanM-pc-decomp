@@ -134,8 +134,8 @@ void CUnknown006275C0::FUN_0049DAC0(void)
 {
     if (DAT_0062757C)
     {
-        if (DAT_0062757C->m_iUnknown4 != 0)
-            DAT_0062757C->fv_vUnknown30();
+        if (DAT_0062757C->m_iState != 0)
+            DAT_0062757C->fv_bUnknown30();
         if (DAT_0062757C)
             delete DAT_0062757C;
         DAT_0062757C = NULL;

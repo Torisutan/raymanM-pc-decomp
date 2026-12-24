@@ -28,6 +28,41 @@ inline void *__copy_trivial(const void *__first, const void *__last, void *__res
     return (__last == __first) ? __result : ((char *)memmove(__result, __first, ((const char *)__last - (const char *)__first))) + ((const char *)__last - (const char *)__first);
 }
 
+template <class _Tp> inline _Tp *__copy(_Tp *__first, _Tp *__last, _Tp *__result)
+{
+    for (ptrdiff_t __n = __last - __first; __n > 0; --__n)
+    {
+        *__result = *__first;
+        ++__first;
+        ++__result;
+    }
+    return __result;
+}
+
+template <class _Tp> inline _Tp *copy(_Tp *__first, _Tp *__last, _Tp *__result) { return __copy(__first, __last, __result); }
+
+inline unsigned char *copy(unsigned char *__first, unsigned char *__last, unsigned char *__result) { return (unsigned char *)__copy_trivial(__first, __last, __result); }
+inline unsigned char *uninitialized_copy(const unsigned char *__first, const unsigned char *__last, unsigned char *__result) { return (unsigned char *)__copy_trivial(__first, __last, __result); }
+
+inline void *__copy_trivial_backward(const void *__first, const void *__last, void *__result)
+{
+    const ptrdiff_t _Num = (const char *)__last - (const char *)__first;
+
+    return (_Num > 0) ? memmove((char *)__result - _Num, __first, _Num) : __result;
+}
+
+inline void fill(unsigned char *__first, unsigned char *__last, const unsigned char &__value)
+{
+    unsigned char __tmp = __value;
+
+    memset(__first, __tmp, __last - __first);
+}
+inline unsigned char *uninitialized_fill_n(unsigned char *__first, size_t __n, const unsigned char &__value)
+{
+    fill(__first, __first + __n, __value);
+    return __first + __n;
+}
+
 template <class _Size, class _Tp> inline _Tp *fill_n(_Tp *__first, _Size __n, const _Tp &__value)
 {
     for (; __n > 0; --__n, ++__first)
@@ -135,6 +170,12 @@ template <class _Tp> class _Vector_base
 {
 public:
     _Vector_base(const allocator<_Tp> &__a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp *)0) {}
+    _Vector_base(size_t __n, const allocator<_Tp> &__a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp *)0)
+    {
+        _M_start = _M_end_of_storage.allocate(__n);
+        _M_finish = _M_start;
+        _M_end_of_storage._M_data = _M_start + __n;
+    }
     ~_Vector_base()
     {
         _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
@@ -152,8 +193,10 @@ public:
     typedef value_type *iterator;
     typedef size_t      size_type;
     typedef typename __type_traits<_Tp>::is_POD_type _IsPODType;
-    explicit vector(const allocator<_Tp> &__a = allocator<_Tp>()) : _Vector_base<_Tp>(__a) {}
+    vector(void) : _Vector_base<_Tp>(allocator<_Tp>()) {}
+    vector(const vector<_Tp> &__x) : _Vector_base<_Tp>(__x.size(), __x.get_allocator()) { _M_finish = uninitialized_copy(__x._M_start, __x._M_finish, _M_start); }
     ~vector() {}
+    allocator<_Tp> get_allocator(void) const { return allocator<_Tp>((const allocator<_Tp> &)_M_end_of_storage); }
     iterator begin(void) { return _M_start; }
     iterator end(void) { return _M_finish; }
     size_type size(void) const { return size_type(_M_finish - _M_start); }
@@ -187,6 +230,24 @@ public:
         else
             _M_insert_overflow(_M_finish, __x, _IsPODType(), 1UL, true);
     }
+    iterator erase(iterator __first, iterator __last)
+    {
+        pointer __i = copy(__last, _M_finish, __first);
+
+        _M_finish = __i;
+        return __first;
+    }
+    void insert(iterator __pos, size_type __n, const _Tp &__x) { _M_fill_insert(__pos, __n, __x); }
+    void resize(size_type __new_size, const _Tp &__x)
+    {
+        if (__new_size < size())
+            erase(begin() + __new_size, end());
+        else
+            insert(end(), __new_size - size(), __x);
+    }
+    void resize(size_type __new_size) { resize(__new_size, _Tp()); }
+    void _M_fill_insert(iterator __position, size_type __n, const _Tp &__x);
+    void clear(void) { erase(begin(), end()); }
     void _M_insert_overflow(pointer __position, const _Tp &__x, __false_type, size_type __fill_len, bool __atend = false)
     {
         const size_type __old_size = size();
@@ -256,6 +317,37 @@ template <class _Tp> _Tp *vector<_Tp>::_M_allocate_and_copy(size_type __n, const
     {
         _M_end_of_storage.deallocate(__result, __n);
         throw;
+    }
+}
+
+template <class _Tp> void vector<_Tp>::_M_fill_insert(_Tp *__position, size_t __n, const _Tp &__x)
+{
+    if (__n != 0)
+    {
+        if (size_type(_M_end_of_storage._M_data - _M_finish) >= __n)
+        {
+            _Tp             __x_copy = __x;
+            const size_type __elems_after = _M_finish - __position;
+            pointer         __old_finish = _M_finish;
+
+            if (__elems_after > __n)
+            {
+                __copy_trivial(_M_finish - __n, _M_finish, _M_finish);
+                _M_finish += __n;
+                __copy_trivial_backward(__position, __old_finish - __n, __old_finish);
+                fill(__position, __position + __n, __x_copy);
+            }
+            else
+            {
+                uninitialized_fill_n(_M_finish, __n - __elems_after, __x_copy);
+                _M_finish += __n - __elems_after;
+                __copy_trivial(__position, __old_finish, _M_finish);
+                _M_finish += __elems_after;
+                fill(__position, __old_finish, __x_copy);
+            }
+        }
+        else
+            _M_insert_overflow(__position, __x, _IsPODType(), __n);
     }
 }
 }

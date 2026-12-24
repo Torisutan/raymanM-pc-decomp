@@ -58,6 +58,22 @@ inline void __distance(_BidirectionalIterator __first, _BidirectionalIterator __
     }
 }
 
+template <class _BidirectionalIterator> inline ptrdiff_t __distance(const _BidirectionalIterator &__first, const _BidirectionalIterator &__last, bidirectional_iterator_tag)
+{
+    _BidirectionalIterator __it(__first);
+    ptrdiff_t              __n = 0;
+
+    while (__it != __last)
+    {
+        ++__it;
+        ++__n;
+    }
+    return __n;
+}
+template <class _InputIterator> inline ptrdiff_t distance(const _InputIterator &__first, const _InputIterator &__last)
+{
+    return __distance(__first, __last, bidirectional_iterator_tag());
+}
 template <class _InputIterator, class _Distance> inline void distance(_InputIterator __first, _InputIterator __last, _Distance &__n)
 {
     __distance(__first, __last, __n, bidirectional_iterator_tag());
