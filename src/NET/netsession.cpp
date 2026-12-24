@@ -1,4 +1,4 @@
-#include "NET/netsession.hpp"
+#include "NET/netshared.hpp"
 #include <windows.h>
 #include <malloc.h>
 
@@ -8,7 +8,7 @@ extern "C" long FUN_0049B680(void);
 extern "C" void *GAM_fn_hGetWindowHandle(void);
 extern "C" void FUN_0049CDA0(void);
 
-#define M_poGetShared(hPerso) ((CUnknown004A2D50 *)((hPerso)->hLinkedObject.p_stCharacter->h_Unknown_2C->hUnknown14))
+#define M_poGetShared(hPerso) ((CUnknown004A2C40 *)((hPerso)->hLinkedObject.p_stCharacter->h_Unknown_2C->hUnknown14))
 
 static tdstUnknown0049B360 DAT_00627578(255);
 unsigned long DAT_00627580;
@@ -166,34 +166,34 @@ extern "C" void FUN_0049B780(HIE_tdstSuperObject *hPerso)
 
 extern "C" void FUN_0049B7A0(HIE_tdstSuperObject *hPerso, unsigned char ucVarId, unsigned short uwValue)
 {
-    tdstUnknown004A1A70 *p_stVar = fn_poUnknownInlined()->FUN_004A1A70(hPerso, ucVarId);
+    CUnknown004A2060 *po_Var = fn_poUnknownInlined()->FUN_004A1A70(hPerso, ucVarId);
 
-    if (p_stVar)
-        p_stVar->m_bUnknown21 = uwValue > 0;
+    if (po_Var)
+        po_Var->m_bUnknown21 = uwValue > 0;
 }
 
-extern "C" void FUN_0049B7E0(HIE_tdstSuperObject *hPerso, void *p_vRequest)
+extern "C" void FUN_0049B7E0(HIE_tdstSuperObject *hPerso, void *p_vVar)
 {
-    fn_poUnknownInlined()->FUN_004A1A00(hPerso, p_vRequest);
+    fn_poUnknownInlined()->FUN_004A1A00(hPerso, (CUnknown004A2060 *)p_vVar);
 }
 
-extern "C" void *FUN_0049B810(unsigned char ucVarId, char *p_cVariable1, char *p_cVariable2, char *p_cVariable3)
+extern "C" void *FUN_0049B810(unsigned char ucVarId, MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stSpeed, MTH3D_tdstVector *p_stUnknown)
 {
-    return new CUnknown004A24D0(ucVarId, p_cVariable1, p_cVariable2, p_cVariable3);
+    return new CUnknown004A24D0(ucVarId, p_stPosition, p_stSpeed, p_stUnknown);
 }
 
 extern "C" void FUN_0049B840(HIE_tdstSuperObject *hPerso, unsigned char ucVarId, long lValue)
 {
     if (hPerso)
     {
-        CUnknown004A2D50 *po_Shared = M_poGetShared(hPerso);
+        CUnknown004A2C40 *po_Shared = M_poGetShared(hPerso);
 
         if (po_Shared)
         {
             CUnknown004A24D0 *po_Var = po_Shared->FUN_004A2E90(ucVarId);
 
             if (po_Var)
-                po_Var->FUN_004A2580(lValue);
+                po_Var->FUN_004A2580((unsigned char)lValue);
         }
     }
 }
@@ -203,16 +203,16 @@ extern "C" long FUN_0049C7F0(HIE_tdstSuperObject *hPerso)
     if (!fn_bUnknownInlined())
         return 1;
 
-    CUnknown004A2D50 *po_Shared = M_poGetShared(hPerso);
+    CUnknown004A2C40 *po_Shared = M_poGetShared(hPerso);
 
     if (po_Shared)
-        return po_Shared->m_iUnknown8;
+        return po_Shared->m_iState;
     return 0;
 }
 
 extern "C" long FUN_0049C840(HIE_tdstSuperObject *hPerso)
 {
-    CUnknown004A2D50 *po_Shared = M_poGetShared(hPerso);
+    CUnknown004A2C40 *po_Shared = M_poGetShared(hPerso);
 
     if (po_Shared)
     {
@@ -226,7 +226,7 @@ extern "C" long FUN_0049C840(HIE_tdstSuperObject *hPerso)
 
 extern "C" long FUN_0049C870(HIE_tdstSuperObject *hPerso, long lVarId)
 {
-    CUnknown004A2D50 *po_Shared = M_poGetShared(hPerso);
+    CUnknown004A2C40 *po_Shared = M_poGetShared(hPerso);
 
     if (po_Shared)
         return po_Shared->FUN_004A2D50(lVarId);
@@ -235,26 +235,26 @@ extern "C" long FUN_0049C870(HIE_tdstSuperObject *hPerso, long lVarId)
 
 extern "C" void FUN_0049C8A0(HIE_tdstSuperObject *hPerso)
 {
-    CUnknown004A2D50 *po_Shared = M_poGetShared(hPerso);
+    CUnknown004A2C40 *po_Shared = M_poGetShared(hPerso);
 
-    if (po_Shared && po_Shared->m_iUnknown8 == 3)
+    if (po_Shared && po_Shared->m_iState == 3)
         po_Shared->FUN_005455D0();
 }
 
 extern "C" void FUN_0049C8C0(HIE_tdstSuperObject *hPerso)
 {
-    CUnknown004A2D50 *po_Shared = M_poGetShared(hPerso);
+    CUnknown004A2C40 *po_Shared = M_poGetShared(hPerso);
 
-    if (po_Shared && po_Shared->m_iUnknown8 == 1)
+    if (po_Shared && po_Shared->m_iState == 1)
         po_Shared->FUN_00545660();
 }
 
 extern "C" long FUN_0049C8E0(HIE_tdstSuperObject *hPerso)
 {
-    CUnknown004A2D50 *po_Shared = M_poGetShared(hPerso);
+    CUnknown004A2C40 *po_Shared = M_poGetShared(hPerso);
 
     if (po_Shared)
-        return po_Shared->m_iUnknown14;
+        return po_Shared->m_ulTime;
     return 0;
 }
 

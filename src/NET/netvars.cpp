@@ -14,11 +14,6 @@ inline void fn_vUnknownInlined(CUnknown00544800 *po_Bits, MTH3D_tdstVector &r_st
     r_stVector.xZ = FUN_00544EC0(po_Bits, iBitsZ, iDecimalsZ);
 }
 
-inline void fn_vUnknownInlined(CUnknown00544A40 *po_Bits, float fValue, int iBits, int iDecimals)
-{
-    FUN_00544F10(po_Bits, fValue, iBits, iDecimals);
-}
-
 inline float fn_fUnknownInlined(CUnknown00544800 *po_Bits, int iBits, int iDecimals)
 {
     return FUN_00544EC0(po_Bits, iBits, iDecimals);
@@ -267,7 +262,7 @@ extern "C" void *FUN_0049C670(unsigned long ulVarId, unsigned long ulFlag, unsig
 
 extern "C" void *FUN_0049C770(unsigned long ulVarId, unsigned long ulFlag, long *p_lVariable)
 {
-    return new CUnknown004A20E0(ulVarId, ulFlag, p_lVariable);
+    return new CUnknown004A20E0(ulVarId, ulFlag, (HIE_tdxHandleToSuperObject *)p_lVariable);
 }
 
 extern "C" void *FUN_0049C7B0(unsigned long ulVarId, unsigned long ulFlag, char *p_cVariable)

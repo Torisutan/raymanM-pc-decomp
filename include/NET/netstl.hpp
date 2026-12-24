@@ -35,6 +35,81 @@ template <class _Size, class _Tp> inline _Tp *fill_n(_Tp *__first, _Size __n, co
     return __first;
 }
 
+struct __true_type
+{
+};
+struct __false_type
+{
+};
+
+template <int _Is> struct __bool2type
+{
+    typedef __true_type _Ret;
+};
+template <> struct __bool2type<0>
+{
+    typedef __false_type _Ret;
+};
+
+struct __two_bytes
+{
+    char __c[2];
+};
+char        __is_plain(const unsigned char *);
+char        __is_plain(const unsigned long *);
+__two_bytes __is_plain(...);
+template <class _Tp> char        __is_pointer(_Tp *const *);
+__two_bytes __is_pointer(...);
+
+template <class _Tp> struct __type_traits
+{
+    typedef typename __bool2type<(sizeof(__is_plain((_Tp *)0)) == 1 || sizeof(__is_pointer((_Tp *)0)) == 1)>::_Ret is_POD_type;
+};
+
+template <class _Tp> inline void _Destroy(_Tp *__pointer) { __pointer->~_Tp(); }
+
+template <class _ForwardIterator> inline void __destroy_aux(_ForwardIterator __first, _ForwardIterator __last, __false_type)
+{
+    for (; __first != __last; ++__first)
+        _Destroy(&*__first);
+}
+
+template <class _ForwardIterator> inline void __destroy_aux(_ForwardIterator, _ForwardIterator, __true_type) {}
+
+template <class _InputIter, class _ForwardIter> inline _ForwardIter __uninitialized_copy(_InputIter __first, _InputIter __last, _ForwardIter __result, __false_type)
+{
+    _ForwardIter __cur = __result;
+    try
+    {
+        for (; __first != __last; ++__first, ++__cur)
+            _Construct(&*__cur, *__first);
+        return __cur;
+    }
+    catch (...)
+    {
+        __destroy_aux(__result, __cur, __false_type());
+        throw;
+    }
+    return __cur;
+}
+
+template <class _ForwardIter, class _Size, class _Tp> inline _ForwardIter __uninitialized_fill_n(_ForwardIter __first, _Size __n, const _Tp &__x, __false_type)
+{
+    _ForwardIter __cur = __first;
+    try
+    {
+        for (; __n > 0; --__n, ++__cur)
+            _Construct(&*__cur, __x);
+        return __cur;
+    }
+    catch (...)
+    {
+        __destroy_aux(__first, __cur, __false_type());
+        throw;
+    }
+    return __cur;
+}
+
 template <class _Tp> class allocator
 {
 public:
@@ -45,10 +120,14 @@ public:
     void deallocate(_Tp *__p, size_t) { __unknown_alloc::deallocate(__p); }
 };
 
+template <class _Tp1, class _Tp2> inline allocator<_Tp2> &__stl_alloc_rebind(allocator<_Tp1> &__a, const _Tp2 *) { return (allocator<_Tp2> &)(__a); }
+
 template <class _Value, class _Tp> class _STLP_alloc_proxy : public allocator<_Tp>
 {
 public:
     _STLP_alloc_proxy(const allocator<_Tp> &__a, _Value __p) : allocator<_Tp>(__a), _M_data(__p) {}
+    _Tp *allocate(size_t __n) { return __stl_alloc_rebind(static_cast<allocator<_Tp> &>(*this), (_Tp *)0).allocate(__n); }
+    void deallocate(_Tp *__p, size_t __n) { __stl_alloc_rebind(static_cast<allocator<_Tp> &>(*this), (_Tp *)0).deallocate(__p, __n); }
     _Value _M_data;
 };
 
@@ -58,8 +137,7 @@ public:
     _Vector_base(const allocator<_Tp> &__a) : _M_start(0), _M_finish(0), _M_end_of_storage(__a, (_Tp *)0) {}
     ~_Vector_base()
     {
-        if (_M_start != 0)
-            _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+        _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
     }
     _Tp                          *_M_start;
     _Tp                          *_M_finish;
@@ -73,6 +151,7 @@ public:
     typedef value_type *pointer;
     typedef value_type *iterator;
     typedef size_t      size_type;
+    typedef typename __type_traits<_Tp>::is_POD_type _IsPODType;
     explicit vector(const allocator<_Tp> &__a = allocator<_Tp>()) : _Vector_base<_Tp>(__a) {}
     ~vector() {}
     iterator begin(void) { return _M_start; }
@@ -106,9 +185,38 @@ public:
             ++_M_finish;
         }
         else
-            _M_insert_overflow(_M_finish, __x, 1UL, true);
+            _M_insert_overflow(_M_finish, __x, _IsPODType(), 1UL, true);
     }
-    void _M_insert_overflow(pointer __position, const _Tp &__x, size_type __fill_len, bool __atend = false)
+    void _M_insert_overflow(pointer __position, const _Tp &__x, __false_type, size_type __fill_len, bool __atend = false)
+    {
+        const size_type __old_size = size();
+        const size_type __len = __old_size + max(__old_size, __fill_len);
+        pointer         __new_start = _M_end_of_storage.allocate(__len);
+        pointer         __new_finish = __new_start;
+
+        try
+        {
+            __new_finish = __uninitialized_copy(_M_start, __position, __new_start, __false_type());
+            if (__fill_len == 1)
+            {
+                _Construct(__new_finish, __x);
+                ++__new_finish;
+            }
+            else
+                __new_finish = __uninitialized_fill_n(__new_finish, __fill_len, __x, __false_type());
+            if (!__atend)
+                __new_finish = __uninitialized_copy(__position, _M_finish, __new_finish, __false_type());
+        }
+        catch (...)
+        {
+            __destroy_aux(__new_start, __new_finish, __false_type());
+            _M_end_of_storage.deallocate(__new_start, __len);
+            throw;
+        }
+        _M_clear();
+        _M_set(__new_start, __new_finish, __new_start + __len);
+    }
+    void _M_insert_overflow(pointer __position, const _Tp &__x, __true_type, size_type __fill_len, bool __atend = false)
     {
         const size_type __old_size = size();
         const size_type __len = __old_size + max(__old_size, __fill_len);
@@ -122,7 +230,11 @@ public:
         _M_set(__new_start, __new_finish, __new_start + __len);
     }
     pointer _M_allocate_and_copy(size_type __n, const _Tp *__first, const _Tp *__last);
-    void _M_clear(void) { _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start); }
+    void _M_clear(void)
+    {
+        __destroy_aux(_M_start, _M_finish, _IsPODType());
+        _M_end_of_storage.deallocate(_M_start, _M_end_of_storage._M_data - _M_start);
+    }
     void _M_set(pointer __s, pointer __f, pointer __e)
     {
         _M_start = __s;

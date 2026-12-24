@@ -26,6 +26,12 @@ public:
     unsigned int                m_uiNbCurrent;
 };
 
+class CUnknown005451A0 : public CUnknown00544A40
+{
+public:
+    CUnknown005451A0(unsigned int uiNbBits) : CUnknown00544A40(uiNbBits) {}
+};
+
 long          FUN_00544830(CUnknown00544800 *po_Bits);
 long          FUN_00544870(CUnknown00544800 *po_Bits, unsigned int uiNbBits);
 unsigned long FUN_005448A0(CUnknown00544800 *po_Bits, int iNbBits);
@@ -46,5 +52,18 @@ int           FUN_00544DE0(CUnknown00544800 *po_Bits);
 void          FUN_00544DF0(CUnknown00544A40 *po_Bits);
 float         FUN_00544EC0(CUnknown00544800 *po_Bits, unsigned int uiNbBits, unsigned int uiNbDecimalBits);
 void          FUN_00544F10(CUnknown00544A40 *po_Bits, float fValue, unsigned int uiNbBits, unsigned int uiNbDecimalBits);
+
+inline void fn_vUnknownInlinedPieces(CUnknown00544A40 *po_Bits, unsigned long ulValue, unsigned int uiNbBits)
+{
+    do
+    {
+        FUN_00544B60(po_Bits, ulValue & ((1 << uiNbBits) - 1), uiNbBits);
+        ulValue >>= uiNbBits;
+
+        bool bMore = ulValue != 0;
+
+        FUN_00544B60(po_Bits, bMore, 1);
+    } while (ulValue);
+}
 
 #endif
