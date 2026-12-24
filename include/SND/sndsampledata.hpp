@@ -185,21 +185,13 @@ class CUnknown00494F70;
 class CUnknown0048F720
 {
 public:
-    virtual ~CUnknown0048F720() {}
+    virtual ~CUnknown0048F720();
 };
 class CUnknown0048F6F0 : public CUnknown0048F720
 {
 public:
-    CUnknown0048F6F0(void)
-    {
-        m_poStream = NULL;
-        m_poHeader = NULL;
-        m_iChannels = 0;
-        m_bUnknown10 = false;
-        m_fScale = 32768.0f;
-        m_bUnknown18 = false;
-        m_bUnknown19 = false;
-    }
+    CUnknown0048F6F0(void);
+    virtual ~CUnknown0048F6F0();
     CUnknown004992E0 *m_poStream;
     CUnknown00494C30 *m_poHeader;
     int               m_iChannels;
