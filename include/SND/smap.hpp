@@ -339,9 +339,16 @@ template <class V> struct sTreeNode : public sTreeLink
     V m_oValue;
 };
 
+template <class T, class A> struct salloc_proxy : public A
+{
+    salloc_proxy(const A &ro_Alloc, T *poPtr) : A(ro_Alloc), _M_data(poPtr) {}
+    T *allocate(unsigned int uiCount) { return sallocator<T>::allocate(uiCount); }
+    T *_M_data;
+};
+
 template <class V> struct stree_base
 {
-    stree_base(void) : _HeadLink(0) { _HeadLink = sallocator< sTreeNode<V> >::allocate(1); }
+    stree_base(const sallocator<V> &ro_Alloc) : _HeadLink(0) { _HeadLink = salloc_proxy<sTreeNode<V>, sallocator<V> >(ro_Alloc, 0).allocate(1); }
     ~stree_base() { sallocator< sTreeNode<V> >::deallocate(_HeadLink, 1); }
     sTreeNode<V> *_HeadLink;
 };
@@ -362,7 +369,8 @@ template <class K, class T, class CMP> struct stree : protected stree_base< spai
         bool operator==(const iterator &ro_It) const { return _Ptr == ro_It._Ptr; }
         bool operator!=(const iterator &ro_It) const { return _Ptr != ro_It._Ptr; }
     };
-    stree(const CMP &ro_Pred = CMP()) : _Size(0), key_compare(ro_Pred)
+    stree(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : stree_base<V>(ro_Alloc), _Size(0), key_compare(ro_Pred) { _M_empty_initialize(); }
+    void _M_empty_initialize(void)
     {
         _HeadLink->m_eColor = 0;
         _HeadLink->m_poParent = 0;
@@ -499,6 +507,7 @@ template <class K, class T, class CMP> struct smap
 {
     typedef stree<K, T, CMP> _Imp;
     typedef typename _Imp::iterator iterator;
+    smap(void) : _Tr(CMP(), sallocator<spair<const K, T> >()) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -517,6 +526,7 @@ template <class K, class CMP> struct sset
 {
     typedef stree<K, sNothing, CMP> _Imp;
     typedef typename _Imp::iterator iterator;
+    sset(void) : _Tr(CMP(), sallocator<spair<const K, sNothing> >()) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     spair<iterator, bool> insert(const spair<K const, sNothing> &ro_Value)

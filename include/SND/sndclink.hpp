@@ -8,6 +8,7 @@ extern "C" {
 #include "SND/slist.hpp"
 #include "SND/sstring.hpp"
 #include "SND/sndvar.hpp"
+#include "SND/sndrestype.hpp"
 
 using namespace usnd;
 
@@ -27,82 +28,6 @@ public:
         TTypedVar<char> *poVar;
     } m_uValue;
     int m_uiValue;
-};
-
-struct CUUID
-{
-    int operator==(const CUUID &ro_Id) const { return m_uiHighWord == ro_Id.m_uiHighWord && m_uiLowWord == ro_Id.m_uiLowWord; }
-    CUUID(void) {}
-    CUUID(unsigned int uiHighWord, unsigned int uiLowWord) : m_uiHighWord(uiHighWord), m_uiLowWord(uiLowWord) {}
-    unsigned int m_uiHighWord;
-    unsigned int m_uiLowWord;
-};
-
-class CResObj;
-
-class CClassInfo
-{
-public:
-    unsigned char FUN_00477E50(const usnd::sstring &ro_Name);
-};
-
-class CResData
-{
-public:
-    virtual ~CResData();
-    virtual CClassInfo &fv_roGetClassInfo(void) const;
-    virtual void fv_vUnknown2(void);
-    virtual void fv_vUnknown3(void);
-    virtual void fv_vUnknown4(void);
-    virtual void fv_vUnknown5(void);
-    virtual void fv_vUnknown6(void);
-    virtual CResObj *fv_poCreateResObj(void) const;
-    CUUID m_oId;
-    char  a20_cUnknown[20];
-};
-
-class CResObj
-{
-public:
-    virtual ~CResObj();
-    virtual void fv_vExecCmd(int s32_CmdId, void *pv_Param);
-    CResData &FUN_0046D3C0(void);
-};
-
-class CIdObjPtr
-{
-public:
-    char      a12_cUnknown[12];
-    CResData *m_poObj;
-};
-
-class CEventResData : public CResData
-{
-public:
-    float m_fCoeffA;
-    float m_fCoeffB;
-    float m_fCoeffC;
-    float m_fCoeffD;
-    int   m_eEventType;
-    CIdObjPtr *m_pTargetRes;
-};
-
-typedef usnd::smap<usnd::sstring, unsigned int, usnd::less<usnd::sstring> > CHandlerMap;
-
-class CProgramResData : public CResData
-{
-public:
-    char        a96_cUnknown[96];
-    CHandlerMap m_oHandlerIds;
-};
-
-class CIdObjPtrMgr
-{
-public:
-    CIdObjPtrMgr(void);
-    ~CIdObjPtrMgr();
-    static CIdObjPtrMgr &fs_roGetInst(void);
-    CResData *f_poGetIdObj(const CUUID &ro_Id);
 };
 
 struct stMiniStackDesc

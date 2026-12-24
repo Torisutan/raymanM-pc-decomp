@@ -182,7 +182,7 @@ unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, 
     CResData *po_ResData;
 
     ms32RefreshChannel = 0;
-    po_ResData = ro_EventResData.m_pTargetRes ? ro_EventResData.m_pTargetRes->m_poObj : NULL;
+    po_ResData = ro_EventResData.m_oTargetRes;
     if (po_ResData)
     {
         CActorProgramContext &ro_Context = mpoActorObj->FUN_004649C0();
@@ -235,11 +235,11 @@ unsigned char CExtraEventActor::mfn_bPlay(const CEventResData &ro_EventResData, 
 
 unsigned char FUN_00467CB0(const CResData &ro_ResData, CActorProgramContext &ro_Context)
 {
-    CClassInfo &ro_ClassInfo = ro_ResData.fv_roGetClassInfo();
+    const CClassInfo &ro_ClassInfo = ro_ResData.fv_roGetClassInfo();
     unsigned char b_Answer = 1;
     static usnd::sstring o_ProgramResData("CProgramResData");
 
-    if (ro_ClassInfo.FUN_00477E50(o_ProgramResData))
+    if (ro_ClassInfo.f_bIsKindOf(o_ProgramResData))
     {
         static usnd::sstring o_IsTheme("OnIsTheme");
         CProgramResData &ro_Program = (CProgramResData &)ro_ResData;
@@ -254,7 +254,7 @@ unsigned char FUN_00467CB0(const CResData &ro_ResData, CActorProgramContext &ro_
             ro_Context.fv_uiGetAllRunningObjs(o_ResObjs);
             for (it = o_ResObjs.begin(); it != o_ResObjs.end(); it++)
             {
-                if (ro_ResData.m_oId == (*it)->FUN_0046D3C0().m_oId)
+                if (ro_ResData.m_oId == (*it)->f_roGetResData().m_oId)
                 {
                     b_Answer = 0;
                     break;
@@ -277,7 +277,7 @@ unsigned char CExtraEventActor::mfn_bExecute(int s32_CmdId, const CUUID &ro_Id)
     {
         CResObj *po_ResObj = *it;
 
-        if (ro_Id == po_ResObj->FUN_0046D3C0().m_oId)
+        if (ro_Id == po_ResObj->f_roGetResData().m_oId)
         {
             po_ResObj->fv_vExecCmd(s32_CmdId, NULL);
             b_Answer = 1;

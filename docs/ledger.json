@@ -10955,14 +10955,28 @@
   "diffs": 0
  },
  "0x0046B0B0": {
-  "name": "CIdObjPtrMgr::fs_roGetInst",
+  "name": "usnd::CIdObjPtrMgr::fs_roGetInst",
   "src": "src/SND/sndcidobjptrmgr.cpp",
   "len": 45,
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046B0E0": {
+  "name": "usnd::CIdObjPtrMgr::f_vAddIdObj",
+  "src": "src/SND/sndcidobjptrmgr.cpp",
+  "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046B690": {
+  "name": "usnd::CIdObjPtrMgr::f_roAddIdObjReference",
+  "src": "src/SND/sndcidobjptrmgr.cpp",
+  "len": 41,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046B7B0": {
-  "name": "?FUN_00470FB0@?$TSingleInst@VCIdObjPtrMgr@@@usnd@@SAAAVCIdObjPtrMgr@@PBD@Z",
+  "name": "?FUN_00470FB0@?$TSingleInst@VCIdObjPtrMgr@usnd@@@usnd@@SAAAVCIdObjPtrMgr@2@PBD@Z",
   "src": "src/SND/sndcidobjptrmgr.cpp",
   "len": 290,
   "verdict": "EXACT",
@@ -10972,6 +10986,34 @@
   "name": "?_M_create_node@?$stree@PAVCVarNotifTarget@usnd@@UsNothing@2@U?$less@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@QAVCVarNotifTarget@usnd@@UsNothing@2@@usnd@@@2@ABU?$spair@QAVCVarNotifTarget@usnd@@UsNothing@2@@2@@Z",
   "src": "src/SND/sndcvar.cpp",
   "len": 28,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C1B0": {
+  "name": "??0CUUID@usnd@@QAE@XZ",
+  "src": "src/SND/sndcuuid.cpp",
+  "len": 3,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C1C0": {
+  "name": "??0CUUID@usnd@@QAE@ABU01@@Z",
+  "src": "src/SND/sndcuuid.cpp",
+  "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C270": {
+  "name": "usnd::CUUID::f_vReadFromFlow",
+  "src": "src/SND/sndcuuid.cpp",
+  "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046C2A0": {
+  "name": "usnd::CUUID::f_vWriteToFlow",
+  "src": "src/SND/sndcuuid.cpp",
+  "len": 180,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11157,6 +11199,34 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046D370": {
+  "name": "usnd::CResObj::CResObj",
+  "src": "src/SND/sndcresobj.cpp",
+  "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D390": {
+  "name": "??_GCResObj@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcresobj.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D3B0": {
+  "name": "usnd::CResObj::~CResObj",
+  "src": "src/SND/sndcresobj.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046D3C0": {
+  "name": "usnd::CResObj::f_roGetResData",
+  "src": "src/SND/sndcresobj.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046D3D0": {
   "name": "CLinkMicroCont::CLinkMicroCont",
   "src": "src/SND/sndclinkmicrocont.cpp",
@@ -11245,6 +11315,125 @@
   "name": "?_M_create_node@?$stree@HPAVCLinkMicro@@U?$less@H@usnd@@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBHPAVCLinkMicro@@@usnd@@@2@ABU?$spair@$$CBHPAVCLinkMicro@@@2@@Z",
   "src": "src/SND/sndclinkmicrocont.cpp",
   "len": 36,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046F9C0": {
+  "name": "usnd::CPCWavResData::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 254,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046FAC0": {
+  "name": "usnd::CPCWavResData::fs_poCreateObj",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046FB20": {
+  "name": "usnd::CPCWavResData::CPCWavResData",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046FB40": {
+  "name": "usnd::CPCWavResData::fv_roGetClassInfo",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046FB50": {
+  "name": "??_GCPCWavResData@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046FB70": {
+  "name": "usnd::CPCWavResData::~CPCWavResData",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 189,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046FC30": {
+  "name": "usnd::CPCWavResData::fv_poCreateResObj",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 226,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046FD20": {
+  "name": "usnd::CPCWavResData::FUN_0046FD20",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 6,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046FF90": {
+  "name": "usnd::CPCWavResData::FUN_0046FF90",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 26,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046FFB0": {
+  "name": "usnd::CPCWavResData::fv_vReadFromFlow",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 152,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470050": {
+  "name": "usnd::CPCWavResData::fv_vWriteToFlow",
+  "src": "src/SND/sndcpcwavresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470080": {
+  "name": "usnd::CPCWaveFileIdObj::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndcpcwavefileidobj.cpp",
+  "len": 255,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470180": {
+  "name": "usnd::CPCWaveFileIdObj::fs_poCreateObj",
+  "src": "src/SND/sndcpcwavefileidobj.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004701E0": {
+  "name": "usnd::CPCWaveFileIdObj::CPCWaveFileIdObj",
+  "src": "src/SND/sndcpcwavefileidobj.cpp",
+  "len": 112,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470250": {
+  "name": "usnd::CPCWaveFileIdObj::fv_roGetClassInfo",
+  "src": "src/SND/sndcpcwavefileidobj.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470260": {
+  "name": "??_GCPCWaveFileIdObj@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcpcwavefileidobj.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004704D0": {
+  "name": "usnd::CPCWaveFileIdObj::fv_vWriteToFlow",
+  "src": "src/SND/sndcpcwavefileidobj.cpp",
+  "len": 5,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11353,6 +11542,90 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00471300": {
+  "name": "usnd::CEventResData::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 254,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471400": {
+  "name": "usnd::CEventResData::fs_poCreateObj",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471460": {
+  "name": "usnd::CEventResData::CEventResData",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 84,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004714C0": {
+  "name": "usnd::CEventResData::fv_roGetClassInfo",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004714D0": {
+  "name": "??_GCEventResData@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004714F0": {
+  "name": "usnd::CEventResData::~CEventResData",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 122,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471570": {
+  "name": "usnd::CEventResData::fv_poCreateResObj",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 109,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004715E0": {
+  "name": "usnd::CEventResData::fv_roGetResType",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004715F0": {
+  "name": "usnd::CEventResData::fv_vReadFromFlow",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 336,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471740": {
+  "name": "usnd::CLookupElement::FUN_00471740",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 53,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471780": {
+  "name": "usnd::CEventResData::fv_vWriteToFlow",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 615,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004719F0": {
+  "name": "usnd::CEventResData::fv_vGetReferencedObjects",
+  "src": "src/SND/sndceventresdata.cpp",
+  "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00471A50": {
   "name": "?_M_create_node@?$slist@H@usnd@@QAEPAU?$sListNode@H@2@ABH@Z",
   "src": "src/SND/sndclinkactor.cpp",
@@ -11360,10 +11633,80 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00471A90": {
+  "name": "usnd::CActorResData::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 254,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471B90": {
+  "name": "usnd::CActorResData::fs_poCreateObj",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471CD0": {
+  "name": "usnd::CActorResData::fv_roGetClassInfo",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00471F70": {
+  "name": "usnd::CActorResData::fv_roGetResType",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004723B0": {
   "name": "usnd::sstring::~sstring",
   "src": "src/SND/snd3d.cpp",
   "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00472F70": {
+  "name": "usnd::CProgramResData::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 257,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00473080": {
+  "name": "usnd::CProgramResData::fs_poCreateObj",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 90,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00473160": {
+  "name": "usnd::CProgramResData::fv_roGetClassInfo",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00473360": {
+  "name": "usnd::CProgramResData::fv_roGetResType",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00473370": {
+  "name": "usnd::CProgramResData::fv_poCreateResObj",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 109,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004753E0": {
+  "name": "usnd::CActorResType::fs_roGetInst",
+  "src": "src/SND/sndcactorrestype.cpp",
+  "len": 45,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11710,6 +12053,265 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047B5B0": {
+  "name": "usnd::CWavResData::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 250,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047B6B0": {
+  "name": "usnd::CWavResData::CWavResData",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 159,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047B750": {
+  "name": "usnd::CWavResData::fv_roGetClassInfo",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047B760": {
+  "name": "??_GCWavResData@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047B900": {
+  "name": "usnd::CWavResData::fv_roGetResType",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047BDF0": {
+  "name": "usnd::CWavResData::fv_vGetReferencedObjects",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 96,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047BFE0": {
+  "name": "usnd::CRefIdObj::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndcrefidobj.cpp",
+  "len": 251,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C0E0": {
+  "name": "usnd::CRefIdObj::CRefIdObj",
+  "src": "src/SND/sndcrefidobj.cpp",
+  "len": 80,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C130": {
+  "name": "usnd::CRefIdObj::fv_roGetClassInfo",
+  "src": "src/SND/sndcrefidobj.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C140": {
+  "name": "??_GCRefIdObj@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcrefidobj.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C160": {
+  "name": "usnd::CIdObj::~CIdObj",
+  "src": "src/SND/sndcidobj.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C170": {
+  "name": "usnd::CRefIdObj::~CRefIdObj",
+  "src": "src/SND/sndcrefidobj.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C1D0": {
+  "name": "usnd::CRefIdObj::fv_vSetId",
+  "src": "src/SND/sndcrefidobj.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C220": {
+  "name": "usnd::CResData::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndcresdata.cpp",
+  "len": 250,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C320": {
+  "name": "usnd::CResData::CResData",
+  "src": "src/SND/sndcresdata.cpp",
+  "len": 119,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C3A0": {
+  "name": "usnd::CResData::fv_roGetClassInfo",
+  "src": "src/SND/sndcresdata.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C3B0": {
+  "name": "??_GCResData@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcresdata.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C3D0": {
+  "name": "usnd::CResData::~CResData",
+  "src": "src/SND/sndcresdata.cpp",
+  "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C400": {
+  "name": "usnd::CResData::fv_vReadFromFlow",
+  "src": "src/SND/sndcresdata.cpp",
+  "len": 34,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047C430": {
+  "name": "usnd::CResData::fv_vWriteToFlow",
+  "src": "src/SND/sndcresdata.cpp",
+  "len": 109,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E830": {
+  "name": "usnd::CWaveFileIdObj::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndcwavefileidobj.cpp",
+  "len": 254,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E930": {
+  "name": "usnd::CWaveFileIdObj::fs_poCreateObj",
+  "src": "src/SND/sndcwavefileidobj.cpp",
+  "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047EA50": {
+  "name": "usnd::CWaveFileIdObj::fv_roGetClassInfo",
+  "src": "src/SND/sndcwavefileidobj.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047EA60": {
+  "name": "??_GCWaveFileIdObj@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcwavefileidobj.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047EA80": {
+  "name": "usnd::CWaveFileIdObj::~CWaveFileIdObj",
+  "src": "src/SND/sndcwavefileidobj.cpp",
+  "len": 144,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047EB10": {
+  "name": "usnd::CWaveFileIdObj::f_poGetEdiWaveFile",
+  "src": "src/SND/sndcwavefileidobj.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F480": {
+  "name": "usnd::CIdObj::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndcidobj.cpp",
+  "len": 251,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F580": {
+  "name": "usnd::CIdObj::CIdObj",
+  "src": "src/SND/sndcidobj.cpp",
+  "len": 85,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F5E0": {
+  "name": "usnd::CIdObj::fv_roGetClassInfo",
+  "src": "src/SND/sndcidobj.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F5F0": {
+  "name": "??_GCIdObj@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcidobj.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F610": {
+  "name": "usnd::CIdObj::fv_vReadFromFlow",
+  "src": "src/SND/sndcidobj.cpp",
+  "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F640": {
+  "name": "usnd::CIdObj::fv_vWriteToFlow",
+  "src": "src/SND/sndcidobj.cpp",
+  "len": 8,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F650": {
+  "name": "usnd::CIdObj::fv_vSetId",
+  "src": "src/SND/sndcidobj.cpp",
+  "len": 18,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F7C0": {
+  "name": "usnd::CEventResObj::CEventResObj",
+  "src": "src/SND/sndceventrestype.cpp",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F7F0": {
+  "name": "??_GCEventResObj@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndceventrestype.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F810": {
+  "name": "usnd::CEventResObj::~CEventResObj",
+  "src": "src/SND/sndceventrestype.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047F9F0": {
+  "name": "usnd::CEventResType::fs_roGetInst",
+  "src": "src/SND/sndceventrestype.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047FEA0": {
   "name": "usnd::CVarData::CVarData",
   "src": "src/SND/sndcvardata.cpp",
@@ -11742,6 +12344,13 @@
   "name": "usnd::CVarData::f_vReadFromFlow",
   "src": "src/SND/sndcvardata.cpp",
   "len": 21,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00480BC0": {
+  "name": "usnd::CProgramResType::fs_roGetInst",
+  "src": "src/SND/sndcprogramrestype.cpp",
+  "len": 45,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11791,6 +12400,48 @@
   "name": "usnd::CSndVarType::fv_vWriteToFlow",
   "src": "src/SND/sndcsndvartype.cpp",
   "len": 90,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485C00": {
+  "name": "usnd::CWavResType::fs_roGetInst",
+  "src": "src/SND/sndcwavrestype.cpp",
+  "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485ED0": {
+  "name": "usnd::CRTTIClass::CRTTIClass",
+  "src": "src/SND/sndcrtticlass.cpp",
+  "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485EE0": {
+  "name": "??_GCRTTIClass@usnd@@UAEPAXI@Z",
+  "src": "src/SND/sndcrtticlass.cpp",
+  "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485F00": {
+  "name": "usnd::CRTTIClass::~CRTTIClass",
+  "src": "src/SND/sndcrtticlass.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485F10": {
+  "name": "usnd::CRTTIClass::fv_roGetClassInfo",
+  "src": "src/SND/sndcrtticlass.cpp",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485F20": {
+  "name": "usnd::CRTTIClass::fs_roGetPrivateClassInfo",
+  "src": "src/SND/sndcrtticlass.cpp",
+  "len": 244,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -11907,7 +12558,7 @@
   "diffs": 0
  },
  "0x00494BF0": {
-  "name": "??1?$slist@PAVCResObj@@@usnd@@QAE@XZ",
+  "name": "??1?$slist@PAVCResObj@usnd@@@usnd@@QAE@XZ",
   "src": "src/SND/snd3d.cpp",
   "len": 54,
   "verdict": "EXACT",
@@ -23201,6 +23852,13 @@
   "name": "fn_ucSetFieldSystemDate",
   "src": "src/AI/Fields.c",
   "len": 3,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005525E0": {
+  "name": "?_M_empty_initialize@?$stree@IUCUUID@usnd@@U?$less@I@2@@usnd@@QAEXXZ",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 25,
   "verdict": "EXACT",
   "diffs": 0
  },

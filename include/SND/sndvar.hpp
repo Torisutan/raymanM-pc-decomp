@@ -10,13 +10,21 @@ namespace usnd
 class CSndVarType;
 class CVar;
 
-class CDestFlow
+class CFlow
+{
+public:
+    virtual ~CFlow();
+    virtual unsigned int fv_uiUnknown1(void);
+    virtual unsigned int fv_uiUnknown2(int iOffset, int iFrom);
+};
+
+class CDestFlow : public virtual CFlow
 {
 public:
     virtual void fv_vUnknown0(const void *pv_Data, unsigned int uiSize, unsigned int uiCount);
 };
 
-class CSrcFlow
+class CSrcFlow : public virtual CFlow
 {
 public:
     virtual void fv_vUnknown0(void);
@@ -25,8 +33,7 @@ public:
 
 inline unsigned int SwapUnsigned(unsigned int ui)
 {
-    ui = ((ui & 0xFF0000) | (ui >> 16)) >> 8 | ((ui & 0xFF00) | (ui << 16)) << 8;
-    return ui;
+    return ((ui & 0xFF0000) | (ui >> 16)) >> 8 | ((ui & 0xFF00) | (ui << 16)) << 8;
 }
 
 inline int SwapSigned(int i)

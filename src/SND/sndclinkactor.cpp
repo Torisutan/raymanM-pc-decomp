@@ -1,18 +1,5 @@
 #include "SND/sndclink.hpp"
 
-class CActorResData : public CResData
-{
-public:
-    unsigned char m_b3D;
-};
-
-class CClassFactory
-{
-public:
-    void *FUN_00478FB0(const usnd::sstring &ro_Name);
-};
-extern CClassFactory &FUN_00478F80(void);
-
 /* 0x0046C790 */
 CLinkActor::~CLinkActor()
 {
@@ -55,7 +42,7 @@ CExtraEventActor *CLinkActor::mfn_poAddExtraEventActorInstance(int s32_ChannelId
         return po_Answer;
     {
         usnd::sstring o_Name;
-        static CActorResData *po_ActorResData = (CActorResData *)FUN_00478F80().FUN_00478FB0(usnd::sstring("CActorResData"));
+        static CActorResData *po_ActorResData = (CActorResData *)CClassFactory::fs_roGetInst().f_poCreateObj(usnd::sstring("CActorResData"));
         CExtraEventActor *poEventActor;
         CActorObj *po_ActorObj;
         int e_Type;

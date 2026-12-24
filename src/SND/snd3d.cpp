@@ -79,7 +79,7 @@ extern "C" long __stdcall SND_fn_s32SendRequestSound(long s32_ObjectId, long s32
         }
         case 1:
         {
-            CResData *po_ResData = ro_EventResData->m_pTargetRes ? ro_EventResData->m_pTargetRes->m_poObj : NULL;
+            CResData *po_ResData = ro_EventResData->m_oTargetRes;
             CLinkTypeActor *po_TypeActor = CLinkTypeActorCont::mfn_roGetInstance().mfn_poGetActorTypeFromId(s32_TypeId);
             CLinkActor *po_LinkActor = po_TypeActor->mfn_poGetActorFromIdInTypeActorInstance(s32_ObjectId);
 
@@ -174,7 +174,7 @@ extern "C" long __stdcall SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
 
     if (ro_EventResData != (CEventResData *)-1 && ro_EventResData != NULL)
     {
-        CResData *po_ResData = ro_EventResData->m_pTargetRes ? ro_EventResData->m_pTargetRes->m_poObj : NULL;
+        CResData *po_ResData = ro_EventResData->m_oTargetRes;
 
         if (po_ResData)
         {
@@ -201,7 +201,7 @@ extern "C" long __stdcall SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
                         {
                             CResObj *po_ResObj = *it_Obj;
 
-                            if (po_ResData->m_oId == po_ResObj->FUN_0046D3C0().m_oId)
+                            if (po_ResData->m_oId == po_ResObj->f_roGetResData().m_oId)
                             {
                                 CBoolRefParam o_BoolRef;
 
