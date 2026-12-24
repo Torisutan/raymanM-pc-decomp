@@ -399,30 +399,90 @@ public:
     HANDLE                        m_hMutex;
 };
 
-class clGSMessage : public virtual ExtAlloc::OverrideAllocOperators
+class clMessage : public virtual ExtAlloc::OverrideAllocOperators
+{
+public:
+    virtual ~clMessage() {}
+    virtual char *fv_p_cUnknown1(int *p_iSize) { return NULL; }
+    virtual void  fv_vUnknown2(_STL::ostream &r_oStream) {}
+    virtual void  fv_vUnknown3(void) {}
+    unsigned char m_ucUnknown8;
+    unsigned char m_ucType;
+    unsigned char m_ucUnknownA;
+};
+
+class clGSMessage : public clMessage
 {
 public:
     clGSMessage(unsigned char ucType, unsigned char ucUnknownA, unsigned char ucUnknownC, unsigned char ucUnknownD, const clDataList *po_Data);
     virtual ~clGSMessage();
-    unsigned char m_ucUnknown8;
-    unsigned char m_ucType;
-    unsigned char m_ucUnknownA;
-    unsigned char m_ucUnknownB;
+    virtual char *fv_p_cUnknown1(int *p_iSize);
+    virtual void  fv_vUnknown2(_STL::ostream &r_oStream);
+    virtual void  fv_vUnknown3(void);
+    void FUN_00570680(unsigned short uwType, char *szName);
+    void FUN_00570A70(unsigned char ucType, char *szName);
     unsigned char m_ucUnknownC;
     unsigned char m_ucUnknownD;
     clDataList   *m_poData;
 };
 
-class CUnknown0056C8B0 : public virtual ExtAlloc::OverrideAllocOperators
+class clGameMessage : public clMessage
 {
 public:
-    CUnknown0056C8B0(int iUnknown0, int iUnknown1, int iUnknown2, int iUnknown3, int iUnknown4);
-    ~CUnknown0056C8B0();
+    clGameMessage(short wSender, unsigned char ucType, unsigned char ucUnknownA, const char *p_cData, int iSize);
+    clGameMessage(const clGameMessage &r_oMessage);
+    virtual ~clGameMessage();
+    virtual char *fv_p_cUnknown1(int *p_iSize);
+    virtual void  fv_vUnknown2(_STL::ostream &r_oStream);
+    virtual void  fv_vUnknown3(void);
+    void FUN_005723D0(unsigned char ucType, char *szName);
+    void FUN_00572490(char *szName);
+    unsigned char *m_p_ucData;
+    int            m_iSize;
+    short          m_wSender;
+};
+
+class CUnknown0056DC80;
+class clTCPClient;
+
+class clConnectElem : public virtual ExtAlloc::OverrideAllocOperators
+{
+public:
+    clConnectElem(int iFlags, int iUnknown4, unsigned char ucUnknown8, unsigned char ucUnknown9, int iUnknownC);
+    clConnectElem(int iFlags, clTCPClient *po_Client, CUnknown0056DC80 *po_Parent, int iUnknown4, unsigned char ucUnknown8, unsigned char ucUnknown9, int iUnknownC, int iIdOffset);
+    ~clConnectElem();
     bool FUN_0056CCA0(const char *szAddress, unsigned short uwPort);
-    unsigned char FUN_0056CD00(void);
-    bool FUN_0056CE50(clGSMessage *po_Message);
-    clGSMessage *FUN_0056D0B0(void);
-    char m_a288_cUnknown4[288];
+    bool FUN_0056CCF0(void);
+    bool FUN_0056CD00(void);
+    bool FUN_0056CDA0(void);
+    bool FUN_0056CDC0(unsigned char ucType, unsigned char ucUnknownC, unsigned char ucUnknownD, const clDataList *po_Data);
+    bool FUN_0056CE50(clMessage *po_Message);
+    bool FUN_0056CE70(unsigned char ucType, short wSender, unsigned char ucUnknownA, const char *p_cData, int iSize);
+    bool FUN_0056CF50(clGameMessage *po_Message);
+    clMessage *FUN_0056D0B0(void);
+    clMessage *FUN_0056D0C0(void);
+    clMessage *FUN_0056D110(unsigned char *p_ucUnknown);
+    void FUN_0056D140(int iUnknown30, int iUnknown2C);
+    int                            m_iUnknown4;
+    unsigned char                  m_ucUnknown8;
+    unsigned char                  m_ucUnknown9;
+    int                            m_iUnknownC;
+    CUnknown0056DC80              *m_poSocket;
+    CUnknown0056DC80              *m_poParent;
+    int                            m_iFlags;
+    int                            m_iUnknown1C;
+    clPointerList<clGameMessage *> m_oMessages;
+    int                            m_iUnknown2C;
+    int                            m_iUnknown30;
+    int                            m_iUnknown34;
+    int                            m_iUnknown38;
+    int                            m_iUnknown3C;
+    int                            m_a20_iUnknown40[20];
+    int                            m_iUnknown90;
+    char                           m_a132_cAddress[132];
+    unsigned long                  m_ulAddress;
+    int                            m_iPort;
+    int                            m_iId;
 };
 
 class CConnection : public virtual ExtAlloc::OverrideAllocOperators
@@ -435,7 +495,7 @@ public:
     bool FUN_005654C0(void);
     bool FUN_005654E0(unsigned char ucType, unsigned char ucUnknown1, clDataList *po_Data);
     CCurMessage *FUN_00565580(void);
-    CUnknown0056C8B0 *m_poUnknown4;
+    clConnectElem *m_poUnknown4;
     int               m_iUnknown8;
     int               m_iUnknownC;
     char              m_a132_cAddress[132];

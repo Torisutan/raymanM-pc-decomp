@@ -31,7 +31,7 @@ bool CConnection::FUN_005653C0(const char *szAddress, unsigned short uwPort, int
         delete m_poUnknown4;
         m_poUnknown4 = NULL;
     }
-    m_poUnknown4 = new CUnknown0056C8B0(0x22, iUnknown3, 4, iUnknown2, 180);
+    m_poUnknown4 = new clConnectElem(0x22, iUnknown3, 4, iUnknown2, 180);
 
     bool bOk = m_poUnknown4->FUN_0056CCA0(szAddress, uwPort) == true;
 
@@ -76,7 +76,7 @@ CCurMessage *CConnection::FUN_00565580(void)
 {
     if (m_poUnknown4)
     {
-        clGSMessage *po_Message = m_poUnknown4->FUN_0056D0B0();
+        clGSMessage *po_Message = (clGSMessage *)m_poUnknown4->FUN_0056D0B0();
 
         if (po_Message)
         {
