@@ -10,9 +10,21 @@ usnd::CUnknown0047D480::CUnknown0047D480(CPCWavResData &ro_ResData) : CUnknown00
     m_poSample->fv_vUnknown30(ro_ResData.m_fUnknown24, m_pvHandle);
 }
 
-void usnd::CUnknown0047D480::fv_vUnknown0(CResObj *po_ResObj, unsigned int uiUnknown)
+usnd::CUnknown0047D480::~CUnknown0047D480()
 {
-    m_poUnknown28->fv_vUnknown0(this, 0);
+    CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
+
+    if (m_pvHandle)
+    {
+        m_poSample->fv_vUnknownC(m_pvHandle);
+        m_pvHandle = NULL;
+    }
+    ro_ResData.FUN_0046FD20(this);
+}
+
+void usnd::CUnknown0047D480::fv_vNotify(void *pv_Sender, void *pv_Param)
+{
+    m_poUnknown28->fv_vNotify(this, 0);
 }
 
 void usnd::CUnknown0047D480::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
@@ -20,8 +32,8 @@ void usnd::CUnknown0047D480::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
     switch (uiCmd)
     {
     case 0x3F0:
-        m_poUnknown28 = *(CUnknown00487240 **)pv_Param;
-        m_poSample->fv_bUnknown10(m_pvHandle, FUN_00487230(), FUN_00509FC0(this));
+        m_poUnknown28 = *(CNotifTarget **)pv_Param;
+        m_poSample->fv_bUnknown10(m_pvHandle, CUnknown00487240::FUN_00487230(), CUnknown00487240::FUN_00509FC0(this));
         break;
     default:
         CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
@@ -38,6 +50,10 @@ usnd::CUnknown00486020::CUnknown00486020(CPCWavResData &ro_ResData) : CWavResObj
     m_poSample = ro_ResData.m_poUnknown54;
 }
 
+usnd::CUnknown00486020::~CUnknown00486020()
+{
+}
+
 CUnknown00487240::tdfnProc usnd::CUnknown00487240::FUN_00487230(void)
 {
     return FUN_00487240;
@@ -45,5 +61,5 @@ CUnknown00487240::tdfnProc usnd::CUnknown00487240::FUN_00487230(void)
 
 void usnd::CUnknown00487240::FUN_00487240(void *pv_This)
 {
-    ((CUnknown00487240 *)pv_This)->fv_vUnknown0(NULL, 0);
+    ((CNotifTarget *)pv_This)->fv_vNotify(NULL, 0);
 }

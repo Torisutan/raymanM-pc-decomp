@@ -32,6 +32,7 @@ class CNotifTarget
 {
 public:
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param) = 0;
+    virtual void fv_vUnknown1(void *pv_Sender, void *pv_Param) {}
 };
 
 class CHandler : public CNotifTarget

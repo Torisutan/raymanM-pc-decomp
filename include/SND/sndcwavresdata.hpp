@@ -12,14 +12,36 @@
 namespace usnd
 {
 
+struct tdstMpegInfo
+{
+    unsigned int m_uiOffset;
+    unsigned int m_uiNbSamples;
+};
+
 class CEdiWaveFile
 {
 public:
     SND_M_UsndNewDelete
     CEdiWaveFile(void);
     virtual ~CEdiWaveFile();
-    char a44_cUnknown[44];
+    virtual bool fv_bUnknown4(const sstring &ro_Name, bool bUnknown);
+    virtual bool fv_bUnknown8(CSrcFlow &ro_Flow, bool bUnknown);
+    virtual bool fv_bUnknownC(void);
+    virtual bool fv_bUnknown10(void);
+    virtual bool fv_bUnknown14(CDestFlow &ro_Flow);
+    int           m_iUnknown4;
+    unsigned int  m_uiSize;
+    void         *m_pvData;
+    unsigned int  m_uiDataPos;
+    int           m_iUnknown14;
+    smultimap<unsigned int, sstring, less<unsigned int> > m_oMarkers;
+    WAVEFORMATEX *m_p_stFormat;
+    tdstMpegInfo *m_p_stMpegInfo;
+    int           m_iUnknown2C;
 };
+
+int FUN_004620B0(const char *czFrom, const char *czTo, char *czResult, unsigned int uiSize);
+int FUN_00462110(const char *czFrom, const char *czRelative, char *czResult, unsigned int uiSize);
 
 class CWaveFileIdObj : public CRefIdObj
 {
@@ -66,6 +88,8 @@ public:
     CIdObjPtr<CWaveFileIdObj> m_oWaveFile;
 };
 
+class CUnknown0047DA30;
+
 class CPCWaveFileIdObj : public CWaveFileIdObj
 {
 public:
@@ -76,7 +100,7 @@ public:
     virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
     static const CClassInfo &fs_roGetPrivateClassInfo(void);
     static CRTTIClass *fs_poCreateObj(void);
-    void *m_pvUnknown40;
+    CUnknown0047DA30 *m_poUnknown40;
 };
 
 class CUnknown00584818 : public CUnknown00584760
@@ -426,14 +450,14 @@ class CUnknown00486020 : public CWavResObj
 {
 public:
     CUnknown00486020(CPCWavResData &ro_ResData);
+    virtual ~CUnknown00486020();
 };
 
-class CUnknown00487240
+class CUnknown00487240 : public CNotifTarget
 {
 public:
     typedef void (*tdfnProc)(void *);
-    virtual void fv_vUnknown0(CResObj *po_ResObj, unsigned int uiUnknown) = 0;
-    static void *FUN_00509FC0(CUnknown00487240 *po_This);
+    static void *FUN_00509FC0(CNotifTarget *po_This);
     static tdfnProc FUN_00487230(void);
     static void FUN_00487240(void *pv_This);
 };
@@ -444,21 +468,77 @@ public:
     CUnknown0047D610(CPCWavResData &ro_ResData);
 };
 
-class CUnknown0047D480 : public CUnknown00486020, public CUnknown00487240
+class CUnknown0047D480 : public CUnknown00486020, public CNotifTarget
 {
 public:
     CUnknown0047D480(CPCWavResData &ro_ResData);
     virtual ~CUnknown0047D480();
     virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
-    virtual void fv_vUnknown0(CResObj *po_ResObj, unsigned int uiUnknown);
-    CUnknown00487240 *m_poUnknown28;
+    virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
+    CNotifTarget *m_poUnknown28;
 };
 
-class CPCStreamWavResObj : public CResObj
+class CUnknown00486E80 : public CNotifTarget, public CUnknown0046FD30
+{
+public:
+    CUnknown00486E80(const sUnknown0047DA30 &ro_Format);
+    virtual ~CUnknown00486E80();
+    SND_M_UsndNewDelete
+    virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
+    virtual void fv_vUnknown0(CUnknown0058476C *po_Source, unsigned int uiUnknown, int iUnknown);
+    virtual void *fv_pvUnknown8(void);
+    virtual void fv_vUnknownC(void *pv_Handle);
+    virtual bool fv_bUnknown10(void *pv_Handle, void (*pfn_vProc)(void *), void *pv_User);
+    virtual bool fv_bUnknown14(void *pv_Handle);
+    virtual void fv_vUnknown18(void *pv_Handle);
+    virtual void fv_vUnknown1C(void *pv_Handle);
+    virtual void fv_vUnknown20(void *pv_Handle);
+    virtual bool fv_bUnknown24(void *pv_Handle);
+    virtual void fv_vUnknown28(float f_Volume, void *pv_Handle);
+    virtual float fv_fUnknown2C(void *pv_Handle);
+    virtual void fv_vUnknown30(float f_Pitch, void *pv_Handle);
+    virtual float fv_fUnknown34(void *pv_Handle);
+    virtual void fv_vUnknown38(float f_Pan, void *pv_Handle);
+    virtual float fv_fUnknown3C(void *pv_Handle);
+    CUnknown0048E7B0  m_oAhead;
+    CUnknown00486080  m_oMarkers;
+    CUnknown00486080  m_oMarkers2;
+    CUnknown0048E4E0  m_oDump;
+    void             *m_pvHandle;
+    bool              m_bWaiting;
+    CUnknown0048EB10 *m_poStream;
+};
+
+struct tdstMarkerTarget
+{
+    const sstring *m_po_Name;
+    CNotifTarget  *m_poTarget;
+};
+
+class CPCStreamWavResObj : public CUnknown00486020, public CNotifTarget
 {
 public:
     CPCStreamWavResObj(CPCWavResData &ro_ResData);
-    char a120_cUnknown[120];
+    virtual ~CPCStreamWavResObj();
+    virtual void fv_vExecCmd(unsigned int uiCmd, void *pv_Param);
+    virtual void fv_vPlay(void);
+    virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
+    void FUN_0047C920(CPCStreamWavResObj *po_Other);
+    void FUN_0047D050(const sstring *po_Name, CNotifTarget *po_Target);
+    CSrcFlow         *m_poFlow;
+    CCritSect         m_oCritSect;
+    CSrcFlow         *m_poFile;
+    CUnknown00584770 *m_poSource;
+    CPCStreamWavResObj *m_poNext;
+    CNotifTarget     *m_poEndTarget;
+    int               a6_iUnknown40[6];
+    tdoMarkers        m_oMarkers;
+    tdoMarkers        m_oMarkers64;
+    CNotifTarget     *m_poLoopTarget;
+    CNotifTarget     *m_poAllTarget;
+    CNotifTarget     *m_poNameTarget;
+    const sstring    *m_poName;
+    int               m_iPos;
 };
 }
 

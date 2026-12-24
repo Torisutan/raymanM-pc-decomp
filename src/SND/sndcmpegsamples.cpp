@@ -12,7 +12,7 @@ unsigned int usnd::CUnknown004872E0::fv_uiRead(void *pv_Data, unsigned int uiSiz
     return m_poFlow->fv_uiRead(pv_Data, 1, uiSize) ? uiSize : 0;
 }
 
-usnd::CUnknown00487370::CUnknown00487370(CSrcFlow *po_Flow, unsigned int uiUnknown, unsigned int uiNbSamples)
+usnd::CUnknown00487370::CUnknown00487370(CSrcFlow *po_Flow, const sUnknown0047DA30 &ro_Format, unsigned int uiNbSamples)
     : m_poDecoder(NULL), m_poReader(NULL), m_uiNbSamples(uiNbSamples), m_uiPos(0)
 {
     m_poDecoder = new CUnknown0048F6A0;

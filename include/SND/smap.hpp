@@ -405,12 +405,36 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         else
         {
             _HeadLink->m_eColor = _Red;
-            _HeadLink->m_poParent = _Copy((Node *)ro_Tree._HeadLink->m_poParent, _HeadLink);
+            _M_root() = _Copy((Node *)ro_Tree._HeadLink->m_poParent, _HeadLink);
             _HeadLink->m_poLeft = _S_minimum(_HeadLink->m_poParent);
             _HeadLink->m_poRight = _S_maximum(_HeadLink->m_poParent);
         }
         _Size = ro_Tree._Size;
     }
+    stree<K, V, KFN, CMP> &operator=(const stree<K, V, KFN, CMP> &ro_Tree)
+    {
+        if (this != &ro_Tree)
+        {
+            clear();
+            _Size = 0;
+            key_compare = ro_Tree.key_compare;
+            if (ro_Tree._HeadLink->m_poParent == 0)
+            {
+                _HeadLink->m_poParent = 0;
+                _HeadLink->m_poLeft = _HeadLink;
+                _HeadLink->m_poRight = _HeadLink;
+            }
+            else
+            {
+                _M_root() = _Copy((Node *)ro_Tree._HeadLink->m_poParent, _HeadLink);
+                _HeadLink->m_poLeft = _S_minimum(_HeadLink->m_poParent);
+                _HeadLink->m_poRight = _S_maximum(_HeadLink->m_poParent);
+                _Size = ro_Tree._Size;
+            }
+        }
+        return *this;
+    }
+    sTreeLink *&_M_root(void) { return _HeadLink->m_poParent; }
     sallocator<V> get_allocator(void) const { return sallocator<V>(); }
     Node *_M_clone_node(Node *po_Node)
     {
@@ -564,6 +588,18 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         ++_Size;
         return iterator(po_New);
     }
+
+    iterator insert_equal(const V &ro_Value)
+    {
+        Node *po_Up = _HeadLink;
+        Node *po_Node = (Node *)_HeadLink->m_poParent;
+        while (po_Node != 0)
+        {
+            po_Up = po_Node;
+            po_Node = key_compare(KFN::_Get(ro_Value), KFN::_Get(po_Node->m_oValue)) ? (Node *)po_Node->m_poLeft : (Node *)po_Node->m_poRight;
+        }
+        return _Insert(po_Node, po_Up, ro_Value);
+    }
     spair<iterator, bool> insert(const V &ro_Value)
     {
         Node *po_Up = _HeadLink;
@@ -663,6 +699,25 @@ template <class K, class T, class CMP> struct smap
     void erase(iterator o_It) { _Tr.erase(o_It); }
     unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
     spair<iterator, bool> insert(const V &ro_Value) { return _Tr.insert(ro_Value); }
+    _Imp _Tr;
+};
+
+template <class K, class T, class CMP> struct smultimap
+{
+    typedef spair<const K, T> V;
+    struct _Kfn
+    {
+        static const K &_Get(const V &ro_Value) { return ro_Value.first; }
+    };
+    typedef stree<K, V, _Kfn, CMP> _Imp;
+    typedef typename _Imp::iterator iterator;
+    smultimap(void) : _Tr(CMP(), sallocator<V>()) {}
+    iterator begin(void) { return _Tr.begin(); }
+    iterator end(void) { return _Tr.end(); }
+    unsigned int size(void) const { return _Tr.size(); }
+    void clear(void) { _Tr.clear(); }
+    iterator upper_bound(const K &ro_Key) { return _Tr.upper_bound(ro_Key); }
+    iterator insert(const V &ro_Value) { return _Tr.insert_equal(ro_Value); }
     _Imp _Tr;
 };
 

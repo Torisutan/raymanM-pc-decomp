@@ -6,6 +6,10 @@ usnd::CUnknown0047D990::CUnknown0047D990(CSrcFlow *po_Flow) : m_poFlow(po_Flow)
 {
 }
 
+usnd::CUnknown0047D990::~CUnknown0047D990()
+{
+}
+
 static inline unsigned int fs_uiRead(CSrcFlow *po_Flow, void *pv_Data, unsigned short uwNbBlockBytes, unsigned int uiNbBlocks)
 {
     return po_Flow->fv_uiRead(pv_Data, uwNbBlockBytes, uiNbBlocks);
