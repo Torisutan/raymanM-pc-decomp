@@ -1982,6 +1982,122 @@ void __cdecl INO_PC_fn_vUpdateAxisFlags(INO_tdstDevice *pDevice);
 void __cdecl INO_PC_fn_vPushTripleRecord(INO_tdstDevice *pDevice);
 
 
+short __cdecl INO_PC_wSetupJoystickDI(INO_tdstDevice *pDevice)
+{
+    short                      wSlot;
+    long                       lType;
+    unsigned long              ulSubType;
+    short                      i;
+    unsigned long              aulObj[INO_C_wNbMaxAxis];
+    INO_PC_tdstAxisDeviceCaps *pCaps;
+    DIPROPRANGE                stRange;
+    HRESULT                    hr;
+
+    pCaps = (INO_PC_tdstAxisDeviceCaps *)pDevice->m_p_stCaps;
+    aulObj[0] = DIJOFS_X;
+    aulObj[1] = DIJOFS_Y;
+    aulObj[2] = DIJOFS_Z;
+    aulObj[3] = DIJOFS_RX;
+    aulObj[4] = DIJOFS_RY;
+    aulObj[5] = DIJOFS_RZ;
+    aulObj[6] = DIJOFS_SLIDER(0);
+    aulObj[7] = DIJOFS_SLIDER(1);
+
+    for (i = 0; i < INO_C_wNbMaxDevice; i++)
+        if (INO_PC_SLOT_RECORD(i) == pDevice)
+            break;
+    if (i == INO_C_wNbMaxDevice)
+        return 0;
+    wSlot = i;
+
+    lType = INO_PC_wAcquireDeviceAndGetCaps(pDevice);
+    if (lType == 0)
+        return 0;
+
+    ulSubType = GET_DIDEVICE_SUBTYPE(lType);
+    switch (GET_DIDEVICE_TYPE(lType))
+    {
+    case DI8DEVTYPE_JOYSTICK:
+        switch (ulSubType)
+        {
+        case DI8DEVTYPEJOYSTICK_LIMITED:
+        case DI8DEVTYPEJOYSTICK_STANDARD:
+            pDevice->m_uwSubType = 0x0200;
+            break;
+        default:
+            pDevice->m_uwSubType = 0;
+            break;
+        }
+        break;
+    case DI8DEVTYPE_GAMEPAD:
+        switch (ulSubType)
+        {
+        case DI8DEVTYPEGAMEPAD_LIMITED:
+        case DI8DEVTYPEGAMEPAD_STANDARD:
+            pDevice->m_uwSubType = 0x0200;
+            break;
+        default:
+            pDevice->m_uwSubType = 0;
+            break;
+        }
+        break;
+    case DI8DEVTYPE_FLIGHT:
+        switch (ulSubType)
+        {
+        case DI8DEVTYPEFLIGHT_LIMITED:
+        case DI8DEVTYPEFLIGHT_STICK:
+            pDevice->m_uwSubType = 0x0100;
+            break;
+        default:
+            pDevice->m_uwSubType = 0;
+            break;
+        }
+        break;
+    case DI8DEVTYPE_DRIVING:
+        switch (ulSubType)
+        {
+        case DI8DEVTYPEDRIVING_LIMITED:
+        case DI8DEVTYPEDRIVING_COMBINEDPEDALS:
+        case DI8DEVTYPEDRIVING_DUALPEDALS:
+        case DI8DEVTYPEDRIVING_THREEPEDALS:
+        case DI8DEVTYPEDRIVING_HANDHELD:
+            pDevice->m_uwSubType = 0x0300;
+            break;
+        default:
+            pDevice->m_uwSubType = 0;
+            break;
+        }
+        break;
+    default:
+        pDevice->m_uwSubType = 0;
+        break;
+    }
+
+    for (i = 0; i < INO_C_wNbMaxAxis; i++)
+    {
+        stRange.diph.dwSize = sizeof(DIPROPRANGE);
+        stRange.diph.dwHeaderSize = sizeof(DIPROPHEADER);
+        stRange.diph.dwObj = aulObj[i];
+        stRange.diph.dwHow = DIPH_BYOFFSET;
+        hr = IDirectInputDevice8_GetProperty(INO_PC_SLOT_DIDEV(wSlot), DIPROP_RANGE, &stRange.diph);
+        switch (hr)
+        {
+        case DIERR_OBJECTNOTFOUND:
+            break;
+        case DI_OK:
+            pCaps->a_stAxis[i].m_lCenter = (stRange.lMax + stRange.lMin) >> 1;
+            pCaps->a_stAxis[i].m_lRange = (stRange.lMax - stRange.lMin) >> 1;
+            pCaps->a_stAxis[i].m_lThreshold = pCaps->a_stAxis[i].m_lRange >> 1;
+            pCaps->m_ulCapsFlags |= 1 << i;
+            break;
+        default:
+            INO_fn_vUpdateLastError(E_uwINO_DirectInputError);
+            return 0;
+        }
+    }
+    return 1;
+}
+
 /* 0x004C5C70 */
 short __cdecl INO_PC_ReadJoystick(INO_tdstDevice *pDevice)
 {

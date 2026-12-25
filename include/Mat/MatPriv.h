@@ -9,6 +9,7 @@
 
 extern unsigned char g_ucMATModuleId;
 extern void MAT_fn_vQuatToMatrix(MTH4D_tdstMatrix* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
+extern void MAT_fn_vNormQuatToMatrix(MTH4D_tdstMatrix* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
 extern void MAT_fn_v_MatrixToQuat(MTH4D_tdstMatrix* _p_stMatrix, float* _p_xX, float* _p_xY, float* _p_xZ, float* _p_xW);
 extern void MAT_fn_vRemoveScale(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hSource);
 extern void MAT_fn_vScale(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stScale);

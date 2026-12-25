@@ -5,6 +5,11 @@
 #include "MTH/MTH3D.h"
 #include "POS/PosPubSt.h"
 
+static __inline void MTH4D_vCopyVector(MTH4D_tdstVector *_p_stDest, MTH4D_tdstVector *_p_stSource)
+{
+    *_p_stDest = *_p_stSource;
+}
+
 static __inline void MTH4D_vSetVector(MTH4D_tdstVector *_p_stDest, float _xX, float _xY, float _xZ, float _xW)
 {
     _p_stDest->xX = _xX;
@@ -20,7 +25,7 @@ static __inline float MTH4D_fn_xSqrVector(MTH4D_tdstVector *_p_stVector)
 
 static __inline void MTH4D_vMulScalarVector(MTH4D_tdstVector *_p_stDest, float _xScalar, MTH4D_tdstVector *_p_stVector)
 {
-    MTH3D_M_vMulScalarVector(_p_stDest, _xScalar, _p_stVector);
+    MTH3D_M_vMulScalarVectorORG(_p_stDest, _xScalar, _p_stVector);
     _p_stDest->xW = 1.0f;
 }
 
@@ -55,9 +60,9 @@ static __inline void MTH4D_vCopyMatrix(MTH4D_tdstMatrix *_p_stDest, MTH4D_tdstMa
 
 static __inline void MTH4D_fn_vMulMatrixVectorWithoutBuffer(MTH4D_tdstVector *_p_stDest, MTH4D_tdstMatrix *_p_stMatrix, MTH4D_tdstVector *_p_stVector)
 {
-    _p_stDest->xX = MTH_M_xMulAddMulAddMul(_p_stMatrix->stCol_0.xX, _p_stVector->xX, _p_stMatrix->stCol_1.xX, _p_stVector->xY, _p_stMatrix->stCol_2.xX, _p_stVector->xZ);
-    _p_stDest->xY = MTH_M_xMulAddMulAddMul(_p_stMatrix->stCol_0.xY, _p_stVector->xX, _p_stMatrix->stCol_1.xY, _p_stVector->xY, _p_stMatrix->stCol_2.xY, _p_stVector->xZ);
-    _p_stDest->xZ = MTH_M_xMulAddMulAddMul(_p_stMatrix->stCol_0.xZ, _p_stVector->xX, _p_stMatrix->stCol_1.xZ, _p_stVector->xY, _p_stMatrix->stCol_2.xZ, _p_stVector->xZ);
+    _p_stDest->xX = MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_0.xX, _p_stVector->xX), MTH_M_xMul(_p_stMatrix->stCol_1.xX, _p_stVector->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xX, _p_stVector->xZ));
+    _p_stDest->xY = MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_0.xY, _p_stVector->xX), MTH_M_xMul(_p_stMatrix->stCol_1.xY, _p_stVector->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xY, _p_stVector->xZ));
+    _p_stDest->xZ = MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_0.xZ, _p_stVector->xX), MTH_M_xMul(_p_stMatrix->stCol_1.xZ, _p_stVector->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xZ, _p_stVector->xZ));
     _p_stDest->xW = 1.0f;
 }
 
@@ -155,10 +160,26 @@ static __inline void MTH4D_vInvertRotationMatrix(MTH4D_tdstMatrix *_p_stDest, MT
         MTH4D_fn_vInvertRotationMatrix2(_p_stDest, _p_stA);
 }
 
-__inline void MTH4D_fn_vCopy3DTo4DVector(MTH4D_tdstVector* _p_stDest, MTH3D_tdstVector* _p_stVector)
+static __inline void MTH4D_fn_vCopy3DTo4DVector(MTH4D_tdstVector* _p_stDest, MTH3D_tdstVector* _p_stVector)
 {
     MTH3D_M_vCopyVector(_p_stDest, _p_stVector);
     _p_stDest->xW = 1.0f;
 }
+
+#if defined(OPTIMIZED_FOR_PC_FLOATS_WITH_ASM)
+
+static __inline void MTH4D_vMulMatrixVertexASM(MTH3D_tdstVector* _p_stDest, MTH4D_tdstMatrix* _p_stMatrix, MTH3D_tdstVector* _p_stVertex)
+{
+    if (_p_stVertex == _p_stDest)
+    {
+        MTH3D_tdstVector stBuffer;
+
+        MTH3D_M_vCopyVector(&stBuffer, _p_stVertex);
+        MTH4D_M_vMulMatrixVertexWithoutBufferASM(_p_stDest, _p_stMatrix, &stBuffer);
+    }
+    else
+        MTH4D_M_vMulMatrixVertexWithoutBufferASM(_p_stDest, _p_stMatrix, _p_stVertex);
+}
+#endif
 
 #endif

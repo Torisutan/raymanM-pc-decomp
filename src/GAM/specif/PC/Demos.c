@@ -131,6 +131,16 @@ void fn_vDecompressVector(MTH3D_tdstVector *_p_stVector, signed char *_p_cCompre
     _p_stVector->xZ = _p_stPreviousVector->xZ + _p_cCompressedVector[2] / 128.0f;
 }
 
+void DEMO_fn_vAllocateMemory(void)
+{
+    gp_DEMO_AllocatedMemory = HMU_fn_p_vMalloc(0x1F4000, 1);
+    if (gp_DEMO_AllocatedMemory == NULL)
+    {
+        __asm int 3
+    }
+    g_szMapNameToLoadWhenDemoFinished[0] = 0;
+}
+
 void DEMO_fn_vPrepareForReadNow(void)
 {
     gp_DEMO_CurrentPosInMemory = gp_DEMO_AllocatedMemory;

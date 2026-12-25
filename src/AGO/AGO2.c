@@ -72,6 +72,7 @@ extern AGO_V4D AGO_g_BeeTargetPosition;
 extern float PS2_dl_cosf(float val);
 extern float PS2_dl_sinf(float val);
 extern float AGO2_g_pfCosTable[512];
+extern void FUN_00419D30(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, MTH3D_tdstVector *p_stC, float xU0, float xV0, float xU1, float xV1, MTH3D_tdstVector *p_stD, MTH3D_tdstVector *p_stE, MTH3D_tdstVector *p_stF, float xU2, float xV2, float xU3, float xV3, struct GLI_tdstMaterial_ *hMaterial);
 extern float fabsf(float x);
 extern void GLI_vDrawWorldTwoTrianglesWithUVs(GLD_tdstViewportAttributes* p_stViewport, float* p1, float* p2, float* p3, float U1, float V1, float U2, float V2, float* p4, float* p5, float* p6, float U3, float V3, float U4, float V4, struct GLI_tdstMaterial_* pMaterial);
 extern unsigned int g_AGO2_MEM_NbOfAllocatedBlocs;
@@ -1953,6 +1954,117 @@ void AGO2_ProcessDieAtOnce(AGO2_Part* p)
 {
     p->ulType |= 1;
 }
+
+#define FRAC(a) (float)(unsigned int)(a)
+#define COS(a) AGO2_g_pfCosTable[(int)((a) * 81.48733f) & 511]
+#define SIN(a) AGO2_g_pfCosTable[(128 - (int)((a) * -81.48733f)) & 511]
+
+void AGO2_DisplayAuraStorm(AGO2_Part *p)
+{
+    MTH3D_tdstVector P3;
+    MTH3D_tdstVector P4;
+    MTH3D_tdstVector PMID;
+    MTH3D_tdstVector PMIDHIGH;
+    MTH3D_tdstVector P1;
+    MTH3D_tdstVector P2;
+    MTH3D_tdstVector P5;
+    MTH3D_tdstVector P6;
+    unsigned int i;
+    float radius;
+    float anglex;
+    float anglez;
+    float anglex2;
+    float anglez2;
+    float c1, s1, c2, s2, c3, s3, c4, s4;
+    float time;
+    MTH3D_tdstVector base;
+    float fi;
+    int HalfSphere;
+
+    time = 0.1f * g_ffFrameTime;
+    fi = 0.0f;
+    radius = 0.57735026f * p->Vector1.xX;
+    if (p->Vector1.xY != 0.0f)
+        HalfSphere = 1;
+    else
+        HalfSphere = 0;
+
+    base.xX = p->Position.xX;
+    base.xY = p->Position.xY;
+    base.xZ = p->Position.xZ;
+
+    for (i = 0; i < 50; i++)
+    {
+        anglex = 0.9f * time + 0.1354f * fi;
+        anglez = 0.81112f * time + 0.2321f * fi;
+
+        anglex2 = anglex + 0.02f * COS(time + fi);
+        anglez2 = anglez + 0.02f * SIN(time + fi);
+
+        anglex -= FRAC(anglex);
+        anglez -= FRAC(anglez);
+        anglex2 -= FRAC(anglex2);
+        anglez2 -= FRAC(anglez2);
+        anglex *= 6.283f;
+        anglez *= 6.283f;
+        anglex2 *= 6.283f;
+        anglez2 *= 6.283f;
+
+        c1 = COS(anglex);
+        s1 = SIN(anglex);
+        c2 = COS(anglez);
+        s2 = SIN(anglez);
+        c3 = COS(anglex2);
+        s3 = SIN(anglex2);
+        c4 = COS(anglez2);
+        s4 = SIN(anglez2);
+
+        P1.xX = (radius * ((c1 * (c2 + s2)) + s1));
+        P1.xY = (radius * ((c1 - (s1 * c2)) - (s1 * s2)));
+        P1.xZ = (radius * (c2 - s2));
+        P2.xX = (radius * ((c3 * (c4 + s4)) + s3));
+        P2.xY = (radius * ((c3 - (s3 * c4)) - (s3 * s4)));
+        P2.xZ = (radius * (c4 - s4));
+        if (HalfSphere)
+        {
+            P1.xZ = (float)fabs(P1.xZ);
+            P2.xZ = (float)fabs(P2.xZ);
+        }
+
+        P5.xX = P1.xX + base.xX;
+        P5.xY = P1.xY + base.xY;
+        P5.xZ = P1.xZ + base.xZ;
+        P6.xX = P2.xX + base.xX;
+        P6.xY = P2.xY + base.xY;
+        P6.xZ = P2.xZ + base.xZ;
+
+        P3.xX = P1.xX * 10.0f + base.xX;
+        P3.xY = P1.xY * 10.0f + base.xY;
+        P3.xZ = P1.xZ * 10.0f + base.xZ;
+        P4.xX = P2.xX * 10.0f + base.xX;
+        P4.xY = P2.xY * 10.0f + base.xY;
+        P4.xZ = P2.xZ * 10.0f + base.xZ;
+
+        PMID.xX = (P6.xX + P5.xX) * 0.5f;
+        PMID.xY = (P6.xY + P5.xY) * 0.5f;
+        PMID.xZ = (P6.xZ + P5.xZ) * 0.5f;
+        PMIDHIGH.xX = (P4.xX + P3.xX) * 0.5f;
+        PMIDHIGH.xY = (P4.xY + P3.xY) * 0.5f;
+        PMIDHIGH.xZ = (P4.xZ + P3.xZ) * 0.5f;
+
+        anglex = (COS(0.1354f * fi));
+        anglex += (0.81100f * time);
+        GLI_vSetGlobalAlpha(((anglex - FRAC(anglex)) * 128.0f));
+
+        FUN_00419D30((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, &P3, &PMIDHIGH, &PMID, 0.0f, 1.0f, 0.5f, 0.0f, &PMIDHIGH, &P4, &PMID, 0.5f, 1.0f, 1.0f, 0.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+
+        fi += 1.0f;
+    }
+}
+
+#undef FRAC
+#undef COS
+#undef SIN
 
 unsigned int AGO2_MEM_Alloc(unsigned int Size)
 {

@@ -22,6 +22,8 @@ extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *_p_stDest, MAT_tdstTransform
 
 IDirect3DVertexBuffer8   *GLI_g_p_stQuadVertexBuffer;
 struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial;
+extern long DAT_005AF0EC;
+extern unsigned long DAT_006152C8;
 GLI_tdstSpriteVertex     *GLI_g_p_stQuadPosition;
 GLI_tdstSpriteVertex     *GLI_g_p_stQuadVertex;
 unsigned long             GLI_g_ulNbQuadVertices;
@@ -31,6 +33,55 @@ struct GLI_tdstCamera_   *GLI_g_p_stQuadCamera;
 
 IDirect3DVertexBuffer8 *FUN_004273F0(long lNbQuads);
 IDirect3DIndexBuffer8 *FUN_00427450(long lNbQuads);
+
+void FUN_00424DD0(struct GLI_tdstCamera_ *p_stCam, long lNbPoints, GLI_tdstAligned3DVector *p_stSource, GLI_tdstAligned3DVector *p_stDest)
+{
+    GLI_tdstAligned3DVector *p_stEnd;
+    float xScale, xX, xY;
+    long i;
+
+    p_stEnd = p_stDest + lNbPoints;
+    switch (p_stCam->lCameraMode)
+    {
+    case 102:
+    case 103:
+        for (; p_stDest < p_stEnd; p_stDest++, p_stSource++)
+        {
+            p_stDest->xZ = MTH_fn_fInverseOpt(p_stSource->xZ);
+            xScale = p_stDest->xZ * p_stCam->xScreen;
+            p_stDest->xZ *= 1.0f / 4.0f;
+            xX = xScale * p_stSource->xX;
+            p_stDest->xX = xX * p_stCam->stScale.xX + p_stCam->stTrans.xX;
+            xY = xScale * p_stSource->xY;
+            p_stDest->xY = xY * p_stCam->stScale.xY + p_stCam->stTrans.xY;
+        }
+        break;
+    case 100:
+    case 101:
+        for (i = 0; i < lNbPoints; i++)
+        {
+            p_stDest[i].xZ = 1.0f;
+            xX = p_stSource[i].xX;
+            p_stDest[i].xX = xX * p_stCam->stScale.xX + p_stCam->stTrans.xX;
+            xY = p_stSource[i].xY;
+            p_stDest[i].xY = xY * p_stCam->stScale.xY + p_stCam->stTrans.xY;
+        }
+        break;
+    }
+}
+
+void FUN_00424ED0(long lNbPoints, MTH3D_tdstVector* a_stSource, GLI_tdstAligned3DVector* a_stDest, MAT_tdstTransformation* p_stMatrix)
+{
+    GLI_tdstAligned3DVector* p_stEnd;
+
+    p_stEnd = a_stDest + lNbPoints;
+    while (a_stDest < p_stEnd)
+    {
+        MTH4D_vMulMatrixVertexASM((MTH3D_tdstVector*)a_stDest, &p_stMatrix->stTransformMatrix, a_stSource);
+        a_stDest++;
+        a_stSource++;
+    }
+}
 
 void FUN_004254B0(void)
 {
@@ -51,6 +102,23 @@ void FUN_00425730(MAT_tdstTransformation *p_stInverse, struct GLD_tdstViewportAt
 {
     GLI_g_p_stQuadCamera = *(struct GLI_tdstCamera_ **)p_stVpt->p_vSpecificToXD;
     MAT_fn_vInvert(p_stInverse, &GLI_g_p_stQuadCamera->stMatrix);
+}
+
+float FUN_00426620(MTH3D_tdstVector *p_stVertex)
+{
+    MTH3D_tdstVector stCamera;
+    MTH3D_tdstVector stVertex;
+    MAT_tdstTransformation stInverted;
+
+    MAT_fn_vInvert(&stInverted, GLI_BIG_GLOBALS->gs_st_CameraMatrix);
+    POS_fn_vGetTranslationVector(&stInverted, &stCamera);
+    MAT_fn_vApplyOnVertex(&stVertex, GLI_BIG_GLOBALS->gs_st_CurrentMatrix, p_stVertex);
+    stVertex.xX -= stCamera.xX;
+    stVertex.xY -= stCamera.xY;
+    stVertex.xZ -= stCamera.xZ;
+    DAT_005AF0EC = 10000;
+    DAT_006152C8 = 0;
+    return MTH_M_xSqrt(MTH3D_M_xDotProductVectorORG(&stVertex, &stVertex));
 }
 
 void FUN_00427580(void)

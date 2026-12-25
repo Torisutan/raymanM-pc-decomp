@@ -76,9 +76,74 @@ extern float g_BaseTimeForParticleAnimation;
 
 extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 
+#include <math.h>
+#include "GLD/GLD_Pub.h"
+#include "GLI/GLI_BigGlobals.h"
+#include "GLI/mater_st.h"
+#include "HIE/HieSpObj.h"
+#include "SCT/Sector.h"
+
 extern void FUN_004159E0(MTH_tdxReal xAlpha);
+extern void FUN_00415B20(void);
+extern void FUN_0041C6B0(float (*d_a4_xCorner)[4], float (*d_a2_xUV)[2]);
 
 extern MTH_tdxReal FUN_00415A60(void);
+
+unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_stVpt)
+{
+    struct GLD_tdstViewportAttributes_ *p_stVptAttr;
+    SECT_tdxHandleOfSectorObject hSectorObject;
+    MTH3D_tdstVector a3_stVector[3];
+    float a4_a4_xCorner[4][4];
+    float a4_a2_xUV[4][2];
+    float xAlpha;
+    long lSavedFog;
+
+    p_stVptAttr = (struct GLD_tdstViewportAttributes_ *)p_stVpt;
+    hSectorObject = (SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject((HIE_tdstSuperObject *)hCamSector);
+    if (hSectorObject->pSkyVisualMaterial == NULL)
+        return 0;
+
+    MTH3D_M_vCopyVector(&a3_stVector[0], &((MAT_tdstTransformation *)hCamera)->stTransformMatrix.stCol_0);
+    MTH3D_M_vCopyVector(&a3_stVector[1], &((MAT_tdstTransformation *)hCamera)->stTransformMatrix.stCol_1);
+    MTH3D_M_vCopyVector(&a3_stVector[2], &((MAT_tdstTransformation *)hCamera)->stTransformMatrix.stCol_2);
+
+    if (MTH3D_M_xGetZofVector(&a3_stVector[0]) > 0.9f)
+        xAlpha = 0.0f;
+    else
+        xAlpha = (float)-(atan2(MTH3D_M_xGetYofVector(&a3_stVector[0]), MTH3D_M_xGetXofVector(&a3_stVector[0])) * 0.3183098861837907);
+
+    a4_a4_xCorner[0][0] = (float)p_stVptAttr->dwClipLeftInPix;
+    a4_a4_xCorner[0][1] = (float)p_stVptAttr->dwClipTopInPix;
+    a4_a4_xCorner[1][0] = (float)p_stVptAttr->dwClipRightInPix;
+    a4_a4_xCorner[1][1] = (float)p_stVptAttr->dwClipTopInPix;
+    a4_a4_xCorner[2][0] = (float)p_stVptAttr->dwClipRightInPix;
+    a4_a4_xCorner[2][1] = (float)p_stVptAttr->dwClipBottomInPix;
+    a4_a4_xCorner[3][0] = (float)p_stVptAttr->dwClipLeftInPix;
+    a4_a4_xCorner[3][1] = (float)p_stVptAttr->dwClipBottomInPix;
+
+    a4_a2_xUV[0][0] = xAlpha;
+    a4_a2_xUV[0][1] = MTH3D_M_xGetZofVector(&a3_stVector[2]);
+    a4_a2_xUV[1][0] = xAlpha + 1.0f;
+    a4_a2_xUV[1][1] = MTH3D_M_xGetZofVector(&a3_stVector[2]);
+    a4_a2_xUV[2][0] = xAlpha + 1.0f;
+    a4_a2_xUV[2][1] = MTH3D_M_xGetZofVector(&a3_stVector[2]) + 1.0f;
+    a4_a2_xUV[3][0] = xAlpha;
+    a4_a2_xUV[3][1] = MTH3D_M_xGetZofVector(&a3_stVector[2]) + 1.0f;
+
+    FUN_004159E0(1.0f);
+
+    GLI_BIG_GLOBALS->hCurrentMaterial = hSectorObject->pSkyVisualMaterial;
+    GLI_BIG_GLOBALS->hCurrentMaterial->ulMaterialType = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->lDrawModeMask = 0xFFFFFBFF;
+    GLI_BIG_GLOBALS->lCurrentDrawMask = 0xFFFFFBFF;
+    lSavedFog = GLI_BIG_GLOBALS->xFogIsOn;
+    GLI_BIG_GLOBALS->xFogIsOn = 2;
+    FUN_00415B20();
+    FUN_0041C6B0(a4_a4_xCorner, a4_a2_xUV);
+    GLI_BIG_GLOBALS->xFogIsOn = lSavedFog;
+    return 1;
+}
 
 /* 0x0041CCF0 */
 void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,

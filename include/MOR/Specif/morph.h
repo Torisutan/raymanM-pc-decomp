@@ -37,6 +37,19 @@ typedef struct MOR_stMorphStruct_
 	PO_tdxHandleToPhysicalObject pMorphedPhysicalObject;
 } MOR_tdstMorphStruct;
 
+typedef struct MOR_stMorphVector_
+{
+	ACP_tdxIndex               xVertexIndex;
+	MTH3D_tdstVector           stDeformationVector;
+} MOR_tdstMorphVector;
+
+typedef struct MOR_stMorphObject_
+{
+	struct GEO_tdstGeometricObject_ *hBaseObject;
+	unsigned long              ulNbVectors;
+	MOR_tdstMorphVector       *d_stMorphVector;
+} MOR_tdstMorphObject;
+
 void MOR_fn_vSaveOriginalPoints(MOR_tdstMorphStruct* _p_stMP,PO_tdxHandleToPhysicalObject _pPhysicalObject);
 
 void MOR_fn_vRestoreOriginalPoints(MOR_tdstMorphStruct* _p_stMP,PO_tdxHandleToPhysicalObject _pPhysicalObject);

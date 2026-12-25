@@ -3,6 +3,8 @@
 #include "GEO/Specif/PC_GeoBdVol.h"
 #include "HMU.h"
 
+extern void GEO_fn_vUpdateMinMaxBoxWithPoint(MTH3D_tdstVector *p_stMinPoint, MTH3D_tdstVector *p_stMaxPoint, MTH3D_tdstVector *p_stPoint);
+
 COL_tdstCollideObject *FUN_00509940(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
 {
     COL_tdstCollideObject *hObject;
@@ -52,6 +54,73 @@ void COL_vCreateObjectListOfParallelBox(COL_tdstCollideObject *hObject, ACP_tdxI
         hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xZ =
             hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xY =
             hObject->d_stListOfParallelBoxes[xIndex].stMaxPoint.xX = MTH_C_InfinitMinus;
+    }
+}
+
+void COL_vComputeObjectParallelBox(COL_tdstCollideObject *hObject, ACP_tdxIndex xParallelBox)
+{
+    COL_tdstElementIndexedTriangles *p_stETIT;
+    COL_tdstElementSpheres          *p_stES;
+    COL_tdstElementAlignedBoxes     *p_stEAB;
+    ACP_tdxIndex                     xIndexElement, xIndexInElement;
+    MTH3D_tdstVector                *p_stMinPoint, *p_stMaxPoint;
+    COL_tdstParallelBox             *hParallelBox;
+    long                             bInit;
+
+    bInit = FALSE;
+    hParallelBox = hObject->d_stListOfParallelBoxes + xParallelBox;
+    p_stMinPoint = &hParallelBox->stMinPoint;
+    p_stMaxPoint = &hParallelBox->stMaxPoint;
+    for (xIndexElement = 0; xIndexElement < hObject->xNbElements; xIndexElement++)
+    {
+        if (COL_xGetParallelBoxIndexOfElement(hObject, xIndexElement) == xParallelBox)
+        {
+            switch (hObject->d_xListOfElementsTypes[xIndexElement])
+            {
+            case GEO_C_xElementIndexedTriangles:
+                p_stETIT = (COL_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xIndexElement];
+                if (!bInit && p_stETIT->xNbFaces)
+                {
+                    MTH3D_M_vCopyVector(p_stMinPoint, hObject->d_stListOfPoints + p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, hObject->d_stListOfPoints + p_stETIT->d_stListOfFacesTripled[0].a3_xIndex[0]);
+                    bInit = TRUE;
+                }
+                for (xIndexInElement = 0; xIndexInElement < p_stETIT->xNbFaces; xIndexInElement++)
+                {
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, hObject->d_stListOfPoints + p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[0]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, hObject->d_stListOfPoints + p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[1]);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, hObject->d_stListOfPoints + p_stETIT->d_stListOfFacesTripled[xIndexInElement].a3_xIndex[2]);
+                }
+                break;
+            case GEO_C_xElementSpheres:
+                p_stES = (COL_tdstElementSpheres *)hObject->d_stListOfElements[xIndexElement];
+                if (!bInit && p_stES->xNbSpheres)
+                {
+                    MTH3D_M_vCopyVector(p_stMinPoint, hObject->d_stListOfPoints + p_stES->d_stListOfSpheres[0].xCenterPoint);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, hObject->d_stListOfPoints + p_stES->d_stListOfSpheres[0].xCenterPoint);
+                    bInit = TRUE;
+                }
+                for (xIndexInElement = 0; xIndexInElement < p_stES->xNbSpheres; xIndexInElement++)
+                {
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, hObject->d_stListOfPoints + p_stES->d_stListOfSpheres[xIndexInElement].xCenterPoint);
+                }
+                break;
+            case GEO_C_xElementAlignedBoxes:
+                p_stEAB = (COL_tdstElementAlignedBoxes *)hObject->d_stListOfElements[xIndexElement];
+                if (!bInit && p_stEAB->xNbAlignedBoxes)
+                {
+                    MTH3D_M_vCopyVector(p_stMinPoint, hObject->d_stListOfPoints + p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint);
+                    MTH3D_M_vCopyVector(p_stMaxPoint, hObject->d_stListOfPoints + p_stEAB->d_stListOfAlignedBoxes[0].xMinPoint);
+                    bInit = TRUE;
+                }
+                for (xIndexInElement = 0; xIndexInElement < p_stEAB->xNbAlignedBoxes; xIndexInElement++)
+                {
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, hObject->d_stListOfPoints + p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMinPoint);
+                    GEO_fn_vUpdateMinMaxBoxWithPoint(p_stMinPoint, p_stMaxPoint, hObject->d_stListOfPoints + p_stEAB->d_stListOfAlignedBoxes[xIndexInElement].xMaxPoint);
+                }
+                break;
+            }
+        }
     }
 }
 

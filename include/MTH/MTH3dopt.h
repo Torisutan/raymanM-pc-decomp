@@ -272,6 +272,40 @@ INLINE void MTH3D_M_vMulAddVectorASM(MTH3D_tdstVector *VectDest,MTH_tdxReal x,MT
 
 #if defined(OPTIMIZED_FOR_PC_FLOATS_WITH_ASM)
 
+INLINE void MTH3D_M_vMul2AddVectorASM(MTH3D_tdstVector *VectDest,MTH_tdxReal x,MTH3D_tdstVector *VectA,MTH_tdxReal y,MTH3D_tdstVector *VectB)
+{
+	__asm
+	{
+		mov eax,VectA
+		mov ebx,VectB
+		mov edx,VectDest
+
+		fld  dword ptr [eax]
+		fmul dword ptr [x]
+		fld  dword ptr [eax+4]
+		fmul dword ptr [x]
+		fld  dword ptr [eax+8]
+		fmul dword ptr [x]
+		fxch st(2)
+
+		fld  dword ptr [ebx]
+		fmul dword ptr [y]
+		fld  dword ptr [ebx+4]
+		fmul dword ptr [y]
+		fld  dword ptr [ebx+8]
+		fmul dword ptr [y]
+		fxch st(2)
+
+		faddp st(3),st
+		faddp st(3),st
+		faddp st(3),st
+
+		fstp dword ptr [edx]
+		fstp dword ptr [edx+4]
+		fstp dword ptr [edx+8]
+	}
+}
+
 INLINE void MTH3D_M_vMul3AddVectorASM(MTH3D_tdstVector *VectDest,MTH_tdxReal x,MTH3D_tdstVector *VectA,MTH_tdxReal y,MTH3D_tdstVector *VectB,MTH_tdxReal z,MTH3D_tdstVector *VectC)
 {
 	__asm
@@ -435,6 +469,32 @@ INLINE void MTH3D_M_vLinearInterpolVectorASM(MTH3D_tdstVector *VectDest,MTH3D_td
 		fstp dword ptr [ecx]
 		fstp dword ptr [ecx+4]
 		fstp dword ptr [ecx+8]
+	}
+}
+
+INLINE void MTH3D_M_vInterpolAddVectorASM(MTH3D_tdstVector *VectDest,MTH_tdxReal t,MTH3D_tdstVector *VectA,MTH3D_tdstVector *VectB)
+{
+	__asm
+	{
+		mov eax,VectA
+		mov ebx,VectB
+		mov ecx,VectDest
+
+		fld  dword ptr [ebx]
+		fsub dword ptr [eax]
+		fmul dword ptr [t]
+		fadd dword ptr [ecx]
+		fld  dword ptr [ebx+4]
+		fsub dword ptr [eax+4]
+		fmul dword ptr [t]
+		fadd dword ptr [ecx+4]
+		fld  dword ptr [ebx+8]
+		fsub dword ptr [eax+8]
+		fmul dword ptr [t]
+		fadd dword ptr [ecx+8]
+		fstp dword ptr [ecx+8]
+		fstp dword ptr [ecx+4]
+		fstp dword ptr [ecx]
 	}
 }
 #endif
@@ -1057,6 +1117,62 @@ INLINE void MTH3D_M_vMulMatrixVectorWithoutBufferASM( struct MTH3D_tdstVector_ *
 		fstp dword ptr [ecx]
 		fstp dword ptr [ecx+4]
 		fstp dword ptr [ecx+8]
+	}
+}
+
+struct MTH4D_tdstMatrix_;
+INLINE void MTH4D_M_vMulMatrixVertexWithoutBufferASM(struct MTH3D_tdstVector_ *VectDest, struct MTH4D_tdstMatrix_ *MatA, struct MTH3D_tdstVector_ *VectA)
+{
+	__asm
+	{
+		mov edx,VectDest
+		mov ebx,VectA
+		mov eax,MatA
+
+		fld  dword ptr [eax+48]
+		fld  dword ptr [eax+52]
+		fld  dword ptr [eax+56]
+
+		fld  dword ptr [ebx]
+		fmul dword ptr [eax]
+		fld  dword ptr [ebx]
+		fmul dword ptr [eax+4]
+		fld  dword ptr [ebx]
+		fmul dword ptr [eax+8]
+
+		fxch st(2)
+		faddp st(5),st
+		faddp st(3),st
+		faddp st(1),st
+
+		fld  dword ptr [ebx+4]
+		fmul dword ptr [eax+16]
+		fld  dword ptr [ebx+4]
+		fmul dword ptr [eax+20]
+		fld  dword ptr [ebx+4]
+		fmul dword ptr [eax+24]
+
+		fxch st(2)
+		faddp st(5),st
+		faddp st(3),st
+		faddp st(1),st
+
+		fld  dword ptr [ebx+8]
+		fmul dword ptr [eax+32]
+		fld  dword ptr [ebx+8]
+		fmul dword ptr [eax+36]
+		fld  dword ptr [ebx+8]
+		fmul dword ptr [eax+40]
+
+		fxch st(2)
+		faddp st(5),st
+		faddp st(3),st
+		faddp st(1),st
+
+		fxch st(2)
+		fstp dword ptr [edx]
+		fstp dword ptr [edx+4]
+		fstp dword ptr [edx+8]
 	}
 }
 #endif

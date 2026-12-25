@@ -118,6 +118,7 @@ typedef struct PLD_tdstCheck_
 
 extern PLD_tdstFixInfo g_stFixInfo;
 extern PLD_tdstCheck DAT_005AF34C;
+extern PLD_tdstCheck DAT_005AF3D4;
 extern unsigned long DAT_007C8FE0;
 extern long DAT_0084E280;
 extern unsigned long *DAT_0084E284;
@@ -171,6 +172,14 @@ extern char *FUN_0042A460(unsigned char);
 #define PLD_M_vRead(_xType, _xDest) \
     _xDest = *(_xType *)p_cAddress; \
     p_cAddress += 4
+
+void FUN_0042A490(void)
+{
+    if (DAT_005AF34C.lUnknown0 == 0)
+        FUN_0042A490();
+    if (DAT_005AF3D4.lUnknown0 == 0)
+        DAT_005AF3D4.pfn_vUnknown8();
+}
 
 void PLD_fn_vLoadFix(void)
 {

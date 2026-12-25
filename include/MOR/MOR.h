@@ -31,6 +31,13 @@ ACP_tdxIndex MOR_fn_xMorphing (HIE_tdxHandleToSuperObject _hActorSuperObject ,
 
 void MOR_fn_vCleanMorph (MOR_tdstMorphStruct * _mp);
 
+ACP_tdxIndex MOR_fn_xMorphing2 (HIE_tdxHandleToSuperObject _hActorSuperObject ,
+                                ACP_tdxIndex _xStartIndexInObjectTable , ACP_tdxIndex *_xEndIndexInObjectTable ,
+                                unsigned char _ucNbTargets , MTH_tdxReal *_xRatio , ACP_tdxIndex _xChannelIndex , unsigned char _ucMorphType);
+
+void MOR_fn_vMorphTo (MOR_tdstMorphStruct * mp);
+void MOR_fn_vMorphTo2 (MOR_tdstMorphStruct * mp);
+
 void MOR_fn_vRemoveAllMorphedObjects (void);
 
 ACP_tdxBool MOR_fn_bIsChannelMorphed (HIE_tdxHandleToSuperObject _hActorSuperObject , unsigned short _xChannelIndex);

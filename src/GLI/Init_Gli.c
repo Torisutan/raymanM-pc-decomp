@@ -99,6 +99,46 @@ void __cdecl GLI_vCloseGli(void)
     }
 }
 
+extern float GLI_g_a512_fUnknown84B720[];
+extern long FUN_0040EC40(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer);
+extern void FUN_00424CD0(GLI_tdstTexture *p_stTexture, unsigned char ucValue);
+
+void FUN_0040DB90(GLI_tdstTexture *p_stTexture)
+{
+    unsigned char *p_ucBuffer = NULL;
+    long lWidth = 0x200;
+    long i;
+
+    if (p_stTexture != NULL)
+    {
+        if (p_stTexture->uwRealHeight && p_stTexture->uwRealWidth)
+        {
+            lWidth = p_stTexture->uwRealHeight;
+            p_ucBuffer = (unsigned char *)HMU_fn_p_vMalloc(p_stTexture->uwRealHeight * p_stTexture->uwRealWidth * 4, 1);
+            FUN_0040EC40(p_stTexture, p_stTexture->szFileName, p_ucBuffer);
+            if (p_stTexture->uwRealHeight > 0x200 || p_stTexture->uwRealWidth > 0x200)
+            {
+                __asm int 3
+            }
+        }
+        else
+            FUN_00402EA0("Missing light map texture ...\n");
+        for (i = 0; i < lWidth; i++)
+        {
+            float xValue;
+
+            if (p_ucBuffer != NULL)
+                xValue = p_ucBuffer[i * p_stTexture->uwRealWidth * 4] * (1.0f / 255.0f);
+            else
+                xValue = i * (1.0f / 512.0f);
+            GLI_g_a512_fUnknown84B720[i] = xValue * 2.0f;
+        }
+        if (p_ucBuffer != NULL)
+            HMU_fn_vFree((void **)&p_ucBuffer, 1);
+        FUN_00424CD0(p_stTexture, 1);
+    }
+}
+
 void __cdecl GLI_vEndofGeometricLoad(void)
 {
     GLI_vComputeTextures();

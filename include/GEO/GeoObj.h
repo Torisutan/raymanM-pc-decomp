@@ -43,6 +43,12 @@ typedef struct GEO_tdstBoundingSphere_
 
 typedef GEO_tdstBoundingSphere	*GEO_tdxHandleToBoundingSphere;
 
+typedef struct GEO_tdstEdge_
+{
+    ACP_tdxIndex                    xPoints[2];
+    MTH3D_tdstVector                st_VectorPoints[2];
+} GEO_tdstEdge;
+
 typedef struct GEO_tdstGeometricObject_
 {
 
@@ -95,6 +101,12 @@ void GEO_vCreateTMPGeometricObject(
     ACP_tdxHandleOfObject *p_hObject,
     ACP_tdxIndex           xNbPoints,
     ACP_tdxIndex           xNbElements);
+
+void GEO_vCreateTMPGeometricObjectWithEdges(
+    ACP_tdxHandleOfObject *p_hObject,
+    ACP_tdxIndex           xNbPoints,
+    ACP_tdxIndex           xNbElements,
+    ACP_tdxIndex           xNbEdges);
 
 void GEO_vCreateGeometricObject(
     ACP_tdxHandleOfObject *p_hObject,

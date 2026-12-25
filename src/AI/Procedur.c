@@ -125,6 +125,8 @@ extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation *_hMatrix, MTH
 extern void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation *_hMatrix, MTH3D_tdstVector *_p_stVector);
 extern ACP_tdxBool PLA_fn_bSetNewState(HIE_tdstSuperObject *, tdxHandleToState, ACP_tdxBool, ACP_tdxBool, ACP_tdxBool, long, MTH_tdxReal);
 extern HIE_tdstSuperObject *g_hLastSPOWithChangedFlag;
+extern void GAM_fn_vAskToChangeLevelWithTransition(char *szNewLevelName, ACP_tdxBool _bAskForAutosave);
+extern void fn_v3dDataSetGlobalAccelerationFactor(MTH_tdxReal xFactor);
 extern void fn_vChangeDynamicAlwaysActiveState(HIE_tdxHandleToSuperObject hCharacter, unsigned char bNewState);
 
 HIE_tdstSuperObject *g_hSPOChangeFlag;
@@ -389,6 +391,26 @@ void __cdecl MMG_PC_fn_vTamperRandomEntry(void)
     }
 }
 
+void __cdecl MMG_PC_fn_vFillTamperApiTable(unsigned long *_p_ulTable)
+{
+    _p_ulTable[6] = (unsigned long)strchr;
+    _p_ulTable[13] = 0;
+    _p_ulTable[2] = 0;
+    _p_ulTable[7] = 0;
+    _p_ulTable[0] = 0;
+    _p_ulTable[4] = 0;
+    _p_ulTable[10] = 0;
+    _p_ulTable[3] = 0;
+    _p_ulTable[14] = 0;
+    _p_ulTable[5] = 0;
+    _p_ulTable[15] = 0;
+    _p_ulTable[9] = 0;
+    _p_ulTable[8] = 0;
+    _p_ulTable[11] = 0;
+    _p_ulTable[12] = 0;
+    _p_ulTable[1] = (unsigned long)MMG_PC_fn_vTamperRandomEntry;
+}
+
 tdstNodeInterpret *__cdecl fn_p_stMiscUltraProcedure(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -546,6 +568,105 @@ tdstNodeInterpret *__cdecl fn_p_stKillPersoAndClearVariableProcedure(
 
     default:
         break;
+    }
+    return p_stTree;
+}
+
+/* 0x004C6EB0 */
+tdstNodeInterpret *__cdecl fn_p_stMiscProcedure(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+    enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+    tdstGetSetParam stValue;
+    tdstEngineObject *p_stObj;
+    ACP_tdxBool bFreeze;
+    MS_tdxHandleToStandardGame hStdGame;
+    ACP_tdxBool bPlatform;
+    HIE_tdstSuperObject *hChild;
+    DNM_tdstDynamics *p_stDynamic;
+    MS_tdxHandleToDynam hDynam;
+    long lIndex;
+
+    M_EvalNextParameter(&stValue);
+
+    switch (eProcedureId)
+    {
+    case eProc_ForcePersoHandling:
+        p_stObj = M_GetSetParam_p_stEngineObjValue(&stValue);
+        if (p_stObj->h_StandardGame->ulLastTrame == g_stEngineStructure.stEngineTimer.ulTrameNumber)
+        {
+            p_stObj->h_StandardGame->ulLastTrame = g_stEngineStructure.stEngineTimer.ulTrameNumber - 1;
+            HIE_fn_vInvalidateHierarchy(fn_h_StandardGameGetSuperObject(p_stObj->h_StandardGame));
+        }
+        return p_stTree;
+
+    case eProc_HierFreezeEngine:
+        bFreeze = M_GetSetParam_ucValue(&stValue);
+        if (bFreeze)
+            fn_vSaveEngineClock();
+        else if (g_stEngineStructure.bEngineFrozen)
+            fn_vLoadEngineClock();
+        g_stEngineStructure.bEngineFrozen = bFreeze;
+        return p_stTree;
+
+    case eProc_HierSetPlatformType:
+        hStdGame = M_GetMSHandle(p_SuperObjPerso, StandardGame);
+        bPlatform = M_GetSetParam_ucValue(&stValue);
+        if (hStdGame->ucPlatFormType != bPlatform)
+        {
+            if (hStdGame->ucPlatFormType)
+            {
+                LST2_M_DynamicForEachElementOf(p_SuperObjPerso, hChild, lIndex)
+                {
+                    if (hChild->ulTypeOfLinkedObject == HIE_C_ulActor)
+                    {
+                        hDynam = M_GetMSHandle(hChild, Dynam);
+                        if (hDynam)
+                        {
+                            p_stDynamic = fn_p_stDynamGetDynamics(hDynam);
+                            if (p_stDynamic)
+                            {
+                                if (MEC_fn_bIsBaseMechanic(p_stDynamic))
+                                    MEC_fn_vFreePlatformLink(p_stDynamic, hChild);
+                            }
+                        }
+                        fn_vReputCharacterSuperObjectAtTheWorld(hChild);
+                    }
+                }
+            }
+            hStdGame->ucPlatFormType = bPlatform;
+            HIE_fn_vChangeFather(p_SuperObjPerso, HIE_M_hGetSuperObjectFather(p_SuperObjPerso), bPlatform);
+        }
+        return p_stTree;
+
+    case eProc_SetMainActor:
+        MC_fn_vSetNewMainCharacter(MC_fn_hGetFirstMainCharNode(), fn_h_StandardGameGetSuperObject(M_GetSetParam_p_stEngineObjValue(&stValue)->h_StandardGame));
+        return p_stTree;
+
+    case eProc_ActivateObject:
+        fn_vForceActiveAnObject(M_GetSetParam_p_stEngineObjValue(&stValue));
+        return p_stTree;
+
+    case eProc_DesactivateObject:
+        fn_vDesactiveAnObject(M_GetSetParam_p_stEngineObjValue(&stValue));
+        return p_stTree;
+
+    case eProc_ChangeMapNoAutosave:
+    case eProc_ChangeMap:
+        GAM_fn_vAskToChangeLevel(fn_szGetStringFromTextOrStringParam(&stValue), eProcedureId == eProc_ChangeMap);
+        return p_stTree;
+
+    case eProc_ChangeMapWithTransition:
+        GAM_fn_vAskToChangeLevelWithTransition(fn_szGetStringFromTextOrStringParam(&stValue), eProcedureId == eProc_ChangeMap);
+        return p_stTree;
+
+    case eProc_SetActionReturn:
+        g_ucNewActionReturn = M_GetSetParam_cValue(&stValue);
+        g_ucUseDefaultActionReturn = 1;
+        return p_stTree;
+
+    case eProc_SetGlobalAccelerationFactorForAnims:
+        fn_v3dDataSetGlobalAccelerationFactor(M_GetSetParam_xValue(&stValue));
+        return p_stTree;
     }
     return p_stTree;
 }

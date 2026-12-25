@@ -625,7 +625,7 @@ tdstNodeInterpret* CAM_fn_p_stGetSetTransparencyFlag(HIE_tdstSuperObject* p_Supe
 }
 
 extern void FUN_00424DD0(void* p_stCamera, long lNbPoints, GLI_tdstAligned3DVector* a_stSource, GLI_tdstAligned3DVector* a_stDest);
-extern void FUN_00424ED0(long lNbPoints, MTH3D_tdstVector* a_stSource, GLI_tdstAligned3DVector* a_stDest, void* p_stMatrix);
+extern void FUN_00424ED0(long lNbPoints, MTH3D_tdstVector* a_stSource, GLI_tdstAligned3DVector* a_stDest, MAT_tdstTransformation* p_stMatrix);
 
 void fn_vGetViewportCoordinates(MTH3D_tdstVector* pDestination2D, MTH3D_tdstVector* pWorldPoint, GLD_tdstViewportAttributes* _p_stViewport)
 {

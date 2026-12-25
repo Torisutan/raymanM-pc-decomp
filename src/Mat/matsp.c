@@ -38,6 +38,52 @@ static __inline void MTH4D_vMulMatrix3DVectorAllInline(MTH3D_tdstVector* _p_stDe
         MTH4D_vMulMatrix3DVectorInline(_p_stDest, _p_stMatrix, _p_stVector);
 }
 
+static __inline void MTH4D_vInvertTranslation(MTH4D_tdstVector* _p_stDest, MTH4D_tdstMatrix* _p_stMatrix, MTH4D_tdstVector* _p_stVector)
+{
+    MTH4D_vNegVector(_p_stDest, _p_stVector);
+    MTH4D_vMulMatrixVector(_p_stDest, _p_stMatrix, _p_stDest);
+}
+
+static __inline void MTH4D_vScaleRotation(MTH4D_tdstMatrix* _p_stDest, MTH4D_tdstMatrix* _p_stA, MTH4D_tdstVector* _p_stScale)
+{
+    MTH4D_vMulScalarVector(&_p_stDest->stCol_0, _p_stScale->xX, &_p_stA->stCol_0);
+    MTH4D_vMulScalarVector(&_p_stDest->stCol_1, _p_stScale->xY, &_p_stA->stCol_1);
+    MTH4D_vMulScalarVector(&_p_stDest->stCol_2, _p_stScale->xZ, &_p_stA->stCol_2);
+    _p_stDest->stCol_3 = _p_stA->stCol_3;
+    _p_stDest->stCol_0.xW = _p_stDest->stCol_1.xW = _p_stDest->stCol_2.xW = 0.0f;
+}
+
+static __inline void MTH4D_vScaleVector(MTH4D_tdstVector* _p_stDest, MTH4D_tdstVector* _p_stA, MTH4D_tdstVector* _p_stB)
+{
+    MTH3D_M_vScaleVectorORG(_p_stDest, _p_stA, _p_stB);
+    _p_stDest->xW = 1.0f;
+}
+
+void MAT_fn_vApplyOnVertex(MTH3D_tdstVector* _p_stDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stSource)
+{
+    switch (_hTransform->eType)
+    {
+    case MAT_eTransform_Identity:
+        if (_p_stDest != _p_stSource)
+            MTH3D_M_vCopyVector(_p_stDest, _p_stSource);
+        break;
+    case MAT_eTransform_Translation:
+        MTH3D_M_vAddVectorASM(_p_stDest, (MTH3D_tdstVector*)&_hTransform->stTransformMatrix.stCol_3, _p_stSource);
+        break;
+    case MAT_eTransform_Zoom:
+    case MAT_eTransform_Scale:
+        MTH3D_M_vScaleVectorASM(_p_stDest, _p_stSource, (MTH3D_tdstVector*)&_hTransform->stScaleVector);
+        MTH3D_M_vAddVectorASM(_p_stDest, (MTH3D_tdstVector*)&_hTransform->stTransformMatrix.stCol_3, _p_stDest);
+        break;
+    case MAT_eTransform_Rotation:
+    case MAT_eTransform_RotationZoom:
+    case MAT_eTransform_RotationScale:
+    case MAT_eTransform_ComplexRotationScale:
+        MTH4D_vMulMatrixVertexASM(_p_stDest, &_hTransform->stTransformMatrix, _p_stSource);
+        break;
+    }
+}
+
 void MAT_fn_vApplyOnVector(MTH3D_tdstVector* _p_stDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stSource)
 {
     switch (_hTransform->eType)
@@ -96,10 +142,10 @@ void MAT_fn_vRotateVector(MTH3D_tdstVector* _p_stDest, MAT_tdstTransformation* _
 
 static __inline void MTH4D_fn_vMulMatrixVertexWithoutBuffer(MTH4D_tdstVector* _p_stDest, MTH4D_tdstMatrix* _p_stMatrix, MTH4D_tdstVector* _p_stVertex)
 {
-    _p_stDest->xX = _p_stMatrix->stCol_0.xX * _p_stVertex->xX + _p_stMatrix->stCol_1.xX * _p_stVertex->xY + _p_stMatrix->stCol_2.xX * _p_stVertex->xZ + _p_stMatrix->stCol_3.xX * _p_stVertex->xW;
-    _p_stDest->xY = _p_stMatrix->stCol_0.xY * _p_stVertex->xX + _p_stMatrix->stCol_1.xY * _p_stVertex->xY + _p_stMatrix->stCol_2.xY * _p_stVertex->xZ + _p_stMatrix->stCol_3.xY * _p_stVertex->xW;
-    _p_stDest->xZ = _p_stMatrix->stCol_0.xZ * _p_stVertex->xX + _p_stMatrix->stCol_1.xZ * _p_stVertex->xY + _p_stMatrix->stCol_2.xZ * _p_stVertex->xZ + _p_stMatrix->stCol_3.xZ * _p_stVertex->xW;
-    _p_stDest->xW = _p_stMatrix->stCol_0.xW * _p_stVertex->xX + _p_stMatrix->stCol_1.xW * _p_stVertex->xY + _p_stMatrix->stCol_2.xW * _p_stVertex->xZ + _p_stMatrix->stCol_3.xW * _p_stVertex->xW;
+    _p_stDest->xX = MTH_M_xAdd(MTH_M_xMul(_p_stMatrix->stCol_0.xX, _p_stVertex->xX), MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_1.xX, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xX, _p_stVertex->xZ), MTH_M_xMul(_p_stMatrix->stCol_3.xX, _p_stVertex->xW)));
+    _p_stDest->xY = MTH_M_xAdd(MTH_M_xMul(_p_stMatrix->stCol_0.xY, _p_stVertex->xX), MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_1.xY, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xY, _p_stVertex->xZ), MTH_M_xMul(_p_stMatrix->stCol_3.xY, _p_stVertex->xW)));
+    _p_stDest->xZ = MTH_M_xAdd(MTH_M_xMul(_p_stMatrix->stCol_0.xZ, _p_stVertex->xX), MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_1.xZ, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xZ, _p_stVertex->xZ), MTH_M_xMul(_p_stMatrix->stCol_3.xZ, _p_stVertex->xW)));
+    _p_stDest->xW = MTH_M_xAdd(MTH_M_xMul(_p_stMatrix->stCol_0.xW, _p_stVertex->xX), MTH_M_xAdd3(MTH_M_xMul(_p_stMatrix->stCol_1.xW, _p_stVertex->xY), MTH_M_xMul(_p_stMatrix->stCol_2.xW, _p_stVertex->xZ), MTH_M_xMul(_p_stMatrix->stCol_3.xW, _p_stVertex->xW)));
 }
 
 static __inline void MTH4D_vMulMatrixVertex(MTH4D_tdstVector* _p_stDest, MTH4D_tdstMatrix* _p_stMatrix, MTH4D_tdstVector* _p_stVertex)
@@ -125,16 +171,199 @@ static __inline void MTH4D_vCopyRotation(MTH4D_tdstMatrix* _p_stDest, MTH4D_tdst
     MTH4D_vCopyRotationMatrix(_p_stDest, _p_stSource);
 }
 
-static __inline void MTH4D_vScaleVector(MTH4D_tdstVector* _p_stDest, MTH4D_tdstVector* _p_stA, MTH4D_tdstVector* _p_stB)
-{
-    MTH3D_M_vScaleVectorORG(_p_stDest, _p_stA, _p_stB);
-    _p_stDest->xW = 1.0f;
-}
-
 static __inline void MTH4D_vAddVector(MTH4D_tdstVector* _p_stDest, MTH4D_tdstVector* _p_stA, MTH4D_tdstVector* _p_stB)
 {
     MTH3D_M_vAddVectorORG(_p_stDest, _p_stA, _p_stB);
     _p_stDest->xW = 1.0f;
+}
+
+static __inline void FUN_00524f60(MTH4D_tdstMatrix* _p_stDest, MTH4D_tdstMatrix* _p_stA)
+{
+    float xDet;
+
+    _p_stDest->stCol_0.xX = MTH_M_xMulSubMul(_p_stA->stCol_1.xY, _p_stA->stCol_2.xZ, _p_stA->stCol_1.xZ, _p_stA->stCol_2.xY);
+    xDet = MTH_M_xMul(_p_stA->stCol_0.xX, _p_stDest->stCol_0.xX);
+    _p_stDest->stCol_1.xX = MTH_M_xMulSubMul(_p_stA->stCol_1.xZ, _p_stA->stCol_2.xX, _p_stA->stCol_1.xX, _p_stA->stCol_2.xZ);
+    xDet = MTH_M_xAdd(xDet, MTH_M_xMul(_p_stA->stCol_0.xY, _p_stDest->stCol_1.xX));
+    _p_stDest->stCol_2.xX = MTH_M_xMulSubMul(_p_stA->stCol_1.xX, _p_stA->stCol_2.xY, _p_stA->stCol_1.xY, _p_stA->stCol_2.xX);
+    xDet = MTH_M_xAdd(xDet, MTH_M_xMul(_p_stA->stCol_0.xZ, _p_stDest->stCol_2.xX));
+    _p_stDest->stCol_0.xY = MTH_M_xMulSubMul(_p_stA->stCol_0.xZ, _p_stA->stCol_2.xY, _p_stA->stCol_0.xY, _p_stA->stCol_2.xZ);
+    xDet = MTH_M_xInv(xDet);
+    _p_stDest->stCol_0.xZ = MTH_M_xMulSubMul(_p_stA->stCol_0.xY, _p_stA->stCol_1.xZ, _p_stA->stCol_0.xZ, _p_stA->stCol_1.xY);
+    _p_stDest->stCol_1.xY = MTH_M_xMulSubMul(_p_stA->stCol_0.xX, _p_stA->stCol_2.xZ, _p_stA->stCol_0.xZ, _p_stA->stCol_2.xX);
+    _p_stDest->stCol_1.xZ = MTH_M_xMulSubMul(_p_stA->stCol_0.xZ, _p_stA->stCol_1.xX, _p_stA->stCol_0.xX, _p_stA->stCol_1.xZ);
+    _p_stDest->stCol_2.xY = MTH_M_xMulSubMul(_p_stA->stCol_0.xY, _p_stA->stCol_2.xX, _p_stA->stCol_0.xX, _p_stA->stCol_2.xY);
+    _p_stDest->stCol_2.xZ = MTH_M_xMulSubMul(_p_stA->stCol_0.xX, _p_stA->stCol_1.xY, _p_stA->stCol_0.xY, _p_stA->stCol_1.xX);
+    MTH4D_vMulScalarVector(&_p_stDest->stCol_0, xDet, &_p_stDest->stCol_0);
+    MTH4D_vMulScalarVector(&_p_stDest->stCol_1, xDet, &_p_stDest->stCol_1);
+    MTH4D_vMulScalarVector(&_p_stDest->stCol_2, xDet, &_p_stDest->stCol_2);
+    _p_stDest->stCol_0.xW = _p_stDest->stCol_1.xW = _p_stDest->stCol_2.xW = 0.0f;
+    MTH4D_vNegVector(&_p_stDest->stCol_3, &_p_stA->stCol_3);
+    MTH4D_vMulMatrixVector(&_p_stDest->stCol_3, _p_stDest, &_p_stDest->stCol_3);
+}
+
+void MAT_fn_vInvert(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hSource)
+{
+    MTH4D_tdstMatrix* p_stMatrixDest;
+    MTH4D_tdstVector* p_stVec;
+    MTH4D_tdstVector* p_stScale;
+    float xZoom;
+    MTH4D_tdstVector stScale;
+    float xQX;
+    float xQY;
+    float xQZ;
+    float xQW;
+
+    switch (_hSource->eType)
+    {
+    case MAT_eTransform_Identity:
+        if (_hDest != _hSource)
+            MAT_fn_vSetIdentity(_hDest);
+        break;
+    case MAT_eTransform_Translation:
+        if (_hDest != _hSource)
+        {
+            MAT_fn_vSetIdentity(_hDest);
+            _hDest->eType = MAT_eTransform_Translation;
+        }
+        MTH4D_vNegVector(&_hDest->stTransformMatrix.stCol_3, &_hSource->stTransformMatrix.stCol_3);
+        break;
+    case MAT_eTransform_Zoom:
+    case MAT_eTransform_Scale:
+        if (_hDest != _hSource)
+            *_hDest = *_hSource;
+        _hDest->stScaleVector.xX = _hDest->stTransformMatrix.stCol_0.xX = 1.0f / _hSource->stTransformMatrix.stCol_0.xX;
+        xZoom = _hSource->stTransformMatrix.stCol_1.xY;
+        _hDest->stScaleVector.xY = _hDest->stTransformMatrix.stCol_1.xY = MTH_M_xInv(xZoom);
+        xZoom = _hSource->stTransformMatrix.stCol_2.xZ;
+        _hDest->stScaleVector.xZ = _hDest->stTransformMatrix.stCol_2.xZ = MTH_M_xInv(xZoom);
+        MTH4D_vNegVector(&_hDest->stTransformMatrix.stCol_3, &_hSource->stTransformMatrix.stCol_3);
+        p_stVec = &_hDest->stTransformMatrix.stCol_3;
+        p_stScale = &_hDest->stScaleVector;
+        MTH4D_vScaleVector(p_stVec, p_stScale, &_hDest->stTransformMatrix.stCol_3);
+        break;
+    case MAT_eTransform_Rotation:
+        p_stMatrixDest = &_hDest->stTransformMatrix;
+        p_stVec = &_hDest->stTransformMatrix.stCol_3;
+        _hDest->eType = MAT_eTransform_Rotation;
+        MTH4D_vInvertRotationMatrix(p_stMatrixDest, &_hSource->stTransformMatrix);
+        MTH4D_vNegVector(p_stVec, &_hSource->stTransformMatrix.stCol_3);
+        MTH4D_vMulMatrixVector(p_stVec, p_stMatrixDest, p_stVec);
+        MTH4D_vSetVector(&_hDest->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
+        break;
+    case MAT_eTransform_RotationZoom:
+        p_stMatrixDest = &_hDest->stTransformMatrix;
+        p_stVec = &_hDest->stTransformMatrix.stCol_3;
+        _hDest->eType = MAT_eTransform_RotationZoom;
+        MTH4D_vInvertRotationMatrix(p_stMatrixDest, &_hSource->stTransformMatrix);
+        xZoom = _hSource->stScaleVector.xX;
+        xZoom = MTH_M_xInv(MTH_M_xSqr(xZoom));
+        MTH4D_vMulScalarVector(&p_stMatrixDest->stCol_0, xZoom, &p_stMatrixDest->stCol_0);
+        MTH4D_vMulScalarVector(&p_stMatrixDest->stCol_1, xZoom, &p_stMatrixDest->stCol_1);
+        MTH4D_vMulScalarVector(&p_stMatrixDest->stCol_2, xZoom, &p_stMatrixDest->stCol_2);
+        p_stMatrixDest->stCol_0.xW = p_stMatrixDest->stCol_1.xW = p_stMatrixDest->stCol_2.xW = 0.0f;
+        xZoom = MTH_M_xInv(_hSource->stScaleVector.xX);
+        MTH4D_vSetVector(&_hDest->stScaleVector, xZoom, xZoom, xZoom, 1.0f);
+        MTH4D_vNegVector(p_stVec, &_hSource->stTransformMatrix.stCol_3);
+        MTH4D_vMulMatrixVector(p_stVec, p_stMatrixDest, p_stVec);
+        break;
+    case MAT_eTransform_RotationScale:
+        MAT_fn_vInvertRotation(_hDest, _hSource);
+        MAT_fn_v_MatrixToQuat(&_hDest->stTransformMatrix, &xQX, &xQY, &xQZ, &xQW);
+        _hDest->eType = MAT_eTransform_ComplexRotationScale;
+        stScale.xX = MTH_M_xInv(MTH_M_xSqr(_hSource->stScaleVector.xX));
+        stScale.xY = MTH_M_xInv(MTH_M_xSqr(_hSource->stScaleVector.xY));
+        stScale.xZ = MTH_M_xInv(MTH_M_xSqr(_hSource->stScaleVector.xZ));
+        MTH4D_vScaleRotation(&_hDest->stTransformMatrix, &_hSource->stTransformMatrix, &stScale);
+        MTH4D_vInvertRotationMatrix(&_hDest->stTransformMatrix, &_hDest->stTransformMatrix);
+        p_stVec = &_hDest->stTransformMatrix.stCol_3;
+        MTH4D_vNegVector(p_stVec, &_hSource->stTransformMatrix.stCol_3);
+        MTH4D_vMulMatrixVector(p_stVec, &_hDest->stTransformMatrix, p_stVec);
+        MTH4D_vSetVector(&_hDest->stScaleVector, xQX, xQY, xQZ, xQW);
+        break;
+    case MAT_eTransform_ComplexRotationScale:
+        _hDest->eType = MAT_eTransform_ComplexRotationScale;
+        FUN_00524f60(&_hDest->stTransformMatrix, &_hSource->stTransformMatrix);
+        p_stVec = &_hDest->stTransformMatrix.stCol_3;
+        MTH4D_vNegVector(p_stVec, &_hSource->stTransformMatrix.stCol_3);
+        MTH4D_vMulMatrixVector(p_stVec, &_hDest->stTransformMatrix, p_stVec);
+        break;
+    }
+}
+
+void MAT_fn_vFastInvert(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hSource)
+{
+    MTH4D_tdstMatrix* p_stMatrixDest;
+    MTH4D_tdstVector* p_stVec;
+    float xZoom;
+    MTH4D_tdstVector stScale;
+
+    switch (_hSource->eType)
+    {
+    case MAT_eTransform_Identity:
+        if (_hDest != _hSource)
+            MAT_fn_vSetIdentity(_hDest);
+        break;
+    case MAT_eTransform_Translation:
+        if (_hDest != _hSource)
+        {
+            MAT_fn_vSetIdentity(_hDest);
+            _hDest->eType = MAT_eTransform_Translation;
+        }
+        MTH4D_vNegVector(&_hDest->stTransformMatrix.stCol_3, &_hSource->stTransformMatrix.stCol_3);
+        break;
+    case MAT_eTransform_Zoom:
+    case MAT_eTransform_Scale:
+        if (_hDest != _hSource)
+            *_hDest = *_hSource;
+        _hDest->stScaleVector.xX = _hDest->stTransformMatrix.stCol_0.xX = 1.0f / _hSource->stTransformMatrix.stCol_0.xX;
+        _hDest->stScaleVector.xY = _hDest->stTransformMatrix.stCol_1.xY = MTH_M_xInv(_hSource->stTransformMatrix.stCol_1.xY);
+        _hDest->stScaleVector.xZ = _hDest->stTransformMatrix.stCol_2.xZ = MTH_M_xInv(_hSource->stTransformMatrix.stCol_2.xZ);
+        MTH4D_vNegVector(&_hDest->stTransformMatrix.stCol_3, &_hSource->stTransformMatrix.stCol_3);
+        MTH4D_vScaleVector(&_hDest->stTransformMatrix.stCol_3, &_hDest->stTransformMatrix.stCol_3, &_hDest->stScaleVector);
+        break;
+    case MAT_eTransform_Rotation:
+        p_stMatrixDest = &_hDest->stTransformMatrix;
+        p_stVec = &_hDest->stTransformMatrix.stCol_3;
+        _hDest->eType = MAT_eTransform_Rotation;
+        MTH4D_vInvertRotationMatrix(p_stMatrixDest, &_hSource->stTransformMatrix);
+        MTH4D_vNegVector(p_stVec, &_hSource->stTransformMatrix.stCol_3);
+        MTH4D_vMulMatrixVector(p_stVec, p_stMatrixDest, p_stVec);
+        MTH4D_vSetVector(&_hDest->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
+        break;
+    case MAT_eTransform_RotationZoom:
+        p_stMatrixDest = &_hDest->stTransformMatrix;
+        p_stVec = &_hDest->stTransformMatrix.stCol_3;
+        _hDest->eType = MAT_eTransform_RotationZoom;
+        MTH4D_vInvertRotationMatrix(p_stMatrixDest, &_hSource->stTransformMatrix);
+        xZoom = _hSource->stScaleVector.xX;
+        xZoom = MTH_M_xInv(MTH_M_xSqr(xZoom));
+        MTH4D_vMulScalarVector(&p_stMatrixDest->stCol_0, xZoom, &p_stMatrixDest->stCol_0);
+        MTH4D_vMulScalarVector(&p_stMatrixDest->stCol_1, xZoom, &p_stMatrixDest->stCol_1);
+        MTH4D_vMulScalarVector(&p_stMatrixDest->stCol_2, xZoom, &p_stMatrixDest->stCol_2);
+        p_stMatrixDest->stCol_0.xW = p_stMatrixDest->stCol_1.xW = p_stMatrixDest->stCol_2.xW = 0.0f;
+        xZoom = MTH_M_xInv(_hSource->stScaleVector.xX);
+        MTH4D_vSetVector(&_hDest->stScaleVector, xZoom, xZoom, xZoom, 1.0f);
+        MTH4D_vNegVector(p_stVec, &_hSource->stTransformMatrix.stCol_3);
+        MTH4D_vMulMatrixVector(p_stVec, p_stMatrixDest, p_stVec);
+        break;
+    case MAT_eTransform_RotationScale:
+        _hDest->eType = MAT_eTransform_ComplexRotationScale;
+        stScale.xX = MTH_M_xInv(MTH_M_xSqr(_hSource->stScaleVector.xX));
+        stScale.xY = MTH_M_xInv(MTH_M_xSqr(_hSource->stScaleVector.xY));
+        stScale.xZ = MTH_M_xInv(MTH_M_xSqr(_hSource->stScaleVector.xZ));
+        MTH4D_vScaleRotation(&_hDest->stTransformMatrix, &_hSource->stTransformMatrix, &stScale);
+        MTH4D_vInvertRotationMatrix(&_hDest->stTransformMatrix, &_hDest->stTransformMatrix);
+        p_stVec = &_hDest->stTransformMatrix.stCol_3;
+        MTH4D_vNegVector(p_stVec, &_hSource->stTransformMatrix.stCol_3);
+        MTH4D_vMulMatrixVector(p_stVec, &_hDest->stTransformMatrix, p_stVec);
+        break;
+    case MAT_eTransform_ComplexRotationScale:
+        _hDest->eType = MAT_eTransform_ComplexRotationScale;
+        FUN_00524f60(&_hDest->stTransformMatrix, &_hSource->stTransformMatrix);
+        MTH4D_vInvertTranslation(&_hDest->stTransformMatrix.stCol_3, &_hDest->stTransformMatrix, &_hSource->stTransformMatrix.stCol_3);
+        break;
+    }
 }
 
 void MAT_fn_vCompose(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hA, MAT_tdstTransformation* _hB)
@@ -319,6 +548,184 @@ void MAT_fn_vCompose(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hA
         *_hDest = *hResult;
 }
 
+void MAT_fn_vComposeWithoutTranslation(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hA, MAT_tdstTransformation* _hB)
+{
+    MAT_tdstTransformation* hResult;
+    unsigned char bComposeMatrixes;
+    unsigned char bTestScale;
+    MAT_tdstTransformation stTemp;
+    MTH4D_tdstVector* p_stS;
+    static unsigned int uiSimplification;
+    static unsigned int uiTotal;
+
+    if (_hA->eType == MAT_eTransform_Identity || _hA->eType == MAT_eTransform_Translation)
+    {
+        if (_hDest != _hB)
+            *_hDest = *_hB;
+        return;
+    }
+
+    if (_hB->eType == MAT_eTransform_Identity)
+    {
+        if (_hDest != _hA)
+            *_hDest = *_hA;
+        return;
+    }
+
+    if (_hDest == _hA || _hDest == _hB)
+    {
+        stTemp.eType = MAT_eTransform_Identity;
+        hResult = &stTemp;
+    }
+    else
+        hResult = _hDest;
+
+    MTH4D_vSetVector(&hResult->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
+    bComposeMatrixes = 0;
+    bTestScale = 0;
+
+    switch (_hA->eType)
+    {
+    case MAT_eTransform_Rotation:
+    case MAT_eTransform_RotationZoom:
+        switch (_hB->eType)
+        {
+        case MAT_eTransform_Translation:
+            hResult->eType = _hA->eType;
+            MTH4D_vCopyRotation(&hResult->stTransformMatrix, &_hA->stTransformMatrix);
+            hResult->stScaleVector = _hA->stScaleVector;
+            break;
+        case MAT_eTransform_Rotation:
+            hResult->eType = MAT_eTransform_Rotation;
+            bComposeMatrixes = 1;
+            MTH4D_vSetVector(&hResult->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
+            break;
+        case MAT_eTransform_Zoom:
+            hResult->eType = MAT_eTransform_RotationZoom;
+            MTH4D_vScaleRotation(&hResult->stTransformMatrix, &_hA->stTransformMatrix, &_hB->stScaleVector);
+            p_stS = &_hB->stScaleVector;
+            bTestScale = 1;
+            MTH4D_vScaleVector(&hResult->stScaleVector, &_hA->stScaleVector, p_stS);
+            break;
+        case MAT_eTransform_RotationZoom:
+            hResult->eType = MAT_eTransform_RotationZoom;
+            bComposeMatrixes = 1;
+            bTestScale = 1;
+            MTH4D_vScaleVector(&hResult->stScaleVector, &_hA->stScaleVector, &_hB->stScaleVector);
+            break;
+        case MAT_eTransform_Scale:
+        case MAT_eTransform_RotationScale:
+            hResult->eType = MAT_eTransform_RotationScale;
+            bComposeMatrixes = 1;
+            bTestScale = 1;
+            MTH4D_vScaleVector(&hResult->stScaleVector, &_hA->stScaleVector, &_hB->stScaleVector);
+            break;
+        case MAT_eTransform_ComplexRotationScale:
+            hResult->eType = MAT_eTransform_ComplexRotationScale;
+            bComposeMatrixes = 1;
+            hResult->stScaleVector = _hB->stScaleVector;
+            break;
+        }
+        break;
+
+    case MAT_eTransform_Zoom:
+        switch (_hB->eType)
+        {
+        case MAT_eTransform_Translation:
+            hResult->eType = _hA->eType;
+            MTH4D_vCopyRotation(&hResult->stTransformMatrix, &_hA->stTransformMatrix);
+            hResult->stScaleVector = _hA->stScaleVector;
+            break;
+        case MAT_eTransform_Rotation:
+            hResult->eType = MAT_eTransform_RotationZoom;
+            MTH4D_vScaleRotation(&hResult->stTransformMatrix, &_hB->stTransformMatrix, &_hA->stScaleVector);
+            hResult->stScaleVector = _hA->stScaleVector;
+            break;
+        case MAT_eTransform_Zoom:
+        case MAT_eTransform_Scale:
+        case MAT_eTransform_RotationZoom:
+        case MAT_eTransform_RotationScale:
+        case MAT_eTransform_ComplexRotationScale:
+            hResult->eType = _hB->eType;
+            MTH4D_vScaleRotation(&hResult->stTransformMatrix, &_hB->stTransformMatrix, &_hA->stScaleVector);
+            bTestScale = 1;
+            if (_hB->eType != MAT_eTransform_ComplexRotationScale)
+                MTH4D_vScaleVector(&hResult->stScaleVector, &_hA->stScaleVector, &_hB->stScaleVector);
+            break;
+        }
+        break;
+
+    case MAT_eTransform_Scale:
+    case MAT_eTransform_RotationScale:
+    case MAT_eTransform_ComplexRotationScale:
+        switch (_hB->eType)
+        {
+        case MAT_eTransform_Translation:
+            hResult->eType = _hA->eType;
+            MTH4D_vCopyRotation(&hResult->stTransformMatrix, &_hA->stTransformMatrix);
+            hResult->stScaleVector = _hA->stScaleVector;
+            break;
+        case MAT_eTransform_Zoom:
+        case MAT_eTransform_Scale:
+            hResult->eType = _hA->eType;
+            bComposeMatrixes = 1;
+            bTestScale = 1;
+            MTH4D_vScaleVector(&hResult->stScaleVector, &_hA->stScaleVector, &_hB->stScaleVector);
+            break;
+        case MAT_eTransform_Rotation:
+        case MAT_eTransform_RotationZoom:
+        case MAT_eTransform_RotationScale:
+        case MAT_eTransform_ComplexRotationScale:
+            hResult->eType = MAT_eTransform_ComplexRotationScale;
+            bComposeMatrixes = 1;
+            bTestScale = 1;
+            hResult->stScaleVector = _hB->stScaleVector;
+            break;
+        }
+        break;
+    }
+
+    if (bComposeMatrixes)
+        MTH4D_vMulMatrixMatrix(&hResult->stTransformMatrix, &_hA->stTransformMatrix, &_hB->stTransformMatrix);
+
+    hResult->stTransformMatrix.stCol_3 = _hB->stTransformMatrix.stCol_3;
+
+    if (bTestScale)
+    {
+        uiTotal++;
+        switch (hResult->eType)
+        {
+        case MAT_eTransform_Scale:
+            if (!MAT_bEqualScale(&hResult->stScaleVector))
+                break;
+            hResult->eType = MAT_eTransform_Zoom;
+            uiSimplification++;
+        case MAT_eTransform_Zoom:
+            if (MTH_M_bEqualWithEpsilon(hResult->stScaleVector.xX, 1.0f, 0.0001f))
+            {
+                hResult->eType = MAT_eTransform_Translation;
+                uiSimplification++;
+            }
+            break;
+        case MAT_eTransform_RotationScale:
+            if (!MAT_bEqualScale(&hResult->stScaleVector))
+                break;
+            hResult->eType = MAT_eTransform_RotationZoom;
+            uiSimplification++;
+        case MAT_eTransform_RotationZoom:
+            if (MTH_M_bEqualWithEpsilon(hResult->stScaleVector.xX, 1.0f, 0.0001f))
+            {
+                uiSimplification++;
+                hResult->eType = MAT_eTransform_Rotation;
+            }
+            break;
+        }
+    }
+
+    if (_hDest != hResult)
+        *_hDest = *hResult;
+}
+
 void MAT_fn_vTranslate(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stTranslation)
 {
     switch (_hTransform->eType)
@@ -337,6 +744,18 @@ void MAT_fn_vTranslate(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p
         MTH3D_M_vAddVectorASM((MTH3D_tdstVector*)&_hTransform->stTransformMatrix.stCol_3, (MTH3D_tdstVector*)&_hTransform->stTransformMatrix.stCol_3, _p_stTranslation);
         break;
     }
+}
+
+extern void FUN_00526490(MAT_tdstTransformation* _hTransform);
+
+void FUN_00526b10(MAT_tdstTransformation* _hTransform, MTH3D_tdstMatrix* _p_stMatrix, MTH3D_tdstVector* _p_stTranslation)
+{
+    MTH4D_fn_vCopy3DTo4DVector(&_hTransform->stTransformMatrix.stCol_0, &_p_stMatrix->stCol_0);
+    MTH4D_fn_vCopy3DTo4DVector(&_hTransform->stTransformMatrix.stCol_1, &_p_stMatrix->stCol_1);
+    MTH4D_fn_vCopy3DTo4DVector(&_hTransform->stTransformMatrix.stCol_2, &_p_stMatrix->stCol_2);
+    MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_3, 0.0f, 0.0f, 0.0f, 1.0f);
+    MTH4D_fn_vCopy3DTo4DVector(&_hTransform->stTransformMatrix.stCol_3, _p_stTranslation);
+    FUN_00526490(_hTransform);
 }
 
 #define MTH4D_M_vSetVectorXZYW(_p_stDest, _xX, _xY, _xZ, _xW) { \
@@ -495,7 +914,39 @@ unsigned char MAT_fn_bAreEquivalentWithEps(MAT_tdstTransformation* _hTransform1,
     return bEquivalent;
 }
 
-extern void MAT_fn_vNormQuatToMatrix(MTH4D_tdstMatrix* _p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
+static __inline void MTH4D_vMulTransposedMatrixMatrix(MTH4D_tdstMatrix* _p_stDest, MTH4D_tdstMatrix* _p_stA, MTH4D_tdstMatrix* _p_stB)
+{
+    _p_stDest->stCol_0.xX = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xX, _p_stB->stCol_0.xX, _p_stA->stCol_0.xY, _p_stB->stCol_0.xY, _p_stA->stCol_0.xZ, _p_stB->stCol_0.xZ);
+    _p_stDest->stCol_0.xY = MTH_M_xMulAddMulAddMul(_p_stA->stCol_1.xX, _p_stB->stCol_0.xX, _p_stA->stCol_1.xY, _p_stB->stCol_0.xY, _p_stA->stCol_1.xZ, _p_stB->stCol_0.xZ);
+    _p_stDest->stCol_0.xZ = MTH_M_xMulAddMulAddMul(_p_stA->stCol_2.xX, _p_stB->stCol_0.xX, _p_stA->stCol_2.xY, _p_stB->stCol_0.xY, _p_stA->stCol_2.xZ, _p_stB->stCol_0.xZ);
+    _p_stDest->stCol_1.xX = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xX, _p_stB->stCol_1.xX, _p_stA->stCol_0.xY, _p_stB->stCol_1.xY, _p_stA->stCol_0.xZ, _p_stB->stCol_1.xZ);
+    _p_stDest->stCol_1.xY = MTH_M_xMulAddMulAddMul(_p_stA->stCol_1.xX, _p_stB->stCol_1.xX, _p_stA->stCol_1.xY, _p_stB->stCol_1.xY, _p_stA->stCol_1.xZ, _p_stB->stCol_1.xZ);
+    _p_stDest->stCol_1.xZ = MTH_M_xMulAddMulAddMul(_p_stA->stCol_2.xX, _p_stB->stCol_1.xX, _p_stA->stCol_2.xY, _p_stB->stCol_1.xY, _p_stA->stCol_2.xZ, _p_stB->stCol_1.xZ);
+    _p_stDest->stCol_2.xX = MTH_M_xMulAddMulAddMul(_p_stA->stCol_0.xX, _p_stB->stCol_2.xX, _p_stA->stCol_0.xY, _p_stB->stCol_2.xY, _p_stA->stCol_0.xZ, _p_stB->stCol_2.xZ);
+    _p_stDest->stCol_2.xY = MTH_M_xMulAddMulAddMul(_p_stA->stCol_1.xX, _p_stB->stCol_2.xX, _p_stA->stCol_1.xY, _p_stB->stCol_2.xY, _p_stA->stCol_1.xZ, _p_stB->stCol_2.xZ);
+    _p_stDest->stCol_2.xZ = MTH_M_xMulAddMulAddMul(_p_stA->stCol_2.xX, _p_stB->stCol_2.xX, _p_stA->stCol_2.xY, _p_stB->stCol_2.xY, _p_stA->stCol_2.xZ, _p_stB->stCol_2.xZ);
+    _p_stDest->stCol_0.xW = _p_stDest->stCol_1.xW = _p_stDest->stCol_2.xW = 0.0f;
+    _p_stDest->stCol_3.xW = 1.0f;
+}
+
+void MAT_fn_vInitTransformationWithNonDiagonalScale(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stScale, MTH4D_tdstVector* _p_stQuat)
+{
+    MTH4D_tdstVector stScale;
+    MTH4D_tdstMatrix stRotation;
+    MTH4D_tdstMatrix stTemp;
+    MTH4D_tdstMatrix* p_stResult;
+
+    p_stResult = &_hTransform->stTransformMatrix;
+    MTH4D_fn_vCopy3DTo4DVector(&stScale, _p_stScale);
+    MAT_fn_vQuatToMatrix(&stRotation, _p_stQuat->xX, _p_stQuat->xY, _p_stQuat->xZ, _p_stQuat->xW);
+    MTH4D_vScaleVector(&stTemp.stCol_0, &stRotation.stCol_0, &stScale);
+    MTH4D_vScaleVector(&stTemp.stCol_1, &stRotation.stCol_1, &stScale);
+    MTH4D_vScaleVector(&stTemp.stCol_2, &stRotation.stCol_2, &stScale);
+    MTH4D_vMulTransposedMatrixMatrix(p_stResult, &stTemp, &stRotation);
+    MTH4D_vSetVector(&p_stResult->stCol_3, 0.0f, 0.0f, 0.0f, 1.0f);
+    _hTransform->eType = MAT_eTransform_ComplexRotationScale;
+    MTH4D_vSetVector(&_hTransform->stScaleVector, MAT_xComponent(_p_stQuat->xX), MAT_xComponent(_p_stQuat->xY), MAT_xComponent(_p_stQuat->xZ), MAT_xComponent(_p_stQuat->xW));
+}
 
 void MAT_fn_vInitTransformationWithNormQuaternion(MAT_tdstTransformation* _hTransform, MTH4D_tdstVector* _p_stQuat)
 {

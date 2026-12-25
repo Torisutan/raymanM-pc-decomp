@@ -49,6 +49,81 @@ extern long FUN_0049B590(void);
 extern long __stdcall SND_fn_s32GetSoundHandleState(HIE_tdstSuperObject *hPerso, long lType, long l3);
 extern long DAT_005B012C, DAT_005B0130, DAT_005B0134, DAT_005B0138, DAT_005B013C;
 
+tdstNodeInterpret *FUN_00500830(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+	tdstGetSetParam stParam;
+	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
+
+	switch (eFuncId)
+	{
+	case eFunc_NetGetClientID:
+		M_Full_GetSetParam_Integer(p_stValue, FUN_0049B710());
+		break;
+
+	case eFunc_NetGetPlayerID:
+		M_EvalNextParameter(&stParam);
+		M_Full_GetSetParam_Integer(p_stValue, FUN_0049B730());
+		break;
+
+	case eFunc_NetGetCurrentTime:
+		M_Full_GetSetParam_Integer(p_stValue, FUN_0049C900());
+		break;
+
+	case eFunc_RM410:
+		M_Full_GetSetParam_Integer(p_stValue, FUN_0049EF90());
+		break;
+
+	case eFunc_RM411:
+		M_Full_GetSetParam_Integer(p_stValue, FUN_0049C970());
+		break;
+
+	case eFunc_RM413:
+		M_Full_GetSetParam_Integer(p_stValue, FUN_0049C980());
+		break;
+
+	case eFunc_RM414:
+		M_EvalNextParameter(&stParam);
+		M_Full_GetSetParam_String(p_stValue, FUN_0049CA20(M_GetSetParam_lValue(&stParam)));
+		break;
+
+	case eFunc_RM415:
+		M_Full_GetSetParam_Integer(p_stValue, FUN_0049CAB0());
+		break;
+
+	case eFunc_RM416:
+		M_Full_GetSetParam_Integer(p_stValue, FUN_0049B660());
+		break;
+
+	case eFunc_RM417:
+		if (FUN_0049B660() == 3)
+		{
+			M_Full_GetSetParam_Integer(p_stValue, FUN_0049B430());
+		}
+		else
+		{
+			M_Full_GetSetParam_Integer(p_stValue, 0);
+		}
+
+	case eFunc_RM422:
+		M_Full_GetSetParam_Float(p_stValue, FUN_0049CAD0());
+		break;
+
+	case eFunc_RM423:
+		M_Full_GetSetParam_Integer(p_stValue, FUN_0049CAF0());
+		break;
+
+	case eFunc_RM424:
+		M_Full_GetSetParam_Float(p_stValue, FUN_0049CB10());
+		break;
+
+	default:
+		M_AIFatalError(E_uwAIFatalNotValidFunction);
+		break;
+	}
+
+	return p_stTree;
+}
+
 tdstNodeInterpret *FUN_00500AD0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
 	tdstGetSetParam stParam;

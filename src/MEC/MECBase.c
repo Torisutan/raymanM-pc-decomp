@@ -212,6 +212,44 @@ void __cdecl MEC_fn_vImposeActorMatrix(HIE_tdstSuperObject *hSupObj)
     }
 }
 
+void __cdecl MEC_vTurnAroundZAxis(struct DNM_stDynamics *p_stDynamic, MTH_tdxReal xAngle)
+{
+    POS_tdxHandleToPosition hCurrentMatrix;
+    MTH3D_tdstVector stVectorZ;
+    MTH3D_tdstVector stMove;
+
+    if (DNM_M_bDynamicsIsInit(p_stDynamic)) return;
+    if (MTH_M_bIsNull(xAngle)) return;
+
+    hCurrentMatrix = DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic);
+
+    if (DNM_M_bDynamicsIsTilt(p_stDynamic))
+    {
+        MTH3D_tdstVector stI, stJ, stK;
+        MTH_tdxReal xCos, xSin;
+        POS_tdstCompletePosition stMatrix;
+
+        xCos = MTH_M_xCos(xAngle);
+        xSin = MTH_M_xSin(xAngle);
+
+        POS_fn_vGetTranslationVector(hCurrentMatrix, &stMove);
+        MAT_fn_vSetIdentity(&stMatrix);
+        MTH3D_M_vSetVectorElements(&stI, xCos, xSin, MTH_C_ZERO);
+        MTH3D_M_vSetVectorElements(&stJ, MTH_M_xNeg(xSin), xCos, MTH_C_ZERO);
+        MTH3D_M_vSetBaseKVector(&stK);
+
+        MAT_fn_vSetRotationVectors(&stMatrix, &stI, &stJ, &stK);
+        MAT_fn_vCompose(hCurrentMatrix, &stMatrix, hCurrentMatrix);
+        POS_fn_vSetTranslationVectorInlined(hCurrentMatrix, &stMove);
+        return;
+    }
+
+    POS_fn_vGetTranslationVector(hCurrentMatrix, &stMove);
+    MTH3D_M_vSetVectorElements(&stVectorZ, MTH_C_ZERO, MTH_C_ZERO, MTH_C_MinusONE);
+    MAT_fn_vRotateAroundAxis(hCurrentMatrix, &stVectorZ, xAngle);
+    POS_fn_vSetTranslationVectorInlined(hCurrentMatrix, &stMove);
+}
+
 void __cdecl MEC_vTurnAbsolute(DNM_tdstDynamics *p_stDynamic,
                                MTH3D_tdstVector *p_stVector)
 {

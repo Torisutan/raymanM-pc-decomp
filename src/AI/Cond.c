@@ -221,6 +221,82 @@ tdstNodeInterpret *__cdecl fn_p_stBooleanCondition(
 	return(p_stTree);
 }
 
+tdstNodeInterpret* fn_p_stButtonCondition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
+{
+    unsigned char ucButtonNumber;
+    unsigned char ucPadNumber;
+    tdeCondId eCondId;
+    tdstGetSetParam stParam;
+
+    eCondId = p_stTree[-1].uId.eCondId;
+    switch (eCondId) {
+    case eCond_PressedBut:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        *p_lValue = IPT_fn_bIsValidated((struct IPT_tdstEntryElement_ *)stParam.uParam.lValue);
+        break;
+    case eCond_JustPressedBut:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        *p_lValue = IPT_fn_bIsJustValidated((struct IPT_tdstEntryElement_ *)stParam.uParam.lValue);
+        break;
+    case eCond_ReleasedBut:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        *p_lValue = IPT_fn_bIsInvalidated((struct IPT_tdstEntryElement_ *)stParam.uParam.lValue);
+        break;
+    case eCond_JustReleasedBut:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        *p_lValue = IPT_fn_bIsJustInvalidated((struct IPT_tdstEntryElement_ *)stParam.uParam.lValue);
+        break;
+    case eCond_AnalJoyPressedBut:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucPadNumber = stParam.uParam.ucValue;
+        if (ucPadNumber > 15)
+            ucPadNumber = 0;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucButtonNumber = stParam.uParam.ucValue;
+        if (ucButtonNumber > 15)
+            ucButtonNumber = 0;
+        *p_lValue = IPT_fn_bIsValidatedPadButton(ucPadNumber, ucButtonNumber);
+        break;
+    case eCond_AnalJoyJustPressedBut:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucPadNumber = stParam.uParam.ucValue;
+        if (ucPadNumber > 15)
+            ucPadNumber = 0;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucButtonNumber = stParam.uParam.ucValue;
+        if (ucButtonNumber > 15)
+            ucButtonNumber = 0;
+        *p_lValue = IPT_fn_bIsJustValidatedPadButton(ucPadNumber, ucButtonNumber);
+        break;
+    case eCond_AnalJoyReleasedBut:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucPadNumber = stParam.uParam.ucValue;
+        if (ucPadNumber > 15)
+            ucPadNumber = 0;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucButtonNumber = stParam.uParam.ucValue;
+        if (ucButtonNumber > 15)
+            ucButtonNumber = 0;
+        *p_lValue = IPT_fn_bIsInvalidatedPadButton(ucPadNumber, ucButtonNumber);
+        break;
+    case eCond_AnalJoyJustReleasedBut:
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucPadNumber = stParam.uParam.ucValue;
+        if (ucPadNumber > 15)
+            ucPadNumber = 0;
+        p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+        ucButtonNumber = stParam.uParam.ucValue;
+        if (ucButtonNumber > 15)
+            ucButtonNumber = 0;
+        *p_lValue = IPT_fn_bIsJustInvalidatedPadButton(ucPadNumber, ucButtonNumber);
+        break;
+    default:
+        *p_lValue = 0;
+        return p_stTree;
+    }
+    return p_stTree;
+}
+
 /* 0x00502E40 */
 tdstNodeInterpret* fn_p_stZDDCondition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {

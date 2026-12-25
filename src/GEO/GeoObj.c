@@ -417,12 +417,6 @@ ACP_tdxHandleOfObject GEO_hAllocTMPGeometricObject(
     return (ACP_tdxHandleOfObject)p_stObjectToCreate;
 }
 
-struct GEO_tdstEdge_
-{
-    short            xPoints[2];
-    MTH3D_tdstVector st_VectorPoints[2];
-};
-
 ACP_tdxHandleOfObject FUN_0050F0D0(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
 {
     ACP_tdxHandleOfObject hObject = GEO_hAllocTMPGeometricObject(xNbPoints, xNbElements);
@@ -445,6 +439,25 @@ void GEO_vCreateTMPGeometricObjectWithEdges(ACP_tdxHandleOfObject *p_hObject, AC
     *p_hObject = FUN_0050F0D0(xNbPoints, xNbElements, xNbEdges);
     GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);
     (*p_hObject)->xNbEdges = xNbEdges;
+}
+
+GMT_tdxHandleToGameMaterial FUN_0050F180(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, ACP_tdxIndex xIndex)
+{
+    GMT_tdxHandleToGameMaterial hMaterial;
+
+    switch (hObject->d_xListOfElementsTypes[xElement])
+    {
+    case 1:
+        return ((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement])->hMaterial;
+    case 2:
+        GEO_xGetFaceMapDescriptorGameMaterial(((GEO_tdstElementFaceMapDescriptors *)hObject->d_stListOfElements[xElement])->d_stListOfFacesQuadrupled[xIndex].hFaceMapDescriptor, &hMaterial);
+        return hMaterial;
+    case 7:
+        return ((GEO_tdstElementSpheres *)hObject->d_stListOfElements[xElement])->d_stListOfSpheres[xIndex].hMaterial;
+    case 8:
+        return ((GEO_tdstElementAlignedBoxes *)hObject->d_stListOfElements[xElement])->d_stListOfAlignedBoxes[xIndex].hMaterial;
+    }
+    return NULL;
 }
 
 unsigned char FUN_0050F220(ACP_tdxHandleOfObject hObject)

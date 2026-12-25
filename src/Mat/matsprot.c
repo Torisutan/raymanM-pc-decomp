@@ -8,6 +8,54 @@ static __inline unsigned char MAT_bIsScaled(MAT_tdstTransformation* _hTransform)
 }
 
 
+void MAT_fn_vInvertRotation(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hSource)
+{
+    MTH4D_tdstVector* p_stVec;
+    MTH4D_tdstMatrix* p_stTranspMatrix;
+
+    switch (_hSource->eType)
+    {
+    case MAT_eTransform_Identity:
+        if (_hDest == _hSource)
+            break;
+        MAT_fn_vSetIdentity(_hDest);
+        break;
+    case MAT_eTransform_Translation:
+        if (_hDest == _hSource)
+        {
+            MTH4D_vNegVector(&_hDest->stTransformMatrix.stCol_3, &_hSource->stTransformMatrix.stCol_3);
+            break;
+        }
+    case MAT_eTransform_Zoom:
+    case MAT_eTransform_Scale:
+        _hDest->eType = MAT_eTransform_Translation;
+        MAT_vSetIdentityRotation(_hDest);
+        MTH4D_vSetVector(&_hDest->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
+        MTH4D_vNegVector(&_hDest->stTransformMatrix.stCol_3, &_hSource->stTransformMatrix.stCol_3);
+        break;
+    case MAT_eTransform_RotationZoom:
+    case MAT_eTransform_RotationScale:
+        MAT_fn_vRemoveScale(_hDest, _hSource);
+        _hSource = _hDest;
+    case MAT_eTransform_Rotation:
+        p_stTranspMatrix = &_hDest->stTransformMatrix;
+        p_stVec = &_hDest->stTransformMatrix.stCol_3;
+        _hDest->eType = MAT_eTransform_Rotation;
+        MTH4D_vInvertRotationMatrix(p_stTranspMatrix, &_hSource->stTransformMatrix);
+        MTH4D_vNegVector(p_stVec, &_hSource->stTransformMatrix.stCol_3);
+        MTH4D_vMulMatrixVector(p_stVec, p_stTranspMatrix, p_stVec);
+        MTH4D_vSetVector(&_hDest->stScaleVector, 1.0f, 1.0f, 1.0f, 1.0f);
+        break;
+    case MAT_eTransform_ComplexRotationScale:
+        Erm_fn_v_UpdateLastError(4, g_ucMATModuleId, C_ucErmDefaultChannel, 5, C_lErmNoDebugData, C_ucErmOpenInfoWindow, 0xFF, NULL); Erm_M_ClearLastError(C_ucErmDefaultChannel);
+        if (_hDest == _hSource)
+            break;
+        MAT_fn_vSetIdentity(_hDest);
+        break;
+    }
+}
+
+
 void MAT_fn_vRotateAroundAxis(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stAxisVector, float _xAngle)
 {
     MTH4D_tdstMatrix stMatrix;

@@ -301,6 +301,118 @@ void __cdecl GLI_vRefreshAllCyclingTextures(MTH_tdxReal fCoef)
     gs_lActualRefreshNumberForScolledTextures = gs_lActualRefreshNumberForScolledTextures + 1;
 }
 
+extern float GLI_g_fFrequency;
+extern float g_AGO_AnimTimeScale;
+
+void FUN_00415150(ACP_tdxHandleOfMaterial hMaterial)
+{
+    GLI_tdstMultiMaterial *p_stStage;
+    unsigned long ulSavedMaterialType;
+    unsigned long ulNbSteps;
+    float xCos, xSin, xTmp;
+    float xDisplayTime;
+    unsigned char c_Flags;
+
+    if (hMaterial->dwActualRefreshNumber != gs_lActualRefreshNumberForScolledTextures)
+    {
+        p_stStage = hMaterial->a_stMultiMaterial - 1;
+        do
+        {
+            c_Flags = (++p_stStage)->c_Flags;
+            if (c_Flags & 2)
+                p_stStage->a2_fDynamicTrans[0] += gs_fCoefOfMultiplicationForScolledTextures * p_stStage->a2_fSpeedTrans[0];
+            if (c_Flags & 4)
+                p_stStage->a2_fDynamicTrans[1] += gs_fCoefOfMultiplicationForScolledTextures * p_stStage->a2_fSpeedTrans[1];
+            if (c_Flags & 8)
+            {
+                ulNbSteps = (long)(gs_fCoefOfMultiplicationForScolledTextures + 0.5f);
+                switch (ulNbSteps)
+                {
+                    default:
+                        xCos = 1.0f;
+                        xSin = 0.0f;
+                        while (ulNbSteps >= 2)
+                        {
+                            float xC = p_stStage->a2_fSpeedRot2[0];
+                            float xS = p_stStage->a2_fSpeedRot2[1];
+
+                            xTmp = xC * xCos - xS * xSin;
+                            xSin = xC * xSin + xS * xCos;
+                            xCos = xTmp;
+                            ulNbSteps -= 2;
+                        }
+                        while (ulNbSteps >= 1)
+                        {
+                            float xC = p_stStage->a2_fSpeedRot[0];
+                            float xS = p_stStage->a2_fSpeedRot[1];
+                            float xT = xC * xCos - xS * xSin;
+                            xSin = xC * xSin + xS * xCos;
+                            xCos = xT;
+                            ulNbSteps -= 1;
+                        }
+                        break;
+                    case 2:
+                        xCos = p_stStage->a2_fSpeedRot2[0];
+                        xSin = p_stStage->a2_fSpeedRot2[1];
+                        break;
+                    case 1:
+                        xCos = p_stStage->a2_fSpeedRot[0];
+                        xSin = p_stStage->a2_fSpeedRot[1];
+                        break;
+                }
+                xTmp = xCos * p_stStage->a2_fDynamicRot[0] - xSin * p_stStage->a2_fDynamicRot[1];
+                p_stStage->a2_fDynamicRot[1] = xSin * p_stStage->a2_fDynamicRot[0] + xCos * p_stStage->a2_fDynamicRot[1];
+                p_stStage->a2_fDynamicRot[0] = xTmp;
+            }
+        } while (c_Flags & 0x40);
+
+        if (hMaterial->a_stMultiMaterial[0].pst_Texture && hMaterial->uwNumberOfDisplayNode > 1 && !(hMaterial->uwFlags & 1))
+        {
+            g_bHasTextureAnimationFinished = 0;
+            if (g_bTakeCareOfAnimationCoordination)
+            {
+                hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
+                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_fFrequency * g_AGO_AnimTimeScale;
+                while (gs_fCoefOfMultiplicationForAnimatedTexture - g_BaseTimeForParticleAnimation > xDisplayTime)
+                {
+                    g_BaseTimeForParticleAnimation += xDisplayTime;
+                    if (hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode)
+                        hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode;
+                    else
+                    {
+                        if (g_bOneShotAnim)
+                        {
+                            g_bHasTextureAnimationFinished = 1;
+                            break;
+                        }
+                        hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
+                    }
+                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_fFrequency * g_AGO_AnimTimeScale * 0.75f;
+                }
+            }
+            else if (MTH_M_bGreaterZero(hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime))
+            {
+                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_fFrequency;
+                while (gs_fCoefOfMultiplicationForAnimatedTexture - hMaterial->xActualDisplayTimeSinceStartOfLastTexture > xDisplayTime)
+                {
+                    hMaterial->xActualDisplayTimeSinceStartOfLastTexture += xDisplayTime;
+                    if (hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode)
+                        hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode;
+                    else
+                        hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
+                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_fFrequency;
+                }
+            }
+
+            GLI_xGetMaterialType(hMaterial, &ulSavedMaterialType);
+            GLI_xSetMaterialTexture(hMaterial, hMaterial->p_stActualAnimatedTExtureNode->p_stTexture);
+            GLI_xSetMaterialType(hMaterial, ulSavedMaterialType);
+        }
+    }
+    if (!g_bTakeCareOfAnimationCoordination)
+        hMaterial->dwActualRefreshNumber = gs_lActualRefreshNumberForScolledTextures;
+}
+
 struct GLI_tdstTexture_ *__cdecl FUN_00415490(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex)
 {
 	return _hVisualMat->a_stMultiMaterial[_lIndex].pst_Texture;
