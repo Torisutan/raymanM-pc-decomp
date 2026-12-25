@@ -27,12 +27,14 @@ void TEX_vSetTextureCyclingMode(struct GLI_tdstTexture_ *_p_stTexture, unsigned 
     _p_stTexture->ucCyclingMode = _ucNewCyclingMode;
 }
 
-long __cdecl FUN_00424C50(GLI_tdstTexture *p_stTexture)
+/* 0x00424C50 */
+long __cdecl TEX_fn_lGetTextureRealHeight(GLI_tdstTexture *p_stTexture)
 {
     return p_stTexture->uwRealHeight;
 }
 
-long __cdecl FUN_00424C60(GLI_tdstTexture *p_stTexture)
+/* 0x00424C60 */
+long __cdecl TEX_fn_lGetTextureRealWidth(GLI_tdstTexture *p_stTexture)
 {
     return p_stTexture->uwRealWidth;
 }

@@ -27,6 +27,22 @@ struct tdstEngineObject_;
 struct tdstState_;
 struct tdstComport_;
 
+struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn
+{
+	struct CINE_tdstChannelLink_ * hFirstElementDyn;
+	struct CINE_tdstChannelLink_ * hLastElementDyn;
+	long lNumberOfElementsDyn;
+};
+
+typedef struct CINE_tdstChannelLink_
+{
+	struct HIE_tdstSuperObject_ * hSPOLinked;
+	long lIndexOfChannel;
+	struct CINE_tdstChannelLink_ * hNextBrotherDyn;
+	struct CINE_tdstChannelLink_ * hPrevBrotherDyn;
+	struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn * hFatherDyn;
+} CINE_tdstChannelLink;
+
 typedef struct CINE_tdstCineActor_
 {
 	tdstSubAnim stSubAnim;
@@ -73,7 +89,7 @@ typedef struct CINE_tdstCineActor_
 	void * pMusicRequestEnd;
 	void * pAmbianceRequestEnd;
 	struct CINE_tdstCine_ * pCine;
-	void * hChannelLink[3];
+	struct LST2_tdstAnchorToCINE_tdxHandleToChannelLinkDyn hChannelLink;
 	struct CINE_tdstCineActor_ * hNextBrotherDyn;
 	struct CINE_tdstCineActor_ * hPrevBrotherDyn;
 	struct LST2_tdstAnchorToCINE_tdxHandleToCineActorDyn * hFatherDyn;

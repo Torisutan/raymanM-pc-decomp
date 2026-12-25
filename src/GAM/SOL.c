@@ -121,6 +121,23 @@ void GAM_fn_vAddObjetToSOLinks(tdstSuperObjectLinks* _hSOL, void* _pLinkedObj, t
     _hSOL->POS_InitOfLinkedObj[*p_ulNbLinkedObjects - 1] = *p_MatrixInit;
 }
 
+/* 0x004491C0 */
+void GAM_fn_vDeleteObjetFromSOLinks(tdstSuperObjectLinks* _hSOL, unsigned int ulPos)
+{
+    unsigned int ul;
+    unsigned int* p_ulNbLinkedObjects;
+    p_ulNbLinkedObjects = &_hSOL->ulNbLinkedObjects;
+    if (ulPos) {
+        for (ul = ulPos; ul < *p_ulNbLinkedObjects; ul++) {
+            ((void**)_hSOL->LinkedObj)[ul - 1] = ((void**)_hSOL->LinkedObj)[ul];
+            _hSOL->eTypeOfLinkedObj[ul - 1] = _hSOL->eTypeOfLinkedObj[ul];
+            _hSOL->ePersistenceOfLinkedObj[ul - 1] = _hSOL->ePersistenceOfLinkedObj[ul];
+            _hSOL->POS_InitOfLinkedObj[ul - 1] = _hSOL->POS_InitOfLinkedObj[ul];
+        }
+        (*p_ulNbLinkedObjects)--;
+    }
+}
+
 /* 0x00449230 */
 tdstSuperObjectLinks* SOL_SearchSOLFromSPO(HIE_tdstSuperObject* _hSPO)
 {

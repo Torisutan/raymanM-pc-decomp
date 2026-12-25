@@ -83,7 +83,11 @@ typedef struct GEO_tdstElementIndexedTriangles_
   unsigned char					bVisibleInPortal;
   unsigned char					ucUnknown31;
   ACP_tdxIndex					xUnknown32;
-  unsigned long					a6_ulUnknown34[6];
+  unsigned long					a2_ulUnknown34[2];
+  ACP_tdxIndex					xNbStripIndices;
+  ACP_tdxIndex					xNbListIndices;
+  unsigned long					a2_ulUnknown40[2];
+  unsigned long					ulUnknown48;
 } GEO_tdstElementIndexedTriangles ;
 
 typedef struct GEO_tdstFaceMapTriangle_

@@ -506,6 +506,49 @@ int fn_rGetMicroVelocityZ(int s32_ObjectId)
     return r_Answer;
 }
 
+/* 0x0043FE70 */
+int fn_bGetMicroNormal(int s32_ObjectId, _stVector* pst_Vector)
+{
+    MTH3D_tdstVector stV1, stV2, stV3;
+    MTH3D_tdstVector stW1, stW2, stW3;
+    MAT_tdstTransformation *pMatrix2;
+    struct tdstMicro_ *h_MSMicro;
+    struct tdstEngineObject_ *hEngObj;
+    HIE_tdstSuperObject *h_SuperObj;
+    int b_Answer = 0;
+
+    if (pst_Vector != NULL)
+    {
+        hEngObj = fn_hReturnHandleMicroFromIndex(s32_ObjectId);
+        if (hEngObj != NULL)
+        {
+            h_SuperObj = fn_h_StandardGameGetSuperObject(hEngObj->h_StandardGame);
+            if (h_SuperObj != NULL)
+            {
+                h_MSMicro = M_GetMSHandle(h_SuperObj, Micro);
+                if (h_MSMicro != NULL)
+                {
+                    pMatrix2 = h_MSMicro->hMicroMatrix;
+                    MAT_fn_vGetRotationVectors(h_SuperObj->hGlobalMatrix, &stV1, &stV2, &stV3);
+                    MAT_fn_vGetRotationVectors(pMatrix2, &stW1, &stW2, &stW3);
+                    {
+                        MTH3D_tdstVector stR;
+
+                        stR.xX = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xX, stW1.xX), MTH_M_xMul(stV2.xX, stW1.xY)), MTH_M_xMul(stV3.xX, stW1.xZ));
+                        stR.xY = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xY, stW1.xX), MTH_M_xMul(stV2.xY, stW1.xY)), MTH_M_xMul(stV3.xY, stW1.xZ));
+                        stR.xZ = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xZ, stW1.xX), MTH_M_xMul(stV2.xZ, stW1.xY)), MTH_M_xMul(stV3.xZ, stW1.xZ));
+                        pst_Vector->f32x = stR.xX;
+                        pst_Vector->f32y = stR.xY;
+                        pst_Vector->f32z = stR.xZ;
+                    }
+                    b_Answer = 1;
+                }
+            }
+        }
+    }
+    return b_Answer;
+}
+
 /* 0x0043FF70 */
 int fn_rGetMicroNormalX(int s32_ObjectId)
 {
@@ -540,6 +583,49 @@ int fn_rGetMicroNormalZ(int s32_ObjectId)
         r_Answer = (int)(st_Vector.f32z * 65536.0f);
     }
     return r_Answer;
+}
+
+/* 0x00440030 */
+int fn_bGetMicroTangent(int s32_ObjectId, _stVector* pst_Vector)
+{
+    MTH3D_tdstVector stV1, stV2, stV3;
+    MTH3D_tdstVector stW1, stW2, stW3;
+    MAT_tdstTransformation *pMatrix2;
+    struct tdstMicro_ *h_MSMicro;
+    struct tdstEngineObject_ *hEngObj;
+    HIE_tdstSuperObject *h_SuperObj;
+    int b_Answer = 0;
+
+    if (pst_Vector != NULL)
+    {
+        hEngObj = fn_hReturnHandleMicroFromIndex(s32_ObjectId);
+        if (hEngObj != NULL)
+        {
+            h_SuperObj = fn_h_StandardGameGetSuperObject(hEngObj->h_StandardGame);
+            if (h_SuperObj != NULL)
+            {
+                h_MSMicro = M_GetMSHandle(h_SuperObj, Micro);
+                if (h_MSMicro != NULL)
+                {
+                    pMatrix2 = h_MSMicro->hMicroMatrix;
+                    MAT_fn_vGetRotationVectors(h_SuperObj->hGlobalMatrix, &stV1, &stV2, &stV3);
+                    MAT_fn_vGetRotationVectors(pMatrix2, &stW1, &stW2, &stW3);
+                    {
+                        MTH3D_tdstVector stR;
+
+                        stR.xX = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xX, stW2.xX), MTH_M_xMul(stV2.xX, stW2.xY)), MTH_M_xMul(stV3.xX, stW2.xZ));
+                        stR.xY = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xY, stW2.xX), MTH_M_xMul(stV2.xY, stW2.xY)), MTH_M_xMul(stV3.xY, stW2.xZ));
+                        stR.xZ = MTH_M_xAdd(MTH_M_xAdd(MTH_M_xMul(stV1.xZ, stW2.xX), MTH_M_xMul(stV2.xZ, stW2.xY)), MTH_M_xMul(stV3.xZ, stW2.xZ));
+                        pst_Vector->f32x = stR.xX;
+                        pst_Vector->f32y = stR.xY;
+                        pst_Vector->f32z = stR.xZ;
+                    }
+                    b_Answer = 1;
+                }
+            }
+        }
+    }
+    return b_Answer;
 }
 
 /* 0x00440130 */

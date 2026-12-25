@@ -58,6 +58,47 @@ void* ISI_fn_hCreateISI(short _xNbISILOD)
     return hISI;
 }
 
+/* 0x00522190 */
+void* ISI_hComputeBlendRLI(void* hRLI1, void* hRLI2, short xNumISILOD, float xPercent)
+{
+    void* hReturnRad;
+    ISI_tdstISI *hBlendISI, *hISI1, *hISI2;
+    short xI, xNbVertex;
+    ISI_tdstColor *p_stBlendTabCol, *p_stTabCol1, *p_stTabCol2;
+    float *p_stBlendTabU, *p_stTabU1, *p_stTabU2;
+    float xPercentComplement;
+
+    hISI1 = (ISI_tdstISI*)hRLI1;
+    hISI2 = (ISI_tdstISI*)hRLI2;
+
+    hBlendISI = (ISI_tdstISI*)ISI_fn_hCreateISI(hISI1->xNbISILOD);
+    hReturnRad = hBlendISI;
+
+    xNbVertex = hISI1->d_stISILOD[xNumISILOD].xNbVertexRLI;
+    hBlendISI->d_stISILOD[xNumISILOD].xNbVertexRLI = hISI1->d_stISILOD[xNumISILOD].xNbVertexRLI;
+    p_stBlendTabCol = (ISI_tdstColor*)HMU_fn_p_vMalloc(xNbVertex * sizeof(ISI_tdstColor), 0);
+    hBlendISI->d_stISILOD[xNumISILOD].d_stVertexRLI = p_stBlendTabCol;
+
+    p_stTabCol1 = hISI1->d_stISILOD[xNumISILOD].d_stVertexRLI;
+    p_stTabCol2 = hISI2->d_stISILOD[xNumISILOD].d_stVertexRLI;
+
+    p_stBlendTabU = (float*)HMU_fn_p_vMalloc(xNbVertex * sizeof(float), 0);
+    hBlendISI->d_stISILOD[xNumISILOD].d_fLightMapU = (long)p_stBlendTabU;
+    p_stTabU1 = (float*)hISI1->d_stISILOD[xNumISILOD].d_fLightMapU;
+    p_stTabU2 = (float*)hISI2->d_stISILOD[xNumISILOD].d_fLightMapU;
+
+    xPercentComplement = 1.0f - xPercent;
+    for (xI = 0; xI < xNbVertex; xI++)
+    {
+        p_stBlendTabCol[xI].xR = (short)(p_stTabCol1[xI].xR * xPercentComplement + p_stTabCol2[xI].xR * xPercent);
+        p_stBlendTabCol[xI].xG = (short)(p_stTabCol1[xI].xG * xPercentComplement + p_stTabCol2[xI].xG * xPercent);
+        p_stBlendTabCol[xI].xB = (short)(p_stTabCol1[xI].xB * xPercentComplement + p_stTabCol2[xI].xB * xPercent);
+        p_stBlendTabCol[xI].xA = (short)(p_stTabCol1[xI].xA * xPercentComplement + p_stTabCol2[xI].xA * xPercent);
+        p_stBlendTabU[xI] = p_stTabU1[xI] * xPercentComplement + p_stTabU2[xI] * xPercent;
+    }
+    return hReturnRad;
+}
+
 /* 0x005223A0 */
 void ISI_fn_vFreeISI(void* _hISI)
 {

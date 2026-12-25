@@ -246,6 +246,64 @@ void fn_vPlayEventsSinceLastOneNoLoop( HIE_tdstSuperObject *p_stSuperObject )
 
 static long GAM_PC_g_lSnapShotCounter;
 
+/* 0x00448580 */
+void fn_vPlayLastEventsBeforeRestart(HIE_tdstSuperObject *p_stSuperObject)
+{
+    MS_tdxHandleTo3dData h_3dData;
+    tdxHandleToState h_State;
+    tdstAnim3d *p_stAnim;
+    tdstEvent *p_stEvent;
+    char i;
+
+    h_3dData = M_GetMSHandle(p_stSuperObject, 3dData);
+    h_State = fn_h3dDataGetCurrentState(h_3dData);
+    if (h_State == NULL)
+        return;
+    p_stAnim = fn_p_stGetAnimInState(h_State);
+    p_stEvent = fn_p_GetEventsAddress(p_stAnim, fn_uw3dDataGetCurrentFrame(h_3dData) - 1, fn_h3dDataGetCurrentObjectsTable(h_3dData));
+
+    if (p_stEvent != NULL)
+    {
+        if (fn_scGetSpeedInState(h_State) > 0)
+        {
+            for (i = fn_uc3dDataGetNextEvent(h_3dData); i < p_stAnim->ucNumberOfEvents; i++)
+            {
+                if (fn_uc3dDataGetEventActivationByIndex(h_3dData, i) == 0)
+                {
+                    fn_vPlayEvent(&p_stEvent[i], 0, p_stSuperObject);
+                    fn_v3dDataSetEventActivationByIndex(h_3dData, i, GAM_fn_ucGetPeriodOfEvent(&(p_stEvent[i])));
+                }
+                else
+                {
+                    if (fn_uc3dDataGetEventActivationByIndex(h_3dData, i) != 0xFF)
+                        fn_v3dDataAddEventActivationByIndex(h_3dData, i, -1);
+                }
+            }
+            fn_v3dDataSetNextEvent(h_3dData, 0);
+        }
+        else
+        {
+            if (fn_uc3dDataGetNextEvent(h_3dData) != 255)
+            {
+                for (i = fn_uc3dDataGetNextEvent(h_3dData); i >= 0; i--)
+                {
+                    if (fn_uc3dDataGetEventActivationByIndex(h_3dData, i) == 0)
+                    {
+                        fn_vPlayEvent(&p_stEvent[i], 1, p_stSuperObject);
+                        fn_v3dDataSetEventActivationByIndex(h_3dData, i, GAM_fn_ucGetPeriodOfEvent(&(p_stEvent[i])));
+                    }
+                    else
+                    {
+                        if (fn_uc3dDataGetEventActivationByIndex(h_3dData, i) != 0xFF)
+                            fn_v3dDataAddEventActivationByIndex(h_3dData, i, -1);
+                    }
+                }
+            }
+            fn_v3dDataSetNextEvent(h_3dData, (unsigned char)(p_stAnim->ucNumberOfEvents - 1));
+        }
+    }
+}
+
 void __cdecl fn_vPlayEvent( tdstEvent * p_stEvent, unsigned char ucMode ,HIE_tdstSuperObject *p_stSuperObject)
 {
     SND_tduRefEvt SoundEvt;

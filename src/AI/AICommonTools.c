@@ -3,6 +3,7 @@
 #include "MMG/Specif/PC_Stub.h"
 #include "MMG/Specif/PC_SNAReloc.h"
 #include "AI.h"
+#include "MTH/MTH4D.h"
 #include "AI/Specif/PC_Procedur.h"
 #include "AI/Action.h"
 #include "AI/ProtProc.h"
@@ -281,6 +282,47 @@ float fn_xAngleVectorVertical(MTH3D_tdstVector* stVectorU, MTH3D_tdstVector* stV
     if (stVectorU->xZ < stVectorV->xZ)
         xAngle = MTH_M_xNeg(xAngle);
     return xAngle;
+}
+
+static __inline void MTH4D_vMulMatrix3DVectorWithoutBuffer(MTH3D_tdstVector *VectDest, MTH4D_tdstMatrix *MatA, MTH3D_tdstVector *VectA)
+{
+    VectDest->xX = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xX,VectA->xX),MTH_M_xMul(MatA->stCol_1.xX,VectA->xY),MTH_M_xMul(MatA->stCol_2.xX,VectA->xZ));
+    VectDest->xY = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xY,VectA->xX),MTH_M_xMul(MatA->stCol_1.xY,VectA->xY),MTH_M_xMul(MatA->stCol_2.xY,VectA->xZ));
+    VectDest->xZ = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xZ,VectA->xX),MTH_M_xMul(MatA->stCol_1.xZ,VectA->xY),MTH_M_xMul(MatA->stCol_2.xZ,VectA->xZ));
+}
+
+static __inline void MTH4D_fn_vMulMatrixVector(MTH3D_tdstVector *VectDest, MTH4D_tdstMatrix *MatA, MTH3D_tdstVector *VectA)
+{
+    MTH3D_tdstVector VectTmp;
+
+    if (VectA == VectDest)
+    {
+        MTH3D_M_vCopyVector(&VectTmp, VectA);
+        MTH4D_vMulMatrix3DVectorWithoutBuffer(VectDest, MatA, &VectTmp);
+    }
+    else
+    {
+        MTH4D_vMulMatrix3DVectorWithoutBuffer(VectDest, MatA, VectA);
+    }
+}
+
+extern void MAT_fn_vQuatToMatrix(MTH4D_tdstMatrix *p_stMatrix, float xX, float xY, float xZ, float xW);
+
+/* 0x00506AC0 */
+void fn_RotateVectorByAngle(MTH3D_tdstVector* vector1, float xAngle, MTH3D_tdstVector* vector2)
+{
+    MTH3D_tdstVector vTemp;
+    MTH4D_tdstMatrix stMatrix;
+
+    MTH3D_M_vCopyVector(&vTemp, vector2);
+    if (!MTH_M_bEqualZero(xAngle))
+    {
+        xAngle = MTH_M_xMul(xAngle, MTH_M_xNeg(0.5f));
+        MTH3D_M_vMulScalarVector(&vTemp, MTH_M_xSin(xAngle), &vTemp);
+        MAT_fn_vQuatToMatrix(&stMatrix, vTemp.xX, vTemp.xY, vTemp.xZ, MTH_M_xCos(xAngle));
+        MTH4D_fn_vMulMatrixVector(&vTemp, &stMatrix, vector1);
+        MTH3D_M_vCopyVector(vector1, &vTemp);
+    }
 }
 
 void fn_CollisionRayCast(HIE_tdstSuperObject* hSender, MTH3D_tdstVector* p_vPoint, MTH3D_tdstVector* p_vDirection, unsigned long ulMode)

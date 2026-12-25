@@ -28,7 +28,7 @@ GLI_tdstTexture *__cdecl FUN_0040EBE0(unsigned short uwHeight, unsigned short uw
 void __cdecl FUN_0040E390(long lParam1, long lParam2, long lParam3, long lParam4);
 void __cdecl FUN_0040E8E0(HRESULT hr);
 void __cdecl FUN_0040EC30(GLI_tdstTexture *p_stTexture);
-void __cdecl FUN_0041A5D0(GLD_tdstViewportAttributes *p_stVpt, float xLeft, float xRight, float xTop, float xBottom,
+void __cdecl GLI_vDraw2DSpriteWithUVWithOptimization(GLD_tdstViewportAttributes *p_stVpt, float xLeft, float xRight, float xTop, float xBottom,
                           float xU1, float xU0, float xV1, float xV0, ACP_tdxHandleOfMaterial hMaterial);
 
 void __cdecl FUN_0040E8E0(HRESULT hr)
@@ -248,7 +248,7 @@ void __cdecl FUN_004245A0(IDirect3DTexture8 *p_stTexture, unsigned long ulWidth,
     GLD_tdstViewportAttributes stViewAttrib;
 
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
-    FUN_0041A5D0(&stViewAttrib, (float)ulLeft, (float)ulRight, (float)ulTop, (float)ulBottom, ulWidth * (1.0f / 512.0f), 0.0f, ulHeight * (1.0f / 512.0f), 0.0f, GLI_g_hBlitMaterial);
+    GLI_vDraw2DSpriteWithUVWithOptimization(&stViewAttrib, (float)ulLeft, (float)ulRight, (float)ulTop, (float)ulBottom, ulWidth * (1.0f / 512.0f), 0.0f, ulHeight * (1.0f / 512.0f), 0.0f, GLI_g_hBlitMaterial);
 }
 
 void __cdecl FUN_00424670(void)

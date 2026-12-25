@@ -15,12 +15,38 @@
 #include "PO/POProto.h"
 #include "RAY/Specif/PC_Light.h"
 
-extern void FUN_0053B630(GEO_tdstColor *p_stColor, float *p_fLightMap, short xNbVertex);
 extern unsigned char FUN_005202f0(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO, unsigned char _ucIndex);
 extern float *FUN_005219b0(void *_hISI, short _xNumISILOD, short _xNbVertexRLI);
 extern void *ISI_fn_dGetVertexRLILODLightMapU(ACP_tdxHandleToRadiosity hRLI, short xLOD);
 
 static GEO_tdstColor gs_a_stTabColor[10000];
+
+void FUN_0053B630(GEO_tdstColor *p_stColor, float *p_fLightMap, short xNbVertex)
+{
+    short i;
+    float xLum;
+    float xInv;
+
+    for (i = 0; i < xNbVertex; i++)
+    {
+        if (*(unsigned long *)&p_stColor[i].xR & 0x80000000)
+            p_stColor[i].xR = 0.0f;
+        if (*(unsigned long *)&p_stColor[i].xG & 0x80000000)
+            p_stColor[i].xG = 0.0f;
+        if (*(unsigned long *)&p_stColor[i].xB & 0x80000000)
+            p_stColor[i].xB = 0.0f;
+        xLum = (max(p_stColor[i].xR, max(p_stColor[i].xG, p_stColor[i].xB)) + min(p_stColor[i].xR, min(p_stColor[i].xG, p_stColor[i].xB))) * 0.5f;
+        if (xLum > 1.0f)
+        {
+            xInv = 1.0f / xLum;
+            p_stColor[i].xR *= xInv;
+            p_stColor[i].xG *= xInv;
+            p_stColor[i].xB *= xInv;
+            xLum = (xLum - 1.0f) * 0.5f + 1.0f;
+        }
+        p_fLightMap[i] = xLum * 0.5f;
+    }
+}
 
 void FUN_0053B750(HIE_tdstSuperObject *p_stNode, long bLightMap)
 {

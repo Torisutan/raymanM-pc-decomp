@@ -460,7 +460,61 @@ GMT_tdxHandleToGameMaterial FUN_0050F180(ACP_tdxHandleOfObject hObject, ACP_tdxI
     return NULL;
 }
 
-unsigned char FUN_0050F220(ACP_tdxHandleOfObject hObject)
+/* 0x0050F220 */
+ACP_tdxBool GEO_bIsLookAt(GEO_tdstGeometricObject *p_stObj)
 {
-    return (unsigned char)hObject->ulType;
+    return (ACP_tdxBool)p_stObj->ulType;
+}
+
+extern void MAT_fn_vInvertRotation(MAT_tdstTransformation *_hDest, MAT_tdstTransformation *_hSource);
+
+/* 0x0050F230 */
+void GEO_vTurnLookAt(GEO_tdstGeometricObject *p_stObj, struct GLD_tdstViewportAttributes_ *hVpt, struct GLI_tdstCamera_ *_pstCameraFromPushBuffer, MAT_tdstTransformation *p_stCurrentMatrix)
+{
+    MAT_tdstTransformation hCameraPosInv;
+    MTH3D_tdstVector stX, stY, stZ;
+    MTH_tdxReal xNorm;
+
+    if (_pstCameraFromPushBuffer == NULL)
+        _pstCameraFromPushBuffer = *(struct GLI_tdstCamera_ **)hVpt->p_vSpecificToXD;
+    MAT_fn_vInvertRotation(&hCameraPosInv, &_pstCameraFromPushBuffer->stMatrix);
+    MTH3D_M_vSubVector(&stX, (MTH3D_tdstVector *)&hCameraPosInv.stTransformMatrix.stCol_3, (MTH3D_tdstVector *)&p_stCurrentMatrix->stTransformMatrix.stCol_3);
+    if (MTH3D_M_bIsNullVector(&stX))
+        return;
+    MTH3D_M_vNormalizeVector(&stX, &stX);
+    if (p_stObj->ulType == 3)
+    {
+        MTH3D_M_vCopyVector(&stY, (MTH3D_tdstVector *)&p_stCurrentMatrix->stTransformMatrix.stCol_1);
+        MTH3D_M_vCrossProductVectorWithoutBuffer(&stZ, &stX, &stY);
+        xNorm = MTH3D_M_xNormVector(&stZ);
+        if (!(xNorm > 0.0f))
+            return;
+        xNorm = MTH_M_xInv(xNorm);
+        MTH3D_M_vMulScalarVector(&stZ, xNorm, &stZ);
+        MTH3D_M_vCrossProductVectorWithoutBuffer(&stX, &stY, &stZ);
+    }
+    else if (p_stObj->ulType == GEO_C_SemiLookAt)
+    {
+        MTH3D_M_vCopyVector(&stZ, (MTH3D_tdstVector *)&p_stCurrentMatrix->stTransformMatrix.stCol_2);
+        MTH3D_M_vCrossProductVectorWithoutBuffer(&stY, &stZ, &stX);
+        xNorm = MTH3D_M_xNormVector(&stY);
+        if (!(xNorm > 0.0f))
+            return;
+        xNorm = MTH_M_xInv(xNorm);
+        MTH3D_M_vMulScalarVector(&stY, xNorm, &stY);
+        MTH3D_M_vCrossProductVectorWithoutBuffer(&stX, &stY, &stZ);
+    }
+    else
+    {
+        MTH3D_M_vCopyVector(&stZ, (MTH3D_tdstVector *)&hCameraPosInv.stTransformMatrix.stCol_1);
+        MTH3D_M_vNormalizeVector(&stZ, &stZ);
+        MTH3D_M_vCrossProductVectorWithoutBuffer(&stY, &stZ, &stX);
+        xNorm = MTH3D_M_xNormVector(&stY);
+        if (!(xNorm > 0.0f))
+            return;
+        xNorm = MTH_M_xInv(xNorm);
+        MTH3D_M_vMulScalarVector(&stY, xNorm, &stY);
+        MTH3D_M_vCrossProductVectorWithoutBuffer(&stZ, &stX, &stY);
+    }
+    MAT_fn_vSetRotationVectors(p_stCurrentMatrix, &stX, &stY, &stZ);
 }

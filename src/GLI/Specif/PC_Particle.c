@@ -54,6 +54,182 @@ void TestAddAGOLight(void *p_stObject, MTH3D_tdstVector *p_stPosition, float *p_
     }
 }
 
+#include "GEO/GeoObj.h"
+#include "ISI/ISI.h"
+#include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DeviceState.h"
+extern ACP_tdxBool INT_fn_bIntersectSphereWithSphere(MTH3D_tdstVector *p_stCenter1, MTH_tdxReal xRadius1, MTH3D_tdstVector *p_stCenter2, MTH_tdxReal xRadius2);
+extern struct ISI_tdstColor_ *ISI_fn_dGetVertexRLILOD(void *_hISI, short _xNumISILOD);
+extern void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount);
+extern void FUN_0053B630(GEO_tdstColor *p_stColor, float *p_fLightMap, short xNbVertex);
+extern void FUN_00402EA0(short xElement, ACP_tdxHandleOfObject hObject, void *hRLI, long lParam);
+
+static ISI_tdstISI    gs_stISI;
+static ISI_tdstISILOD gs_stISILOD;
+static ISI_tdstColor  gs_a_stLightISIColor[5000];
+static GEO_tdstColor  gs_a_stLightColor[5000];
+static GEO_tdstColor  gs_a_stLightGEOColor[5000];
+static float          gs_a_xLightMapU[5000];
+
+void FUN_00429700(ACP_tdxHandleOfObject hObject, GEO_tdstElementIndexedTriangles *p_stElement, void *hRLI, float **d_p_xLightMap, short xNbVertex)
+{
+    ISI_tdstColor *d_stVertexRLI;
+    float **d_p_xMap;
+    ISI_tdstColor *p_stSource;
+    GLI_tdstElementBuffers *p_stBuffers;
+    MTH3D_tdstVector *p_stPoint;
+    MTH3D_tdstVector *p_stNormal;
+    float *p_xLightMap;
+    float *p_xValue;
+    short xElement;
+    short xVertex;
+    long i, j;
+    long lNbVertex;
+    unsigned long ulLight;
+    long bFound;
+    float xColorR, xColorG, xColorB, xColorA;
+    MTH3D_tdstVector stPosition;
+    float xGapX, xGapY, xGapZ;
+    GEO_tdstColor *p_stColor;
+    float xSqrRadius, xInvSqrRadius, xSqrDist, xDot, xIntensity, xAlpha;
+
+    if (hRLI == NULL)
+        return;
+    d_stVertexRLI = ISI_fn_dGetVertexRLILOD(hRLI, 0);
+    if (d_stVertexRLI == NULL)
+        return;
+    xElement = 0;
+    while (hObject->d_stListOfElements[xElement] != p_stElement)
+        xElement++;
+    p_stBuffers = (GLI_tdstElementBuffers *)p_stElement->ulUnknown2C;
+    p_stPoint = hObject->d_stListOfPoints;
+    p_stNormal = hObject->d_stListOfPointsNormals;
+    if (p_stNormal == NULL || p_stPoint == NULL || p_stBuffers == NULL)
+        return;
+    bFound = 0;
+    for (ulLight = 0; ulLight < AGO_g_ulNbLights && !bFound; ulLight++)
+    {
+        if (INT_fn_bIntersectSphereWithSphere(&AGO_g_a12_stLights[ulLight].stPosition, AGO_g_a12_stLights[ulLight].xRadius, &hObject->xBoudingSphereCenter, MTH_M_xMul(hObject->xBoudingSphereRadius, 1.0)))
+            bFound = 1;
+    }
+    if (!bFound)
+    {
+        if (p_stBuffers->ulUnknown34 & 2)
+        {
+            FUN_00402EA0(xElement, hObject, hRLI, 0);
+            p_stBuffers->ulUnknown34 &= ~2;
+        }
+        return;
+    }
+    gs_stISI.xNbISILOD = 1;
+    gs_stISI.d_stISILOD = &gs_stISILOD;
+    gs_stISILOD.d_fLightMapU = (long)gs_a_xLightMapU;
+    gs_stISILOD.d_stVertexRLI = gs_a_stLightISIColor;
+    gs_stISILOD.xNbVertexRLI = xNbVertex;
+    p_stBuffers->ulUnknown34 |= 2;
+    lNbVertex = xNbVertex;
+    p_stColor = gs_a_stLightColor;
+    p_stSource = d_stVertexRLI;
+    for (i = lNbVertex; i; i--)
+    {
+        p_stColor->xR = (float)(unsigned short)p_stSource->xRed;
+        p_stColor->xG = (float)(unsigned short)p_stSource->xGreen;
+        p_stColor->xB = (float)(unsigned short)p_stSource->xBlue;
+        p_stColor->xA = (float)(unsigned short)p_stSource->xAlpha;
+        p_stColor++;
+        p_stSource++;
+    }
+    p_xLightMap = NULL;
+    if (d_p_xLightMap)
+    {
+        for (d_p_xMap = d_p_xLightMap, i = 2; i; i--, d_p_xMap++)
+        {
+            p_xValue = *d_p_xMap;
+            if (p_xValue)
+            {
+                p_xLightMap = p_xValue;
+                for (xVertex = 0; xVertex < xNbVertex; xVertex++)
+                    p_xValue[xVertex] = 0.0f;
+            }
+        }
+    }
+    for (ulLight = 0; ulLight < AGO_g_ulNbLights; ulLight++)
+    {
+        MTH3D_tdstVector *p_stP = p_stPoint;
+        MTH3D_tdstVector *p_stN = p_stNormal;
+        float *p_xMap = p_xLightMap;
+
+        xSqrRadius = AGO_g_a12_stLights[ulLight].xSqrRadius;
+        xInvSqrRadius = 1.0f / xSqrRadius;
+        xColorR = AGO_g_a12_stLights[ulLight].a4_xColor[0];
+        xColorG = AGO_g_a12_stLights[ulLight].a4_xColor[1];
+        xColorB = AGO_g_a12_stLights[ulLight].a4_xColor[2];
+        xColorA = AGO_g_a12_stLights[ulLight].a4_xColor[3];
+        stPosition.xX = AGO_g_a12_stLights[ulLight].stPosition.xX;
+        stPosition.xY = AGO_g_a12_stLights[ulLight].stPosition.xY;
+        stPosition.xZ = AGO_g_a12_stLights[ulLight].stPosition.xZ;
+        p_stColor = gs_a_stLightColor;
+        for (xVertex = xNbVertex; xVertex; xVertex--)
+        {
+            xGapX = stPosition.xX - p_stP->xX;
+            xGapY = stPosition.xY - p_stP->xY;
+            xGapZ = stPosition.xZ - p_stP->xZ;
+            xSqrDist = xGapX * xGapX + xGapY * xGapY + xGapZ * xGapZ;
+            if (xSqrDist < xSqrRadius)
+            {
+                if ((xDot = MTH_M_xAdd3(MTH_M_xMul(xGapX, p_stN->xX), MTH_M_xMul(xGapY, p_stN->xY), MTH_M_xMul(xGapZ, p_stN->xZ))) > 0.0f)
+                {
+                    xIntensity = (1.0f / xSqrDist - xInvSqrRadius) * xDot * xDot;
+                    p_stColor->xR += xColorR * xIntensity;
+                    p_stColor->xG += xColorG * xIntensity;
+                    p_stColor->xB += xColorB * xIntensity;
+                    xAlpha = xColorA * xIntensity;
+                    p_stColor->xA += xAlpha;
+                    if (p_xMap)
+                        *p_xMap += xAlpha * (2.0f / 255.0f);
+                }
+            }
+            p_stP++;
+            p_stN++;
+            p_stColor++;
+            if (p_xMap)
+                p_xMap++;
+        }
+    }
+    for (i = lNbVertex - 1; i != 0; i--)
+    {
+        gs_a_stLightISIColor[i].xRed = (short)gs_a_stLightColor[i].xR;
+        gs_a_stLightISIColor[i].xGreen = (short)gs_a_stLightColor[i].xG;
+        gs_a_stLightISIColor[i].xBlue = (short)gs_a_stLightColor[i].xB;
+        gs_a_stLightISIColor[i].xAlpha = (short)gs_a_stLightColor[i].xA;
+    }
+    gs_a_stLightISIColor[0].xRed = (short)gs_a_stLightColor[0].xR;
+    gs_a_stLightISIColor[0].xGreen = (short)gs_a_stLightColor[0].xG;
+    gs_a_stLightISIColor[0].xBlue = (short)gs_a_stLightColor[0].xB;
+    gs_a_stLightISIColor[0].xAlpha = (short)gs_a_stLightColor[0].xA;
+    ISI_ColISIToGEO(&gs_a_stLightGEOColor[0].xR, (short *)gs_a_stLightISIColor, lNbVertex);
+    FUN_0053B630(gs_a_stLightGEOColor, (float *)gs_stISILOD.d_fLightMapU, xNbVertex);
+    if (d_p_xLightMap)
+    {
+        for (i = 0; i < 2; i++)
+        {
+            p_xValue = d_p_xLightMap[i];
+            if (p_xValue)
+            {
+                for (j = 0; j < lNbVertex; j++)
+                {
+                    if (*p_xValue > 1.0f)
+                        *p_xValue = 1.0f;
+                    else if (*p_xValue < 0.0f)
+                        *p_xValue = 0.0f;
+                    p_xValue++;
+                }
+            }
+        }
+    }
+    FUN_00402EA0(xElement, hObject, &gs_stISI, 1);
+}
+
 void FUN_00429B90(void)
 {
     long i;
@@ -132,6 +308,9 @@ typedef struct GLI_tdstNoiseVertex_
     float a4_xPoint[4];
     float a4_xColor[4];
     unsigned char ucState;
+    unsigned char bNewStrip;
+    MTH3D_tdstVector stNormal;
+    long lUnknown30;
 } GLI_tdstNoiseVertex;
 
 float DAT_006152F4;

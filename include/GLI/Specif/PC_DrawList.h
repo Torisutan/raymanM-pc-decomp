@@ -87,7 +87,7 @@ typedef struct GLI_tdstDrawStateList_
 	long lCurrentBlock;
 	long lNbInBlock;
 	long lFlags;
-	long lNbLightsEnabled;
+	unsigned long ulNbLightsEnabled;
 } GLI_tdstDrawStateList;
 
 typedef struct GLI_tdstDrawList_
