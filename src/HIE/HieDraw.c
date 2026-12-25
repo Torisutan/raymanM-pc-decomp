@@ -75,6 +75,13 @@ extern ACP_tdxHandleOfObject GeoHandle;
 extern struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
 extern long GLI_g_lDrawPriority;
 
+extern POS_tdstCompletePosition *FUN_00409000(void);
+
+POS_tdstCompletePosition *HIE_hRetrieveCurrentMatrix(void)
+{
+    return FUN_00409000();
+}
+
 void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
                                         HIE_tdstSuperObject *_hSprObj,
                                         long _DrawMask,

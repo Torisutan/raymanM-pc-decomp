@@ -256,7 +256,7 @@ BOOL PLA_bCheckDistForMorph(HIE_tdstSuperObject *p_stActorSO)
 
 
 extern float FUN_004324a0(HIE_tdstSuperObject *p_stActorSO, HIE_tdstSuperObject *hCam);
-BOOL PLA_bCheckDistForDEnv(HIE_tdstSuperObject *p_stActorSO)
+unsigned char PLA_bCheckDistForDEnv(HIE_tdstSuperObject *p_stActorSO)
 {
     unsigned char i;
     float xResult, xNorm;
@@ -405,6 +405,102 @@ unsigned char PLA_fn_bSkipCurrentFrame(HIE_tdstSuperObject* p_stSuperObject)
         return 1;
     }
     return 0;
+}
+
+
+extern int g_bAnimConstantSpeed;
+void PLA_fn_vRefreshFrameNumber(HIE_tdstSuperObject *p_stSuperObject)
+{
+    tdst3dData *h_Current3dData;
+    tdstAnim3d *p_stCurrentAnim;
+    tdstState *h_CurrentState;
+    float xNbFrames;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+    h_CurrentState = h_Current3dData->h_CurrentState;
+    if (h_CurrentState == NULL)
+        return;
+    p_stCurrentAnim = h_CurrentState->p_stAnim;
+    if (p_stCurrentAnim == NULL)
+        return;
+    if (h_Current3dData->ucFrameRate == 0)
+        return;
+    if (g_bAnimConstantSpeed)
+        xNbFrames = h_Current3dData->xCurrentFrame + 1.0f;
+    else
+    {
+        xNbFrames = (float)(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_Current3dData->ulStartTime);
+        xNbFrames = xNbFrames * (float)h_Current3dData->ucFrameRate * 0.001f;
+    }
+    h_Current3dData->uwCurrentSynchroFrame += (unsigned short)MTH_M_xRealToLong(xNbFrames) - (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame);
+    if (xNbFrames > (float)p_stCurrentAnim->uwNumberOfFrames)
+    {
+        h_Current3dData->ulTimeDelay = MTH_M_xRealToLong((float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - (float)p_stCurrentAnim->uwNumberOfFrames / (float)h_Current3dData->ucFrameRate * 1000.0f - (float)h_Current3dData->ulStartTime);
+        xNbFrames = (float)p_stCurrentAnim->uwNumberOfFrames;
+    }
+    else
+        h_Current3dData->ulTimeDelay = 0;
+    if (p_stCurrentAnim->uwNumberOfFrames == 1 && !h_Current3dData->bStateJustModified && fn_hGetNextStateInState(h_CurrentState) == h_CurrentState)
+    {
+        h_Current3dData->bSkipCurrentFrame = 1;
+        h_Current3dData->xCurrentFrame = 0.0f;
+    }
+    else
+        h_Current3dData->xCurrentFrame = xNbFrames;
+    if ((unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame) == p_stCurrentAnim->uwNumberOfFrames)
+        h_Current3dData->ucFlagEndOfAnim = 1;
+    if (!h_Current3dData->ucRepeatAnimation && (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame) == p_stCurrentAnim->uwNumberOfFrames && fn_hGetNextStateInState(h_CurrentState) == NULL)
+        h_Current3dData->ucFlagEndState = 1;
+}
+
+
+void PLA_fn_vComputeNextFrame(HIE_tdstSuperObject *p_stSuperObject)
+{
+    tdst3dData *h_Current3dData;
+    tdstAnim3d *p_stCurrentAnim;
+    tdstState *h_CurrentState;
+    float xNextFrameNumber;
+
+    h_Current3dData = p_stSuperObject->hLinkedObject.p_stCharacter->h_3dData;
+    h_CurrentState = h_Current3dData->h_CurrentState;
+    if (h_CurrentState == NULL)
+        return;
+    p_stCurrentAnim = h_CurrentState->p_stAnim;
+    if (p_stCurrentAnim == NULL)
+        return;
+    h_Current3dData->sLastFrame = (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame);
+    if (g_bAnimConstantSpeed)
+        xNextFrameNumber = h_Current3dData->xCurrentFrame + 1.0f;
+    else
+        xNextFrameNumber = (float)(h_Current3dData->ucFrameRate * (g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - h_Current3dData->ulStartTime)) * 0.001f;
+    h_Current3dData->uwCurrentSynchroFrame += (unsigned short)MTH_M_xRealToLong(xNextFrameNumber) - h_Current3dData->sLastFrame;
+    if (xNextFrameNumber >= (float)p_stCurrentAnim->uwNumberOfFrames)
+    {
+        if (!h_Current3dData->ucFlagEndOfAnim)
+        {
+            h_Current3dData->ulTimeDelay = MTH_M_xRealToLong((float)g_stEngineStructure.stEngineTimer.ulCurrentTimerCount - (float)h_Current3dData->ulStartTime - (float)p_stCurrentAnim->uwNumberOfFrames * 1000.0f / (float)h_Current3dData->ucFrameRate);
+            xNextFrameNumber = (float)p_stCurrentAnim->uwNumberOfFrames;
+        }
+        else
+        {
+            h_Current3dData->ulTimeDelay = 0;
+            h_Current3dData->ulStartTime = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+        }
+    }
+    else
+        h_Current3dData->ulTimeDelay = 0;
+    if (p_stCurrentAnim->uwNumberOfFrames == 1 && !h_Current3dData->bStateJustModified && fn_hGetNextStateInState(h_CurrentState) == h_CurrentState)
+    {
+        h_Current3dData->bSkipCurrentFrame = 1;
+        h_Current3dData->xCurrentFrame = 0.0f;
+    }
+    else
+        h_Current3dData->xCurrentFrame = xNextFrameNumber;
+    h_Current3dData->ucFlagEndOfAnim = (unsigned char)(xNextFrameNumber >= (float)p_stCurrentAnim->uwNumberOfFrames);
+    if (!h_Current3dData->ucRepeatAnimation && (unsigned short)MTH_M_xRealToLong(h_Current3dData->xCurrentFrame) == p_stCurrentAnim->uwNumberOfFrames && fn_hGetNextStateInState(h_CurrentState) == NULL)
+        h_Current3dData->ucFlagEndState = 1;
+    h_Current3dData->bStateJustModified = 0;
+    h_Current3dData->ulTimePreviousFrame = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 }
 
 /* 0x00434060 */
@@ -1358,7 +1454,7 @@ void FUN_004355F0(stSwapInfo* p_stSwapInfo, long lNbPoints)
 
 
 extern MTH3D_tdstVector gax_stVectorHeap[];
-void FUN_00435640(long lNbVectors, MTH3D_tdstVector** pp_stVector)
+void FUN_00435640(long lNbVectors, MTH3D_tdstVector** pp_stVector, MTH3D_tdstVector** pp_stNormal)
 {
     *pp_stVector = &gax_stVectorHeap[gulVectorAllocationIndex];
     gulVectorAllocationIndex += lNbVectors;
@@ -1414,6 +1510,19 @@ void fn_vClearPlayanimTempGeometricObjects(void)
 {
     gulSwapAllocationIndex = 0;
     gulVectorAllocationIndex = 0;
+}
+
+
+void *FUN_00435730(ACP_tdxHandleOfObject hObject)
+{
+    ACP_tdxIndex xElement;
+
+    for (xElement = 0; xElement < hObject->xNbElements; xElement++)
+    {
+        if (hObject->d_xListOfElementsTypes[xElement] == 13)
+            return hObject->d_stListOfElements[xElement];
+    }
+    return NULL;
 }
 
 /* 0x00435770 */

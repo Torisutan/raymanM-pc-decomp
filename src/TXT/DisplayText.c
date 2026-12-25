@@ -50,6 +50,14 @@ void fn_vInitFont(void)
     TXT_vInit();
 }
 
+void FUN_0053F420(int _iStringNumber)
+{
+    _JFFTXT_* p;
+    if (_iStringNumber < 0 || _iStringNumber >= 200)
+        return;
+    p = &g_JFFTXT[_iStringNumber]; p->ucDrawThisStringDuringPauseGame = 1;
+}
+
 /* 0x0053F440 */
 void TXT_PauseInvIWantToDrawThisStringNumber(int _iStringNumber)
 {
@@ -331,4 +339,9 @@ void TXT_vReinitStates(void)
     g_ucCurrentNumTextureFont = 50;
     g_fCurrentSizeFontW = 1.0f;
     g_ucCurrentNumFont = 0;
+}
+
+void FUN_005410C0(void)
+{
+    fn_vInitFont();
 }

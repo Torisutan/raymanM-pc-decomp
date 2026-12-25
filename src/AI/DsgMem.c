@@ -20,8 +20,6 @@
 
 #define M_TEST_TRUNCATED(p_stGetSetParam,expression,a,b) (void) fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam)
 
-#define fn_ucSetDsgVarSuperObject       fn_ucSetDsgVarPerso
-
 #include "AI/ProtVar.h"
 
 /* 0x004EB650 */
@@ -291,6 +289,20 @@ unsigned char fn_ucSetDsgVarPerso(void* pMyVarAddr, unsigned char ucValue, tdstG
         return 1;
     }
     *(HIE_tdstSuperObject**)pMyVarAddr = 0;
+    return 1;
+}
+
+/* 0x004EBA60 */
+unsigned char fn_ucSetDsgVarSuperObject(void* pMyVarAddr, unsigned char ucValue, tdstGetSetParam* p_stGetSetParam)
+{
+    HIE_tdstSuperObject* p_stObject;
+    p_stObject = p_stGetSetParam->uParam.hSuperObject;
+
+    if (p_stObject != NULL)
+        *(HIE_tdstSuperObject**)pMyVarAddr = p_stObject;
+    else
+        *(HIE_tdstSuperObject**)pMyVarAddr = NULL;
+
     return 1;
 }
 

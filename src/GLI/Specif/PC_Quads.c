@@ -3,6 +3,7 @@
 #include "GLD/GLD_Pub.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Material.h"
 #include "GLI/mater_st.h"
 #include "GLI/Camera.h"
@@ -12,9 +13,6 @@
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS;
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern IDirect3DIndexBuffer8 *GLI_g_p_stSpriteIndexBuffer;
-extern long GLI_g_lNbVertexBuffersCreated;
-extern long GLI_g_lNbIndexBuffersCreated;
-extern long GLI_g_lNbElementsReleased;
 extern unsigned char FUN_0040E6D0(void);
 extern void FUN_0040E8E0(HRESULT hResult);
 extern void FUN_0041F900(void);

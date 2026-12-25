@@ -18,26 +18,84 @@ struct tdstMpegInfo
     unsigned int m_uiNbSamples;
 };
 
+struct tdstRiffHeader
+{
+    unsigned int m_uiId;
+    int          m_iSize;
+    unsigned int m_uiType;
+};
+
+struct tdstRiffChunk
+{
+    unsigned int m_uiId;
+    int          m_iSize;
+};
+
+struct tdstCuePoint
+{
+    unsigned int m_uiId;
+    unsigned int m_uiPosition;
+    unsigned int m_uiChunkId;
+    unsigned int m_uiChunkStart;
+    unsigned int m_uiBlockStart;
+    unsigned int m_uiSampleOffset;
+};
+
+struct tdstLabeledText
+{
+    unsigned int   m_uiCueId;
+    unsigned int   m_uiSampleLength;
+    unsigned int   m_uiPurposeId;
+    unsigned short m_uwCountry;
+    unsigned short m_uwLanguage;
+    unsigned short m_uwDialect;
+    unsigned short m_uwCodePage;
+};
+
 class CEdiWaveFile
 {
 public:
+    class CCueDescriptor
+    {
+    public:
+        CCueDescriptor(void);
+        ~CCueDescriptor();
+        sstring          m_oLabel;
+        tdstLabeledText *m_p_stText;
+        tdstCuePoint     m_stCue;
+    };
     SND_M_UsndNewDelete
     CEdiWaveFile(void);
     virtual ~CEdiWaveFile();
-    virtual bool fv_bUnknown4(const sstring &ro_Name, bool bUnknown);
-    virtual bool fv_bUnknown8(CSrcFlow &ro_Flow, bool bUnknown);
-    virtual bool fv_bUnknownC(void);
-    virtual bool fv_bUnknown10(void);
-    virtual bool fv_bUnknown14(CDestFlow &ro_Flow);
-    int           m_iUnknown4;
+    virtual bool fv_bRead(const sstring &ro_Name, bool bLoad);
+    virtual bool fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad);
+    virtual bool fv_bUnknownC(CSrcFlow &ro_Flow) = 0;
+    virtual void fv_vUnknown10(void) = 0;
+    virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
+    void f_vReinit(void);
+    unsigned int f_uiReadPaddingBytes(CSrcFlow &ro_Flow);
+    void f_vWriteMarkerInfo(CDestFlow &ro_Flow);
+    unsigned int f_uiGetMarkerInfoSize(bool bWithCues);
+    int           m_iFormatSize;
     unsigned int  m_uiSize;
     void         *m_pvData;
     unsigned int  m_uiDataPos;
-    int           m_iUnknown14;
+    int           m_iNbCues;
     smultimap<unsigned int, sstring, less<unsigned int> > m_oMarkers;
     WAVEFORMATEX *m_p_stFormat;
     tdstMpegInfo *m_p_stMpegInfo;
-    int           m_iUnknown2C;
+    CCueDescriptor *m_poCues;
+};
+
+class CWaveFile : public CEdiWaveFile
+{
+public:
+    CWaveFile(void);
+    virtual ~CWaveFile();
+    virtual bool fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad);
+    virtual bool fv_bUnknownC(CSrcFlow &ro_Flow);
+    virtual void fv_vUnknown10(void);
+    virtual void fv_vWriteToFlow(CDestFlow &ro_Flow);
 };
 
 int FUN_004620B0(const char *czFrom, const char *czTo, char *czResult, unsigned int uiSize);

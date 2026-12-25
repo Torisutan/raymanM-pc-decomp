@@ -21,7 +21,7 @@ CRTTIClass *usnd::CPCWaveFileIdObj::fs_poCreateObj(void)
 /* 0x004701E0 */
 usnd::CPCWaveFileIdObj::CPCWaveFileIdObj(void) : m_poUnknown40(NULL)
 {
-    m_poEdiWaveFile = new CEdiWaveFile;
+    m_poEdiWaveFile = new CWaveFile;
 }
 
 /* 0x00470250 */

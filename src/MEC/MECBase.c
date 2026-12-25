@@ -289,3 +289,10 @@ void __cdecl MEC_fn_vUpdateSpeed(HIE_tdstSuperObject *hSupObj)
     MTH3D_M_vSetBaseKVector (&stAxis);
     MTH_M_MoveSetAngularPosition ( p_stMove, xAngle, &stAxis );
 }
+
+void FUN_005288E0(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT)
+{
+    if (!DNM_M_bDynamicsIsNoGravity(p_stDynamic))
+        POS_fn_vSetZTranslationInlined(DNM_M_p_stDynamicsGetCurrentMatrix(p_stDynamic),
+            MTH_M_xAdd(MTH_M_xMul(MTH3D_M_xGetZofVector(DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic)), xDT), POS_fn_p_stGetTranslationVector(DNM_M_p_stDynamicsGetPreviousMatrix(p_stDynamic))->xZ));
+}

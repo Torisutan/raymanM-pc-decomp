@@ -206,3 +206,38 @@ void __cdecl MOR_fn_vDeletePhysicalObject(struct PO_tdstPhysicalObject_ *_pPhysi
     TMP_M_Free(_pPhysicalObject->_hVisualSet);
     TMP_M_Free(_pPhysicalObject);
 }
+
+/* 0x00539C10 */
+ACP_tdxIndex __cdecl MOR_fn_xStopMorph(HIE_tdxHandleToSuperObject _hActorSuperObject,
+                                       ACP_tdxIndex _xChannelIndex)
+{
+    ACP_tdxIndex          xMorphListIndex;
+    short                 j;
+    MOR_tdstMorphStruct * mp = NULL;
+    xMorphListIndex = fn_hMorphListIndex (_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex);
+    if (xMorphListIndex == -1 || MorphList[xMorphListIndex].bInUse == FALSE)
+        return -1;
+    for (j = 0; j <= MaxMorphTask; j++)
+    {
+        mp = MorphList + j;
+
+        if ((mp->bInUse != FALSE) && mp->hActorSuperObject == _hActorSuperObject && mp->xChannelIndex == _xChannelIndex)
+            break;
+        else
+            mp = NULL;
+    }
+
+    if (mp == NULL)
+        return -1;
+    MOR_fn_bRemoveMorphedObjectFromHierarchy(mp->hActorSuperObject,
+        mp->pMorphedPhysicalObject,
+        fn_h3dDataGetCurrentObjectsTable(M_GetMSHandle(mp->hActorSuperObject, 3dData))->d_stObjectsTable[mp->axEndIndexInObjectTable[0]].h_Target);
+    MOR_fn_vDeletePhysicalObject(mp->pMorphedPhysicalObject);
+    mp->pMorphedPhysicalObject = NULL;
+    MOR_fn_vCleanMorph(mp);
+    if (j == MaxMorphTask)
+        MaxMorphTask--;
+    fn_vRemoveChannelFromMorphList(fn_h3dDataGetMorphList(M_GetMSHandle(_hActorSuperObject, 3dData)), _xChannelIndex);
+
+    return 0;
+}

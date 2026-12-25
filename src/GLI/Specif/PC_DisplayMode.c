@@ -3,6 +3,7 @@
 #include "GLD/GLD_Pub.h"
 #include "GLD/GLD_Pu1.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/PixFmt.h"
 #include "VIG/Specif/PC_Vignette.h"
@@ -53,7 +54,6 @@ long GLI_fn_lGetBrightness(void)
 extern IDirect3D8       *GLI_g_p_stD3D;
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
-extern long              GLI_g_lNbSurfacesReleased;
 extern HWND              GLI_g_hWindow;
 extern void FUN_00423F60(IDirect3DSurface8 *p_stDest, const RECT *p_stDestRect, IDirect3DSurface8 *p_stSource, const RECT *p_stSourceRect, long lParam5, long lParam6, long lParam7);
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS;
@@ -144,7 +144,7 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
     FUN_00423F90(&p_stSurface, stRect.right - stRect.left, stRect.bottom - stRect.top, (unsigned char)stPixelFormat.lPixelNbBits);
     GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, D3DBACKBUFFER_TYPE_MONO, &p_stBackBuffer);
     D3DXLoadSurfaceFromSurface(p_stSurface, NULL, &stRect, p_stBackBuffer, NULL, &stRect, D3DX_FILTER_LINEAR, 0);
-    GLI_g_lNbSurfacesReleased++;
+    GLI_g_stObjectCounters.lNbSurfacesReleased++;
     p_stBackBuffer->lpVtbl->Release(p_stBackBuffer);
     while (GLI_g_ulFadeCurrentFrameIn < GLI_g_ulFadeNumberOfFrameIn)
     {

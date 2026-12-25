@@ -11,7 +11,7 @@
 
 GEO_tdstElementSpheres *GEO_p_stAllocElementSpheres(ACP_tdxIndex xNbSpheres);
 
-GEO_tdstElementIndexedTriangles *GEO_p_stAllocElementIndexedTriangles( ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV);
+GEO_tdstElementIndexedTriangles *GEO_p_stAllocElementIndexedTriangles( ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, ACP_tdxIndex xNbUVStages);
 
 extern float GEO_g_xZFar;
 
@@ -43,6 +43,13 @@ void GEO_vSetIndexedUVOfFaceOfIndexedTriangles(
     p->d_stListOfFacesTripledIndexUV[xIndexOfFace].a3_xIndex[0] = xUV1;
     p->d_stListOfFacesTripledIndexUV[xIndexOfFace].a3_xIndex[1] = xUV2;
     p->d_stListOfFacesTripledIndexUV[xIndexOfFace].a3_xIndex[2] = xUV3;
+}
+
+long FUN_0050CD80(ACP_tdxHandleOfObject hObject, ACP_tdxHandleOfElement hElement)
+{
+    GEO_tdstElementIndexedTriangles *p =
+        (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[hElement];
+    return p->xNbFaces;
 }
 
 /* 0x0050CDA0 */
@@ -79,6 +86,48 @@ void GEO_vGetGameMaterialOfIndexedTriangles(
 }
 
 GEO_tdstElementPoints *GEO_p_stAllocElementPoints(ACP_tdxIndex xNumberOfPoints);
+
+/* 0x0050CE70 */
+GEO_tdstElementIndexedTriangles *GEO_p_stAllocElementIndexedTriangles(ACP_tdxIndex xNbFaces, ACP_tdxIndex xNbElementUV, ACP_tdxIndex xNbUVStages)
+{
+    GEO_tdstElementIndexedTriangles *p_stLocalElement;
+
+    GEO_M_CPAMalloc(p_stLocalElement, GEO_tdstElementIndexedTriangles *, sizeof(GEO_tdstElementIndexedTriangles), E_uwGEONotEnoughtMemory);
+    if (xNbFaces)
+    {
+        GEO_M_CPAMalloc(p_stLocalElement->d_stListOfFacesTripled, GEO_tdstTripledIndex *, xNbFaces * sizeof(GEO_tdstTripledIndex), E_uwGEONotEnoughtMemory);
+        if (xNbUVStages)
+        {
+            GEO_M_CPAMalloc(p_stLocalElement->d_stListOfFacesTripledIndexUV, GEO_tdstTripledIndex *, xNbUVStages * xNbFaces * sizeof(GEO_tdstTripledIndex), E_uwGEONotEnoughtMemory);
+        }
+        else
+            p_stLocalElement->d_stListOfFacesTripledIndexUV = NULL;
+        GEO_M_CPAMalloc(p_stLocalElement->d_stListOfFacesNormals, MTH3D_tdstVector *, xNbFaces * sizeof(MTH3D_tdstVector), E_uwGEONotEnoughtMemory);
+    }
+    else
+    {
+        p_stLocalElement->d_stListOfFacesTripled = NULL;
+        p_stLocalElement->d_stListOfFacesTripledIndexUV = NULL;
+        p_stLocalElement->d_stListOfFacesNormals = NULL;
+        Erm_fn_ClearLastError(0);
+        Erm_fn_v_UpdateLastError(4, g_ucGEOModuleId, 0, 9, -1, 255, 255, NULL);
+    }
+    if (xNbElementUV)
+    {
+        GEO_M_CPAMalloc(p_stLocalElement->d_stListOfElementUV, ACP_tdst2DUVValues *, xNbElementUV * sizeof(ACP_tdst2DUVValues), E_uwGEONotEnoughtMemory);
+    }
+    else
+        p_stLocalElement->d_stListOfElementUV = NULL;
+    p_stLocalElement->xNbElementUV = xNbElementUV;
+    p_stLocalElement->xNbUVStages = xNbUVStages;
+    p_stLocalElement->xNbFaces = xNbFaces;
+    p_stLocalElement->xNumberOfIndexsUsed = 0;
+    p_stLocalElement->d_stListOfIndexUsedByThisElement = NULL;
+    p_stLocalElement->xIndexOfParallelBox = -1;
+    p_stLocalElement->bVisibleInPortal = 1;
+    p_stLocalElement->xUnknown32 = 0;
+    return p_stLocalElement;
+}
 
 /* 0x0050CF60 */
 void GEO_vCreateElementSpheres(

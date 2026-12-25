@@ -82,6 +82,50 @@ void __cdecl fn_vInitFrameLenght(void)
 
 unsigned long fn_ulDetermineUsefulDT(void);
 
+#include <math.h>
+
+float GAM_g_a_xMat[5];
+unsigned long GAM_g_ulMatc;
+unsigned long GAM_g_ulMai;
+
+/* 0x00437B00 */
+unsigned long fn_ulDetermineUsefulDT(void)
+{
+    float xAverage;
+    unsigned long i;
+    float xFrameLengthInMs;
+    long lResult;
+
+    xFrameLengthInMs = 1000.0f * g_stEngineStructure.stEngineTimer.xFrameLength;
+    lResult = (long)g_stEngineStructure.stEngineTimer.ulDeltaTimerCount;
+    if ((float)lResult < xFrameLengthInMs)
+        lResult = MTH_M_xRealToLong(xFrameLengthInMs);
+    else if (lResult > MTH_M_xRealToLong(8.0f * xFrameLengthInMs))
+        lResult = MTH_M_xRealToLong(8.0f * xFrameLengthInMs);
+    xAverage = (float)ceil(MTH_M_xDiv(MTH_M_xMul((float)lResult, 0.001f), g_stEngineStructure.stEngineTimer.xFrameLength));
+    GAM_g_a_xMat[GAM_g_ulMai] = (float)lResult;
+    GAM_g_ulMai++;
+    GAM_g_ulMatc++;
+    if (GAM_g_ulMai >= 5)
+        GAM_g_ulMai = 0;
+    if (GAM_g_ulMatc >= 5)
+    {
+        GAM_g_ulMatc = 5;
+        xAverage = 0.0f;
+        for (i = 0; i < 5; i++)
+            xAverage += GAM_g_a_xMat[i];
+        xAverage /= 5.0f;
+    }
+    else
+    {
+        xAverage = 0.0f;
+        for (i = 0; i <= GAM_g_ulMatc; i++)
+            xAverage += GAM_g_a_xMat[i];
+        xAverage /= (float)(GAM_g_ulMatc + 1);
+    }
+    return (unsigned long)xAverage;
+}
+
 /* 0x00437BF0 */
 void fn_vStartEngineClock(void)
 {

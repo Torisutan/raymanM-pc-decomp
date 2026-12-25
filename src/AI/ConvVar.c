@@ -5,8 +5,6 @@
 #include "SAI/SAI_Enum.h"
 #include "GAM/InitEnum.h"
 
-#define fn_ucSetDsgVarSuperObject       fn_ucSetDsgVarPerso
-
 #include "AI/ProtVar.h"
 
 typedef struct tdstDsgVarTypeTableEntry_
@@ -28,6 +26,12 @@ tdstDsgVarTypeTableEntry a_stDsgVarTypeTable[eNbDsgVarType]=
 tdp_fn_ucGetDsgVarFunctionPtr fn_p_fn_pGetDsgVarGetFunctionPtr(enum tdeDsgVarTypeId_ eDsgVarTypeId)
 {
 	return(a_stDsgVarTypeTable[eDsgVarTypeId].p_fn_ucGetDsgVarFunction);
+}
+
+/* 0x004EBC20 */
+tdp_fn_ucSetDsgVarFunctionPtr fn_p_fn_pGetDsgVarSetFunctionPtr(enum tdeDsgVarTypeId_ eDsgVarTypeId)
+{
+	return(a_stDsgVarTypeTable[eDsgVarTypeId].p_fn_ucSetDsgVarFunction);
 }
 
 #define MAX_LENGTH_SAVE_TYPE_EDITOR_NAME 20

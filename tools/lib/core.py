@@ -27,6 +27,7 @@ RM_DEFS = ["/Dinline=__inline", "/DWIN32", "/D_DLL_COMPILATION_MODE", "/DRAYMAN2
 # RaymanM.exe Rich header: c2 13.00.9044 (VC6 SP5 + Processor Pack), LINK 6.00.8447.
 VC6 = LOCAL.get("vc6", "")  # Visual C++ 6.0 SP5 + Processor Pack root (holds VC98/ and Common/)
 STLPORT = LOCAL.get("stlport", "")  # STLport 4.1b6 `stlport/` headers: retail's C++ was built with them in front of VC6's
+JPEG6B = LOCAL.get("jpeg6b", "")  # IJG JPEG library 6b sources (statically linked): jpeglib.h for src/FIL/Specif/PC_PicJPG.c
 NO_EH = {"netgame.cpp", "netgameshareapi.cpp", "netgamelanapi.cpp"}
 VC6_STL = {"netgameshare.cpp", "netgameshareapi.cpp"}  # retail compiled these with the containers of VC6 itself (note N206)
 VC6_BIN = [os.path.join(VC6, "VC98", "Bin"), os.path.join(VC6, "Common", "MSDev98", "Bin")]
@@ -160,7 +161,7 @@ def compile_c(src, outdir, extra=(), include=(), flags=None):
     env = dict(os.environ)
     env["PATH"] = os.pathsep.join(VC6_BIN + [env.get("PATH", "")])
     cpp = src.lower().endswith(".cpp")
-    env["INCLUDE"] = ";".join(list(include) + ([STLPORT] if cpp and STLPORT and os.path.basename(src).lower() not in VC6_STL else []) + [os.path.join(VC6, "VC98", "Include")])
+    env["INCLUDE"] = ";".join(list(include) + ([STLPORT] if cpp and STLPORT and os.path.basename(src).lower() not in VC6_STL else []) + [os.path.join(VC6, "VC98", "Include")] + ([JPEG6B] if JPEG6B else []))
     obj = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0] + ".obj")
     # retail's C++ has exception frames, except the files with the C interfaces of the game service (docs/toolchain.md)
     cxx = ["-GX"] if cpp and os.path.basename(src).lower() not in NO_EH else []
@@ -187,11 +188,11 @@ def fn_name(sym):
 
 
 def obj_functions(obj):
-    """{c_name: (code_bytes, reloc_offsets, [(off, target_sym)])} for every defined function."""
+    """{c_name: (code_bytes, reloc_offsets, [(off, target_sym)])} for every defined function, static ones too."""
     out = {}
     coff = objfn._read_coff(obj)
-    for s in coff[2]:
-        if s["sclass"] == 2 and s["secnum"] > 0 and s["typ"] == 0x20:
+    for s in sorted(coff[2], key=lambda s: s["sclass"]):  # external ones (2) own the plain name, static ones are 3
+        if s["sclass"] in (2, 3) and s["secnum"] > 0 and s["typ"] == 0x20 and not s["name"].startswith("_$E"):
             try:
                 raw, relocs, _sec = objfn.extract(obj, s["name"], coff)
             except (ValueError, StopIteration):

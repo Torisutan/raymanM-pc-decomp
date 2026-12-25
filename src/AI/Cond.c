@@ -1173,6 +1173,12 @@ tdstNodeInterpret* fn_p_stInputCondition(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
+tdstNodeInterpret* FUN_00504160(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
+{
+    *p_lValue = 0;
+    return p_stTree;
+}
+
 /* 0x00504170 */
 tdstNodeInterpret* fn_p_stSAV2Condition(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, int* p_lValue)
 {

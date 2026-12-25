@@ -60,7 +60,7 @@ extern long WPG_fn_lNumberOfWaypointOfGraph(WP_tdHandleOfGraph hGraph);
 extern void MAT_fn_vNormalize(MAT_tdstTransformation *hTransform);
 extern void MAT_fn_vCompose(MAT_tdstTransformation *_hDest, MAT_tdstTransformation *_hA, MAT_tdstTransformation *_hB);
 
-extern void FUN_0053BAA0(HIE_tdstSuperObject *hSector, long bOn);
+extern void RAY_vComputeAllSector(HIE_tdstSuperObject *p_stSuperObj, long bShadows);
 
 tdstNodeInterpret *fn_p_stCode4AirPointsProcedures(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -209,10 +209,10 @@ tdstNodeInterpret *fn_p_stSetLight(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 		GLI_xSetLightColor(hLight, &stColor);
 		return p_stTree;
 	case eProc_CalculeLumiere:
-		FUN_0053BAA0(SECT_hFatherSector, 0);
+		RAY_vComputeAllSector(SECT_hFatherSector, 0);
 		return p_stTree;
 	case eProc_CalculeLumiereAvecOmbres:
-		FUN_0053BAA0(SECT_hFatherSector, 1);
+		RAY_vComputeAllSector(SECT_hFatherSector, 1);
 		return p_stTree;
 	}
 	return p_stTree;

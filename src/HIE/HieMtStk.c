@@ -119,3 +119,8 @@ ACP_tdxBool HIE_fn_bPopOnCameraMatrixStack(void)
 
 	return 1;
 }
+
+POS_tdstCompletePosition *FUN_00409000(void)
+{
+    return g_p_stCurrentInCamCoordsMatrix;
+}

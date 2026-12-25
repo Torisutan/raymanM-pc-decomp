@@ -67,6 +67,7 @@ MTH_tdxReal GLI_g_fZValueForSprite = MTH_C_ONE;
 
 #include "GAM/Actions/3dData.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DeviceState.h"
 
 extern unsigned char g_bHasTextureAnimationFinished;
 extern unsigned char g_bTakeCareOfAnimationCoordination;
@@ -124,7 +125,6 @@ void FUN_0041D380(void)
 }
 
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
-long GLI_g_lZWriteEnable;
 extern unsigned char GLI_g_ucUnknown5AE861;
 
 void FUN_0041D3C0(void);
@@ -137,10 +137,10 @@ long FUN_0041D3F0(void)
 
 void FUN_0041D3C0(void)
 {
-    if (GLI_g_lZWriteEnable != 1)
+    if (GLI_g_stRenderStates.lZWriteEnable != 1)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 14, 1);
-        GLI_g_lZWriteEnable = 1;
+        GLI_g_stRenderStates.lZWriteEnable = 1;
     }
     GLI_g_ucUnknown5AE861 = 0xFF;
 }

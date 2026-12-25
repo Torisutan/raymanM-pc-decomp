@@ -22,6 +22,11 @@ extern void fn_vReinitSOLRotation(struct tdstSuperObjectLinks_* _hSOL);
 extern void MAT_M_vCopyMatrix(MAT_tdstTransformation* _hDst, MAT_tdstTransformation* _hSrc);
 extern void MAT_fn_vGetRotationVectors(MAT_tdstTransformation*, MTH3D_tdstVector*, MTH3D_tdstVector*, MTH3D_tdstVector*);
 
+void GAM_fn_vInitTableOfMovedOnes(void)
+{
+    GAM_g_ucNbMovedOnes = 0;
+}
+
 void GAM_fn_vAddMovedOneToTable(HIE_tdstSuperObject* _hSpo, MTH3D_tdstVector* _p_stMove)
 {
         GAM_a_hSolTableOfMovedOnesInTrame[GAM_g_ucNbMovedOnes] = (int)_hSpo;

@@ -432,3 +432,58 @@ float IPO_fn_fGetPreviousRatio(IPO_tdstInstanciatedPhysicalObject* _hIPO)
         return 0.0f;
     return 0.0f;
 }
+
+/* 0x00520F50 */
+void IPO_fn_vSetRadiosityFromIndex(IPO_tdstInstanciatedPhysicalObject *_hInstanciatedPhysicalObject, char _cRadiosityIndex)
+{
+    ISI_tdstColor *p_tdstColor;
+    float *p_fLMU;
+    short xCurrentIndex;
+    short iNumberOfVerticesInSourceRLI;
+    short iNumberOfVerticesInCurrentRLI;
+
+    if ((_cRadiosityIndex < IPO_g_ucNumberOfRLITables) && (_cRadiosityIndex >= 0))
+    {
+        if (_hInstanciatedPhysicalObject->a_hRadiosity == NULL)
+            return;
+        if (_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex])
+        {
+            iNumberOfVerticesInCurrentRLI = ISI_fn_xGetNbVertexRLILOD(_hInstanciatedPhysicalObject->hReceivedLightIntensity, 0);
+            iNumberOfVerticesInSourceRLI = ISI_fn_xGetNbVertexRLILOD(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex], 0);
+            if (iNumberOfVerticesInCurrentRLI <= iNumberOfVerticesInSourceRLI)
+            {
+                memcpy(ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->hReceivedLightIntensity), ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex]), iNumberOfVerticesInCurrentRLI * sizeof(ISI_tdstColor));
+                memcpy((void *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->hReceivedLightIntensity, 0), (void *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex], 0), iNumberOfVerticesInCurrentRLI * sizeof(float));
+            }
+            else
+            {
+                p_tdstColor = ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->hReceivedLightIntensity);
+                p_fLMU = (float *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->hReceivedLightIntensity, 0);
+                memcpy(ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->hReceivedLightIntensity), ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex]), iNumberOfVerticesInSourceRLI * sizeof(ISI_tdstColor));
+                memcpy((void *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->hReceivedLightIntensity, 0), (void *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->a_hRadiosity[_cRadiosityIndex], 0), iNumberOfVerticesInSourceRLI * sizeof(float));
+                for (xCurrentIndex = iNumberOfVerticesInSourceRLI; xCurrentIndex < iNumberOfVerticesInCurrentRLI; xCurrentIndex++)
+                {
+                    p_tdstColor[xCurrentIndex].xRed = 0;
+                    p_tdstColor[xCurrentIndex].xGreen = 0;
+                    p_tdstColor[xCurrentIndex].xBlue = 0;
+                    p_tdstColor[xCurrentIndex].xAlpha = 0;
+                    p_fLMU[xCurrentIndex] = 0.5f;
+                }
+            }
+        }
+        else
+        {
+            iNumberOfVerticesInCurrentRLI = ISI_fn_xGetNbVertexRLILOD(_hInstanciatedPhysicalObject->hReceivedLightIntensity, 0);
+            p_fLMU = (float *)ISI_fn_dGetVertexRLILODLightMapU(_hInstanciatedPhysicalObject->hReceivedLightIntensity, 0);
+            p_tdstColor = ISI_fn_dGetVertexRLI(_hInstanciatedPhysicalObject->hReceivedLightIntensity);
+            for (xCurrentIndex = 0; xCurrentIndex < iNumberOfVerticesInCurrentRLI; xCurrentIndex++)
+            {
+                p_tdstColor[xCurrentIndex].xRed = 0;
+                p_tdstColor[xCurrentIndex].xGreen = 0;
+                p_tdstColor[xCurrentIndex].xBlue = 0;
+                p_tdstColor[xCurrentIndex].xAlpha = 0;
+                p_fLMU[xCurrentIndex] = 0.5f;
+            }
+        }
+    }
+}

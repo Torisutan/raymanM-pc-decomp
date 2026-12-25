@@ -34,6 +34,12 @@
 extern float g_DistanceWaypointMin;
 extern float g_DistanceWaypointMax;
 
+void FUN_004E8510(void)
+{
+    g_DistanceWaypointMin = 0;
+    g_DistanceWaypointMax = 0;
+}
+
 /* 0x004E8530 */
 void fn_vSetDistanceWaypointMin(float xDistWP)
 {

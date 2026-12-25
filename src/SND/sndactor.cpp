@@ -1,6 +1,54 @@
+#define _CRTIMP
+#include <stdio.h>
+#include <string.h>
+#include <windows.h>
 #include "SND/sndclink.hpp"
+#include "SND/sndcunknown00463840.hpp"
+#include "SND/sndcunknown00464330.hpp"
+#include "SND/snddef.h"
 
-extern void FUN_004638F0(void);
+extern "C" int __stdcall FUN_004624E0(const char *szFileName, char *szPath);
+
+static const char gs_szNone[] = "None";
+static bool gs_bUnknown006264F8 = false;
+
+extern "C" long FUN_0045FD00(SND_tdstInitStruct *p_stInit)
+{
+    CUnknown00464330::FUN_00464340().FUN_00464390();
+    if (!gs_bUnknown006264F8)
+    {
+        CUnknown00463840 o_Init;
+        RollOffParam stRollOff;
+        char szPath[0x400];
+        char szValue[0x400];
+        float f_Value;
+
+        o_Init.m_hWnd = p_stInit->hMainWindow;
+        FUN_00463870(&o_Init);
+        stRollOff.rDistSatur = 8 * 0x10000;
+        stRollOff.rDistBackGround = 64 * 0x10000;
+        if (FUN_004624E0("dll\\SND_CPA.INI", szPath))
+        {
+            GetPrivateProfileString("Options", "SXD_DIST_SATUR", gs_szNone, szValue, 0x3FF, szPath);
+            if (strcmp(szValue, gs_szNone))
+            {
+                sscanf(szValue, "%f", &f_Value);
+                stRollOff.rDistSatur = (long)(f_Value * 65536.0f);
+            }
+            GetPrivateProfileString("Options", "SXD_DIST_BACK", gs_szNone, szValue, 0x3FF, szPath);
+            if (strcmp(szValue, gs_szNone))
+            {
+                sscanf(szValue, "%f", &f_Value);
+                stRollOff.rDistBackGround = (long)(f_Value * 65536.0f);
+            }
+        }
+        CLinkTypeActorCont &ro_Cont = CLinkTypeActorCont::mfn_roGetInstance();
+        ro_Cont.mfn_vSetDefaultRolloff(&stRollOff);
+        gs_bUnknown006264F8 = true;
+        o_Init.FUN_00402EA0();
+    }
+    return 3;
+}
 
 extern "C" long SND_fn_iDesInitSound(void)
 {

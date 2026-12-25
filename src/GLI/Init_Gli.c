@@ -7,6 +7,7 @@
 #include "GLI/watrplan.h"
 #include "GLI/matstack.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Specif/PC_DrawList.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 
@@ -32,7 +33,7 @@ extern void *FUN_004013E0(void);
 extern void FUN_004141A0(void);
 extern void FUN_00417B60(void);
 extern void FUN_00424230(void);
-extern void FUN_0040DDB0(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
+extern long FUN_0040DDB0(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
 extern unsigned long fn_ulTimerTickPerSecond(short xType);
 extern void fn_vInitFrameLenght(void);
 extern void GLI_vIniTextRead(void);
@@ -130,4 +131,141 @@ void FUN_0040DCC0(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned l
     stViewport.Height = ulHeight;
     GLI_g_p_stD3DDevice->lpVtbl->SetViewport(GLI_g_p_stD3DDevice, &stViewport);
     GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
+}
+
+typedef struct GLI_tdstDeviceMode_
+{
+    long lWidth;
+    long lHeight;
+    long lBitsPerPixel;
+} GLI_tdstDeviceMode;
+typedef struct GLI_tdstDisplayMode_
+{
+    unsigned char bFullScreen;
+    long          lWidth;
+    long          lHeight;
+    long          lBitsPerPixel;
+} GLI_tdstDisplayMode;
+
+GLI_tdstDeviceMode         GLI_g_stDeviceMode;
+long                       GLI_g_bDeviceFullScreen = 1;
+D3DMATERIAL8               GLI_g_stDeviceMaterial;
+extern IDirect3D8         *GLI_g_p_stD3D;
+extern IDirect3DSurface8  *GLI_g_p_stBackBuffer;
+extern GLI_tdstDisplayMode GLI_g_stWantedDisplayMode;
+extern unsigned long       GLI_g_ulAdapter;
+extern unsigned char       GLI_g_ucUnknown84B6A4;
+extern long FUN_00423F30(D3DFORMAT eFormat);
+extern void FUN_0040E8B0(void);
+extern long FUN_00424B70(void);
+
+long FUN_0040DDB0(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP)
+{
+    D3DPRESENT_PARAMETERS stParam;
+    D3DDISPLAYMODE stMode;
+    long i;
+
+    memset(&GLI_g_stObjectCounters, 0, sizeof(GLI_g_stObjectCounters));
+    memset(&GLI_g_stRenderStates, 0, sizeof(GLI_g_stRenderStates));
+    memset(GLI_g_a_stTextureStages, 0, sizeof(GLI_g_a_stTextureStages));
+    for (i = 0; i < 8; i++)
+        GLI_g_a_stTextureStages[i].xUnknown24 = -1.0f;
+    GLI_g_bDeviceFullScreen = bFullScreen;
+    if (bFullScreen)
+    {
+        GLI_g_stDeviceMode.lWidth = ulWidth;
+        GLI_g_stDeviceMode.lHeight = ulHeight;
+        GLI_g_stDeviceMode.lBitsPerPixel = ulBPP;
+    }
+    else
+    {
+        GLI_g_stDeviceMode.lWidth = GLI_g_stWantedDisplayMode.lWidth;
+        GLI_g_stDeviceMode.lHeight = GLI_g_stWantedDisplayMode.lHeight;
+        GLI_g_stDeviceMode.lBitsPerPixel = GLI_g_stWantedDisplayMode.lBitsPerPixel;
+        if (!ulWidth)
+            ulWidth = GLI_g_stDeviceMode.lWidth;
+        if (!ulHeight)
+            ulHeight = GLI_g_stDeviceMode.lHeight;
+        if (!ulBPP)
+            ulBPP = GLI_g_stDeviceMode.lBitsPerPixel;
+    }
+    GLI_g_p_stD3D = Direct3DCreate8(120);
+    if (!GLI_g_p_stD3D)
+        return 1;
+    if (GLI_g_p_stD3D->lpVtbl->GetAdapterDisplayMode(GLI_g_p_stD3D, 0, &stMode) < 0)
+        return 1;
+    memset(&stParam, 0, sizeof(stParam));
+    stParam.Windowed = !GLI_g_bDeviceFullScreen;
+    if (GLI_g_bDeviceFullScreen)
+    {
+        stParam.SwapEffect = 2;
+        stParam.BackBufferFormat = (ulBPP == 16) ? D3DFMT_R5G6B5 : D3DFMT_X8R8G8B8;
+    }
+    else
+    {
+        stParam.SwapEffect = 4;
+        stParam.BackBufferFormat = stMode.Format;
+        GLI_g_stDeviceMode.lBitsPerPixel = FUN_00423F30(stMode.Format);
+    }
+    stParam.BackBufferWidth = ulWidth;
+    stParam.BackBufferHeight = ulHeight;
+    stParam.BackBufferCount = 1;
+    stParam.EnableAutoDepthStencil = TRUE;
+    stParam.AutoDepthStencilFormat = 71;
+    stParam.FullScreen_RefreshRateInHz = 0;
+    stParam.FullScreen_PresentationInterval = GLI_g_bDeviceFullScreen ? 1 : 0;
+    if (GLI_g_p_stD3D->lpVtbl->CheckDeviceFormat(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, stParam.BackBufferFormat, 2, 1, 71))
+    {
+        stParam.AutoDepthStencilFormat = D3DFMT_D16;
+        GLI_g_p_stD3D->lpVtbl->CheckDeviceFormat(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, stParam.BackBufferFormat, 2, 1, D3DFMT_D16);
+    }
+    stParam.Flags = 1;
+    if (GLI_g_ucUnknown84B6A4)
+    {
+        if (GLI_g_p_stD3D->lpVtbl->CreateDevice(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, hWnd, 0x44, &stParam, &GLI_g_p_stD3DDevice) < 0)
+        {
+            if (GLI_g_p_stD3D->lpVtbl->CreateDevice(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, hWnd, 0x24, &stParam, &GLI_g_p_stD3DDevice) < 0)
+                return 1;
+        }
+    }
+    else
+    {
+        if (GLI_g_p_stD3D->lpVtbl->CreateDevice(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, hWnd, 0x24, &stParam, &GLI_g_p_stD3DDevice) < 0)
+            return 1;
+    }
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 7, 1);
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 23, 4);
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 26, 1);
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 29, 0);
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 22, 1);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, 2, 2);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, 3, 0);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, 1, 4);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, 17, 2);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, 16, 2);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 1, 17, 2);
+    GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 1, 16, 2);
+    FUN_0040E8B0();
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 15, 0);
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 25, 7);
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 24, 0xC0);
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 136, 1);
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 137, 1);
+    GLI_g_stDeviceMaterial.Diffuse.r = GLI_g_stDeviceMaterial.Diffuse.g = GLI_g_stDeviceMaterial.Diffuse.b = GLI_g_stDeviceMaterial.Diffuse.a = 1.0f;
+    GLI_g_stDeviceMaterial.Ambient.r = GLI_g_stDeviceMaterial.Ambient.g = GLI_g_stDeviceMaterial.Ambient.b = GLI_g_stDeviceMaterial.Ambient.a = 1.0f;
+    GLI_g_stDeviceMaterial.Emissive.r = GLI_g_stDeviceMaterial.Emissive.g = GLI_g_stDeviceMaterial.Emissive.b = 0.0f;
+    GLI_g_stDeviceMaterial.Emissive.a = 1.0f;
+    GLI_g_stDeviceMaterial.Power = 0.0f;
+    GLI_g_p_stD3DDevice->lpVtbl->SetMaterial(GLI_g_p_stD3DDevice, &GLI_g_stDeviceMaterial);
+    GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 140, 3);
+    if (!GLI_g_p_stBackBuffer && GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, 0, &GLI_g_p_stBackBuffer))
+        return 0;
+    {
+        D3DDISPLAYMODE stDeviceMode;
+
+        GLI_g_p_stD3DDevice->lpVtbl->GetDisplayMode(GLI_g_p_stD3DDevice, &stDeviceMode);
+        GLI_g_fFrequency = (float)stDeviceMode.RefreshRate;
+    }
+    FUN_00424B70();
+    return 0;
 }

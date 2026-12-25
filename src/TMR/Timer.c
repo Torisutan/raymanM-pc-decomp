@@ -706,6 +706,18 @@ short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p
 }
 
 
+short __stdcall TMR_fn_wWait( unsigned long ulTimeToWait )
+{
+    if ( TimerLibOk == 0 )
+    {
+        Erm_M_UpdateLastError (Tmr, C_ucErmDefaultChannel, E_uwTmrLibraryNotInitialized, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, NULL);
+        return (C_wTimerError);
+    }
+    fn_vTimerWait(ulTimeToWait);
+    return (0);
+}
+
+
 unsigned long __cdecl TMR_PC_fn_ulCalibrateTscFreq(void)
 {
     unsigned __int64 u64Start;

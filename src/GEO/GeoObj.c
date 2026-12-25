@@ -417,6 +417,36 @@ ACP_tdxHandleOfObject GEO_hAllocTMPGeometricObject(
     return (ACP_tdxHandleOfObject)p_stObjectToCreate;
 }
 
+struct GEO_tdstEdge_
+{
+    short            xPoints[2];
+    MTH3D_tdstVector st_VectorPoints[2];
+};
+
+ACP_tdxHandleOfObject FUN_0050F0D0(ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
+{
+    ACP_tdxHandleOfObject hObject = GEO_hAllocTMPGeometricObject(xNbPoints, xNbElements);
+
+    hObject->d_stListOfEdges = TMP_M_p_Malloc(sizeof(*hObject->d_stListOfEdges) * xNbEdges);
+    return hObject;
+}
+
+/* 0x0050F110 */
+void GEO_vCreateTMPGeometricObject(ACP_tdxHandleOfObject *p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements)
+{
+    *p_hObject = GEO_hAllocTMPGeometricObject(xNbPoints, xNbElements);
+    GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);
+    (*p_hObject)->xNbEdges = 0;
+}
+
+/* 0x0050F140 */
+void GEO_vCreateTMPGeometricObjectWithEdges(ACP_tdxHandleOfObject *p_hObject, ACP_tdxIndex xNbPoints, ACP_tdxIndex xNbElements, ACP_tdxIndex xNbEdges)
+{
+    *p_hObject = FUN_0050F0D0(xNbPoints, xNbElements, xNbEdges);
+    GEO_vInitGeometricObject(*p_hObject, xNbPoints, xNbElements);
+    (*p_hObject)->xNbEdges = xNbEdges;
+}
+
 unsigned char FUN_0050F220(ACP_tdxHandleOfObject hObject)
 {
     return (unsigned char)hObject->ulType;

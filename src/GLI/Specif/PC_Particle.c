@@ -27,6 +27,33 @@ void FUN_00429680(void)
     AGO_g_ulNbLights = 0;
 }
 
+typedef struct AGO_tdstLight_
+{
+    MTH3D_tdstVector stPosition;
+    float            a4_xColor[4];
+    float            xSqrRadius;
+    float            xRadius;
+} AGO_tdstLight;
+
+AGO_tdstLight AGO_g_a12_stLights[12];
+
+/* 0x00429690 */
+void TestAddAGOLight(void *p_stObject, MTH3D_tdstVector *p_stPosition, float *p_fColor, float xRadius)
+{
+    long i;
+    unsigned long n = AGO_g_ulNbLights;
+
+    if (n < 12)
+    {
+        MTH3D_M_vCopyVector(&AGO_g_a12_stLights[n].stPosition, p_stPosition);
+        for (i = 0; i < 4; i++)
+            AGO_g_a12_stLights[n].a4_xColor[i] = p_fColor[i];
+        AGO_g_a12_stLights[n].xRadius = xRadius;
+        AGO_g_a12_stLights[n].xSqrRadius = xRadius * xRadius;
+        AGO_g_ulNbLights++;
+    }
+}
+
 void FUN_00429B90(void)
 {
     long i;

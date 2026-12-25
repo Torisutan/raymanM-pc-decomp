@@ -256,7 +256,7 @@ DWORD WINAPI FUN_0046E7E0(void *pv_Param)
     return 0;
 }
 
-void usnd::FUN_0046E8D0(void)
+void usnd::FUN_0046E8D0(int iPeriod)
 {
     DWORD ulId;
     HANDLE hThread;
@@ -265,4 +265,11 @@ void usnd::FUN_0046E8D0(void)
     hThread = CreateThread(NULL, 4000, FUN_0046E7E0, (void *)4, 0, &ulId);
     SetThreadPriority(hThread, THREAD_PRIORITY_HIGHEST);
     ResumeThread(hThread);
+}
+
+void usnd::FUN_0046E920(void)
+{
+    gs_bStopThread = true;
+    WaitForSingleObject(gs_hThreadEnd, INFINITE);
+    CloseHandle(gs_hThreadEnd);
 }

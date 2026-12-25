@@ -3,6 +3,7 @@
 #include "GLD/GLD_Pub.h"
 #include "GLI/PixFmt.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Material.h"
 #include "GEO/color.h"
 #include "TEX.H"
@@ -12,9 +13,6 @@
 extern IDirect3D8        *GLI_g_p_stD3D;
 extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;
 extern unsigned long      GLI_g_ulAdapter;
-extern long               GLI_g_lNbSurfacesCreated;
-extern long               GLI_g_lNbSurfacesReleased;
-extern long               GLI_g_lNbTexturesReleased;
 extern D3DFORMAT          GLI_g_eAdapterFormat;
 
 IDirect3DSurface8        *GLI_g_p_stBackBuffer;
@@ -325,7 +323,29 @@ void __cdecl FUN_00424AA0(unsigned char *p_ucDst, unsigned char *p_ucSrc, long l
     }
 }
 
-BOOL __cdecl FUN_00424BD0(D3DFORMAT eFormat)
+extern BOOL FUN_0040E6F0(unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer);
+
+BOOL FUN_00424B50(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned long ulWidth, unsigned long ulHeight, unsigned char *p_ucBuffer)
+{
+    return FUN_0040E6F0(ulWidth, ulHeight, p_ucBuffer);
+}
+
+unsigned long GLI_g_ulUnknown84738C;
+unsigned long GLI_g_ulUnknown847368;
+
+long FUN_00424B70(void)
+{
+    D3DCAPS8 stCaps;
+
+    memset(&stCaps, 0, sizeof(stCaps));
+    GLI_g_p_stD3D->lpVtbl->GetDeviceCaps(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, &stCaps);
+    GLI_g_ulUnknown84738C = stCaps.MaxStreams;
+    if (stCaps.TextureCaps & 1)
+        GLI_g_ulUnknown847368 |= 4;
+    return 0;
+}
+
+unsigned char __cdecl FUN_00424BD0(D3DFORMAT eFormat)
 {
     return GLI_g_p_stD3D->lpVtbl->CheckDeviceFormat(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, GLI_g_eAdapterFormat, 0, D3DRTYPE_TEXTURE, eFormat) == 0;
 }
@@ -334,7 +354,7 @@ void __cdecl FUN_00424050(IDirect3DSurface8 **pp_stSurface)
 {
     IDirect3DSurface8 *p_stSurface = *pp_stSurface;
 
-    GLI_g_lNbSurfacesReleased++;
+    GLI_g_stObjectCounters.lNbSurfacesReleased++;
     p_stSurface->lpVtbl->Release(p_stSurface);
     *pp_stSurface = NULL;
 }
@@ -343,7 +363,7 @@ void __cdecl FUN_004243A0(void)
 {
     IDirect3DTexture8 *p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stBlitTexture->p_stSpecParam;
 
-    GLI_g_lNbTexturesReleased++;
+    GLI_g_stObjectCounters.lNbTexturesReleased++;
     p_stTexture->lpVtbl->Release(p_stTexture);
     GLI_g_p_stBlitTexture->p_stSpecParam = NULL;
     GLI_g_p_stBlitTexture->ucIsLoaded = 0;
@@ -353,13 +373,13 @@ void __cdecl FUN_004248B0(void)
 {
     if (GLI_g_p_stRenderDepthStencil != NULL)
     {
-        GLI_g_lNbSurfacesReleased++;
+        GLI_g_stObjectCounters.lNbSurfacesReleased++;
         GLI_g_p_stRenderDepthStencil->lpVtbl->Release(GLI_g_p_stRenderDepthStencil);
         GLI_g_p_stRenderDepthStencil = NULL;
     }
     if (GLI_g_p_stRenderSurface != NULL)
     {
-        GLI_g_lNbSurfacesReleased++;
+        GLI_g_stObjectCounters.lNbSurfacesReleased++;
         GLI_g_p_stRenderSurface->lpVtbl->Release(GLI_g_p_stRenderSurface);
         GLI_g_p_stRenderSurface = NULL;
     }
@@ -369,7 +389,7 @@ void __cdecl FUN_004248B0(void)
 
         if (p_stTexture != NULL)
         {
-            GLI_g_lNbTexturesReleased++;
+            GLI_g_stObjectCounters.lNbTexturesReleased++;
             p_stTexture->lpVtbl->Release(p_stTexture);
         }
         FUN_0040EC30(GLI_g_p_stRenderTexture);
@@ -390,7 +410,7 @@ unsigned char __cdecl FUN_00423F90(IDirect3DSurface8 **pp_stSurface, long lWidth
         eFormat = D3DFMT_R5G6B5;
     else
         eFormat = D3DFMT_A8R8G8B8;
-    GLI_g_lNbSurfacesCreated++;
+    GLI_g_stObjectCounters.lNbSurfacesCreated++;
     hr = GLI_g_p_stD3DDevice->lpVtbl->CreateImageSurface(GLI_g_p_stD3DDevice, lWidth, lHeight, eFormat, &p_stSurface);
     if (hr < 0)
         FUN_0040E8E0(hr);

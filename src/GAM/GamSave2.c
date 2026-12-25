@@ -102,6 +102,52 @@ unsigned char FUN_004408d0(SAV2_tdstElement *p_stElement)
     return (unsigned char)(p_stElement->ucDataInformation & 0x20);
 }
 
+/* 0x004409D0 */
+void SAV2_fn_vFreeAnElement(SAV2_tdstElement* p_stElement)
+{
+    unsigned long ulIndex;
+
+    if (p_stElement->hNextBrotherDyn != NULL)
+        p_stElement->hNextBrotherDyn->hPrevBrotherDyn = p_stElement->hPrevBrotherDyn;
+    if (p_stElement->hPrevBrotherDyn != NULL)
+        p_stElement->hPrevBrotherDyn->hNextBrotherDyn = p_stElement->hNextBrotherDyn;
+    if (p_stElement->hFatherDyn != NULL)
+    {
+        p_stElement->hFatherDyn->lNumberOfElementsDyn--;
+        if (p_stElement->hFatherDyn->hFirstElementDyn == p_stElement)
+            p_stElement->hFatherDyn->hFirstElementDyn = p_stElement->hNextBrotherDyn;
+        if (p_stElement->hFatherDyn->hLastElementDyn == p_stElement)
+            p_stElement->hFatherDyn->hLastElementDyn = p_stElement->hPrevBrotherDyn;
+    }
+    p_stElement->hNextBrotherDyn = NULL;
+    p_stElement->hPrevBrotherDyn = NULL;
+    p_stElement->hFatherDyn = NULL;
+
+    if (p_stElement->ucNumberOfData != 1)
+    {
+        if ((p_stElement->ucDataInformation & 0xF) == SAV2_eVector)
+        {
+            for (ulIndex = 0; ulIndex < p_stElement->ucNumberOfData; ulIndex++)
+                FUN_004406e0(((void **)p_stElement->uData.p_vArray)[ulIndex]);
+        }
+        else if ((p_stElement->ucDataInformation & 0xF) == SAV2_eString)
+        {
+            for (ulIndex = 0; ulIndex < p_stElement->ucNumberOfData; ulIndex++)
+                FUN_004406e0(((void **)p_stElement->uData.p_vArray)[ulIndex]);
+        }
+        FUN_004406e0((void *)p_stElement->uData.p_vArray);
+    }
+    else
+    {
+        if ((p_stElement->ucDataInformation & 0xF) == SAV2_eVector)
+            FUN_004406e0(p_stElement->uData.p_stVector);
+        else if ((p_stElement->ucDataInformation & 0xF) == SAV2_eString)
+            FUN_004406e0((void *)p_stElement->uData.p_szString);
+    }
+    FUN_004406e0((void *)p_stElement->p_szElementName);
+    FUN_004406e0(p_stElement);
+}
+
 SAV2_tdstElement *FUN_00440970(char *p_szElementName, unsigned char bStatic, unsigned char bSave, unsigned char ucType)
 {
     SAV2_tdstElement *p_stElement;

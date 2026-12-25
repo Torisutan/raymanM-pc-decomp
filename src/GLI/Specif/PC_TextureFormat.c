@@ -66,6 +66,19 @@ void __cdecl FUN_00424CD0(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
     p_stTexture->ucUnknown6 = ucValue;
 }
 
+static char g_szUnknown00847240[260];
+extern void **DAT_006152A8;
+
+char *FUN_00424CE0(void)
+{
+    return g_szUnknown00847240;
+}
+
+void *FUN_00424CF0(unsigned short uwIndex)
+{
+    return DAT_006152A8[uwIndex];
+}
+
 /* 0x00424D10 */
 void __cdecl GLI_fn_vUnallocTextureInChannel(unsigned char ucChannel)
 {

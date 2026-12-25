@@ -3,6 +3,7 @@
 #include "GLD/GLD_Pub.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DeviceState.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -25,7 +26,6 @@ unsigned char        GLI_g_ucUnknown84B6A5;
 unsigned char        GLI_g_bTrilinear;
 GUID                 GLI_g_stDeviceIdentifier;
 float                GLI_g_xUnknown84B6C0;
-long                 GLI_g_lNbVertexShadersDeleted;
 unsigned long        GLI_g_ulVertexShader;
 unsigned long        GLI_g_ulLastFlipTime;
 unsigned long        GLI_g_ulCurrentFlipTime;
@@ -38,6 +38,10 @@ unsigned long        GLI_g_ulNbUnknown6152A0;
 void               **GLI_g_d_vUnknown6152A4;
 
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS;
+
+GLI_tdstObjectCounters GLI_g_stObjectCounters;
+GLI_tdstRenderStates   GLI_g_stRenderStates;
+GLI_tdstTextureStage   GLI_g_a_stTextureStages[8];
 
 BOOL FUN_0040D9A0(void);
 void FUN_00402EA0(long lParam);
@@ -53,9 +57,6 @@ void FUN_0040E240(void)
 }
 
 IDirect3DSurface8 *GLI_g_p_stBackBuffer;
-long               GLI_g_lNbSurfacesReleased;
-IDirect3DTexture8 *GLI_g_p_stStageTexture0;
-IDirect3DTexture8 *GLI_g_p_stStageTexture1;
 
 void FUN_0040E250(void)
 {
@@ -63,19 +64,19 @@ void FUN_0040E250(void)
         GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
     if (GLI_g_p_stBackBuffer)
     {
-        GLI_g_lNbSurfacesReleased++;
+        GLI_g_stObjectCounters.lNbSurfacesReleased++;
         GLI_g_p_stBackBuffer->lpVtbl->Release(GLI_g_p_stBackBuffer);
         GLI_g_p_stBackBuffer = NULL;
     }
-    if (GLI_g_p_stStageTexture1)
+    if (GLI_g_a_stTextureStages[1].p_stTexture)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 1, NULL);
-        GLI_g_p_stStageTexture1 = NULL;
+        GLI_g_a_stTextureStages[1].p_stTexture = NULL;
     }
-    if (GLI_g_p_stStageTexture0)
+    if (GLI_g_a_stTextureStages[0].p_stTexture)
     {
         GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
-        GLI_g_p_stStageTexture0 = NULL;
+        GLI_g_a_stTextureStages[0].p_stTexture = NULL;
     }
     while (GLI_g_p_stD3DDevice->lpVtbl->Release(GLI_g_p_stD3DDevice) != 0)
         ;
@@ -120,7 +121,7 @@ void __cdecl FUN_0040E4A0(void)
         FUN_00412C10(*p_v);
     if (GLI_g_ulVertexShader != 0)
     {
-        GLI_g_lNbVertexShadersDeleted++;
+        GLI_g_stObjectCounters.lNbVertexShadersDeleted++;
         GLI_g_p_stD3DDevice->lpVtbl->DeleteVertexShader(GLI_g_p_stD3DDevice, GLI_g_ulVertexShader);
         GLI_g_ulVertexShader = 0;
     }
@@ -174,6 +175,13 @@ void __cdecl FUN_0040E6C0(unsigned char ucValue)
 unsigned char __cdecl FUN_0040E6D0(void)
 {
     return GLI_g_ucUnknown84B6A4;
+}
+
+extern void FUN_00418240(struct GLD_tdstViewportAttributes_ *_p_stViewport, float c[3][3], float uvs[3][2], void *pVisualMaterial);
+
+void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *_p_stViewport, float c[3][3], float uvs[3][2], void *pVisualMaterial)
+{
+    FUN_00418240(_p_stViewport, c, uvs, pVisualMaterial);
 }
 
 void __cdecl FUN_0040E890(void)

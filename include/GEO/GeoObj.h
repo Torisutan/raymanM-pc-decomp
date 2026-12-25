@@ -54,7 +54,7 @@ typedef struct GEO_tdstGeometricObject_
     ACP_tdxIndex                    *d_xListOfElementsTypes;
     void                            **d_stListOfElements;
 
-    GEO_tdstDoubledIndex            *d_stListOfEdges;
+    struct GEO_tdstEdge_            *d_stListOfEdges;
 
     GEO_tdstParallelBox             *d_stListOfParallelBoxes;
 

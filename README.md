@@ -7,39 +7,39 @@ LINK 6.00.8447, `-O2 -Gy`).
 
 ## Status
 
-**`RaymanM.exe`**: 7360 game functions (1,282,496 bytes; C++ unwind funclets, import thunks and the statically linked D3DX8 and IJG JPEG libraries excluded). **6319 are byte-exact** (68.78% of the code) and 1 more are written but not yet exact.
+**`RaymanM.exe`**: 7333 game functions (1,280,101 bytes; C++ unwind funclets, import thunks and the statically linked D3DX8 and IJG JPEG libraries excluded). **6455 are byte-exact** (71.12% of the code) and 1 more are written but not yet exact.
 
 | Module | Written | Byte-exact | Exact bytes |
 |---|---:|---:|---:|
-| NET | 1872 | 1872 | 201,672 |
-| SND | 1171 | 1171 | 130,044 |
-| AI | 957 | 957 | 196,564 |
-| GAM | 835 | 834 | 84,860 |
-| GLI | 308 | 308 | 40,987 |
+| NET | 1873 | 1873 | 201,846 |
+| SND | 1214 | 1214 | 133,249 |
+| AI | 967 | 967 | 196,815 |
+| GAM | 859 | 858 | 93,577 |
+| GLI | 319 | 319 | 44,075 |
 | ORB | 189 | 189 | 14,594 |
 | IPT | 175 | 175 | 16,835 |
 | AGO | 128 | 128 | 54,559 |
-| MEC | 95 | 95 | 33,874 |
+| MEC | 96 | 96 | 33,924 |
+| FIL | 69 | 69 | 13,993 |
 | INO | 62 | 62 | 12,421 |
-| GEO | 51 | 51 | 9,905 |
-| COL | 49 | 49 | 12,009 |
-| HIE | 46 | 46 | 9,037 |
-| FIL | 42 | 42 | 4,871 |
+| GEO | 56 | 56 | 10,314 |
+| COL | 50 | 50 | 12,848 |
+| HIE | 47 | 47 | 9,043 |
 | SCT | 40 | 40 | 4,496 |
 | INT | 30 | 30 | 15,732 |
-| Mat | 28 | 28 | 11,474 |
+| Mat | 30 | 30 | 11,924 |
 | PLD | 25 | 25 | 5,125 |
 | HMU | 24 | 24 | 1,624 |
 | VID | 21 | 21 | 3,153 |
 | SAI | 20 | 20 | 1,112 |
-| TMR | 17 | 17 | 3,149 |
+| MMG | 18 | 18 | 2,244 |
+| TMR | 18 | 18 | 3,219 |
+| IPO | 17 | 17 | 2,823 |
 | GMT | 16 | 16 | 322 |
-| IPO | 16 | 16 | 2,301 |
-| MMG | 16 | 16 | 1,441 |
+| TXT | 16 | 16 | 1,037 |
 | VIG | 16 | 16 | 1,992 |
-| TXT | 15 | 15 | 1,010 |
 | ISI | 11 | 11 | 858 |
-| MOR | 10 | 10 | 932 |
+| MOR | 11 | 11 | 1,186 |
 | ERM | 8 | 8 | 818 |
 | SHW | 6 | 6 | 2,536 |
 | SPO | 6 | 6 | 725 |
@@ -47,6 +47,8 @@ LINK 6.00.8447, `-O2 -Gy`).
 | MTH | 4 | 4 | 353 |
 | MNC | 3 | 3 | 133 |
 | GliGlou | 2 | 2 | 31 |
+| PCS | 2 | 2 | 63 |
+| RAY | 2 | 2 | 218 |
 | PIC | 1 | 1 | 259 |
 
 _Generated on 2026-12-25._

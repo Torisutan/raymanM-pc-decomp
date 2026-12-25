@@ -78,7 +78,8 @@ inline bool fn_bPlay(IDirectSoundBuffer *p_stBuffer, bool bLoop)
 bool FUN_0046E4E0(HWND hWnd, WAVEFORMATEX *p_stFormat);
 void FUN_0046E590(void);
 IDirectSoundBuffer *FUN_0046E5B0(WAVEFORMATEX *p_stFormat, unsigned int uiFlags);
-void FUN_0046E8D0(void);
+void FUN_0046E8D0(int iPeriod);
+void FUN_0046E920(void);
 }
 
 #endif

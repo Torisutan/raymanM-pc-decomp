@@ -73,7 +73,7 @@ void usnd::CWaveFileIdObj::fv_vWriteToFlow(CDestFlow &ro_Flow)
         unsigned int uiPos = ro_Flow.fv_uiGetPos();
 
         m_uiUnknown18 = uiPos + uiUnknown;
-        m_poEdiWaveFile->fv_bUnknown14(ro_Flow);
+        m_poEdiWaveFile->fv_vWriteToFlow(ro_Flow);
         m_uiUnknown1C = ro_Flow.fv_uiGetPos() - uiPos;
     }
 }

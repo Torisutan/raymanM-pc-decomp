@@ -3,6 +3,7 @@
 #include "GLD/GLD_Pub.h"
 #include "GLI/GLI_BigGlobals.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DeviceState.h"
 #include "GLI/Material.h"
 #include "GLI/mater_st.h"
 #include "GEO/GeoObj.h"
@@ -48,9 +49,6 @@ long                     GLI_g_lUnknown847AB0;
 long                     GLI_g_lUnknown5C02FC;
 long                     GLI_g_lUnknown5C02F8;
 extern unsigned char     GLI_g_bHasStencil;
-extern long              GLI_g_lNbBuffersReleased;
-extern long              GLI_g_lUnknown84B6FC;
-extern long              GLI_g_lNbElementsReleased;
 
 long FUN_00412020(ACP_tdxHandleOfObject hObject, void *p_v, short xElement, short *d_xIndex, long lNbPoints, long lParam);
 long FUN_00412900(ACP_tdxHandleOfObject hObject, short xElement);
@@ -82,7 +80,6 @@ extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
 extern long GLI_g_lNbVertexBuffers;
 extern char GLI_g_cCurrentVertexBuffers;
 extern DWORD GLI_g_ulVertexShader;
-extern long GLI_g_lNbVertexShadersCreated;
 
 extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
 extern long GLI_g_lNbVertexBuffers;
@@ -90,7 +87,6 @@ extern char GLI_g_cCurrentVertexBuffers;
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern void FUN_0040E8E0(HRESULT hResult);
 extern DWORD GLI_g_ulVertexShader;
-extern long GLI_g_lNbVertexShadersCreated;
 
 long FUN_00410840(GLI_tdstElementBuffers **d_p_stBuffers, long lNbElements)
 {
@@ -112,7 +108,7 @@ void FUN_00410870(void)
     {
         while (GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers]->lpVtbl->Release(GLI_g_a2_p_stVertexBuffers[i][GLI_g_cCurrentVertexBuffers]) != 0)
             ;
-        GLI_g_lNbBuffersReleased++;
+        GLI_g_stObjectCounters.lNbBuffersReleased++;
     }
 }
 
@@ -130,7 +126,7 @@ void FUN_004108C0(DWORD *d_ulDeclaration, long lNb)
         a10_ulDeclaration[lNb + 1] = 0x20000001;
         a10_ulDeclaration[lNb + 2] = 0x40040005;
         a10_ulDeclaration[lNb + 3] = 0xFFFFFFFF;
-        GLI_g_lNbVertexShadersCreated++;
+        GLI_g_stObjectCounters.lNbVertexShadersCreated++;
         hResult = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexShader(GLI_g_p_stD3DDevice, a10_ulDeclaration, NULL, &GLI_g_ulVertexShader, 0);
         if (hResult < 0)
             FUN_0040E8E0(hResult);
@@ -151,7 +147,6 @@ long FUN_00410960(GEO_tdstGeometricObject *p_stObj)
 extern struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
 void FUN_00414200(void *p_vElement, long lType);
 extern POS_tdstCompletePosition *g_p_stCurrentMatrix;
-extern float GLI_g_xCurrentCullMode;
 extern MAT_tdstTransformation GLI_g_stInvertedCameraMatrix;
 extern void MAT_fn_vInvert(MAT_tdstTransformation *_hDest, MAT_tdstTransformation *_hSource);
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
@@ -229,10 +224,10 @@ long FUN_00412850(ACP_tdxHandleOfObject hObject, short xElement)
 
     while (p_stBuffers->p_stVertexBuffer->lpVtbl->Release(p_stBuffers->p_stVertexBuffer) != 0)
         ;
-    GLI_g_lNbBuffersReleased++;
+    GLI_g_stObjectCounters.lNbBuffersReleased++;
     while (p_stBuffers->p_stIndexBuffer->lpVtbl->Release(p_stBuffers->p_stIndexBuffer) != 0)
         ;
-    GLI_g_lNbElementsReleased++;
+    GLI_g_stObjectCounters.lNbElementsReleased++;
     HMU_fn_vFree((void **)&p_stBuffers, 1);
     p_stElement->ulUnknown2C = 0;
     return 1;
@@ -251,7 +246,6 @@ extern void FUN_00419210(MTH3D_tdstVector *p_stPosition, float xSizeX, float xSi
 extern void FUN_00419670(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, MTH3D_tdstVector *p_stC, MTH3D_tdstVector *p_stD, unsigned long ulColor);
 extern unsigned char FUN_0040E6D0(void);
 extern IDirect3DIndexBuffer8 *FUN_00427450(long lNbQuads);
-extern long GLI_g_lNbVertexBuffersCreated;
 extern unsigned char GLI_g_bUnknown5C02DC;
 extern unsigned char GLI_g_bUnknown5C02DD;
 extern unsigned char GLI_g_bUnknown5C02DE;
@@ -323,10 +317,10 @@ long FUN_00413040(struct GLI_tdstCamera_ *p_stCam)
     if (!p_stCam->bCameraIsMirrored)
     {
         stView.a4_a4_f[3][0] = -p_stMatrix->stTransformMatrix.stCol_3.xX;
-        if (GLI_g_xCurrentCullMode != 2.0f)
+        if (GLI_g_stRenderStates.xCullMode != 2.0f)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 22, 2);
-            GLI_g_xCurrentCullMode = 2.0f;
+            GLI_g_stRenderStates.xCullMode = 2.0f;
         }
     }
     else
@@ -335,10 +329,10 @@ long FUN_00413040(struct GLI_tdstCamera_ *p_stCam)
         stView.a4_a4_f[0][0] = p_stMatrix->stTransformMatrix.stCol_0.xX;
         stView.a4_a4_f[1][0] = p_stMatrix->stTransformMatrix.stCol_1.xX;
         stView.a4_a4_f[2][0] = p_stMatrix->stTransformMatrix.stCol_2.xX;
-        if (GLI_g_xCurrentCullMode != 3.0f)
+        if (GLI_g_stRenderStates.xCullMode != 3.0f)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 22, 3);
-            GLI_g_xCurrentCullMode = 3.0f;
+            GLI_g_stRenderStates.xCullMode = 3.0f;
         }
     }
     stView.a4_a4_f[3][1] = p_stMatrix->stTransformMatrix.stCol_3.xY;
@@ -445,6 +439,11 @@ void GLI_xSendObjectToViewportWithLights(struct GLD_tdstViewportAttributes_ *p_s
     FUN_004169B0();
     if (FUN_0050F220(hObject))
         *g_p_stCurrentMatrix = stSavedMatrix;
+}
+
+void GLI_xSendObjectToViewportWithLightsFlag(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, long lDrawModeMask, unsigned long ulSuperObjectFlag)
+{
+    GLI_xSendObjectToViewportWithLights(p_stVpt, p_stObj, lDrawModeMask);
 }
 
 void FUN_004141A0(void);
@@ -925,7 +924,6 @@ void FUN_004169B0(void)
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char gs_a300_bLightIsUsed[300];
 extern float GLI_g_xAmbientAdd;
-extern long GLI_g_lNbVertexBuffersCreated;
 extern unsigned char GLI_g_bUnknown5C02DC;
 extern unsigned char GLI_g_bUnknown5C02DD;
 extern unsigned char GLI_g_bUnknown5C02DE;
@@ -951,7 +949,6 @@ long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight)
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char gs_a300_bLightIsUsed[300];
 extern float GLI_g_xAmbientAdd;
-extern long GLI_g_lNbVertexBuffersCreated;
 extern unsigned char GLI_g_bUnknown5C02DC;
 extern unsigned char GLI_g_bUnknown5C02DD;
 extern unsigned char GLI_g_bUnknown5C02DE;
@@ -1228,21 +1225,21 @@ void FUN_00412B30(ACP_tdxHandleOfObject hObject, short xElement)
         {
             while (p_stBuffers->p_stVertexBuffer->lpVtbl->Release(p_stBuffers->p_stVertexBuffer) != 0)
                 ;
-            GLI_g_lNbBuffersReleased++;
-            GLI_g_lUnknown84B6FC++;
+            GLI_g_stObjectCounters.lNbBuffersReleased++;
+            GLI_g_stObjectCounters.lUnknown1C++;
             for (i = 0; i < 5; i++)
             {
                 if (p_stBuffers->a5_p_stUVBuffer[i] != NULL)
                 {
                     while (p_stBuffers->a5_p_stUVBuffer[i]->lpVtbl->Release(p_stBuffers->a5_p_stUVBuffer[i]) != 0)
                         ;
-                    GLI_g_lNbBuffersReleased++;
+                    GLI_g_stObjectCounters.lNbBuffersReleased++;
                 }
             }
         }
         while (p_stBuffers->p_stIndexBuffer->lpVtbl->Release(p_stBuffers->p_stIndexBuffer) != 0)
             ;
-        GLI_g_lNbElementsReleased++;
+        GLI_g_stObjectCounters.lNbElementsReleased++;
         HMU_fn_vFree((void **)&p_stBuffers, 1);
     }
     ((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement])->ulUnknown2C = 0;
@@ -1263,7 +1260,6 @@ void FUN_00417650(void)
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
 extern unsigned char gs_a300_bLightIsUsed[300];
 extern float GLI_g_xAmbientAdd;
-extern long GLI_g_lNbVertexBuffersCreated;
 extern unsigned char GLI_g_bUnknown5C02DC;
 extern unsigned char GLI_g_bUnknown5C02DD;
 extern unsigned char GLI_g_bUnknown5C02DE;
@@ -1280,14 +1276,14 @@ void FUN_00417B60(void)
 
     if (!FUN_0040E6D0())
         ulUsage = 0x210;
-    GLI_g_lNbVertexBuffersCreated++;
+    GLI_g_stObjectCounters.lNbVertexBuffersCreated++;
     hResult = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, 4000 * 24, ulUsage, 0x142, 0, &GLI_g_p_stDynamicVertexBuffer);
     if (hResult < 0)
     {
         FUN_0040E8E0(hResult);
         return;
     }
-    GLI_g_lNbVertexBuffersCreated++;
+    GLI_g_stObjectCounters.lNbVertexBuffersCreated++;
     hResult = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, 4000 * sizeof(GLI_tdstScreenVertex), ulUsage, 0x144, 0, &GLI_g_p_stScreenVertexBuffer);
     if (hResult < 0)
     {
@@ -1389,7 +1385,6 @@ void FUN_00418720(void)
 
 extern void FUN_00418720(void);
 extern long GLI_g_bTextureTransformSet;
-extern float GLI_g_xCurrentTextureTransform;
 
 #define GLI_M_vTestSpriteVertices(_lNb) \
     if (((GLI_g_ulNbSpriteVertices + (_lNb)) & ~3) >= 4000) \
@@ -1420,10 +1415,10 @@ extern float GLI_g_xCurrentTextureTransform;
 #define GLI_M_vResetTextureTransform() \
     if (GLI_g_bTextureTransformSet) \
     { \
-        if (GLI_g_xCurrentTextureTransform != 0.0f) \
+        if (GLI_g_a_stTextureStages[0].xTransform != 0.0f) \
         { \
             GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, 24, 0); \
-            GLI_g_xCurrentTextureTransform = 0.0f; \
+            GLI_g_a_stTextureStages[0].xTransform = 0.0f; \
         } \
         GLI_g_bTextureTransformSet = 0; \
     }
@@ -1902,24 +1897,22 @@ void FUN_0041BD80(struct GLD_tdstViewportAttributes_ *p_stVpt, float xLeft, floa
         GLI_vFogOn();
 }
 
-extern long GLI_g_lZWriteState;
-
 void FUN_0041E880(void)
 {
     if (GLI_BIG_GLOBALS->lCurrentDrawMask & 0x8000000)
     {
-        if (GLI_g_lZWriteState != 0)
+        if (GLI_g_stRenderStates.lZWriteEnable != 0)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 14, 0);
-            GLI_g_lZWriteState = 0;
+            GLI_g_stRenderStates.lZWriteEnable = 0;
         }
     }
     else
     {
-        if (GLI_g_lZWriteState != 1)
+        if (GLI_g_stRenderStates.lZWriteEnable != 1)
         {
             GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 14, 1);
-            GLI_g_lZWriteState = 1;
+            GLI_g_stRenderStates.lZWriteEnable = 1;
         }
     }
 }

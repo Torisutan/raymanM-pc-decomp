@@ -61,3 +61,63 @@ void __cdecl FIL_PC_fn_vSearchOneDirectory(FIL_tdxHandleToFileNameList hFileName
         _findclose(_FindHandle);
     }
 }
+
+void FUN_0044D740(FIL_tdxHandleToFileNameList hFileNameList, char *szDirectory, char *szPattern, unsigned long ulAttrib)
+{
+    struct _finddata_t finddata;
+    char szSearch[260];
+    char szSubDirectory[260];
+    long hFind;
+
+    strcpy(szSearch, szPattern);
+    if (*szDirectory && strrchr(szSearch, '\\'))
+    {
+        strrchr(szSearch, '\\')[1] = 0;
+        strcat(szSearch, szDirectory);
+        strcat(szSearch, "\\*.*");
+    }
+    else
+    {
+        *strrchr(szSearch, '\\') = 0;
+        strcat(szSearch, "\\*.*");
+    }
+    hFind = _findfirst(szSearch, &finddata);
+    if (hFind != -1)
+    {
+        if ((finddata.attrib & _A_SUBDIR) && strcmp(finddata.name, ".") && strcmp(finddata.name, ".."))
+        {
+            if (*szDirectory)
+                sprintf(szSubDirectory, "%s\\%s", szDirectory, finddata.name);
+            else
+                sprintf(szSubDirectory, "%s", finddata.name);
+            FUN_0044D740(hFileNameList, szSubDirectory, szPattern, ulAttrib);
+        }
+        while (_findnext(hFind, &finddata) != -1)
+        {
+            if ((finddata.attrib & _A_SUBDIR) && strcmp(finddata.name, ".") && strcmp(finddata.name, ".."))
+            {
+                if (*szDirectory)
+                    sprintf(szSubDirectory, "%s\\%s", szDirectory, finddata.name);
+                else
+                    sprintf(szSubDirectory, "%s", finddata.name);
+                FUN_0044D740(hFileNameList, szSubDirectory, szPattern, ulAttrib);
+            }
+        }
+        _findclose(hFind);
+    }
+    strcpy(szSearch, szPattern);
+    if (*szDirectory && strrchr(szSearch, '\\'))
+    {
+        strrchr(szSearch, '\\')[1] = 0;
+        strcat(szSearch, szDirectory);
+        strcat(szSearch, strrchr(szPattern, '\\'));
+    }
+    hFind = _findfirst(szSearch, &finddata);
+    if (hFind != -1)
+    {
+        FIL_PC_fn_vAddMatchToFileNameList(hFileNameList, szDirectory, &finddata, ulAttrib);
+        while (_findnext(hFind, &finddata) != -1)
+            FIL_PC_fn_vAddMatchToFileNameList(hFileNameList, szDirectory, &finddata, ulAttrib);
+        _findclose(hFind);
+    }
+}

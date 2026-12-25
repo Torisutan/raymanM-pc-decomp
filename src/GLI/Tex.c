@@ -15,6 +15,7 @@
 #include "GLI/Specif/PC_InitGli.h"
 #include "GAM/Specif/PC_GameITF.h"
 #include "GLI.h"
+#include "FIL/Specif/PC_Picture.h"
 
 void *HMU_fn_p_vMalloc(unsigned long ulSize, long lHeap);
 void HMU_fn_vFree(void **p_vPointer, long lHeap);
@@ -37,6 +38,7 @@ extern int _stricmp(const char *szString1, const char *szString2);
 #include "GAM.h"
 #include "MMG/Specif/PC_DscFile.h"
 #include "GLI/Specif/d3d8.h"
+#include "GLI/Specif/PC_DeviceState.h"
 
 #define GLI_HALF_SUM_MASK_32 0x7f7f7f7fu
 
@@ -209,6 +211,114 @@ void __cdecl FUN_0040EC30(GLI_tdstTexture *p_stTexture)
     HMU_fn_vFree((void **)&p_stTexture, 1);
 }
 
+extern void FUN_0044CFD0(FIL_tdxHandleToConcatFile, char *, char *, FIL_tdstGF *);
+extern void FUN_0044B720(FIL_tdstGF *, FIL_tdstGF *, long);
+extern char *FUN_00424CE0(void);
+
+long FUN_0040EC40(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer)
+{
+    FIL_tdstGF stGF, stSmall;
+    char szPath[260];
+    unsigned char *p_ucBuffer = (unsigned char *)pBuffer;
+    unsigned long ulSize;
+    long lLod, lFormat;
+    unsigned long lWidth, lHeight;
+
+    if (p_stTexture->ulTextureCaps & 0x20000)
+    {
+        p_stTexture->uwHeight = 1;
+        p_stTexture->uwRealHeight = 1;
+    }
+    strcpy(szPath, szFileName);
+    strcpy(strrchr(szPath, '.'), ".gf");
+    FUN_0044CFD0(GLI_g_hConcatTexturesFile, FUN_00424CE0(), szPath, &stGF);
+    if (stGF.ucBytesPerPixel == 0)
+        return 0;
+    p_stTexture->uwRealWidth = p_stTexture->uwWidth = (unsigned short)stGF.lWidth;
+    p_stTexture->uwRealHeight = p_stTexture->uwHeight = (unsigned short)stGF.lHeight;
+    ulSize = FUN_0044AD20(&stGF);
+    memcpy(p_ucBuffer, stGF.p_ucBitMap, stGF.ucBytesPerPixel * ulSize);
+    if (!(p_stTexture->ulTextureCaps & 0x20000) && p_stTexture->lNumberOfLod)
+    {
+        if (stGF.ucUnknown4 == 0)
+        {
+            lWidth = stGF.lWidth;
+            lHeight = stGF.lHeight;
+            p_ucBuffer += stGF.ucBytesPerPixel * lHeight * lWidth;
+            for (lLod = 1; lLod < p_stTexture->lNumberOfLod; lLod++)
+            {
+                if (lWidth != 1)
+                    lWidth = (unsigned long)lWidth >> 1;
+                if (lHeight != 1)
+                    lHeight = (unsigned long)lHeight >> 1;
+                if (p_stTexture->ulTextureCaps & 0x100)
+                    FUN_0044B720(&stSmall, &stGF, 0x613);
+                else
+                    FUN_0044B720(&stSmall, &stGF, 0);
+                memcpy(p_ucBuffer, stSmall.p_ucBitMap, stSmall.ucBytesPerPixel * stSmall.lHeight * stSmall.lWidth);
+                p_ucBuffer += stSmall.ucBytesPerPixel * lHeight * lWidth;
+                FUN_0044AD70(&stGF);
+                stGF = stSmall;
+            }
+        }
+        else
+            p_stTexture->lNumberOfLod = stGF.ucUnknown4;
+    }
+    if (p_stTexture->ulTextureCaps & 0x20000)
+    {
+        p_stTexture->uwRealHeight = p_stTexture->uwRealWidth;
+        p_stTexture->uwHeight = p_stTexture->uwWidth;
+        if (stGF.lUnknown10 == 0x378 || stGF.lUnknown10 == 0x22B8)
+        {
+            unsigned long *p_ulFirst = (unsigned long *)pBuffer;
+            unsigned long *p_ulDst = p_ulFirst + p_stTexture->uwRealWidth;
+            unsigned long x, y, ulValue, ulWidth = p_stTexture->uwRealWidth;
+
+            for (y = 1; y < ulWidth; y++)
+            {
+                for (x = 0; x < ulWidth; x++)
+                {
+                    ulValue = (p_ulFirst[x] & 0xFF) - (p_ulFirst[0] & 0xFF) + (p_ulFirst[y] & 0xFF);
+                    if (ulValue > 0xFF)
+                        ulValue = 0xFF;
+                    *p_ulDst++ = ((((0xFFFFFF00 | ulValue) << 8) | ulValue) << 8) | ulValue;
+                }
+            }
+        }
+    }
+    switch (stGF.lUnknown10)
+    {
+    case 0x22B8:
+    case 0x115C:
+        if (!(p_stTexture->ulTextureCaps & 0x100))
+            p_stTexture->ulTextureCaps |= 8;
+        break;
+    case 0x613:
+        p_stTexture->ulTextureCaps |= 0x100;
+        break;
+    }
+    lFormat = stGF.lUnknown10;
+    FUN_0044AD70(&stGF);
+    return lFormat;
+}
+
+long FUN_0040EF40(GLI_tdstTexture *p_stTexture, void *pBuffer, unsigned long ulUnused)
+{
+    long lSize;
+
+    if (p_stTexture)
+    {
+        GLI_g_ulNumberOfLoadedTexture++;
+        if (p_stTexture->ulTextureCaps & 0x8000)
+        {
+            lSize = FUN_0040EC40(p_stTexture, p_stTexture->szFileName, pBuffer);
+            p_stTexture->p_vBitMap = pBuffer;
+            return lSize;
+        }
+    }
+    return 0;
+}
+
 void __cdecl GLI_vRealyComputeLod(GLI_tdstTexture *p_stTexture)
 {
     if ((p_stTexture->uwHeight > 1) && (p_stTexture->uwWidth > 1))
@@ -284,7 +394,6 @@ void __cdecl GLI_vReloadTextures(void)
 
 extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;
 extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
-long GLI_g_lNbTexturesReleased;
 extern void FUN_00402EA0();
 
 void FUN_0040F1F0(GLI_tdstTexture *p_stTexture, long lError, char *szText)
@@ -296,4 +405,95 @@ void FUN_0040F1F0(GLI_tdstTexture *p_stTexture, long lError, char *szText)
         FUN_00402EA0(szMessage, p_stTexture->szFileName);
     else
         FUN_00402EA0(szMessage, "Unknown texture name");
+}
+
+extern long          gs_lNumberOfTextureToCreate;
+extern unsigned long GLI_g_ulUnknown847368;
+extern unsigned char GLI_g_ucUnknown84B6A5;
+extern unsigned char FUN_00424BD0(D3DFORMAT eFormat);
+extern void FUN_0040E8E0(HRESULT hr);
+extern long FUN_0040F0C0(void *p_vBitMap, IDirect3DTexture8 *p_stTexture, long lFormat, long lLevel);
+
+void FUN_0040F250(long lNumber, long lTextureMode, int bReload)
+{
+    IDirect3DTexture8 *p_stD3DTexture;
+    GLI_tdstTexture *p_stTexture;
+    D3DFORMAT eFormat;
+    unsigned char *p_ucBitMap;
+    unsigned long ulWidth, ulHeight;
+    long i, lLod, lFormat, lNext;
+    BOOL bLod;
+    HRESULT hr;
+
+    lNext = gs_lNumberOfTextureToCreate / 10;
+    eFormat = D3DFMT_UNKNOWN;
+    bLod = GLI_g_ulUnknown847368 & 4;
+    for (i = 0; i < 1024; i++)
+    {
+        if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != GLI_TEXIsUnallocated && GLI_gs_aDEFTableOfTextureAlreadyRead[i])
+        {
+            p_stTexture = GLI_gs_aDEFTableOfTextureAlreadyRead[i];
+            if (!bLod || !p_stTexture->lNumberOfLod)
+                p_stTexture->lNumberOfLod = 1;
+            p_stTexture->uwWidth = p_stTexture->uwRealWidth;
+            p_stTexture->uwHeight = p_stTexture->uwRealHeight;
+            lFormat = FUN_0040EF40(p_stTexture, GLI_gs_p_ConvertBufferMipMapping, bReload);
+            GLI_gs_aDEFTableOfTextureAlreadyRead[i]->bIsAvailable = lFormat;
+            if (GLI_g_ucUnknown84B6A5 && FUN_00424BD0(D3DFMT_DXT3) && FUN_00424BD0(D3DFMT_DXT1))
+            {
+                if (lFormat == 0x22B8 || lFormat == 0x115C || lFormat == 0x613)
+                    eFormat = D3DFMT_DXT3;
+                else if (lFormat == 0x378 || lFormat == 0x235)
+                    eFormat = D3DFMT_DXT1;
+                else
+                    FUN_0040F1F0(NULL, 0, "GLI_fn_vGetPixelFormat : Invalid format");
+            }
+            else if (lFormat == 0x22B8)
+                eFormat = FUN_00424BD0(D3DFMT_A8R8G8B8) ? D3DFMT_A8R8G8B8 : D3DFMT_A4R4G4B4;
+            else if (lFormat == 0x115C)
+                eFormat = D3DFMT_A4R4G4B4;
+            else if (lFormat == 0x613)
+                eFormat = D3DFMT_A1R5G5B5;
+            else if (lFormat == 0x378)
+            {
+                if (FUN_00424BD0(D3DFMT_R8G8B8))
+                    eFormat = D3DFMT_R8G8B8;
+                else
+                    eFormat = FUN_00424BD0(D3DFMT_A8R8G8B8) ? D3DFMT_A8R8G8B8 : D3DFMT_R5G6B5;
+            }
+            else if (lFormat == 0x235)
+                eFormat = D3DFMT_R5G6B5;
+            else
+                FUN_0040F1F0(NULL, 0, "GLI_fn_vGetPixelFormat : Invalid format");
+            GLI_g_stObjectCounters.lUnknown28++;
+            hr = GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod, 0, eFormat, D3DPOOL_MANAGED, &p_stD3DTexture);
+            if (hr < 0)
+                FUN_0040E8E0(hr);
+            p_ucBitMap = (unsigned char *)p_stTexture->p_vBitMap;
+            ulWidth = p_stTexture->uwRealWidth;
+            ulHeight = p_stTexture->uwRealHeight;
+            for (lLod = 0; lLod < p_stTexture->lNumberOfLod; lLod++)
+            {
+                if (!FUN_0040F0C0(p_ucBitMap, p_stD3DTexture, lFormat, lLod))
+                    FUN_0040F1F0(p_stTexture, 5, "Copy bitmap failed");
+                else
+                {
+                    if (p_stTexture->bIsAvailable == 0x235 || p_stTexture->bIsAvailable == 0x613 || p_stTexture->bIsAvailable == 0x115C)
+                        p_ucBitMap += ulHeight * ulWidth * 2;
+                    else if (p_stTexture->bIsAvailable == 0x378)
+                        p_ucBitMap += ulHeight * ulWidth * 3;
+                    else if (p_stTexture->bIsAvailable == 0x22B8)
+                        p_ucBitMap += ulHeight * ulWidth * 4;
+                    if (ulWidth != 1)
+                        ulWidth >>= 1;
+                    if (ulHeight != 1)
+                        ulHeight >>= 1;
+                }
+            }
+            p_stTexture->p_stSpecParam = p_stD3DTexture;
+            p_stTexture->ucIsLoaded = 1;
+            if (i >= lNext)
+                lNext += gs_lNumberOfTextureToCreate / 10;
+        }
+    }
 }
