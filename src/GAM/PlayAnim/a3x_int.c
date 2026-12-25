@@ -74,3 +74,54 @@ void __cdecl fn_v_QuatToMatrix(tdxMatrix33 _a3a3_xMtx, tdxQuater4 _a4_xQuat)
     _a3a3_xMtx[1][2]=   xYZ  - xWX;
     _a3a3_xMtx[2][2]=   r_xOne - (xXX + xYY);
 }
+
+void	fn_v_InterpolQuatWithOmega(	tdxQuater4				_a4_xQuatD,
+									tdxQuater4				_a4_xQuatS1,
+									tdxQuater4				_a4_xQuatS2,
+									register SEB_xReal		_xT,
+									register signed short	_swOmega )
+{	SEB_xReal		xSinOmega;
+	SEB_xReal		xCoef1, xCoef2;
+	register signed short	swCosOmega, swTbyOmega;
+	static tdxQuater4		a4_xQuatTmp;
+
+	a4_xQuatTmp[0]=	_a4_xQuatS2[0];
+	a4_xQuatTmp[1]=	_a4_xQuatS2[1];
+	a4_xQuatTmp[2]=	_a4_xQuatS2[2];
+	a4_xQuatTmp[3]=	_a4_xQuatS2[3];
+
+	swCosOmega=	ax_SinTab[ (_swOmega + lNbSinDiv4) & lMaskNbSin ];
+
+	if	( swCosOmega < 0 )
+	{	swCosOmega=	-swCosOmega;
+		_swOmega=	(lNbSinDiv2 - _swOmega);
+		a4_xQuatTmp[0]=	-a4_xQuatTmp[0];
+		a4_xQuatTmp[1]=	-a4_xQuatTmp[1];
+		a4_xQuatTmp[2]=	-a4_xQuatTmp[2];
+		a4_xQuatTmp[3]=	-a4_xQuatTmp[3];
+	}
+
+	if	( swCosOmega < 32700 )
+	{	swCosOmega=	ax_SinTab[ _swOmega & lMaskNbSin ];
+		if	( swCosOmega != 0 )
+		{	xSinOmega = MTH_M_xInv(swCosOmega);
+			swTbyOmega=	(signed short) (_xT * _swOmega);
+			xCoef1=		ax_SinTab[ (_swOmega - swTbyOmega) & lMaskNbSin ] * xSinOmega;
+			xCoef2=		ax_SinTab[ swTbyOmega & lMaskNbSin ] * xSinOmega;
+		}
+		else
+		{	xCoef1=		xOne - _xT;
+			xCoef2=		_xT;
+		}
+	}
+	else
+	{	xCoef1=		xOne - _xT;
+		xCoef2=		_xT;
+	}
+
+	_a4_xQuatD[eQX] = xCoef1 * _a4_xQuatS1[eQX] + xCoef2 * a4_xQuatTmp[eQX];
+	_a4_xQuatD[eQY] = xCoef1 * _a4_xQuatS1[eQY] + xCoef2 * a4_xQuatTmp[eQY];
+	_a4_xQuatD[eQZ] = xCoef1 * _a4_xQuatS1[eQZ] + xCoef2 * a4_xQuatTmp[eQZ];
+	_a4_xQuatD[eQW] = xCoef1 * _a4_xQuatS1[eQW] + xCoef2 * a4_xQuatTmp[eQW];
+
+}

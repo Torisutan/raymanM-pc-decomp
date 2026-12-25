@@ -26,7 +26,7 @@ extern void fn_vUpdateFrame(void * _p_stSuperObject,
 extern void fn_vUpdateFrameMatrix(void * _p_stSuperObject,
 								  tdstFrame3d * _p_stFrame,
 								  tdstAnim3d * _p_stAnim3d,
-								  unsigned short _uwFrame,
+								  MTH_tdxReal _xFrame,
 								  unsigned char ucForceUpdate,
 								  tdstAChannel * d_stChannelArray);
 

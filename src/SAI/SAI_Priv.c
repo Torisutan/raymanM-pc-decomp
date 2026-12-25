@@ -233,6 +233,111 @@ unsigned char __cdecl SAI_fn_bFreeAnElementFromList(
 
 
 
+unsigned char __cdecl SAI_fn_bInsertAnElementInList(
+    struct SAI_tdstInternalStructure_ *p_stInternalStructure,
+    void *p_stData, unsigned long ulSizeOfData,
+    SAI_tdeFlags eTypeOfData, SAI_tdeFlags eUserFlags)
+{
+    unsigned char bReturn = SAI_TRUE;
+    SAI_tdxHandleToListEntry hListEntry;
+    unsigned short uwBlocId;
+    void *p_vBeginBloc;
+
+    eUserFlags = SAI_fn_eVerifyFlags(eUserFlags);
+    if ((hListEntry = fn_hSearchAnElementInList(p_stInternalStructure, p_stData, eUserFlags)) == NULL)
+    {
+        hListEntry = SAI_fn_hCreateAListEntry();
+
+        if (eTypeOfData == SAI_eType1)
+        {
+            hListEntry->p_stNextEntry = NULL;
+            if (p_stInternalStructure->p_stLastEntry != NULL)
+                p_stInternalStructure->p_stLastEntry->p_stNextEntry = hListEntry;
+            else
+                p_stInternalStructure->p_stFirstEntry = hListEntry;
+            p_stInternalStructure->p_stLastEntry = hListEntry;
+        }
+        else
+        {
+            hListEntry->p_stNextEntry = p_stInternalStructure->p_stFirstEntry;
+            p_stInternalStructure->p_stFirstEntry = hListEntry;
+            if (p_stInternalStructure->p_stLastEntry == NULL)
+                p_stInternalStructure->p_stLastEntry = hListEntry;
+        }
+    }
+
+    hListEntry->p_vDataPointer = p_stData;
+
+    switch (eTypeOfData)
+    {
+     case SAI_eType8:
+        hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eType8);
+        hListEntry->uData.ucCharData = *(unsigned char *)p_stData;
+        break;
+     case SAI_eType16:
+        hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eType16);
+        hListEntry->uData.uwShortData = *(unsigned short *)p_stData;
+        break;
+     case SAI_eType32:
+        hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eType32);
+        hListEntry->uData.ulLongData = *(unsigned long *)p_stData;
+        break;
+     case SAI_eType64:
+        hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eType64);
+        hListEntry->uData.i64Long64Data = *(tdLong64 *)p_stData;
+        break;
+     case SAI_eTypePointer:
+        hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eTypePointer);
+        if (*(void **)p_stData != NULL)
+        {
+            Mmg_fn_vWhereIs(*(void **)p_stData, &uwBlocId, &p_vBeginBloc);
+            hListEntry->uData.stPointerData.uwBlocAndModuleID = uwBlocId;
+            if (uwBlocId == 0xffff)
+                hListEntry->uData.stPointerData.p_vPointer = (void *)*(long *)p_stData;
+            else
+                hListEntry->uData.stPointerData.p_vPointer =
+                    (void *)((*(long *)p_stData) - (long)p_vBeginBloc);
+        }
+        else
+        {
+            hListEntry->uData.stPointerData.uwBlocAndModuleID = 0xffff;
+            hListEntry->uData.stPointerData.p_vPointer = NULL;
+        }
+        break;
+     case SAI_eTypeXX:
+        hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eTypeXX);
+        if (hListEntry->uData.stArrayData.p_ucPointer == NULL)
+        {
+            hListEntry->uData.stArrayData.p_ucPointer = (unsigned char *)HMU_fn_p_vMalloc((ulSizeOfData + 15) / 16 * 16, 1);
+            if (hListEntry->uData.stArrayData.p_ucPointer == NULL)
+            {
+                M_SAIFatalError(E_uwSAI_CreateAListEntry);
+            }
+            hListEntry->uData.stArrayData.ulArraySize = ulSizeOfData;
+        }
+        if (hListEntry->uData.stArrayData.ulArraySize == ulSizeOfData)
+            memcpy(hListEntry->uData.stArrayData.p_ucPointer, (char *)p_stData, ulSizeOfData);
+        else
+        {
+            M_SAIFatalError(E_uwSAI_ArrayCantChangeSize);
+        }
+        break;
+     case SAI_eType1:
+        hListEntry->eFlags = (SAI_tdeFlags)(eUserFlags | SAI_eType1);
+        hListEntry->uData.stBooleanData.ucBitPosition =
+            SAI_fn_ucComputeBitPosition((unsigned char)ulSizeOfData);
+        hListEntry->uData.stBooleanData.ucCharData =
+            (unsigned char)((unsigned char)ulSizeOfData & *(unsigned char *)p_stData);
+        break;
+     default:
+        bReturn = SAI_FALSE;
+        break;
+    }
+
+    return bReturn;
+}
+
+
 unsigned char SAI_fn_bRestoreAnElementFromList(SAI_tdstListEntry* hListEntry)
 {
     unsigned char bReturn;

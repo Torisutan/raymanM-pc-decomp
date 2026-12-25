@@ -53,6 +53,12 @@ unsigned int fn_ulSizeOfDsgVar(tdeDsgVarTypeId eDsgVarTypeId, unsigned char ucNb
     }
 }
 
+/* 0x004F1E50 */
+void __cdecl fn_vSetFieldTypeInteger(struct tdstGetSetParam_ *p_stGetSetParam)
+{
+  fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
+}
+
 /* 0x004F1E60 */
 unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdstSuperObject *hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
 {

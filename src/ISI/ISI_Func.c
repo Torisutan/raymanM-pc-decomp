@@ -86,6 +86,64 @@ void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount)
     }
 }
 
+#include <math.h>
+
+void FUN_00521C00(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
+{
+    unsigned long *p_ul = p_ulDst;
+    unsigned long *p_ulEnd = p_ul + lCount;
+    long lR, lG, lB, lA;
+    float x;
+    short *p_sColor = p_sSrc;
+
+    while (p_ul < p_ulEnd)
+    {
+        x = (*p_fLightMap >= 1.0f) ? 1.0f : *p_fLightMap;
+        x = (float)sqrt(x);
+        lR = (long)(p_sColor[0] * x);
+        lG = (long)(p_sColor[1] * x);
+        lB = (long)(p_sColor[2] * x);
+        lA = (long)(p_sColor[3] * x);
+        if (lR > 0xff) lR = 0xff; else if (lR < 0) lR = 0;
+        if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
+        if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
+        if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
+        *p_ul++ = (((((lA << 8) | lR) << 8) | lG) << 8) | lB;
+        p_sColor += 4;
+        p_fLightMap++;
+    }
+}
+
+void FUN_00521D30(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_fLightMap)
+{
+    unsigned long *p_ul = p_ulDst;
+    unsigned long *p_ulEnd = p_ul + lCount;
+    long lR, lG, lB, lA;
+    float x;
+    float xR, xG, xB, xA;
+    short *p_sColor = p_sSrc;
+
+    while (p_ul < p_ulEnd)
+    {
+        x = (*p_fLightMap >= 1.0f) ? 1.0f : *p_fLightMap;
+        xR = p_sColor[0] * 0.00390625f;
+        xG = p_sColor[1] * 0.00390625f;
+        xB = p_sColor[2] * 0.00390625f;
+        xA = p_sColor[3] * 0.00390625f;
+        lR = (long)(xR * xR * x * 256.0f);
+        lG = (long)(xG * xG * x * 256.0f);
+        lB = (long)(xB * xB * x * 256.0f);
+        lA = (long)(xA * xA * x * 256.0f);
+        if (lR > 0xff) lR = 0xff; else if (lR < 0) lR = 0;
+        if (lG > 0xff) lG = 0xff; else if (lG < 0) lG = 0;
+        if (lB > 0xff) lB = 0xff; else if (lB < 0) lB = 0;
+        if (lA > 0xff) lA = 0xff; else if (lA < 0) lA = 0;
+        *p_ul++ = (((((lA << 8) | lR) << 8) | lG) << 8) | lB;
+        p_sColor += 4;
+        p_fLightMap++;
+    }
+}
+
 #include "GAM/Actions/MSlight.h"
 #include "GLI/light.h"
 

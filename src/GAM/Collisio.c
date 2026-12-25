@@ -144,6 +144,156 @@ void fn_vCollideStaticCharacterWithStaticPhysicals(
     }
 }
 
+void fn_vNewTestStaticCollideFor2Characters(HIE_tdxHandleToSuperObject hCharacter,
+                                                   COL_tdstCollideObject *_hDynamicZdm,
+                                                   HIE_tdxHandleToSuperObject hStaticCharacter,
+                                                   POS_tdstCompletePosition *p_stStartMatrix,
+                                                   POS_tdstCompletePosition *p_stEndMatrix)
+{
+    struct COL_tdstBoundingSphere_ * hBoundingVolumeCharacter = NULL;
+    struct COL_tdstBoundingSphere_ * hBoundingVolumeStaticCharacter = NULL;
+    CHN_tdxHandleToChannel hChannel;
+    MS_tdxHandleToCollSet hStaticCollSet;
+    MS_tdxHandleToCollSet hDynamicCollSet;
+    HIE_tdxHandleToSuperObject			hMainChar ;
+
+    if (! M_ObjectIsActive ((struct tdstEngineObject_ *) HIE_fn_hGetSuperObjectObject (hStaticCharacter)))
+    {
+        return;
+    }
+
+    if ( HIE_fn_SO_bIsNotPickable ( hStaticCharacter ) )
+    {
+        return;
+    }
+
+    hDynamicCollSet = M_GetMSHandle (hCharacter, CollSet);
+    hStaticCollSet  = M_GetMSHandle (hStaticCharacter, CollSet);
+
+    if ( CS_fn_ucGetCharacterPriority ( hDynamicCollSet ) < ( hStaticCollSet ? CS_fn_ucGetCharacterPriority( hStaticCollSet ) : 0 ) )
+    {
+        return;
+    }
+
+    hMainChar = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+
+    if ( hDynamicCollSet )
+    {
+
+        if
+        (
+            fn_bCollSetGetCharacterNoCollisionWithProjectile (hDynamicCollSet) &&
+            (fn_ulStandardGameGetCustomBitsSO (hStaticCharacter) & GAM_C_CustBitProjectile)
+        )
+        {
+            return;
+        }
+
+        if ( hStaticCharacter == hMainChar )
+        {
+
+            if ( fn_bCollSetGetCharacterNoCollisionWithMainCharacter ( hDynamicCollSet ) )
+                return ;
+        }
+        else
+        {
+
+            if
+            (
+                fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter ( hDynamicCollSet )
+                && ! fn_ucIsAnAlwaysObject ( ( tdstEngineObject *)  HIE_fn_hGetSuperObjectObject ( hStaticCharacter ) )
+            )
+                return ;
+        }
+    }
+
+    if ( hStaticCollSet )
+    {
+
+        if
+        (
+            fn_bCollSetGetCharacterNoCollisionWithProjectile (hStaticCollSet) &&
+            (fn_ulStandardGameGetCustomBitsSO (hCharacter) & GAM_C_CustBitProjectile)
+        )
+        {
+            return;
+        }
+
+        if ( hMainChar == hCharacter )
+        {
+
+            if ( fn_bCollSetGetCharacterNoCollisionWithMainCharacter ( hStaticCollSet ) )
+                return ;
+        }
+        else
+        {
+
+            if
+            (
+                fn_bCollSetGetCharacterNoCollisionWithSecondaryCharacter ( hStaticCollSet )
+                && ! fn_ucIsAnAlwaysObject ( ( tdstEngineObject * ) HIE_fn_hGetSuperObjectObject ( hCharacter ) )
+            )
+                return ;
+        }
+    }
+
+    hBoundingVolumeCharacter = ( struct COL_tdstBoundingSphere_ * ) hCharacter->hCollideBoundingVolume ;
+    hBoundingVolumeStaticCharacter = ( struct COL_tdstBoundingSphere_ * ) hStaticCharacter->hCollideBoundingVolume ;
+
+    if ( hBoundingVolumeCharacter && hBoundingVolumeStaticCharacter )
+    if
+    (
+        ! COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj (
+            hBoundingVolumeCharacter, p_stEndMatrix,
+            (void *) hBoundingVolumeStaticCharacter ,
+            HIE_fn_hGetSuperObjectGlobalMatrix ( hStaticCharacter ) ,
+            ( ACP_tdxBool ) HIE_fn_SO_bHasNoTransformationMatrix ( hStaticCharacter ) ,
+            ( ACP_tdxBool ) HIE_fn_SO_bHasZoomInsteadOfScale ( hCharacter ) ,
+            FALSE
+        )
+    )
+    {
+        return;
+    }
+
+    if ( hStaticCollSet )
+    {
+        COL_tdstCollideObject * hStaticZdr = fn_hStaticMakeOneObjectFromManyZdx ( C_ucTypeZdr , hStaticCharacter ) ;
+
+        if ( fn_bIsGeometricObjectValidForCollision (hStaticZdr) )
+        {
+            COL_fn_vCollideStaticGeomObj1WithStaticGeomObj2(
+                _hDynamicZdm, p_stStartMatrix, p_stEndMatrix,
+                hStaticZdr, HIE_fn_hGetSuperObjectGlobalMatrix (hStaticCharacter),
+                (void *) hStaticCharacter, COL_PC_C_wMobileObject,
+                (ACP_tdxBool) HIE_fn_SO_bHasNoTransformationMatrix(hStaticCharacter),
+                (ACP_tdxBool) HIE_fn_SO_bHasZoomInsteadOfScale(hCharacter)
+            );
+        }
+    }
+
+    hChannel = fn_h3dDataGetFirstActiveChannel (M_GetMSHandle (hStaticCharacter , 3dData));
+    while ( hChannel )
+    {
+        HIE_tdxHandleToSuperObject hModule = hChannel->hZoomSupObject ? hChannel->hZoomSupObject : hChannel->hSupObject ;
+
+        if
+        (
+            ( HIE_fn_ulGetSuperObjectType (hModule) == HIE_C_ulPO )
+            && ( ! ( HIE_M_xGetSuperObjectMember(hModule, ulFlags) & HIE_C_Flag_ulHidden ) )
+        )
+        {
+            fn_vCollideStaticCharacterWithStaticPhysicals (
+                hCharacter ,
+                _hDynamicZdm ,
+                hModule ,
+                p_stStartMatrix , p_stEndMatrix
+            ) ;
+        }
+        hChannel = hChannel -> p_stNextActiveChannel ;
+    }
+}
+
 void __cdecl COL_fn_vNewStaticCollisionForCharacter(HIE_tdstSuperObject *_hCharacter,
                                                    HIE_tdstSuperObject *_hSector,
                                                    POS_tdstCompletePosition *_p_stStartMatrix,

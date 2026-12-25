@@ -245,6 +245,43 @@ long SCT_fn_lSendSectorToViewportStatic(MTH3D_tdstVector *_p_stAbsolutePositionO
 	return lCullingResult;
 }
 
+void SCT_fn_vSendSectorToViewportDynamic(MTH3D_tdstVector *_p_stAbsolutePositionOfCamera, struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdstSuperObject *_hSprObjSector, long _lDrawMask, long _lCullingResult)
+{
+    short xI, xNbLights;
+    SECT_tdstSector *hSectorObject = (SECT_tdstSector *)HIE_fn_hGetSuperObjectObject(_hSprObjSector);
+    struct SECT_tdstListOfSOCharacters_ *hCharacter;
+    HIE_tdstSuperObject *hCharacterSO;
+    long lDrawmaskOfCharacter;
+    unsigned long ulCustomBits;
+
+    if ((_lCullingResult != 0) || g_bInGameMenu)
+    {
+        GLI_vResetTableOfActiveLightsForChar(TRUE);
+        xNbLights = 0;
+        SECT_fn_vSendFogToViewport(_p_stVpt, _hSprObjSector);
+        if ((_lDrawMask & 0x8000) && (_hSprObjSector->lDrawModeMask & 0x8000))
+            xNbLights = SECT_fn_xSendStaticLightsToViewportForChar(_p_stVpt, _hSprObjSector, _lCullingResult);
+        GEO_vSetZFar(fn_xGetSectorZFar(_hSprObjSector));
+        GEO_vSetZFarTransparencyZone(0.0f);
+        LST2_M_DynamicForEachElementOf(&hSectorObject->stListOfCharacters, hCharacter, xI)
+        {
+            hCharacterSO = hCharacter->hPointerOfCharacter;
+            lDrawmaskOfCharacter = hCharacterSO->lDrawModeMask;
+            ulCustomBits = fn_ulStandardGameGetCustomBitsSO(hCharacterSO);
+            GEO_xReinitZFarTransparencyLevel();
+            if ((!g_bInGameMenu) || (ulCustomBits & 0x100000))
+                if (lDrawmaskOfCharacter & 0x200000)
+                {
+                    HIE_fn_vSendCharacterToViewport(_p_stVpt, hCharacterSO, lDrawmaskOfCharacter & _lDrawMask, _lCullingResult);
+                    if (ulCustomBits & 0x100)
+                        SHW_fn_vDrawShadow(_p_stVpt, hCharacterSO, _hSprObjSector, _lDrawMask);
+                }
+        }
+        if (xNbLights)
+            GLI_vPopLightsInViewport(_p_stVpt, xNbLights);
+    }
+}
+
 void SCT_fn_vSendSectorWhereIAmToViewport(
 MTH3D_tdstVector *_p_stAbsolutePositionOfCamera,
 struct GLD_tdstViewportAttributes_ *_p_stVpt,

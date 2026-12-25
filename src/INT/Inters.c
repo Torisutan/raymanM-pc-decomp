@@ -460,6 +460,7 @@ INT_fn_bDetectIntersectSegmentWithBox(MTH3D_tdstVector *p_stVertex1,
     return FALSE;
 }
 
+/* 0x00507DD0 */
 static unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector	*p_stVertex1,
 										   MTH3D_tdstVector	*p_stVect12,
 										   MTH3D_tdstVector	*p_stMinPoint,
@@ -468,7 +469,7 @@ static unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector	*p_stVertex1,
 										   char				cFace)
 
 {
-	unsigned long idx1,idx2;
+	unsigned long idx1 = 0, idx2 = 0;
 	MTH_tdxReal xTmp;
 
 	switch (cFace)
@@ -499,7 +500,7 @@ static unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector	*p_stVertex1,
 		if (MTH_M_bGreaterEqual(xTmp,M_GetCoord(p_stMinPoint,idx1)) )
 		{
 
-			xTmp = MTH_M_xAdd (M_GetCoord(p_stVertex1,idx2), MTH_M_xMul(M_GetCoord(p_stVect12,idx2), xT));
+			xTmp = MTH_M_xMulAdd (M_GetCoord(p_stVect12,idx2), xT, M_GetCoord(p_stVertex1,idx2));
 			if (MTH_M_bGreaterZero(M_GetCoord(p_stVect12,idx2)))
 			{
 
@@ -536,7 +537,7 @@ static unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector	*p_stVertex1,
 		if (MTH_M_bLessEqual(xTmp,M_GetCoord(p_stMaxPoint,idx1)) )
 		{
 
-			xTmp = MTH_M_xAdd (M_GetCoord(p_stVertex1,idx2), MTH_M_xMul(M_GetCoord(p_stVect12,idx2), xT));
+			xTmp = MTH_M_xMulAdd (M_GetCoord(p_stVect12,idx2), xT, M_GetCoord(p_stVertex1,idx2));
 			if (MTH_M_bGreaterZero(M_GetCoord(p_stVect12,idx2)))
 			{
 

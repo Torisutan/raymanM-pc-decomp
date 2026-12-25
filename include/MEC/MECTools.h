@@ -177,7 +177,7 @@ static __inline void MEC_fn_vInvertMatrix (DNM_tdstDynamics *p_stDynamic,
 {
     if (DNM_M_bDynamicsIsComputeInvertMatrix(p_stDynamic))
     {
-        POS_fn_vInvertMatrix ( hInvMatrix, hMatrix );
+        MAT_fn_vInvert ( hInvMatrix, hMatrix );
         DNM_M_vDynamicsSetComputeInvertMatrix ( p_stDynamic, FALSE );
     }
 }

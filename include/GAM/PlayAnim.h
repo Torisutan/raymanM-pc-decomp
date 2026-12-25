@@ -16,11 +16,7 @@ extern "C" {
 
 #include "GAM/ia_dnm.h"
 
-ACP_tdxBool __cdecl PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject,
-                                        tdxHandleToState h_WantedState,
-                                        ACP_tdxBool _bForce,
-                                        ACP_tdxBool _bHandleSkippedEventsIfRelevant,
-                                        ACP_tdxBool _bPcSkipTransition);
+ACP_tdxBool __cdecl PLA_fn_bSetNewState(HIE_tdstSuperObject *p_stSuperObject, tdxHandleToState h_WantedState, ACP_tdxBool _bForce, ACP_tdxBool _bHandleSkippedEventsIfRelevant, ACP_tdxBool _bIgnoreTransitions, unsigned long ulNbFrameForIntermAnim, MTH_tdxReal xNLParameter);
 
 ACP_tdxBool __cdecl PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject *p_stSuperObject,
                                                      ACP_tdxBool bNoDisplay,
@@ -36,7 +32,7 @@ void __cdecl PLA_fn_vRefreshGlobalMatrixOfAnimsHierarchy(HIE_tdstSuperObject *_h
 
 void __cdecl PLA_fn_vRefreshGlobalMatrixUnderCharacter(HIE_tdstSuperObject *_hSprObj);
 
-void __cdecl PLA_fn_vDoFrame(tdstAnim3d *p_stCurrentAnim, unsigned short uwCurrentFrame,
+void __cdecl PLA_fn_vDoFrame(tdstAnim3d *p_stCurrentAnim, MTH_tdxReal xCurrentFrame,
                              HIE_tdstSuperObject *p_stSuperObject);
 
 void __cdecl PLA_fn_vInitMatrixHeap(void);

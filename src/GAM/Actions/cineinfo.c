@@ -652,6 +652,44 @@ void CAM_fn_vResetArrayOfTransparentSuperObject(struct tdstCineinfo_* _hCineinfo
     }
 }
 
+#define MAXF(a, b) ((a) > (b) ? (a) : (b))
+#define MINF(a, b) ((a) < (b) ? (a) : (b))
+/* 0x00443810 */
+void CAM_fn_vApplyTransparencyOnSuperObject(MS_tdxHandleToCineinfo _hCineinfo)
+{
+    float fDelta;
+    tdstTransparentSuperObjectForCamera *p_stFirst;
+    tdstTransparentSuperObjectForCamera *p_stEnd;
+
+    p_stFirst = _hCineinfo->a10_stTransparentSuperObjectForCamera;
+    p_stEnd = p_stFirst + _hCineinfo->xNumberOfTransparentSuperObjectForCamera;
+    fDelta = (float)g_stEngineStructure.stEngineTimer.ulUsefulDeltaTime;
+    fDelta *= _hCineinfo->fTransparencySpeed;
+
+    while (p_stFirst < p_stEnd)
+    {
+        if (p_stFirst->hSuperObject)
+        {
+            if (p_stFirst->bIncrease)
+                p_stFirst->fCurrentTransparencyLevel = MAXF(p_stFirst->fCurrentTransparencyLevel - fDelta, _hCineinfo->fTransparency);
+            else
+            {
+                p_stFirst->fCurrentTransparencyLevel = MINF(p_stFirst->fCurrentTransparencyLevel + fDelta, 255.0f);
+                if (p_stFirst->fCurrentTransparencyLevel >= 255.0)
+                {
+                    p_stFirst->hSuperObject = NULL;
+                    break;
+                }
+            }
+            p_stFirst->lInitialDrawMask = p_stFirst->hSuperObject->lDrawModeMask;
+            p_stFirst->fInitialTransparenceLevel = HIE_fn_fGetSuperObjectTransparenceLevel(p_stFirst->hSuperObject);
+            p_stFirst->hSuperObject->lDrawModeMask &= ~8;
+            HIE_fn_vSetSuperObjectTransparenceLevel(p_stFirst->hSuperObject, p_stFirst->fCurrentTransparencyLevel);
+        }
+        p_stFirst++;
+    }
+}
+
 
 void CAM_fn_vRestoreTransparencyOnSuperObject(MS_tdxHandleToCineinfo _hCineinfo)
 {

@@ -118,6 +118,63 @@ break;
 	return(p_stTree);
 }
 
+extern GMT_tdxHandleToCollideMaterial g_hColMatHit;
+extern unsigned char fn_ucSetDsgVar(unsigned char ucDsgVarId, unsigned char ucIndex, AI_tdstMind *p_stMind, tdstGetSetParam *p_stGetSetParam);
+
+/* 0x004E2360 */
+tdstNodeInterpret *fn_p_stGetFirstCollisionInfo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+	tdstGetSetParam stParam;
+	MTH3D_tdstVector stVectorSave;
+	unsigned long ulMaterialId;
+	unsigned long ulMode;
+	unsigned char ucVarId;
+	AI_tdstMind *p_stMind;
+
+	M_EvalNextParameter(&stParam);
+	MTH3D_M_vCopyVector(&g_stCollideParameterPoint, &M_GetSetParam_stVertexValue(&stParam));
+	M_EvalNextParameter(&stParam);
+	MTH3D_M_vCopyVector(&g_stCollideParameterVector, &M_GetSetParam_stVectorValue(&stParam));
+	M_EvalNextParameter(&stParam);
+	ulMode = M_GetSetParam_ulValue(&stParam);
+	MTH3D_M_vCopyVector(&stVectorSave, &g_stCollideParameterVector);
+	g_xMask = 0;
+	g_ulCollideTimeCounter = g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
+	g_ulMode = ulMode;
+	g_ulTypeMode = 1;
+	fn_vComputeCollideResult(p_SuperObjPerso);
+	MTH3D_M_vCopyVector(&g_stCollideParameterVector, &stVectorSave);
+	g_xMask = 0;
+	if ((g_hColMatHit != NULL) && (g_hColMatHit != (GMT_tdxHandleToCollideMaterial)-1))
+		ulMaterialId = GMT_fn_hGetCollideMaterialIdentifier(g_hColMatHit);
+	else
+		ulMaterialId = 0;
+	g_ulOverRideRayTraceSpoMask = 0x40;
+
+	M_vEvalNextVarId(p_stMind, ucVarId);
+	stParam.uParam.ulValue = ulMaterialId;
+	stParam.eType = E_vt_Mask;
+	fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+
+	M_vEvalNextVarId(p_stMind, ucVarId);
+	MTH3D_M_vCopyVector(&stParam.uParam.stVectorValue, &g_stCollideResultPoint);
+	stParam.eType = E_vt_Vector;
+	fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+
+	M_vEvalNextVarId(p_stMind, ucVarId);
+	MTH3D_M_vCopyVector(&stParam.uParam.stVectorValue, &g_stCollideResultVector);
+	stParam.eType = E_vt_Vector;
+	fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+
+	M_vEvalNextVarId(p_stMind, ucVarId);
+	M_Full_GetSetParam_Perso(&stParam, g_hSuperObjectHit);
+	fn_ucSetDsgVar(ucVarId, 0, p_stMind, &stParam);
+
+	M_Full_GetSetParam_Integer(p_stValue, (g_hSuperObjectHit != NULL));
+	p_stValue->eType = (enum tdeVariableType_)6;
+	return p_stTree;
+}
+
 tdstNodeInterpret *__cdecl fn_p_GetMechanicParameter(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {

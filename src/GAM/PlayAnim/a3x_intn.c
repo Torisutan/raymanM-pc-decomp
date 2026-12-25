@@ -8,6 +8,7 @@
 #include "HMU.h"
 #include "GAM/PlayAnim/a3x_intn.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
+#include "GAM/PlayAnim.h"
 
 extern void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, tdstFrame3d* _p_stFrame, tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame);
 extern tdstChannel* gp_stChannels;
@@ -25,6 +26,10 @@ extern unsigned char g_bNoSpeedForIntermAnim;
 extern int fn_lGetFrame(unsigned short uwFrame);
 extern tdstKeyFrame* gp_stKeyFrames;
 extern int* gp_FramesKFIndex;
+extern tdstA3dGENERAL_ForTransitions *fn_p_GetA3dGENERALForTransitions(unsigned short uwIndex);
+extern void fn_v_InterpolBetweenKeys(tdstKeyFrame *, tdstKeyFrame *, tdstChannel *, POS_tdxHandleToPosition, unsigned short, float);
+extern void fn_vUpdateFrameMatrixForInterAnim(void *, tdstFrame3d *, tdstAnim3d *, float, unsigned char, tdstAChannel *);
+extern ACP_tdxBool PLA_bCheckDistForInterpol(HIE_tdstSuperObject *hSprObj);
 extern void fn_vReleaseMergeA3dGeneral(unsigned short _uwIndex);
 
 void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d * _p_stAnim3d,unsigned short _uwFrame)
@@ -129,6 +134,89 @@ void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d
     }
 }
 
+void fn_vUpdateFrameMatrix(void *_p_stSuperObject, tdstFrame3d *_p_stFrame, tdstAnim3d *_p_stAnim3d, float _xFrame, unsigned char ucForceUpdate, tdstAChannel *d_stChannelArray)
+{
+    tdstA3dGENERAL *p_stCurrentA3dGENERAL;
+    tdstChannel *p_stCurrentChannel;
+    unsigned short uwNumOfSavedFrame;
+    unsigned short uwFrameOffset;
+    unsigned short uwCnt1;
+    ACP_tdxBool bHierarchized;
+    float xNoInterpol;
+    unsigned short *p_CurrentFrameNumOfNTTO;
+    tdstKeyFrame *p_stCurrentKeyFrame;
+    tdstKeyFrame *p_stOldKeyFrame;
+    float xDT;
+    unsigned short uwNumOfA3dGENERAL;
+    float xTmp;
+
+    if (_p_stAnim3d->ucFlagMergeAnim)
+    {
+        fn_vUpdateFrameMatrixForInterAnim(_p_stSuperObject, _p_stFrame, _p_stAnim3d, _xFrame, ucForceUpdate, d_stChannelArray);
+        return;
+    }
+
+    _p_stFrame->ucMatrixUpdated = 1;
+
+    uwNumOfA3dGENERAL = _p_stAnim3d->uwNumOfA3dGENERAL;
+    p_stCurrentA3dGENERAL = fn_p_GetA3dGENERAL(uwNumOfA3dGENERAL, (int)_xFrame);
+    uwFrameOffset = (unsigned short)((int)_xFrame - p_stCurrentA3dGENERAL->uwStartFrame);
+
+    p_stCurrentChannel = &gp_stChannels[p_stCurrentA3dGENERAL->uwNumOfFirstChannel];
+    uwNumOfSavedFrame = gp_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + uwFrameOffset].uwNumOfSavedFrame;
+
+    if (!PLA_bCheckDistForInterpol(_p_stSuperObject))
+        xNoInterpol = 0.0f;
+    else
+        xNoInterpol = 1.0f;
+
+    for (uwCnt1 = 0; uwCnt1 < p_stCurrentA3dGENERAL->uwNumberOfChannels; uwCnt1++)
+    {
+        if ((p_stCurrentChannel->uwChannelNumber != 0xFFFF) && !d_stChannelArray[p_stCurrentChannel->uwChannelNumber].bControlledChannel && !_p_stFrame->p_stArrayOfElts3d[uwCnt1].ucAnimLevel)
+        {
+            p_CurrentFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame + uwNumOfSavedFrame];
+            p_stOldKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stCurrentChannel->ulNumOfFirstFrameKF + uwFrameOffset]];
+
+            if (p_stOldKeyFrame->uwMask & 0x80)
+            {
+                if (p_stOldKeyFrame->uwMask & 0x200)
+                {
+                    p_stCurrentKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stCurrentChannel->ulNumOfFirstFrameKF]];
+                    xDT = MTH_M_xDiv((_xFrame - p_stOldKeyFrame->uwFrameNumber), MTH_M_xLongToReal(p_stCurrentA3dGENERAL->uwNumberOfFrames + p_stCurrentKeyFrame->uwFrameNumber - p_stOldKeyFrame->uwFrameNumber));
+                }
+                else
+                {
+                    p_stCurrentKeyFrame = p_stOldKeyFrame;
+                    xDT = 0.0f;
+                }
+            }
+            else
+            {
+                p_stCurrentKeyFrame = p_stOldKeyFrame + 1;
+                if (p_stCurrentKeyFrame->uwFrameNumber == p_stOldKeyFrame->uwFrameNumber)
+                    xDT = 0.0f;
+                else
+                    xDT = MTH_M_xDiv((_xFrame - p_stOldKeyFrame->uwFrameNumber), MTH_M_xLongToReal(p_stCurrentKeyFrame->uwFrameNumber - p_stOldKeyFrame->uwFrameNumber));
+            }
+
+            if ((p_stOldKeyFrame->swInterpolationParameter != 0) && (xDT != 0.0f))
+            {
+                xTmp = p_stCurrentKeyFrame->swInterpolationParameter * (1.0f / 8192.0f);
+                xDT = xDT * (1.0f + xDT * xTmp - xTmp);
+            }
+            xDT *= xNoInterpol;
+
+            if (gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject != (unsigned short)0xFFFF)
+                bHierarchized = (ACP_tdxBool)(gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject & 0x0800);
+            else
+                bHierarchized = FALSE;
+
+            fn_v_InterpolBetweenKeys(p_stOldKeyFrame, p_stCurrentKeyFrame, p_stCurrentChannel, d_stChannelArray[p_stCurrentChannel->uwChannelNumber].hSupObject->hLocalMatrix, bHierarchized, xDT);
+        }
+        p_stCurrentChannel++;
+    }
+}
+
 /* 0x00446540 */
 MTH3D_tdstVector* fn_p_stGetLinearSpeedVector(tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame)
 {
@@ -181,6 +269,225 @@ MTH3D_tdstMatrix *__cdecl fn_p_stGetAngularSpeedMatrix(tdstAnim3d *_p_stAnim3d, 
     }
 }
 
+MTH3D_tdstVector g_stTempoVector;
+
+/* 0x00446670 */
+MTH3D_tdstVector* fn_p_stGetLinearSpeedVectorForInterAnim(tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame)
+{
+    tdstA3dGENERAL_ForTransitions* p_stCurrentA3dGENERAL;
+    tdstA3dGENERAL* p_stPreviousA3dGeneral;
+    tdstA3dGENERAL* p_stNextA3dGeneral;
+    tdstOnlyFrame* p_stPreviousOnlyFrame;
+    tdstOnlyFrame* p_stCurrentOnlyFrame;
+    float fRatio;
+    unsigned short uwNumOfA3dGENERAL;
+    MTH3D_tdstVector stPreviousSpeed;
+    MTH3D_tdstVector stNextSpeed;
+
+    if (_uwFrame >= _p_stAnim3d->uwNumberOfFrames)
+        return NULL;
+    uwNumOfA3dGENERAL = _p_stAnim3d->uwNumOfA3dGENERAL;
+    p_stCurrentA3dGENERAL = fn_p_GetA3dGENERALForTransitions(uwNumOfA3dGENERAL);
+    p_stPreviousA3dGeneral = fn_p_GetA3dGENERAL(p_stCurrentA3dGENERAL->uwPrevious, p_stCurrentA3dGENERAL->uwPreviousFrame);
+    p_stNextA3dGeneral = fn_p_GetA3dGENERAL(p_stCurrentA3dGENERAL->uwNext, 0);
+    p_stPreviousOnlyFrame = &gp_stOnlyFrames[p_stPreviousA3dGeneral->uwNumOfFirstOnlyFrame + p_stCurrentA3dGENERAL->uwPreviousFrame];
+    p_stCurrentOnlyFrame = &gp_stOnlyFrames[p_stNextA3dGeneral->uwNumOfFirstOnlyFrame];
+    fRatio = (float)_uwFrame / (float)_p_stAnim3d->uwNumberOfFrames;
+    if (fRatio != 0.0f)
+        fRatio = (fRatio * p_stCurrentA3dGENERAL->xNLParameter + 1.0f - p_stCurrentA3dGENERAL->xNLParameter) * fRatio;
+    if (p_stCurrentOnlyFrame->uwNumOfSpeedVector == 0xFFFF)
+    {
+        memset(&stNextSpeed, 0, sizeof(stNextSpeed));
+    }
+    else
+        stNextSpeed = gp_a3_xVectors[p_stCurrentOnlyFrame->uwNumOfSpeedVector];
+    if (p_stPreviousOnlyFrame->uwNumOfSpeedVector == 0xFFFF)
+    {
+        memset(&stPreviousSpeed, 0, sizeof(stPreviousSpeed));
+    }
+    else
+        stPreviousSpeed = gp_a3_xVectors[p_stPreviousOnlyFrame->uwNumOfSpeedVector];
+    MTH3D_M_vSubVector(&g_stTempoVector, &stNextSpeed, &stPreviousSpeed);
+    MTH3D_M_vMulScalarVector(&g_stTempoVector, fRatio, &g_stTempoVector);
+    MTH3D_M_vAddVector(&g_stTempoVector, &stPreviousSpeed, &g_stTempoVector);
+    return &g_stTempoVector;
+}
+
+void fn_vUpdateFrameForInterAnim(void *_p_stSuperObject, tdstFrame3d *_p_stFrame, tdstAnim3d *_p_stAnim3d, unsigned short _uwFrame)
+{
+    float a4_xQuatOri[4];
+    unsigned short uwT_NTTO;
+    unsigned short uwCnt1;
+    tdstElement3d *p_stCurrentElement3d;
+    unsigned short *p_CurrentFrameNumOfNTTO;
+    unsigned short uwNumOfA3dGENERAL;
+    tdstA3dGENERAL_ForTransitions *p_stA3dGENERAL;
+    tdstA3dGENERAL *p_stPreviousA3dGeneral;
+    tdstOnlyFrame *p_stCurrentOnlyFrame;
+    tdstChannel *p_stCurrentChannel;
+    unsigned short uwNumOfSavedFrame;
+
+    uwNumOfA3dGENERAL = _p_stAnim3d->uwNumOfA3dGENERAL;
+    if (_uwFrame >= _p_stAnim3d->uwNumberOfFrames)
+        return;
+    if (_p_stFrame->p_stAnim == _p_stAnim3d && _p_stFrame->uwFrameNumber == _uwFrame)
+        return;
+
+    _p_stFrame->p_stAnim = _p_stAnim3d;
+    _p_stFrame->uwFrameNumber = _uwFrame;
+    _p_stFrame->ucMatrixUpdated = FALSE;
+
+    p_stA3dGENERAL = fn_p_GetA3dGENERALForTransitions(uwNumOfA3dGENERAL);
+    p_stPreviousA3dGeneral = fn_p_GetA3dGENERAL(p_stA3dGENERAL->uwPrevious, p_stA3dGENERAL->uwPreviousFrame);
+    p_stCurrentChannel = &gp_stChannels[p_stPreviousA3dGeneral->uwNumOfFirstChannel];
+    p_stCurrentOnlyFrame = &gp_stOnlyFrames[p_stPreviousA3dGeneral->uwNumOfFirstOnlyFrame + p_stA3dGENERAL->uwPreviousFrame];
+    uwNumOfSavedFrame = p_stCurrentOnlyFrame->uwNumOfSavedFrame;
+
+    if (p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat == 0xFFFF)
+    {
+        if (_p_stFrame->p_stAngularSpeedMatrix != NULL)
+            HMU_fn_vFree((void **)&_p_stFrame->p_stAngularSpeedMatrix, 1);
+        _p_stFrame->p_stAngularSpeedMatrix = NULL;
+    }
+    else
+    {
+        if (_p_stFrame->p_stAngularSpeedMatrix == NULL)
+            _p_stFrame->p_stAngularSpeedMatrix = HMU_fn_p_vMalloc(sizeof(MTH3D_tdstMatrix), 1);
+        fn_v_ExpandQuat(a4_xQuatOri, gp_a4_xQuaternions[p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat]);
+        fn_v_QuatToMatrix((float (*)[3])_p_stFrame->p_stAngularSpeedMatrix, a4_xQuatOri);
+    }
+
+    if (p_stCurrentOnlyFrame->uwNumOfSpeedVector == 0xFFFF)
+        _p_stFrame->p_stLinearSpeedVector = NULL;
+    else
+        _p_stFrame->p_stLinearSpeedVector = &gp_a3_xVectors[p_stCurrentOnlyFrame->uwNumOfSpeedVector];
+
+    if (p_stCurrentOnlyFrame->uwHierarchyNbCouples != 0)
+        _p_stFrame->stHierarchy.d_stCouples = &gp_stHierarchies[p_stCurrentOnlyFrame->uwNumOfFirstHierarchyCouple];
+    else
+        _p_stFrame->stHierarchy.d_stCouples = NULL;
+    _p_stFrame->stHierarchy.ulNbOfCouples = p_stCurrentOnlyFrame->uwHierarchyNbCouples;
+
+    _p_stFrame->stDeformation.ulNbOfDeformationLinks = p_stCurrentOnlyFrame->uwDeformationNb;
+    if (p_stCurrentOnlyFrame->uwDeformationNb != 0)
+        _p_stFrame->stDeformation.d_stDeformationLinks = &gp_stDeformations[p_stCurrentOnlyFrame->uwNumOfFirstDeformation];
+    else
+        _p_stFrame->stDeformation.d_stDeformationLinks = NULL;
+
+    p_stCurrentElement3d = _p_stFrame->p_stArrayOfElts3d;
+    for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
+    {
+        p_CurrentFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame + uwNumOfSavedFrame];
+        if (*p_CurrentFrameNumOfNTTO != 0xFFFF)
+        {
+            p_stCurrentElement3d->wElement = gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucNumberInTable;
+            p_stCurrentElement3d->ucChannelNumber = (unsigned char)p_stCurrentChannel->uwChannelNumber;
+            p_stCurrentElement3d->bf1ActiveStatus = TRUE;
+            p_stCurrentElement3d->eTypeOfElement = (tdeTypeOfElement)(gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject & 0x00FF);
+            p_stCurrentElement3d->ucTransparency = gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucTransparency;
+            p_stCurrentElement3d->ucAnimLevel = 0;
+        }
+        else
+        {
+            p_stCurrentElement3d->wElement = 0x7FFF;
+            p_stCurrentElement3d->ucChannelNumber = (unsigned char)p_stCurrentChannel->uwChannelNumber;
+            p_stCurrentElement3d->bf1ActiveStatus = TRUE;
+            p_stCurrentElement3d->eTypeOfElement = TE_EmptyObject;
+            p_stCurrentElement3d->ucTransparency = 0;
+            p_stCurrentElement3d->ucAnimLevel = 0xFF;
+        }
+        p_stCurrentChannel++;
+        p_stCurrentElement3d++;
+    }
+}
+
+void fn_vUpdateFrameMatrixForInterAnim(void *_p_stSuperObject, tdstFrame3d *_p_stFrame, tdstAnim3d *_p_stAnim3d, float _xFrame, unsigned char ucForceUpdate, tdstAChannel *d_stChannelArray)
+{
+    tdstKeyFrame OldKeyFrame2;
+    tdstKeyFrame CurrentKeyFrame2;
+    tdstA3dGENERAL_ForTransitions *p_stA3dGENERAL;
+    tdstA3dGENERAL *p_stPreviousA3dGeneral;
+    tdstA3dGENERAL *p_stNextA3dGeneral;
+    tdstChannel *p_stPreviousChannel;
+    tdstChannel *p_stNextChannel;
+    unsigned short uwPreviousT_NTTO;
+    unsigned short uwCnt1;
+    ACP_tdxBool bHierarchized;
+    unsigned short *p_PreviousFrameNumOfNTTO;
+    tdstKeyFrame *p_stPreviousKeyFrame;
+    tdstKeyFrame *p_stNextKeyFrame;
+    tdstKeyFrame *p_stCurrentKeyFrame;
+    tdstKeyFrame *p_stOldKeyFrame;
+    float xDT;
+    unsigned short uwNumOfA3dGENERAL;
+    tdstAChannel *p_stAChannel;
+    fn_vUpdateFrameForInterAnim(_p_stSuperObject, _p_stFrame, _p_stAnim3d, (unsigned short)_xFrame);
+
+    if (_p_stFrame->ucMatrixUpdated && !ucForceUpdate)
+        return;
+
+    _p_stFrame->ucMatrixUpdated = 1;
+
+    uwNumOfA3dGENERAL = _p_stAnim3d->uwNumOfA3dGENERAL;
+    p_stA3dGENERAL = fn_p_GetA3dGENERALForTransitions(uwNumOfA3dGENERAL);
+    p_stPreviousA3dGeneral = fn_p_GetA3dGENERAL(p_stA3dGENERAL->uwPrevious, p_stA3dGENERAL->uwPreviousFrame);
+    p_stNextA3dGeneral = fn_p_GetA3dGENERAL(p_stA3dGENERAL->uwNext, 0);
+
+    p_stPreviousChannel = &gp_stChannels[p_stPreviousA3dGeneral->uwNumOfFirstChannel];
+    uwPreviousT_NTTO = gp_stOnlyFrames[p_stPreviousA3dGeneral->uwNumOfFirstOnlyFrame + p_stA3dGENERAL->uwPreviousFrame].uwNumOfSavedFrame;
+    p_stNextChannel = &gp_stChannels[p_stNextA3dGeneral->uwNumOfFirstChannel];
+
+    for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
+    {
+        if ((p_stPreviousChannel->uwChannelNumber != 0xFFFF) && !d_stChannelArray[p_stPreviousChannel->uwChannelNumber].bControlledChannel)
+        {
+            p_stAChannel = &d_stChannelArray[p_stPreviousChannel->uwChannelNumber];
+            p_PreviousFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stPreviousChannel->uwNumOfFirstFrame + uwPreviousT_NTTO];
+            p_stOldKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stPreviousChannel->ulNumOfFirstFrameKF + p_stA3dGENERAL->uwPreviousFrame]];
+
+            if (p_stOldKeyFrame->uwMask & 0x80)
+            {
+                if (p_stOldKeyFrame->uwMask & 0x200)
+                    p_stPreviousKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stPreviousChannel->ulNumOfFirstFrameKF]];
+                else
+                    p_stPreviousKeyFrame = p_stOldKeyFrame;
+            }
+            else
+                p_stPreviousKeyFrame = p_stOldKeyFrame;
+
+            p_stCurrentKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stNextChannel->ulNumOfFirstFrameKF]];
+            if (p_stCurrentKeyFrame->uwMask & 0x80)
+            {
+                if (p_stCurrentKeyFrame->uwMask & 0x200)
+                    p_stNextKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stNextChannel->ulNumOfFirstFrameKF]];
+                else
+                    p_stNextKeyFrame = p_stCurrentKeyFrame;
+            }
+            else
+                p_stNextKeyFrame = p_stCurrentKeyFrame;
+
+            xDT = _xFrame / _p_stAnim3d->uwNumberOfFrames;
+
+            if (xDT != 0.0f)
+                xDT = xDT * (1.0f + xDT * p_stA3dGENERAL->xNLParameter - p_stA3dGENERAL->xNLParameter);
+
+            if (gp_stNTTO[*p_PreviousFrameNumOfNTTO].uwTypeOfObject != (unsigned short)0xFFFF)
+                bHierarchized = (ACP_tdxBool)(gp_stNTTO[*p_PreviousFrameNumOfNTTO].uwTypeOfObject & 0x0800);
+            else
+                bHierarchized = FALSE;
+
+            memcpy(&OldKeyFrame2, p_stPreviousKeyFrame, sizeof(tdstKeyFrame));
+            memcpy(&CurrentKeyFrame2, p_stNextKeyFrame, sizeof(tdstKeyFrame));
+            OldKeyFrame2.uwMask = 0x380;
+            CurrentKeyFrame2.uwMask = 0x380;
+
+            fn_v_InterpolBetweenKeys(&OldKeyFrame2, &CurrentKeyFrame2, p_stPreviousChannel, p_stAChannel->hSupObject->hLocalMatrix, bHierarchized, xDT);
+        }
+        p_stPreviousChannel++;
+        p_stNextChannel++;
+    }
+}
+
 /* 0x00446CD0 */
 tdstCouple* fn_p_stGetHierarchy(tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame, unsigned int* p_ulNewNbCouples)
 {
@@ -203,6 +510,83 @@ void fn_vDeleteIntermediateAnimation(tdstAnim3d* p_stTempoAnim)
     if (p_stTempoAnim->d_stMorphDataArray != NULL)
         HMU_fn_vFree(&p_stTempoAnim->d_stMorphDataArray, 1);
     HMU_fn_vFree(&p_stTempoAnim, 1);
+}
+
+/* 0x00447040 */
+int fn_bTestSamePosition(tdstAnim3d *p_stPreviousAnim, tdstAnim3d *p_stNextAnim, unsigned short uwPreviousFrame)
+{
+    tdstA3dGENERAL *p_stPreviousA3dGeneral;
+    tdstA3dGENERAL *p_stNextA3dGeneral;
+    tdstChannel *p_stPreviousChannel;
+    tdstChannel *p_stNextChannel;
+    tdstKeyFrame *p_stOldKeyFrame;
+    tdstKeyFrame *p_stNewKeyFrame;
+    tdstKeyFrame *p_stPreviousKeyFrame;
+    tdstKeyFrame *p_stNextKeyFrame;
+    tdstKeyFrame *a256_p_stPrevKeyFrames[256];
+    tdstKeyFrame *a256_p_stNextKeyFrames[256];
+    unsigned short uwCnt1;
+    int lPreviousFrame;
+    int lNextFrame;
+    int iKF;
+
+    memset(a256_p_stPrevKeyFrames, 0, sizeof(a256_p_stPrevKeyFrames));
+    memset(a256_p_stNextKeyFrames, 0, sizeof(a256_p_stNextKeyFrames));
+
+    p_stPreviousA3dGeneral = fn_p_GetA3dGENERAL(p_stPreviousAnim->uwNumOfA3dGENERAL, uwPreviousFrame);
+    p_stPreviousChannel = &gp_stChannels[p_stPreviousA3dGeneral->uwNumOfFirstChannel];
+    lPreviousFrame = uwPreviousFrame;
+    for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
+    {
+        if (p_stPreviousChannel->uwChannelNumber != 0xFFFF)
+        {
+            iKF = gp_FramesKFIndex[p_stPreviousChannel->ulNumOfFirstFrameKF + lPreviousFrame];
+            p_stOldKeyFrame = &gp_stKeyFrames[iKF];
+            if (p_stOldKeyFrame->uwMask & 0x80)
+            {
+                if (p_stOldKeyFrame->uwMask & 0x200)
+                    p_stPreviousKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stPreviousChannel->ulNumOfFirstFrameKF]];
+                else
+                    p_stPreviousKeyFrame = p_stOldKeyFrame;
+            }
+            else
+                p_stPreviousKeyFrame = p_stOldKeyFrame;
+            a256_p_stPrevKeyFrames[uwCnt1] = p_stPreviousKeyFrame;
+        }
+    }
+
+    p_stNextA3dGeneral = fn_p_GetA3dGENERAL(p_stNextAnim->uwNumOfA3dGENERAL, 0);
+    p_stNextChannel = &gp_stChannels[p_stNextA3dGeneral->uwNumOfFirstChannel];
+    lNextFrame = 0;
+    for (uwCnt1 = 0; uwCnt1 < p_stNextA3dGeneral->uwNumberOfChannels; uwCnt1++)
+    {
+        if (p_stNextChannel->uwChannelNumber != 0xFFFF)
+        {
+            iKF = gp_FramesKFIndex[p_stNextChannel->ulNumOfFirstFrameKF + lNextFrame];
+            p_stNewKeyFrame = &gp_stKeyFrames[iKF];
+            if (p_stNewKeyFrame->uwMask & 0x80)
+            {
+                if (p_stNewKeyFrame->uwMask & 0x200)
+                    p_stNextKeyFrame = &gp_stKeyFrames[gp_FramesKFIndex[p_stNextChannel->ulNumOfFirstFrameKF]];
+                else
+                    p_stNextKeyFrame = p_stNewKeyFrame;
+            }
+            else
+                p_stNextKeyFrame = p_stNewKeyFrame;
+            a256_p_stNextKeyFrames[uwCnt1] = p_stNextKeyFrame;
+        }
+    }
+
+    for (uwCnt1 = 0; uwCnt1 < p_stPreviousA3dGeneral->uwNumberOfChannels; uwCnt1++)
+    {
+        if (memcmp(&gp_a3_xVectors[a256_p_stPrevKeyFrames[uwCnt1]->uwNumOfPosition], &gp_a3_xVectors[a256_p_stNextKeyFrames[uwCnt1]->uwNumOfPosition], sizeof(MTH3D_tdstVector)))
+            return FALSE;
+        if (memcmp(&gp_a4_xQuaternions[a256_p_stPrevKeyFrames[uwCnt1]->uwNumOfQuatOri], &gp_a4_xQuaternions[a256_p_stNextKeyFrames[uwCnt1]->uwNumOfQuatOri], 8))
+            return FALSE;
+        if (memcmp(&gp_a3_xVectors[a256_p_stPrevKeyFrames[uwCnt1]->uwNumOfScaleValues], &gp_a3_xVectors[a256_p_stNextKeyFrames[uwCnt1]->uwNumOfScaleValues], sizeof(MTH3D_tdstVector)) || memcmp(&gp_a4_xQuaternions[a256_p_stPrevKeyFrames[uwCnt1]->uwNumOfQuatSca], &gp_a4_xQuaternions[a256_p_stNextKeyFrames[uwCnt1]->uwNumOfQuatSca], 8))
+            return FALSE;
+    }
+    return TRUE;
 }
 
 void fn_vUpdateFrameForSubAnim(void* _p_stSuperObject, tdstFrame3d* _p_stFrame, tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame, unsigned char _ucAnimLevel)

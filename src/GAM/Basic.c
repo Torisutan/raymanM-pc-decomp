@@ -479,3 +479,41 @@ void GAM_fn_vGetRandomMapAndDemoName(char** pp_cMapName, char** pp_cDemoName)
         *pp_cDemoName = g_stEngineStructure.a_szDemoName[lRandomValue];
     }
 }
+
+
+void FUN_0042DFE0(void)
+{
+    char szRoot[5];
+    unsigned long ulDrives;
+    char szVolumeName[129];
+    char szTitle[256];
+    char szText[256];
+    int i;
+
+    ulDrives = GetLogicalDrives();
+    strcpy(szRoot, "A:\\");
+    g_szCDRomPath[0] = 0;
+    for (;;)
+    {
+        for (i = 0; i < 32; i++)
+        {
+            if (ulDrives & (1 << i))
+            {
+                szRoot[0] = (char)('A' + i);
+                if (GetDriveTypeA(szRoot) == DRIVE_CDROM)
+                {
+                    GetVolumeInformationA(szRoot, szVolumeName, 0x80, NULL, NULL, NULL, NULL, 0);
+                    if (_stricmp(szVolumeName, "RaymanM2") == 0)
+                    {
+                        sprintf(g_szCDRomPath, "%c:%s", 'A' + i, "");
+                        return;
+                    }
+                }
+            }
+        }
+        sprintf(szText, "Please, insert %s CD in CDROM Drive", "Rayman M disk 2");
+        sprintf(szTitle, "%s CD not found", "Rayman M");
+        if (Erm_fn_iMessageBox(szText, szTitle, MB_RETRYCANCEL) == IDCANCEL)
+            exit(-1);
+    }
+}

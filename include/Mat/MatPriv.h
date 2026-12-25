@@ -36,12 +36,6 @@ static __inline void MAT_vSetIdentityRotation(MAT_tdstTransformation* _hTransfor
     MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_2, 0.0f, 0.0f, 1.0f, 0.0f);
 }
 
-static __inline void MTH4D_fn_vCopy3DTo4DVector(MTH4D_tdstVector* _p_stDest, MTH3D_tdstVector* _p_stVector)
-{
-    MTH3D_M_vCopyVector(_p_stDest, _p_stVector);
-    _p_stDest->xW = 1.0f;
-}
-
 #define MTH4D_vCopyRotationMatrix(_p_stDest, _p_stSource) { \
     (_p_stDest)->stCol_0 = (_p_stSource)->stCol_0; \
     (_p_stDest)->stCol_1 = (_p_stSource)->stCol_1; \

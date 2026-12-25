@@ -602,6 +602,60 @@ int GAM_PC_fn_lDispatchAppMessage(MSG *p_msg)
 
 #include "GLD/Specif/DevVpt.h"
 
+unsigned long GAM_PC_g_ulUnknown5C0064 = 0;
+
+/* 0x004023F0 */
+int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd)
+{
+    WNDCLASSA wc;
+    int       iWidth, iHeight;
+    HWND      hWnd;
+
+    GAM_PC_g_ulUnknown5C0064 = 1;
+    wc.style         = CS_HREDRAW | CS_VREDRAW | CS_BYTEALIGNCLIENT | CS_BYTEALIGNWINDOW;
+    wc.lpfnWndProc   = GAM_fn_WndProc;
+    wc.cbClsExtra    = 0;
+    wc.cbWndExtra    = 0;
+    wc.hInstance     = hInstance;
+    wc.hIcon         = LoadIconA(hInstance, MAKEINTRESOURCE(101));
+    wc.hCursor       = LoadCursorA(NULL, IDC_ARROW);
+    wc.hbrBackground = (HBRUSH)6;
+    wc.lpszMenuName  = NULL;
+    wc.lpszClassName = GAM_PC_g_szWindowTitle;
+    if (RegisterClassA(&wc) != 0)
+    {
+        iWidth  = GetSystemMetrics(SM_CXFRAME) * 2 + 320;
+        iHeight = GetSystemMetrics(SM_CYFRAME) * 2 + GetSystemMetrics(SM_CYCAPTION) + 240;
+        hWnd = CreateWindowExA(0, GAM_PC_g_szWindowTitle, GAM_PC_g_szWindowTitle,
+                               WS_POPUP | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX,
+                               1, 1, iWidth, iHeight, NULL, NULL, hInstance, NULL);
+        if (hWnd != NULL)
+        {
+            *g_hWnd = (HANDLE)hWnd;
+            SetWindowTextA(hWnd, "Rayman M");
+            if (GAM_PC_g_ulHwndGoneFlag)
+                ShowWindow(hWnd, SW_MINIMIZE);
+            else
+                ShowWindow(hWnd, SW_SHOW);
+            SetWindowPos(hWnd, HWND_TOP, 0, 0, 0, 0, SWP_SHOWWINDOW | SWP_NOMOVE | SWP_NOSIZE);
+            EnableWindow(hWnd, TRUE);
+            SetFocus(hWnd);
+            UpdateWindow(hWnd);
+            while (GetFocus() != hWnd)
+            {
+                SetWindowPos(hWnd, HWND_TOP, 0, 0, 0, 0, SWP_SHOWWINDOW | SWP_NOMOVE | SWP_NOSIZE);
+                EnableWindow(hWnd, TRUE);
+                SetFocus(hWnd);
+                UpdateWindow(hWnd);
+            }
+            Erm_fn_vSetWndHdl4Request(hWnd);
+            GAM_PC_g_ulUnknown5C0064 = 0;
+            return fn_bCreateMainDisplayScreen();
+        }
+    }
+    return 0;
+}
+
 #include "GLD/GLD_Pub.h"
 
 #include "MMG/CpaMmg.h"

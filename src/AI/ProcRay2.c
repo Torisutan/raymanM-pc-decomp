@@ -62,6 +62,133 @@ extern void MAT_fn_vCompose(MAT_tdstTransformation *_hDest, MAT_tdstTransformati
 
 extern void RAY_vComputeAllSector(HIE_tdstSuperObject *p_stSuperObj, long bShadows);
 
+/* 0x004D1290 */
+tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPerso, tdstNodeInterpret * p_stTree)
+{
+	tdstGetSetParam stParam;
+	char *p_szStringFormat;
+	char *p_szStringDestination;
+	char *p_szStringModif;
+	char szTempString[5];
+	unsigned long ulTimeInMilli;
+	unsigned long ulTimeInSec;
+	unsigned long ulHour;
+	unsigned long ulMinute;
+	unsigned long ulSecond;
+	unsigned long ulMilliSecond;
+	unsigned long ulComplexDate;
+	unsigned long ulYear;
+	unsigned long ulMounth;
+	unsigned long ulDay;
+	char *pszStringFormat;
+	char *pszStringSource;
+	char *pszStringDestination;
+	char szTmpString[255];
+
+	switch (M_eProcedureIdInterpret(p_stTree-1))
+	{
+	case eProc_FormateTexteTime:
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		p_szStringFormat = fn_szGetStringFromTextOrStringParam(&stParam);
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		ulTimeInMilli = stParam.uParam.ulValue;
+		ulComplexDate = ulTimeInMilli;
+		ulTimeInSec = ulTimeInMilli / 1000;
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		p_szStringDestination = fn_szGetStringFromTextOrStringParam(&stParam);
+		strcpy(p_szStringDestination, p_szStringFormat);
+		ulHour = ulTimeInSec / 3600;
+		ulMinute = (ulTimeInSec % 3600) / 60;
+		ulSecond = ulTimeInSec % 60;
+		ulMilliSecond = ulTimeInMilli % 1000;
+		ulYear = ulComplexDate / 372;
+		ulMounth = (ulComplexDate / 31) % 12;
+		ulDay = ulComplexDate % 31;
+		p_szStringModif = p_szStringDestination;
+		while (*p_szStringModif != 0)
+		{
+			if (*p_szStringModif == '%')
+			{
+				if (((p_szStringModif[1] == 'y') || (p_szStringModif[1] == 'Y')) && ((p_szStringModif[2] == 'y') || (p_szStringModif[2] == 'Y')) && ((p_szStringModif[3] == 'y') || (p_szStringModif[3] == 'Y')))
+				{
+					sprintf(szTempString, "%04d", ulYear);
+					p_szStringModif[0] = szTempString[0];
+					p_szStringModif[1] = szTempString[1];
+					p_szStringModif[2] = szTempString[2];
+					p_szStringModif[3] = szTempString[3];
+				}
+				if ((p_szStringModif[1] == 'y') || (p_szStringModif[1] == 'Y'))
+				{
+					sprintf(szTempString, "%04d", ulYear);
+					p_szStringModif[0] = szTempString[2];
+					p_szStringModif[1] = szTempString[3];
+				}
+				else if ((p_szStringModif[1] == 'n') || (p_szStringModif[1] == 'N'))
+				{
+					sprintf(szTempString, "%02d", ulMounth);
+					p_szStringModif[0] = szTempString[0];
+					p_szStringModif[1] = szTempString[1];
+				}
+				else if ((p_szStringModif[1] == 'd') || (p_szStringModif[1] == 'D'))
+				{
+					sprintf(szTempString, "%02d", ulDay);
+					p_szStringModif[0] = szTempString[0];
+					p_szStringModif[1] = szTempString[1];
+				}
+				else if ((p_szStringModif[1] == 'h') || (p_szStringModif[1] == 'H'))
+				{
+					sprintf(szTempString, "%02d", ulHour);
+					p_szStringModif[0] = szTempString[0];
+					p_szStringModif[1] = szTempString[1];
+				}
+				else if ((p_szStringModif[1] == 'm') || (p_szStringModif[1] == 'M'))
+				{
+					sprintf(szTempString, "%02d", ulMinute);
+					p_szStringModif[0] = szTempString[0];
+					p_szStringModif[1] = szTempString[1];
+				}
+				else if ((p_szStringModif[1] == 's') || (p_szStringModif[1] == 'S'))
+				{
+					sprintf(szTempString, "%02d", ulSecond);
+					p_szStringModif[0] = szTempString[0];
+					p_szStringModif[1] = szTempString[1];
+				}
+				else
+				{
+					if (((p_szStringModif[1] == 'i') || (p_szStringModif[1] == 'I')) && ((p_szStringModif[2] == 'i') || (p_szStringModif[2] == 'I')))
+					{
+						sprintf(szTempString, "%03d", ulMilliSecond);
+						p_szStringModif[0] = szTempString[0];
+						p_szStringModif[1] = szTempString[1];
+						p_szStringModif[2] = szTempString[2];
+					}
+					else if ((p_szStringModif[1] == 'i') || (p_szStringModif[1] == 'I'))
+					{
+						sprintf(szTempString, "%02d", ulMilliSecond);
+						p_szStringModif[0] = szTempString[0];
+						p_szStringModif[1] = szTempString[1];
+					}
+				}
+			}
+			p_szStringModif++;
+		}
+		break;
+	case eProc_FormateTexte:
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		pszStringSource = fn_szGetStringFromTextOrStringParam(&stParam);
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		pszStringFormat = fn_szGetStringFromTextOrStringParam(&stParam);
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		pszStringDestination = fn_szGetStringFromTextOrStringParam(&stParam);
+		strcpy(szTmpString, pszStringSource);
+		if (_stricmp(pszStringFormat, "\\0") != 0)
+			strcat(szTmpString, pszStringFormat);
+		strcpy(pszStringDestination, szTmpString);
+		break;
+	}
+	return p_stTree;
+}
+
 tdstNodeInterpret *fn_p_stCode4AirPointsProcedures(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	tdstGetSetParam stParam;
@@ -215,6 +342,145 @@ tdstNodeInterpret *fn_p_stSetLight(HIE_tdstSuperObject *p_SuperObjPerso, tdstNod
 		RAY_vComputeAllSector(SECT_hFatherSector, 1);
 		return p_stTree;
 	}
+	return p_stTree;
+}
+
+extern void HIE_fn_SO_SetSuperImposedClipping(HIE_tdstSuperObject *_hSO, int _lTop, int _lLeft, int _lBottom, int _lRight);
+extern void HIE_fn_SO_UnsetSuperImposedClipping(HIE_tdstSuperObject *_hSO);
+
+/* 0x004D2100 */
+tdstNodeInterpret *fn_p_stSPOSuperimpoed(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+	tdstGetSetParam stParam;
+	unsigned char DestinationViewport = 0xff;
+	unsigned char ViewportIndex = 4;
+	HIE_tdstSuperObject *hNewSuperObjPerso;
+
+	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+	switch (eProcedureId)
+	{
+	case eProc_ReleaseSuperimposed:
+		HIE_fn_SO_vClearSuperimposedFlag(hNewSuperObjPerso);
+		fn_vSectInfoSetCurrentSector(M_GetMSHandle(hNewSuperObjPerso, SectInfo), fn_h_SectInfoGetCurrentSector(M_GetMSHandle(MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode()), SectInfo)));
+		fn_vInsertObjectInSectorList(fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hNewSuperObjPerso, SectInfo)), hNewSuperObjPerso);
+		return p_stTree;
+
+	case eProc_MJ_SetSuperimposed:
+		M_EvalNextParameter(&stParam);
+		DestinationViewport = M_GetSetParam_ucValue(&stParam);
+		if (DestinationViewport == 0)
+		{
+			DestinationViewport = 0xff;
+			ViewportIndex = 4;
+		}
+		else
+		{
+			DestinationViewport--;
+			if (DestinationViewport >= 4)
+				DestinationViewport = 0;
+			ViewportIndex = DestinationViewport;
+		}
+	case eProc_SetSuperimposed:
+		{
+			MAT_tdstTransformation *hPersoGlobalMatrix;
+			long lX, lY, lZ;
+			float xX, xY, xZ;
+			MTH3D_tdstVector stVertex;
+			MS_tdxHandleToDynam h_Dynam = M_GetMSHandle(hNewSuperObjPerso, Dynam);
+
+			HIE_fn_SO_vSetSuperimposedFlag(hNewSuperObjPerso);
+			p_SuperObjPerso->ucSuperImposedOnWhichViewport = DestinationViewport;
+			hNewSuperObjPerso->ucSuperImposedOnWhichViewport = DestinationViewport;
+			fn_vRemoveObjectInSectorList(hNewSuperObjPerso);
+			hPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso);
+			M_EvalNextParameter(&stParam);
+			lX = M_GetSetParam_lValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			lY = M_GetSetParam_lValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			lZ = M_GetSetParam_lValue(&stParam);
+			xX = (float)lX / 1000.0f;
+			xY = (float)lY / 1000.0f;
+			xZ = (float)lZ / 1000.0f;
+			GLI_vGet3DVertexFromScreenPos(&g_stEngineStructure.a_stFixViewportAttr[ViewportIndex], &stVertex, xX, xY, xZ);
+			POS_fn_vSetTranslationVectorInlined(hPersoGlobalMatrix, &stVertex);
+			if (h_Dynam)
+			{
+				struct DNM_stDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+
+				MEC_vInitTranslation(p_stDynamics, hNewSuperObjPerso, &stVertex);
+			}
+			HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
+		}
+		return p_stTree;
+
+	case eProc_SetSuperimposed2:
+		{
+			MAT_tdstTransformation *hPersoGlobalMatrix;
+			MTH3D_tdstVector stVertex;
+			MS_tdxHandleToDynam h_Dynam = M_GetMSHandle(hNewSuperObjPerso, Dynam);
+
+			HIE_fn_SO_vSetSuperimposedFlag(hNewSuperObjPerso);
+			fn_vRemoveObjectInSectorList(hNewSuperObjPerso);
+			hPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(hNewSuperObjPerso);
+			M_EvalNextParameter(&stParam);
+			stVertex.xX = M_GetSetParam_xValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			stVertex.xY = M_GetSetParam_xValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			stVertex.xZ = M_GetSetParam_xValue(&stParam);
+			POS_fn_vSetTranslationVectorInlined(hPersoGlobalMatrix, &stVertex);
+			if (h_Dynam)
+			{
+				struct DNM_stDynamics *p_stDynamics = fn_p_stDynamGetDynamics(h_Dynam);
+
+				MEC_vInitTranslation(p_stDynamics, hNewSuperObjPerso, &stVertex);
+			}
+			HIE_fn_vComputeNewRelativeMatrix(hNewSuperObjPerso);
+		}
+		return p_stTree;
+
+	case eProc_SwitchSuperimposedTab:
+		M_EvalNextParameter(&stParam);
+		HIE_fn_SO_SwitchSuperImposedTab(M_GetSetParam_lValue(&stParam));
+		return p_stTree;
+
+	case eProc_SuperimposedClipping:
+		{
+			long lTop, lLeft, lBottom, lRight;
+			float fSize, fPos, fRate;
+
+			M_EvalNextParameter(&stParam);
+			lTop = M_GetSetParam_lValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			lLeft = M_GetSetParam_lValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			lBottom = M_GetSetParam_lValue(&stParam);
+			M_EvalNextParameter(&stParam);
+			lRight = M_GetSetParam_lValue(&stParam);
+			fSize = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwHeight;
+			fPos = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwTopInPix;
+			fRate = (float)lTop / 1000.0f;
+			lTop = (long)(fRate * fSize + fPos);
+			fRate = (float)lBottom / 1000.0f;
+			lBottom = (long)(fRate * fSize + fPos);
+			fSize = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwWidth;
+			fPos = (float)g_stEngineStructure.a_stFixViewportAttr[4].dwLeftInPix;
+			fRate = (float)lLeft / 1000.0f;
+			lLeft = (long)(fRate * fSize + fPos);
+			fRate = (float)lRight / 1000.0f;
+			lRight = (long)(fRate * fSize + fPos);
+			HIE_fn_SO_SetSuperImposedClipping(hNewSuperObjPerso, lTop, lLeft, lBottom, lRight);
+		}
+		return p_stTree;
+
+	case eProc_ResetSuperimposedClipping:
+		HIE_fn_SO_UnsetSuperImposedClipping(hNewSuperObjPerso);
+		return p_stTree;
+	}
+	M_AIFatalError(E_uwAIFatalNotValidFunction);
 	return p_stTree;
 }
 
@@ -434,6 +700,282 @@ tdstNodeInterpret* fn_p_stPlayAutoDemo(HIE_tdstSuperObject* p_SuperObjPerso, tds
     return p_stTree;
 }
 
+extern char *fn_p_szGetLevelName(void);
+extern int fn_lGetSubMapNumber(void);
+extern void DEMO_fn_vAllocateMemory(void);
+
+/* 0x004D2FA0 */
+tdstNodeInterpret *fn_p_stPlayDemo(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	tdstGetSetParam stParam;
+	char szMapName[40];
+	char *szDemoFileName;
+	long bTestInput;
+	char szNextMapName[40];
+	char szDemoCompleteFileName[40];
+	char *p_cDelimiter;
+	char *p_cNextMapName;
+	long lSubMapNumber;
+	char *p_cMapName;
+	long lCurrentSubMapNumber;
+	char szName[40];
+
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	p_cMapName = fn_szGetStringFromTextOrStringParam(&stParam);
+	lCurrentSubMapNumber = fn_lGetSubMapNumber();
+	if (*p_cMapName == '*')
+	{
+		strcpy(szMapName, fn_p_szGetLevelName());
+		p_cDelimiter = strchr(p_cMapName, '$');
+		if ((p_cDelimiter == NULL) || (p_cDelimiter[1] == '*'))
+			lSubMapNumber = lCurrentSubMapNumber;
+		else
+			lSubMapNumber = atol(p_cDelimiter + 1);
+	}
+	else
+	{
+		strcpy(szMapName, p_cMapName);
+		p_cDelimiter = strchr(szMapName, '$');
+		if (p_cDelimiter == NULL)
+			lSubMapNumber = 0;
+		else
+		{
+			*p_cDelimiter = 0;
+			if (p_cDelimiter[1] == '*')
+				lSubMapNumber = lCurrentSubMapNumber;
+			else
+				lSubMapNumber = atol(p_cDelimiter + 1);
+		}
+	}
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	szDemoFileName = fn_szGetStringFromTextOrStringParam(&stParam);
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	bTestInput = stParam.uParam.ucValue;
+	p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+	p_cNextMapName = fn_szGetStringFromTextOrStringParam(&stParam);
+	if (*p_cNextMapName == '*')
+	{
+		p_cDelimiter = strchr(p_cNextMapName, '$');
+		if ((p_cDelimiter == NULL) || (p_cDelimiter[1] == '*'))
+		{
+			if (lCurrentSubMapNumber != 0)
+				sprintf(szNextMapName, "%s$%02d", fn_p_szGetLevelName(), lCurrentSubMapNumber);
+			else
+				strcpy(szNextMapName, fn_p_szGetLevelName());
+		}
+		else
+			sprintf(szNextMapName, "%s%s", fn_p_szGetLevelName(), p_cDelimiter);
+	}
+	else
+	{
+		strcpy(szNextMapName, p_cNextMapName);
+		p_cDelimiter = strchr(szNextMapName, '$');
+		if ((p_cDelimiter != NULL) && (p_cDelimiter[1] == '*'))
+		{
+			if (lCurrentSubMapNumber != 0)
+				sprintf(p_cDelimiter + 1, "%02d", lCurrentSubMapNumber);
+			else
+				*p_cDelimiter = 0;
+		}
+	}
+	if ((_stricmp(szMapName, fn_p_szGetLevelName()) != 0) || (lSubMapNumber != lCurrentSubMapNumber))
+	{
+		if (lSubMapNumber != 0)
+			sprintf(szName, "%s$%02d", szMapName, lSubMapNumber);
+		else
+			strcpy(szName, szMapName);
+		GAM_fn_vAskToChangeLevel(szName, 1);
+	}
+	if (lSubMapNumber == 0)
+		sprintf(szDemoCompleteFileName, "Demos\\%s\\%s", szMapName, szDemoFileName);
+	else
+		sprintf(szDemoCompleteFileName, "Demos\\%s\\%02d\\%s", szMapName, lSubMapNumber, szDemoFileName);
+	DEMO_fn_vAllocateMemory();
+	DEMO_fn_vAskToLoadDemo(szDemoCompleteFileName);
+	DEMO_fn_vSetTestInputDuringDemo(bTestInput);
+	DEMO_fn_vSetMapToLoadWhenDemoFinished(szNextMapName);
+	DEMO_fn_vPrepareForRead(2);
+	return p_stTree;
+}
+
+/* 0x004D3380 */
+tdstNodeInterpret *fn_v_TranslateObjectsLinkedToSpos(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stParam, MTH3D_tdstVector *_p_stTranslation, HIE_tdstSuperObject *_hSpo, unsigned char _ucNbArrays)
+{
+	void *TreatedObjects[1020];
+	int NbOfTreatedObjects;
+	tdstArray *p_stArray;
+	unsigned char ucVarId;
+	unsigned long ulMyVarSize;
+	unsigned long ul;
+	unsigned char uc;
+	tdeDsgVarTypeId eDsgVarTypeId;
+	HIE_tdstSuperObject *hLinkedSpo;
+	WP_tdHandleOfGraph hGraph;
+	long ulNumberOfWP;
+	long nb;
+	long TypeOfWP;
+	WP_tdhWayPoint hWP;
+	HIE_tdstSuperObject *hPerso;
+
+	NbOfTreatedObjects = 0;
+	TreatedObjects[NbOfTreatedObjects] = _hSpo;
+	NbOfTreatedObjects++;
+	for (uc = 0; uc < _ucNbArrays; uc++)
+	{
+		ucVarId = p_stTree->uParam.ucValue;
+		p_stTree++;
+		p_stArray = (tdstArray *)M_GetDsgVarAddr(AI_M_stGetMindOfSuperObj(p_SuperObjPerso), ucVarId);
+		ulMyVarSize = M_ARRAY_SIZE(p_stArray);
+		eDsgVarTypeId = M_ARRAY_TYPE(p_stArray);
+		for (ul = 0; ul < ulMyVarSize; ul++)
+		{
+			if (fn_ucGetDsgVar(ucVarId, (unsigned char)ul, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), p_stParam) == 1)
+			{
+				switch (eDsgVarTypeId)
+				{
+				case 0x16:
+					hLinkedSpo = M_GetSetParam_SuperObjectValue(p_stParam);
+					if (hLinkedSpo != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hLinkedSpo))
+					{
+						TreatedObjects[NbOfTreatedObjects] = hLinkedSpo;
+						NbOfTreatedObjects++;
+						fn_v_TranslateOneSpoImmediateTeleportation(hLinkedSpo, _p_stTranslation);
+					}
+					break;
+				case 0x13:
+					hWP = (WP_tdhWayPoint)p_stParam->uParam.lValue;
+					if (hWP != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hWP))
+					{
+						TreatedObjects[NbOfTreatedObjects] = hWP;
+						NbOfTreatedObjects++;
+						fn_v_TranslateOneWaypointImmediateTeleportation(hWP, _p_stTranslation);
+					}
+					break;
+				case 0x14:
+					hGraph = M_GetSetParam_GraphValue(p_stParam);
+					if (hGraph != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hGraph))
+					{
+						TreatedObjects[NbOfTreatedObjects] = hGraph;
+						NbOfTreatedObjects++;
+						ulNumberOfWP = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
+						for (nb = 0; nb < ulNumberOfWP; nb++)
+						{
+							hWP = WPG_fn_hGetWaypointOfGraph(hGraph, nb, &TypeOfWP);
+							if (hWP != NULL)
+								fn_v_TranslateOneWaypointImmediateTeleportation(hWP, _p_stTranslation);
+						}
+					}
+					break;
+				case 0x12:
+					hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject *)p_stParam->uParam.lValue)->h_StandardGame);
+					if (hPerso != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
+					{
+						TreatedObjects[NbOfTreatedObjects] = hPerso;
+						NbOfTreatedObjects++;
+						fn_v_TranslateOneCharacterImmediateTeleportation(hPerso, _p_stTranslation);
+					}
+					break;
+				}
+			}
+		}
+	}
+	return p_stTree;
+}
+
+/* 0x004D35C0 */
+tdstNodeInterpret *fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stParam, MAT_tdstTransformation *p_stLocalSPORotation, HIE_tdstSuperObject *_hSpo, unsigned char _ucNbArrays)
+{
+	void *TreatedObjects[1020];
+	int NbOfTreatedObjects;
+	tdstArray *p_stArray;
+	unsigned char ucVarId;
+	unsigned long ulMyVarSize;
+	unsigned long ul;
+	unsigned char uc;
+	tdeDsgVarTypeId eDsgVarTypeId;
+	MAT_tdstTransformation stTransformation;
+	HIE_tdstSuperObject *hLinkedSpo;
+	WP_tdHandleOfGraph hGraph;
+	long ulNumberOfWP;
+	long nb;
+	long TypeOfWP;
+	WP_tdhWayPoint hWP;
+	HIE_tdstSuperObject *hPerso;
+
+	NbOfTreatedObjects = 0;
+	{
+		MAT_tdstTransformation *hGlobal = _hSpo->hGlobalMatrix;
+
+		MAT_fn_vNormalize(hGlobal);
+		MAT_fn_vInvert(&stTransformation, hGlobal);
+		MAT_fn_vCompose(&stTransformation, p_stLocalSPORotation, &stTransformation);
+		MAT_fn_vCompose(&stTransformation, hGlobal, &stTransformation);
+		MAT_fn_vNormalize(&stTransformation);
+	}
+	TreatedObjects[NbOfTreatedObjects] = _hSpo;
+	NbOfTreatedObjects++;
+	for (uc = 0; uc < _ucNbArrays; uc++)
+	{
+		ucVarId = p_stTree->uParam.ucValue;
+		p_stTree++;
+		p_stArray = (tdstArray *)M_GetDsgVarAddr(AI_M_stGetMindOfSuperObj(p_SuperObjPerso), ucVarId);
+		ulMyVarSize = M_ARRAY_SIZE(p_stArray);
+		eDsgVarTypeId = M_ARRAY_TYPE(p_stArray);
+		for (ul = 0; ul < ulMyVarSize; ul++)
+		{
+			if (fn_ucGetDsgVar(ucVarId, (unsigned char)ul, AI_M_stGetMindOfSuperObj(p_SuperObjPerso), p_stParam) == 1)
+			{
+				switch (eDsgVarTypeId)
+				{
+				case 0x16:
+					hLinkedSpo = M_GetSetParam_SuperObjectValue(p_stParam);
+					if (hLinkedSpo != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hLinkedSpo))
+					{
+						TreatedObjects[NbOfTreatedObjects] = hLinkedSpo;
+						NbOfTreatedObjects++;
+						fn_v_RotateOneSpoLinkedToOneSPO(hLinkedSpo, &stTransformation);
+					}
+					break;
+				case 0x13:
+					hWP = (WP_tdhWayPoint)p_stParam->uParam.lValue;
+					if (hWP != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hWP))
+					{
+						TreatedObjects[NbOfTreatedObjects] = hWP;
+						NbOfTreatedObjects++;
+						fn_v_RotateOneWayPointLinkedToOneSPO(hWP, &stTransformation);
+					}
+					break;
+				case 0x14:
+					hGraph = M_GetSetParam_GraphValue(p_stParam);
+					if (hGraph != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hGraph))
+					{
+						TreatedObjects[NbOfTreatedObjects] = hGraph;
+						NbOfTreatedObjects++;
+						ulNumberOfWP = WPG_fn_lNumberOfWaypointOfGraph(hGraph);
+						for (nb = 0; nb < ulNumberOfWP; nb++)
+						{
+							hWP = WPG_fn_hGetWaypointOfGraph(hGraph, nb, &TypeOfWP);
+							if (hWP != NULL)
+								fn_v_RotateOneWayPointLinkedToOneSPO(hWP, &stTransformation);
+						}
+					}
+					break;
+				case 0x12:
+					hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject *)p_stParam->uParam.lValue)->h_StandardGame);
+					if (hPerso != NULL && !fn_b_ObjectAlreadyTreatedWithSPO(NbOfTreatedObjects, TreatedObjects, hPerso))
+					{
+						TreatedObjects[NbOfTreatedObjects] = hPerso;
+						NbOfTreatedObjects++;
+						fn_v_RotateOneCharacterLinkedToOneSPO(hPerso, &stTransformation);
+					}
+					break;
+				}
+			}
+		}
+	}
+	return p_stTree;
+}
+
 tdstNodeInterpret *fn_p_stSetSPOCoordinates(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
 	tdstGetSetParam stParam;
@@ -479,6 +1021,356 @@ tdstNodeInterpret *fn_p_stSetSPOCoordinates(HIE_tdstSuperObject *p_SuperObjPerso
 	}
 	p_stTree = fn_v_TranslateObjectsLinkedToSpos(p_SuperObjPerso, p_stTree, &stParam, &stMove, hSpo, ucNbArrays);
 	return p_stTree;
+}
+
+extern tdstNodeInterpret *fn_v_RotateObjectsLinkedToSpos(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stParam, MAT_tdstTransformation *p_stLocalSPORotation, HIE_tdstSuperObject *_hSpo, unsigned char _ucNbArrays);
+
+/* 0x004D3990 */
+tdstNodeInterpret *fn_p_stSPORotate(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+	tdstGetSetParam stParam;
+	HIE_tdstSuperObject *hSpo;
+	MAT_tdstTransformation *hMatrix;
+	MAT_tdstTransformation stRotation;
+	unsigned char ucNbArrays;
+	float xAngle, xCos, xSin;
+	MTH3D_tdstVector stV1, stV2, stV3, stAxis;
+
+	M_EvalNextParameter(&stParam);
+	hSpo = M_GetSetParam_SuperObjectValue(&stParam);
+	M_EvalNextParameter(&stParam);
+	xAngle = M_ReturnParam_xValue(&stParam) * 0.017453292f;
+	xCos = MTH_M_xCos(xAngle);
+	xSin = MTH_M_xSin(xAngle);
+	HIE_fn_vUpdateGlobalMatrix(hSpo);
+	hMatrix = hSpo->hGlobalMatrix;
+	switch (eProcedureId)
+	{
+	case eProc_RotateSPOAroundX:
+	case eProc_RotateSPOAroundXType1:
+	case eProc_RotateSPOAroundXType2:
+	case eProc_RotateSPOAroundXType3:
+	case eProc_RotateSPOAroundXType4:
+		{
+			MTH3D_M_vSetVectorElements(&stV1, 1.0f, 0.0f, 0.0f);
+			MTH3D_M_vSetVectorElements(&stV2, 0.0f, xCos, xSin);
+			MTH3D_M_vSetVectorElements(&stV3, 0.0f, MTH_M_xNeg(xSin), xCos);
+			MAT_fn_vSetIdentity(&stRotation);
+			MAT_fn_vSetRotationVectors(&stRotation, &stV1, &stV2, &stV3);
+		}
+		break;
+	case eProc_RotateSPOAroundY:
+	case eProc_RotateSPOAroundYType1:
+	case eProc_RotateSPOAroundYType2:
+	case eProc_RotateSPOAroundYType3:
+	case eProc_RotateSPOAroundYType4:
+		{
+			MTH3D_M_vSetVectorElements(&stV1, xCos, 0.0f, MTH_M_xNeg(xSin));
+			MTH3D_M_vSetVectorElements(&stV2, 0.0f, 1.0f, 0.0f);
+			MTH3D_M_vSetVectorElements(&stV3, xSin, 0.0f, xCos);
+			MAT_fn_vSetIdentity(&stRotation);
+			MAT_fn_vSetRotationVectors(&stRotation, &stV1, &stV2, &stV3);
+		}
+		break;
+	case eProc_RotateSPOAroundZ:
+	case eProc_RotateSPOAroundZType1:
+	case eProc_RotateSPOAroundZType2:
+	case eProc_RotateSPOAroundZType3:
+	case eProc_RotateSPOAroundZType4:
+		{
+			MTH3D_M_vSetVectorElements(&stV1, xCos, xSin, 0.0f);
+			MTH3D_M_vSetVectorElements(&stV2, MTH_M_xNeg(xSin), xCos, 0.0f);
+			MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
+			MAT_fn_vSetIdentity(&stRotation);
+			MAT_fn_vSetRotationVectors(&stRotation, &stV1, &stV2, &stV3);
+		}
+		break;
+	case eProc_RotateSPOAroundAxis:
+	case eProc_RotateSPOAroundAxisType1:
+	case eProc_RotateSPOAroundAxisType2:
+	case eProc_RotateSPOAroundAxisType3:
+	case eProc_RotateSPOAroundAxisType4:
+		{
+			M_EvalNextParameter(&stParam);
+			stAxis = M_GetSetParam_stVectorValue(&stParam);
+			MTH3D_M_vQuickNormalizeVector(&stAxis, &stAxis);
+			if (MTH_M_bLess(MTH_M_xAbs(stAxis.xX), 0.001f) && MTH_M_bLess(MTH_M_xAbs(stAxis.xY), 0.001f))
+			{
+				if (stAxis.xZ > 0.0f)
+				{
+					MTH3D_M_vSetVectorElements(&stV1, xCos, xSin, 0.0f);
+					MTH3D_M_vSetVectorElements(&stV2, MTH_M_xNeg(xSin), xCos, 0.0f);
+					MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
+				}
+				else
+				{
+					MTH3D_M_vSetVectorElements(&stV1, xCos, MTH_M_xNeg(xSin), 0.0f);
+					MTH3D_M_vSetVectorElements(&stV2, xSin, xCos, 0.0f);
+					MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
+				}
+				MAT_fn_vSetIdentity(&stRotation);
+				MAT_fn_vSetRotationVectors(&stRotation, &stV1, &stV2, &stV3);
+			}
+			else
+			{
+				MTH3D_tdstVector stAxis2, stAxis3;
+				MAT_tdstTransformation stAxisToLocal, stLocalToAxis, stAxisRotation;
+
+				MTH3D_M_vSetVectorElements(&stAxis2, stAxis.xY, MTH_M_xNeg(stAxis.xX), 0.0f);
+				MTH3D_M_vSetVectorElements(&stAxis3, stAxis.xX * stAxis.xZ, stAxis.xY * stAxis.xZ, MTH_M_xNeg(MTH_M_xAdd(MTH_M_xSqr(stAxis.xX), MTH_M_xSqr(stAxis.xY))));
+				MAT_fn_vSetIdentity(&stAxisToLocal);
+				MAT_fn_vSetRotationVectors(&stAxisToLocal, &stAxis2, &stAxis3, &stAxis);
+				MAT_fn_vNormalize(&stAxisToLocal);
+				MAT_fn_vSetIdentity(&stLocalToAxis);
+				MAT_fn_vInvert(&stLocalToAxis, &stAxisToLocal);
+				MTH3D_M_vSetVectorElements(&stV1, xCos, xSin, 0.0f);
+				MTH3D_M_vSetVectorElements(&stV2, MTH_M_xNeg(xSin), xCos, 0.0f);
+				MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
+				MAT_fn_vSetIdentity(&stAxisRotation);
+				MAT_fn_vSetRotationVectors(&stAxisRotation, &stV1, &stV2, &stV3);
+				MAT_fn_vSetIdentity(&stRotation);
+				MAT_fn_vCompose(&stRotation, &stAxisRotation, &stLocalToAxis);
+				MAT_fn_vCompose(&stRotation, &stAxisToLocal, &stRotation);
+				MAT_fn_vNormalize(&stRotation);
+			}
+		}
+		break;
+	}
+	MAT_fn_vCompose(hMatrix, hMatrix, &stRotation);
+	MAT_fn_vNormalize(hMatrix);
+	hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
+	HIE_fn_vComputeNewRelativeMatrix(hSpo);
+	switch (eProcedureId)
+	{
+	case eProc_RotateSPOAroundX:
+	case eProc_RotateSPOAroundY:
+	case eProc_RotateSPOAroundZ:
+	case eProc_RotateSPOAroundAxis:
+		return p_stTree;
+	case eProc_RotateSPOAroundXType1:
+	case eProc_RotateSPOAroundYType1:
+	case eProc_RotateSPOAroundZType1:
+	case eProc_RotateSPOAroundAxisType1:
+		ucNbArrays = 1;
+		break;
+	case eProc_RotateSPOAroundXType2:
+	case eProc_RotateSPOAroundYType2:
+	case eProc_RotateSPOAroundZType2:
+	case eProc_RotateSPOAroundAxisType2:
+		ucNbArrays = 2;
+		break;
+	case eProc_RotateSPOAroundXType3:
+	case eProc_RotateSPOAroundYType3:
+	case eProc_RotateSPOAroundZType3:
+	case eProc_RotateSPOAroundAxisType3:
+		ucNbArrays = 3;
+		break;
+	case eProc_RotateSPOAroundXType4:
+	case eProc_RotateSPOAroundYType4:
+	case eProc_RotateSPOAroundZType4:
+	case eProc_RotateSPOAroundAxisType4:
+		ucNbArrays = 4;
+		break;
+	default:
+		M_AIFatalError(E_uwAIFatalNotValidFunction);
+		return p_stTree;
+	}
+	return fn_v_RotateObjectsLinkedToSpos(p_SuperObjPerso, p_stTree, &stParam, &stRotation, hSpo, ucNbArrays);
+}
+
+/* 0x004D4000 */
+tdstNodeInterpret *fn_p_stSPORotateToIdentity(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	tdstGetSetParam stParam;
+	HIE_tdstSuperObject *hSpo;
+
+	M_EvalNextParameter(&stParam);
+	hSpo = M_GetSetParam_SuperObjectValue(&stParam);
+	if (hSpo)
+	{
+		MTH3D_tdstVector stV1, stV2, stV3;
+
+		MTH3D_M_vSetVectorElements(&stV1, 1.0f, 0.0f, 0.0f);
+		MTH3D_M_vSetVectorElements(&stV2, 0.0f, 1.0f, 0.0f);
+		MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
+		MAT_fn_vSetRotationVectors(hSpo->hGlobalMatrix, &stV1, &stV2, &stV3);
+		hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
+		HIE_fn_vComputeNewRelativeMatrix(hSpo);
+	}
+	return p_stTree;
+}
+
+extern void MAT_fn_vGetRotationVectorBaseI(MAT_tdstTransformation *, MTH3D_tdstVector *);
+extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation *, MTH3D_tdstVector *);
+extern void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation *, MTH3D_tdstVector *);
+
+/* 0x004D40B0 */
+tdstNodeInterpret *fn_p_stSPOChangeSighting(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+	tdstGetSetParam stParam;
+	HIE_tdstSuperObject *hSpo;
+	MTH3D_tdstVector stSightVector;
+	MTH3D_tdstVector stV1, stV2, stV3;
+	MAT_tdstTransformation stRotation;
+	MAT_tdstTransformation stMatrixBefore;
+	MAT_tdstTransformation *hMatrix;
+	unsigned char ucNbArrays;
+
+	M_EvalNextParameter(&stParam);
+	hSpo = M_GetSetParam_SuperObjectValue(&stParam);
+	M_EvalNextParameter(&stParam);
+	stSightVector = M_GetSetParam_stVectorValue(&stParam);
+	hMatrix = hSpo->hGlobalMatrix;
+	MAT_fn_vGetRotationVectorBaseI(hMatrix, &stV1);
+	MAT_fn_vGetRotationVectorBaseJ(hMatrix, &stV2);
+	MAT_fn_vGetRotationVectorBaseK(hMatrix, &stV3);
+	stMatrixBefore = *hMatrix;
+	switch (eProcedureId)
+	{
+	case eProc_ChangeSPOSighting:
+	case eProc_ChangeSPOSightingType1:
+	case eProc_ChangeSPOSightingType2:
+	case eProc_ChangeSPOSightingType3:
+	case eProc_ChangeSPOSightingType4:
+		stSightVector.xZ = 0.0f;
+		if (MTH_M_bEqualZero(stSightVector.xX) && MTH_M_bEqualZero(stSightVector.xY) && MTH_M_bEqualZero(stSightVector.xZ))
+		{
+			MTH3D_M_vNegVector(&stSightVector, &stV2);
+			stSightVector.xZ = 0.0f;
+			if (MTH_M_bEqualZero(stSightVector.xX) && MTH_M_bEqualZero(stSightVector.xY) && MTH_M_bEqualZero(stSightVector.xZ))
+				stSightVector = stV3;
+		}
+		MTH3D_M_vQuickNormalizeVector(&stSightVector, &stSightVector);
+		MTH3D_M_vSetVectorElements(&stV1, MTH_M_xNeg(stSightVector.xY), stSightVector.xX, 0.0f);
+		MTH3D_M_vSetVectorElements(&stV2, MTH_M_xNeg(stSightVector.xX), MTH_M_xNeg(stSightVector.xY), 0.0f);
+		MTH3D_M_vSetVectorElements(&stV3, 0.0f, 0.0f, 1.0f);
+		MAT_fn_vSetRotationVectors(hMatrix, &stV1, &stV2, &stV3);
+		hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
+		HIE_fn_vComputeNewRelativeMatrix(hSpo);
+		break;
+	case eProc_ChangeSPOAnySighting:
+	case eProc_ChangeSPOAnySightingType1:
+	case eProc_ChangeSPOAnySightingType2:
+	case eProc_ChangeSPOAnySightingType3:
+	case eProc_ChangeSPOAnySightingType4:
+		{
+		MTH3D_tdstVector stTmpVector1, stTmpVector2, stTmpVector3;
+
+		if (MTH_M_bEqualZero(stSightVector.xX) && MTH_M_bEqualZero(stSightVector.xY) && MTH_M_bEqualZero(stSightVector.xZ))
+		{
+			MTH3D_M_vNegVector(&stSightVector, &stV2);
+		}
+		MTH3D_M_vQuickNormalizeVector(&stSightVector, &stSightVector);
+		if (MTH_M_bLess(MTH_M_xAbs(stSightVector.xX), 0.001f) && MTH_M_bLess(MTH_M_xAbs(stSightVector.xY), 0.001f))
+		{
+			MTH3D_M_vNegVector(&stTmpVector1, &stV2);
+			if (MTH_M_bLess(MTH_M_xAbs(stTmpVector1.xX), 0.001f) && MTH_M_bLess(MTH_M_xAbs(stTmpVector1.xY), 0.001f))
+				stTmpVector1 = stV3;
+		}
+		else
+		{
+			MTH3D_M_vSetVectorElements(&stTmpVector1, 0.0f, 0.0f, 1.0f);
+		}
+		MTH3D_M_vCrossProductVector(&stTmpVector2, &stTmpVector1, &stSightVector);
+		stTmpVector2.xZ = 0.0f;
+		MTH3D_M_vCrossProductVector(&stTmpVector3, &stSightVector, &stTmpVector2);
+		if (stV3.xX * stTmpVector3.xX + stV3.xY * stTmpVector3.xY + stV3.xZ * stTmpVector3.xZ < 0.0f)
+		{
+			MTH3D_M_vNegVector(&stV1, &stTmpVector2);
+			MTH3D_M_vNegVector(&stV2, &stSightVector);
+			MTH3D_M_vNegVector(&stV3, &stTmpVector3);
+		}
+		else
+		{
+			stV1 = stTmpVector2;
+			MTH3D_M_vNegVector(&stV2, &stSightVector);
+			stV3 = stTmpVector3;
+		}
+		MTH3D_M_vQuickNormalizeVector(&stV1, &stV1);
+		MTH3D_M_vQuickNormalizeVector(&stV2, &stV2);
+		MTH3D_M_vQuickNormalizeVector(&stV3, &stV3);
+		MAT_fn_vSetRotationVectors(hMatrix, &stV1, &stV2, &stV3);
+		MAT_fn_vNormalize(hMatrix);
+		hSpo->lLastComputeFrame = HIE_gs_lCurrentFrame;
+		HIE_fn_vComputeNewRelativeMatrix(hSpo);
+		}
+		break;
+	}
+	MAT_fn_vInvert(&stMatrixBefore, &stMatrixBefore);
+	MAT_fn_vCompose(&stMatrixBefore, &stMatrixBefore, hMatrix);
+	MAT_fn_vNormalize(&stMatrixBefore);
+	MAT_fn_vGetRotationVectorBaseI(&stMatrixBefore, &stV1);
+	MAT_fn_vGetRotationVectorBaseJ(&stMatrixBefore, &stV2);
+	MAT_fn_vGetRotationVectorBaseK(&stMatrixBefore, &stV3);
+	MAT_fn_vSetIdentity(&stRotation);
+	MAT_fn_vSetRotationVectors(&stRotation, &stV1, &stV2, &stV3);
+	ucNbArrays = 0;
+	switch (eProcedureId)
+	{
+	case eProc_ChangeSPOSighting:
+	case eProc_ChangeSPOAnySighting:
+		return p_stTree;
+	case eProc_ChangeSPOSightingType1:
+	case eProc_ChangeSPOAnySightingType1:
+		ucNbArrays = 1;
+		break;
+	case eProc_ChangeSPOSightingType2:
+	case eProc_ChangeSPOAnySightingType2:
+		ucNbArrays = 2;
+		break;
+	case eProc_ChangeSPOSightingType3:
+	case eProc_ChangeSPOAnySightingType3:
+		ucNbArrays = 3;
+		break;
+	case eProc_ChangeSPOSightingType4:
+	case eProc_ChangeSPOAnySightingType4:
+		ucNbArrays = 4;
+		break;
+	}
+	return fn_v_RotateObjectsLinkedToSpos(p_SuperObjPerso, p_stTree, &stParam, &stRotation, hSpo, ucNbArrays);
+}
+
+extern void fn_vReinitSOL(struct tdstSuperObjectLinks_ *_hSOL);
+extern void fn_v_TranslateSOL(struct tdstSuperObjectLinks_ *_hSOL, MTH3D_tdstVector *_p_stTranslation);
+
+/* 0x004D49D0 */
+void fn_v_TranslateSOL_FromWhere(tdstSuperObjectLinks *_hSOL, MTH3D_tdstVector *_p_stCoordinatesAfter, tdeProcedureId _eProcId)
+{
+	MTH3D_tdstVector stRealTranslation;
+	MTH3D_tdstVector stPosition;
+
+	POS_fn_vGetTranslationVector(_hSOL->h_SPORef->hGlobalMatrix, &stPosition);
+	switch (_eProcId)
+	{
+	case eProc_SetSOLFromWorldOrigin_SPOParam:
+	case eProc_SetSOLFromWorldOrigin_SOLParam:
+		MTH3D_M_vSubVector(&stRealTranslation, _p_stCoordinatesAfter, &stPosition);
+		break;
+	case eProc_SetSOLFromInit_SPOParam:
+	case eProc_SetSOLFromInit_SOLParam:
+		POS_fn_vGetTranslationVector(&_hSOL->POS_SPO_Init, &stRealTranslation);
+		MTH3D_M_vAddVector(&stRealTranslation, &stRealTranslation, _p_stCoordinatesAfter);
+		MTH3D_M_vSubVector(&stRealTranslation, &stRealTranslation, &stPosition);
+		break;
+	case eProc_SetSOLFromHere_SPOParam:
+	case eProc_SetSOLFromHere_SOLParam:
+		MTH3D_M_vCopyVector(&stRealTranslation, _p_stCoordinatesAfter);
+		break;
+	case eProc_SetSOLToInit_SPOParam:
+	case eProc_SetSOLToInit_SOLParam:
+		POS_fn_vGetTranslationVector(&_hSOL->POS_SPO_Init, &stRealTranslation);
+		MTH3D_M_vSubVector(&stRealTranslation, &stRealTranslation, &stPosition);
+		break;
+	case eProc_ReinitSOL_SPOParam:
+	case eProc_ReinitSOL_SOLParam:
+		fn_vReinitSOL(_hSOL);
+		return;
+	default:
+		return;
+	}
+	fn_v_TranslateSOL(_hSOL, &stRealTranslation);
 }
 
 /* 0x004D4BC0 */
@@ -562,6 +1454,81 @@ tdstNodeInterpret *fn_p_stSubAnimProc(HIE_tdstSuperObject *p_SuperObjPerso, tdst
 	default:
 		M_AIFatalError(E_uwAIFatalNotValidFunction);
 		return p_stTree;
+	}
+	return p_stTree;
+}
+
+extern struct HIE_tdstSuperObject_ *fn_h_StandardGameGetSuperObject(struct tdstStandardGame_ *);
+extern unsigned int GAM_AlreadyReferencedInSOLinks(tdstSuperObjectLinks *_hSOL, void *_pLinkedObj);
+extern void GAM_fn_vAddObjetToSOLinks(tdstSuperObjectLinks *_hSOL, void *_pLinkedObj, tdeSOL_ObjType _eType, MAT_tdstTransformation *p_MatrixInit, tdeSOL_ObjPersistence _ePersistence);
+extern void GAM_fn_vDeleteObjetFromSOLinks(tdstSuperObjectLinks *_hSOL, unsigned long _ulRef);
+
+/* 0x004D4DA0 */
+tdstNodeInterpret *fn_p_stSOLEdit(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	enum tdeProcedureId_ eProcedureId = M_eProcedureIdInterpret(p_stTree-1);
+	tdstGetSetParam stParam;
+	tdstSuperObjectLinks *hSOL;
+	MAT_tdstTransformation stMatrixInit;
+	unsigned long ulRef;
+	HIE_tdstSuperObject *hPerso;
+	void *p_vObject;
+
+	M_EvalNextParameter(&stParam);
+	hSOL = (tdstSuperObjectLinks *)M_GetSetParam_lValue(&stParam);
+	switch (eProcedureId)
+	{
+	case eProc_SOL_AddCharacter:
+		{
+			M_EvalNextParameter(&stParam);
+			hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject *)stParam.uParam.lValue)->h_StandardGame);
+			stMatrixInit = *hPerso->hLocalMatrix;
+			GAM_fn_vAddObjetToSOLinks(hSOL, hPerso->hLinkedObject.p_stCharacter, eSOL_Character, &stMatrixInit, eSOL_NonPersistent);
+		}
+		break;
+	case eProc_SOL_AddWaypoint:
+		{
+			WP_tdhWayPoint hWP;
+			MTH3D_tdstVector stVertex;
+
+			M_EvalNextParameter(&stParam);
+			hWP = (WP_tdhWayPoint)M_GetSetParam_lValue(&stParam);
+			MTH3D_M_vCopyVector(&stVertex, &hWP->m_stVertex);
+			MAT_fn_vSetIdentity(&stMatrixInit);
+			POS_fn_vSetTranslationVectorInlined(&stMatrixInit, &stVertex);
+			GAM_fn_vAddObjetToSOLinks(hSOL, hWP, eSOL_Waypoint, &stMatrixInit, eSOL_NonPersistent);
+		}
+		break;
+	case eProc_SOL_AddObject:
+		{
+			HIE_tdstSuperObject *hSpo;
+
+			M_EvalNextParameter(&stParam);
+			hSpo = M_GetSetParam_SuperObjectValue(&stParam);
+			stMatrixInit = *hSpo->hLocalMatrix;
+			GAM_fn_vAddObjetToSOLinks(hSOL, hSpo, eSOL_SPO, &stMatrixInit, eSOL_NonPersistent);
+		}
+		break;
+	case eProc_SOL_DeleteCharacter:
+		M_EvalNextParameter(&stParam);
+		hPerso = fn_h_StandardGameGetSuperObject(((tdstEngineObject *)stParam.uParam.lValue)->h_StandardGame);
+		p_vObject = hPerso->hLinkedObject.p_stCharacter;
+		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, p_vObject);
+		if (ulRef && hSOL->ePersistenceOfLinkedObj[ulRef - 1] == eSOL_NonPersistent)
+			GAM_fn_vDeleteObjetFromSOLinks(hSOL, ulRef);
+		break;
+	case eProc_SOL_DeleteWaypoint:
+		M_EvalNextParameter(&stParam);
+		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, (void *)M_GetSetParam_lValue(&stParam));
+		if (ulRef && hSOL->ePersistenceOfLinkedObj[ulRef - 1] == eSOL_NonPersistent)
+			GAM_fn_vDeleteObjetFromSOLinks(hSOL, ulRef);
+		break;
+	case eProc_SOL_DeleteObject:
+		M_EvalNextParameter(&stParam);
+		ulRef = GAM_AlreadyReferencedInSOLinks(hSOL, M_GetSetParam_SuperObjectValue(&stParam));
+		if (ulRef && hSOL->ePersistenceOfLinkedObj[ulRef - 1] == eSOL_NonPersistent)
+			GAM_fn_vDeleteObjetFromSOLinks(hSOL, ulRef);
+		break;
 	}
 	return p_stTree;
 }
@@ -686,6 +1653,46 @@ tdstNodeInterpret* fn_p_stSetDiscreetSpeed(HIE_tdstSuperObject* p_SuperObjPerso,
         break;
     }
     return p_stTree;
+}
+
+extern tdstNodeInterpret *fn_p_stOperatorGetPerso(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, HIE_tdstSuperObject **p_hOwner);
+
+/* 0x004D5240 */
+tdstNodeInterpret *fn_p_stCallSubRoutine(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	tdstGetSetParam stParam;
+	HIE_tdstSuperObject *hOwner;
+	unsigned char ucVarId;
+	unsigned char uc;
+	AI_tdstMind *p_stMind;
+	char *p_vVarAddr;
+	tdstMacro *p_stMacro;
+	tdstListOfMacro *p_stListOfMacro;
+	tdstDsgMem *p_stDsgMem;
+
+	if (p_stTree->eType != 11)
+		return p_stTree + 1;
+	if (p_stTree->eType == 2)
+		p_stTree = fn_p_stOperatorGetPerso(p_SuperObjPerso, p_stTree + 1, &hOwner);
+	else
+		hOwner = p_SuperObjPerso;
+	p_stMind = AI_M_stGetMindOfSuperObj(hOwner);
+	ucVarId = p_stTree->uParam.ucValue;
+	p_stTree++;
+	p_stDsgMem = M_GetDsgMem(p_stMind);
+	if (M_GetDsgVarType(p_stMind, ucVarId) == 10)
+	{
+		p_vVarAddr = p_stDsgMem->p_cDsgMemBuffer + (*p_stDsgMem->p_p_stDsgVar)->p_stDsgVarInfo[ucVarId].ulOffsetInDsgMem;
+		fn_ucGetDsgVarComport(p_vVarAddr, ucVarId, &stParam);
+		p_stMacro = *(tdstMacro **)p_vVarAddr;
+		p_stListOfMacro = p_stMind->p_stAIModel->p_stListOfMacro;
+		for (uc = 0; uc < p_stListOfMacro->ucNbMacro; uc++)
+		{
+			if (&p_stListOfMacro->p_stMacro[uc] == p_stMacro)
+				return fn_p_stEvalSubRoutine(p_SuperObjPerso, p_stTree - 1, &stParam, p_stMacro);
+		}
+	}
+	return p_stTree + 1;
 }
 
 /* 0x004D5310 */

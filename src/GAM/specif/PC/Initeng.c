@@ -1,5 +1,6 @@
 #include "CPA_std.h"
 #include <windows.h>
+#include <direct.h>
 #include <stdio.h>
 #include <string.h>
 #include "GAM/Specif/PC_DrawLock.h"
@@ -35,6 +36,9 @@ extern long FUN_005411D0(char *, long, long, long, long);
 extern void FUN_00437F60(int, unsigned short, long);
 extern SYSTEMTIME DAT_00879BC0;
 extern long DAT_00879BE0;
+extern char DAT_00615528[];
+extern char DAT_0080F320[];
+extern void __stdcall SND_fn_vAddDataDirectory(const char *);
 extern unsigned char DAT_008784C0;
 extern struct GLI_tdstMaterial_ *g_hMaterialForText;
 extern void *FUN_004013E0(void);
@@ -151,6 +155,39 @@ extern void fn_vFreeLevelAllowedMemory(void);
 extern void VID_fn_vPlayVideoIfAskedAfterLevel(void);
 extern long DAT_006152F0;
 extern long DAT_006152DC;
+
+void FUN_0042BFD0(void)
+{
+    char szDirectory[260];
+    char szSound[260];
+    char szPath[260];
+
+    _getcwd(szDirectory, 260);
+    sprintf(szSound, "%s%s\\World\\Sound", FIL_PATH_BUFFER(0), "BIN");
+    if (DAT_00615528[0])
+        SND_fn_vAddDataDirectory(DAT_00615528);
+    else
+        SND_fn_vAddDataDirectory(szDirectory);
+    strcat(szSound, "\\");
+    SND_fn_vAddDataDirectory(szSound);
+    sprintf(szPath, "%s%s\\", szSound, "ambiances");
+    SND_fn_vAddDataDirectory(szPath);
+    sprintf(szPath, "%s%s\\", szSound, "ambiance");
+    SND_fn_vAddDataDirectory(szPath);
+    sprintf(szPath, "%s%s\\", szSound, "bruitages");
+    SND_fn_vAddDataDirectory(szPath);
+    sprintf(szPath, "%s%s\\", szSound, "bruitage");
+    SND_fn_vAddDataDirectory(szPath);
+    sprintf(szPath, "%s%s\\", szSound, "musiques");
+    SND_fn_vAddDataDirectory(szPath);
+    sprintf(szPath, "%s%s\\", szSound, "musique");
+    SND_fn_vAddDataDirectory(szPath);
+    if (strcmp(DAT_0080F320, ""))
+    {
+        sprintf(szPath, "%s%s\\", szSound, DAT_0080F320);
+        SND_fn_vAddDataDirectory(szPath);
+    }
+}
 
 void FUN_0042C180(void)
 {

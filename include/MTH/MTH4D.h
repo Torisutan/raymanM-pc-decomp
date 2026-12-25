@@ -155,4 +155,10 @@ static __inline void MTH4D_vInvertRotationMatrix(MTH4D_tdstMatrix *_p_stDest, MT
         MTH4D_fn_vInvertRotationMatrix2(_p_stDest, _p_stA);
 }
 
+__inline void MTH4D_fn_vCopy3DTo4DVector(MTH4D_tdstVector* _p_stDest, MTH3D_tdstVector* _p_stVector)
+{
+    MTH3D_M_vCopyVector(_p_stDest, _p_stVector);
+    _p_stDest->xW = 1.0f;
+}
+
 #endif

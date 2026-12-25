@@ -78,3 +78,48 @@ void GEO_xComputeSpriteRadius(GEO_tdstIndexedSprite *p_stSprite, MTH_tdxReal *p_
 
     *p_xOutRadius = MTH_M_xSqrt(xW * xW + xH * xH);
 }
+
+/* 0x0050EE60 */
+void GEO_fn_vAddObjectToSphere(
+    GEO_tdstGeometricObject *p_stObj,
+    MTH3D_tdstVector        *p_stCenter,
+    MTH_tdxReal             *p_xRadius)
+{
+    long              i, lElement;
+    MTH3D_tdstVector *p_stPoint;
+    MTH3D_tdstVector  stElCenter;
+    MTH_tdxReal       xElRadius;
+
+    p_stPoint = p_stObj->d_stListOfPoints;
+    for (i = 0; i < p_stObj->xNbPoints; i++, p_stPoint++)
+        GEO_xGrowSphereWithPoint(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, p_stPoint);
+
+    for (lElement = 0; lElement < p_stObj->xNbElements; lElement++)
+    {
+        switch (p_stObj->d_xListOfElementsTypes[lElement])
+        {
+        case GEO_C_xElementSprites:
+            {
+                GEO_tdstElementSprite *p_stEl = (GEO_tdstElementSprite *)p_stObj->d_stListOfElements[lElement];
+                for (i = 0; i < p_stEl->xNbSprites; i++)
+                {
+                    GEO_xComputeSpriteRadius(&p_stEl->d_stListOfSprites[i], &xElRadius);
+                    stElCenter = p_stObj->d_stListOfPoints[p_stEl->d_stListOfSprites[i].xCenterPoint];
+                    GEO_xMergeSpheres(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
+                }
+            }
+            break;
+        case GEO_C_xElementSpheres:
+            {
+                GEO_tdstElementSpheres *p_stEl = (GEO_tdstElementSpheres *)p_stObj->d_stListOfElements[lElement];
+                for (i = 0; i < p_stEl->xNbSpheres; i++)
+                {
+                    stElCenter = p_stObj->d_stListOfPoints[p_stEl->d_stListOfSpheres[i].xCenterPoint];
+                    xElRadius  = p_stEl->d_stListOfSpheres[i].xRadius;
+                    GEO_xMergeSpheres(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
+                }
+            }
+            break;
+        }
+    }
+}

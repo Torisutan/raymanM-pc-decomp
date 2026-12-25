@@ -74,6 +74,7 @@ extern ACP_tdxBool g_bInGameMenu;
 extern unsigned short g_DEMO_KeybTest;
 extern HIE_tdstSuperObject *g_a_hSOCurrentMainSector[4];
 void fn_vTreatCharactersInSector(HIE_tdstSuperObject *hCharacter);
+void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject *_hSO);
 extern void GAM_fn_vInitTableOfMovedOnes(void);
 void FUN_0043E660(HIE_tdstSuperObject* hSectorSO);
 void FUN_0043E6A0(HIE_tdstSuperObject* hSectorSO);
@@ -245,6 +246,45 @@ void fn_vTreatDynamicHierarchy(HIE_tdstSuperObject* hSuperObj, HIE_tdstSuperObje
         }
     }
     HIE_fn_bPopMatrix();
+}
+
+/* 0x0043D9B0 */
+void GAM_fn_vUpdateTooFarFlag(HIE_tdstSuperObject *_hSO)
+{
+	MS_tdxHandleToStandardGame hStdGame;
+	MC_tdxHandleToMainCharacterNode hMCN;
+	HIE_tdstSuperObject *hMainActor;
+	MTH3D_tdstVector stDiff;
+
+	hStdGame = M_GetMSHandle(_hSO, StandardGame);
+	if (hStdGame != NULL)
+	{
+		fn_vStandardGameSetTooFar(hStdGame, TRUE);
+		hMCN = MC_fn_hGetFirstMainCharNode();
+		while (hMCN != NULL)
+		{
+			hMainActor = MC_fn_hGetCharacterInMainCharacterNode(hMCN);
+			if (fn_bf1StandardGameGetIsDesactivateAtAll(M_GetMSHandle(hMainActor, StandardGame)))
+			{
+				hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+				continue;
+			}
+			{
+				if (_hSO == hMainActor)
+				{
+					fn_vStandardGameSetTooFar(hStdGame, FALSE);
+					return;
+				}
+				MTH3D_M_vSubVector(&stDiff, POS_fn_p_stGetTranslationVector(_hSO->hGlobalMatrix), POS_fn_p_stGetTranslationVector(hMainActor->hGlobalMatrix));
+				if (MTH_M_xAbs(stDiff.xX) + MTH_M_xAbs(stDiff.xY) + MTH_M_xAbs(stDiff.xZ) < (float)hStdGame->ucTooFarLimit)
+				{
+					fn_vStandardGameSetTooFar(hStdGame, FALSE);
+					return;
+				}
+			}
+			hMCN = MC_fn_hGetNextMainCharNode(hMCN);
+		}
+	}
 }
 
 void fn_vTreatDynamicHierarchyOfPlatForms(HIE_tdstSuperObject *hSuperObj)

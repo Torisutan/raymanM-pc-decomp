@@ -8,6 +8,8 @@ extern "C" {
 #include "cpa_expt.h"
 #include <string.h>
 #include "POS/PosPubSt.h"
+#include "MTH/MTH3D.h"
+#include "MTH/MTH4D.h"
 
 #ifdef POS_GLOBALS
  #define __POS_EXTERN extern
@@ -272,8 +274,7 @@ void POS_fn_vSetTranslationVector( POS_tdxHandleToPosition _hMatrix, MTH3D_tdstV
 	MTH4D_tdstVector *p_stColumn = (MTH4D_tdstVector *)POS_fn_p_stGetTranslationVector( _hMatrix );
 	if (_hMatrix->eType == MAT_eTransform_Identity)
 		_hMatrix->eType = MAT_eTransform_Translation;
-	MTH3D_M_vCopyVector( (MTH3D_tdstVector *)p_stColumn, _p_stTrs );
-	p_stColumn->xW = 1.0f;
+	MTH4D_fn_vCopy3DTo4DVector( p_stColumn, _p_stTrs );
 }
 
 extern void MAT_fn_vSetIdentity(MAT_tdstTransformation *_hTransform);

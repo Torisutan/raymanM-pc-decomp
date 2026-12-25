@@ -323,6 +323,73 @@ void fn_vSectInfoLaunchEventsFromS1ToS2(HIE_tdxHandleToSuperObject _hSector1,HIE
 	}
 }
 
+extern ACP_tdxBool fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(HIE_tdxHandleToSuperObject hCharacter);
+extern unsigned char MC_fn_ucIsCharacterInMainCharacterList(HIE_tdstSuperObject *hCharacter);
+
+/* 0x00437380 */
+void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject * _hCharacter)
+{
+    tdstSectInfo * p_stSectInfo;
+    MTH3D_tdstVector stCurrentPosition;
+    HIE_tdstSuperObject * hSector;
+    HIE_tdstSuperObject * hPreviousSector;
+    MTH3D_tdstVector stCurrentRaisedPosition;
+    MTH3D_tdstVector stPreviousRaisedPosition;
+    MTH3D_tdstVector stAdding;
+    MTH3D_tdstVector a2_stColons[2];
+
+    p_stSectInfo = _hCharacter->hLinkedObject.p_stCharacter->h_SectInfo;
+
+    if (p_stSectInfo->hSectorSynchroCharacter)
+    {
+        hSector = p_stSectInfo->hSectorSynchroCharacter->hLinkedObject.p_stCharacter->h_SectInfo->hCurrentSector;
+        hPreviousSector = p_stSectInfo->hCurrentSector;
+        POS_fn_vGetTranslationVector(_hCharacter->hGlobalMatrix, &stCurrentPosition);
+    }
+    else
+    {
+        MAT_fn_vGetRotationVectors(_hCharacter->hGlobalMatrix, a2_stColons, a2_stColons + 1, &stAdding);
+        MTH3D_M_vMulScalarVector(&stAdding, 0.2f, &stAdding);
+
+        POS_fn_vGetTranslationVector(_hCharacter->hGlobalMatrix, &stCurrentPosition);
+        hSector = p_stSectInfo->hCurrentSector;
+        hPreviousSector = p_stSectInfo->hCurrentSector;
+        MTH3D_M_vCopyVector(&stCurrentRaisedPosition, &stCurrentPosition);
+        MTH3D_M_vCopyVector(&stPreviousRaisedPosition, &p_stSectInfo->stPreviousPosition);
+        MTH3D_M_vAddVector(&stCurrentRaisedPosition, &stCurrentRaisedPosition, &stAdding);
+        MTH3D_M_vAddVector(&stPreviousRaisedPosition, &stPreviousRaisedPosition, &stAdding);
+        SCT_fn_vTestChangeSectorWithHistory(&stPreviousRaisedPosition, &stCurrentRaisedPosition, &hSector);
+    }
+
+    if (hSector != p_stSectInfo->hCurrentSector)
+    {
+        if (_hCharacter == g_hCharacterLauchingSoundEvents)
+            fn_vSectInfoLaunchEventsFromS1ToS2(p_stSectInfo->hCurrentSector, hSector);
+        p_stSectInfo->hCurrentSector = hSector;
+
+        if (!fn_ucIsAnAlwaysObject((tdstEngineObject *)HIE_fn_hGetSuperObjectObject(_hCharacter)) &&
+            !fn_bGetIfCharacterIsInAlwaysActiveCharacterListAndDynamicallyActived(_hCharacter) &&
+            p_stSectInfo->hCurrentSector->hLinkedObject.p_stSector->cCurrentActivity != 1)
+        {
+            HIE_fn_vIsolate(_hCharacter);
+            if (_hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucPlatFormType)
+            {
+                HIE_fn_vSuperObjectAddHead(gp_stInactiveDynamicWorld, _hCharacter);
+            }
+            else
+            {
+                HIE_fn_vSuperObjectAddTail(gp_stInactiveDynamicWorld, _hCharacter);
+            }
+            _hCharacter->hLinkedObject.p_stCharacter->h_StandardGame->ucMiscFlags &= ~0x4;
+        }
+
+        fn_vInsertObjectInSectorList(p_stSectInfo->hCurrentSector, _hCharacter);
+        if (MC_fn_ucIsCharacterInMainCharacterList(_hCharacter))
+            fn_vInitObjectsWhenPlayerChangeSector(_hCharacter, p_stSectInfo->hCurrentSector, hPreviousSector);
+    }
+    MTH3D_M_vCopyVector(&p_stSectInfo->stPreviousPosition, &stCurrentPosition);
+}
+
 /* 0x0043B530 */
 POS_tdstCompletePosition *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
 {

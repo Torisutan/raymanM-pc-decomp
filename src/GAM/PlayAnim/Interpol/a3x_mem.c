@@ -1,14 +1,7 @@
 #include "CPA_std.h"
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 
-typedef struct tdstA3dGENERAL_ForTransitions_
-{
-    unsigned short uwPrevious;
-    unsigned short uwNext;
-    unsigned short uwPreviousFrame;
-    unsigned short uwNextFrame;
-    float xNLParameter;
-} tdstA3dGENERAL_ForTransitions;
+#include "GAM/PlayAnim/a3x_intn.h"
 
 extern unsigned long ulFreePlaceInMergeStack;
 extern tdstA3dGENERAL_ForTransitions a32_stA3dGENERALTransitionArray[32];

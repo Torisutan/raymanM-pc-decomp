@@ -21,6 +21,8 @@
 #include "RND/RND.h"
 #include "IPT/IPT_Str.h"
 #include "TXT/DisplayText.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
+#include "GAM/PlayAnim/Interpol/a3x_int.h"
 #include "GAM/STRUCTUR/Input_s.h"
 
 extern tdstStackInfos g_tdstStackInfos[100][13];

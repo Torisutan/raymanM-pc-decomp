@@ -1251,6 +1251,63 @@ COL_tdstCollideObject *fn_hMakeOneObjectFromManyZdx(unsigned char _ucZoneType,HI
 }
 
 
+
+COL_tdstCollideObject *fn_hStaticMakeOneObjectFromManyZdx(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter)
+{
+    return fn_hMakeOneObjectFromManyOthers(_ucZoneType, _hCharacter, g_hStaticCollisionGeoObj);
+}
+
+/* 0x00430FC0 */
+COL_tdstCollideObject *fn_hMakeOneObjectFromManyOthers(unsigned char _ucZoneType, HIE_tdxHandleToSuperObject _hCharacter, COL_tdstCollideObject *_hTargetObject)
+{
+    short xIndex;
+    COL_tdstCollideObject *a10_hTable[10];
+    COL_tdstCollideObject *hGeoObj;
+    short xI;
+    tdstZdxIndexList *p_stZdxIndex;
+    tdstZoneSetList *p_stZoneSet;
+    unsigned char ePrivilege;
+    unsigned short uwCurrentIndexInActivation;
+
+    xIndex = 0;
+    hGeoObj = NULL;
+    p_stZoneSet = fn_p_stGetCurrentZoneSetOfType2(_ucZoneType, _hCharacter);
+    if (fn_bIsAllDefaultPrivilegedActivationZoneOfCharacter(_ucZoneType, _hCharacter))
+    {
+        if (p_stZoneSet)
+        {
+            ZDX_M_ForEachZdxIndexListOfTypeInZoneSet(_ucZoneType, p_stZoneSet, p_stZdxIndex, xI)
+            {
+                hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(_ucZoneType, fn_uwGetIndexFromZdxIndexList(p_stZdxIndex), _hCharacter);
+                if (hGeoObj && xIndex < 10) a10_hTable[xIndex++] = hGeoObj;
+            }
+        }
+    }
+    else
+    {
+        xI = 0;
+        p_stZdxIndex = (p_stZoneSet ? LST2_M_StaticGetFirstElement(&p_stZoneSet->hZdxIndexList) : LST2_C_StaticInvalid);
+        uwCurrentIndexInActivation = (unsigned short)((p_stZdxIndex == LST2_C_StaticInvalid) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
+        while (xI < fn_lGetZdxListNumberOfElements(_ucZoneType, _hCharacter))
+        {
+            ePrivilege = fn_eGetPrivilegedActivationZoneOfCharacter(_ucZoneType, _hCharacter, xI);
+            if ((ePrivilege == 1) || ((ePrivilege == 0) && (uwCurrentIndexInActivation == xI)))
+            {
+                hGeoObj = fn_hGetGeometricZdxOfTypeAtIndex(_ucZoneType, xI, _hCharacter);
+                if (hGeoObj && xIndex < 10) a10_hTable[xIndex++] = hGeoObj;
+            }
+            xI++;
+            if ((p_stZdxIndex != LST2_C_StaticInvalid) && (uwCurrentIndexInActivation < xI))
+            {
+                p_stZdxIndex = LST2_M_StaticGetNextElement(p_stZdxIndex);
+                uwCurrentIndexInActivation = (unsigned short)((p_stZdxIndex == LST2_C_StaticInvalid) ? -1 : fn_uwGetIndexFromZdxIndexList(p_stZdxIndex));
+            }
+        }
+    }
+    COL_fn_hTransformTableOfObjectInOneObjectForGAM(_hTargetObject, a10_hTable, xIndex);
+    return _hTargetObject;
+}
+
 /* 0x00431140 */
 void fn_vFirstTimeInitCollisionGeometricObject(void)
 {

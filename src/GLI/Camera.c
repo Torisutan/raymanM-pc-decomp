@@ -149,6 +149,55 @@ void GLI_xAdjustCameraToViewport( GLD_tdhDevice hDevice, GLD_tdhViewport hViewpo
 #include "GLI/Specif/PC_Proj.h"
 #include "GLI/GLI_BigGlobals.h"
 
+/* 0x0040FC40 */
+void GLI_vGet3DVertexFromScreenPos(GLD_tdstViewportAttributes *p_stVpt, MTH3D_tdstVector *p_stPos3D, MTH_tdxReal xRatioX, MTH_tdxReal xRatioY, MTH_tdxReal xSize)
+{
+    GLI_tdst2DVertex stPos2D, stTrans;
+    GLI_tdstSpecificAttributesFor3D *p_stSpecAttrib3D;
+    GLI_tdstCamera *p_stCam;
+    MTH_tdxReal xScreen, xWidth, xRatio;
+    MTH3D_tdstVector stTemp;
+    MAT_tdstTransformation stMatrix, stInvMatrix;
+
+    xWidth = MTH_M_xLongToReal(p_stVpt->dwWidth);
+    xRatio = xWidth * (1.0f / 640.0f);
+    stPos2D.xX = xRatioX * 640.0f;
+    stPos2D.xY = xRatioY * 480.0f;
+    p_stSpecAttrib3D = (GLI_tdstSpecificAttributesFor3D *)p_stVpt->p_vSpecificToXD;
+    p_stCam = p_stSpecAttrib3D->p_stCam;
+    switch (p_stCam->lCameraMode)
+    {
+        case GLI_C_lIsoCamWithDistorsion:
+        case GLI_C_lIsoCamWithoutDistorsion:
+            xScreen = 0.1f;
+            break;
+        case GLI_C_lPersCamWithDistorsion:
+        case GLI_C_lPersCamWithoutDistorsion:
+            xScreen = xWidth * p_stCam->xScreen * (1.0f / 640.0f);
+            break;
+        default:
+            p_stPos3D->xX = p_stPos3D->xY = p_stPos3D->xZ = MTH_C_ZERO;
+            return;
+    }
+    if (xSize != 0.0)
+    {
+        MTH_tdxReal xInv = 1.0f / xSize;
+
+        stTemp.xX = (stPos2D.xX - 320.0f) / p_stCam->stScale.xX * xInv;
+        stTemp.xY = (stPos2D.xY - 240.0f) / p_stCam->stScale.xY * xInv;
+        stTemp.xZ = (xSize + 1.0f) * xInv * xScreen / (xRatio * xRatio);
+    }
+    else
+    {
+        stTemp.xX = (stPos2D.xX - 320.0f) / p_stCam->stScale.xX;
+        stTemp.xY = (stPos2D.xY - 240.0f) / p_stCam->stScale.xY;
+        stTemp.xZ = MTH_C_ZERO;
+    }
+    GLI_xGetCameraMatrix(p_stCam, &stMatrix);
+    MAT_fn_vInvert(&stInvMatrix, &stMatrix);
+    MAT_fn_vApplyOnVertex(p_stPos3D, &stInvMatrix, &stTemp);
+}
+
 /* 0x00410690 */
 void GLI_fn_vSetCameraMirrorMode(GLI_tdstCamera* p_stCam, unsigned char _bMirrorMode)
 {

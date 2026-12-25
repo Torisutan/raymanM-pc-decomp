@@ -1025,6 +1025,37 @@ void GLI_vSetModifierIntensity(long lParam1, long lParam2)
     }
 }
 
+short FUN_004175A0(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GEO_tdstDoubledIndex *p_stEdge);
+
+void FUN_00417460(void)
+{
+    ACP_tdxIndex xElement;
+    unsigned long ulNbEdges = 0;
+    GEO_tdstDoubledIndex *d_stEdges = (GEO_tdstDoubledIndex *)GLI_BIG_GLOBALS->GLI_aDEF_stColorsRLID;
+    unsigned long i;
+
+    for (xElement = 0; xElement < GLI_BIG_GLOBALS->p_stObj->xNbElements; xElement++)
+    {
+        if (GLI_BIG_GLOBALS->p_stObj->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
+        {
+            GEO_tdstElementIndexedTriangles *p_stElement = (GEO_tdstElementIndexedTriangles *)GLI_BIG_GLOBALS->p_stObj->d_stListOfElements[xElement];
+            GEO_tdstTripledIndex *p_stFace = p_stElement->d_stListOfFacesTripled;
+            GEO_tdstTripledIndex *p_stEdges;
+
+            p_stElement->d_stListOfFacesEdges = p_stEdges = (GEO_tdstTripledIndex *)HMU_fn_p_vMalloc(p_stElement->xNbFaces * sizeof(GEO_tdstTripledIndex), 1);
+            for (i = 0; i < (unsigned long)p_stElement->xNbFaces; p_stFace++, p_stEdges++, i++)
+            {
+                p_stEdges->a3_xIndex[0] = FUN_004175A0(p_stFace->a3_xIndex[0], p_stFace->a3_xIndex[1], &ulNbEdges, d_stEdges);
+                p_stEdges->a3_xIndex[1] = FUN_004175A0(p_stFace->a3_xIndex[1], p_stFace->a3_xIndex[2], &ulNbEdges, d_stEdges);
+                p_stEdges->a3_xIndex[2] = FUN_004175A0(p_stFace->a3_xIndex[0], p_stFace->a3_xIndex[2], &ulNbEdges, d_stEdges);
+            }
+        }
+    }
+    GLI_BIG_GLOBALS->p_stObj->d_stListOfEdgesDI = (GEO_tdstDoubledIndex *)HMU_fn_p_vMalloc(ulNbEdges * sizeof(GEO_tdstDoubledIndex), 1);
+    memcpy(GLI_BIG_GLOBALS->p_stObj->d_stListOfEdgesDI, d_stEdges, ulNbEdges * sizeof(GEO_tdstDoubledIndex));
+    GLI_BIG_GLOBALS->p_stObj->xNbEdgesDI = (ACP_tdxIndex)ulNbEdges;
+}
+
 short FUN_004175A0(short xPoint1, short xPoint2, unsigned long *p_ulNbEdges, GEO_tdstDoubledIndex *p_stEdge)
 {
     unsigned long i;

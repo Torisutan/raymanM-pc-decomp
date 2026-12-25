@@ -212,6 +212,31 @@ void WPG_fn_vReinitAllGraphs(void)
     }
 }
 
+/* 0x004D9210 */
+float WPG_xGetCloserWPDistInGraph(WP_tdstGraph *_hGraph, MTH3D_tdstVector *_p_stPos)
+{
+	MTH3D_tdstVector stWpPos;
+	float xDist, xDistMin;
+	long lNbWp, lIndex, lType;
+	WP_tdhWayPoint hWP;
+
+	lNbWp = WPG_fn_lNumberOfWaypointOfGraph(_hGraph);
+	hWP = WPG_fn_hGetWaypointOfGraph(_hGraph, 0, &lType);
+	WP_fnv_WayPoint_ComputeLocation(hWP, &stWpPos);
+	MTH3D_M_vSubVector(&stWpPos, &stWpPos, _p_stPos);
+	xDistMin = MTH3D_M_xNormVector(&stWpPos);
+	for (lIndex = 1; lIndex < lNbWp; lIndex++)
+	{
+		hWP = WPG_fn_hGetWaypointOfGraph(_hGraph, lIndex, &lType);
+		WP_fnv_WayPoint_ComputeLocation(hWP, &stWpPos);
+		MTH3D_M_vSubVector(&stWpPos, &stWpPos, _p_stPos);
+		xDist = MTH3D_M_xNormVector(&stWpPos);
+		if (xDist < xDistMin)
+			xDistMin = xDist;
+	}
+	return xDistMin;
+}
+
 extern float WPG_xGetCloserWPDistInGraph(WP_tdstGraph* _hGraph, MTH3D_tdstVector* _p_stPos);
 WP_tdHandleOfGraph WPG_fn_hGetNearestGraph(MTH3D_tdstVector *_p_stPos)
 {

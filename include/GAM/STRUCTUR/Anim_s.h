@@ -107,9 +107,10 @@ typedef struct stMorphData
 {
 	unsigned short	uwChannelNumber;
 	unsigned short	uwFrameNumber;
-	unsigned char ucTarget;
-	unsigned char ucMorphingAmount;
-	unsigned short	uwAlign;
+	unsigned char	ucNbTarget;
+	unsigned char	ucAlign[3];
+	short		a_xIndexTargetMT[10];
+	unsigned char	a_ucMorphingAmountMT[10];
 } tdstMorphData;
 
 typedef struct tdstAnim3d_

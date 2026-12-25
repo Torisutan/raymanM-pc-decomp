@@ -7,48 +7,48 @@ LINK 6.00.8447, `-O2 -Gy`).
 
 ## Status
 
-**`RaymanM.exe`**: 7333 game functions (1,280,101 bytes; C++ unwind funclets, import thunks and the statically linked D3DX8 and IJG JPEG libraries excluded). **6455 are byte-exact** (71.12% of the code) and 1 more are written but not yet exact.
+**`RaymanM.exe`**: 7333 game functions (1,280,101 bytes; C++ unwind funclets, import thunks and the statically linked D3DX8 and IJG JPEG libraries excluded). **6549 are byte-exact** (78.13% of the code) and 1 more are written but not yet exact.
 
 | Module | Written | Byte-exact | Exact bytes |
 |---|---:|---:|---:|
 | NET | 1873 | 1873 | 201,846 |
 | SND | 1214 | 1214 | 133,249 |
-| AI | 967 | 967 | 196,815 |
-| GAM | 859 | 858 | 93,577 |
-| GLI | 319 | 319 | 44,075 |
+| AI | 1009 | 1009 | 244,904 |
+| GAM | 879 | 878 | 103,355 |
+| GLI | 321 | 321 | 44,752 |
 | ORB | 189 | 189 | 14,594 |
 | IPT | 175 | 175 | 16,835 |
 | AGO | 128 | 128 | 54,559 |
-| MEC | 96 | 96 | 33,924 |
+| MEC | 110 | 110 | 58,593 |
 | FIL | 69 | 69 | 13,993 |
 | INO | 62 | 62 | 12,421 |
-| GEO | 56 | 56 | 10,314 |
-| COL | 50 | 50 | 12,848 |
+| GEO | 57 | 57 | 10,741 |
+| COL | 53 | 53 | 14,400 |
 | HIE | 47 | 47 | 9,043 |
-| SCT | 40 | 40 | 4,496 |
-| INT | 30 | 30 | 15,732 |
+| SCT | 41 | 41 | 4,767 |
+| INT | 31 | 31 | 16,204 |
 | Mat | 30 | 30 | 11,924 |
 | PLD | 25 | 25 | 5,125 |
 | HMU | 24 | 24 | 1,624 |
+| SAI | 21 | 21 | 1,775 |
+| TXT | 21 | 21 | 2,794 |
 | VID | 21 | 21 | 3,153 |
-| SAI | 20 | 20 | 1,112 |
 | MMG | 18 | 18 | 2,244 |
 | TMR | 18 | 18 | 3,219 |
 | IPO | 17 | 17 | 2,823 |
 | GMT | 16 | 16 | 322 |
-| TXT | 16 | 16 | 1,037 |
 | VIG | 16 | 16 | 1,992 |
-| ISI | 11 | 11 | 858 |
+| ISI | 13 | 13 | 1,546 |
 | MOR | 11 | 11 | 1,186 |
 | ERM | 8 | 8 | 818 |
 | SHW | 6 | 6 | 2,536 |
 | SPO | 6 | 6 | 725 |
 | RND | 5 | 5 | 351 |
 | MTH | 4 | 4 | 353 |
+| RAY | 4 | 4 | 858 |
 | MNC | 3 | 3 | 133 |
 | GliGlou | 2 | 2 | 31 |
 | PCS | 2 | 2 | 63 |
-| RAY | 2 | 2 | 218 |
 | PIC | 1 | 1 | 259 |
 
 _Generated on 2026-12-25._

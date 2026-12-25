@@ -1607,3 +1607,59 @@ tdstNodeInterpret * CAM_fn_p_stCameraSetTransparencyFlag(HIE_tdstSuperObject * p
     CAM_fn_vSetTransparencyFlag(hCineinfo, stValue.uParam.ucValue);
     return p_stTree;
 }
+
+extern void MAT_fn_vRotateAroundAxisNoTranslation(MAT_tdstTransformation *, MTH3D_tdstVector *, MTH_tdxReal);
+
+/* 0x004EA2B0 */
+tdstNodeInterpret *CAM_fn_p_stUpdatePosition2(HIE_tdstSuperObject *_hSuperObjPerso, tdstNodeInterpret *p_stTree)
+{
+	MS_tdxHandleToCineinfo hCineinfo;
+	MS_tdxHandleToDynam hDynam;
+	MTH3D_tdstVector stVertical, stHorizontal, stSight;
+	MAT_tdstTransformation *hLocal, *hGlobal;
+
+	hCineinfo = M_GetMSHandle(_hSuperObjPerso, Cineinfo);
+	hLocal = _hSuperObjPerso->hLocalMatrix;
+	hGlobal = _hSuperObjPerso->hGlobalMatrix;
+
+	CAM_fn_vSetLightComputation(hCineinfo, TRUE);
+	CAM_fn_vSetCineinfoWorkFromCurrent(hCineinfo);
+
+	POS_fn_vSetTranslationVector(hLocal, &hCineinfo->stForcePosition);
+	if (hGlobal->eType == MAT_eTransform_Identity)
+		hGlobal->eType = MAT_eTransform_Translation;
+	MTH4D_fn_vCopy3DTo4DVector(&hGlobal->stTransformMatrix.stCol_3, &hCineinfo->stForcePosition);
+
+	MTH3D_M_vCopyVector(&stVertical, &hCineinfo->stForceRefAxisZ);
+	if (MTH3D_M_bIsNullVector(&stVertical))
+	{
+		stVertical.xX = stVertical.xY = 0.0f;
+		stVertical.xZ = 1.0f;
+	}
+	MTH3D_M_vSubVector(&stSight, &hCineinfo->stForceTarget, &hCineinfo->stForcePosition);
+	if (!MTH3D_M_bIsNullVector(&stSight))
+	{
+		MTH3D_M_vNormalizeVector(&stSight, &stSight);
+	}
+	else
+	{
+		stSight.xX = 1.0f;
+		stSight.xY = stSight.xZ = 0.0f;
+	}
+	MTH3D_M_vCrossProductVectorWithoutBuffer(&stHorizontal, &stVertical, &stSight);
+	MTH3D_M_vNormalizeVector(&stHorizontal, &stHorizontal);
+	MTH3D_M_vCrossProductVectorWithoutBuffer(&stVertical, &stSight, &stHorizontal);
+	MTH3D_M_vNegVector(&stSight, &stSight);
+	MAT_fn_vSetRotationVectors(hLocal, &stHorizontal, &stSight, &stVertical);
+	MTH3D_M_vSetVectorElements(&stSight, 0.0f, -1.0f, 0.0f);
+	MAT_fn_vRotateAroundAxisNoTranslation(hLocal, &stSight, MTH_M_xDegToRad(hCineinfo->hCurrent->xAngleShiftAlpha));
+	*hGlobal = *hLocal;
+
+	hDynam = M_GetMSHandle(_hSuperObjPerso, Dynam);
+	if (hDynam)
+	{
+		DNM_M_vDynamicsSetInit(fn_p_stDynamGetDynamics(hDynam), TRUE);
+	}
+	fn_vSectInfoInitForSingleCharacter(_hSuperObjPerso, (MTH3D_tdstVector *)&hGlobal->stTransformMatrix.stCol_3);
+	return p_stTree;
+}

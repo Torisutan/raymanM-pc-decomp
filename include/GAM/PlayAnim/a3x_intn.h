@@ -8,9 +8,7 @@ typedef struct tdstA3dGENERAL_ForTransitions_
 	unsigned short uwPrevious;
 	unsigned short uwNext;
 	unsigned short uwPreviousFrame;
-	unsigned short uwNextFrame;
 	unsigned short uwNumberOfMorphData;
-	unsigned short uwNoSpeed;
 	float xNLParameter;
 } tdstA3dGENERAL_ForTransitions;
 

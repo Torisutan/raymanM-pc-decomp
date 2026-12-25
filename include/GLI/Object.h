@@ -65,7 +65,8 @@ void
                        ACP_tdxHandleOfMaterial hMaterial);
 
 extern CPA_EXPORT void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stObj,
-                                GEO_tdstColor *Tab_stColor);
+                                GEO_tdstColor *Tab_stColor,
+                                long bShadows);
 
 extern char g_GLI_bForceAAAColor;
 
