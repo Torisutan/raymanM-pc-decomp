@@ -64,6 +64,11 @@ void usnd::CActorResData::FUN_00472110(const CUUID &ro_Id)
     m_oPrograms.insert(CIdObjPtr<CProgramResData>(ro_Id));
 }
 
+void usnd::CActorResData::FUN_00472250(CVarData *po_Data, const sstring &ro_Name)
+{
+    m_oVars.insert(CVarDataMap::V(ro_Name, po_Data));
+}
+
 void usnd::CActorResData::FUN_004723D0(void)
 {
     for (CVarDataMap::iterator it = m_oVars.begin(); it != m_oVars.end(); ++it)

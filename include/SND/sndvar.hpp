@@ -295,6 +295,7 @@ typedef smap<const char *, CVar *, CStringIsLess> CVarPtrMap;
 
 struct CGlobalVarMap : public CVarPtrMap
 {
+    iterator find(const char *const &sz_Name) { return CVarPtrMap::find(sz_Name); }
 };
 
 class CGlobalVarAccess : public CVarAccess

@@ -1,6 +1,10 @@
 #include "NET/netgamedb.hpp"
+#include "NET/netgamelog.hpp"
 #include <stdarg.h>
+#include <stdio.h>
 #include <string.h>
+
+extern CUnknown0056EDA0 *g_poUnknown0076621C;
 
 CUnknown00562C40::CUnknown00562C40(const CUnknown00562C40 *po_Result)
 {
@@ -127,4 +131,70 @@ clDataList *CUnknown00562F80::FUN_005631B0(void)
     if (m_poValues)
         po_List->FUN_00557E90(m_poValues);
     return po_List;
+}
+
+void CUnknown00562F80::FUN_00563270(int iId)
+{
+    char    a16_cDigits[16] = { '0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'a', 'b', 'c', 'd', 'e', 'f' };
+    tString oText;
+    char    a20_cId[20];
+
+    sprintf(a20_cId, "%d : ", iId);
+    oText = tString(a20_cId) + tString(m_szText) + " - Params = ";
+    if (m_poValues == NULL)
+        oText += "NONE";
+    else
+    {
+        int iType = 0;
+        int iSize = 0;
+        int iNb = m_poValues->fv_iGetNbElements() / 5U;
+
+        for (int iValue = 0; iValue < iNb; iValue++)
+        {
+            m_poValues->FUN_00558410(&iSize, iValue * 5 + 2);
+            m_poValues->FUN_00558410(&iType, iValue * 5);
+
+            unsigned char *p_ucData = (unsigned char *)FUN_0049CB30(iSize + 1);
+            char          *szValue;
+
+            memset(p_ucData, 0, iSize + 1);
+            m_poValues->FUN_00558740(p_ucData, iSize, iValue * 5 + 4);
+            switch (iType)
+            {
+            case 4:
+                szValue = (char *)FUN_0049CB30(11);
+                sprintf(szValue, "%d", *(int *)p_ucData);
+                break;
+            case 7:
+                szValue = (char *)FUN_0049CB30(65);
+                sprintf(szValue, "%f", *(float *)p_ucData);
+                break;
+            case -2:
+            {
+                int iByte;
+
+                szValue = (char *)FUN_0049CB30(iSize * 2 + 3);
+                strcpy(szValue, "0x");
+                szValue[2] = a16_cDigits[p_ucData[0] >> 4];
+                szValue[3] = a16_cDigits[p_ucData[0] % 16];
+                for (iByte = 1; iByte < iSize; iByte++)
+                {
+                    szValue[iByte * 2 + 2] = a16_cDigits[p_ucData[iByte] >> 4];
+                    szValue[iByte * 2 + 3] = a16_cDigits[p_ucData[iByte] % 16];
+                }
+                szValue[iByte * 2 + 2] = 0;
+                break;
+            }
+            default:
+                szValue = (char *)FUN_0049CB30(iSize + 1);
+                memset(szValue, 0, iSize + 1);
+                memcpy(szValue, p_ucData, iSize);
+                break;
+            }
+            oText += " [" + tString(szValue) + "] ";
+            FUN_0049CB70(szValue);
+            FUN_0049CB70(p_ucData);
+        }
+    }
+    g_poUnknown0076621C->FUN_0056F8F0(0, "printQuery()", "PLAYER", "DEBUG", oText.c_str());
 }

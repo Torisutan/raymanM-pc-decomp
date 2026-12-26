@@ -653,6 +653,223 @@ void FUN_00426090(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
     FUN_004254B0();
 }
 
+typedef struct GLI_tdstQuadTriangle_
+{
+    float a3_a4_xPoint[3][4];
+    GEO_tdstColor a3_stColor[3];
+    MTH2D_tdstVector a3_stUV[3];
+} GLI_tdstQuadTriangle;
+
+typedef struct GLI_tdstQuadBuffer_
+{
+    unsigned long ulNbParticles;
+    unsigned long a3_ulUnknown04[3];
+    GLI_tdstQuadParticle a_stParticle[0x2000];
+} GLI_tdstQuadBuffer;
+
+extern struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
+extern void *IPO_fn_hGetRadiosity(struct IPO_tdstInstanciatedPhysicalObject_ *_hInstanciatedPhysicalObject);
+extern ISI_tdstColor *ISI_fn_dGetVertexRLI(void *_hISI);
+extern long FUN_004154D0(struct GLI_tdstMaterial_ *_hMaterial);
+extern long FUN_00415500(struct GLI_tdstMaterial_ *_hMaterial);
+extern unsigned long FUN_00429D60(GLI_tdstQuadParticle *d_stOut, unsigned long ulMaxNb, GLI_tdstQuadTriangle *p_stTri, float xStepU, float xStepV, float xNoise);
+extern void FUN_00429D00(GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
+extern float GLI_g_a512_fUnknown84B720[];
+extern unsigned char GLI_g_bDrawingSprites;
+extern long DAT_006152CC, DAT_006152D0, DAT_005AF0F0;
+extern unsigned long DAT_006152BC, DAT_006152E0;
+void FUN_00425540(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
+void FUN_00425750(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
+void FUN_00425C30(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
+
+#define GLI_M_vRLIToColor(p_stDest, p_stSource, p_fTable) \
+{ \
+    p_stRLI = (p_stSource); \
+    xR = p_stRLI->xRed * (1.0f / 255.0f); \
+    xG = p_stRLI->xGreen * (1.0f / 255.0f); \
+    xB = p_stRLI->xBlue * (1.0f / 255.0f); \
+    if (*(long *)&xR & 0x80000000) \
+        xR = 0.0f; \
+    if (*(long *)&xG & 0x80000000) \
+        xG = 0.0f; \
+    if (*(long *)&xB & 0x80000000) \
+        xB = 0.0f; \
+    xCoef = (MTH_M_xMax(xR, MTH_M_xMax(xG, xB)) + MTH_M_xMin(xR, MTH_M_xMin(xG, xB))) * 0.25f; \
+    if (xCoef <= 0.5f) \
+        xCoef = (p_fTable)[-(long)(xCoef * -255.0f)]; \
+    else \
+        xCoef = 1.0f; \
+    (p_stDest)->xR = xR * xCoef * xR; \
+    (p_stDest)->xG = xG * xCoef * xG; \
+    (p_stDest)->xB = xB * xCoef * xB; \
+    (p_stDest)->xA = p_stRLI->xAlpha * (1.0f / 255.0f) + 1.0f; \
+    if ((p_stDest)->xR < 0.0f) \
+        (p_stDest)->xR = 0.0f; \
+    else if ((p_stDest)->xR > 1.0f) \
+        (p_stDest)->xR = 1.0f; \
+    if ((p_stDest)->xG < 0.0f) \
+        (p_stDest)->xG = 0.0f; \
+    else if ((p_stDest)->xG > 1.0f) \
+        (p_stDest)->xG = 1.0f; \
+    if ((p_stDest)->xB < 0.0f) \
+        (p_stDest)->xB = 0.0f; \
+    else if ((p_stDest)->xB > 1.0f) \
+        (p_stDest)->xB = 1.0f; \
+    if ((p_stDest)->xA < 0.0f) \
+        (p_stDest)->xA = 0.0f; \
+    else if ((p_stDest)->xA > 1.0f) \
+        (p_stDest)->xA = 1.0f; \
+}
+
+void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
+{
+    GLI_tdstQuadParticle a_stParticle[0x2000];
+    GLI_tdstQuadTriangle stTriangle;
+    GLI_tdstQuadParticle *d_stParticle;
+    GLI_tdstQuadBuffer *p_stBuffer;
+    GLI_tdstQuadBuffer *p_stNewBuffer = NULL;
+    MTH3D_tdstVector *d_stPoint;
+    GEO_tdstTripledIndex *p_stIndex, *p_stIndexUV;
+    ACP_tdst2DUVValues *d_stUV;
+    void *hRLI;
+    float xDist, xStepU, xStepV, xNoise, xScrollU, xScrollV;
+    unsigned long ulNbParticles = 0;
+    unsigned long ulFace;
+    long bStatic = 0;
+    long lA, lB, lC;
+    float xR, xG, xB, xCoef;
+    ISI_tdstColor *p_stRLI;
+
+    d_stPoint = GLI_BIG_GLOBALS->p_stObj->d_stListOfPoints;
+    p_stBuffer = (GLI_tdstQuadBuffer *)p_stElement->ulUnknown2C;
+    if (GLI_g_hCurrentIPO)
+        hRLI = IPO_fn_hGetRadiosity(GLI_g_hCurrentIPO);
+    else
+        hRLI = NULL;
+    xDist = FUN_00426620(d_stPoint);
+    DAT_006152CC = 0;
+    DAT_006152B8 = 0;
+    if (xDist > 5000.0f)
+        return;
+    DAT_006152D0 = 0;
+    if (FUN_004154D0((struct GLI_tdstMaterial_ *)p_stElement->hMaterial))
+        DAT_006152D0 = 1;
+    DAT_005AF0F0 = 0;
+    if (FUN_00415500((struct GLI_tdstMaterial_ *)p_stElement->hMaterial))
+        DAT_005AF0F0 = 1;
+    if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[0].a2_fSpeedTrans[0] == 0.0f && ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[0].a2_fSpeedTrans[1] == 0.0f)
+        bStatic = 1;
+    if (p_stBuffer != NULL && bStatic)
+    {
+        ulNbParticles = p_stBuffer->ulNbParticles;
+        d_stParticle = p_stBuffer->a_stParticle;
+    }
+    else
+    {
+        if (p_stBuffer == NULL && bStatic)
+        {
+            p_stBuffer = (GLI_tdstQuadBuffer *)HMU_fn_p_vMalloc(sizeof(GLI_tdstQuadBuffer), 1);
+            for (ulFace = 0; ulFace < 5; ulFace++)
+                ((GLI_tdstElementBuffers *)p_stBuffer)->a5_p_stUVBuffer[ulFace] = NULL;
+            d_stParticle = p_stBuffer->a_stParticle;
+            p_stNewBuffer = p_stBuffer;
+            p_stElement->ulUnknown2C = (unsigned long)p_stBuffer;
+        }
+        else
+            d_stParticle = a_stParticle;
+        xStepU = ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->stDiffuse.xR;
+        xStepV = ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->stDiffuse.xG;
+        xNoise = ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->stAmbient.xB;
+        if (xStepU <= 0.1f)
+            xStepU = 0.1f;
+        if (xStepV <= 0.1f)
+            xStepV = 0.1f;
+        p_stIndex = p_stElement->d_stListOfFacesTripled;
+        p_stIndexUV = p_stElement->d_stListOfFacesTripledIndexUV;
+        d_stUV = p_stElement->d_stListOfElementUV;
+        xScrollU = DAT_00628860 * ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[0].a2_fSpeedTrans[0] * 1000.0f;
+        xScrollV = DAT_00628860 * ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[0].a2_fSpeedTrans[1] * 1000.0f;
+        for (ulFace = 0; ulFace < p_stElement->xNbFaces; ulFace++)
+        {
+            lA = p_stIndex->a3_xIndex[0];
+            lB = p_stIndex->a3_xIndex[1];
+            lC = p_stIndex->a3_xIndex[2];
+            MTH3D_M_vCopyVector((MTH3D_tdstVector *)stTriangle.a3_a4_xPoint[0], &d_stPoint[lA]);
+            MTH3D_M_vCopyVector((MTH3D_tdstVector *)stTriangle.a3_a4_xPoint[1], &d_stPoint[lB]);
+            MTH3D_M_vCopyVector((MTH3D_tdstVector *)stTriangle.a3_a4_xPoint[2], &d_stPoint[lC]);
+            if (hRLI == NULL)
+            {
+                stTriangle.a3_stColor[0].xR = 1.0f;
+                stTriangle.a3_stColor[0].xG = 1.0f;
+                stTriangle.a3_stColor[0].xB = 1.0f;
+                stTriangle.a3_stColor[0].xA = 0.1f;
+                stTriangle.a3_stColor[1].xR = 1.0f;
+                stTriangle.a3_stColor[1].xG = 1.0f;
+                stTriangle.a3_stColor[1].xB = 1.0f;
+                stTriangle.a3_stColor[1].xA = 0.1f;
+                stTriangle.a3_stColor[2].xR = 1.0f;
+                stTriangle.a3_stColor[2].xG = 1.0f;
+                stTriangle.a3_stColor[2].xB = 1.0f;
+                stTriangle.a3_stColor[2].xA = 0.1f;
+            }
+            else
+            {
+                GLI_M_vRLIToColor(&stTriangle.a3_stColor[0], &ISI_fn_dGetVertexRLI(hRLI)[lA], GLI_g_a512_fUnknown84B720);
+                GLI_M_vRLIToColor(&stTriangle.a3_stColor[1], &ISI_fn_dGetVertexRLI(hRLI)[lB], GLI_g_a512_fUnknown84B720);
+                GLI_M_vRLIToColor(&stTriangle.a3_stColor[2], &ISI_fn_dGetVertexRLI(hRLI)[lC], GLI_g_a512_fUnknown84B720);
+            }
+            stTriangle.a3_stUV[0].xX = d_stUV[p_stIndexUV->a3_xIndex[0]].xU + xScrollU;
+            stTriangle.a3_stUV[0].xY = d_stUV[p_stIndexUV->a3_xIndex[0]].xV + xScrollV;
+            stTriangle.a3_stUV[1].xX = d_stUV[p_stIndexUV->a3_xIndex[1]].xU + xScrollU;
+            stTriangle.a3_stUV[1].xY = d_stUV[p_stIndexUV->a3_xIndex[1]].xV + xScrollV;
+            stTriangle.a3_stUV[2].xX = d_stUV[p_stIndexUV->a3_xIndex[2]].xU + xScrollU;
+            stTriangle.a3_stUV[2].xY = d_stUV[p_stIndexUV->a3_xIndex[2]].xV + xScrollV;
+            ulNbParticles += FUN_00429D60(&d_stParticle[ulNbParticles], 0x1FFF - ulNbParticles, &stTriangle, xStepU, xStepV, xNoise);
+            p_stIndex++;
+            p_stIndexUV++;
+        }
+        FUN_00429D00(d_stParticle, ulNbParticles);
+        if (bStatic)
+        {
+            d_stParticle = p_stBuffer->a_stParticle;
+            p_stNewBuffer->ulNbParticles = ulNbParticles;
+        }
+    }
+    DAT_006152E0 += ulNbParticles;
+    if (xDist <= 40.0f)
+        DAT_006152C8 = ulNbParticles;
+    else
+        DAT_006152C8 = (unsigned long)((1.0f - (xDist - 40.0f) * (1.0f / 4960.0f)) * ulNbParticles);
+    DAT_006152B8 = ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->uwNumberOfDisplayNode ? ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->uwNumberOfDisplayNode : 1;
+    GLI_g_bDrawingSprites = 1;
+    for (DAT_006152BC = 0; DAT_006152BC < DAT_006152B8; DAT_006152BC++)
+    {
+        if (DAT_005AF0F0)
+        {
+            if (DAT_006152D0)
+            {
+                GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
+                if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
+                    FUN_00426090((GLI_tdstQuadGenerator *)p_stElement->hMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+            }
+            else if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
+                FUN_00425C30((GLI_tdstQuadGenerator *)p_stElement->hMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+        }
+        else
+        {
+            if (DAT_006152D0)
+            {
+                GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
+                if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
+                    FUN_00425750((GLI_tdstQuadGenerator *)p_stElement->hMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+            }
+            else if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
+                FUN_00425540((GLI_tdstQuadGenerator *)p_stElement->hMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+        }
+    }
+    GLI_g_bDrawingSprites = 0;
+}
+
 /* 0x00427870 */
 void GLI_vDisplaySerialParticleRain(GLD_tdstViewportAttributes *p_stViewportAttributes, AGO2_RainParticle *pParticleArray, int NumberOfParticles, void *pMaterial, float sx, float sy)
 {

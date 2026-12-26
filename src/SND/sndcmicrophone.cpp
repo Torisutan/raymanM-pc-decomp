@@ -2,9 +2,6 @@
 
 using namespace usnd;
 
-inline usnd::V3Ds::V3Ds(float f_X, float f_Y, float f_Z) : fX(f_X), fY(f_Y), fZ(f_Z) {}
-inline usnd::C3DDirection::C3DDirection(void) : m_oFront(0.0f, 0.0f, 1.0f), m_oTop(0.0f, 1.0f, 0.0f) {}
-
 /* 0x004854F0 */
 usnd::CMicrophone::CMicrophone(void)
 {

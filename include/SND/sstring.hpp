@@ -85,7 +85,7 @@ template <class T, class A> struct sstring_base
         if (poPtr != 0)
             A::deallocate(poPtr, uiCount);
     }
-    size_t max_size(void) const { return (size_t)-1 / sizeof(T) - 1; }
+    static size_t max_size(void) { return (size_t)-1 / sizeof(T) - 1; }
     void _M_allocate_block(size_t uiSize)
     {
         if (uiSize <= max_size())
@@ -123,7 +123,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
 {
     explicit sbasic_string(const A &ro_Alloc = A()) : sstring_base<T, A>(ro_Alloc, 8) { _M_terminate_string(); }
     sbasic_string(const T *czString, const A &ro_Alloc = A()) : sstring_base<T, A>(ro_Alloc) { _M_range_initialize(czString, czString + strlen(czString)); }
-    sbasic_string(const sbasic_string &ro_String) : sstring_base<T, A>(ro_String.get_allocator()) { _M_range_initialize(ro_String._M_start, ro_String._M_finish); }
+    sbasic_string(const sbasic_string &ro_String) : sstring_base<T, A>(ro_String.get_allocator()) { _M_range_initialize(ro_String.begin(), ro_String.end()); }
     static void _S_destroy(T *poFirst, T *poLast) {}
     ~sbasic_string() { _S_destroy(_M_start, _M_finish + 1); }
     A get_allocator(void) const { return sstring_base<T, A>::get_allocator(); }
@@ -210,7 +210,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     void reserve(size_t uiSize);
     sbasic_string &append(const T *czFirst, const T *czLast);
     sbasic_string &append(size_t uiCount, T cChar);
-    sbasic_string &append(const sbasic_string &ro_String) { return append(ro_String._M_start, ro_String._M_finish); }
+    sbasic_string &append(const sbasic_string &ro_String) { return append(ro_String.begin(), ro_String.end()); }
     sbasic_string &operator+=(const sbasic_string &ro_String) { return append(ro_String); }
     sbasic_string &operator+=(const T *czString) { return append(czString, czString + strlen(czString)); }
     static int _M_compare(const T *czFirst1, const T *czLast1, const T *czFirst2, const T *czLast2)
@@ -225,7 +225,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
 
 template <class T, class A> inline bool operator<(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
 {
-    return sbasic_string<T, A>::_M_compare(ro_Left._M_start, ro_Left._M_finish, ro_Right._M_start, ro_Right._M_finish) < 0;
+    return sbasic_string<T, A>::_M_compare(ro_Left.begin(), ro_Left.end(), ro_Right.begin(), ro_Right.end()) < 0;
 }
 
 template <class T, class A> inline bool operator==(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)

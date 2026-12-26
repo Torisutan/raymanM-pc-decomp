@@ -249,9 +249,9 @@ public:
     };
     clData(int iType) : m_iType(iType) {}
     virtual ~clData() {}
-    virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent) = 0;
-    virtual void fv_vPrintAll(_STL::ostream &r_oStream, int iIndent) { fv_vPrintLong(r_oStream, iIndent); }
-    virtual void fv_vPrintShort(_STL::ostream &r_oStream) = 0;
+    virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent) const = 0;
+    virtual void fv_vPrintAll(_STL::ostream &r_oStream, int iIndent) const { fv_vPrintLong(r_oStream, iIndent); }
+    virtual void fv_vPrintShort(_STL::ostream &r_oStream) const = 0;
     virtual void fv_vPrint(void) = 0;
     virtual int  fv_iGetSize(void) = 0;
     int m_iType;
@@ -265,7 +265,7 @@ class clDataStr : public clData, public tString
 public:
     clDataStr(const char *szText = "") : clData(C_iText), tString(szText) {}
     clDataStr(const clDataStr *po_Text) : clData(C_iText) { append(*(const tString *)po_Text); }
-    virtual ~clDataStr() {}
+    virtual ~clDataStr();
     clDataStr &operator=(const char *szText)
     {
         *(tString *)this = szText;
@@ -281,10 +281,10 @@ public:
         if (po_Text != this)
             fn_vSet(*(const tString *)po_Text);
     }
-    virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent);
-    virtual void fv_vPrintShort(_STL::ostream &r_oStream) { r_oStream << '"' << *this << "\" "; }
-    virtual void fv_vPrint(void) { printf("\"%s\" ", c_str()); }
-    virtual int  fv_iGetSize(void) { return size(); }
+    virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent) const;
+    virtual void fv_vPrintShort(_STL::ostream &r_oStream) const;
+    virtual void fv_vPrint(void);
+    virtual int  fv_iGetSize(void);
 };
 
 class clDataBin : public clData, public ExtAlloc::vector<char>
@@ -292,13 +292,13 @@ class clDataBin : public clData, public ExtAlloc::vector<char>
 public:
     clDataBin(void) : clData(C_iBytes) {}
     clDataBin(const clDataBin *po_Data) : clData(C_iBytes) { insert(begin(), po_Data->begin(), po_Data->end()); }
-    virtual ~clDataBin() {}
-    virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent);
-    virtual void fv_vPrintShort(_STL::ostream &r_oStream);
+    virtual ~clDataBin();
+    virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent) const;
+    virtual void fv_vPrintShort(_STL::ostream &r_oStream) const;
     virtual void fv_vPrint(void);
-    virtual int  fv_iGetSize(void) { return size(); }
+    virtual int  fv_iGetSize(void);
     virtual void fv_vSet(const char *p_cData, int iSize);
-    virtual void clear(void) { erase(begin(), end()); }
+    virtual void clear(void);
     void FUN_00556B00(const tBytes &r_oData);
     void fn_vSet(const clDataBin *po_Data)
     {
@@ -316,16 +316,16 @@ public:
         m_lValue = po_Long->m_lValue;
         m_ulNetValue = po_Long->m_ulNetValue;
     }
-    virtual ~clDataLong() {}
+    virtual ~clDataLong();
     void fn_vSetNet(unsigned long ulNetValue)
     {
         m_lValue = ntohl(ulNetValue);
         m_ulNetValue = ulNetValue;
     }
-    virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent);
-    virtual void fv_vPrintShort(_STL::ostream &r_oStream) { r_oStream << " L" << m_lValue << " "; }
-    virtual void fv_vPrint(void) { printf(" L%d ", m_lValue); }
-    virtual int  fv_iGetSize(void) { return sizeof(m_lValue); }
+    virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent) const;
+    virtual void fv_vPrintShort(_STL::ostream &r_oStream) const;
+    virtual void fv_vPrint(void);
+    virtual int  fv_iGetSize(void);
     unsigned long m_ulNetValue;
     long          m_lValue;
 };
@@ -336,9 +336,9 @@ public:
     clDataList(void) : clData(C_iList) {}
     clDataList(const clDataList *po_List);
     virtual ~clDataList() {}
-    virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent);
-    virtual void fv_vPrintAll(_STL::ostream &r_oStream, int iIndent);
-    virtual void fv_vPrintShort(_STL::ostream &r_oStream);
+    virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent) const;
+    virtual void fv_vPrintAll(_STL::ostream &r_oStream, int iIndent) const;
+    virtual void fv_vPrintShort(_STL::ostream &r_oStream) const;
     virtual void fv_vPrint(void);
     virtual int  fv_iGetSize(void);
     virtual int  fv_iGetNbElements(void);
@@ -941,5 +941,9 @@ public:
     CMsgQueue         m_oSessionQueue;
     CUnknown005958F0 *m_poSession;
 };
+
+#ifndef NET_NETGAMEDATA_CPP
+#include "NET/netgamedatainl.hpp"
+#endif
 
 #endif

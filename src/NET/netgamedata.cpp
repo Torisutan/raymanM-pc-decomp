@@ -2,12 +2,13 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#define NET_NETGAMEDATA_CPP
 #include "NET/netgame.hpp"
 
 using _STL::ostream;
 using _STL::ios;
 
-void clDataStr::fv_vPrintLong(ostream &r_oStream, int iIndent)
+void clDataStr::fv_vPrintLong(ostream &r_oStream, int iIndent) const
 {
     tString oIndent(iIndent, ' ');
 
@@ -29,10 +30,10 @@ void clDataBin::FUN_00556B00(const tBytes &r_oData)
     }
 }
 
-void clDataBin::fv_vPrintLong(ostream &r_oStream, int iIndent)
+void clDataBin::fv_vPrintLong(ostream &r_oStream, int iIndent) const
 {
-    tString  oIndent(iIndent, ' ');
-    iterator p_cByte;
+    tString        oIndent(iIndent, ' ');
+    const_iterator p_cByte;
 
     r_oStream << oIndent << "Binary->{";
     p_cByte = begin();
@@ -48,7 +49,7 @@ void clDataBin::fv_vPrintLong(ostream &r_oStream, int iIndent)
     r_oStream << "}\n";
 }
 
-void clDataBin::fv_vPrintShort(ostream &r_oStream)
+void clDataBin::fv_vPrintShort(ostream &r_oStream) const
 {
     long  lValue;
     short wValue;
@@ -107,7 +108,7 @@ void clDataBin::fv_vSet(const char *p_cData, int iSize)
         push_back(*p_cByte);
 }
 
-void clDataLong::fv_vPrintLong(ostream &r_oStream, int iIndent)
+void clDataLong::fv_vPrintLong(ostream &r_oStream, int iIndent) const
 {
     tString oIndent(iIndent, ' ');
 
@@ -176,9 +177,38 @@ void clDataList::FUN_00557410(const clDataList *po_List)
     }
 }
 
-void clDataList::fv_vPrintShort(ostream &r_oStream)
+void clDataList::fv_vPrintAll(ostream &r_oStream, int iIndent) const
 {
-    iterator oIt = begin();
+    tString        oIndent(iIndent, ' ');
+    const_iterator oIt = begin();
+
+    r_oStream << oIndent;
+    r_oStream << "[\n";
+    for (; oIt != end(); oIt++)
+        (*oIt)->fv_vPrintAll(r_oStream, iIndent + 2);
+    r_oStream << oIndent;
+    r_oStream << "]\n";
+}
+
+void clDataList::fv_vPrintLong(ostream &r_oStream, int iIndent) const
+{
+    tString        oIndent(iIndent, ' ');
+    const_iterator oIt = begin();
+
+    r_oStream << oIndent;
+    r_oStream << "[\n";
+    for (; oIt != end(); oIt++)
+    {
+        if ((*oIt)->m_iType != C_iList)
+            (*oIt)->fv_vPrintLong(r_oStream, iIndent + 2);
+    }
+    r_oStream << oIndent;
+    r_oStream << "]\n";
+}
+
+void clDataList::fv_vPrintShort(ostream &r_oStream) const
+{
+    const_iterator oIt = begin();
 
     r_oStream << '[';
     for (; oIt != end(); ++oIt)
@@ -302,6 +332,91 @@ bool clDataList::FUN_00558140(clDataList *po_List, unsigned int uiIndex)
     else
         bError = true;
     return bError ? false : true;
+}
+
+bool clDataList::FUN_005581C0(char *szText, int iIndex)
+{
+    clDataStr oText;
+    bool      bOk = FUN_00557FB0(&oText, iIndex);
+
+    if (bOk)
+        strcpy(szText, oText.c_str());
+    return bOk;
+}
+
+bool clDataList::FUN_005582D0(char *szText, int iIndex, int iSize)
+{
+    clDataStr oText;
+    bool      bOk = FUN_00557FB0(&oText, iIndex);
+
+    if (bOk)
+    {
+        strncpy(szText, oText.c_str(), iSize);
+        if (oText.size() >= iSize)
+        {
+            szText[iSize - 1] = 0;
+            return false;
+        }
+    }
+    return bOk;
+}
+
+bool clDataList::FUN_00558410(int *p_iValue, int iIndex)
+{
+    clDataStr oText;
+    bool      bOk = FUN_00557FB0(&oText, iIndex);
+
+    if (bOk)
+        *p_iValue = atoi(oText.c_str());
+    return bOk;
+}
+
+bool clDataList::FUN_00558520(short *p_wValue, int iIndex)
+{
+    clDataStr oText;
+    bool      bOk = FUN_00557FB0(&oText, iIndex);
+
+    if (bOk)
+        *p_wValue = atoi(oText.c_str());
+    return bOk;
+}
+
+bool clDataList::FUN_00558630(char *p_cValue, int iIndex)
+{
+    clDataStr oText;
+    bool      bOk = FUN_00557FB0(&oText, iIndex);
+
+    if (bOk)
+        *p_cValue = atoi(oText.c_str());
+    return bOk;
+}
+
+bool clDataList::FUN_00558740(void *p_vValue, int iSize, int iIndex)
+{
+    clDataBin oData;
+    bool      bOk = FUN_005580B0(&oData, iIndex);
+
+    if (bOk)
+        bOk &= iSize == oData.size();
+    if (bOk)
+        _STL::copy(oData.begin(), oData.end(), (char *)p_vValue);
+    return bOk;
+}
+
+bool clDataList::FUN_00558830(void *p_vValue, int iIndex, unsigned int uiSize)
+{
+    clDataBin    oData;
+    bool         bOk = FUN_005580B0(&oData, iIndex);
+
+    if (bOk)
+        bOk &= oData.size() <= uiSize;
+
+    unsigned int uiCount = min(uiSize, oData.size());
+
+    memset(p_vValue, 0, uiSize);
+    if (bOk)
+        _STL::copy(oData.begin(), oData.begin() + uiCount, (char *)p_vValue);
+    return bOk;
 }
 
 clData *clDataList::FUN_00558950(unsigned int uiIndex)
@@ -528,3 +643,5 @@ bool clDataSerialize::FUN_00559370(const clDataBin *po_Data, clDataBin *po_Dest)
         bError = true;
     return bError ? false : true;
 }
+
+#include "NET/netgamedatainl.hpp"

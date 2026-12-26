@@ -19,7 +19,9 @@ struct CUUID
     {
         if (ro_Id.m_uiHighWord == m_uiHighWord)
             return m_uiLowWord < ro_Id.m_uiLowWord;
-        return m_uiHighWord < ro_Id.m_uiHighWord;
+        else if (ro_Id.m_uiHighWord != m_uiHighWord)
+            return m_uiHighWord < ro_Id.m_uiHighWord;
+        return false;
     }
     void f_vGenerate(void);
     void f_vReadFromFlow(CSrcFlow &ro_Flow);

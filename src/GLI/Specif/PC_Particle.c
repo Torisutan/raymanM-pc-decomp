@@ -2,6 +2,7 @@
 #include "GLI.h"
 #include "HMU.h"
 #include <stdlib.h>
+#include "MTH/MTH4D.h"
 #include "GLI/Material.h"
 #include "GLI/Camera.h"
 
@@ -314,6 +315,125 @@ typedef struct GLI_tdstNoiseVertex_
 } GLI_tdstNoiseVertex;
 
 float DAT_006152F4;
+
+void FUN_0042A1C0(GLI_tdstNoiseVertex *p_stOut, GLI_tdstClipVertex *p_stA, GLI_tdstClipVertex *p_stB, float xV);
+void FUN_0042A2D0(GLI_tdstClipTriangle *p_stTri, GLI_tdstClipVertex *p_stOut, long lEdge, float xV);
+
+static __inline float fn_xUnknownInlinedFirst(float xMin, float xStep, float xInvStep)
+{
+    float x = (long)(xMin * xInvStep) * xStep;
+
+    return (x < xMin) ? x + xStep : x;
+}
+
+static __inline float fn_xUnknownInlinedLast(float xStart, float xMax, float xStep)
+{
+    float x = xStart;
+
+    while (x + xStep <= xMax)
+        x += xStep;
+    return x + xStep * 0.5f;
+}
+
+unsigned long FUN_00429D60(GLI_tdstNoiseVertex *d_stOut, unsigned long ulMaxNb, GLI_tdstClipTriangle *p_stTri, float xStepU, float xStepV, float xNoise)
+{
+    GLI_tdstClipVertex stVertexA, stVertexB;
+    GLI_tdstClipVertex *p_stFirst, *p_stLast;
+    MTH4D_tdstVector stEdge0;
+    MTH4D_tdstVector stEdge1;
+    MTH4D_tdstVector stCross;
+    MTH4D_tdstVector stNormal;
+    float xLength, xU, xV, xMinU, xMaxU, xMinV, xMaxV;
+    float xInvU, xInvV;
+    float xOldMinU, xOldMaxU, xOldMinV, xOldMaxV;
+    unsigned long ulNb;
+    long i, lNbEdges;
+    char a3_cEdge[3];
+    unsigned char bNewStrip;
+
+    xInvU = 1.0f / xStepU;
+    xInvV = 1.0f / xStepV;
+    ulNb = 0;
+    bNewStrip = 1;
+    if (!GLI_g_d_xNoise)
+        FUN_00429B90();
+    stEdge0.xX = p_stTri->a3_a4_xPoint[1][0] - p_stTri->a3_a4_xPoint[0][0];
+    stEdge0.xY = p_stTri->a3_a4_xPoint[1][1] - p_stTri->a3_a4_xPoint[0][1];
+    stEdge0.xZ = p_stTri->a3_a4_xPoint[1][2] - p_stTri->a3_a4_xPoint[0][2];
+    stEdge1.xX = p_stTri->a3_a4_xPoint[2][0] - p_stTri->a3_a4_xPoint[1][0];
+    stEdge1.xY = p_stTri->a3_a4_xPoint[2][1] - p_stTri->a3_a4_xPoint[1][1];
+    stEdge1.xZ = p_stTri->a3_a4_xPoint[2][2] - p_stTri->a3_a4_xPoint[1][2];
+    stCross.xX = stEdge0.xY * stEdge1.xZ - stEdge0.xZ * stEdge1.xY;
+    stCross.xY = stEdge0.xZ * stEdge1.xX - stEdge0.xX * stEdge1.xZ;
+    stCross.xZ = stEdge0.xX * stEdge1.xY - stEdge0.xY * stEdge1.xX;
+    xLength = stCross.xX * stCross.xX + stCross.xY * stCross.xY + stCross.xZ * stCross.xZ;
+    if (xLength == 0.0f)
+        return 0;
+    xLength = 1.0f / (float)sqrt(xLength);
+    FUN_00524F30(&stNormal, xLength, &stCross);
+    DAT_006152F4 = xNoise;
+    xMinU = p_stTri->a3_stUV[0].xU;
+    xMaxU = p_stTri->a3_stUV[0].xU;
+    for (i = 1; i < 3; i++)
+    {
+        if (xMinU > p_stTri->a3_stUV[i].xU)
+            xMinU = p_stTri->a3_stUV[i].xU;
+        if (p_stTri->a3_stUV[i].xU > xMaxU)
+            xMaxU = p_stTri->a3_stUV[i].xU;
+    }
+    xOldMinU = xMinU;
+    xOldMaxU = xMaxU;
+    xMinU = fn_xUnknownInlinedFirst(xMinU, xStepU, xInvU);
+    xMaxU = fn_xUnknownInlinedLast(xMinU, xMaxU, xStepU);
+    if (xMinU > xOldMaxU || xMaxU < xOldMinU)
+        return 0;
+    for (xU = xMinU; xU <= xMaxU && ulNb < ulMaxNb; xU += xStepU)
+    {
+        lNbEdges = 0;
+        if (FUN_00429C10(xU, &p_stTri->a3_stUV[0].xU, &p_stTri->a3_stUV[1].xU))
+            a3_cEdge[lNbEdges++] = 0;
+        if (FUN_00429C10(xU, &p_stTri->a3_stUV[1].xU, &p_stTri->a3_stUV[2].xU))
+            a3_cEdge[lNbEdges++] = 1;
+        if (FUN_00429C10(xU, &p_stTri->a3_stUV[2].xU, &p_stTri->a3_stUV[0].xU))
+            a3_cEdge[lNbEdges++] = 2;
+        if (lNbEdges == 3)
+            continue;
+        if (lNbEdges == 2)
+        {
+            FUN_0042A2D0(p_stTri, &stVertexA, a3_cEdge[0], xU);
+            FUN_0042A2D0(p_stTri, &stVertexB, a3_cEdge[1], xU);
+            if (stVertexA.xV < stVertexB.xV)
+            {
+                p_stFirst = &stVertexA;
+                p_stLast = &stVertexB;
+            }
+            else
+            {
+                p_stFirst = &stVertexB;
+                p_stLast = &stVertexA;
+            }
+            xMinV = p_stFirst->xV;
+            xOldMinV = xMinV;
+            xMaxV = p_stLast->xV;
+            xOldMaxV = xMaxV;
+            xMinV = fn_xUnknownInlinedFirst(xMinV, xStepV, xInvV);
+            xMaxV = fn_xUnknownInlinedLast(xMinV, xMaxV, xStepV);
+            if (xMinV <= xOldMaxV && xMaxV >= xOldMinV)
+            {
+                for (xV = xMinV; xV <= xMaxV && ulNb < ulMaxNb; xV += xStepV)
+                {
+                    d_stOut[ulNb].bNewStrip = bNewStrip;
+                    d_stOut[ulNb].stNormal.xX = stNormal.xX;
+                    d_stOut[ulNb].stNormal.xY = stNormal.xY;
+                    d_stOut[ulNb].stNormal.xZ = stNormal.xZ;
+                    bNewStrip = 0;
+                    FUN_0042A1C0(&d_stOut[ulNb++], p_stFirst, p_stLast, xV);
+                }
+            }
+        }
+    }
+    return ulNb;
+}
 
 void FUN_0042A1C0(GLI_tdstNoiseVertex *p_stOut, GLI_tdstClipVertex *p_stA, GLI_tdstClipVertex *p_stB, float xV)
 {

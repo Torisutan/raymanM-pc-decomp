@@ -4892,6 +4892,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004266C0": {
+  "name": "FUN_004266C0",
+  "src": "src/GLI/Specif/PC_Quads.c",
+  "len": 3374,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00427580": {
   "name": "GLI_v_StartDrawingRain",
   "src": "src/GLI/Specif/PC_Quads.c",
@@ -5008,6 +5015,13 @@
   "name": "FUN_00429D00",
   "src": "src/GLI/Specif/PC_Particle.c",
   "len": 92,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00429D60": {
+  "name": "FUN_00429D60",
+  "src": "src/GLI/Specif/PC_Particle.c",
+  "len": 1117,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12314,8 +12328,15 @@
  },
  "0x004645E0": {
   "name": "usnd::V3Ds::V3Ds",
-  "src": "src/SND/sndv3ds.cpp",
+  "src": "src/SND/sndcactorobjctor.cpp",
   "len": 25,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00464600": {
+  "name": "usnd::C3DDirection::C3DDirection",
+  "src": "src/SND/sndcactorobjctor.cpp",
+  "len": 27,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12942,6 +12963,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00469A40": {
+  "name": "?insert@?$stree@UCUUID@usnd@@U12@U_Kfn@?$set@UCUUID@usnd@@U?$less@UCUUID@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@UCUUID@usnd@@U12@U_Kfn@?$set@UCUUID@usnd@@U?$less@UCUUID@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@@usnd@@_N@2@ABUCUUID@2@@Z",
+  "src": "src/SND/sndcunknown00479b70.cpp",
+  "len": 407,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00469BE0": {
   "name": "?_Erase@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@VCUnknown00479B70@2@@2@U_Kfn@?$map@UCUUID@usnd@@VCUnknown00479B70@2@U?$less@UCUUID@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@@usnd@@QAEXPAU?$sTreeNode@U?$spair@$$CBUCUUID@usnd@@VCUnknown00479B70@2@@usnd@@@2@@Z",
   "src": "src/SND/sndcunknown00468100.cpp",
@@ -12953,6 +12981,13 @@
   "name": "?_Erase@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$map@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@@usnd@@QAEXPAU?$sTreeNode@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@usnd@@@2@@Z",
   "src": "src/SND/sndcunknown00468100.cpp",
   "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00469DF0": {
+  "name": "?insert@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$map@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@UCUUID@usnd@@U?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@U_Kfn@?$map@UCUUID@usnd@@PAVCIdObj@2@U?$less@UCUUID@usnd@@@2@@2@U?$less@UCUUID@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBUCUUID@usnd@@PAVCIdObj@2@@2@@Z",
+  "src": "src/SND/sndcunknown00468100.cpp",
+  "len": 407,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -13572,6 +13607,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046D210": {
+  "name": "??Husnd@@YA?AUsstring@0@ABU10@0@Z",
+  "src": "src/SND/sndvolume.cpp",
+  "len": 247,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046D310": {
   "name": "FUN_0046D310",
   "src": "src/SND/sndvolume.cpp",
@@ -13964,6 +14006,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046F1E0": {
+  "name": "usnd::CGlobalVarAccess::fv_poGetVar",
+  "src": "src/SND/sndcglobalvaraccess.cpp",
+  "len": 46,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046F210": {
   "name": "usnd::CGlobalVarAccess::fv_poCreateVar",
   "src": "src/SND/sndcglobalvaraccess.cpp",
@@ -13996,6 +14045,13 @@
   "name": "?_Erase@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$map@PBDPAVCVar@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QAEXPAU?$sTreeNode@U?$spair@QBDPAVCVar@usnd@@@usnd@@@2@@Z",
   "src": "src/SND/sndcglobalvaraccess.cpp",
   "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046F5E0": {
+  "name": "?find@?$stree@PBDU?$spair@QBDPAVCVar@usnd@@@usnd@@U_Kfn@?$map@PBDPAVCVar@usnd@@UCStringIsLess@2@@2@UCStringIsLess@2@@usnd@@QAE?AUiterator@12@ABQBD@Z",
+  "src": "src/SND/sndcglobalvaraccess.cpp",
+  "len": 200,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -14580,6 +14636,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00472250": {
+  "name": "usnd::CActorResData::FUN_00472250",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 348,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004723B0": {
   "name": "usnd::sstring::~sstring",
   "src": "src/SND/snd3d.cpp",
@@ -14647,6 +14710,13 @@
   "name": "?_M_create_node@?$stree@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@V12@U_Kfn@?$set@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@2@U?$less@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@V?$CIdObjPtr@VCProgramResData@usnd@@@usnd@@@2@ABV?$CIdObjPtr@VCProgramResData@usnd@@@2@@Z",
   "src": "src/SND/sndcactorresdata.cpp",
   "len": 56,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00472E10": {
+  "name": "?_M_create_node@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@2@U_Kfn@?$map@Usstring@usnd@@PAVCVarData@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@usnd@@@2@ABU?$spair@$$CBUsstring@usnd@@PAVCVarData@2@@2@@Z",
+  "src": "src/SND/sndcactorresdata.cpp",
+  "len": 204,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -15095,6 +15165,13 @@
   "name": "?o_Inst@?1??fs_roGetLocal@?$TSingleInst@VCActorResType@usnd@@@usnd@@SAAAVCActorResType@2@XZ@$AV32@A",
   "src": "src/SND/sndcactorrestype.cpp",
   "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00475620": {
+  "name": "usnd::CActorResType::~CActorResType",
+  "src": "src/SND/sndcactorrestype.cpp",
+  "len": 324,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -17135,6 +17212,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047FB50": {
+  "name": "usnd::CEventResType::~CEventResType",
+  "src": "src/SND/sndceventrestype.cpp",
+  "len": 329,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047FCA0": {
   "name": "usnd::CVarFactory::f_poReadVarDataFromFlow",
   "src": "src/SND/sndcvarfactory.cpp",
@@ -17219,6 +17303,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004805E0": {
+  "name": "?find@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@I@2@U_Kfn@?$map@Usstring@usnd@@IU?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE?AUiterator@12@ABUsstring@2@@Z",
+  "src": "src/SND/sndcextraeventactor.cpp",
+  "len": 196,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00480940": {
   "name": "fs_roGetSingleInstCProgramResType",
   "src": "src/SND/sndcprogramrestype.cpp",
@@ -17265,6 +17356,13 @@
   "name": "?o_Inst@?1??fs_roGetLocal@?$TSingleInst@VCProgramResType@usnd@@@usnd@@SAAAVCProgramResType@2@XZ@$AV32@A",
   "src": "src/SND/sndcprogramrestype.cpp",
   "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00480D20": {
+  "name": "usnd::CProgramResType::~CProgramResType",
+  "src": "src/SND/sndcprogramrestype.cpp",
+  "len": 324,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -17951,6 +18049,13 @@
   "name": "?o_Inst@?1??fs_roGetLocal@?$TSingleInst@VCWavResType@usnd@@@usnd@@SAAAVCWavResType@2@XZ@$AV32@A",
   "src": "src/SND/sndcwavrestype.cpp",
   "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00485D60": {
+  "name": "usnd::CWavResType::~CWavResType",
+  "src": "src/SND/sndcwavrestype.cpp",
+  "len": 324,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -42776,6 +42881,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00557680": {
+  "name": "?fv_vPrintAll@clDataList@@UBEXAAV?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@H@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 633,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00557900": {
+  "name": "?fv_vPrintLong@clDataList@@UBEXAAV?$basic_ostream@DV?$char_traits@D@_STL@@@_STL@@H@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 637,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00557B80": {
   "name": "clDataList::fv_vPrintShort",
   "src": "src/NET/netgamedata.cpp",
@@ -42850,6 +42969,55 @@
   "name": "?FUN_00558140@clDataList@@QAE_NPAV1@I@Z",
   "src": "src/NET/netgamedata.cpp",
   "len": 124,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005581C0": {
+  "name": "?FUN_005581C0@clDataList@@QAE_NPADH@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 260,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005582D0": {
+  "name": "?FUN_005582D0@clDataList@@QAE_NPADHH@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 318,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00558410": {
+  "name": "?FUN_00558410@clDataList@@QAE_NPAHH@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 262,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00558520": {
+  "name": "?FUN_00558520@clDataList@@QAE_NPAFH@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 263,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00558630": {
+  "name": "?FUN_00558630@clDataList@@QAE_NPADH@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 262,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00558740": {
+  "name": "?FUN_00558740@clDataList@@QAE_NPAXHH@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 237,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00558830": {
+  "name": "?FUN_00558830@clDataList@@QAE_NPAXHI@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 285,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -43074,6 +43242,13 @@
   "name": "_STL::__copy_aux",
   "src": "src/NET/netgamedata.cpp",
   "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00559D10": {
+  "name": "?_M_append_dispatch@?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@AAEAAV12@PAD0U__false_type@@@Z",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 13,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -45433,6 +45608,41 @@
   "name": "CUnknown00562F80::FUN_005631B0",
   "src": "src/NET/netgamedbquery.cpp",
   "len": 186,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00563270": {
+  "name": "?FUN_00563270@CUnknown00562F80@@QAEXH@Z",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 1304,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00563790": {
+  "name": "??H_STL@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@0@ABV10@0@Z",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 246,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00563890": {
+  "name": "??H_STL@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@0@ABV10@PBD@Z",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 272,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005639A0": {
+  "name": "??H_STL@@YA?AV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@0@PBDABV10@@Z",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 258,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00563AB0": {
+  "name": "?_M_assign_dispatch@?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@AAEAAV12@PAD0U__false_type@@@Z",
+  "src": "src/NET/netgamedbquery.cpp",
+  "len": 106,
   "verdict": "EXACT",
   "diffs": 0
  },

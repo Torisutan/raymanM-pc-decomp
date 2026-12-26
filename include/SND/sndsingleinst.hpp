@@ -8,14 +8,16 @@ namespace usnd
 {
 template <class T> struct TSingleInst
 {
-    static T &fs_roGetLocal(void)
-    {
-        static T o_Inst;
-
-        return o_Inst;
-    }
+    static T &fs_roGetLocal(void);
     static T &FUN_00470FB0(const char *sz_Name);
 };
+
+template <class T> inline T &TSingleInst<T>::fs_roGetLocal(void)
+{
+    static T o_Inst;
+
+    return o_Inst;
+}
 
 template <class T> T &TSingleInst<T>::FUN_00470FB0(const char *sz_Name)
 {
