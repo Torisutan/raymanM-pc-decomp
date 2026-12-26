@@ -1,9 +1,10 @@
 # Third-party notices
 
-## `include/SND/smap.hpp` and `include/SND/sstring.hpp`
+## STLport: `smap.hpp`, `slist.hpp`, `sstring.hpp`, `stlalloc.hpp` and `stlexcept.hpp` in `include/SND`
 
-The red-black tree in this file comes from the SGI Standard Template Library by way of STLport 4.1b6.
-The export removes comments from the sources, so its notice stands here:
+The red-black tree (`smap.hpp`) and the memory pool (`stlalloc.hpp`) come from the SGI Standard Template Library by way of
+STLport; the list, string and exception classes in the other files follow STLport 3.12.
+The export removes comments from the sources, so the notice stands here:
 
 ```
 Copyright (c) 1994
@@ -27,5 +28,5 @@ Permission to modify the code and to distribute modified code is granted,
 provided the above notices are retained, and a notice that the code was
 modified is included with the above copyright notice.
 
-The code was modified: this is the red-black tree above in the shape of usnd::smap.
+The code was modified: it is reduced to what the game uses and has the names and the shape of the sound library.
 ```
