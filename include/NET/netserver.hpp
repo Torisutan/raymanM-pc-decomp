@@ -42,6 +42,7 @@ public:
     virtual void fv_vUnknown54(unsigned long ulPlayer);
     long FUN_0054EB10(unsigned long ulPlayer);
     void FUN_0054EB40(unsigned long ulPlayer);
+    unsigned long fn_ulUnknownInlinedServer(void) { return m_ulUnknown30; }
     void FUN_0054ECC0(unsigned long ulType, CUnknown005956C0 *po_Handler);
     void FUN_0054EE10(unsigned long ulType, unsigned long ulPlayer, CUnknown00544A40 *po_Bits, unsigned long ulUnknown1, unsigned long ulUnknown2);
     void FUN_0054F040(unsigned long ulType, unsigned long ulPlayer, CUnknown00544A40 *po_Bits);

@@ -45,7 +45,7 @@ void usnd::CProgramHdr::f_vInitHandlers(unsigned char *p_ucData)
     unsigned int uiNb = m_uiNbHandlers;
 
     for (unsigned int ui = 0; ui < uiNb; ui++)
-        m_oHandlerIds.insert(CHandlerMap::V((const char *)(p_ucData + m_uiStringsPos + p_stHdrs[ui].m_uiNamePos), ui));
+        m_oHandlerIds.insert(CHandlerMap::V(sstring((const char *)(p_ucData + m_uiStringsPos + p_stHdrs[ui].m_uiNamePos)), ui));
 
     static const sstring so_SetVol("OnSetVol");
     static const sstring so_SetPitch("OnSetPitch");

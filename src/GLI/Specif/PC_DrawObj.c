@@ -4598,10 +4598,10 @@ void FUN_004223A0(unsigned long ulParam)
     case 3:
         FUN_004206E0();
         break;
-    case 4:
+    case 5:
         FUN_00420ED0();
         break;
-    case 5:
+    case 4:
         FUN_004216C0();
         break;
     case 6:

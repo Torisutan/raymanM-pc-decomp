@@ -97,7 +97,7 @@ void MAT_fn_vRotateAroundAxis(MAT_tdstTransformation* _hTransform, MTH3D_tdstVec
         FUN_00524F30(&_hTransform->stTransformMatrix.stCol_2, _hTransform->stScaleVector.xZ, &stMatrix.stCol_2);
         MTH4D_vMulMatrixVector(&_hTransform->stTransformMatrix.stCol_3, &_hTransform->stTransformMatrix, &_hTransform->stTransformMatrix.stCol_3);
         break;
-    case MAT_eTransform_ComplexRotationScale:
+    case MAT_eTransform_RotationScale:
         {
             MTH3D_tdstVector stScale;
 
@@ -110,7 +110,7 @@ void MAT_fn_vRotateAroundAxis(MAT_tdstTransformation* _hTransform, MTH3D_tdstVec
         break;
     case MAT_eTransform_Rotation:
     case MAT_eTransform_RotationZoom:
-    case MAT_eTransform_RotationScale:
+    case MAT_eTransform_ComplexRotationScale:
         MAT_fn_vQuatToMatrix(&stMatrix, stQuat.xX, stQuat.xY, stQuat.xZ, xCosAngle);
         MTH4D_vMulMatrixMatrix(&_hTransform->stTransformMatrix, &_hTransform->stTransformMatrix, &stMatrix);
         break;
@@ -159,7 +159,7 @@ void MAT_fn_vRotateAroundAxisNoTranslation(MAT_tdstTransformation* _hTransform, 
         FUN_00524F30(&_hTransform->stTransformMatrix.stCol_1, _hTransform->stScaleVector.xY, &stMatrix.stCol_1);
         FUN_00524F30(&_hTransform->stTransformMatrix.stCol_2, _hTransform->stScaleVector.xZ, &stMatrix.stCol_2);
         break;
-    case MAT_eTransform_ComplexRotationScale:
+    case MAT_eTransform_RotationScale:
         {
             MTH3D_tdstVector stScale;
 
@@ -172,7 +172,7 @@ void MAT_fn_vRotateAroundAxisNoTranslation(MAT_tdstTransformation* _hTransform, 
         break;
     case MAT_eTransform_Rotation:
     case MAT_eTransform_RotationZoom:
-    case MAT_eTransform_RotationScale:
+    case MAT_eTransform_ComplexRotationScale:
         {
             MTH4D_tdstVector stTranslation;
 

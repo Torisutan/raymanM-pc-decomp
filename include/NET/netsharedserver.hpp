@@ -39,6 +39,7 @@ struct tdstUnknown00548C80
         stElement.m_ulUnknown8 = ulUnknown8;
         m_oElements.push_back(stElement);
     }
+    unsigned long fn_ulUnknownInlinedNbBytes(void) { return (m_ulNbBits + 7) >> 3; }
     CUnknownVector<tdstUnknown00548C80Element> m_oElements;
 };
 
@@ -47,7 +48,7 @@ struct tdstUnknown00548CA0
     NET_M_UnknownNewDelete
     tdstUnknown00548CA0(void);
     unsigned long FUN_0054B6F0(void) { return m_ulOwner; }
-    void          fn_vUnknownInlinedOwner(unsigned long ulOwner) { m_ulOwner = ulOwner; }
+    void          fn_vUnknownInlinedOwner(CUnknownInlinedBits<8> oOwner) { m_ulOwner = oOwner; }
     void          fn_vUnknownInlinedChanged(unsigned long ulSection) { m_oUnknown38.insert(ulSection); }
     void fn_vUnknownInlinedClear(void)
     {
@@ -58,6 +59,7 @@ struct tdstUnknown00548CA0
         m_bUnknown28 = false;
     }
     ~tdstUnknown00548CA0();
+    void fn_vUnknownInlinedUnknown4(CUnknownInlinedBits<8> oUnknown4) { m_oUnknown4.m_ulFlag = oUnknown4; }
     unsigned long              m_ulOwner;
     CUnknown005480F0           m_oUnknown4;
     tdstUnknown00548C80       *m_p_stType;
@@ -169,8 +171,8 @@ struct tdstUnknown0054B040
 
 struct tdstUnknown0054B640
 {
-    tdstUnknown0054B640(unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject, unsigned long ulSection)
-        : m_ulSlot(ulSlot), m_p_stObject(p_stObject), m_ulSection(ulSection)
+    tdstUnknown0054B640(unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject, CUnknownInlinedBits<5> oSection)
+        : m_ulSlot(ulSlot), m_p_stObject(p_stObject), m_ulSection(oSection)
     {
         m_p_stElement = &m_p_stObject->m_p_stType->m_oElements[m_ulSection];
     }
@@ -225,9 +227,7 @@ public:
     void FUN_0054B330(unsigned long ulPlayer, unsigned long ulSlot, CUnknown005480F0 oSection, tdstUnknown00548CA0 *p_stObject);
     void fn_vUnknownInlinedObject(unsigned long ulPlayer, unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject)
     {
-        tdstUnknown005498C0 stMessage(ulSlot, p_stObject);
-
-        fn_vUnknownInlinedSendTo(ulPlayer, stMessage.fn_po_Bits());
+        fn_vUnknownInlinedSendTo(ulPlayer, tdstUnknown005498C0(ulSlot, p_stObject).fn_po_Bits());
         p_stObject->m_oPlayers.insert(ulPlayer);
     }
     void fn_vUnknownInlinedLocal(unsigned long ulPlayer, unsigned long ulSlot, unsigned long ulLocal, tdstUnknown00548CA0 *p_stObject)

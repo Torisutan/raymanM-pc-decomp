@@ -126,7 +126,7 @@ void CUnknown0059857C::FUN_005499B0(unsigned long ulPlayer, CUnknown00544800 *po
     oObject->m_p_stType = (*oIt).second;
     oObject->m_p_ucData = fn_p_ucUnknownInlinedAlloc(oObject->m_ulNbBits);
     fn_vUnknownInlinedReadData(po_Bits, oObject->m_p_ucData, oObject->m_ulNbBits);
-    oObject->m_p_ucVars = fn_p_ucUnknownInlinedAlloc((oObject->m_p_stType->m_ulNbBits + 7) >> 3);
+    oObject->m_p_ucVars = fn_p_ucUnknownInlinedAlloc(oObject->m_p_stType->fn_ulUnknownInlinedNbBytes());
     fn_vUnknownInlinedReadData(po_Bits, oObject->m_p_ucVars, oObject->m_p_stType->m_ulNbBits);
 
     _STL::pair<CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator, bool> oResult = m_oObjects.insert(_STL::pair<const unsigned long, tdstUnknown00548CA0 *>(ulSlot, oObject.get()));
@@ -146,14 +146,14 @@ void CUnknown0059857C::FUN_00549C60(unsigned long ulPlayer, CUnknown00544800 *po
 {
     m_oLast.m_ulFlag = (m_oLast.m_ulFlag + 1) & 0xFFFF;
 
-    unsigned long    ulSlot = m_oLast.m_ulFlag;
+    unsigned long    ulSlot = m_oLast;
     CUnknown005480F0 oType;
     CUnknown0054CEA0 oFlags;
-    CUnknown005480F0 oId;
+    CUnknownInlinedBits<32> oId;
 
-    oId.m_ulFlag = po_Bits->FUN_00542600(32);
+    fn_vUnknownInlinedRead(po_Bits, oId.m_ulValue, 32);
 
-    unsigned long ulLocal = po_Bits->FUN_00542600(8);
+    CUnknownInlinedBits<8> oLocal = po_Bits->FUN_00542600(8);
 
     oType.m_ulFlag = po_Bits->FUN_00542600(8);
 
@@ -168,7 +168,7 @@ void CUnknown0059857C::FUN_00549C60(unsigned long ulPlayer, CUnknown00544800 *po
     if (oIt == m_oTypes.end())
         return;
 
-    _STL::pair<CUnknownMap<tdNetString, unsigned long>::iterator, bool> oName = m_oNames.insert(_STL::pair<const tdNetString, unsigned long>(tdNetString(a256_cName), ulSlot));
+    _STL::pair<CUnknownMap<tdNetString, unsigned long>::iterator, bool> oName = m_oNames.insert(_STL::pair<const tdNetString, unsigned long>(a256_cName, ulSlot));
 
     if (oName.second)
     {
@@ -181,17 +181,17 @@ void CUnknown0059857C::FUN_00549C60(unsigned long ulPlayer, CUnknown00544800 *po
             delete p_stObject;
             return;
         }
-        p_stObject->m_oId = oId;
+        p_stObject->m_oId.m_ulFlag = oId;
         p_stObject->m_p_stType = (*oIt).second;
-        p_stObject->m_oUnknown4.m_ulFlag = ulUnknown4;
+        p_stObject->fn_vUnknownInlinedUnknown4(ulUnknown4);
         p_stObject->m_oName = a256_cName;
         p_stObject->m_oFlags = oFlags;
-        p_stObject->m_p_ucVars = fn_p_ucUnknownInlinedAlloc((p_stObject->m_p_stType->m_ulNbBits + 7) >> 3);
+        p_stObject->m_p_ucVars = fn_p_ucUnknownInlinedAlloc(p_stObject->m_p_stType->fn_ulUnknownInlinedNbBytes());
         FUN_00544970(po_Bits, p_stObject->m_p_ucVars, p_stObject->m_p_stType->m_ulNbBits);
-        p_stObject->m_ulOwner = (ulUnknown4 & 1) ? ulPlayer : 0;
-        fn_vUnknownInlinedLocal(ulPlayer, ulSlot, ulLocal, p_stObject);
+        p_stObject->fn_vUnknownInlinedOwner((ulUnknown4 & 1) ? ulPlayer : 0);
+        fn_vUnknownInlinedLocal(ulPlayer, ulSlot, oLocal, p_stObject);
 
-        unsigned long ulServer = DAT_00766200->m_ulUnknown30;
+        unsigned long ulServer = DAT_00766200->fn_ulUnknownInlinedServer();
 
         if (ulServer)
         {
@@ -208,7 +208,7 @@ void CUnknown0059857C::FUN_00549C60(unsigned long ulPlayer, CUnknown00544800 *po
 
         if ((ulUnknown4 & 1) && p_stObject->m_ulOwner == 0)
             FUN_0054B040(ulSlot, p_stObject, ulPlayer, ulPlayer);
-        fn_vUnknownInlinedLocal(ulPlayer, ulSlot, ulLocal, p_stObject);
+        fn_vUnknownInlinedLocal(ulPlayer, ulSlot, oLocal, p_stObject);
         if (!(ulUnknown4 & 4))
             fn_vUnknownInlinedVars(ulPlayer, ulSlot, p_stObject);
     }
@@ -253,7 +253,7 @@ void CUnknown0059857C::FUN_0054A450(unsigned long ulPlayer, CUnknown00544800 *po
 
         FUN_00549560(oPlayers, p_stObject, true);
         fn_vUnknownInlinedSend(oPlayers, tdstUnknown0054A670(oSlot.m_ulFlag));
-        for (CUnknownSet<unsigned long>::iterator oIt = oPlayers.begin(); oIt != oPlayers.end(); ++oIt)
+        for (CUnknownSet<unsigned long>::iterator oIt = oPlayers.begin(); oIt != oPlayers.end(); oIt++)
             p_stObject->m_oPlayers.erase(*oIt);
         FUN_0054A6E0(oObject);
     }
@@ -263,7 +263,7 @@ void CUnknown0059857C::FUN_0054A6E0(CUnknownMap<unsigned long, tdstUnknown00548C
 {
     unsigned long        ulSlot = (*oObject).first;
     tdstUnknown00548CA0 *p_stObject = (*oObject).second;
-    unsigned long        ulPlayer = DAT_00766200->m_ulUnknown30;
+    unsigned long        ulPlayer = DAT_00766200->fn_ulUnknownInlinedServer();
 
     if (p_stObject->m_oPlayers.size() == 1 && p_stObject->m_oPlayers.find(ulPlayer) != p_stObject->m_oPlayers.end())
     {

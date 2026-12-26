@@ -28,7 +28,9 @@ struct stMiniStackDesc
 
 class CLinkTypeActor;
 
-struct CUnknownMap : public usnd::smap<sstring, unsigned int, usnd::less<sstring> >
+class CUnknown004659C0;
+
+struct CUnknownMap : public usnd::smap<sstring, CUnknown004659C0 *, usnd::less<sstring> >
 {
 };
 

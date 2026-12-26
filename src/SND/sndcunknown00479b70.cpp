@@ -29,6 +29,11 @@ void usnd::CUnknown00479B70::FUN_00479E60(CSrcFlow &ro_Flow)
         m_oUnknown2C.FUN_0047A0A0(ro_Flow);
 }
 
+usnd::CUnknown0047A030::CUnknown0047A030(const CUnknown0047A030 &ro_Refs)
+    : m_oUnknown0(ro_Refs.m_oUnknown0), m_oUnknownC(ro_Refs.m_oUnknownC)
+{
+}
+
 usnd::CUnknown0047A030::CUnknown0047A030(void)
 {
 }

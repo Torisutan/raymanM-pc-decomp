@@ -4,7 +4,7 @@
 #include <stddef.h>
 
 #include <math.h>
-#include "NET/netstl.hpp"
+#include "NET/netbits.hpp"
 
 extern "C"
 {
@@ -170,12 +170,7 @@ struct tdstUnknown00548240
     void fn_vUnknownInlinedDelete(void) { FUN_005422C0(); }
 };
 
-class CUnknownInlinedNumber
-{
-public:
-    CUnknownInlinedNumber(unsigned long ulNumber) : m_ulNumber(ulNumber) {}
-    unsigned long m_ulNumber;
-};
+typedef CUnknownInlinedBits<24> CUnknownInlinedNumber;
 
 class CUnknown005426B0
 {
@@ -190,7 +185,7 @@ public:
     unsigned long FUN_00541D90(void);
     void          FUN_00541DA0(void);
     void          FUN_00541EA0(void);
-    void          fn_vUnknownInlinedReceived(unsigned long ulNumber);
+    void          fn_vUnknownInlinedReceived(CUnknownInlinedNumber oNumber);
     void          FUN_00542320(class CUnknown00544800 *po_Bits);
     unsigned long FUN_00542630(void);
     double FUN_005426B0(void);
@@ -199,8 +194,8 @@ public:
     CUnknownVector<tdstUnknown00548100>  m_oUnknown8;
     CUnknownVector<tdstUnknown00548240>  m_oUnknown14;
     CUnknownInlinedNumber m_oUnknown20;
-    unsigned long m_ulUnknown24;
-    unsigned long m_ulUnknown28;
+    CUnknownInlinedNumber m_oUnknown24;
+    CUnknownInlinedNumber m_oUnknown28;
     unsigned long m_ulUnknown2C;
     unsigned long m_ulUnknown30;
     unsigned long m_ulUnknown34;

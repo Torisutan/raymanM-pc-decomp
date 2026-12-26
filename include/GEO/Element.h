@@ -58,6 +58,7 @@ typedef struct GEO_tdstElementSprite_
 
 		char					cFastDraw;
 
+		struct GEO_tdstGeometricObject_ *p_stOwnerObject;
 } GEO_tdstElementSprite;
 
 typedef struct GEO_tdstElementIndexedTriangles_

@@ -193,19 +193,19 @@ bool CUnknown0055BC50::FUN_0055E520(void)
                     FUN_00576520("******* SENT TO SERVER ***********\n");
                     FUN_0055E7F0(uwId, po_Message);
                     break;
-                case 2:
+                case 1:
                     FUN_00576520("****** SEND TO ALL OTHER PLAYERS *******\n");
                     m_poPlayers->FUN_005601F0(uwId, po_Message);
                     break;
-                case 3:
+                case 5:
                     FUN_00576520("****** SEND TO ALL PLAYERS *******\n");
                     m_poPlayers->FUN_005601F0(0, po_Message);
                     break;
-                case 1:
+                case 3:
                     FUN_00576520("***** SEND TO ONE PLAYER **********\n");
                     FUN_0055EB20(uwId, po_Message);
                     break;
-                case 5:
+                case 2:
                     FUN_00576520("***** SEND TO PLAYER GROUP ********\n");
                     FUN_0055EBC0(uwId, po_Message);
                     break;

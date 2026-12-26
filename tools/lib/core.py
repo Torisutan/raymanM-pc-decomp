@@ -1,4 +1,5 @@
 """Shared core: paths, PE reading, x86 normalisation, VC6 compile + reloc-masked compare."""
+import collections
 import os
 import re
 import struct
@@ -187,8 +188,9 @@ def fn_name(sym):
     return "::".join(path)
 
 
-def obj_functions(obj):
-    """{c_name: (code_bytes, reloc_offsets, [(off, target_sym)])} for every defined function, static ones too."""
+def obj_functions(obj, where=None):
+    """{c_name: (code_bytes, reloc_offsets, [(off, target_sym)])} for every defined function, static ones too.
+    where, a dict, gets {c_name: COFF symbol}."""
     out = {}
     coff = objfn._read_coff(obj)
     for s in sorted(coff[2], key=lambda s: s["sclass"]):  # external ones (2) own the plain name, static ones are 3
@@ -203,7 +205,12 @@ def obj_functions(obj):
             end = max([len(raw.rstrip(b"\x90\xcc"))] + [r["off"] + 4 for r in relocs])
             raw = raw[:end]  # drop /Gy alignment padding
             out[name] = (raw, [r["off"] for r in relocs], [(r["off"], r["target"]) for r in relocs])
-    out.update(init_functions(obj, coff))
+            if where is not None:
+                where[name] = s
+    names = {}
+    out.update(init_functions(obj, coff, names))
+    if where is not None:
+        where.update({names[s["name"]]: s for s in coff[2] if s["name"] in names})
     return out
 
 
@@ -279,6 +286,59 @@ def constant_diffs(code, targets, consts, pe, va):
             theirs = pe.read(addr & 0xFFFFFFFF, len(consts[sym]))
             if theirs != consts[sym]:
                 out.append("ours: %s  retail: %s" % (show(consts[sym], sym), show(theirs, sym) if theirs else "-"))
+    return out
+
+
+def label_diffs(coff, func, size, pe, va):
+    """Relocations of an otherwise EXACT function that lead to another place than in retail: ['+0x203 ...'].
+    masked_diff skips the addresses of jump tables, of the code after a catch and of the exception tables. The labels
+    ($L, $T) say where they lead: a label in the function must be at the same offset in retail, and what a label
+    outside of it marks (exception tables, unwind code) must have the same content."""
+    data, sections, symbols = coff
+    by_idx = {s["idx"]: s for s in symbols}
+    labels = collections.defaultdict(list)
+    for s in symbols:
+        if s["secnum"] > 0 and s["name"].startswith("$"):
+            labels[s["secnum"]].append(s["value"])
+    out, seen = [], {}
+
+    def walk(secnum, start, end, base, path):
+        """Compare the bytes [start, end) of a section, which are at address `base` in retail."""
+        sec = sections[secnum - 1]
+        raw = data[sec["prawdata"] + start:sec["prawdata"] + end]
+        theirs, mask = pe.read(base, len(raw)), set()
+        for i in range(sec["nreloc"]):
+            at, symidx, kind = struct.unpack_from("<IIH", data, sec["preloc"] + 10 * i)
+            at -= start
+            if not 0 <= at <= len(raw) - 4:
+                continue
+            mask.update(range(at, at + 4))
+            sym = by_idx[symidx]
+            if not (sym["secnum"] > 0 and (sym["name"].startswith("$") or sym["secnum"] == func["secnum"])) or len(theirs) < at + 4:
+                continue
+            to = sym["value"] + struct.unpack_from("<i", raw, at)[0]
+            addr = struct.unpack_from("<I", theirs, at)[0]
+            if kind == 0x14:  # REL32
+                addr = (addr + base + at + 4) & 0xFFFFFFFF
+            where = path + "+0x%X" % at
+            if sym["secnum"] == func["secnum"]:
+                if addr != va + to - func["value"]:
+                    out.append("%s leads to +0x%X, retail %s" % (where, to - func["value"], "+0x%X" % (addr - va) if va <= addr < va + 0x10000 else "%08X" % addr))
+            elif sym["name"].startswith("$SG"):  # a string literal without pooling
+                continue
+            elif seen.setdefault((sym["secnum"], to), addr) != addr:
+                out.append("%s leads to %08X, before to %08X" % (where, addr, seen[(sym["secnum"], to)]))
+            elif (sym["secnum"], to) not in done:
+                done.add((sym["secnum"], to))
+                last = min([v for v in labels[sym["secnum"]] if v > to] or [sections[sym["secnum"] - 1]["rawsize"]])
+                walk(sym["secnum"], to, last, addr, where + ">")
+        if secnum != func["secnum"]:
+            wrong = [i for i, (a, b) in enumerate(zip(raw, theirs)) if a != b and i not in mask]
+            if wrong and raw[wrong[0]:].strip(b"\x90\xcc\0"):
+                out.append("%s+0x%X is %s, retail %s" % (path, wrong[0], raw[wrong[0]:][:4].hex(), theirs[wrong[0]:][:4].hex()))
+
+    done = set()
+    walk(func["secnum"], func["value"], func["value"] + size, va, "")
     return out
 
 
@@ -406,7 +466,9 @@ def symbol_refs(code, targets, pe, va, statics=(), unit=""):
     A name in `statics` belongs to one file and gets "@unit"."""
     out = []
     for off, sym in targets:
-        if off < 1 or sym.startswith(("$", "_$", ".", "__real", "__imp_")) or fn_name(sym).startswith("?"):  # numbered per TU, strings, function statics
+        if off < 1 or sym.startswith(("$", "_$", ".", "__real", "__imp_", "??_C")):  # numbered per TU, strings
+            continue
+        if "@?" in sym and code[off - 1] not in (0xE8, 0xE9):  # statics of a function
             continue
         raw, ours = pe.read(va + off, 4), int.from_bytes(code[off:off + 4], "little", signed=True)
         near = va + off + 4 + int.from_bytes(raw, "little", signed=True)
@@ -430,7 +492,9 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
         obj, log = compile_c(os.path.abspath(src), tmp, RM_DEFS + list(defs), list(inc) + RM_INCLUDE)
         if not obj:
             return {n: ("CCERR", None, None) for n in want}, log
-        fns, consts, statics = obj_functions(obj), obj_constants(obj), static_data(obj)
+        syms = {}
+        fns, consts, statics = obj_functions(obj, syms), obj_constants(obj), static_data(obj)
+        coff = objfn._read_coff(obj)
     unit = os.path.splitext(os.path.basename(src))[0]
     out = {}
     for name, va in want.items():
@@ -439,11 +503,13 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
             out[name] = ("NOSYM", None, None)
             continue
         d = masked_diff(f[0], f[1], pe, va)
-        wrong = constant_diffs(f[0], f[2], consts, pe, va) if d == 0 else []
+        wrong = ["constant " + x for x in constant_diffs(f[0], f[2], consts, pe, va)] if d == 0 else []
+        if d == 0:
+            wrong += ["label " + x for x in label_diffs(coff, syms[name if name in fns else fn_name(name)], len(f[0]), pe, va)]
         out[name] = ("EXACT" if d == 0 and not wrong else "DIFF", d + len(wrong), len(f[0]))
         if wrong:
             if hints is not None:
-                hints[name] = "constant " + "; ".join(wrong[:3])
+                hints[name] = "; ".join(wrong[:3])
             continue
         if d == 0 and refs is not None:
             refs += [(s, a, name) for s, a in symbol_refs(f[0], f[2], pe, va, statics, unit)]

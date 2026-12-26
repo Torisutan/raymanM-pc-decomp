@@ -15,7 +15,7 @@ usnd::CActorProgramContext::~CActorProgramContext()
     f_vKill();
     if (ms_poNotifTarget)
         ms_poNotifTarget->fv_vUnknown5(m_poActor);
-    for (CVarPtrMap::iterator it = m_oVars.begin(); it != m_oVars.end(); it++)
+    for (CActorVarPtrMap::iterator it = m_oVars.begin(); it != m_oVars.end(); it++)
         delete (*it).second;
 }
 
@@ -126,7 +126,7 @@ void usnd::CActorProgramContext::fv_vRemoveRunningObj(CResObj &ro_Obj)
 /* 0x00474900 */
 CVar *usnd::CActorProgramContext::fv_poGetVar(const char *sz_Name)
 {
-    CVarPtrMap::iterator it = m_oVars.find(sz_Name);
+    CActorVarPtrMap::iterator it = m_oVars.find(sz_Name);
 
     if (it == m_oVars.end())
         return 0;

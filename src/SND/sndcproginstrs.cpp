@@ -427,7 +427,8 @@ void usnd::CProgInstrs::fs_vDestrString(CProgExecContext &ro_Context)
 
         if (poString)
         {
-            delete poString;
+            poString->~sstring();
+            salloc::deallocate(poString, sizeof(sstring));
             *(sstring **)&p_ucBase[uiOffset] = 0;
         }
     }

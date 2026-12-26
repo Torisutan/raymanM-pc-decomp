@@ -29,7 +29,7 @@ template <class T> struct slist_base
     {
         try
         {
-            _Head = sallocator<Node>::allocate(1);
+            _Head = _M_get_node();
             _Head->m_poNext = _Head;
             _Head->m_poPrev = _Head;
         }
@@ -52,6 +52,7 @@ template <class T> struct slist_base
         _Head->m_poNext = _Head;
         _Head->m_poPrev = _Head;
     }
+    Node *_M_get_node(void) { return sallocator<Node>::allocate(1); }
     void _M_put_node(Node *po_Node) { sallocator<Node>::deallocate(po_Node, 1); }
     Node *_Head;
 };
@@ -75,31 +76,31 @@ template <class T> struct slist : public slist_base<T>
         iterator(void) {}
         iterator(Node *po_Node) : _Ptr(po_Node) {}
         iterator(const iterator &ro_It) : _Ptr(ro_It._Ptr) {}
-        T &operator*(void) const { return ((Node *)_Ptr)->m_oValue; }
-        iterator &operator++(void) { _Ptr = _Ptr->m_poNext; return *this; }
-        iterator operator++(int) { iterator o_Old = *this; _Ptr = _Ptr->m_poNext; return o_Old; }
+        T &operator*(void) const { return (*_Ptr).m_oValue; }
+        iterator &operator++(void) { _Ptr = (Node *)(_Ptr->m_poNext); return *this; }
+        iterator operator++(int) { iterator o_Old = *this; ++*this; return o_Old; }
         bool operator==(const iterator &ro_It) const { return _Ptr == ro_It._Ptr; }
         bool operator!=(const iterator &ro_It) const { return _Ptr != ro_It._Ptr; }
-        sListLink *_Ptr;
+        Node *_Ptr;
     };
     struct const_iterator
     {
         const_iterator(void) {}
         const_iterator(Node *po_Node) : _Ptr(po_Node) {}
         const_iterator(const iterator &ro_It) : _Ptr(ro_It._Ptr) {}
-        const T &operator*(void) const { return ((Node *)_Ptr)->m_oValue; }
-        const_iterator &operator++(void) { _Ptr = _Ptr->m_poNext; return *this; }
+        const T &operator*(void) const { return (*_Ptr).m_oValue; }
+        const_iterator &operator++(void) { _Ptr = (Node *)(_Ptr->m_poNext); return *this; }
         bool operator==(const const_iterator &ro_It) const { return _Ptr == ro_It._Ptr; }
         bool operator!=(const const_iterator &ro_It) const { return _Ptr != ro_It._Ptr; }
-        sListLink *_Ptr;
+        Node *_Ptr;
     };
     slist(void) : slist_base<T>(sallocator<T>()) {}
 
     slist(int) {}
-    iterator begin(void) { return iterator((Node *)_Head->m_poNext); }
-    iterator end(void) { return iterator(_Head); }
-    const_iterator begin(void) const { return const_iterator((Node *)_Head->m_poNext); }
-    const_iterator end(void) const { return const_iterator(_Head); }
+    iterator begin(void) { return (Node *)_Head->m_poNext; }
+    iterator end(void) { return _Head; }
+    const_iterator begin(void) const { return (Node *)_Head->m_poNext; }
+    const_iterator end(void) const { return _Head; }
     size_t size(void) const
     {
         size_t uiCount = 0;
@@ -111,14 +112,14 @@ template <class T> struct slist : public slist_base<T>
     bool empty(void) const { return _Head->m_poNext == _Head; }
     Node *_M_create_node(const T &ro_Value)
     {
-        Node *po_Node = sallocator<Node>::allocate(1);
+        Node *po_Node = _M_get_node();
         try
         {
             construct(&po_Node->m_oValue, ro_Value);
         }
         catch (...)
         {
-            sallocator<Node>::deallocate(po_Node, 1);
+            _M_put_node(po_Node);
             throw;
         }
         return po_Node;
@@ -128,21 +129,20 @@ template <class T> struct slist : public slist_base<T>
         Node *po_New = _M_create_node(ro_Value);
         po_New->m_poNext = o_It._Ptr;
         po_New->m_poPrev = o_It._Ptr->m_poPrev;
-        o_It._Ptr->m_poPrev->m_poNext = po_New;
+        ((Node *)(o_It._Ptr->m_poPrev))->m_poNext = po_New;
         o_It._Ptr->m_poPrev = po_New;
-        return iterator(po_New);
+        return po_New;
     }
     iterator erase(iterator o_It)
     {
-        sListLink *po_Next = o_It._Ptr->m_poNext;
-        sListLink *po_Prev = o_It._Ptr->m_poPrev;
-        Node *po_Node = (Node *)o_It._Ptr;
+        Node *po_Next = (Node *)(o_It._Ptr->m_poNext);
+        Node *po_Prev = (Node *)(o_It._Ptr->m_poPrev);
 
         po_Prev->m_poNext = po_Next;
         po_Next->m_poPrev = po_Prev;
-        sallocator<T>::destroy(&po_Node->m_oValue);
-        _M_put_node(po_Node);
-        return iterator((Node *)po_Next);
+        sallocator<T>::destroy(&((Node *)o_It._Ptr)->m_oValue);
+        _M_put_node((Node *)o_It._Ptr);
+        return iterator(po_Next);
     }
     void push_back(const T &ro_Value) { insert(end(), ro_Value); }
     void remove(const T &ro_Value)

@@ -26,6 +26,7 @@ public:
 class CUnknown00479B70
 {
 public:
+    SND_M_UsndNewDelete
     CUnknown00479B70(const CUUID &ro_Id, const sstring &ro_ClassName, unsigned int uiPos);
     CUnknown00479B70(const CUnknown00479B70 &ro_Info);
     void FUN_00479E60(CSrcFlow &ro_Flow);

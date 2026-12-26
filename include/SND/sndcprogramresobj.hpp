@@ -38,6 +38,7 @@ public:
 class CHandler : public CNotifTarget
 {
 public:
+    SND_M_UsndNewDelete
     CHandler(CResObj *po_ResObj);
     virtual void fv_vUnknown1(void *pv_Sender, void *pv_Param) = 0;
     virtual ~CHandler();
@@ -52,7 +53,6 @@ public:
     virtual void fv_vNotify(void *pv_Sender, void *pv_Param);
     virtual void fv_vUnknown1(void *pv_Sender, void *pv_Param);
     virtual ~CProgHdlr();
-    SND_M_UsndNewDelete
     tdstNamedHandlerHdr *m_p_stHdr;
     const char     *m_szName;
 };
@@ -153,6 +153,7 @@ public:
 class CPrgDbgInterf
 {
 public:
+    SND_M_UsndNewDelete
     virtual ~CPrgDbgInterf();
     virtual void fv_vHdlrCall(CProgExecContext &ro_Context, const sstring &ro_Name) = 0;
     virtual void fv_vNewPrgObj(CResObj *po_ResObj) = 0;

@@ -3,6 +3,16 @@
 
 #include "NET/netstl.hpp"
 
+template <unsigned int N> class CUnknownInlinedBits
+{
+public:
+    CUnknownInlinedBits(void) {}
+    CUnknownInlinedBits(unsigned long ulValue) : m_ulValue(ulValue) {}
+    operator unsigned long() const { return m_ulValue; }
+    CUnknownInlinedBits &operator++() { m_ulValue = (m_ulValue + 1) & ((1 << N) - 1); return *this; }
+    unsigned long m_ulValue;
+};
+
 class CUnknown00544800
 {
 public:

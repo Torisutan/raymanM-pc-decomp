@@ -35,7 +35,9 @@ def main():
         if not obj:
             print(log.strip())
             sys.exit(2)
-        fns, consts = core.obj_functions(obj), core.obj_constants(obj)
+        syms = {}
+        fns, consts = core.obj_functions(obj, syms), core.obj_constants(obj)
+        coff = core.objfn._read_coff(obj)
     name = core.fn_name(a.sym)
     if name not in fns:
         print("symbol %s not in obj (have %d functions)" % (name, len(fns)))
@@ -44,12 +46,15 @@ def main():
     pe = core.PE(core.RM_EXE)
     diffs = core.masked_diff(code, relocs, pe, va)
     wrong = [] if diffs else core.constant_diffs(code, targets, consts, pe, va)
-    diffs += len(wrong)
+    labels = [] if diffs or wrong else core.label_diffs(coff, syms[name], len(code), pe, va)
+    diffs += len(wrong) + len(labels)
     print("%s %08X len=%d relocs=%d diffs=%d -> %s" % (name, va, len(code), len(relocs), diffs,
                                                        "EXACT" if diffs == 0 else "DIFF"))
     for line in wrong:
         print("  constant  " + line)
-    if diffs and not wrong and not a.q:
+    for line in labels:
+        print("  label     " + line)
+    if diffs and not wrong and not labels and not a.q:
         for side, off, text in core.asm_diff(code, relocs, pe, va):
             print("  %s %04x %-36s %s" % (side, off, text, "ours" if side == "-" else "retail"))
     sys.exit(0 if diffs == 0 else 1)

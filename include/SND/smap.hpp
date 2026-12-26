@@ -262,20 +262,20 @@ _Rb_tree_rebalance_for_erase(sTreeLink* __z,
 
 template <int iInst> struct smalloc_alloc
 {
-    static void *allocate(unsigned int uiSize, const void *pvHint = 0) { return uiSize != 0 ? usnd_malloc(uiSize) : 0; }
+    static void *allocate(unsigned int uiSize) { return usnd_malloc(uiSize); }
     static void deallocate(void *pvPtr, unsigned int uiSize) { usnd_free(pvPtr); }
 };
 
 typedef smalloc_alloc<0> salloc;
 
-template <class T1, class T2> inline void construct(T1 *poPtr, const T2 &ro_Value) { new (poPtr) T1(ro_Value); }
+template <class T1, class T2> inline void construct(T1 *poPtr, const T2 &ro_Value) { ::new (poPtr) T1(ro_Value); }
 
 template <class T> struct sallocator
 {
     sallocator(void) {}
     sallocator(const sallocator<T> &) {}
     ~sallocator() {}
-    static T *allocate(unsigned int uiCount) { return (T *)salloc::allocate(uiCount * sizeof(T)); }
+    static T *allocate(unsigned int uiCount, const void * = 0) { return uiCount != 0 ? (T *)salloc::allocate(uiCount * sizeof(T)) : 0; }
     static void deallocate(T *poPtr, unsigned int uiCount)
     {
         if (uiCount != 0)
@@ -410,22 +410,22 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     Node *&_M_rightmost(void) const { return (Node *&)_HeadLink->m_poRight; }
     void _M_empty_initialize(void)
     {
-        _HeadLink->m_eColor = 0;
-        _HeadLink->m_poParent = 0;
-        _HeadLink->m_poLeft = _HeadLink;
-        _HeadLink->m_poRight = _HeadLink;
+        _S_color(_HeadLink) = _Red;
+        _M_root() = 0;
+        _M_leftmost() = _HeadLink;
+        _M_rightmost() = _HeadLink;
     }
     stree(void) : stree_base<V>(sallocator<V>()), _Size(0), key_compare(CMP()) { _M_empty_initialize(); }
     stree(const stree<K, V, KFN, CMP> &ro_Tree) : stree_base<V>(ro_Tree.get_allocator()), _Size(0), key_compare(ro_Tree.key_compare)
     {
-        if (ro_Tree._HeadLink->m_poParent == 0)
+        if (ro_Tree._M_root() == 0)
             _M_empty_initialize();
         else
         {
-            _HeadLink->m_eColor = _Red;
-            _M_root() = _Copy((Node *)ro_Tree._HeadLink->m_poParent, _HeadLink);
-            _HeadLink->m_poLeft = _S_minimum(_HeadLink->m_poParent);
-            _HeadLink->m_poRight = _S_maximum(_HeadLink->m_poParent);
+            _S_color(_HeadLink) = _Red;
+            _M_root() = _Copy(ro_Tree._M_root(), _HeadLink);
+            _M_leftmost() = _S_minimum(_M_root());
+            _M_rightmost() = _S_maximum(_M_root());
         }
         _Size = ro_Tree._Size;
     }
@@ -436,17 +436,17 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
             clear();
             _Size = 0;
             key_compare = ro_Tree.key_compare;
-            if (ro_Tree._HeadLink->m_poParent == 0)
+            if (ro_Tree._M_root() == 0)
             {
-                _HeadLink->m_poParent = 0;
-                _HeadLink->m_poLeft = _HeadLink;
-                _HeadLink->m_poRight = _HeadLink;
+                _M_root() = 0;
+                _M_leftmost() = _HeadLink;
+                _M_rightmost() = _HeadLink;
             }
             else
             {
-                _M_root() = _Copy((Node *)ro_Tree._HeadLink->m_poParent, _HeadLink);
-                _HeadLink->m_poLeft = _S_minimum(_HeadLink->m_poParent);
-                _HeadLink->m_poRight = _S_maximum(_HeadLink->m_poParent);
+                _M_root() = _Copy(ro_Tree._M_root(), _HeadLink);
+                _M_leftmost() = _S_minimum(_M_root());
+                _M_rightmost() = _S_maximum(_M_root());
                 _Size = ro_Tree._Size;
             }
         }
@@ -470,9 +470,9 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         try
         {
             if (po_X->m_poRight != 0)
-                po_Top->m_poRight = _Copy((Node *)po_X->m_poRight, po_Top);
+                po_Top->m_poRight = _Copy(_S_right(po_X), po_Top);
             po_Up = po_Top;
-            po_X = (Node *)po_X->m_poLeft;
+            po_X = _S_left(po_X);
             while (po_X != 0)
             {
                 Node *po_New = _M_clone_node(po_X);
@@ -480,9 +480,9 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
                 po_Up->m_poLeft = po_New;
                 po_New->m_poParent = po_Up;
                 if (po_X->m_poRight != 0)
-                    po_New->m_poRight = _Copy((Node *)po_X->m_poRight, po_New);
+                    po_New->m_poRight = _Copy(_S_right(po_X), po_New);
                 po_Up = po_New;
-                po_X = (Node *)po_X->m_poLeft;
+                po_X = _S_left(po_X);
             }
         }
         catch (...)
@@ -500,12 +500,12 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     iterator lower_bound(const K &ro_Key)
     {
         Node *po_Up = _HeadLink;
-        Node *po_Node = (Node *)_HeadLink->m_poParent;
+        Node *po_Node = _M_root();
         while (po_Node != 0)
-            if (!key_compare(KFN::_Get(po_Node->m_oValue), ro_Key))
-                po_Up = po_Node, po_Node = (Node *)po_Node->m_poLeft;
+            if (!key_compare(_S_key(po_Node), ro_Key))
+                po_Up = po_Node, po_Node = _S_left(po_Node);
             else
-                po_Node = (Node *)po_Node->m_poRight;
+                po_Node = _S_right(po_Node);
         return iterator(po_Up);
     }
     static const K &_S_key(sTreeLink *po_Link) { return KFN::_Get(((Node *)po_Link)->m_oValue); }
@@ -536,12 +536,12 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     iterator upper_bound(const K &ro_Key)
     {
         Node *po_Up = _HeadLink;
-        Node *po_Node = (Node *)_HeadLink->m_poParent;
+        Node *po_Node = _M_root();
         while (po_Node != 0)
-            if (key_compare(ro_Key, KFN::_Get(po_Node->m_oValue)))
-                po_Up = po_Node, po_Node = (Node *)po_Node->m_poLeft;
+            if (key_compare(ro_Key, _S_key(po_Node)))
+                po_Up = po_Node, po_Node = _S_left(po_Node);
             else
-                po_Node = (Node *)po_Node->m_poRight;
+                po_Node = _S_right(po_Node);
         return iterator(po_Up);
     }
     spair<iterator, iterator> equal_range(const K &ro_Key) { return spair<iterator, iterator>(lower_bound(ro_Key), upper_bound(ro_Key)); }
@@ -588,6 +588,9 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     static Node *&_S_left(sTreeLink *po_Node) { return (Node *&)po_Node->m_poLeft; }
     static Node *&_S_right(sTreeLink *po_Node) { return (Node *&)po_Node->m_poRight; }
     static Node *&_S_parent(sTreeLink *po_Node) { return (Node *&)po_Node->m_poParent; }
+    static unsigned char &_S_color(sTreeLink *po_Node) { return po_Node->m_eColor; }
+    static Node *_S_minimum(sTreeLink *po_Node) { return (Node *)usnd::_S_minimum(po_Node); }
+    static Node *_S_maximum(sTreeLink *po_Node) { return (Node *)usnd::_S_maximum(po_Node); }
     static V &_S_value(sTreeLink *po_Node) { return ((Node *)po_Node)->m_oValue; }
     iterator _Insert(sTreeLink *po_X_, sTreeLink *po_Y, const V &ro_Value)
     {
@@ -701,8 +704,8 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         }
         else if (o_It._Ptr == _HeadLink)
         {
-            if (key_compare(_S_key(_HeadLink->m_poRight), KFN::_Get(ro_Value)))
-                return _Insert(0, _HeadLink->m_poRight, ro_Value);
+            if (key_compare(_S_key(_M_rightmost()), KFN::_Get(ro_Value)))
+                return _Insert(0, _M_rightmost(), ro_Value);
             else
                 return insert(ro_Value).first;
         }
@@ -713,7 +716,7 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
             --o_Before;
             if (key_compare(_S_key(o_Before._Ptr), KFN::_Get(ro_Value)) && key_compare(KFN::_Get(ro_Value), _S_key(o_It._Ptr)))
             {
-                if (o_Before._Ptr->m_poRight == 0)
+                if (_S_right(o_Before._Ptr) == 0)
                     return _Insert(0, o_Before._Ptr, ro_Value);
                 else
                     return _Insert(o_It._Ptr, o_It._Ptr, ro_Value);
@@ -726,8 +729,8 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     {
         while (po_Node != 0)
         {
-            _Erase((Node *)po_Node->m_poRight);
-            Node *po_Left = (Node *)po_Node->m_poLeft;
+            _Erase(_S_right(po_Node));
+            Node *po_Left = _S_left(po_Node);
             _M_destroy_node(po_Node);
             po_Node = po_Left;
         }

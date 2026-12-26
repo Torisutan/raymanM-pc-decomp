@@ -119,7 +119,7 @@ void usnd::CUnknown00468100::fv_vUnknown8(sset<CUUID, less<CUUID> > &ro_Ids)
     sstring         o_FileName("");
     CStdFileSrcFlow o_File;
 
-    for (tdoSorted::iterator o_It = o_Infos.begin(); o_It != o_Infos.end(); ++o_It)
+    for (tdoSorted::iterator o_It = o_Infos.begin(); o_It != o_Infos.end(); o_It++)
     {
         CUnknown00479B70 &ro_Info = (*o_It).second;
 

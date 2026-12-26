@@ -16,7 +16,6 @@ class CUnknown00462A20 : public sstring
 public:
     SND_M_UsndNewDelete
     CUnknown00462A20(const sstring &ro_Name) : sstring(ro_Name) {}
-    CUnknown00462A20 &operator=(const CUnknown00462A20 &ro_Name) { sstring::operator=(ro_Name); return *this; }
 
     bool FUN_004626A0(const CUnknown00462A20 &ro_Name, CUnknown00462A20 &ro_Result) const
     {
