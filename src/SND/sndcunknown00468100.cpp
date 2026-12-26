@@ -1,5 +1,6 @@
 #include "SND/sndcunknown00479b70.hpp"
 #include "SND/sndflow.hpp"
+#include "SND/sndvar.hpp"
 
 using namespace usnd;
 
@@ -41,6 +42,53 @@ CIdObj *usnd::CUnknown00468100::fv_poUnknown0(const CUUID &ro_Id)
 
     po_New->fv_vReadFromFlow(o_Flow);
     return po_New;
+}
+
+bool usnd::CUnknown00468100::fv_bUnknown4(const sstring &ro_FileName)
+{
+    CStdFileSrcFlow o_File;
+
+    if (!o_File.f_bOpen(ro_FileName.c_str()))
+        return false;
+
+    unsigned int ui_Size;
+    unsigned int ui_Unknown;
+    unsigned int ui_Nb;
+
+    ReadFromFlow(o_File, ui_Size);
+    o_File.fv_uiSetPos(ui_Size - 4, CFlow::E_Current);
+    ReadFromFlow(o_File, ui_Unknown);
+    ReadFromFlow(o_File, CUnknown00479B70::ms_uiLoadedVersion);
+    ReadFromFlow(o_File, ui_Nb);
+
+    slist<CUnknown00479B70> o_ToLoad(0);
+
+    for (unsigned int ui = 0; ui < ui_Nb; ui++)
+    {
+        CUnknown00479B70 o_Info(CUUID::ms_NULL, "", 0);
+
+        o_Info.FUN_00479E60(o_File);
+        o_Info.m_oFileName = ro_FileName;
+        m_oUnknown4.insert(tdoInfos::V(o_Info.m_oId, o_Info));
+        if (o_Info.m_bUnknown24)
+            o_ToLoad.push_front(o_Info);
+    }
+    for (slist<CUnknown00479B70>::iterator o_It = o_ToLoad.begin(); o_It != o_ToLoad.end(); ++o_It)
+    {
+        o_File.fv_uiSetPos((*o_It).m_uiPos, CFlow::E_Begin);
+
+        CConfinedSrcFlow o_Flow(o_File, (*o_It).m_uiSize);
+        CFlowContext     o_Context(false, ro_FileName, o_Flow, o_File.fv_uiGetPos());
+        sstring          o_Name;
+
+        CSrcFlowHelper::fs_vRead(o_Flow, o_Name);
+
+        CIdObj *po_New = (CIdObj *)CClassFactory::fs_roGetInst().f_poCreateObj(sstring((*o_It).m_oClassName.c_str()));
+
+        po_New->fv_vReadFromFlow(o_Flow);
+        m_oUnknown10.insert(tdoObjs::V(po_New->m_oId, po_New));
+    }
+    return true;
 }
 
 void usnd::CUnknown00468100::FUN_004694A0(void)

@@ -952,6 +952,116 @@ int GAM_PC_fn_vHandleWmPowerBroadcast(WPARAM wParam, LPARAM lParam,
     return 1;
 }
 
+#include <direct.h>
+extern char DAT_00615528[];
+char DAT_00766280[256];
+void FUN_0042DFE0(void);
+
+int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCmdLine, int iShowCmd)
+{
+    BOOL bScreenSaverActive;
+    BOOL bScreenSaverRunning;
+    BOOL bNotInstalled;
+    RECT rect;
+    unsigned long ulReady;
+    MSG  msg;
+    char szPath[260];
+    char szIniPath[260];
+    char szAdapter[256];
+    char szIdentifier[256];
+    char szTitle[256];
+    char szGliMode[256];
+
+    sprintf(DAT_00766280, "%s", "RaymanM");
+    sprintf(GAM_PC_g_szWindowTitle, "%s", "Rayman M");
+    sprintf(GAM_PC_g_szPauseTitle, "%s - pause", "Rayman M");
+    sprintf(GAM_PC_g_szRestoreTitle, "%s - restoring data... please wait", "Rayman M");
+    if (hPrevInstance)
+        return -1;
+    GetWindowsDirectoryA(szIniPath, 260);
+    strcat(szIniPath, "/UbiSoft/Ubi.ini");
+    strcpy(szPath, GetCommandLineA() + 1);
+    if (strrchr(szPath, '\\'))
+    {
+        *strrchr(szPath, '\\') = 0;
+        if (_chdir(szPath) == -1)
+        {
+            GetPrivateProfileStringA("RaymanM", "Directory", "None", szPath, 255, szIniPath);
+            if (stricmp(szPath, "None"))
+                _chdir(szPath);
+        }
+    }
+    else
+    {
+        GetPrivateProfileStringA("RaymanM", "Directory", "None", szPath, 255, szIniPath);
+        if (stricmp(szPath, "None"))
+            _chdir(szPath);
+    }
+    strcpy(DAT_00615528, szPath);
+    strlwr(DAT_00615528);
+    while (strlen(DAT_00615528) && DAT_00615528[strlen(DAT_00615528) - 1] == '\\')
+        DAT_00615528[strlen(DAT_00615528) - 1] = 0;
+    CreateMutexA(NULL, TRUE, DAT_00766280);
+    if (GetLastError() == ERROR_ALREADY_EXISTS)
+        return -1;
+    GetWindowsDirectoryA(szIniPath, 260);
+    strcat(szIniPath, "/UbiSoft/Ubi.ini");
+    GetPrivateProfileStringA("RaymanM", "Adapter", "", szAdapter, 255, szIniPath);
+    GetPrivateProfileStringA("RaymanM", "Identifier", "", szIdentifier, 255, szIniPath);
+    GetPrivateProfileStringA("RaymanM", "Gli_Mode", "", szGliMode, 255, szIniPath);
+    bNotInstalled = szAdapter[0] == 0 || szIdentifier[0] == 0 || szGliMode[0] == 0;
+    if (bNotInstalled)
+    {
+        sprintf(szPath, "Please run the %s setup.", "Rayman M");
+        sprintf(szTitle, "%s not initialized.", "Rayman M");
+        Erm_fn_iMessageBox(szPath, szTitle, 0);
+        exit(-1);
+    }
+    FUN_0042DFE0();
+    if (!GAM_PC_fn_bInitDisplayAndSync())
+        return -1;
+    GAM_PC_g_hInstance = hInstance;
+    GAM_PC_g_ulMainThreadId = GetCurrentThreadId();
+    strcpy(GAM_g_szCmdLine, p_szCmdLine);
+    SetErrorMode(SEM_FAILCRITICALERRORS);
+    if (strstr(p_szCmdLine, "-cc"))
+        return 0;
+    GAM_PC_fn_vInitModulesWhenInitApplication();
+    if (!GAM_fn_bCreateMainWindow(hInstance, iShowCmd))
+        return -1;
+    GAM_PC_fn_vOpenEngineEventsForwarder();
+    GLI_xInitGli();
+    GAM_PC_g_ulPauseFlag = GLI_fn_lIsFullScreenMode();
+    GetWindowRect(GetDesktopWindow(), &rect);
+    MoveWindow((HWND)g_hWnd_storage, (rect.right - (long)GLI_fn_lDisplayModeWidth()) / 2, (rect.bottom - (long)GLI_fn_lDisplayModeHeight()) / 2,
+               GLI_fn_lDisplayModeWidth() + 12, GLI_fn_lDisplayModeHeight() + 32, TRUE);
+    GAM_PC_fn_vClearAndFlipDevice();
+    SystemParametersInfoA(SPI_GETSCREENSAVEACTIVE, 0, &bScreenSaverActive, 0);
+    SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, 0, NULL, 0);
+    GAM_PC_fn_vCreateEngineThread();
+    for (ulReady = GAM_PC_fn_ulGetQuitFlag(); ulReady == 0; ulReady = GAM_PC_fn_ulGetQuitFlag())
+        ;
+    ShowCursor(FALSE);
+    bScreenSaverRunning = 0;
+    SystemParametersInfoA(SPI_SCREENSAVERRUNNING, TRUE, &bScreenSaverRunning, 0);
+    while (GetMessageA(&msg, NULL, 0, 0))
+    {
+        if (GAM_PC_fn_lDispatchAppMessage(&msg) == 0)
+        {
+            TranslateMessage(&msg);
+            DispatchMessageA(&msg);
+        }
+    }
+    GLI_vCloseGli();
+    bScreenSaverRunning = 0;
+    SystemParametersInfoA(SPI_SCREENSAVERRUNNING, FALSE, &bScreenSaverRunning, 0);
+    ShowCursor(TRUE);
+    GAM_PC_fn_vKillEngineThreadAfterExit();
+    SystemParametersInfoA(SPI_SETSCREENSAVEACTIVE, bScreenSaverActive, NULL, 0);
+    GAM_PC_fn_ulStopEngineAndReleaseDisplay();
+    return 0;
+}
+
 /* 0x00402570 */
 BOOL __cdecl fn_bCreateMainDisplayScreen(void)
 {

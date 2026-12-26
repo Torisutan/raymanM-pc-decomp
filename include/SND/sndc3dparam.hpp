@@ -14,6 +14,7 @@ struct V3Ds : public CUnknown004857B0
     V3Ds(void) : fX(0.0f), fY(0.0f), fZ(0.0f) {}
     V3Ds(const V3Ds &ro_V) { fX = ro_V.fX; fY = ro_V.fY; fZ = ro_V.fZ; }
     V3Ds(float f_X, float f_Y, float f_Z);
+    V3Ds &operator=(const V3Ds &ro_V) { fX = ro_V.fX; fY = ro_V.fY; fZ = ro_V.fZ; return *this; }
     V3Ds &operator-=(const V3Ds &ro_V) { fX -= ro_V.fX; fY -= ro_V.fY; fZ -= ro_V.fZ; return *this; }
     float fX;
     float fY;

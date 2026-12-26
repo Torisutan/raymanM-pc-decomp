@@ -26,6 +26,113 @@ typedef struct tdstUnknown0044CD40_
 
 extern void FUN_0044CD40(char *, char *, FIL_tdstGF *);
 
+void FUN_0044C8D0(char *p_szFileName, FIL_tdstGF *p_stGF)
+{
+    unsigned long a_ulCount[256];
+    tdstUnknown0044CD40 stGF;
+    unsigned char *p_ucSaved, *p_ucPixel;
+    unsigned long ulNbPixels, ulPaletteSize, ulPixel, ulCount, i;
+    long lPlane;
+    unsigned char ucCount;
+    FILE *p_stFile;
+
+    stGF.stHeader.ulWidth = p_stGF->lWidth;
+    stGF.stHeader.ucRLECode = 0;
+    stGF.stHeader.ulHeight = p_stGF->lHeight;
+    stGF.stHeader.ucBpp = p_stGF->ucBytesPerPixel;
+    stGF.stHeader.ulFormat = p_stGF->lUnknown10;
+    stGF.stHeader.ucUnknownD = p_stGF->ucUnknown4;
+    ulNbPixels = FUN_0044AD20(p_stGF);
+    ulPaletteSize = (p_stGF->ucBytesPerPixel == 1) ? 0x400 : 0;
+    p_ucSaved = p_stGF->p_ucBitMap;
+    stGF.p_ucBitMap = (unsigned char *)HMU_fn_p_vMalloc(p_stGF->ucBytesPerPixel * ulNbPixels + ulPaletteSize, 1);
+    memcpy(stGF.p_ucBitMap, p_stGF->p_ucBitMap, p_stGF->ucBytesPerPixel * ulNbPixels + ulPaletteSize);
+    p_stGF->p_ucBitMap = stGF.p_ucBitMap;
+    FUN_0044ADA0(p_stGF);
+    memset(a_ulCount, 0, sizeof(a_ulCount));
+    for (i = ulPaletteSize; i < p_stGF->ucBytesPerPixel * ulNbPixels + ulPaletteSize; i++)
+        a_ulCount[stGF.p_ucBitMap[i]]++;
+    for (i = 0; i < 256; i++)
+        if (a_ulCount[i] < a_ulCount[stGF.stHeader.ucRLECode])
+            stGF.stHeader.ucRLECode = (unsigned char)i;
+    FIL_fn_bValidatePath("", p_szFileName);
+    p_stFile = fopen(p_szFileName, "wb");
+    if (p_stFile)
+    {
+        fwrite(&stGF.stHeader, sizeof(stGF.stHeader), 1, p_stFile);
+        if (p_stGF->ucBytesPerPixel == 1)
+        {
+            fwrite(stGF.p_ucBitMap, 1, ulPaletteSize, p_stFile);
+            stGF.p_ucBitMap += ulPaletteSize;
+        }
+        for (lPlane = 0; lPlane < p_stGF->ucBytesPerPixel; lPlane++)
+        {
+            ulPixel = 0;
+            while (ulPixel < ulNbPixels)
+            {
+                p_ucPixel = &stGF.p_ucBitMap[ulPixel * p_stGF->ucBytesPerPixel + lPlane];
+                if (*p_ucPixel == stGF.stHeader.ucRLECode)
+                {
+                    if (ulPixel < ulNbPixels - 1)
+                    {
+                        ulCount = 1;
+                        while (ulCount < 256 && ulCount + ulPixel < ulNbPixels && stGF.p_ucBitMap[(ulPixel + ulCount) * p_stGF->ucBytesPerPixel + lPlane] == stGF.p_ucBitMap[(ulPixel + ulCount - 1) * p_stGF->ucBytesPerPixel + lPlane])
+                            ulCount++;
+                        if (ulCount == 256 || ulCount + ulPixel == ulNbPixels)
+                            ulCount--;
+                        ucCount = (unsigned char)ulCount;
+                        fwrite(&stGF.stHeader.ucRLECode, 1, 1, p_stFile);
+                        fwrite(&stGF.p_ucBitMap[ulPixel * p_stGF->ucBytesPerPixel + lPlane], 1, 1, p_stFile);
+                        fwrite(&ucCount, 1, 1, p_stFile);
+                        ulPixel += ucCount;
+                    }
+                    else
+                    {
+                        ucCount = 1;
+                        fwrite(&stGF.stHeader.ucRLECode, 1, 1, p_stFile);
+                        fwrite(&stGF.p_ucBitMap[ulPixel * p_stGF->ucBytesPerPixel + lPlane], 1, 1, p_stFile);
+                        fwrite(&ucCount, 1, 1, p_stFile);
+                        ulPixel += ucCount;
+                    }
+                }
+                else if (ulPixel < ulNbPixels - 4)
+                {
+                    if (*p_ucPixel == stGF.p_ucBitMap[(ulPixel + 1) * p_stGF->ucBytesPerPixel + lPlane] && *p_ucPixel == stGF.p_ucBitMap[(ulPixel + 2) * p_stGF->ucBytesPerPixel + lPlane] && *p_ucPixel == stGF.p_ucBitMap[(ulPixel + 3) * p_stGF->ucBytesPerPixel + lPlane])
+                    {
+                        ulCount = 1;
+                        while (stGF.p_ucBitMap[(ulPixel + ulCount) * p_stGF->ucBytesPerPixel + lPlane] == stGF.p_ucBitMap[(ulPixel + ulCount - 1) * p_stGF->ucBytesPerPixel + lPlane] && ulCount < 256 && ulCount + ulPixel < ulNbPixels)
+                            ulCount++;
+                        if (ulCount == 256)
+                            ulCount = 255;
+                        if (ulCount + ulPixel == ulNbPixels)
+                            ulCount--;
+                        ucCount = (unsigned char)ulCount;
+                        fwrite(&stGF.stHeader.ucRLECode, 1, 1, p_stFile);
+                        fwrite(&stGF.p_ucBitMap[ulPixel * p_stGF->ucBytesPerPixel + lPlane], 1, 1, p_stFile);
+                        fwrite(&ucCount, 1, 1, p_stFile);
+                        ulPixel += ucCount;
+                    }
+                    else
+                    {
+                        fwrite(p_ucPixel, 1, 1, p_stFile);
+                        ulPixel++;
+                    }
+                }
+                else
+                {
+                    fwrite(p_ucPixel, 1, 1, p_stFile);
+                    ulPixel++;
+                }
+            }
+        }
+        fclose(p_stFile);
+        if (p_stGF->ucBytesPerPixel == 1)
+            stGF.p_ucBitMap -= ulPaletteSize;
+    }
+    HMU_fn_vFree((void **)&stGF.p_ucBitMap, 1);
+    p_stGF->p_ucBitMap = p_ucSaved;
+}
+
 void FUN_0044CD10(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 {
     FUN_0044CD40(p_szPath, p_szFileName, p_stGF);

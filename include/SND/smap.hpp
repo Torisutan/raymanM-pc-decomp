@@ -262,6 +262,8 @@ struct salloc
     static void deallocate(void *pvPtr, unsigned int uiSize) { _S_dealloc(pvPtr, uiSize); }
 };
 
+template <class T1, class T2> inline void construct(T1 *poPtr, const T2 &ro_Value) { new (poPtr) T1(ro_Value); }
+
 template <class T> struct sallocator
 {
     sallocator(void) {}
@@ -369,6 +371,7 @@ template <class T, class A> struct salloc_proxy : public A
 template <class V> struct stree_base
 {
     stree_base(const sallocator<V> &ro_Alloc) : _HeadLink(0) { _HeadLink = salloc_proxy<sTreeNode<V>, sallocator<V> >(ro_Alloc, 0).allocate(1); }
+    sallocator<V> get_allocator(void) const { return sallocator<V>(); }
     ~stree_base() { sallocator< sTreeNode<V> >::deallocate(_HeadLink, 1); }
     sTreeNode<V> *_HeadLink;
 };
@@ -387,6 +390,17 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         iterator &operator--(void) { _Dec(); return *this; }
         bool operator==(const iterator &ro_It) const { return _Ptr == ro_It._Ptr; }
         bool operator!=(const iterator &ro_It) const { return _Ptr != ro_It._Ptr; }
+    };
+    struct const_iterator : public iterator_base
+    {
+        const_iterator(void) {}
+        const_iterator(Node *po_Node) { _Ptr = po_Node; }
+        const_iterator(const iterator &ro_It) { _Ptr = ro_It._Ptr; }
+        const V &operator*(void) const { return ((Node *)_Ptr)->m_oValue; }
+        const_iterator &operator++(void) { _Inc(); return *this; }
+        const_iterator operator++(int) { const_iterator o_Old = *this; _Inc(); return o_Old; }
+        bool operator==(const const_iterator &ro_It) const { return _Ptr == ro_It._Ptr; }
+        bool operator!=(const const_iterator &ro_It) const { return _Ptr != ro_It._Ptr; }
     };
     stree(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : stree_base<V>(ro_Alloc), _Size(0), key_compare(ro_Pred) { _M_empty_initialize(); }
     void _M_empty_initialize(void)
@@ -434,7 +448,7 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         return *this;
     }
     sTreeLink *&_M_root(void) { return _HeadLink->m_poParent; }
-    sallocator<V> get_allocator(void) const { return sallocator<V>(); }
+    sallocator<V> get_allocator(void) const { return stree_base<V>::get_allocator(); }
     Node *_M_clone_node(Node *po_Node)
     {
         Node *po_New = _M_create_node(po_Node->m_oValue);
@@ -480,6 +494,8 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     void _Free2(void) { clear(); }
     iterator begin(void) { return (Node *)_HeadLink->m_poLeft; }
     iterator end(void) { return _HeadLink; }
+    const_iterator begin(void) const { return (Node *)_HeadLink->m_poLeft; }
+    const_iterator end(void) const { return _HeadLink; }
     iterator lower_bound(const K &ro_Key)
     {
         Node *po_Up = _HeadLink;
@@ -502,6 +518,18 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
             else
                 po_Node = (Node *)po_Node->m_poRight;
         iterator o_It = iterator(po_Up);
+        return (o_It == end() || key_compare(ro_Key, _S_key(o_It._Ptr))) ? end() : o_It;
+    }
+    const_iterator find(const K &ro_Key) const
+    {
+        Node *po_Up = _HeadLink;
+        Node *po_Node = (Node *)_HeadLink->m_poParent;
+        while (po_Node != 0)
+            if (!key_compare(KFN::_Get(po_Node->m_oValue), ro_Key))
+                po_Up = po_Node, po_Node = (Node *)po_Node->m_poLeft;
+            else
+                po_Node = (Node *)po_Node->m_poRight;
+        const_iterator o_It = const_iterator(po_Up);
         return (o_It == end() || key_compare(ro_Key, _S_key(o_It._Ptr))) ? end() : o_It;
     }
     iterator upper_bound(const K &ro_Key)
@@ -547,7 +575,7 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         Node *po_Node = sallocator<Node>::allocate(1);
         try
         {
-            new (&po_Node->m_oValue) V(ro_Value);
+            construct(&po_Node->m_oValue, ro_Value);
         }
         catch (...)
         {
@@ -766,21 +794,21 @@ template <class K, class CMP> struct sset
         static const K &_Get(const K &ro_Value) { return ro_Value; }
     };
     typedef stree<K, K, _Kfn, CMP> _Imp;
-    typedef typename _Imp::iterator iterator;
+    typedef typename _Imp::const_iterator iterator;
     sset(void) {}
 
     sset(int) : _Tr(CMP(), sallocator<K>()) {}
-    iterator begin(void) { return _Tr.begin(); }
-    iterator end(void) { return _Tr.end(); }
+    iterator begin(void) const { return _Tr.begin(); }
+    iterator end(void) const { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
     spair<iterator, bool> insert(const K &ro_Value)
     {
-        spair<iterator, bool> o_Pair = _Tr.insert(ro_Value);
+        spair<_Imp::iterator, bool> o_Pair = _Tr.insert(ro_Value);
 
         return spair<iterator, bool>(o_Pair.first, o_Pair.second);
     }
     unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
-    iterator find(const K &ro_Key) { return _Tr.find(ro_Key); }
+    iterator find(const K &ro_Key) const { return _Tr.find(ro_Key); }
     void clear(void) { _Tr.clear(); }
     _Imp _Tr;
 };

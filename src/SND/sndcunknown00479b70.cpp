@@ -9,6 +9,12 @@ usnd::CUnknown00479B70::CUnknown00479B70(const CUUID &ro_Id, const sstring &ro_C
 {
 }
 
+usnd::CUnknown00479B70::CUnknown00479B70(const CUnknown00479B70 &ro_Info)
+    : m_oClassName(ro_Info.m_oClassName), m_oId(ro_Info.m_oId), m_uiPos(ro_Info.m_uiPos), m_oFileName(ro_Info.m_oFileName),
+      m_bUnknown24(ro_Info.m_bUnknown24), m_bUnknown25(ro_Info.m_bUnknown25), m_uiSize(ro_Info.m_uiSize), m_oUnknown2C(ro_Info.m_oUnknown2C)
+{
+}
+
 void usnd::CUnknown00479B70::FUN_00479E60(CSrcFlow &ro_Flow)
 {
     int bUnknown;

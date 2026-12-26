@@ -10,15 +10,24 @@ class CUnknown0047A030
 {
 public:
     CUnknown0047A030(void);
+    CUnknown0047A030(const CUnknown0047A030 &ro_Refs);
     void FUN_0047A0A0(CSrcFlow &ro_Flow);
-    smultimap<unsigned int, CUUID, less<unsigned int> > m_oUnknown0;
-    sset<CUUID, less<CUUID> >                           m_oUnknownC;
+
+    struct tdoRefs : public smultimap<unsigned int, CUUID, less<unsigned int> >
+    {
+    };
+    tdoRefs m_oUnknown0;
+    struct tdoIds : public sset<CUUID, less<CUUID> >
+    {
+    };
+    tdoIds m_oUnknownC;
 };
 
 class CUnknown00479B70
 {
 public:
     CUnknown00479B70(const CUUID &ro_Id, const sstring &ro_ClassName, unsigned int uiPos);
+    CUnknown00479B70(const CUnknown00479B70 &ro_Info);
     void FUN_00479E60(CSrcFlow &ro_Flow);
     static unsigned int ms_uiLoadedVersion;
     sstring          m_oClassName;
@@ -46,6 +55,9 @@ public:
     {
     };
     struct tdoObjs : public smap<CUUID, CIdObj *, less<CUUID> >
+    {
+    };
+    struct tdoSorted : public smultimap<const char *, CUnknown00479B70, less<const char *> >
     {
     };
     tdoInfos m_oUnknown4;

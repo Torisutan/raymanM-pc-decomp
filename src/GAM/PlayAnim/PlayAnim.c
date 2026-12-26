@@ -2237,6 +2237,132 @@ void fn_vGetDeformationInfoForChannel(unsigned int ulChannelNumber, tdstPLA_Defo
     }
 }
 
+
+typedef struct GEO_tdstDeformationInfluence_
+{
+    unsigned short uwInfluence;
+    unsigned char ucLinkNumber;
+    unsigned char Align;
+} GEO_tdstDeformationInfluence;
+
+typedef struct GEO_tdstDeformationVertex_
+{
+    GEO_tdstDeformationInfluence *p_stInfluenceTable;
+    short xVertexIndex;
+    unsigned char ucNumberOfInfluences;
+    unsigned char Align;
+} GEO_tdstDeformationVertex;
+
+typedef struct GEO_tdstDeformationBorder_
+{
+    MTH3D_tdstVector stLinkNeutralPosition;
+    MTH3D_tdstMatrix stLinkNeutralOrientation;
+    int p_xVertexTable;
+    unsigned short uwNumberOfVertices;
+    unsigned char ucLinkIndex;
+    unsigned char Align;
+} GEO_tdstDeformationBorder;
+
+typedef struct GEO_tdstElementDeformationSetInfo_
+{
+    GEO_tdstDeformationVertex *p_stDeformationVertexTable;
+    GEO_tdstDeformationBorder *p_stBorderTable;
+    short xNumberOfDeformationVertex;
+    unsigned char ucNumberOfLinks;
+    unsigned char Align;
+} GEO_tdstElementDeformationSetInfo;
+
+
+typedef struct
+{
+    unsigned char bValid;
+    MAT_tdstTransformation stDeformation;
+    MAT_tdstTransformation stInverse;
+    MAT_tdstTransformation stLocal;
+} tdstDeformationMatrices;
+extern tdstDeformationMatrices gax_stDeformationMatrices[];
+extern void FUN_00526b10(MAT_tdstTransformation* _hTransform, MTH3D_tdstMatrix* _p_stMatrix, MTH3D_tdstVector* _p_stTranslation);
+
+void FUN_004357f0(GEO_tdstGeometricObject *p_stGeoObj, unsigned long ulNbVertices, unsigned int ulChannelNumber, tdstPLA_Deformation *p_stDeformation, GEO_tdstElementDeformationSetInfo *p_stDeformationSetInfo)
+{
+    MAT_tdstTransformation stInverse;
+    MAT_tdstTransformation stBorderMatrix;
+    MTH3D_tdstVector stVector;
+    MTH3D_tdstVector stResult;
+    MTH3D_tdstVector *p_stVector = &stVector;
+    MTH3D_tdstVector *p_stResult = &stResult;
+    MTH3D_tdstVector *p_stVectorInObject;
+    unsigned long ulIndex;
+    unsigned long ulIndex2;
+    MAT_tdstTransformation *p_stGlobalMatrix;
+    tdstAChannel *p_stChannel;
+    GEO_tdstDeformationVertex *p_stDeformationVertex;
+    GEO_tdstDeformationInfluence *p_stDeformationInfluence;
+    long lInfluence;
+    unsigned long ulLink;
+    MTH_tdxReal xInfluence;
+
+    p_stChannel = &gh_st3dData->hArrayOfChannels[(unsigned short)ulChannelNumber];
+    if (p_stChannel->hZoomSupObject != NULL)
+        p_stGlobalMatrix = p_stChannel->hZoomSupObject->hGlobalMatrix;
+    else
+        p_stGlobalMatrix = p_stChannel->hSupObject->hGlobalMatrix;
+    MAT_fn_vFastInvert(&stInverse, p_stGlobalMatrix);
+
+    ulIndex2 = 0;
+    for (ulIndex = 0; ulIndex < p_stDeformationSetInfo->ucNumberOfLinks; ulIndex++)
+    {
+        MAT_fn_vSetIdentity(&gax_stDeformationMatrices[ulIndex].stDeformation);
+        if (p_stDeformation->d_stDeformationLinks[p_stDeformation->ulNbOfDeformationLinks - 1].wBorder1 < ulIndex)
+        {
+            gax_stDeformationMatrices[ulIndex].bValid = 0;
+        }
+        else if (p_stDeformation->d_stDeformationLinks[ulIndex2].wBorder1 != ulIndex)
+        {
+            gax_stDeformationMatrices[ulIndex].bValid = 0;
+        }
+        else
+        {
+            p_stChannel = &gh_st3dData->hArrayOfChannels[p_stDeformation->d_stDeformationLinks[ulIndex2].wChannel2];
+            if (p_stChannel->hZoomSupObject != NULL)
+                p_stGlobalMatrix = p_stChannel->hZoomSupObject->hGlobalMatrix;
+            else
+                p_stGlobalMatrix = p_stChannel->hSupObject->hGlobalMatrix;
+            MAT_fn_vCompose(&gax_stDeformationMatrices[ulIndex].stLocal, &stInverse, p_stGlobalMatrix);
+            if (p_stDeformationSetInfo->p_stBorderTable[ulIndex].uwNumberOfVertices > 0)
+                MAT_fn_vFastInvert(&gax_stDeformationMatrices[ulIndex].stInverse, &gax_stDeformationMatrices[ulIndex].stLocal);
+            FUN_00526b10(&stBorderMatrix, &p_stDeformationSetInfo->p_stBorderTable[ulIndex].stLinkNeutralOrientation, &p_stDeformationSetInfo->p_stBorderTable[ulIndex].stLinkNeutralPosition);
+            MAT_fn_vCompose(&gax_stDeformationMatrices[ulIndex].stDeformation, &gax_stDeformationMatrices[ulIndex].stLocal, &stBorderMatrix);
+            gax_stDeformationMatrices[ulIndex].bValid = 1;
+            ulIndex2++;
+        }
+    }
+
+    for (ulIndex = 0; ulIndex < p_stDeformationSetInfo->xNumberOfDeformationVertex; ulIndex++)
+    {
+        p_stDeformationVertex = &p_stDeformationSetInfo->p_stDeformationVertexTable[ulIndex];
+        if (p_stDeformationVertex->xVertexIndex >= ulNbVertices)
+            break;
+        p_stVectorInObject = &p_stGeoObj->d_stListOfPoints[p_stDeformationVertex->xVertexIndex];
+        MTH3D_M_vNullVector(&stResult);
+        lInfluence = 0xffff;
+        for (ulIndex2 = 0; ulIndex2 < p_stDeformationVertex->ucNumberOfInfluences; ulIndex2++)
+        {
+            p_stDeformationInfluence = &p_stDeformationVertex->p_stInfluenceTable[ulIndex2];
+            ulLink = p_stDeformationInfluence->ucLinkNumber - 1;
+            if (gax_stDeformationMatrices[ulLink].bValid)
+            {
+                lInfluence -= p_stDeformationInfluence->uwInfluence;
+                MAT_fn_vApplyOnVertex(&stVector, &gax_stDeformationMatrices[ulLink].stDeformation, p_stVectorInObject);
+                xInfluence = p_stDeformationInfluence->uwInfluence * (1.0f / 65535.0f);
+                MTH3D_M_vMulAddVector(p_stResult, xInfluence, p_stVector, p_stResult);
+            }
+        }
+        xInfluence = lInfluence * (1.0f / 65535.0f);
+        MTH3D_M_vMulAddVector(p_stVectorInObject, xInfluence, p_stVectorInObject, p_stResult);
+    }
+}
+
 extern tdxHandleToState fn_h_TmpStateAlloc(void);
 extern tdstAnim3d *fn_p_stCreateIntermediateAnimation(tdstAnim3d *p_stPreviousAnim, tdstAnim3d *p_stNextAnim, unsigned short uwPreviousFrame, unsigned long ulNumberOfFramesForIntermAnim, float xNLParameter);
 /* 0x00435C80 */

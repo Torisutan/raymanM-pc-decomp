@@ -101,7 +101,6 @@ class CResType
 {
 public:
     CResType(const sstring &ro_DataClassName, const sstring &ro_Name);
-    ~CResType();
     CResTypeMap   m_oUnknown00;
     CCmdInterface m_oCommands;
     sstring       m_oDataClassName;

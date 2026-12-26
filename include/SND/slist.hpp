@@ -113,7 +113,7 @@ template <class T> struct slist : public slist_base<T>
         Node *po_Node = sallocator<Node>::allocate(1);
         try
         {
-            new (&po_Node->m_oValue) T(ro_Value);
+            construct(&po_Node->m_oValue, ro_Value);
         }
         catch (...)
         {

@@ -883,6 +883,67 @@ void fn_vTimerWait(unsigned long ulTicksToWait)
 }
 
 
+
+unsigned long __cdecl TMR_PC_fn_bHasCPUID(void)
+{
+    unsigned long ulResult;
+
+    __asm
+    {
+        pushfd
+        pop  eax
+        test eax, 0x200000
+        jz   try_set
+        and  eax, 0xffdfffff
+        push eax
+        popfd
+        pushfd
+        pop  eax
+        test eax, 0x200000
+        jz   supported
+        jmp  not_supported
+    try_set:
+        or   eax, 0x200000
+        push eax
+        popfd
+        pushfd
+        pop  eax
+        test eax, 0x200000
+        jnz  supported
+        jmp  not_supported
+    supported:
+        mov  eax, 1
+        jmp  done
+    not_supported:
+        mov  eax, 0
+    done:
+        mov  ulResult, eax
+    }
+
+    return ulResult;
+}
+
+
+
+unsigned long __cdecl TMR_PC_fn_ulReadCpuVendorString(void)
+{
+    __asm
+    {
+        mov  eax, 0
+        cpuid
+        mov  word ptr [TMR_PC_g_aucCpuVendor + 0], bx
+        shr  ebx, 16
+        mov  word ptr [TMR_PC_g_aucCpuVendor + 2], bx
+        mov  word ptr [TMR_PC_g_aucCpuVendor + 4], dx
+        shr  edx, 16
+        mov  word ptr [TMR_PC_g_aucCpuVendor + 6], dx
+        mov  word ptr [TMR_PC_g_aucCpuVendor + 8], cx
+        shr  ecx, 16
+        mov  word ptr [TMR_PC_g_aucCpuVendor + 10], cx
+    }
+}
+
+
 int __cdecl TMR_PC_fn_bIsTscUsableForVendor(void)
 {
     int bResult = 0;

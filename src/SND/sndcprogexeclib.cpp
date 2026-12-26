@@ -5,6 +5,12 @@
 
 using namespace usnd;
 
+static float gs_a12_fUnknown005B2EEC[12] =
+{
+    1.0f, 1.0594631433486938f, 1.1224620342254639f, 1.1892070770263672f, 1.2599210739135742f, 1.3348398208618164f,
+    1.4142135381698608f, 1.4983071088790894f, 1.587401032447815f, 1.6817928552627563f, 1.7817974090576172f, 1.8877485990524292f
+};
+
 /* 0x00493F60 */
 void usnd::CProgExecLib::fs_vRandom(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {
@@ -30,6 +36,25 @@ void usnd::CProgExecLib::fs_vfRandom(CProgExecContext &ro_Context, unsigned char
         float fValue = rand() * (fMax - fMin) * (1.0f / 32767.0f) + fMin;
 
         o_Dest.f_vWrite(fValue);
+    }
+}
+
+void usnd::CProgExecLib::fs_vOutputDebugString(CProgExecContext &ro_Context, unsigned char *p_ucParams)
+{
+    sstring *po_Text = *(sstring **)p_ucParams;
+
+    if (po_Text)
+    {
+        CPrgDbgCtrl &ro_Ctrl = CPrgDbgCtrl::fs_roGetInst();
+
+        ro_Ctrl.f_roGetInterf().fv_vOutput(ro_Context, *po_Text);
+    }
+    else
+    {
+        sstring oText("<NULL>");
+        CPrgDbgCtrl &ro_Ctrl = CPrgDbgCtrl::fs_roGetInst();
+
+        ro_Ctrl.f_roGetInterf().fv_vOutput(ro_Context, oText);
     }
 }
 
@@ -103,6 +128,49 @@ void usnd::CProgExecLib::fs_vfInt2Float(CProgExecContext &ro_Context, unsigned c
 
     if (o_Dest.f_bWriteAccess())
         o_Dest.f_vWrite((float)*(int *)p_ucParams);
+}
+
+void usnd::CProgExecLib::fs_vfPitchFromHalfTone(CProgExecContext &ro_Context, unsigned char *p_ucParams)
+{
+    CFloatPtr o_Dest(ro_Context);
+
+    if (o_Dest.f_bWriteAccess())
+    {
+        float fValue = *(float *)p_ucParams;
+
+        if (fValue >= 0.0f)
+        {
+            double       dMod = fmod(fValue, 12.0);
+            double       dFloor = floor(dMod);
+            unsigned int uiOctave = (unsigned int)floor(fValue * (1.0 / 12.0));
+            float        fNote = gs_a12_fUnknown005B2EEC[(int)dFloor];
+            float        fDelta = (float)((dMod - dFloor) * 0.05776226504666211);
+
+            fDelta *= fNote;
+
+            fValue = (fDelta * 0.5f + 1.0f) * fDelta + fNote;
+            while (uiOctave-- > 0)
+                fValue += fValue;
+        }
+        else
+        {
+            fValue = -fValue;
+
+            double       dMod = fmod(fValue, 12.0);
+            double       dFloor = floor(dMod);
+            unsigned int uiOctave = (unsigned int)floor(fValue * (1.0 / 12.0));
+            float        fNote = gs_a12_fUnknown005B2EEC[(int)dFloor];
+            float        fDelta = (float)((dMod - dFloor) * 0.05776226504666211);
+
+            fDelta *= fNote;
+
+            fValue = (fDelta * 0.5f + 1.0f) * fDelta + fNote;
+            fValue = 1.0f / fValue;
+            while (uiOctave-- > 0)
+                fValue *= 0.5f;
+        }
+        o_Dest.f_vWrite(fValue);
+    }
 }
 
 /* 0x00494580 */

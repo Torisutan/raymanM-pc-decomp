@@ -342,6 +342,7 @@ struct sstring : public sbasic_string<char, sallocator<char> >
     sstring(void) {}
     sstring(const char *czString) : Base(czString) {}
     sstring(const Base &ro_String) : Base(ro_String) {}
+    sstring(const sstring &ro_String) : Base(ro_String) {}
     sstring &operator=(const char *czString) { Base::operator=(czString); return *this; }
     sstring &operator=(const Base &ro_String) { Base::operator=(ro_String); return *this; }
 };
@@ -350,7 +351,7 @@ inline sstring operator+(const sstring &ro_Left, const sstring &ro_Right)
 {
     sstring o_Result(ro_Left);
 
-    o_Result.append(ro_Right._M_start, ro_Right._M_finish);
+    o_Result.append(ro_Right);
     return o_Result;
 }
 }
