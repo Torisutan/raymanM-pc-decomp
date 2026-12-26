@@ -1,5 +1,15 @@
 #include "NET/netshared.hpp"
 
+CUnknown004A3520::operator MTH3D_tdstVector *(void)
+{
+    return (MTH3D_tdstVector *)this;
+}
+
+inline void fn_vUnknownInlinedCopy(MTH3D_tdstVector *p_stDest, MTH3D_tdstVector *p_stSource)
+{
+    MTH3D_M_vCopyVector(p_stDest, p_stSource);
+}
+
 void CUnknown004A3520::FUN_004A3520(CUnknown004A3520 oVector)
 {
     m_fX = oVector.m_fX;
@@ -21,6 +31,16 @@ void CUnknown004A3540::FUN_004A3580(void)
     m_iUnknown2C = 0;
 }
 
+void CUnknown004A3540::FUN_004A3590(CUnknown004A36E0 oPosition, CUnknown004A36E0 oSpeed, CUnknown004A36E0 oUnknown, unsigned long ulFrom, unsigned long ulTo)
+{
+    fn_vUnknownInlinedCopy(m_oPosition, oPosition.m_p_stVector);
+    fn_vUnknownInlinedCopy(m_oSpeed, oSpeed.m_p_stVector);
+    fn_vUnknownInlinedCopy(m_oUnknown18, oUnknown.m_p_stVector);
+    m_ulFrom = ulFrom;
+    m_ulTo = ulTo;
+    m_iUnknown2C = 1;
+}
+
 void CUnknown004A3540::FUN_004A3600(void)
 {
     double dTime = m_ulTo > m_ulFrom ? (m_ulTo - m_ulFrom) * 0.001 : 0.0;
@@ -28,6 +48,12 @@ void CUnknown004A3540::FUN_004A3600(void)
     m_oPosition.m_fX += m_oSpeed.m_fX * dTime;
     m_oPosition.m_fY += m_oSpeed.m_fY * dTime;
     m_oPosition.m_fZ += m_oSpeed.m_fZ * dTime;
+}
+
+void CUnknown004A3660::FUN_004A3660(CUnknown004A36E0 oPosition, CUnknown004A36E0 oUnknown)
+{
+    fn_vUnknownInlinedCopy(oPosition.m_p_stVector, fn_oUnknownInlined34());
+    fn_vUnknownInlinedCopy(oUnknown.m_p_stVector, fn_oUnknownInlined40());
 }
 
 void CUnknown004A3660::FUN_004A36E0(CUnknown004A36E0 oPosition, CUnknown004A36E0 oSpeed, CUnknown004A36E0 oUnknown, unsigned long ulFrom, unsigned long ulTo)

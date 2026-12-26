@@ -30,9 +30,9 @@ void __stdcall FUN_0055B9B0(const char *szMaster)
         g_poUnknown00766214->FUN_0055D0C0(szMaster);
 }
 
-bool __stdcall FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int iUnknown2, const char *szUnknown3, int iUnknown4, int iUnknown5, const char *szUnknown6, int iUnknown7) throw()
+bool __stdcall FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int iUnknown2, const char *szUnknown3, int iUnknown4, bool bMessages, const char *szUnknown6, int iUnknown7) throw()
 {
-    CUnknown0055BC50 *po_New = new CUnknown0055BC50(szUnknown0, szUnknown1, iUnknown2, szUnknown3, iUnknown4, iUnknown5, szUnknown6, iUnknown7);
+    CUnknown0055BC50 *po_New = new CUnknown0055BC50(szUnknown0, szUnknown1, iUnknown2, szUnknown3, iUnknown4, bMessages, szUnknown6, iUnknown7);
 
     g_poUnknown00766214 = po_New;
     return true;
@@ -215,6 +215,54 @@ bool CUnknown0055BC50::FUN_0055E520(void)
         delete po_Message;
     }
     clInternetSocket::FUN_00555370();
+    return true;
+}
+
+bool CUnknown0055BC50::FUN_0055E7F0(unsigned short uwPlayer, clGameMessage *po_Message)
+{
+    if (po_Message->m_iSize < 1)
+        return false;
+
+    unsigned char ucType = po_Message->m_p_ucData[0];
+
+    switch (ucType)
+    {
+    case 0xED:
+        FUN_0055F310(uwPlayer);
+        break;
+    case 0xFA:
+        FUN_0055EEA0(uwPlayer, (char *)po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
+        break;
+    case 0xF0:
+        FUN_0055F400(uwPlayer);
+        break;
+    case 0xF8:
+        if (!FUN_0055F1D0(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1))
+            break;
+        break;
+    case 0xF7:
+        FUN_0055F1D0(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
+        break;
+    case 0xF6:
+        FUN_0055F200(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
+        break;
+    case 0xF5:
+        FUN_0055F230(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
+        break;
+    case 0xF4:
+        FUN_0055F270(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
+        break;
+    case 0xEF:
+        FUN_0055F2B0(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
+        break;
+    case 0xEE:
+        FUN_0055F2F0(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
+        break;
+    default:
+        FUN_0055EA70(uwPlayer, ucType, (char *)po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
+        break;
+    }
+    m_poPlayers->FUN_00560620(uwPlayer);
     return true;
 }
 

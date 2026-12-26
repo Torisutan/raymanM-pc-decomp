@@ -157,7 +157,7 @@ class CUnknown004A3520
 public:
     CUnknown004A3520(void) : m_fX(0), m_fY(0), m_fZ(0) {}
     void FUN_004A3520(CUnknown004A3520 oVector);
-    operator MTH3D_tdstVector &(void);
+    operator MTH3D_tdstVector *(void);
     float m_fX;
     float m_fY;
     float m_fZ;

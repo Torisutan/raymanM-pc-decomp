@@ -198,6 +198,70 @@ bool CUnknown005958F0::FUN_004A7140(unsigned char *p_ucUnknown0, int *p_iUnknown
     return true;
 }
 
+bool CUnknown005958F0::FUN_004A72D0(unsigned char *p_ucUnknown0, int *p_iUnknown1, int *p_iUnknown2, char *szUnknown3, char *szUnknown4, char *szUnknown5, int *p_iUnknown6)
+{
+    clDataList oList;
+
+    FUN_004A6770(0xCD);
+    if (!FUN_004A67B0(0xCD, p_ucUnknown0, p_iUnknown1))
+        return false;
+    if (!m_poMessage->m_poData->FUN_00558140(&oList, 1))
+        return false;
+    if (*p_ucUnknown0 == 0x27)
+    {
+        if (!oList.FUN_00558740(p_iUnknown2, 4, 1))
+            return false;
+    }
+    else
+    {
+        clDataStr *po_Text;
+
+        if (!oList.FUN_00558740(p_iUnknown2, 4, 0))
+            return false;
+        if (!oList.FUN_00558990(&po_Text, 1))
+            return false;
+        FUN_004A9EF0(szUnknown3, po_Text->c_str());
+        if (!oList.FUN_00558990(&po_Text, 2))
+            return false;
+        FUN_004A9EF0(szUnknown4, po_Text->c_str());
+        if (!oList.FUN_00558990(&po_Text, 3))
+            return false;
+        FUN_004A9EF0(szUnknown5, po_Text->c_str());
+        if (!oList.FUN_00558740(p_iUnknown6, 4, 4))
+            return false;
+    }
+    return true;
+}
+
+bool CUnknown005958F0::FUN_004A75B0(unsigned char *p_ucUnknown0, int *p_iUnknown1, char *szUnknown2, int *p_iUnknown3)
+{
+    clDataList oList;
+    clDataStr *po_Text;
+
+    FUN_004A6770(0x1A);
+    if (!FUN_004A67B0(0x1A, p_ucUnknown0, p_iUnknown1))
+        return false;
+    if (!m_poMessage->m_poData->FUN_00558140(&oList, 1))
+        return false;
+    if (*p_ucUnknown0 == 0x26)
+    {
+        if (!oList.FUN_00558990(&po_Text, 0))
+            return false;
+        FUN_004A9EF0(szUnknown2, po_Text->c_str());
+        if (!oList.FUN_00558740(p_iUnknown3, 4, 1))
+            return false;
+    }
+    else
+    {
+        if (!oList.FUN_00558740(p_iUnknown1, 4, 0))
+            return false;
+        if (!oList.FUN_00558990(&po_Text, 1))
+            return false;
+        FUN_004A9EF0(szUnknown2, po_Text->c_str());
+    }
+    return true;
+}
+
 bool CUnknown005958F0::FUN_004A7840(int *p_iUnknown0)
 {
     FUN_004A6770(0x91);

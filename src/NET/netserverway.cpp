@@ -25,7 +25,7 @@ void CUnknown00598630::fv_vUnknown4(CUnknown00598678 *po_Session)
     CUnknown0059852C::fv_vUnknown4(po_Session);
     if (m_bUnknown58)
     {
-        if (!FUN_0055B9D0(m_oUnknown14.c_str(), m_oUnknown20.c_str(), m_iUnknown2C, m_oUnknown30.c_str(), m_iPort, 1, m_oUnknown44.c_str(), m_iUnknown50))
+        if (!FUN_0055B9D0(m_oUnknown14.c_str(), m_oUnknown20.c_str(), m_iUnknown2C, m_oUnknown30.c_str(), m_iPort, true, m_oUnknown44.c_str(), m_iUnknown50))
             FUN_0054E500("InitializeGame() failed");
     }
     else

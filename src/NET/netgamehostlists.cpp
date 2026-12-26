@@ -1,5 +1,6 @@
 #include "NET/netgamehostlists.hpp"
 #include "NET/netgamelog.hpp"
+#include "NET/netgamedb.hpp"
 #include <stdio.h>
 #include <string.h>
 
@@ -348,4 +349,17 @@ void clPlayerList::FUN_00560620(unsigned short uwId)
 
     if (po_Player)
         po_Player->FUN_00560050();
+}
+
+CUnknown00563D40::CUnknown00563D40(int iPlayer, const char *szPlayer, clFieldList *po_Fields)
+{
+    if (strcmp(po_Fields->m_a30_cGetProc, "") != 0)
+    {
+        char szText[1024];
+
+        m_iPlayer = iPlayer;
+        m_ucMode = 1;
+        sprintf(szText, "{call %s(?)}", po_Fields->m_a30_cGetProc);
+        FUN_00562FD0(szText, szPlayer, 1, 1, strlen(szPlayer), 16);
+    }
 }

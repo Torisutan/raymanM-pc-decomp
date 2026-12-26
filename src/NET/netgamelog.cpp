@@ -29,6 +29,136 @@ CUnknown0056EDA0::~CUnknown0056EDA0()
         FUN_0049CB70(m_p_iTypes);
 }
 
+bool CUnknown0056EDA0::FUN_0056EEA0(int iLevel, const char *szUnknown1, const char *szUnknown2, const char *szUnknown3, clMessage *po_Message)
+{
+    short wType;
+    _STL::stringstream oStream;
+    char  a128_cDate[128];
+    char  a128_cName[128];
+
+    FUN_0056FC90();
+    if (iLevel <= m_iLevel)
+    {
+        if (!FUN_0056FBB0(po_Message->m_ucType))
+            return true;
+        if (po_Message->m_ucType == 0xD1 && po_Message->m_ucUnknown8 == 0)
+        {
+            if (!((clGSMessage *)po_Message)->m_poData->FUN_00558520(&wType, 0))
+            {
+                clDataList oList;
+
+                ((clGSMessage *)po_Message)->m_poData->FUN_00558140(&oList, 1);
+                oList.FUN_00558520(&wType, 0);
+            }
+            if (!FUN_0056FBB0((unsigned short)wType))
+                return true;
+        }
+        FUN_0056FB60(a128_cDate);
+        if (strcmp(szUnknown1, ""))
+            sprintf(a128_cName, "[%s]", szUnknown1);
+        else
+            sprintf(a128_cName, "[%s]", szUnknown2);
+        oStream << a128_cDate << " [" << szUnknown3 << "] " << a128_cName << " ";
+        po_Message->fv_vUnknown2(oStream);
+        oStream << _STL::ends;
+        if (m_p_stFile)
+        {
+            if (fprintf(m_p_stFile, "%s", oStream.str().c_str()) == 0)
+                FUN_0056FBF0();
+            else
+                fflush(m_p_stFile);
+        }
+        if (m_bPrint)
+            printf("%s", oStream.str().c_str());
+        return true;
+    }
+    return false;
+}
+
+bool CUnknown0056EDA0::FUN_0056F230(int iLevel, const char *szUnknown1, const char *szUnknown2, const char *szUnknown3, unsigned char ucType, unsigned char ucUnknownC, unsigned char ucUnknownD, clDataList *po_Data)
+{
+    _STL::stringstream oStream;
+    char  a128_cDate[128];
+    char  a128_cName[128];
+    char  a128_cOther[128];
+    clGSMessage *po_Message;
+
+    FUN_0056FC90();
+    if (iLevel <= m_iLevel)
+    {
+        if (!FUN_0056FBB0(ucType))
+            return true;
+        if (ucType == 0xD1)
+        {
+            short wType;
+
+            if (!po_Data->FUN_00558520(&wType, 0))
+            {
+                clDataList oList;
+
+                po_Data->FUN_00558140(&oList, 1);
+                oList.FUN_00558520(&wType, 0);
+            }
+            if (!FUN_0056FBB0((unsigned short)wType))
+                return true;
+        }
+        FUN_0056FB60(a128_cDate);
+        if (strcmp(szUnknown1, ""))
+            sprintf(a128_cName, "[%s]", szUnknown1);
+        else
+            sprintf(a128_cName, "[%s]", szUnknown2);
+        if (strcmp(szUnknown3, "SEND"))
+        {
+            switch (ucUnknownC)
+            {
+            case 1: strcpy(a128_cOther, "ROUTER"); break;
+            case 2: strcpy(a128_cOther, "ARENA"); break;
+            case 3: strcpy(a128_cOther, "WAITMOD"); break;
+            case 4: strcpy(a128_cOther, "PLAYER"); break;
+            case 5: strcpy(a128_cOther, "ALLPLAYERS"); break;
+            case 6: strcpy(a128_cOther, "DATABASE"); break;
+            case 7: strcpy(a128_cOther, "PLAYERLIST"); break;
+            case 9: strcpy(a128_cOther, "GAME"); break;
+            case 10: strcpy(a128_cOther, "ADMIN"); break;
+            }
+        }
+        else if (strcmp(szUnknown3, "RCV"))
+        {
+            switch (ucUnknownD)
+            {
+            case 1: strcpy(a128_cOther, "ROUTER"); break;
+            case 2: strcpy(a128_cOther, "ARENA"); break;
+            case 11: strcpy(a128_cOther, "PROXY"); break;
+            case 8: strcpy(a128_cOther, "CLIENT"); break;
+            case 3: strcpy(a128_cOther, "WAITMOD"); break;
+            case 4: strcpy(a128_cOther, "PLAYER"); break;
+            case 5: strcpy(a128_cOther, "ALLPLAYERS"); break;
+            case 6: strcpy(a128_cOther, "DATABASE"); break;
+            case 7: strcpy(a128_cOther, "PLAYERLIST"); break;
+            case 9: strcpy(a128_cOther, "GAME"); break;
+            case 10: strcpy(a128_cOther, "ADMIN"); break;
+            }
+        }
+        oStream << a128_cDate << " " << "[" << szUnknown3 << "] [" << a128_cOther << "] " << a128_cName << " ";
+        po_Message = new clGSMessage(ucType, 0, ucUnknownC, ucUnknownD, po_Data);
+        po_Message->fv_vUnknown2(oStream);
+        delete po_Message;
+        oStream << _STL::ends;
+        if (m_p_stFile)
+        {
+            if (fprintf(m_p_stFile, "%s", oStream.str().c_str()) == 0)
+                FUN_0056FBF0();
+            else
+                fflush(m_p_stFile);
+        }
+        if (m_bPrint)
+            printf("%s", oStream.str().c_str());
+        return true;
+    }
+    else
+        return false;
+}
+
 bool CUnknown0056EDA0::FUN_0056F8F0(int iLevel, const char *szUnknown1, const char *szUnknown2, const char *szUnknown3, const char *szText)
 {
     _STL::stringstream oStream;

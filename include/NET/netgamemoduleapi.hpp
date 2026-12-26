@@ -1,7 +1,7 @@
 #ifndef NET_NETGAMEMODULEAPI_HPP
 #define NET_NETGAMEMODULEAPI_HPP
 
-bool           __stdcall FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int iUnknown2, const char *szUnknown3, int iUnknown4, int iUnknown5, const char *szUnknown6, int iUnknown7) throw();
+bool           __stdcall FUN_0055B9D0(const char *szUnknown0, const char *szUnknown1, int iUnknown2, const char *szUnknown3, int iUnknown4, bool bMessages, const char *szUnknown6, int iUnknown7) throw();
 unsigned short __stdcall FUN_0055BA30(const char *szUnknown0, const char *szUnknown1, const char *szUnknown2, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iUnknown8) throw();
 bool           __stdcall FUN_0055BAA0(void);
 bool           __stdcall FUN_0055BAC0(void);

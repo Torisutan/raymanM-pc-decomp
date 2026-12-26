@@ -23169,10 +23169,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004A3590": {
+  "name": "?FUN_004A3590@CUnknown004A3540@@QAEXVCUnknown004A36E0@@00KK@Z",
+  "src": "src/NET/netreckon.cpp",
+  "len": 109,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004A3600": {
   "name": "CUnknown004A3540::FUN_004A3600",
   "src": "src/NET/netreckon.cpp",
   "len": 82,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A3660": {
+  "name": "?FUN_004A3660@CUnknown004A3660@@QAEXVCUnknown004A36E0@@0@Z",
+  "src": "src/NET/netreckon.cpp",
+  "len": 118,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -24783,6 +24797,20 @@
   "name": "CUnknown005958F0::FUN_004A7140",
   "src": "src/NET/netgamesession.cpp",
   "len": 399,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A72D0": {
+  "name": "CUnknown005958F0::FUN_004A72D0",
+  "src": "src/NET/netgamesession.cpp",
+  "len": 733,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004A75B0": {
+  "name": "CUnknown005958F0::FUN_004A75B0",
+  "src": "src/NET/netgamesession.cpp",
+  "len": 656,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -43980,6 +44008,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055A9C0": {
+  "name": "CUnknown0055A290::FUN_0055A9C0",
+  "src": "src/NET/netgameplayers.cpp",
+  "len": 404,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055AB60": {
   "name": "CUnknown0055A290::FUN_0055AB60",
   "src": "src/NET/netgameplayers.cpp",
@@ -44372,6 +44407,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055BC50": {
+  "name": "??0CUnknown0055BC50@@QAE@PBD0H0H_N0H@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 3374,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055C980": {
   "name": "??_D?$clPointerList@PAVclServerMessage@@@@QAEXXZ",
   "src": "src/NET/netgamehostexit.cpp",
@@ -44407,6 +44449,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055C9E0": {
+  "name": "??_GclExpectedPlayers@@UAEPAXI@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055CA00": {
   "name": "clExpectedPlayers::~clExpectedPlayers",
   "src": "src/NET/netgamehostexit.cpp",
@@ -44432,6 +44481,13 @@
   "name": "??_G?$clPointerList@PAVclExpectedPlayer@@@@UAEPAXI@Z",
   "src": "src/NET/netgamehostexit.cpp",
   "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055CAF0": {
+  "name": "??0CUnknown0055BC50@@QAE@PBD00HH0H_NH@Z",
+  "src": "src/NET/netgameplayers.cpp",
+  "len": 795,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -44526,10 +44582,38 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055D4B0": {
+  "name": "?pop_front@?$clPointerList@PAVclStoredProc@@@@UAEXXZ",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 72,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055D500": {
+  "name": "?pop_back@?$clPointerList@PAVclStoredProc@@@@UAEXXZ",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 93,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055D560": {
+  "name": "?erase@?$clPointerList@PAVclStoredProc@@@@UAE?AU?$_List_iterator@PAVclStoredProc@@U?$_Nonconst_traits@PAVclStoredProc@@@_STL@@@_STL@@U23@@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 77,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055D630": {
   "name": "??1?$clPointerList@PAVclExpectedPlayer@@@@UAE@XZ",
   "src": "src/NET/netgamehostexit.cpp",
   "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055D6C0": {
+  "name": "??0?$list@PAVclExpectedPlayer@@@ExtAlloc@@QAE@XZ",
+  "src": "src/NET/netgameplayers.cpp",
+  "len": 54,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -44582,6 +44666,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055D9D0": {
+  "name": "??0?$list@PAVclAsyncDBQuery@@@ExtAlloc@@QAE@XZ",
+  "src": "src/NET/netgameplayers.cpp",
+  "len": 54,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055DA10": {
   "name": "??1?$clPointerList@PAVclSimpleResultSet@@@@UAE@XZ",
   "src": "src/NET/netgamehostexit.cpp",
@@ -44617,6 +44708,41 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055DC20": {
+  "name": "??0?$list@PAVclSimpleResultSet@@@ExtAlloc@@QAE@XZ",
+  "src": "src/NET/netgameplayers.cpp",
+  "len": 54,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DC70": {
+  "name": "??_GclStoredProcList@@UAEPAXI@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DC90": {
+  "name": "??1clStoredProcList@@UAE@XZ",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DD20": {
+  "name": "??_G?$clPointerList@PAVclStoredProc@@@@UAEPAXI@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DD40": {
+  "name": "??1?$clPointerList@PAVclStoredProc@@@@UAE@XZ",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055DDD0": {
   "name": "clAsyncDBQuery::~clAsyncDBQuery",
   "src": "src/NET/netgamedbsetquery.cpp",
@@ -44624,10 +44750,38 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055DDE0": {
+  "name": "??_GclPlayerList@@UAEPAXI@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055DE00": {
   "name": "?erase@?$clPointerMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@@UAEHU?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@@2@@_STL@@0@Z",
   "src": "src/NET/netgameconfig.cpp",
   "len": 303,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DF30": {
+  "name": "??_G?$clPointerList@PAVclPlayer@@@@UAEPAXI@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DF50": {
+  "name": "??1?$clPointerList@PAVclPlayer@@@@UAE@XZ",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 136,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055DFE0": {
+  "name": "??1clPlayerList@@UAE@XZ",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 165,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -44750,10 +44904,45 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055E4E0": {
+  "name": "?_Destroy@_STL@@YGXPAU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@1@@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055E4F0": {
+  "name": "?__stl_alloc_rebind@_STL@@YGAAV?$Allocator@U?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@@_STL@@@ExtAlloc@@AAV?$Allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@@3@PBU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@@1@@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 7,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055E500": {
+  "name": "?_S_left@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@2@V?$Allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@@ExtAlloc@@@_STL@@KAAAPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@@2@PAU32@@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 8,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055E510": {
+  "name": "?_S_right@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@@2@V?$Allocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@@ExtAlloc@@@_STL@@KAAAPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@_STL@@@2@PAU32@@Z",
+  "src": "src/NET/netgamehostinit.cpp",
+  "len": 8,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055E520": {
   "name": "CUnknown0055BC50::FUN_0055E520",
   "src": "src/NET/netgamehost.cpp",
   "len": 708,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055E7F0": {
+  "name": "CUnknown0055BC50::FUN_0055E7F0",
+  "src": "src/NET/netgamehost.cpp",
+  "len": 500,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -44981,6 +45170,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0055F710": {
+  "name": "CUnknown0055BC50::FUN_0055F710",
+  "src": "src/NET/netgamehostdb.cpp",
+  "len": 328,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055F870": {
+  "name": "CUnknown0055BC50::FUN_0055F870",
+  "src": "src/NET/netgamehostdb.cpp",
+  "len": 680,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0055FB20": {
   "name": "clGroup::clGroup",
   "src": "src/NET/netgamehostlists.cpp",
@@ -45060,6 +45263,13 @@
  },
  "0x0055FE10": {
   "name": "??_GclPlayer@@UAEPAXI@Z",
+  "src": "src/NET/netgamehostlists.cpp",
+  "len": 27,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055FEE0": {
+  "name": "??_G?$clPointerList@PAVclGroup@@@@UAEPAXI@Z",
   "src": "src/NET/netgamehostlists.cpp",
   "len": 27,
   "verdict": "EXACT",
@@ -45279,6 +45489,13 @@
   "name": "?erase@?$clPointerList@PAP6GXGPAXH@Z@@UAE?AU?$_List_iterator@PAP6GXGPAXH@ZU?$_Nonconst_traits@PAP6GXGPAXH@Z@_STL@@@_STL@@U23@0@Z",
   "src": "src/NET/netgameplayers.cpp",
   "len": 111,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00560790": {
+  "name": "??1?$clPointerList@PAVclGroup@@@@UAE@XZ",
+  "src": "src/NET/netgamehostlists.cpp",
+  "len": 136,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -46185,6 +46402,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00563D40": {
+  "name": "??0CUnknown00563D40@@QAE@HPBDPAVclFieldList@@@Z",
+  "src": "src/NET/netgamehostlists.cpp",
+  "len": 263,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00563E50": {
   "name": "clSimpleResultSet::clSimpleResultSet",
   "src": "src/NET/netgamedbresultset.cpp",
@@ -46203,6 +46427,13 @@
   "name": "clAsyncDBQuery::clAsyncDBQuery",
   "src": "src/NET/netgamedbasyncquery.cpp",
   "len": 116,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00563F80": {
+  "name": "?FUN_00563F80@clAsyncDBQuery@@QAEHPAVclBaseList@@PAVCUnknown00562C40@@@Z",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
+  "len": 754,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -47865,6 +48096,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0056EEA0": {
+  "name": "?FUN_0056EEA0@CUnknown0056EDA0@@QAE_NHPBD00PAVclMessage@@@Z",
+  "src": "src/NET/netgamelog.cpp",
+  "len": 901,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0056F230": {
+  "name": "CUnknown0056EDA0::FUN_0056F230",
+  "src": "src/NET/netgamelog.cpp",
+  "len": 1724,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0056F8F0": {
   "name": "CUnknown0056EDA0::FUN_0056F8F0",
   "src": "src/NET/netgamelog.cpp",
@@ -48068,6 +48313,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00570440": {
+  "name": "FUN_00570440",
+  "src": "src/NET/netgamegsmessageread.cpp",
+  "len": 575,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00570680": {
   "name": "clGSMessage::FUN_00570680",
   "src": "src/NET/netgamegsmessage.cpp",
@@ -48086,6 +48338,13 @@
   "name": "clGSMessage::fv_vUnknown3",
   "src": "src/NET/netgamegsmessage.cpp",
   "len": 968,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00571D60": {
+  "name": "clGSMessage::fv_vUnknown2",
+  "src": "src/NET/netgamegsmessagenew.cpp",
+  "len": 1101,
   "verdict": "EXACT",
   "diffs": 0
  },

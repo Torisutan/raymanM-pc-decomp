@@ -40,7 +40,6 @@ class clPlayerList : public clConnectList
 {
 public:
     clPlayerList(int iFlags, int iUnknown18, unsigned char ucUnknown1C, unsigned char ucUnknown1D, int iUnknown20) : clConnectList(iFlags, iUnknown18, ucUnknown1C, ucUnknown1D, iUnknown20) { m_uwNb = 0; }
-    virtual ~clPlayerList() {}
     typedef clPointerList<clPlayer *> tPlayers;
     unsigned short FUN_00560080(unsigned short uwPort);
     bool FUN_005600A0(unsigned short uwPlayer, unsigned char ucType, unsigned short uwSender, unsigned char ucUnknownA, const char *p_cData, int iSize);

@@ -26,7 +26,7 @@ public:
 class CUnknown0055BC50 : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
-    CUnknown0055BC50(const char *szGame, const char *szName, int iUnknown2, const char *szUnknown3, int iUnknown4, int iUnknown5, const char *szUnknown6, int iUnknown7);
+    CUnknown0055BC50(const char *szGame, const char *szName, int iUnknown2, const char *szUnknown3, int iUnknown4, bool bMessages, const char *szUnknown6, int iUnknown7);
     CUnknown0055BC50(const char *szGame, const char *szName, const char *szUnknown2, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iUnknown8);
     ~CUnknown0055BC50();
     bool FUN_0055CFE0(void);
@@ -69,7 +69,8 @@ public:
     bool FUN_0055F710(void);
     bool FUN_0055F870(void);
     char           m_a33_cName[33];
-    char           m_a161_cGame[161];
+    char           m_a33_cGame[33];
+    char           m_a128_cDirectory[128];
     unsigned short m_uwPort;
     clPlayerList  *m_poPlayers;
     clBaseList    *m_poBases;
