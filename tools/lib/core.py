@@ -524,17 +524,23 @@ def symbol_refs(code, targets, pe, va, statics=(), unit=""):
         near = va + off + 4 + int.from_bytes(raw, "little", signed=True)
         branch = code[off - 1] in (0xE8, 0xE9) or (off > 1 and code[off - 2] == 0x0F and 0x80 <= code[off - 1] <= 0x8F)
         addr = near if branch and pe.is_code(near) else int.from_bytes(raw, "little") - ours
-        # constructors and STLport's function templates keep the decorated name: only it tells overloads apart
-        name = sym if sym.startswith("??0") or "@_STL@@Y" in sym else fn_name(sym)
-        out.append((name + "@" + unit if sym in statics else name, addr & 0xFFFFFFFF))
+        out.append((ref_name(sym, statics, unit), addr & 0xFFFFFFFF))
     return out
 
 
-def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
+def ref_name(sym, statics=(), unit=""):
+    """The name of a symbol in symbol_refs."""
+    # constructors and STLport's function templates keep the decorated name: only it tells overloads apart
+    name = sym if sym.startswith("??0") or "@_STL@@Y" in sym else fn_name(sym)
+    return name + "@" + unit if sym in statics else name
+
+
+def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None, bodies=None):
     """Compile `src` once and byte-check each {name: va} in `want` against RaymanM.exe.
 
     Returns ({name: (verdict, diffs, length)}, compiler_log). verdict: EXACT | DIFF | NOSYM | CCERR.
-    `hints` (a dict) receives diff_hint() for each DIFF, `refs` (a list) (symbol, address, name) of the EXACT ones.
+    `hints` (a dict) receives diff_hint() for each DIFF, `refs` (a list) (symbol, address, name) of the EXACT ones,
+    `bodies` (a dict) {symbol: {(code, relocations)}} of every function in the object, listed or not.
     """
     import tempfile
     pe = pe or PE(RM_EXE)
@@ -546,6 +552,9 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
         fns, consts, statics = obj_functions(obj, syms), obj_constants(obj), static_data(obj)
         coff = objfn._read_coff(obj)
     unit = os.path.splitext(os.path.basename(src))[0]
+    if bodies is not None:
+        for sym, f in fns.items():
+            bodies.setdefault(ref_name(sym, statics, unit), set()).add((bytes(f[0]), tuple(f[1])))
     out = {}
     for name, va in want.items():
         f = fns.get(name) or fns.get(fn_name(name))

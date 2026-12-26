@@ -549,7 +549,13 @@ public:
         m_poCallbacks = new clLoginCB;
         m_bUnknown14 = false;
     }
-    ~CUnknown00595900();
+    ~CUnknown00595900()
+    {
+        if (m_poMessage)
+            delete m_poMessage;
+        if (!m_bUnknown14)
+            delete m_poCallbacks;
+    }
     void FUN_004A9EB0(unsigned char ucType);
     void FUN_004A9EF0(char *szDest, const char *szSource);
     bool FUN_004AA0D0(CConnection *po_Connection, CMsgQueue *po_Queue);
@@ -599,7 +605,8 @@ public:
     }
     ~CUnknown005958F8()
     {
-        delete m_poMessage;
+        if (m_poMessage)
+            delete m_poMessage;
         if (!m_bUnknown14)
             delete m_poCallbacks;
     }

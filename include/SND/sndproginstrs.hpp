@@ -37,7 +37,7 @@ public:
     static CProgExecContextAllocator &fs_roGetInst(void);
     void *f_pvMalloc(unsigned int uiSize);
     void f_vFree(void *pv);
-    tdstLock      *m_poLock;
+    CCritSect      m_oCritSect;
     unsigned int   m_uiSize;
     unsigned char *m_p_ucMemory;
     unsigned char *m_p_ucFree;

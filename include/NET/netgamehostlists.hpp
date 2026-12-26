@@ -89,7 +89,11 @@ class clStoredProc : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     clStoredProc(const char *szName);
-    ~clStoredProc() { delete m_poArgs; }
+    ~clStoredProc()
+    {
+        if (m_poArgs)
+            delete m_poArgs;
+    }
     void FUN_00560A50(int iType, int iSize);
     void FUN_00560A70(void);
     char           m_a32_cName[32];

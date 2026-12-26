@@ -35,10 +35,10 @@ void CUnknown005956A0::fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po
 
             FUN_00544920(po_Bits, (unsigned char *)a256_cText, ulLength * 8);
             po_New = new CUnknown005451A0(72);
-            FUN_00544B60(po_New, 4, 3);
-            FUN_00544B00(po_New, ulUnknown1);
-            FUN_00544B00(po_New, ulUnknown2);
-            FUN_00544B00(po_New, strlen(a256_cText));
+            po_New->FUN_00542290(4, 3);
+            po_New->FUN_00542290(ulUnknown1, 32);
+            po_New->FUN_00542290(ulUnknown2, 32);
+            po_New->FUN_00542290(strlen(a256_cText), 32);
             FUN_00544C90(po_New, (unsigned char *)a256_cText, strlen(a256_cText) * 8);
             fn_vUnknownInlinedSendTo(ulTarget, po_New);
             break;
@@ -50,22 +50,22 @@ void CUnknown005956A0::fv_vUnknown0(unsigned long ulTime)
 {
     CUnknown005451A0 *po_Bits = new CUnknown005451A0(8);
 
-    FUN_00544B60(po_Bits, 0, 3);
-    DAT_00766200->FUN_0054EE10(m_ulType, 0, po_Bits, 1, 0);
+    po_Bits->FUN_00542290(0, 3);
+    FUN_0054B610(0, po_Bits, 1, 0);
 }
 
 void CUnknown005956A0::fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown)
 {
-    m_oPlayers.insert(_STL::pair<const unsigned long, CUnknown00547710 *>(ulPlayer, new CUnknown00547710));
+    CUnknown0059859C<CUnknown00547710>::fv_vUnknown8(ulPlayer, ulUnknown);
 
     CUnknown005451A0 *po_Bits = new CUnknown005451A0(8);
 
-    FUN_00544B60(po_Bits, 2, 3);
+    po_Bits->FUN_00542290(2, 3);
     fn_vUnknownInlinedSendTo(ulPlayer, po_Bits);
     po_Bits = new CUnknown005451A0(72);
-    FUN_00544B60(po_Bits, 3, 3);
-    FUN_00544B00(po_Bits, ulPlayer);
-    FUN_00544B00(po_Bits, ulUnknown);
+    po_Bits->FUN_00542290(3, 3);
+    po_Bits->FUN_00542290(ulPlayer, 32);
+    po_Bits->FUN_00542290(ulUnknown, 32);
     fn_vUnknownInlinedSendTo(0, po_Bits);
 }
 

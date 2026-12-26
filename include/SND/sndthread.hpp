@@ -4,11 +4,10 @@
 extern "C"
 {
 
-struct tdstLock;
-tdstLock *FUN_0047B450(void);
-void FUN_0047B490(tdstLock *p_stLock);
-unsigned int FUN_0047B4B0(tdstLock *p_stLock);
-void FUN_0047B4E0(tdstLock *p_stLock);
+unsigned int usnd_uiCreateCritSect(void);
+void usnd_vDeleteCritSect(unsigned int uiCS);
+void usnd_vEnterCritSect(unsigned int uiCS);
+void usnd_vLeaveCritSect(unsigned int uiCS);
 
 typedef void (*tdpfn_vTimer)(unsigned int uiId, void *pv_Param);
 struct tdstTimer;
@@ -21,11 +20,11 @@ namespace usnd
 class CCritSect
 {
 public:
-    CCritSect(void) : m_p_stLock(FUN_0047B450()) {}
-    ~CCritSect() { if (m_p_stLock) FUN_0047B490(m_p_stLock); }
-    void f_vEnter(void) { if (m_p_stLock) FUN_0047B4B0(m_p_stLock); }
-    void f_vLeave(void) { if (m_p_stLock) FUN_0047B4E0(m_p_stLock); }
-    tdstLock *m_p_stLock;
+    CCritSect(void) : m_uiCritSect(usnd_uiCreateCritSect()) {}
+    ~CCritSect() { if (m_uiCritSect) usnd_vDeleteCritSect(m_uiCritSect); }
+    void f_vEnter(void) { if (m_uiCritSect) usnd_vEnterCritSect(m_uiCritSect); }
+    void f_vLeave(void) { if (m_uiCritSect) usnd_vLeaveCritSect(m_uiCritSect); }
+    unsigned int m_uiCritSect;
 };
 
 class CCritSectUser

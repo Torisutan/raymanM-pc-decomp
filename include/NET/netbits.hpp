@@ -74,6 +74,14 @@ float         FUN_00544EC0(CUnknown00544800 *po_Bits, unsigned int uiNbBits, uns
 void          FUN_00544F10(CUnknown00544A40 *po_Bits, float fValue, unsigned int uiNbBits, unsigned int uiNbDecimalBits);
 }
 
+inline void CUnknown00544A40::FUN_00542290(unsigned long ulValue, unsigned int uiNbBits)
+{
+    if (uiNbBits > 24)
+        FUN_00544B00(this, ulValue);
+    else
+        FUN_00544B60(this, ulValue, uiNbBits);
+}
+
 inline void fn_vUnknownInlinedByte(CUnknown00544A40 *po_Bits, unsigned long ulValue)
 {
     FUN_00544B60(po_Bits, ulValue, 8);

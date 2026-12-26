@@ -10,7 +10,7 @@ void usnd::CUnknown00487250::fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int
 {
     if (!m_bDone)
     {
-        void *pv_Data = usnd_malloc(ro_Data.m_p_stFormat->m_uwNbBlockBytes * m_uiNbSamples);
+        void *pv_Data = usnd_malloc(ro_Data.f_roGetFormat().m_uwNbBlockBytes * m_uiNbSamples);
         sUnknown0047D810 st_Data;
 
         st_Data.m_pvData = pv_Data;

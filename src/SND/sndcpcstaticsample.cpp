@@ -118,13 +118,13 @@ bool usnd::CUnknown0047DA30::fv_bUnknown48(void)
     int iEnd = 0;
 
     m_poSource->fv_vGetData(st_Data, m_uiUnknown14, &iEnd);
-    m_uiNbSamples = st_Data.m_uiNbSamples;
+    m_uiNbSamples = st_Data.f_uiUnknownGetNbSamples();
     if (!m_uiNbSamples)
     {
         usnd_free(pv_Data);
         return false;
     }
-    m_poSamples = new CUnknown0047DC80(st_Data.m_pvData, m_uiNbSamples, m_oFormat);
+    m_poSamples = new CUnknown0047DC80(st_Data.f_pvGetData(), m_uiNbSamples, m_oFormat);
     return true;
 }
 

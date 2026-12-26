@@ -46,7 +46,7 @@ void usnd::CUnknown00486080::fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int
         for (tdoMarkers::iterator o_Reached = m_oReached.begin(); o_Reached != m_oReached.end(); o_Reached++)
             (*o_Reached).second.m_poTarget->fv_vNotify(this, (*o_Reached).second.m_pvParam);
         m_oReached.clear();
-        sUnknown0047D810 st_Rest = FUN_004864D0(ro_Data, uiUnknown, pi_End, ro_Data.f_uiUnknownGetNbSamples() - st_Data.f_uiUnknownGetNbSamples(), (unsigned char *)ro_Data.m_pvData + st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.f_uiUnknownGetNbSamples());
+        sUnknown0047D810 st_Rest = FUN_004864D0(ro_Data, uiUnknown, pi_End, ro_Data.f_uiUnknownGetNbSamples() - st_Data.f_uiUnknownGetNbSamples(), (unsigned char *)ro_Data.f_pvGetData() + st_Data.f_roGetFormat().m_uwNbBlockBytes * st_Data.f_uiUnknownGetNbSamples());
     }
     else
     {
@@ -56,7 +56,7 @@ void usnd::CUnknown00486080::fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int
         if (m_oEnd.first && *pi_End == 1)
         {
             m_oEnd.first->fv_vNotify(this, m_oEnd.second);
-            sUnknown0047D810 st_Rest = FUN_004864D0(ro_Data, uiUnknown, pi_End, ro_Data.f_uiUnknownGetNbSamples() - st_Data.f_uiUnknownGetNbSamples(), (unsigned char *)ro_Data.m_pvData + st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.f_uiUnknownGetNbSamples());
+            sUnknown0047D810 st_Rest = FUN_004864D0(ro_Data, uiUnknown, pi_End, ro_Data.f_uiUnknownGetNbSamples() - st_Data.f_uiUnknownGetNbSamples(), (unsigned char *)ro_Data.f_pvGetData() + st_Data.f_roGetFormat().m_uwNbBlockBytes * st_Data.f_uiUnknownGetNbSamples());
             ro_Data.m_uiNbSamples = st_Data.f_uiUnknownGetNbSamples() + st_Rest.f_uiUnknownGetNbSamples();
         }
         else
@@ -84,11 +84,11 @@ sUnknown0047D810 usnd::CUnknown00486080::FUN_004864D0(sUnknown0047D810 &ro_Data,
     }
     else
     {
-        st_Data.m_pvData = ro_Data.m_pvData;
+        st_Data.m_pvData = ro_Data.f_pvGetData();
         st_Data.m_uiNbSamples = uiNbSamples;
         st_Data.m_p_stFormat = ro_Data.m_p_stFormat;
         m_poSource->fv_vGetData(st_Data, m_uiUnknownC, pi_End);
-        m_uiPos += st_Data.m_uiNbSamples;
+        m_uiPos += st_Data.f_uiUnknownGetNbSamples();
         return st_Data;
     }
 }

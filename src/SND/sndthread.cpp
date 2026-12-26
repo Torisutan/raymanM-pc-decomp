@@ -3,7 +3,7 @@
 #include "SND/smap.hpp"
 #include "SND/sndthread.hpp"
 
-struct tdstLock
+struct tdstCritSect
 {
     int           m_iNb;
     unsigned long m_ulThread;
@@ -17,40 +17,46 @@ struct tdstTimer
     MMRESULT     m_uiId;
 };
 
-tdstLock *FUN_0047B450(void)
+unsigned int usnd_uiCreateCritSect(void)
 {
-    tdstLock *p_stLock = (tdstLock *)usnd_malloc(sizeof(tdstLock));
+    tdstCritSect *p_stCritSect = (tdstCritSect *)usnd_malloc(sizeof(tdstCritSect));
 
-    if (!p_stLock)
-        return p_stLock;
-    p_stLock->m_hMutex = CreateMutexA(0, 0, 0);
-    p_stLock->m_iNb = 0;
-    p_stLock->m_ulThread = 0;
-    return p_stLock;
+    if (!p_stCritSect)
+        return (unsigned int)p_stCritSect;
+    p_stCritSect->m_hMutex = CreateMutexA(0, 0, 0);
+    p_stCritSect->m_iNb = 0;
+    p_stCritSect->m_ulThread = 0;
+    return (unsigned int)p_stCritSect;
 }
 
-void FUN_0047B490(tdstLock *p_stLock)
+void usnd_vDeleteCritSect(unsigned int uiCS)
 {
-    if (p_stLock)
+    tdstCritSect *p_stCritSect = (tdstCritSect *)uiCS;
+
+    if (p_stCritSect)
     {
-        CloseHandle(p_stLock->m_hMutex);
-        usnd_free(p_stLock);
+        CloseHandle(p_stCritSect->m_hMutex);
+        usnd_free(p_stCritSect);
     }
 }
 
-unsigned int FUN_0047B4B0(tdstLock *p_stLock)
+void usnd_vEnterCritSect(unsigned int uiCS)
 {
-    while (WaitForSingleObject(p_stLock->m_hMutex, 100) == WAIT_TIMEOUT)
+    tdstCritSect *p_stCritSect = (tdstCritSect *)uiCS;
+
+    while (WaitForSingleObject(p_stCritSect->m_hMutex, 100) == WAIT_TIMEOUT)
         ;
-    p_stLock->m_ulThread = GetCurrentThreadId();
-    return ++p_stLock->m_iNb;
+    p_stCritSect->m_ulThread = GetCurrentThreadId();
+    p_stCritSect->m_iNb++;
 }
 
-void FUN_0047B4E0(tdstLock *p_stLock)
+void usnd_vLeaveCritSect(unsigned int uiCS)
 {
-    ReleaseMutex(p_stLock->m_hMutex);
-    p_stLock->m_ulThread = 0;
-    p_stLock->m_iNb--;
+    tdstCritSect *p_stCritSect = (tdstCritSect *)uiCS;
+
+    ReleaseMutex(p_stCritSect->m_hMutex);
+    p_stCritSect->m_ulThread = 0;
+    p_stCritSect->m_iNb--;
 }
 
 void CALLBACK FUN_0047B500(UINT uiId, UINT uiMsg, DWORD ulUser, DWORD ul1, DWORD ul2)

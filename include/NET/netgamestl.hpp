@@ -133,10 +133,13 @@ public:
     }
     virtual iterator erase(iterator oFirst, iterator oLast)
     {
-        for (iterator oIt = oFirst; oIt != oLast && oIt != end(); ++oIt)
+        iterator oIt = oFirst;
+
+        while (oIt != oLast && oIt != end())
         {
             delete *oIt;
             *oIt = NULL;
+            ++oIt;
         }
         return tList::erase(oFirst, oLast);
     }

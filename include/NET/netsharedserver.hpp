@@ -4,13 +4,6 @@
 #include <set>
 #include "NET/netserver.hpp"
 
-inline void CUnknown00544A40::FUN_00542290(unsigned long ulValue, unsigned int uiNbBits)
-{
-    if (uiNbBits > 24)
-        FUN_00544B00(this, ulValue);
-    else
-        FUN_00544B60(this, ulValue, uiNbBits);
-}
 template <class T> class CUnknownSet : public _STL::set<T, _STL::less<T>, CUnknownAllocator<T> >
 {
 };
@@ -100,7 +93,7 @@ struct tdstUnknown005498C0
 
 struct tdstUnknown0054A180
 {
-    tdstUnknown0054A180(unsigned long ulSlot, unsigned long ulLocal, tdstUnknown00548CA0 *p_stObject) : m_ulSlot(ulSlot), m_ulLocal(ulLocal), m_p_stObject(p_stObject) {}
+    tdstUnknown0054A180(unsigned long ulSlot, unsigned long ulLocal, tdstUnknown00548CA0 *p_stObject) : m_oSlot(ulSlot), m_oLocal(ulLocal), m_p_stObject(p_stObject) {}
 
     CUnknown005451A0 *fn_po_Bits(void)
     {
@@ -108,14 +101,14 @@ struct tdstUnknown0054A180
 
         po_Bits->FUN_00542290(2, 3);
         po_Bits->FUN_00542290(m_p_stObject->m_oId, 32);
-        po_Bits->FUN_00542290(m_ulSlot, 16);
-        po_Bits->FUN_00542290(m_ulLocal, 8);
+        po_Bits->FUN_00542290(m_oSlot, 16);
+        po_Bits->FUN_00542290(m_oLocal, 8);
         po_Bits->FUN_00542290(m_p_stObject->FUN_0054B6F0(), 8);
         return po_Bits;
     }
-    unsigned long        m_ulSlot;
-    unsigned long        m_ulLocal;
-    tdstUnknown00548CA0 *m_p_stObject;
+    CUnknownInlinedBits<16> m_oSlot;
+    CUnknownInlinedBits<8>  m_oLocal;
+    tdstUnknown00548CA0    *m_p_stObject;
 };
 
 struct tdstUnknown0054A220
@@ -236,9 +229,7 @@ public:
     }
     void fn_vUnknownInlinedVars(unsigned long ulPlayer, unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject)
     {
-        tdstUnknown0054A220 stMessage(ulSlot, p_stObject);
-
-        fn_vUnknownInlinedSendTo(ulPlayer, stMessage.fn_po_Bits());
+        fn_vUnknownInlinedSendTo(ulPlayer, tdstUnknown0054A220(ulSlot, p_stObject).fn_po_Bits());
     }
     template <class M> void fn_vUnknownInlinedSend(CUnknownSet<unsigned long> &r_oPlayers, M &r_stMessage)
     {
@@ -266,7 +257,7 @@ public:
             FUN_0054B610(*oIt, po_Bits, ulUnknown, 0);
         }
     }
-    CUnknown005480F0                                   m_oLast;
+    CUnknownInlinedBits<16>                            m_oLast;
     CUnknownMap<unsigned long, tdstUnknown00548C80 *>  m_oTypes;
     CUnknownMap<unsigned long, tdstUnknown00548CA0 *>  m_oObjects;
     CUnknownMap<tdNetString, unsigned long>            m_oNames;

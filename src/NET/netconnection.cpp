@@ -111,10 +111,6 @@ inline void fn_vUnknownInlinedType(CUnknown00544A40 *po_Bits, CUnknown005480F0 o
 
 inline void fn_vUnknownInlinedBits(CUnknown00544A40 *po_Bits, CUnknown00544A40 *po_From) { FUN_00544D60(po_Bits, po_From); }
 
-inline void fn_vUnknownInlinedTime(CUnknown00544A40 *po_Bits, unsigned long ulTime) { FUN_00544B00(po_Bits, ulTime); }
-
-inline void fn_vUnknownInlinedNumber(CUnknown00544A40 *po_Bits, CUnknownInlinedNumber oNumber) { FUN_00544B60(po_Bits, oNumber.m_ulValue, 24); }
-
 void CUnknown005426B0::FUN_00541EA0(void)
 {
     unsigned long ulTime = FUN_005426A0();
@@ -178,11 +174,11 @@ void CUnknown005426B0::FUN_00541EA0(void)
         {
             CUnknown00544A40 oMessage(FUN_00544DC0(oBits.get()) + 8);
 
-            fn_vUnknownInlinedTime(&oMessage, FUN_005426A0());
-            fn_vUnknownInlinedTime(&oMessage, m_ulUnknown2C);
-            fn_vUnknownInlinedNumber(&oMessage, m_oUnknown28);
-            fn_vUnknownInlinedNumber(&oMessage, m_oUnknown24);
-            fn_vUnknownInlinedPieces(&oMessage, ulNbMessages, 6);
+            oMessage.FUN_00542290(FUN_005426A0(), 32);
+            oMessage.FUN_00542290(m_ulUnknown2C, 32);
+            oMessage.FUN_00542290(m_oUnknown28, 24);
+            oMessage.FUN_00542290(m_oUnknown24, 24);
+            fn_vUnknownInlinedPiecesOf(&oMessage, ulNbMessages, 6);
             FUN_00544D60(&oMessage, oBits.get());
             FUN_00544DF0(&oMessage);
             fv_vUnknown4(&oMessage);
@@ -191,14 +187,6 @@ void CUnknown005426B0::FUN_00541EA0(void)
             m_ulNbUnknown70 += FUN_00544DA0(&oMessage);
         }
     }
-}
-
-void CUnknown00544A40::FUN_00542290(unsigned long ulValue, unsigned int uiNbBits)
-{
-    if (uiNbBits > 24)
-        FUN_00544B00(this, ulValue);
-    else
-        FUN_00544B60(this, ulValue, uiNbBits);
 }
 
 inline void fn_vUnknownInlinedDeleteBits(tdstUnknown00548100 &r_stMessage) { delete r_stMessage.m_po_Bits; }

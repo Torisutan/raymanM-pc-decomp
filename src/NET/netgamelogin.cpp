@@ -1,13 +1,5 @@
 #include "NET/netgame.hpp"
 
-CUnknown00595900::~CUnknown00595900()
-{
-    if (m_poMessage)
-        delete m_poMessage;
-    if (!m_bUnknown14)
-        delete m_poCallbacks;
-}
-
 void CUnknown00595900::FUN_004A9EB0(unsigned char ucType)
 {
     if (m_poMessage)

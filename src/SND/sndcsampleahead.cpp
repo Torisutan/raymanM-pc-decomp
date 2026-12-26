@@ -12,15 +12,15 @@ usnd::CUnknown0048E7B0::~CUnknown0048E7B0()
 
 void usnd::CUnknown0048E7B0::fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int uiUnknown, int *pi_End)
 {
-    if (!ro_Data.m_uiNbSamples)
+    if (!ro_Data.f_uiUnknownGetNbSamples())
     {
         if (pi_End)
             *pi_End = m_oRing.m_bEmpty && m_bEnd ? 1 : 0;
         return;
     }
 
-    unsigned int uiSize = ro_Data.m_p_stFormat->m_uwNbBlockBytes * ro_Data.m_uiNbSamples;
-    unsigned char *p_ucData = (unsigned char *)ro_Data.m_pvData;
+    unsigned int uiSize = ro_Data.f_roGetFormat().m_uwNbBlockBytes * ro_Data.f_uiUnknownGetNbSamples();
+    unsigned char *p_ucData = (unsigned char *)ro_Data.f_pvGetData();
     unsigned int uiDone = 0;
 
     while (uiSize > 0)
@@ -39,7 +39,7 @@ void usnd::CUnknown0048E7B0::fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int
         uiSize -= uiPart;
         m_oRing.FUN_0048E740(uiPart);
     }
-    ro_Data.m_uiNbSamples = uiDone / ro_Data.m_p_stFormat->m_uwNbBlockBytes;
+    ro_Data.m_uiNbSamples = uiDone / ro_Data.f_roGetFormat().m_uwNbBlockBytes;
     if (pi_End)
         *pi_End = m_oRing.m_bEmpty && m_bEnd ? 1 : 0;
     FUN_0048EA10();
@@ -96,7 +96,7 @@ void usnd::CUnknown0048E7B0::FUN_0048EA50(void)
     m_poSource->fv_vGetData(st_Data, m_uiUnknown50, &iEnd);
     if (iEnd == 1)
         m_bEnd = true;
-    m_oRing.FUN_0048E680(st_Data.m_p_stFormat->m_uwNbBlockBytes * st_Data.m_uiNbSamples);
+    m_oRing.FUN_0048E680(st_Data.f_roGetFormat().m_uwNbBlockBytes * st_Data.f_uiUnknownGetNbSamples());
 }
 
 bool usnd::CUnknown0048E7B0::FUN_0048EAD0(void)

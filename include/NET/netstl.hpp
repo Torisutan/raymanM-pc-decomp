@@ -48,6 +48,8 @@ template <class _Tp1, class _Tp2> inline CUnknownAllocator<_Tp2> __stl_alloc_cre
 
 template <class T> class CUnknownVector : public _STL::vector<T, CUnknownAllocator<T> >
 {
+public:
+    CUnknownVector(void) {}
 };
 
 template <class K, class T> class CUnknownMap : public _STL::map<K, T, _STL::less<K>, CUnknownAllocator<_STL::pair<const K, T> > >

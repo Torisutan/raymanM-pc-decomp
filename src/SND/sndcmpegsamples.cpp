@@ -40,7 +40,7 @@ void usnd::CUnknown00487370::fv_vGetData(sUnknown0047D810 &ro_Data, unsigned int
     {
         if (m_uiPos == m_uiNbSamples)
             return;
-        usnd_memset(ro_Data.f_pvGetData(), 0, ro_Data.f_roGetFormat().m_uwNbBlockBytes * ro_Data.m_uiNbSamples);
+        usnd_memset(ro_Data.f_pvGetData(), 0, ro_Data.f_roGetFormat().m_uwNbBlockBytes * ro_Data.f_uiUnknownGetNbSamples());
 
         unsigned int uiNb = m_poDecoder->FUN_0048F950(ro_Data.f_pvGetData(), ro_Data.f_roGetFormat().m_uiNbChannels);
 

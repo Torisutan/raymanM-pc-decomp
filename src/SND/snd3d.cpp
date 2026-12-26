@@ -152,7 +152,7 @@ extern "C" long __stdcall SND_fn_s32GetSoundHandleState(long s32_ObjectId, long 
                 if (po_EventActor && FUN_0046D310(s32_HandleId, o_Name))
                 {
                     CActorProgramContext &ro_Context = po_EventActor->mpoActorObj->FUN_004649C0();
-                    usnd::slist<CResObj *> o_ResObjs;
+                    usnd::slist_class<CResObj *> o_ResObjs;
 
                     ro_Context.fv_vUnknown2(o_Name, o_ResObjs);
                     if (!o_ResObjs.empty())
@@ -197,7 +197,7 @@ extern "C" long __stdcall SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt)
 
                     for (it = poActor->begin(); it != poActor->end(); it++)
                     {
-                        usnd::slist<CResObj *> o_ResObjs;
+                        usnd::slist_class<CResObj *> o_ResObjs;
                         usnd::slist<CResObj *>::iterator it_Obj;
 
                         (*it)->mpoActorObj->FUN_004649C0().fv_uiGetAllRunningObjs(o_ResObjs);
@@ -242,7 +242,7 @@ extern "C" void SND_fn_vStopSoundFromHandle(long s32_HandleId)
 
             for (it = poActor->begin(); bSearch && it != poActor->end(); it++)
             {
-                usnd::slist<CResObj *> o_ResObjs;
+                usnd::slist_class<CResObj *> o_ResObjs;
 
                 (*it)->mpoActorObj->FUN_004649C0().fv_vUnknown2(o_Name, o_ResObjs);
                 if (o_ResObjs.size())
@@ -275,7 +275,7 @@ extern "C" void SND_fn_vPauseSoundFromHandle(long s32_HandleId)
 
             for (it = poActor->begin(); bSearch && it != poActor->end(); it++)
             {
-                usnd::slist<CResObj *> o_ResObjs;
+                usnd::slist_class<CResObj *> o_ResObjs;
 
                 (*it)->mpoActorObj->FUN_004649C0().fv_vUnknown2(o_Name, o_ResObjs);
                 if (o_ResObjs.size())
@@ -308,7 +308,7 @@ extern "C" void SND_fn_vResumeSoundFromHandle(long s32_HandleId)
 
             for (it = poActor->begin(); bSearch && it != poActor->end(); it++)
             {
-                usnd::slist<CResObj *> o_ResObjs;
+                usnd::slist_class<CResObj *> o_ResObjs;
 
                 (*it)->mpoActorObj->FUN_004649C0().fv_vUnknown2(o_Name, o_ResObjs);
                 if (o_ResObjs.size())

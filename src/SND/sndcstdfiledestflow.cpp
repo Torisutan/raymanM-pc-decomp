@@ -37,3 +37,13 @@ unsigned int usnd::CStdFileDestFlow::fv_uiSetPos(int iOffset, ESEEKMODE e_Mode)
     }
     return 0;
 }
+
+unsigned int usnd::CStdFileDestFlow::fv_uiGetPos(void)
+{
+    int iPos;
+
+    if (!m_pFile)
+        return 0;
+    iPos = FUN_00485490(m_pFile);
+    return iPos >= 0 ? iPos : 0;
+}
