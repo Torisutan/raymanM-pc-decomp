@@ -346,7 +346,7 @@ public:
     float               m_fVolume;
     float               m_fPitch;
     bool                m_bUnknown2C;
-    static slist<CUnknown0047DFF0 *> ms_oUnknown00626CA0;
+    static slist_class<CUnknown0047DFF0 *> ms_oUnknown00626CA0;
     static CCritSect                 ms_oUnknown00626CA8;
 };
 

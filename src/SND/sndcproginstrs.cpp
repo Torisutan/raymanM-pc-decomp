@@ -9,6 +9,11 @@ template <class T> inline void fn_vUnknownInlinedWrite(unsigned char *p_ucBase, 
     *(T *)&p_ucBase[uiOffset] = oValue;
 }
 
+template <class T> inline void fn_vUnknownInlinedRead(unsigned char *p_ucBase, unsigned int uiOffset, T &ro_Value)
+{
+    ro_Value = *(T *)&p_ucBase[uiOffset];
+}
+
 static inline unsigned short fn_uwUnknownInlinedGetOperand(CProgExecContext &ro_Context)
 {
     return *(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
@@ -255,6 +260,69 @@ void usnd::CProgInstrs::fs_vAssignFloat(CProgExecContext &ro_Context)
     fs_vReadFloat(ro_Context, fValue1);
     if (bAccess)
         o_Dest.f_vWrite(fValue1);
+}
+
+/* 0x00489E40 */
+void usnd::CProgInstrs::fs_vAssignHdlrPtr(CProgExecContext &ro_Context)
+{
+    unsigned char *p_ucBase;
+    unsigned int   uiOffset;
+    CHandler      *poHdlr;
+
+    ro_Context.m_uiCodePos += 2;
+    switch (fn_uwUnknownInlinedGetOperand(ro_Context))
+    {
+    case eOperandLocal:
+        uiOffset = ro_Context.m_uiStackPos - ro_Context.f_iGetOperand();
+        p_ucBase = ro_Context.m_p_ucStack;
+        ro_Context.m_uiCodePos += 6;
+        break;
+    case eOperandProgGlobal:
+        uiOffset = ro_Context.f_iGetOperand();
+        p_ucBase = ro_Context.m_p_ucGlobals;
+        ro_Context.m_uiCodePos += 6;
+        break;
+    default:
+        fs_vError(ro_Context, "Internal error: invalid Hdlr var pointer!");
+        ro_Context.m_uiCodePos += 12;
+        return;
+    }
+
+    switch (fn_uwUnknownInlinedGetOperand(ro_Context))
+    {
+    case eOperandHdlr:
+    {
+        int iOffset = ro_Context.f_iGetOperand();
+
+        ro_Context.m_uiCodePos += 6;
+
+        sstring oName(ro_Context.m_czStrings + iOffset);
+
+        poHdlr = ro_Context.m_poHdlrMgr->fv_poGetHdlr(oName);
+        fn_vUnknownInlinedWrite(p_ucBase, uiOffset, poHdlr);
+        break;
+    }
+    case eOperandLocal:
+    case eOperandUnknown14:
+        poHdlr = *(CHandler **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - ro_Context.f_iGetOperand()];
+        fn_vUnknownInlinedWrite(p_ucBase, uiOffset, poHdlr);
+        ro_Context.m_uiCodePos += 6;
+        break;
+    case eOperandProgGlobal:
+    case eOperandUnknown8:
+        poHdlr = *(CHandler **)&ro_Context.m_p_ucGlobals[ro_Context.f_iGetOperand()];
+        fn_vUnknownInlinedWrite(p_ucBase, uiOffset, poHdlr);
+        ro_Context.m_uiCodePos += 6;
+        break;
+    default:
+    {
+        sstring oText("Internal error: Hdlr pointer expected!");
+
+        fs_vError(ro_Context, oText);
+        ro_Context.m_uiCodePos += 6;
+        break;
+    }
+    }
 }
 
 /* 0x0048A0A0 */
@@ -1035,6 +1103,44 @@ void usnd::CProgInstrs::fs_vLeString(CProgExecContext &ro_Context)
     }
 }
 
+/* 0x0048C210 */
+void usnd::CProgInstrs::fs_vLibFnCall(CProgExecContext &ro_Context)
+{
+    int iFn;
+
+    ro_Context.m_uiCodePos += 2;
+    fs_vReadInt(ro_Context, iFn);
+    tdpfn_vLibFn pfn = CProgExecLib::fs_poGetFn(iFn);
+
+    if (!pfn)
+        fs_vError(ro_Context, "Unable to get Lib function!");
+    else
+    {
+        unsigned char *p_ucParams = ro_Context.m_uiBasePos < ro_Context.m_uiStackSize ? &ro_Context.m_p_ucStack[ro_Context.m_uiBasePos] : 0;
+
+        pfn(ro_Context, p_ucParams);
+    }
+}
+
+/* 0x0048C330 */
+void usnd::CProgInstrs::fs_vLibProcCall(CProgExecContext &ro_Context)
+{
+    int iFn;
+
+    ro_Context.m_uiCodePos += 2;
+    fs_vReadInt(ro_Context, iFn);
+    tdpfn_vLibFn pfn = CProgExecLib::fs_poGetFn(iFn);
+
+    if (!pfn)
+        fs_vError(ro_Context, "Unable to get Lib procedure!");
+    else
+    {
+        unsigned char *p_ucParams = ro_Context.m_uiBasePos < ro_Context.m_uiStackSize ? &ro_Context.m_p_ucStack[ro_Context.m_uiBasePos] : 0;
+
+        pfn(ro_Context, p_ucParams);
+    }
+}
+
 /* 0x0048C450 */
 void usnd::CProgInstrs::fs_vLogNotInt(CProgExecContext &ro_Context)
 {
@@ -1570,6 +1676,140 @@ void usnd::CProgInstrs::fs_vPushObj(CProgExecContext &ro_Context)
     fs_vReadObj(ro_Context, poValue);
     *(CResObj **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = poValue;
     ro_Context.m_uiStackPos += 4;
+}
+
+void usnd::CProgInstrs::FUN_0048D6F0(CProgExecContext &ro_Context)
+{
+    int iOffset;
+    bool bOk;
+    CVarAccess *poAccess;
+    const char *czName;
+    CVar *poVar;
+    void *pvValue;
+
+    ro_Context.m_uiCodePos += 2;
+    unsigned short uwOperand = *(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
+
+    switch (uwOperand)
+    {
+    case eOperandLocal:
+    {
+        iOffset = ro_Context.f_iGetOperand();
+        pvValue = &ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - iOffset];
+        fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
+        fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, pvValue);
+        ro_Context.m_uiStackPos += 8;
+        ro_Context.m_uiCodePos += 6;
+        return;
+    }
+    case eOperandProgGlobal:
+    {
+        fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
+        iOffset = ro_Context.f_iGetOperand();
+        fn_vUnknownInlinedRead(ro_Context.m_p_ucGlobals, iOffset, pvValue);
+        fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, pvValue);
+        ro_Context.m_uiStackPos += 8;
+        ro_Context.m_uiCodePos += 6;
+        return;
+    }
+    case eOperandOutParam:
+    {
+        int iType;
+
+        iOffset = ro_Context.f_iGetOperand();
+        fn_vUnknownInlinedRead(ro_Context.m_p_ucParams, iOffset, iType);
+        fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, iType);
+        fn_vUnknownInlinedRead(ro_Context.m_p_ucParams, iOffset + 4, pvValue);
+        fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, pvValue);
+        ro_Context.m_uiStackPos += 8;
+        ro_Context.m_uiCodePos += 6;
+        return;
+    }
+    case 9:
+    {
+        bOk = false;
+        poAccess = ro_Context.m_poVarAccess4C;
+        iOffset = ro_Context.f_iGetOperand();
+        ro_Context.m_uiCodePos += 6;
+        if (poAccess)
+        {
+            czName = ro_Context.m_czStrings + iOffset;
+            poVar = poAccess->fv_poGetVar(czName);
+
+            if (poVar)
+            {
+                fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 2);
+                fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, poVar);
+                ro_Context.m_uiStackPos += 8;
+                bOk = true;
+            }
+        }
+        if (!bOk)
+        {
+            sstring oText("formal param: illegal global reference");
+
+            fs_vWarning(ro_Context, oText);
+            fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
+            fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, (void *)0);
+            ro_Context.m_uiStackPos += 8;
+        }
+        return;
+    }
+    case 11:
+    {
+        bOk = false;
+        poAccess = ro_Context.m_poVarAccess50;
+        iOffset = ro_Context.f_iGetOperand();
+        ro_Context.m_uiCodePos += 6;
+        if (poAccess)
+        {
+            czName = ro_Context.m_czStrings + iOffset;
+            poVar = poAccess->fv_poGetVar(czName);
+
+            if (poVar)
+            {
+                fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 2);
+                fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, poVar);
+                ro_Context.m_uiStackPos += 8;
+                bOk = true;
+            }
+        }
+        if (!bOk)
+        {
+            sstring oText("illegal owner reference");
+
+            fs_vWarning(ro_Context, oText);
+            fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
+            fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, (void *)0);
+            ro_Context.m_uiStackPos += 8;
+        }
+        return;
+    }
+    default:
+    {
+        sstring oText("formal parameter: illegal reference");
+
+        fs_vError(ro_Context, oText);
+        fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, 1);
+        fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, (void *)0);
+        ro_Context.m_uiStackPos += 8;
+        ro_Context.m_uiCodePos += 6;
+        return;
+    }
+    }
+}
+
+void usnd::CProgInstrs::FUN_0048DA10(CProgExecContext &ro_Context)
+{
+    int iValue1;
+    int iValue2;
+
+    fn_vUnknownInlinedRead(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 2, iValue1);
+    fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, iValue1);
+    fn_vUnknownInlinedRead(ro_Context.m_p_ucCode, ro_Context.m_uiCodePos + 6, iValue2);
+    fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos + 4, iValue2);
+    ro_Context.m_uiStackPos += 8;
+    ro_Context.m_uiCodePos += 10;
 }
 
 /* 0x0048DA60 */

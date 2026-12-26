@@ -28,3 +28,24 @@ CProgHdlr *usnd::CHdlrMgr::fv_poGetHdlr(const sstring &ro_Name)
         return 0;
     return &m_d_oHdlrs[uiHandler];
 }
+
+/* 0x0048FFE0 */
+bool usnd::CHdlrMgr::f_bInit(CProgramHdr &ro_Hdr, unsigned char *p_ucProgram, CResObj *po_ResObj)
+{
+    m_poHdr = &ro_Hdr;
+    if (ro_Hdr.m_uiHandlersPos == -1)
+        return true;
+
+    unsigned int         uiNb = ro_Hdr.m_uiNbHandlers;
+    tdstNamedHandlerHdr *p_stHdr = (tdstNamedHandlerHdr *)&p_ucProgram[ro_Hdr.m_uiHandlersPos];
+
+    m_d_oHdlrs = (CProgHdlr *)usnd_malloc(uiNb * sizeof(CProgHdlr));
+    for (unsigned int ui = 0; ui < uiNb; ui++)
+    {
+        CProgHdlr  *po_Hdlr = &m_d_oHdlrs[ui];
+        const char *szName = (const char *)&p_ucProgram[p_stHdr[ui].m_uiNamePos + ro_Hdr.m_uiStringsPos];
+
+        ::new (po_Hdlr) CProgHdlr(p_stHdr[ui], po_ResObj, szName);
+    }
+    return true;
+}

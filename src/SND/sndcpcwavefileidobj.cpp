@@ -30,6 +30,16 @@ const CClassInfo &usnd::CPCWaveFileIdObj::fv_roGetClassInfo(void) const
     return fs_roGetPrivateClassInfo();
 }
 
+/* 0x00470280 */
+usnd::CPCWaveFileIdObj::~CPCWaveFileIdObj()
+{
+    if (m_poUnknown40)
+    {
+        delete m_poUnknown40;
+        m_poUnknown40 = NULL;
+    }
+}
+
 /* 0x004702E0 */
 void usnd::CPCWaveFileIdObj::fv_vReadFromFlow(CSrcFlow &ro_Flow)
 {

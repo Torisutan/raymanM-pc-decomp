@@ -1,4 +1,7 @@
 #include <windows.h>
+#include "SND/slist.hpp"
+
+using namespace usnd;
 
 void FUN_00494B70(void)
 {
@@ -8,3 +11,11 @@ void FUN_00494B70(void)
                   MAKELANGID(LANG_NEUTRAL, SUBLANG_DEFAULT), (LPTSTR)&pv_Message, 0, NULL);
     LocalFree(pv_Message);
 }
+
+class CUnknown0062748C
+{
+public:
+    static slist_class<CUnknown0062748C *> ms_oUnknown0062748C;
+};
+
+slist_class<CUnknown0062748C *> CUnknown0062748C::ms_oUnknown0062748C;

@@ -21,7 +21,9 @@ enum tdeOperand
     eOperandEnum = 5,
     eOperandString = 6,
     eOperandProgGlobal = 7,
+    eOperandUnknown8 = 8,
     eOperandLocal = 13,
+    eOperandUnknown14 = 14,
     eOperandOutParam = 15,
     eOperandParam = 16,
     eOperandHdlr = 17

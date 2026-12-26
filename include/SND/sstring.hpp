@@ -156,6 +156,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     }
     bool empty(void) const { return _M_start == _M_finish; }
     const T *c_str(void) const { return _M_start; }
+    const T *data(void) const { return _M_start; }
     void _M_construct_null(T *p_oPos)
     {
         try
@@ -195,6 +196,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     }
     sbasic_string &operator=(const T *czString) { return assign(czString, czString + schar_traits<T>::length(czString)); }
     sbasic_string &assign(const T *czFirst, const T *czLast);
+    sbasic_string &assign(const T *czString) { return assign(czString, czString + schar_traits<T>::length(czString)); }
     T *erase(T *czFirst, T *czLast)
     {
         if (czFirst != czLast)
@@ -206,7 +208,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
         }
         return czFirst;
     }
-    sbasic_string &erase(size_t uiPos, size_t uiCount)
+    sbasic_string &erase(size_t uiPos = 0, size_t uiCount = (size_t)-1)
     {
         if (uiPos > size())
             _M_throw_out_of_range();
@@ -230,6 +232,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     void reserve(size_t uiSize);
     sbasic_string &append(const T *czFirst, const T *czLast);
     sbasic_string &append(size_t uiCount, T cChar);
+    sbasic_string &append(const T *czString) { return append(czString, czString + schar_traits<T>::length(czString)); }
     sbasic_string &append(const sbasic_string &ro_String) { return append(ro_String.begin(), ro_String.end()); }
     sbasic_string &append(const sbasic_string &ro_String, size_t uiPos, size_t uiCount)
     {
@@ -247,12 +250,12 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     }
     sbasic_string &operator+=(const sbasic_string &ro_String) { return append(ro_String); }
     sbasic_string &operator+=(T cChar) { push_back(cChar); return *this; }
-    sbasic_string &operator+=(const T *czString) { return append(czString, czString + schar_traits<T>::length(czString)); }
+    sbasic_string &operator+=(const T *czString) { return append(czString); }
     static int _M_compare(const T *czFirst1, const T *czLast1, const T *czFirst2, const T *czLast2)
     {
-        int iSize1 = czLast1 - czFirst1;
-        int iSize2 = czLast2 - czFirst2;
-        int iResult = schar_traits<T>::compare(czFirst1, czFirst2, smin(iSize1, iSize2));
+        const int iSize1 = czLast1 - czFirst1;
+        const int iSize2 = czLast2 - czFirst2;
+        const int iResult = schar_traits<T>::compare(czFirst1, czFirst2, smin(iSize1, iSize2));
 
         return iResult != 0 ? iResult : (iSize1 < iSize2 ? -1 : (iSize1 > iSize2 ? 1 : 0));
     }
@@ -260,7 +263,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
 
 template <class T, class A> inline bool operator==(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
 {
-    return ro_Left.size() == ro_Right.size() && schar_traits<T>::compare(ro_Left._M_start, ro_Right._M_start, ro_Left.size()) == 0;
+    return ro_Left.size() == ro_Right.size() && schar_traits<T>::compare(ro_Left.data(), ro_Right.data(), ro_Left.size()) == 0;
 }
 
 template <class T, class A> inline bool operator>(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)

@@ -12802,6 +12802,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00465440": {
+  "name": "??1?$_Node_Alloc_Lock@$00$0A@@_STL@@QAE@XZ",
+  "src": "src/SND/sndcactorobjctor.cpp",
+  "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00465450": {
   "name": "?_M_throw_length_error@?$_String_base@DV?$__allocator@DV?$__node_alloc@$00$0A@@_STL@@@_STL@@@_STL@@QBEXXZ",
   "src": "src/SND/sndcclassinfo.cpp",
@@ -14720,6 +14727,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00470280": {
+  "name": "usnd::CPCWaveFileIdObj::~CPCWaveFileIdObj",
+  "src": "src/SND/sndcpcwavefileidobj.cpp",
+  "len": 95,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004702E0": {
   "name": "usnd::CPCWaveFileIdObj::fv_vReadFromFlow",
   "src": "src/SND/sndcpcwavefileidobj.cpp",
@@ -14752,6 +14766,13 @@
   "name": "DAT_00626CFC$construct",
   "src": "src/SND/sndcmicromanager.cpp",
   "len": 19,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470550": {
+  "name": "usnd::CMicroManager::CMicroManager",
+  "src": "src/SND/sndcmicromanager.cpp",
+  "len": 167,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -14801,6 +14822,13 @@
   "name": "usnd::CMicroManager::FUN_00470950",
   "src": "src/SND/sndcmicromanager.cpp",
   "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470960": {
+  "name": "?allocate@?$smalloc_alloc@$0A@@usnd@@SAPAXIPBX@Z",
+  "src": "src/SND/sndcmicromanager.cpp",
+  "len": 21,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -16960,6 +16988,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047BDB0": {
+  "name": "usnd::SwapFloat",
+  "src": "src/SND/sndcwavresdata.cpp",
+  "len": 53,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047BDF0": {
   "name": "usnd::CWavResData::fv_vGetReferencedObjects",
   "src": "src/SND/sndcwavresdata.cpp",
@@ -18878,6 +18913,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004854D0": {
+  "name": "SND_fn_bLoadDataInMemAndSwap",
+  "src": "src/SND/sndstdio.c",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004854E0": {
+  "name": "SND_fn_bLoadDataInMem",
+  "src": "src/SND/sndstdio.c",
+  "len": 5,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004854F0": {
   "name": "usnd::CMicrophone::CMicrophone",
   "src": "src/SND/sndcmicrophone.cpp",
@@ -19942,6 +19991,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00489E40": {
+  "name": "usnd::CProgInstrs::fs_vAssignHdlrPtr",
+  "src": "src/SND/sndcproginstrs.cpp",
+  "len": 607,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0048A0A0": {
   "name": "usnd::CProgInstrs::fs_vAssignInt",
   "src": "src/SND/sndcproginstrs.cpp",
@@ -20285,6 +20341,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0048C210": {
+  "name": "usnd::CProgInstrs::fs_vLibFnCall",
+  "src": "src/SND/sndcproginstrs.cpp",
+  "len": 286,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048C330": {
+  "name": "usnd::CProgInstrs::fs_vLibProcCall",
+  "src": "src/SND/sndcproginstrs.cpp",
+  "len": 286,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0048C450": {
   "name": "usnd::CProgInstrs::fs_vLogNotInt",
   "src": "src/SND/sndcproginstrs.cpp",
@@ -20534,6 +20604,20 @@
   "name": "usnd::CProgInstrs::fs_vPushObj",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 62,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048D6F0": {
+  "name": "usnd::CProgInstrs::FUN_0048D6F0",
+  "src": "src/SND/sndcproginstrs.cpp",
+  "len": 788,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0048DA10": {
+  "name": "usnd::CProgInstrs::FUN_0048DA10",
+  "src": "src/SND/sndcproginstrs.cpp",
+  "len": 66,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -21083,6 +21167,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0048FFE0": {
+  "name": "usnd::CHdlrMgr::f_bInit",
+  "src": "src/SND/sndchdlrmgr.cpp",
+  "len": 171,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00490090": {
   "name": "usnd::CDefPrgDbgInterf::~CDefPrgDbgInterf",
   "src": "src/SND/sndcprgdbgctrl.cpp",
@@ -21150,15 +21241,15 @@
   "name": "usnd::CBaseProgInstrs::fs_vReadChar",
   "src": "src/SND/sndcbaseproginstrs.cpp",
   "len": 1196,
-  "verdict": "MISMATCH",
-  "diffs": 3
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00491BB0": {
   "name": "usnd::CBaseProgInstrs::fs_vReadBool",
   "src": "src/SND/sndcbaseproginstrs.cpp",
   "len": 1215,
-  "verdict": "MISMATCH",
-  "diffs": 4
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00492070": {
   "name": "usnd::CBaseProgInstrs::fs_vReadStringRef",
@@ -21171,8 +21262,8 @@
   "name": "usnd::CBaseProgInstrs::fs_vReadEnum",
   "src": "src/SND/sndcbaseproginstrs.cpp",
   "len": 666,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00492590": {
   "name": "usnd::CCharPtr::f_bWriteAccess",
@@ -21227,6 +21318,13 @@
   "name": "usnd::CStringPtr::f_bWriteAccess",
   "src": "src/SND/sndcstringptr.cpp",
   "len": 380,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004932F0": {
+  "name": "usnd::CStringPtr::f_bReadWriteAccess",
+  "src": "src/SND/sndcstringptr.cpp",
+  "len": 1208,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -21517,10 +21615,31 @@
   "verdict": "EXACT",
   "diffs": 0
  },
- "0x00494BB0": {
-  "name": "?o_LinkCallbackResObjCont@?1??mfn_roGetInstance@CLinkCallbackResObjCont@@SAAAV1@XZ@$AV1@A",
-  "src": "src/SND/snd3d.cpp",
+ "0x00494BA0": {
+  "name": "CUnknown0062748C::ms_oUnknown0062748C$init",
+  "src": "src/SND/sndunknown00494b70.cpp",
   "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00494BB0": {
+  "name": "CUnknown0062748C::ms_oUnknown0062748C$construct",
+  "src": "src/SND/sndunknown00494b70.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00494BC0": {
+  "name": "CUnknown0062748C::ms_oUnknown0062748C$atexit",
+  "src": "src/SND/sndunknown00494b70.cpp",
+  "len": 12,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00494BD0": {
+  "name": "CUnknown0062748C::ms_oUnknown0062748C$destruct",
+  "src": "src/SND/sndunknown00494b70.cpp",
+  "len": 31,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -21549,6 +21668,13 @@
   "name": "usnd::CProgHdlr::~CProgHdlr",
   "src": "src/SND/sndcproghdlr.cpp",
   "len": 11,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0049A4A0": {
+  "name": "usnd::CProgHdlr::fv_vNotify",
+  "src": "src/SND/sndcproghdlr.cpp",
+  "len": 241,
   "verdict": "EXACT",
   "diffs": 0
  },

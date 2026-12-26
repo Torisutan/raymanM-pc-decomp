@@ -162,6 +162,11 @@ template <class T> struct slist : public slist_base<T>
     void pop_front(void) { erase(begin()); }
     void push_front(const T &ro_Value) { insert(begin(), ro_Value); }
 };
+
+template <class T> struct slist_class : public slist<T>
+{
+    slist_class(void) : slist<T>(0) {}
+};
 }
 
 #endif

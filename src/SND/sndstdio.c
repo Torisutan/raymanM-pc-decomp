@@ -1,5 +1,8 @@
 #define _CRTIMP
 #include <stdio.h>
+#include "CPA_std.h"
+#include "SND/SND.h"
+#include "SND/sndfile.h"
 
 FILE *FUN_00485450(const char *czName, const char *czMode)
 {
@@ -35,4 +38,14 @@ unsigned int FUN_004854B0(const void *pv_Data, unsigned int uiSize, unsigned int
 int FUN_004854C0(FILE *p_File)
 {
     return feof(p_File);
+}
+
+SndBool SND_CALL SND_fn_bLoadDataInMemAndSwap(void *adr, unsigned long ulNbBytes, char *czFileName, unsigned long ulOffset, SndBool bSwap)
+{
+    return FALSE;
+}
+
+SndBool SND_CALL SND_fn_bLoadDataInMem(void *adr, unsigned long ulNbBytes, char *czFileName, unsigned long ulOffset)
+{
+    return FALSE;
 }

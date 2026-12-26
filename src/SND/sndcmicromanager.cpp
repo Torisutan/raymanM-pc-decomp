@@ -8,6 +8,10 @@ SND_M_SingleInst(CMicroManager)
 
 CMicroManager &DAT_00626CFC = SND_M_LookupSingleInst(CMicroManager);
 
+usnd::CMicroManager::CMicroManager(void)
+{
+}
+
 /* 0x00470690 */
 usnd::CMicroManager::~CMicroManager()
 {
