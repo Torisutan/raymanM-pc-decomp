@@ -30,13 +30,9 @@ class CCmdInterface;
 typedef smap<unsigned int, CCmdDescr, less<unsigned int> > CCmdDescrMapBase;
 typedef smap<sstring, const CCmdInterface *, less<sstring> > CCmdInterfacePtrMap;
 
-struct CCmdDescrMap : public CCmdDescrMapBase
-{
-};
+typedef smap_class<unsigned int, CCmdDescr, less<unsigned int> > CCmdDescrMap;
 
-struct CInterfaceMap : public CCmdInterfacePtrMap
-{
-};
+typedef smap_class<sstring, const CCmdInterface *, less<sstring> > CInterfaceMap;
 
 class CCmdInterface
 {
@@ -55,10 +51,7 @@ public:
     sstring                     m_oName;
 };
 
-struct CStdInterfaceMap : public smap<sstring, CCmdInterface, less<sstring> >
-{
-    CStdInterfaceMap(void) : smap<sstring, CCmdInterface, less<sstring> >(less<sstring>()) {}
-};
+typedef smap_class<sstring, CCmdInterface, less<sstring> > CStdInterfaceMap;
 
 class CStdCmdInterfaces
 {
@@ -71,9 +64,7 @@ public:
     CStdInterfaceMap m_oInterfaces;
 };
 
-struct CResTypeMap : public CCmdDescrMapBase
-{
-};
+typedef smap_class<unsigned int, CCmdDescr, less<unsigned int> > CResTypeMap;
 
 class CResType
 {
@@ -121,10 +112,7 @@ public:
 class CProgramResData;
 
 typedef sset<CIdObjPtr<CProgramResData>, less<CIdObjPtr<CProgramResData> > > CProgramSet;
-
-struct CVarDataMap : public smap<sstring, CVarData *, less<sstring> >
-{
-};
+typedef smap_class<sstring, CVarData *, less<sstring> > CVarDataMap;
 
 class CActorResData : public CResData
 {

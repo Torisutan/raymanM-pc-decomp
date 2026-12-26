@@ -3107,6 +3107,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0040FB40": {
+  "name": "GLI_fn_lGetNumberOfDisplayModes",
+  "src": "src/GLI/Specif/PC_DisplayMode.c",
+  "len": 3,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0040FB50": {
   "name": "GLI_xCreateCamera",
   "src": "src/GLI/Camera.c",
@@ -4308,6 +4315,13 @@
   "name": "FUN_00417C70",
   "src": "src/GLI/Specif/PC_DrawObj.c",
   "len": 248,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00417D70": {
+  "name": "FUN_00417D70",
+  "src": "src/GLI/Specif/PC_DrawObj.c",
+  "len": 1221,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -13128,8 +13142,8 @@
   "name": "usnd::CUnknown00468100::CUnknown00468100",
   "src": "src/SND/sndcunknown00468100.cpp",
   "len": 150,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x004681A0": {
   "name": "usnd::CUnknown00468100::~CUnknown00468100",
@@ -13139,7 +13153,7 @@
   "diffs": 0
  },
  "0x004682B0": {
-  "name": "usnd::CUnknown00468100::tdoInfos::~tdoInfos",
+  "name": "??1?$smap_class@UCUUID@usnd@@VCUnknown00479B70@2@U?$less@UCUUID@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcunknown00468100.cpp",
   "len": 151,
   "verdict": "EXACT",
@@ -13195,7 +13209,7 @@
   "diffs": 0
  },
  "0x00468E10": {
-  "name": "usnd::CUnknown0047A030::tdoRefs::~tdoRefs",
+  "name": "??1?$smultimap_class@IUCUUID@usnd@@U?$less@I@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcunknown00468100.cpp",
   "len": 141,
   "verdict": "EXACT",
@@ -13209,7 +13223,7 @@
   "diffs": 0
  },
  "0x00469300": {
-  "name": "usnd::CUnknown00468100::tdoSorted::~tdoSorted",
+  "name": "??1?$smultimap_class@PBDVCUnknown00479B70@usnd@@U?$less@PBD@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcunknown00468100.cpp",
   "len": 151,
   "verdict": "EXACT",
@@ -13230,7 +13244,7 @@
   "diffs": 0
  },
  "0x00469500": {
-  "name": "usnd::CUnknown0046BF00::tdoIds::~tdoIds",
+  "name": "??1?$sset_class@UCUUID@usnd@@U?$less@UCUUID@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcunknown0046bf00.cpp",
   "len": 141,
   "verdict": "EXACT",
@@ -13580,14 +13594,14 @@
   "diffs": 0
  },
  "0x0046AF90": {
-  "name": "usnd::CIdObjPtrMgr::tdoTables::~tdoTables",
+  "name": "??1?$sset_class@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAE@XZ",
   "src": "src/SND/sndcidobjptrmgr.cpp",
   "len": 141,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0046B020": {
-  "name": "usnd::CIdObjPtrMgr::tdoElements::~tdoElements",
+  "name": "??1?$smap_class@UCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@U?$less@UCUUID@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcidobjptrmgr.cpp",
   "len": 141,
   "verdict": "EXACT",
@@ -14735,7 +14749,7 @@
   "diffs": 0
  },
  "0x00470600": {
-  "name": "usnd::CMicroFactoryNotifTargets::~CMicroFactoryNotifTargets",
+  "name": "??1?$sset_class@PAVCMicroFactoryNotifTarget@usnd@@U?$less@PAVCMicroFactoryNotifTarget@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcmicrofactory.cpp",
   "len": 141,
   "verdict": "EXACT",
@@ -15078,7 +15092,7 @@
   "diffs": 0
  },
  "0x00471DA0": {
-  "name": "usnd::CVarDataMap::~CVarDataMap",
+  "name": "??1?$smap_class@Usstring@usnd@@PAVCVarData@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcactorresdata.cpp",
   "len": 151,
   "verdict": "EXACT",
@@ -15102,8 +15116,8 @@
   "name": "usnd::CActorResData::fv_poCreateResObj",
   "src": "src/SND/sndcactorresdata.cpp",
   "len": 400,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00472110": {
   "name": "usnd::CActorResData::FUN_00472110",
@@ -15137,8 +15151,8 @@
   "name": "usnd::CActorResData::fv_vReadFromFlow",
   "src": "src/SND/sndcactorresdata.cpp",
   "len": 471,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00472660": {
   "name": "usnd::CActorResData::fv_vWriteToFlow",
@@ -15368,8 +15382,8 @@
   "name": "usnd::CActorProgramContext::CActorProgramContext",
   "src": "src/SND/sndcactorprogramcontext.cpp",
   "len": 199,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00474090": {
   "name": "usnd::CCritSect::~CCritSect",
@@ -15379,7 +15393,7 @@
   "diffs": 0
  },
  "0x004740A0": {
-  "name": "usnd::CActorProgramContext::tdoVars::~tdoVars",
+  "name": "??1?$smap_class@PBDPAVCVar@usnd@@UCUnknownStringIsLess@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcactorprogramcontext.cpp",
   "len": 141,
   "verdict": "EXACT",
@@ -15610,14 +15624,14 @@
   "diffs": 0
  },
  "0x004752A0": {
-  "name": "usnd::CCmdDescrMap::~CCmdDescrMap",
+  "name": "??1?$smap_class@IVCCmdDescr@usnd@@U?$less@I@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndccmdinterface.cpp",
   "len": 151,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00475340": {
-  "name": "usnd::CInterfaceMap::~CInterfaceMap",
+  "name": "??1?$smap_class@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndccmdinterface.cpp",
   "len": 151,
   "verdict": "EXACT",
@@ -15715,7 +15729,7 @@
   "diffs": 0
  },
  "0x00475940": {
-  "name": "usnd::CActorModifiers::CModifierMap::~CModifierMap",
+  "name": "??1?$smap_class@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcactormodifiers.cpp",
   "len": 141,
   "verdict": "EXACT",
@@ -15855,7 +15869,7 @@
   "diffs": 0
  },
  "0x00476590": {
-  "name": "usnd::CVarNotifTargets::~CVarNotifTargets",
+  "name": "??1?$sset_class@PAVCVarNotifTarget@usnd@@U?$less@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcvar.cpp",
   "len": 141,
   "verdict": "EXACT",
@@ -16215,8 +16229,8 @@
   "name": "usnd::CUnknown00478390::FUN_004781A0",
   "src": "src/SND/sndcunknown00478390.cpp",
   "len": 494,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00478390": {
   "name": "usnd::CUnknown00478390::~CUnknown00478390",
@@ -16306,8 +16320,8 @@
   "name": "usnd::CClassFactory::CClassFactory",
   "src": "src/SND/sndcclassfactory.cpp",
   "len": 144,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00478DE0": {
   "name": "usnd::CClassFactory::~CClassFactory",
@@ -16317,7 +16331,7 @@
   "diffs": 0
  },
  "0x00478EE0": {
-  "name": "usnd::CClassFactory::tdoClasses::~tdoClasses",
+  "name": "??1?$smap_class@Usstring@usnd@@PAVCClassInfo@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcclassfactory.cpp",
   "len": 151,
   "verdict": "EXACT",
@@ -16716,7 +16730,7 @@
   "diffs": 0
  },
  "0x0047AC30": {
-  "name": "usnd::CMicrophones::~CMicrophones",
+  "name": "??1?$sset_class@PAVCMicrophone@usnd@@U?$less@PAVCMicrophone@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcmicrofactory.cpp",
   "len": 141,
   "verdict": "EXACT",
@@ -16866,8 +16880,8 @@
   "name": "usnd::CWavResData::CWavResData",
   "src": "src/SND/sndcwavresdata.cpp",
   "len": 159,
-  "verdict": "MISMATCH",
-  "diffs": 3
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0047B750": {
   "name": "usnd::CWavResData::fv_roGetClassInfo",
@@ -16891,7 +16905,7 @@
   "diffs": 0
  },
  "0x0047B870": {
-  "name": "usnd::CWavResData::tdoWaveFileIds::~tdoWaveFileIds",
+  "name": "??1?$smap_class@IUCUUID@usnd@@U?$less@I@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcwavresdata.cpp",
   "len": 141,
   "verdict": "EXACT",
@@ -17073,7 +17087,7 @@
   "diffs": 0
  },
  "0x0047C6F0": {
-  "name": "usnd::tdoMarkers::~tdoMarkers",
+  "name": "??1?$smultimap_class@IUCMarkerNotifInfo@usnd@@U?$less@I@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcpcstreamwavresobj.cpp",
   "len": 141,
   "verdict": "EXACT",
@@ -17941,7 +17955,7 @@
   "diffs": 0
  },
  "0x0047FFA0": {
-  "name": "usnd::CHandlerMap::~CHandlerMap",
+  "name": "??1?$smap_class@Usstring@usnd@@IU?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcprogramhdr.cpp",
   "len": 151,
   "verdict": "EXACT",
@@ -18529,7 +18543,7 @@
   "diffs": 0
  },
  "0x00483EF0": {
-  "name": "usnd::CStdInterfaceMap::~CStdInterfaceMap",
+  "name": "??1?$smap_class@Usstring@usnd@@VCCmdInterface@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcstdcmdinterfaces.cpp",
   "len": 151,
   "verdict": "EXACT",
@@ -18599,14 +18613,14 @@
   "diffs": 0
  },
  "0x00484660": {
-  "name": "usnd::CCmdDescrMap::CCmdDescrMap",
+  "name": "??0?$smap_class@IVCCmdDescr@usnd@@U?$less@I@2@@usnd@@QAE@ABU01@@Z",
   "src": "src/SND/sndcstdcmdinterfaces.cpp",
   "len": 216,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00484740": {
-  "name": "usnd::CInterfaceMap::CInterfaceMap",
+  "name": "??0?$smap_class@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@ABU01@@Z",
   "src": "src/SND/sndcstdcmdinterfaces.cpp",
   "len": 216,
   "verdict": "EXACT",
@@ -18679,8 +18693,8 @@
   "name": "usnd::CResType::CResType",
   "src": "src/SND/sndcrestype.cpp",
   "len": 346,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00484E00": {
   "name": "usnd::CBaseVarType::CBaseVarType",
@@ -19425,7 +19439,7 @@
   "diffs": 0
  },
  "0x00487AF0": {
-  "name": "usnd::CEdiWaveFile::tdoMarkers::~tdoMarkers",
+  "name": "??1?$smultimap_class@IUsstring@usnd@@U?$less@I@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcediwavefile.cpp",
   "len": 151,
   "verdict": "EXACT",
@@ -21241,8 +21255,8 @@
   "name": "usnd::CProgExecLib::fs_vOutputDebugString",
   "src": "src/SND/sndcprogexeclib.cpp",
   "len": 249,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00494230": {
   "name": "usnd::CProgExecLib::fs_vfAbs",
@@ -29434,6 +29448,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004DD440": {
+  "name": "fn_hGetClosestPersoInSector",
+  "src": "src/AI/FuncRay2.c",
+  "len": 1504,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004DDA20": {
   "name": "fn_vInternGetZDxCenter",
   "src": "src/AI/Function.c",
@@ -29445,6 +29466,13 @@
   "name": "fn_vGetZoneCenter",
   "src": "src/AI/Function.c",
   "len": 215,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004DDD20": {
+  "name": "fn_p_stCode4PersoLePlusProche",
+  "src": "src/AI/FuncRay2.c",
+  "len": 1925,
   "verdict": "EXACT",
   "diffs": 0
  },

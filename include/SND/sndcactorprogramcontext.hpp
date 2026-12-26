@@ -27,7 +27,7 @@ struct CUnknownStringIsLess
     bool operator()(const char *sz_Left, const char *sz_Right) const { return strcmp(sz_Left, sz_Right) < 0; }
 };
 
-typedef smap<const char *, CVar *, CUnknownStringIsLess> CActorVarPtrMap;
+typedef smap_class<const char *, CVar *, CUnknownStringIsLess> CActorVarPtrMap;
 
 class CActorProgramContext : public CProgramContext, public CVarAccess
 {
@@ -53,9 +53,7 @@ public:
     static CUnknown00626EE0 *ms_poNotifTarget;
     CResObjState m_oHead;
     CActorObj   *m_poActor;
-    struct tdoVars : public CActorVarPtrMap
-    {
-    };
+    typedef CActorVarPtrMap tdoVars;
     tdoVars      m_oVars;
     CCritSect    m_oCritSect;
 };

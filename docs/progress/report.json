@@ -1,15 +1,15 @@
 {
 "measures": {
-"fuzzyMatchPercent": 95.2745,
+"fuzzyMatchPercent": 95.634,
 "totalCode": "1280101",
-"matchedCode": "1205224",
-"matchedCodePercent": 94.1507,
+"matchedCode": "1212427",
+"matchedCodePercent": 94.7134,
 "totalFunctions": 7333,
-"matchedFunctions": 6983,
-"matchedFunctionsPercent": 95.2271,
+"matchedFunctions": 6996,
+"matchedFunctionsPercent": 95.4043,
 "completeCode": "0",
 "totalUnits": 465,
-"completeUnits": 450
+"completeUnits": 458
 },
 "units": [
 {
@@ -3799,13 +3799,13 @@
 "name": "src/AI/FuncRay2.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "4105",
-"matchedCode": "4105",
+"totalCode": "7472",
+"matchedCode": "7472",
 "matchedCodePercent": 100.0,
-"totalFunctions": 14,
-"matchedFunctions": 14,
+"totalFunctions": 16,
+"matchedFunctions": 16,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "4105"
+"completeCode": "7472"
 },
 "functions": [
 {
@@ -3855,6 +3855,18 @@
 "size": "18",
 "fuzzyMatchPercent": 100.0,
 "address": "5100576"
+},
+{
+"name": "fn_hGetClosestPersoInSector",
+"size": "1479",
+"fuzzyMatchPercent": 100.0,
+"address": "5100608"
+},
+{
+"name": "fn_p_stCode4PersoLePlusProche",
+"size": "1888",
+"fuzzyMatchPercent": 100.0,
+"address": "5102880"
 },
 {
 "name": "fn_p_stGetCloserNetwork",
@@ -16540,13 +16552,13 @@
 "name": "src/GLI/Specif/PC_DisplayMode.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1217",
-"matchedCode": "1217",
+"totalCode": "1220",
+"matchedCode": "1220",
 "matchedCodePercent": 100.0,
-"totalFunctions": 11,
-"matchedFunctions": 11,
+"totalFunctions": 12,
+"matchedFunctions": 12,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1217"
+"completeCode": "1220"
 },
 "functions": [
 {
@@ -16614,6 +16626,12 @@
 "size": "157",
 "fuzzyMatchPercent": 100.0,
 "address": "4258464"
+},
+{
+"name": "GLI_fn_lGetNumberOfDisplayModes",
+"size": "3",
+"fuzzyMatchPercent": 100.0,
+"address": "4258624"
 }
 ]
 },
@@ -16642,13 +16660,13 @@
 "name": "src/GLI/Specif/PC_DrawObj.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "64692",
-"matchedCode": "64692",
+"totalCode": "65913",
+"matchedCode": "65913",
 "matchedCodePercent": 100.0,
-"totalFunctions": 96,
-"matchedFunctions": 96,
+"totalFunctions": 97,
+"matchedFunctions": 97,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "64692"
+"completeCode": "65913"
 },
 "functions": [
 {
@@ -17010,6 +17028,12 @@
 "size": "230",
 "fuzzyMatchPercent": 100.0,
 "address": "4291696"
+},
+{
+"name": "FUN_00417D70",
+"size": "1221",
+"fuzzyMatchPercent": 100.0,
+"address": "4291952"
 },
 {
 "name": "FUN_00418240",
@@ -38021,7 +38045,7 @@
 "address": "4675648"
 },
 {
-"name": "usnd::CActorModifiers::CModifierMap::~CModifierMap",
+"name": "??1?$smap_class@PAV?$TTypedVar@M@usnd@@UCVarModifier@CActorModifiers@2@U?$less@PAV?$TTypedVar@M@usnd@@@2@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4675904"
@@ -38277,14 +38301,14 @@
 {
 "name": "src/SND/sndcactorprogramcontext.cpp",
 "measures": {
-"fuzzyMatchPercent": 99.9687,
+"fuzzyMatchPercent": 100.0,
 "totalCode": "3197",
-"matchedCode": "2998",
-"matchedCodePercent": 93.7754,
+"matchedCode": "3197",
+"matchedCodePercent": 100.0,
 "totalFunctions": 22,
-"matchedFunctions": 21,
-"matchedFunctionsPercent": 95.4545,
-"completeCode": "0"
+"matchedFunctions": 22,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "3197"
 },
 "functions": [
 {
@@ -38296,11 +38320,11 @@
 {
 "name": "usnd::CActorProgramContext::CActorProgramContext",
 "size": "199",
-"fuzzyMatchPercent": 99.4975,
+"fuzzyMatchPercent": 100.0,
 "address": "4669376"
 },
 {
-"name": "usnd::CActorProgramContext::tdoVars::~tdoVars",
+"name": "??1?$smap_class@PBDPAVCVar@usnd@@UCUnknownStringIsLess@2@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4669600"
@@ -38424,14 +38448,14 @@
 {
 "name": "src/SND/sndcactorresdata.cpp",
 "measures": {
-"fuzzyMatchPercent": 99.9609,
+"fuzzyMatchPercent": 100.0,
 "totalCode": "5111",
-"matchedCode": "4240",
-"matchedCodePercent": 82.9583,
+"matchedCode": "5111",
+"matchedCodePercent": 100.0,
 "totalFunctions": 28,
-"matchedFunctions": 26,
-"matchedFunctionsPercent": 92.8571,
-"completeCode": "0"
+"matchedFunctions": 28,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "5111"
 },
 "functions": [
 {
@@ -38483,7 +38507,7 @@
 "address": "4660480"
 },
 {
-"name": "usnd::CVarDataMap::~CVarDataMap",
+"name": "??1?$smap_class@Usstring@usnd@@PAVCVarData@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
 "size": "151",
 "fuzzyMatchPercent": 100.0,
 "address": "4660640"
@@ -38503,7 +38527,7 @@
 {
 "name": "usnd::CActorResData::fv_poCreateResObj",
 "size": "400",
-"fuzzyMatchPercent": 99.75,
+"fuzzyMatchPercent": 100.0,
 "address": "4661120"
 },
 {
@@ -38527,7 +38551,7 @@
 {
 "name": "usnd::CActorResData::fv_vReadFromFlow",
 "size": "471",
-"fuzzyMatchPercent": 99.7877,
+"fuzzyMatchPercent": 100.0,
 "address": "4662400"
 },
 {
@@ -39033,14 +39057,14 @@
 {
 "name": "src/SND/sndcclassfactory.cpp",
 "measures": {
-"fuzzyMatchPercent": 99.9563,
+"fuzzyMatchPercent": 100.0,
 "totalCode": "2286",
-"matchedCode": "2142",
-"matchedCodePercent": 93.7008,
+"matchedCode": "2286",
+"matchedCodePercent": 100.0,
 "totalFunctions": 17,
-"matchedFunctions": 16,
-"matchedFunctionsPercent": 94.1176,
-"completeCode": "0"
+"matchedFunctions": 17,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "2286"
 },
 "functions": [
 {
@@ -39064,7 +39088,7 @@
 {
 "name": "usnd::CClassFactory::CClassFactory",
 "size": "144",
-"fuzzyMatchPercent": 99.3056,
+"fuzzyMatchPercent": 100.0,
 "address": "4689232"
 },
 {
@@ -39074,7 +39098,7 @@
 "address": "4689376"
 },
 {
-"name": "usnd::CClassFactory::tdoClasses::~tdoClasses",
+"name": "??1?$smap_class@Usstring@usnd@@PAVCClassInfo@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
 "size": "151",
 "fuzzyMatchPercent": 100.0,
 "address": "4689632"
@@ -39242,13 +39266,13 @@
 },
 "functions": [
 {
-"name": "usnd::CCmdDescrMap::~CCmdDescrMap",
+"name": "??1?$smap_class@IVCCmdDescr@usnd@@U?$less@I@2@@usnd@@QAE@XZ",
 "size": "151",
 "fuzzyMatchPercent": 100.0,
 "address": "4674208"
 },
 {
-"name": "usnd::CInterfaceMap::~CInterfaceMap",
+"name": "??1?$smap_class@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
 "size": "151",
 "fuzzyMatchPercent": 100.0,
 "address": "4674368"
@@ -39506,7 +39530,7 @@
 "address": "4749744"
 },
 {
-"name": "usnd::CEdiWaveFile::tdoMarkers::~tdoMarkers",
+"name": "??1?$smultimap_class@IUsstring@usnd@@U?$less@I@2@@usnd@@QAE@XZ",
 "size": "151",
 "fuzzyMatchPercent": 100.0,
 "address": "4750064"
@@ -40529,13 +40553,13 @@
 "address": "4632144"
 },
 {
-"name": "usnd::CIdObjPtrMgr::tdoTables::~tdoTables",
+"name": "??1?$sset_class@PAVCLookupTable@CIdObjPtrMgr@usnd@@U?$less@PAVCLookupTable@CIdObjPtrMgr@usnd@@@3@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4632464"
 },
 {
-"name": "usnd::CIdObjPtrMgr::tdoElements::~tdoElements",
+"name": "??1?$smap_class@UCUUID@usnd@@U?$spair@PAVCLookupTable@CIdObjPtrMgr@usnd@@PAVCLookupElement@3@@2@U?$less@UCUUID@usnd@@@2@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4632608"
@@ -41411,7 +41435,7 @@
 },
 "functions": [
 {
-"name": "usnd::CMicroFactoryNotifTargets::~CMicroFactoryNotifTargets",
+"name": "??1?$sset_class@PAVCMicroFactoryNotifTarget@usnd@@U?$less@PAVCMicroFactoryNotifTarget@usnd@@@2@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4654592"
@@ -41429,7 +41453,7 @@
 "address": "4696816"
 },
 {
-"name": "usnd::CMicrophones::~CMicrophones",
+"name": "??1?$sset_class@PAVCMicrophone@usnd@@U?$less@PAVCMicrophone@usnd@@@2@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4697136"
@@ -42536,7 +42560,7 @@
 "address": "4703952"
 },
 {
-"name": "usnd::tdoMarkers::~tdoMarkers",
+"name": "??1?$smultimap_class@IUCMarkerNotifInfo@usnd@@U?$less@I@2@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4703984"
@@ -43101,14 +43125,14 @@
 {
 "name": "src/SND/sndcprogexeclib.cpp",
 "measures": {
-"fuzzyMatchPercent": 99.9492,
+"fuzzyMatchPercent": 100.0,
 "totalCode": "1968",
-"matchedCode": "1719",
-"matchedCodePercent": 87.3476,
+"matchedCode": "1968",
+"matchedCodePercent": 100.0,
 "totalFunctions": 18,
-"matchedFunctions": 17,
-"matchedFunctionsPercent": 94.4444,
-"completeCode": "0"
+"matchedFunctions": 18,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "1968"
 },
 "functions": [
 {
@@ -43132,7 +43156,7 @@
 {
 "name": "usnd::CProgExecLib::fs_vOutputDebugString",
 "size": "249",
-"fuzzyMatchPercent": 99.5984,
+"fuzzyMatchPercent": 100.0,
 "address": "4800576"
 },
 {
@@ -44003,7 +44027,7 @@
 "address": "4718384"
 },
 {
-"name": "usnd::CHandlerMap::~CHandlerMap",
+"name": "??1?$smap_class@Usstring@usnd@@IU?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
 "size": "151",
 "fuzzyMatchPercent": 100.0,
 "address": "4718496"
@@ -44757,20 +44781,20 @@
 {
 "name": "src/SND/sndcrestype.cpp",
 "measures": {
-"fuzzyMatchPercent": 99.711,
+"fuzzyMatchPercent": 100.0,
 "totalCode": "346",
-"matchedCode": "0",
-"matchedCodePercent": 0.0,
+"matchedCode": "346",
+"matchedCodePercent": 100.0,
 "totalFunctions": 1,
-"matchedFunctions": 0,
-"matchedFunctionsPercent": 0.0,
-"completeCode": "0"
+"matchedFunctions": 1,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "346"
 },
 "functions": [
 {
 "name": "usnd::CResType::CResType",
 "size": "346",
-"fuzzyMatchPercent": 99.711,
+"fuzzyMatchPercent": 100.0,
 "address": "4738208"
 }
 ]
@@ -45479,7 +45503,7 @@
 "address": "4732784"
 },
 {
-"name": "usnd::CStdInterfaceMap::~CStdInterfaceMap",
+"name": "??1?$smap_class@Usstring@usnd@@VCCmdInterface@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
 "size": "151",
 "fuzzyMatchPercent": 100.0,
 "address": "4734704"
@@ -45539,13 +45563,13 @@
 "address": "4736448"
 },
 {
-"name": "usnd::CCmdDescrMap::CCmdDescrMap",
+"name": "??0?$smap_class@IVCCmdDescr@usnd@@U?$less@I@2@@usnd@@QAE@ABU01@@Z",
 "size": "216",
 "fuzzyMatchPercent": 100.0,
 "address": "4736608"
 },
 {
-"name": "usnd::CInterfaceMap::CInterfaceMap",
+"name": "??0?$smap_class@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@ABU01@@Z",
 "size": "216",
 "fuzzyMatchPercent": 100.0,
 "address": "4736832"
@@ -45954,20 +45978,20 @@
 {
 "name": "src/SND/sndcunknown00468100.cpp",
 "measures": {
-"fuzzyMatchPercent": 99.9864,
+"fuzzyMatchPercent": 100.0,
 "totalCode": "7328",
-"matchedCode": "7178",
-"matchedCodePercent": 97.9531,
+"matchedCode": "7328",
+"matchedCodePercent": 100.0,
 "totalFunctions": 37,
-"matchedFunctions": 36,
-"matchedFunctionsPercent": 97.2973,
-"completeCode": "0"
+"matchedFunctions": 37,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "7328"
 },
 "functions": [
 {
 "name": "usnd::CUnknown00468100::CUnknown00468100",
 "size": "150",
-"fuzzyMatchPercent": 99.3333,
+"fuzzyMatchPercent": 100.0,
 "address": "4620544"
 },
 {
@@ -45977,7 +46001,7 @@
 "address": "4620704"
 },
 {
-"name": "usnd::CUnknown00468100::tdoInfos::~tdoInfos",
+"name": "??1?$smap_class@UCUUID@usnd@@VCUnknown00479B70@2@U?$less@UCUUID@usnd@@@2@@usnd@@QAE@XZ",
 "size": "151",
 "fuzzyMatchPercent": 100.0,
 "address": "4620976"
@@ -46025,7 +46049,7 @@
 "address": "4623632"
 },
 {
-"name": "usnd::CUnknown0047A030::tdoRefs::~tdoRefs",
+"name": "??1?$smultimap_class@IUCUUID@usnd@@U?$less@I@2@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4623888"
@@ -46037,7 +46061,7 @@
 "address": "4624032"
 },
 {
-"name": "usnd::CUnknown00468100::tdoSorted::~tdoSorted",
+"name": "??1?$smultimap_class@PBDVCUnknown00479B70@usnd@@U?$less@PBD@2@@usnd@@QAE@XZ",
 "size": "151",
 "fuzzyMatchPercent": 100.0,
 "address": "4625152"
@@ -46334,7 +46358,7 @@
 },
 "functions": [
 {
-"name": "usnd::CUnknown0046BF00::tdoIds::~tdoIds",
+"name": "??1?$sset_class@UCUUID@usnd@@U?$less@UCUUID@usnd@@@2@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4625664"
@@ -46572,14 +46596,14 @@
 {
 "name": "src/SND/sndcunknown00478390.cpp",
 "measures": {
-"fuzzyMatchPercent": 99.9357,
+"fuzzyMatchPercent": 100.0,
 "totalCode": "1556",
-"matchedCode": "1062",
-"matchedCodePercent": 68.2519,
+"matchedCode": "1556",
+"matchedCodePercent": 100.0,
 "totalFunctions": 7,
-"matchedFunctions": 6,
-"matchedFunctionsPercent": 85.7143,
-"completeCode": "0"
+"matchedFunctions": 7,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "1556"
 },
 "functions": [
 {
@@ -46591,7 +46615,7 @@
 {
 "name": "usnd::CUnknown00478390::FUN_004781A0",
 "size": "494",
-"fuzzyMatchPercent": 99.7976,
+"fuzzyMatchPercent": 100.0,
 "address": "4686240"
 },
 {
@@ -46820,7 +46844,7 @@
 "address": "4679024"
 },
 {
-"name": "usnd::CVarNotifTargets::~CVarNotifTargets",
+"name": "??1?$sset_class@PAVCVarNotifTarget@usnd@@U?$less@PAVCVarNotifTarget@usnd@@@2@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4679056"
@@ -47124,14 +47148,14 @@
 {
 "name": "src/SND/sndcwavresdata.cpp",
 "measures": {
-"fuzzyMatchPercent": 99.8988,
+"fuzzyMatchPercent": 100.0,
 "totalCode": "2965",
-"matchedCode": "2806",
-"matchedCodePercent": 94.6374,
+"matchedCode": "2965",
+"matchedCodePercent": 100.0,
 "totalFunctions": 19,
-"matchedFunctions": 18,
-"matchedFunctionsPercent": 94.7368,
-"completeCode": "0"
+"matchedFunctions": 19,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "2965"
 },
 "functions": [
 {
@@ -47185,7 +47209,7 @@
 {
 "name": "usnd::CWavResData::CWavResData",
 "size": "159",
-"fuzzyMatchPercent": 98.1132,
+"fuzzyMatchPercent": 100.0,
 "address": "4699824"
 },
 {
@@ -47207,7 +47231,7 @@
 "address": "4700032"
 },
 {
-"name": "usnd::CWavResData::tdoWaveFileIds::~tdoWaveFileIds",
+"name": "??1?$smap_class@IUCUUID@usnd@@U?$less@I@2@@usnd@@QAE@XZ",
 "size": "141",
 "fuzzyMatchPercent": 100.0,
 "address": "4700272"
@@ -49087,10 +49111,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "60280",
+"totalCode": "55689",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 317,
+"totalFunctions": 313,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -49109,12 +49133,6 @@
 "address": "4253424"
 },
 {
-"name": "FUN_0040fb40",
-"size": "3",
-"fuzzyMatchPercent": 0.0,
-"address": "4258624"
-},
-{
 "name": "FUN_004109a0",
 "size": "1424",
 "fuzzyMatchPercent": 0.0,
@@ -49131,12 +49149,6 @@
 "size": "99",
 "fuzzyMatchPercent": 0.0,
 "address": "4271968"
-},
-{
-"name": "FUN_00417d70",
-"size": "1221",
-"fuzzyMatchPercent": 0.0,
-"address": "4291952"
 },
 {
 "name": "FUN_00418640",
@@ -49917,18 +49929,6 @@
 "size": "6",
 "fuzzyMatchPercent": 0.0,
 "address": "4918998"
-},
-{
-"name": "FUN_004dd440",
-"size": "1479",
-"fuzzyMatchPercent": 0.0,
-"address": "5100608"
-},
-{
-"name": "FUN_004ddd20",
-"size": "1888",
-"fuzzyMatchPercent": 0.0,
-"address": "5102880"
 },
 {
 "name": "FUN_004e0960",

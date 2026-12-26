@@ -12,14 +12,9 @@ public:
     CUnknown0047A030(void);
     CUnknown0047A030(const CUnknown0047A030 &ro_Refs);
     void FUN_0047A0A0(CSrcFlow &ro_Flow);
-
-    struct tdoRefs : public smultimap<unsigned int, CUUID, less<unsigned int> >
-    {
-    };
+    typedef smultimap_class<unsigned int, CUUID, less<unsigned int> > tdoRefs;
     tdoRefs m_oUnknown0;
-    struct tdoIds : public sset<CUUID, less<CUUID> >
-    {
-    };
+    typedef sset_class<CUUID, less<CUUID> > tdoIds;
     tdoIds m_oUnknownC;
 };
 
@@ -51,16 +46,9 @@ public:
     virtual void fv_vUnknown8(sset<CUUID, less<CUUID> > &ro_Ids);
     void FUN_004694A0(void);
     void FUN_004695B0(void);
-
-    struct tdoInfos : public smap<CUUID, CUnknown00479B70, less<CUUID> >
-    {
-    };
-    struct tdoObjs : public smap<CUUID, CIdObj *, less<CUUID> >
-    {
-    };
-    struct tdoSorted : public smultimap<const char *, CUnknown00479B70, less<const char *> >
-    {
-    };
+    typedef smap_class<CUUID, CUnknown00479B70, less<CUUID> > tdoInfos;
+    typedef smap_class<CUUID, CIdObj *, less<CUUID> > tdoObjs;
+    typedef smultimap_class<const char *, CUnknown00479B70, less<const char *> > tdoSorted;
     tdoInfos m_oUnknown4;
     tdoObjs  m_oUnknown10;
 };

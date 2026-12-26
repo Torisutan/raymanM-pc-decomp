@@ -120,14 +120,9 @@ public:
         unsigned int    m_uiNbElements;
         unsigned int    m_uiNbUsed;
     };
-
     typedef spair<CLookupTable *, CLookupElement *> tdoPlace;
-    struct tdoTables : public sset<CLookupTable *, less<CLookupTable *> >
-    {
-    };
-    struct tdoElements : public smap<CUUID, tdoPlace, less<CUUID> >
-    {
-    };
+    typedef sset_class<CLookupTable *, less<CLookupTable *> > tdoTables;
+    typedef smap_class<CUUID, tdoPlace, less<CUUID> > tdoElements;
 
     CIdObjPtrMgr(void);
     ~CIdObjPtrMgr();
@@ -174,7 +169,8 @@ public:
 template <class T> class CIdObjPtr
 {
 public:
-    CIdObjPtr(T *po_Obj = NULL) : m_poElement(&CLookupElement::ms_NULL)
+    CIdObjPtr(void) : m_poElement(&CLookupElement::ms_NULL) {}
+    CIdObjPtr(T *po_Obj) : m_poElement(&CLookupElement::ms_NULL)
     {
         if (po_Obj)
             m_poElement = &CIdObjPtrMgr::fs_roGetInst().f_roFindOrCreateLUTElement(po_Obj->m_oId);

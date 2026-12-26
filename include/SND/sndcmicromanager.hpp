@@ -17,9 +17,7 @@ public:
     virtual void fv_vUnknown8(CMicrophone &ro_Microphone) = 0;
 };
 
-struct CMicrophoneNotifTargets : public sset<CMicrophoneNotifTarget *, less<CMicrophoneNotifTarget *> >
-{
-};
+typedef sset_class<CMicrophoneNotifTarget *, less<CMicrophoneNotifTarget *> > CMicrophoneNotifTargets;
 
 class CMicrophone : public C3DParam
 {
@@ -40,13 +38,9 @@ public:
     virtual void fv_vUnknown4(CMicrophone *po_Microphone) = 0;
 };
 
-struct CMicroFactoryNotifTargets : public sset<CMicroFactoryNotifTarget *, less<CMicroFactoryNotifTarget *> >
-{
-};
+typedef sset_class<CMicroFactoryNotifTarget *, less<CMicroFactoryNotifTarget *> > CMicroFactoryNotifTargets;
 
-struct CMicrophones : public sset<CMicrophone *, less<CMicrophone *> >
-{
-};
+typedef sset_class<CMicrophone *, less<CMicrophone *> > CMicrophones;
 
 class CMicroFactory
 {

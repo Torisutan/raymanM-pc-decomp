@@ -13,6 +13,8 @@
 #include "GLI/VisuSet.h"
 #include "GLI/Texture.h"
 #include "GLI/Specif/PC_DrawList.h"
+#include "MTH/MTH2D.h"
+#include "GEO/GeoSprit.h"
 #include "GLI/matstack.h"
 #include "GEO/Element.h"
 #include "GLI/Camera.h"
@@ -222,7 +224,7 @@ extern void FUN_004266C0(void *p_vElement);
 extern void FUN_00417C70(GLI_tdstDrawQuad *p_stQuad);
 extern void FUN_0041E880(void);
 extern void FUN_0041E8E0(void);
-extern void FUN_00417D70(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, void *p_vSprite, GLI_tdstDrawMatrix *p_stMatrix);
+extern void FUN_00417D70(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, GEO_tdstIndexedSprite *p_stSprite, GLI_tdstDrawMatrix *p_stMatrix);
 extern void FUN_0041D380(void);
 extern void FUN_004170A0(struct GLI_tdstLight_ **d_p_stLight, ACP_tdxHandleOfObject hObject, long lNbLights, long lParam);
 extern void FUN_00413380(long lParam2, struct GLD_tdstViewportAttributes_ *p_stVpt);
@@ -1034,7 +1036,7 @@ void FUN_00413380(long lParam2, struct GLD_tdstViewportAttributes_ *p_stVpt)
                         stMatrix.a4_a4_f[3][3] = 1.0f;
                         bFirst = 0;
                     }
-                    FUN_00417D70(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, p_stSprite, &stMatrix);
+                    FUN_00417D70(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, (GEO_tdstIndexedSprite *)p_stSprite, &stMatrix);
                 }
             }
             p_stGlobals->lDrawModeMask = lSavedMask;
@@ -1205,7 +1207,7 @@ void FUN_00413910(GLI_tdstDrawSpriteList *p_stList)
                 stMatrix.a4_a4_f[3][3] = 1.0f;
                 bFirst = 0;
             }
-            FUN_00417D70(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, p_stSprite, &stMatrix);
+            FUN_00417D70(p_stGlobals->p_stVpt, p_stGlobals->p_stObj, (GEO_tdstIndexedSprite *)p_stSprite, &stMatrix);
         }
     }
     p_stGlobals->lDrawModeMask = lSavedMask;
@@ -2545,6 +2547,49 @@ extern long GLI_g_bTextureTransformSet;
     GLI_g_p_stD3DDevice->lpVtbl->DrawIndexedPrimitive(GLI_g_p_stD3DDevice, 4, 0, 4, 0, 2); \
     GLI_g_ulNbSpriteVertices += 4; \
     GLI_g_ulFirstSpriteVertex += 4
+
+static __inline void GLI_fn_vTransformVertexUnknownInlined(MTH3D_tdstVector *_p_stVertex, MTH4D_tdstMatrix *_p_stMatrix, MTH3D_tdstVector *_p_stDest)
+{
+    _p_stDest->xX = MTH_M_xAdd(MTH_M_xMulAddMulAddMul(_p_stVertex->xX, _p_stMatrix->stCol_0.xX, _p_stVertex->xY, _p_stMatrix->stCol_1.xX, _p_stVertex->xZ, _p_stMatrix->stCol_2.xX), _p_stMatrix->stCol_3.xX);
+    _p_stDest->xY = MTH_M_xAdd(MTH_M_xMulAddMulAddMul(_p_stVertex->xX, _p_stMatrix->stCol_0.xY, _p_stVertex->xY, _p_stMatrix->stCol_1.xY, _p_stVertex->xZ, _p_stMatrix->stCol_2.xY), _p_stMatrix->stCol_3.xY);
+    _p_stDest->xZ = MTH_M_xAdd(MTH_M_xMulAddMulAddMul(_p_stVertex->xX, _p_stMatrix->stCol_0.xZ, _p_stVertex->xY, _p_stMatrix->stCol_1.xZ, _p_stVertex->xZ, _p_stMatrix->stCol_2.xZ), _p_stMatrix->stCol_3.xZ);
+}
+
+void FUN_00417D70(struct GLD_tdstViewportAttributes_ *p_stVpt, struct GEO_tdstGeometricObject_ *p_stObj, GEO_tdstIndexedSprite *p_stSprite, GLI_tdstDrawMatrix *p_stMatrix)
+{
+    MTH4D_tdstMatrix *p_stWorld = (MTH4D_tdstMatrix *)GLI_BIG_GLOBALS->a4_a4_fUnknown_5A668;
+
+    if (p_stSprite->hSprite != NULL && !(p_stSprite->hSprite->d_xSpriteDrawMode[0] & GEO_C_lSpriteDrawDisable))
+    {
+        FUN_00418720();
+        FUN_0041E8E0();
+        GLI_M_vTestSpriteVertices(4);
+        GLI_fn_vTransformVertexUnknownInlined(&p_stObj->d_stListOfPoints[p_stSprite->xCenterPoint], p_stWorld, (MTH3D_tdstVector *)p_stMatrix->a4_a4_f[3]);
+        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, D3DTS_WORLD, p_stMatrix);
+        GLI_M_vLockSpriteVertices(4);
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 1].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 2].stPosition.xX = p_stSprite->hSprite->d_xSizeOfSprite->xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices].stPosition.xX = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 3].stPosition.xX = -GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 1].stPosition.xX;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 2].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 3].stPosition.xZ = p_stSprite->hSprite->d_xSizeOfSprite->xY;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices].stPosition.xZ = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 1].stPosition.xZ = -GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 2].stPosition.xZ;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices].stPosition.xY = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 1].stPosition.xY = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 2].stPosition.xY = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 3].stPosition.xY = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 3].ulColor = GLI_BIG_GLOBALS->ulColorInitForSprite;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 1].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 2].xU = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 3].xU = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices].xV = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 1].xV = 0.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 2].xV = 1.0f;
+        GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 3].xV = 1.0f;
+        if (p_stSprite->hSprite->d_xSpriteDrawMode[0] & GEO_C_lSpriteDrawMode2DScaled)
+            GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 3].ulColor = 0xFFFFFFFF;
+        else
+            GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 1].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 2].ulColor = GLI_g_d_stSpriteVertices[GLI_g_ulNbSpriteVertices + 3].ulColor = GLI_BIG_GLOBALS->ulColorInitForSprite;
+        GLI_g_p_stDynamicVertexBuffer->lpVtbl->Unlock(GLI_g_p_stDynamicVertexBuffer);
+        GLI_M_vResetTextureTransform();
+        GLI_M_vDrawSpriteQuad();
+    }
+}
 
 void FUN_00418240(struct GLD_tdstViewportAttributes_ *_p_stViewport, float c[3][3], float uvs[3][2], void *pVisualMaterial)
 {

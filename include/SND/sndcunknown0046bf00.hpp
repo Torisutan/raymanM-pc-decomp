@@ -13,10 +13,7 @@ public:
     CUnknown0046BF00(const char *szName, CUnknown00468100 &ro_Source) : m_roUnknownC(ro_Source), m_oName(szName) {}
     ~CUnknown0046BF00();
     CIdObj *FUN_0046BF00(const CUUID &ro_Id);
-
-    struct tdoIds : public sset<CUUID, less<CUUID> >
-    {
-    };
+    typedef sset_class<CUUID, less<CUUID> > tdoIds;
     tdoIds            m_oIds;
     CUnknown00468100 &m_roUnknownC;
     sstring           m_oName;

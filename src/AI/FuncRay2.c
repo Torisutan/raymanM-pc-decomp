@@ -1,3 +1,4 @@
+#define ONLY4DEBUG
 #include "CPA_std.h"
 #include "AI/StrIntel.h"
 #include "HIE/HieSpObj.h"
@@ -24,6 +25,8 @@
 #include "AI/FuncRay2.h"
 #include "GAM/TextFrmt.h"
 #include "MEC/dnmdynam.h"
+#include "SCT/SectExt.h"
+#include "AI/AI_Struc.h"
 
 extern float g_DistanceActMin;
 extern float g_DistanceActMax;
@@ -82,6 +85,271 @@ extern HIE_tdstSuperObject* fn_hGetNearestActorInSectorWithAnyCustombit(HIE_tdst
 long FUN_004dd420(HIE_tdstSuperObject *hCharacter)
 {
     return g_hCharacterMaskedForResearch == hCharacter;
+}
+
+void fn_vInternGetZDxCenter(HIE_tdstSuperObject *, GMT_tdxMask, unsigned char, unsigned char, MTH3D_tdstVector *);
+
+HIE_tdstSuperObject *fn_hGetClosestPersoInSector(
+	HIE_tdstSuperObject *_hCloserSO, MTH_tdxReal *_p_xBestDist, MTH_tdxReal *_p_xPrevWeight,
+	HIE_tdstSuperObject *_hMe, MTH3D_tdstVector *_p_stMyVector, MTH3D_tdstVector *_p_stActorSighting,
+	MAT_tdstTransformation *_p_stGlobToPerso, HIE_tdstSuperObject *_hSector,
+	unsigned long _ulFilterCustomBits, MTH_tdxReal _xXWeight, MTH_tdxReal _x2DWeight,
+	MTH_tdxReal _x3DWeight, GMT_tdxMask _xMask, MTH_tdxReal _xCosXoY, MTH_tdxReal _xCosYoZ,
+	tdxHandleToFamilyList _hFamily, enum tdeFuncId_ _eFuncId)
+{
+	SECT_tdxHandleOfElementLstCharacter hCharacterElement;
+	HIE_tdstSuperObject *hCharacterSO;
+	int j;
+	MTH_tdxReal xTmp;
+	MTH3D_tdstVector stVector;
+	MS_tdxHandleToStandardGame hStdGame;
+	unsigned long ulCustomBits;
+#ifdef ONLY4DEBUG
+	char *cName, *cCloserName;
+	MS_tdxHandleToBrain hBrain;
+#endif
+
+	SECT_M_ForEachCharListInSector(_hSector, hCharacterElement, j)
+	{
+		hCharacterSO = SECT_GetCharacterInList(hCharacterElement);
+
+		if ((hCharacterSO != _hMe) && (!_hFamily || (_hFamily == M_GetMSHandle(hCharacterSO, 3dData)->h_Family)) && !FUN_004dd420(hCharacterSO))
+		{
+#ifdef ONLY4DEBUG
+			hBrain = M_GetMSHandle(hCharacterSO, Brain);
+			if (hBrain)
+				cName = AI_M_szGetPersoName(AI_M_stGetMindOfSuperObj(hCharacterSO));
+#endif
+			hStdGame = M_GetMSHandle(hCharacterSO, StandardGame);
+			if (hStdGame)
+			{
+				switch (_eFuncId)
+				{
+				case eFunc_PersoLePlusProcheExtended:
+				case eFunc_NearerActorInFieldOfVisionExtended:
+				case eFunc_NearerActorOfFamilyInFieldOfVisionExtended:
+				case eFunc_NearerActorInFieldOfVisionWithOffsetExtended:
+				case eFunc_NearerActorOfFamilyInFOVWithOffsetExtended:
+				case eFunc_CibleLaPlusProcheExtended:
+				case eFunc_CibleLaPlusProcheAvecAnglesExtended:
+					ulCustomBits = fn_ulStandardGameGetAICustomBits(hStdGame);
+					break;
+				default:
+					ulCustomBits = fn_ulStandardGameGetCustomBits(hStdGame);
+					break;
+				}
+				if (!fn_bf1StandardGameGetIsDesactivateAtAll(hStdGame) && ((ulCustomBits & _ulFilterCustomBits) == _ulFilterCustomBits))
+				{
+					POS_fn_vGetTranslationVector(hCharacterSO->hGlobalMatrix, &stVector);
+					if (_xMask)
+						fn_vInternGetZDxCenter(hCharacterSO, _xMask, C_ucTypeZde, TRUE, &stVector);
+
+					if ((_eFuncId == eFunc_PersoLePlusProche) || (_eFuncId == eFunc_PersoLePlusProcheExtended))
+					{
+						xTmp = MTH3D_M_xVectorGap(&stVector, _p_stMyVector);
+						if (MTH_M_bLess(xTmp, *_p_xBestDist) && (MTH_M_bGreater(xTmp, FUN_004dc6e0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6e0(), 0.001f)) && (MTH_M_bLess(xTmp, FUN_004dc6f0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6f0(), 0.001f)))
+						{
+							*_p_xBestDist = xTmp;
+							_hCloserSO = hCharacterSO;
+#ifdef ONLY4DEBUG
+							hBrain = M_GetMSHandle(hCharacterSO, Brain);
+							if (hBrain)
+								cCloserName = AI_M_szGetPersoName(AI_M_stGetMindOfSuperObj(hCharacterSO));
+#endif
+						}
+					}
+					else if ((_eFuncId == eFunc_NearerActorInFieldOfVision) || (_eFuncId == eFunc_NearerActorInFieldOfVisionExtended) || (_eFuncId == eFunc_NearerActorOfFamilyInFieldOfVision) || (_eFuncId == eFunc_NearerActorOfFamilyInFieldOfVisionExtended) || (_eFuncId == eFunc_NearerActorInFieldOfVisionWithOffset) || (_eFuncId == eFunc_NearerActorInFieldOfVisionWithOffsetExtended) || (_eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffset) || (_eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffsetExtended))
+					{
+						MTH3D_M_vSubVector(&stVector, _p_stMyVector, &stVector);
+						MTH3D_M_vNormalizeVector(&stVector, &stVector);
+						xTmp = MTH3D_M_xDotProductVector(_p_stActorSighting, &stVector);
+						if (MTH_M_bGreater(xTmp, MTH_C_Inv2))
+						{
+							xTmp = MTH3D_M_xVectorGap(&stVector, _p_stMyVector);
+							if (MTH_M_bLess(xTmp, *_p_xBestDist) && (MTH_M_bGreater(xTmp, FUN_004dc6e0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6e0(), 0.001f)) && (MTH_M_bLess(xTmp, FUN_004dc6f0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6f0(), 0.001f)))
+							{
+								*_p_xBestDist = xTmp;
+								_hCloserSO = hCharacterSO;
+#ifdef ONLY4DEBUG
+								hBrain = M_GetMSHandle(hCharacterSO, Brain);
+								if (hBrain)
+									cCloserName = AI_M_szGetPersoName(AI_M_stGetMindOfSuperObj(hCharacterSO));
+#endif
+							}
+						}
+					}
+					else
+					{
+						MTH3D_tdstVector stTargetPosition;
+						MTH_tdxReal xNorm, xX, xY, xZ, xWeight, xNormXoY, xNormYoZ;
+
+						MAT_fn_vApplyOnVertex(&stTargetPosition, _p_stGlobToPerso, &stVector);
+						MTH3D_M_vGetVectorElements(&xX, &xY, &xZ, &stTargetPosition);
+						stTargetPosition.xZ = MTH_C_ZERO;
+						xNormXoY = MTH3D_M_xNormVector(&stTargetPosition);
+						stTargetPosition.xZ = xZ;
+						stTargetPosition.xX = MTH_C_ZERO;
+						xNormYoZ = MTH3D_M_xNormVector(&stTargetPosition);
+						stTargetPosition.xX = xX;
+						if (MTH_M_bGreater(MTH_M_xNeg(xY), MTH_M_xMul(_xCosXoY, xNormXoY)) && MTH_M_bGreater(MTH_M_xNeg(xY), MTH_M_xMul(_xCosYoZ, xNormYoZ)))
+						{
+							xNorm = MTH3D_M_xNormVector(&stTargetPosition);
+							if (MTH_M_bEqualZero(xX))
+								xWeight = MTH_C_InfinitPlus;
+							else
+							{
+								xX = MTH_M_xAbs(xX);
+								xWeight = MTH_M_xDiv(_xXWeight, xX);
+								xWeight = MTH_M_xAdd(xWeight, MTH_M_xDiv(_x2DWeight, MTH_M_xSqrt(MTH_M_xAdd(MTH_M_xSqr(xX), MTH_M_xSqr(xY)))));
+								xWeight = MTH_M_xAdd(xWeight, MTH_M_xDiv(_x3DWeight, xNorm));
+							}
+							if (MTH_M_bGreater(xWeight, *_p_xPrevWeight) && (MTH_M_bGreater(xNorm, FUN_004dc6e0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6e0(), 0.001f)) && (MTH_M_bLess(xNorm, FUN_004dc6f0()) || MTH_M_bIsNullWithEpsilon(FUN_004dc6f0(), 0.001f)))
+							{
+								*_p_xPrevWeight = xWeight;
+								_hCloserSO = hCharacterSO;
+#ifdef ONLY4DEBUG
+								hBrain = M_GetMSHandle(hCharacterSO, Brain);
+								if (hBrain)
+									cCloserName = AI_M_szGetPersoName(AI_M_stGetMindOfSuperObj(hCharacterSO));
+#endif
+							}
+						}
+					}
+
+				}
+			}
+		}
+	}
+	return _hCloserSO;
+}
+
+tdstNodeInterpret *fn_p_stCode4PersoLePlusProche(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+	tdstGetSetParam stParam;
+	HIE_tdstSuperObject *hCurrentSectorPerso, *hGraphicSectorSO, *hCloserSO = NULL;
+	SECT_tdxHandleOfElementLstGraphicInteraction hGraphicElement;
+	MTH3D_tdstVector stMyVector;
+	MAT_tdstTransformation stGlobToPerso;
+	MTH_tdxReal xBestDist = MTH_C_InfinitPlus;
+	unsigned long ulCustomBitValue;
+	MTH_tdxReal xXWeight = MTH_C_ZERO, x2DWeight = MTH_C_ZERO, x3DWeight = MTH_C_ZERO;
+	MTH_tdxReal xPrevWeight = -1.70141102e38f;
+	MTH3D_tdstVector stActorSighting, stDirection;
+	GMT_tdxMask xMask = 0;
+	MTH_tdxReal xCosXoY = 0.8944f, xCosYoZ = 0.8944f;
+	tdxHandleToFamilyList hFamily = NULL;
+	enum tdeFuncId_ eFuncId = M_eFuncIdInterpret(p_stTree-1);
+	int i;
+	HIE_tdstSuperObject *hNewSuperObjPerso;
+
+	fn_vGetUltraOperatorPerso(fn_ucGetFunctionUltraOperator(eFuncId), p_SuperObjPerso, &hNewSuperObjPerso);
+
+	M_EvalNextParameter(&stParam);
+	ulCustomBitValue = M_ReturnParam_lValue(&stParam);
+
+	switch (eFuncId)
+	{
+	case eFunc_CibleLaPlusProche:
+	case eFunc_CibleLaPlusProcheExtended:
+	case eFunc_CibleLaPlusProcheAvecAngles:
+	case eFunc_CibleLaPlusProcheAvecAnglesExtended:
+		M_EvalNextParameter(&stParam);
+		xXWeight = M_ReturnParam_xValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		x2DWeight = M_ReturnParam_xValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		x3DWeight = M_ReturnParam_xValue(&stParam);
+		M_EvalNextParameter(&stParam);
+		stDirection = M_GetSetParam_stVectorValue(&stParam);
+		xMask = 0x0001;
+		if ((eFuncId == eFunc_CibleLaPlusProcheAvecAngles) || (eFuncId == eFunc_CibleLaPlusProcheAvecAnglesExtended))
+		{
+			M_EvalNextParameter(&stParam);
+			xCosXoY = M_ReturnParam_xValue(&stParam);
+			xCosXoY = MTH_M_xCos(MTH_M_xDegToRad(xCosXoY));
+			M_EvalNextParameter(&stParam);
+			xCosYoZ = M_ReturnParam_xValue(&stParam);
+			xCosYoZ = MTH_M_xCos(MTH_M_xDegToRad(xCosYoZ));
+		}
+		{
+			MTH3D_tdstVector vI, vJ, vK;
+			MAT_tdstTransformation stGlobPerso;
+
+			POS_fn_vCopyMatrix(&stGlobPerso, hNewSuperObjPerso->hGlobalMatrix);
+			if (!MTH3D_M_bIsNullVector(&stDirection))
+			{
+				MAT_fn_vGetRotationVectors(&stGlobPerso, &vI, &vJ, &vK);
+				MTH3D_M_vNegVector(&stDirection, &stDirection);
+				MTH3D_M_vNormalizeVector(&vJ, &stDirection);
+				if (MTH_M_bEqualWithEpsilon(MTH3D_M_xDotProductVector(&vJ, &vK), MTH_C_ONE, 0.002f))
+				{
+					MTH3D_M_vCrossProductVectorWithoutBuffer(&vK, &vI, &vJ);
+					MTH3D_M_vCrossProductVectorWithoutBuffer(&vI, &vJ, &vK);
+				}
+				else
+				{
+					MTH3D_M_vCrossProductVectorWithoutBuffer(&vI, &vJ, &vK);
+					MTH3D_M_vCrossProductVectorWithoutBuffer(&vK, &vI, &vJ);
+				}
+				MAT_fn_vSetRotationVectors(&stGlobPerso, &vI, &vJ, &vK);
+			}
+			MAT_fn_vInvertRotation(&stGlobToPerso, &stGlobPerso);
+		}
+		break;
+
+	case eFunc_PersoLePlusProche:
+	case eFunc_PersoLePlusProcheExtended:
+		POS_fn_vGetTranslationVector(hNewSuperObjPerso->hGlobalMatrix, &stMyVector);
+		break;
+
+	case eFunc_NearerActorOfFamilyInFieldOfVision:
+	case eFunc_NearerActorOfFamilyInFieldOfVisionExtended:
+	case eFunc_NearerActorOfFamilyInFOVWithOffset:
+	case eFunc_NearerActorOfFamilyInFOVWithOffsetExtended:
+		M_EvalNextParameter(&stParam);
+		hFamily = stParam.uParam.hFamily;
+
+	case eFunc_NearerActorInFieldOfVision:
+	case eFunc_NearerActorInFieldOfVisionExtended:
+	case eFunc_NearerActorInFieldOfVisionWithOffset:
+	case eFunc_NearerActorInFieldOfVisionWithOffsetExtended:
+		{
+			MAT_tdstTransformation *hMatrix = hNewSuperObjPerso->hGlobalMatrix;
+
+			POS_fn_vGetTranslationVector(hMatrix, &stMyVector);
+			MAT_fn_vGetRotationVectorBaseJ(hMatrix, &stActorSighting);
+			if ((eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffset) || (eFuncId == eFunc_NearerActorOfFamilyInFOVWithOffsetExtended) || (eFuncId == eFunc_NearerActorInFieldOfVisionWithOffset) || (eFuncId == eFunc_NearerActorInFieldOfVisionWithOffsetExtended))
+			{
+				MTH3D_tdstVector stOffSet;
+
+				M_EvalNextParameter(&stParam);
+				stOffSet = M_GetSetParam_stVectorValue(&stParam);
+				MAT_fn_vApplyOnVector(&stOffSet, hMatrix, &stOffSet);
+				MTH3D_M_vAddVector(&stMyVector, &stMyVector, &stOffSet);
+			}
+		}
+		break;
+
+	default:
+		M_AIFatalError(E_uwAIFatalNotValidFunction);
+		return p_stTree;
+	}
+
+	hCurrentSectorPerso = fn_h_SectInfoGetCurrentSector(M_GetMSHandle(hNewSuperObjPerso, SectInfo));
+	hCloserSO = fn_hGetClosestPersoInSector(
+		hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector,
+		&stActorSighting, &stGlobToPerso, hCurrentSectorPerso, ulCustomBitValue,
+		xXWeight, x2DWeight, x3DWeight, xMask, xCosXoY, xCosYoZ, hFamily, eFuncId);
+	SECT_M_ForEachGraphicNodeInGraphicInteractionList(hCurrentSectorPerso, hGraphicElement, i)
+	{
+		hGraphicSectorSO = SECT_GetSectorInGraphicList(hGraphicElement);
+		hCloserSO = fn_hGetClosestPersoInSector(
+			hCloserSO, &xBestDist, &xPrevWeight, hNewSuperObjPerso, &stMyVector,
+			&stActorSighting, &stGlobToPerso, hGraphicSectorSO, ulCustomBitValue,
+			xXWeight, x2DWeight, x3DWeight, xMask, xCosXoY, xCosYoZ, hFamily, eFuncId);
+	}
+	M_Full_GetSetParam_Perso(p_stValue, hCloserSO);
+	return p_stTree;
 }
 
 tdstNodeInterpret *fn_p_stGetCloserNetwork(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)

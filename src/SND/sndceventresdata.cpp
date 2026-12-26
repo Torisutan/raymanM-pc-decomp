@@ -19,7 +19,7 @@ CRTTIClass *usnd::CEventResData::fs_poCreateObj(void)
 }
 
 /* 0x00471460 */
-usnd::CEventResData::CEventResData(void) : m_fCoeffA(1.0f), m_fCoeffB(1.0f), m_fCoeffC(1.0f), m_fCoeffD(1.0f), m_eEventType(0)
+usnd::CEventResData::CEventResData(void) : m_fCoeffA(1.0f), m_fCoeffB(1.0f), m_fCoeffC(1.0f), m_fCoeffD(1.0f), m_eEventType(0), m_oTargetRes(NULL)
 {
 }
 

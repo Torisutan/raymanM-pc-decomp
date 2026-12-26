@@ -45,11 +45,12 @@ usnd::CActorResData::~CActorResData()
 /* 0x00471F80 */
 CResObj *usnd::CActorResData::fv_poCreateResObj(void)
 {
-    CActorObj *po_Obj = new CActorObj(*this);
+    CActorObj            *po_Obj = new CActorObj(*this);
+    CProgramSet::iterator it;
 
     if (DAT_006271E4)
         DAT_006271E4->fv_vUnknown0(*this, po_Obj);
-    for (CProgramSet::iterator it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
+    for (it = m_oPrograms.begin(); it != m_oPrograms.end(); it++)
     {
         CResObj *po_Program = (*it)->fv_poCreateResObj();
         CActorProgramContext &ro_Context = po_Obj->FUN_004649C0();
@@ -88,7 +89,7 @@ void usnd::CActorResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     {
         sstring o_Unknown;
 
-        CSrcFlowHelper::fs_vRead(ro_Flow, o_Unknown);
+        ReadFromFlow(ro_Flow, o_Unknown);
         m_oUnknown14 = o_Unknown;
     }
     ReadFromFlow(ro_Flow, uiNb);
@@ -111,7 +112,11 @@ void usnd::CActorResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
         FUN_00472250(po_Data, o_Name);
     }
     m_oRolloff.f_vReadFromFlow(ro_Flow);
-    ReadFromFlow(ro_Flow, m_b3D);
+
+    bool b3D;
+
+    ReadFromFlow(ro_Flow, b3D);
+    m_b3D = b3D;
 }
 
 /* 0x00472660 */

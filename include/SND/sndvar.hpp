@@ -128,9 +128,7 @@ public:
     virtual void fv_vVarAccessed(CVar &ro_Var) = 0;
 };
 
-struct CVarNotifTargets : public sset<CVarNotifTarget *, less<CVarNotifTarget *> >
-{
-};
+typedef sset_class<CVarNotifTarget *, less<CVarNotifTarget *> > CVarNotifTargets;
 
 class CVar
 {

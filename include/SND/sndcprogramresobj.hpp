@@ -103,9 +103,7 @@ public:
     bool          m_bRepeat;
 };
 
-struct CTimerMap : public smap<int, CTimer, less<int> >
-{
-};
+typedef smap_class<int, CTimer, less<int> > CTimerMap;
 
 class CTimers
 {

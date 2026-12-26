@@ -31,9 +31,7 @@ public:
     sstring m_oObjectTypeName;
 };
 
-struct CObjectVarTypeMap : public smap<sstring, CObjectVarType, less<sstring> >
-{
-};
+typedef smap_class<sstring, CObjectVarType, less<sstring> > CObjectVarTypeMap;
 
 class CObjectVarTypes
 {

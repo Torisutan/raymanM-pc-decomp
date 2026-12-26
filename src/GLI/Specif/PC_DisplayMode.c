@@ -172,3 +172,8 @@ void FUN_0040FAA0(void)
         FUN_0041C280(0.0f, (float)stViewAttrib.dwWidth, 0.0f, (float)stViewAttrib.dwHeight, GLI_g_hShadowMaterial, ((GLI_g_ulFadeNumberOfFrameIn * 255 - GLI_g_ulFadeCurrentFrameIn * 255) / GLI_g_ulFadeNumberOfFrameIn) << 24);
     }
 }
+
+long GLI_fn_lGetNumberOfDisplayModes(void)
+{
+    return 0;
+}

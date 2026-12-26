@@ -762,8 +762,7 @@ template <class K, class T, class CMP> struct map
     typedef typename _Imp::iterator iterator;
     map(void) : _Tr(CMP(), sallocator<V>()) {}
     map(const map<K, T, CMP> &ro_Map) : _Tr(ro_Map._Tr) {}
-    explicit map(const CMP &ro_Pred) : _Tr(ro_Pred) {}
-    explicit map(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : _Tr(ro_Pred, ro_Alloc) {}
+    explicit map(const CMP &ro_Pred, const sallocator<V> &ro_Alloc = sallocator<V>()) : _Tr(ro_Pred, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -798,7 +797,7 @@ template <class K, class T, class CMP> struct multimap
     typedef typename _Imp::iterator iterator;
     multimap(void) : _Tr(CMP(), sallocator<V>()) {}
     multimap(const multimap<K, T, CMP> &ro_Map) : _Tr(ro_Map._Tr) {}
-    multimap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : _Tr(ro_Pred, ro_Alloc) {}
+    explicit multimap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc = sallocator<V>()) : _Tr(ro_Pred, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -819,7 +818,7 @@ template <class K, class CMP> struct set
     typedef typename _Imp::const_iterator iterator;
     set(void) : _Tr(CMP(), sallocator<K>()) {}
     set(const set<K, CMP> &ro_Set) : _Tr(ro_Set._Tr) {}
-    explicit set(const CMP &ro_Pred, const sallocator<K> &ro_Alloc) : _Tr(ro_Pred, ro_Alloc) {}
+    explicit set(const CMP &ro_Pred, const sallocator<K> &ro_Alloc = sallocator<K>()) : _Tr(ro_Pred, ro_Alloc) {}
     iterator begin(void) const { return _Tr.begin(); }
     iterator end(void) const { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -838,26 +837,46 @@ template <class K, class CMP> struct set
 template <class K, class T, class CMP> struct smap : public map<K, T, CMP>
 {
     typedef typename map<K, T, CMP>::V V;
-    smap(void) : map<K, T, CMP>(CMP(), sallocator<V>()) {}
-    smap(const smap<K, T, CMP> &ro_Map) : map<K, T, CMP>(ro_Map) {}
+    smap(void) {}
     explicit smap(const CMP &ro_Pred) : map<K, T, CMP>(ro_Pred) {}
-    explicit smap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : map<K, T, CMP>(ro_Pred, ro_Alloc) {}
+    smap(const smap<K, T, CMP> &ro_Map) : map<K, T, CMP>(ro_Map) {}
+};
+
+template <class K, class T, class CMP> struct smap_class : public smap<K, T, CMP>
+{
+    typedef typename map<K, T, CMP>::V V;
+    explicit smap_class(const CMP &ro_Pred = CMP()) : smap<K, T, CMP>(ro_Pred) {}
+    smap_class(const smap_class<K, T, CMP> &ro_Map) : smap<K, T, CMP>(ro_Map) {}
 };
 
 template <class K, class T, class CMP> struct smultimap : public multimap<K, T, CMP>
 {
     typedef typename multimap<K, T, CMP>::V V;
     smultimap(void) {}
+    explicit smultimap(const CMP &ro_Pred) : multimap<K, T, CMP>(ro_Pred) {}
     smultimap(const smultimap<K, T, CMP> &ro_Map) : multimap<K, T, CMP>(ro_Map) {}
-    explicit smultimap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : multimap<K, T, CMP>(ro_Pred, ro_Alloc) {}
+};
+
+template <class K, class T, class CMP> struct smultimap_class : public smultimap<K, T, CMP>
+{
+    typedef typename multimap<K, T, CMP>::V V;
+    smultimap_class(void) {}
+    smultimap_class(const smultimap_class<K, T, CMP> &ro_Map) : smultimap<K, T, CMP>(ro_Map) {}
 };
 
 template <class K, class CMP> struct sset : public set<K, CMP>
 {
     sset(void) {}
-    sset(const sset<K, CMP> &ro_Set) : set<K, CMP>(ro_Set) {}
-    explicit sset(const CMP &ro_Pred, const sallocator<K> &ro_Alloc) : set<K, CMP>(ro_Pred, ro_Alloc) {}
+    explicit sset(const CMP &ro_Pred) : set<K, CMP>(ro_Pred) {}
+    sset(const sset<K, CMP> &ro_Map) : set<K, CMP>(ro_Map) {}
 };
+
+template <class K, class CMP> struct sset_class : public sset<K, CMP>
+{
+    sset_class(void) {}
+    sset_class(const sset_class<K, CMP> &ro_Map) : sset<K, CMP>(ro_Map) {}
+};
+
 }
 
 #endif

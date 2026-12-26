@@ -76,6 +76,14 @@ typedef struct AI_tdstMind_
 
 } AI_tdstMind;
 
+#if defined(__DEBUG_AI__)
+#define AI_M_szGetPersoName(p_stMind)                   ((p_stMind)->szPersoName)
+#define AI_M_SetPersoName(p_stMind, szName)             ( AI_M_szGetPersoName(p_stMind) =(szName))
+#else
+#define AI_M_szGetPersoName(p_stMind)					""
+#define AI_M_SetPersoName(p_stMind, szName)
+#endif
+
 #define AI_M_szGetSuperObjectName(p_stSupObj) (fn_szFindPersonalTypeNameOfPersonalType(M_ObjectGetPersonalType(M_GetEngineObject(p_stSupObj))))
 
 #define AI_M_bGetDoingIntel(p_stMind)                   ((p_stMind)->bDoingIntel)

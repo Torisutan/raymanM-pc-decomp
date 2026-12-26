@@ -7,9 +7,7 @@
 namespace usnd
 {
 
-struct CHandlerMap : public smap<sstring, unsigned int, less<sstring> >
-{
-};
+typedef smap_class<sstring, unsigned int, less<sstring> > CHandlerMap;
 
 class CProgramHdr
 {

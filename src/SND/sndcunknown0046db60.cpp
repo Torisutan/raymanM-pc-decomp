@@ -16,7 +16,10 @@ bool usnd::CUnknown0046DB60::fs_bUnknown0046DA60(CUnknown00462A20 *poDirectory, 
 
 usnd::CUnknown0046DB60::CUnknown0046DB60(void) : m_oUnknown4(sstring(""))
 {
-    fn_vUnknownInlinedAddCurrentDirectory();
+    char szDirectory[0x100];
+
+    if (SND_fn_bGetCurrentDirectory(szDirectory, sizeof(szDirectory)))
+        FUN_004622D0(szDirectory);
 }
 
 bool usnd::CUnknown0046DB60::FUN_0046DCE0(CUnknown00462A20 &ro_Result, const CUnknown00462A20 &ro_Name, tdfnCallback pfnCallback)

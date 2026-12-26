@@ -259,10 +259,7 @@ struct CMarkerNotifInfo
     CNotifTarget *m_poTarget;
     void         *m_pvParam;
 };
-
-struct tdoMarkers : public smultimap<unsigned int, CMarkerNotifInfo, less<unsigned int> >
-{
-};
+typedef smultimap_class<unsigned int, CMarkerNotifInfo, less<unsigned int> > tdoMarkers;
 
 class CUnknown00486080 : public CUnknown00584760, public CUnknown0058476C
 {

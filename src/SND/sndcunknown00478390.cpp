@@ -62,8 +62,9 @@ sstring usnd::CUnknown00478390::FUN_004781A0(const char *szPath)
     {
         const char *szPoint = strrchr(szPath, '.');
         const char *szSlash = strrchr(szPath, '\\');
+        const char *szEnd = strrchr(szPath, 0);
 
-        if (szSlash == strrchr(szPath, 0))
+        if (szSlash == szEnd)
             o_Name = szPath;
         else if (!szPoint)
         {

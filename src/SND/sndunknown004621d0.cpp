@@ -41,8 +41,11 @@ extern "C" SndBool SND_CALL SND_fn_vResolveFileName(char *RelativeName, char *Ab
 
 extern "C" void SND_CALL SND_fn_vPurgeDataDirectory(void)
 {
+    char szDirectory[0x100];
+
     gs_oDirectories.FUN_0046E000();
-    gs_oDirectories.fn_vUnknownInlinedAddCurrentDirectory();
+    if (SND_fn_bGetCurrentDirectory(szDirectory, sizeof(szDirectory)))
+        gs_oDirectories.FUN_004622D0(szDirectory);
 }
 
 extern "C" SndBool SND_CALL SND_fn_bGetOneDataDirectory(int id, char *czDir, int iMaxChar)

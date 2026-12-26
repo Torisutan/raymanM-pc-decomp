@@ -16,10 +16,7 @@ public:
         float             m_fCoeff;
         TTypedVar<float> *m_poVar;
     };
-
-    struct CModifierMap : public smap<TTypedVar<float> *, CVarModifier, less<TTypedVar<float> *> >
-    {
-    };
+    typedef smap_class<TTypedVar<float> *, CVarModifier, less<TTypedVar<float> *> > CModifierMap;
     CActorModifiers(CActorObj *po_Actor, float fValue);
     ~CActorModifiers();
     virtual void fv_vVarChanged(CVar &ro_Var);

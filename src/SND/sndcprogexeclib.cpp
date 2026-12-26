@@ -41,20 +41,20 @@ void usnd::CProgExecLib::fs_vfRandom(CProgExecContext &ro_Context, unsigned char
 
 void usnd::CProgExecLib::fs_vOutputDebugString(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {
-    sstring *po_Text = *(sstring **)p_ucParams;
+    sstring     *po_Text = *(sstring **)p_ucParams;
+    CPrgDbgCtrl *po_Ctrl;
 
     if (po_Text)
     {
-        CPrgDbgCtrl &ro_Ctrl = CPrgDbgCtrl::fs_roGetInst();
-
-        ro_Ctrl.f_roGetInterf().fv_vOutput(ro_Context, *po_Text);
+        po_Ctrl = &CPrgDbgCtrl::fs_roGetInst();
+        po_Ctrl->f_roGetInterf().fv_vOutput(ro_Context, *po_Text);
     }
     else
     {
         sstring oText("<NULL>");
-        CPrgDbgCtrl &ro_Ctrl = CPrgDbgCtrl::fs_roGetInst();
 
-        ro_Ctrl.f_roGetInterf().fv_vOutput(ro_Context, oText);
+        po_Ctrl = &CPrgDbgCtrl::fs_roGetInst();
+        po_Ctrl->f_roGetInterf().fv_vOutput(ro_Context, oText);
     }
 }
 

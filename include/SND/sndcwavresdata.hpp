@@ -81,9 +81,7 @@ public:
     void         *m_pvData;
     unsigned int  m_uiDataPos;
     int           m_iNbCues;
-    struct tdoMarkers : public smultimap<unsigned int, sstring, less<unsigned int> >
-    {
-    };
+    typedef smultimap_class<unsigned int, sstring, less<unsigned int> > tdoMarkers;
     tdoMarkers    m_oMarkers;
     WAVEFORMATEX *m_p_stFormat;
     tdstMpegInfo *m_p_stMpegInfo;
@@ -145,9 +143,7 @@ public:
     bool         m_bUnknown2C;
     CUUID        m_oWaveFileId;
     bool         m_bUnknown38;
-    struct tdoWaveFileIds : public smap<unsigned int, CUUID, less<unsigned int> >
-    {
-    };
+    typedef smap_class<unsigned int, CUUID, less<unsigned int> > tdoWaveFileIds;
     tdoWaveFileIds m_oWaveFileIds;
     bool         m_bUnknown48;
     bool         m_bUnknown49;

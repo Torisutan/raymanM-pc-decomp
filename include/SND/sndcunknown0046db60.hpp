@@ -43,14 +43,6 @@ public:
     typedef bool (*tdfnCallback)(CUnknown00462A20 *poDirectory, const CUnknown00462A20 &ro_Name, CUnknown00462A20 &ro_Result);
     CUnknown0046DB60(void);
     ~CUnknown0046DB60() { FUN_0046E000(); }
-
-    void fn_vUnknownInlinedAddCurrentDirectory(void)
-    {
-        char szDirectory[0x100];
-
-        if (SND_fn_bGetCurrentDirectory(szDirectory, sizeof(szDirectory)))
-            FUN_004622D0(szDirectory);
-    }
     bool FUN_004622D0(const char *szDirectory) { return FUN_0046DD30(CUnknown00462A20(sstring(szDirectory))); }
     bool FUN_004623F0(const char *szDirectory) { return FUN_0046E060(CUnknown00462A20(sstring(szDirectory))); }
     bool FUN_00462510(char *szPath, const char *szName)
