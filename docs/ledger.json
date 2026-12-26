@@ -36567,6 +36567,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0051BFA0": {
+  "name": "AGO2_ProcessLeavesParticleGroupWithSpeedAndGravityAndKillWithLowerZLimit",
+  "src": "src/AGO/AGO2.c",
+  "len": 1961,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0051C750": {
   "name": "AGO2_DisplayLeaves",
   "src": "src/AGO/AGO2.c",
@@ -38244,6 +38251,13 @@
   "name": "MEC_fn_vClimbObstacleManagement",
   "src": "src/MEC/MECBhv.c",
   "len": 4821,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00533290": {
+  "name": "MEC_fn_vGroundObstacleManagement",
+  "src": "src/MEC/MECBhv.c",
+  "len": 9206,
   "verdict": "EXACT",
   "diffs": 0
  },
