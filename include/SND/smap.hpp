@@ -778,9 +778,7 @@ template <class K, class T, class CMP> struct map
         return (*o_It).second;
     }
     iterator insert(iterator o_It, const V &ro_Value) { return _Tr.insert(o_It, ro_Value); }
-
-    void _Erase_at(iterator o_It) { _Tr.erase(o_It); }
-    void erase(iterator o_It) { _Erase_at(o_It); }
+    void erase(iterator o_It) { _Tr.erase(o_It); }
     unsigned int erase(const K &ro_Key) { return _Tr.erase(ro_Key); }
     spair<iterator, bool> insert(const V &ro_Value) { return _Tr.insert(ro_Value); }
     _Imp _Tr;

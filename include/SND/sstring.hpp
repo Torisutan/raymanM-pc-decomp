@@ -141,6 +141,8 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     sbasic_string(const T *czString, const A &ro_Alloc = A()) : sstring_base<T, A>(ro_Alloc) { _M_range_initialize(czString, czString + schar_traits<T>::length(czString)); }
     sbasic_string(const sbasic_string &ro_String) : sstring_base<T, A>(ro_String.get_allocator()) { _M_range_initialize(ro_String.begin(), ro_String.end()); }
     ~sbasic_string() { destroy(_M_start, _M_finish + 1); }
+
+    friend bool operator<(const sbasic_string &ro_Left, const sbasic_string &ro_Right) { return _M_compare(ro_Left.begin(), ro_Left.end(), ro_Right.begin(), ro_Right.end()) < 0; }
     A get_allocator(void) const { return sstring_base<T, A>::get_allocator(); }
     T *begin(void) const { return _M_start; }
     T *end(void) const { return _M_finish; }
@@ -255,11 +257,6 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
         return iResult != 0 ? iResult : (iSize1 < iSize2 ? -1 : (iSize1 > iSize2 ? 1 : 0));
     }
 };
-
-template <class T, class A> inline bool operator<(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
-{
-    return sbasic_string<T, A>::_M_compare(ro_Left.begin(), ro_Left.end(), ro_Right.begin(), ro_Right.end()) < 0;
-}
 
 template <class T, class A> inline bool operator==(const sbasic_string<T, A> &ro_Left, const sbasic_string<T, A> &ro_Right)
 {

@@ -18514,10 +18514,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004831B0": {
+  "name": "?_Insert@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE?AUiterator@12@PAUsTreeLink@2@0ABU?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@@Z",
+  "src": "src/SND/sndccmdinterface.cpp",
+  "len": 417,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00483360": {
   "name": "?_Copy@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@usnd@@@2@PAU32@0@Z",
   "src": "src/SND/sndcstdcmdinterfaces.cpp",
   "len": 243,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00483460": {
+  "name": "?insert@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@@Z",
+  "src": "src/SND/sndccmdinterface.cpp",
+  "len": 431,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -24472,7 +24486,7 @@
   "diffs": 0
  },
  "0x004A5B50": {
-  "name": "??Musnd@@YA_NABU?$sbasic_string@DU?$sallocator@D@usnd@@@0@0@Z",
+  "name": "??M@YA_NABU?$sbasic_string@DU?$sallocator@D@usnd@@@usnd@@0@Z",
   "src": "src/SND/sndcclassfactory.cpp",
   "len": 98,
   "verdict": "EXACT",

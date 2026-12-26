@@ -107,7 +107,6 @@ public:
     virtual ~CVarData();
     virtual void f_vReadFromFlow(CSrcFlow &ro_Flow);
     void f_vWriteToFlow(CDestFlow &ro_Flow) const;
-    const CSndVarType &fn_roUnknownInlinedGetType(void) const { return *m_poType; }
     const CSndVarType *m_poType;
 };
 
