@@ -1,5 +1,10 @@
 #include "SND/sndclink.hpp"
 
+/* 0x004646F0 */
+CActorObj::~CActorObj()
+{
+}
+
 /* 0x00464800 */
 void CActorObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
 {

@@ -19,6 +19,8 @@ extern void* GEO_p_stAllocElementIndexedTriangles(short xNbFaces, short xNbEleme
 
 #include "GLI/Material.h"
 
+extern long FUN_0040E530();
+
 /* 0x0050CE10 */
 void GEO_vCreateElementIndexedTriangles(GEO_tdstGeometricObject* hObject, short* p_hElement, short xNbFaces, short xNbElementUV, short xNbUVStages)
 {
@@ -307,6 +309,89 @@ GEO_vGetNormalOfGeometricObjectElement
       MTH3D_M_vCopyVector ( p_stNormal, (p_stElementFaceMapDescriptors->d_stListOfFacesNormals + xDataElementIndex) );
     break;
   }
+}
+
+/* 0x0050DC60 */
+ACP_tdxBool GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject,
+							  ACP_tdxIndex xElement,
+							  ACP_tdxIndex xFace,
+							  MTH3D_tdstVector * p_vSpeed,
+							  long _lMultiTextureIndex) {
+	GEO_tdstElementIndexedTriangles * p_stElement;
+	GEO_tdstTripledIndex * p_stListOfTripled;
+	MTH3D_tdstVector * p_vA,* p_vB,* p_vC;
+	ACP_tdst2DUVValues * p_uvA,* p_uvB,* p_uvC;
+	long bScrollMode;
+	MTH_tdxReal xUSpeed,xVSpeed;
+	MTH2D_tdstVector vABCSpeed2D;
+
+	MTH3D_M_vNullVector(p_vSpeed);
+
+	if (hObject->d_xListOfElementsTypes[xElement] != GEO_C_xElementIndexedTriangles)
+		return 0;
+
+	p_stElement=hObject->d_stListOfElements[xElement];
+
+	if (_lMultiTextureIndex == -1)
+	{
+		GLI_xGetMaterialTextureScrollingCoef(
+			(ACP_tdxHandleOfMaterial)p_stElement->hMaterial,
+			0,
+			&bScrollMode,
+			&xUSpeed ,
+			&xVSpeed );
+	}
+	else
+	{
+		FUN_0040E530((ACP_tdxHandleOfMaterial)p_stElement->hMaterial, _lMultiTextureIndex, &xUSpeed, &xVSpeed);
+		bScrollMode = 1;
+	}
+	if (!bScrollMode)
+		return 0;
+
+	xUSpeed= MTH_M_xMul(MTH_M_xLongToReal(60),MTH_M_xNeg(xUSpeed));
+	xVSpeed= MTH_M_xMul(MTH_M_xLongToReal(60),MTH_M_xNeg(xVSpeed));
+
+    p_stListOfTripled = p_stElement->d_stListOfFacesTripled + xFace;
+	p_vA = hObject->d_stListOfPoints + p_stListOfTripled->a3_xIndex[0];
+	p_vB = hObject->d_stListOfPoints + p_stListOfTripled->a3_xIndex[1];
+	p_vC = hObject->d_stListOfPoints + p_stListOfTripled->a3_xIndex[2];
+
+    p_stListOfTripled = p_stElement->d_stListOfFacesTripledIndexUV + xFace;
+	p_uvA = p_stElement->d_stListOfElementUV + p_stListOfTripled->a3_xIndex[0];
+	p_uvB = p_stElement->d_stListOfElementUV + p_stListOfTripled->a3_xIndex[1];
+	p_uvC = p_stElement->d_stListOfElementUV + p_stListOfTripled->a3_xIndex[2];
+
+	{
+		MTH2D_tdstMatrix mUVToABC,mABCToUV;
+		MTH2D_tdstVector vUVSpeed,vAB,vAC;
+
+		MTH2D_M_vSetVectorElements(&vUVSpeed,xUSpeed,xVSpeed);
+
+		MTH2D_M_vSetVectorElements(&vAB,p_uvB->xU-p_uvA->xU,p_uvB->xV-p_uvA->xV);
+		MTH2D_M_vSetVectorElements(&vAC,p_uvC->xU-p_uvA->xU,p_uvC->xV-p_uvA->xV);
+
+		MTH2D_M_vSetVectorsInMatrix(&mABCToUV,&vAB,&vAC);
+		MTH2D_M_vInverMatrix(&mUVToABC,&mABCToUV);
+
+		MTH2D_M_vMulMatrixVectorWithoutBuffer(&vABCSpeed2D,&mUVToABC,&vUVSpeed);
+	}
+
+	{
+		MTH3D_tdstMatrix mABCToXYZ;
+		MTH3D_tdstVector vABCSpeed3D,vAB,vAC,vN;
+
+		MTH3D_M_vSetVectorElements(&vABCSpeed3D,MTH2D_M_xGetXofVector(&vABCSpeed2D),MTH2D_M_xGetYofVector(&vABCSpeed2D),MTH_C_ZERO);
+
+		MTH3D_M_vSubVector(&vAB,p_vB,p_vA);
+		MTH3D_M_vSubVector(&vAC,p_vC,p_vA);
+		MTH3D_M_vNullVector(&vN);
+
+		MTH3D_M_vSetVectorsInMatrix(&mABCToXYZ,&vAB,&vAC,&vN);
+
+		MTH3D_M_vMulMatrixVectorWithoutBuffer(p_vSpeed,&mABCToXYZ,&vABCSpeed3D);
+	}
+	return 1;
 }
 
 /* 0x0050DF70 */

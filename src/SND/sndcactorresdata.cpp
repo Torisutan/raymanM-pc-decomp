@@ -76,6 +76,44 @@ void usnd::CActorResData::FUN_004723D0(void)
     m_oVars.clear();
 }
 
+/* 0x00472480 */
+void usnd::CActorResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
+{
+    unsigned int uiNb;
+    unsigned int uiVersion;
+
+    CResData::fv_vReadFromFlow(ro_Flow);
+    uiVersion = m_uiVersion;
+    if (uiVersion > 1)
+    {
+        sstring o_Unknown;
+
+        CSrcFlowHelper::fs_vRead(ro_Flow, o_Unknown);
+        m_oUnknown14 = o_Unknown;
+    }
+    ReadFromFlow(ro_Flow, uiNb);
+    for (unsigned int ui = 0; ui < uiNb; ui++)
+    {
+        CUUID o_Id;
+
+        o_Id.f_vReadFromFlow(ro_Flow);
+        FUN_00472110(o_Id);
+    }
+    ReadFromFlow(ro_Flow, uiNb);
+    for (unsigned int uiVar = 0; uiVar < uiNb; uiVar++)
+    {
+        sstring o_Name;
+
+        CSrcFlowHelper::fs_vRead(ro_Flow, o_Name);
+
+        CVarData *po_Data = CVarFactory::fs_roGetInst().f_poReadVarDataFromFlow(ro_Flow);
+
+        FUN_00472250(po_Data, o_Name);
+    }
+    m_oRolloff.f_vReadFromFlow(ro_Flow);
+    ReadFromFlow(ro_Flow, m_b3D);
+}
+
 /* 0x00472660 */
 void usnd::CActorResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {

@@ -18,3 +18,12 @@ CObjectVarTypes &usnd::CObjectVarTypes::fs_roGetInst(void)
 usnd::CObjectVarTypes::~CObjectVarTypes()
 {
 }
+
+/* 0x00477370 */
+const CObjectVarType &usnd::CObjectVarTypes::f_roGetObjectVarType(const sstring &ro_Name)
+{
+    spair<CObjectVarTypeMap::iterator, bool> o_Result;
+
+    o_Result = m_oTypes.insert(CObjectVarTypeMap::V(ro_Name, CObjectVarType(ro_Name)));
+    return (*o_Result.first).second;
+}

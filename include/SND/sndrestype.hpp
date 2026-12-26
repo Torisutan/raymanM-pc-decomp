@@ -144,6 +144,7 @@ public:
     void FUN_00472250(CVarData *po_Data, const sstring &ro_Name);
     void FUN_004723D0(void);
     void FUN_004A5F20(CVarAccess *po_VarAccess);
+    CVarDataMap &fn_roUnknownInlinedGetVars(void) { return m_oVars; }
     bool          m_b3D;
     CProgramSet   m_oPrograms;
     CVarDataMap   m_oVars;
