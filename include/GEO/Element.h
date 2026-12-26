@@ -63,7 +63,7 @@ typedef struct GEO_tdstElementSprite_
 
 typedef struct GEO_tdstElementIndexedTriangles_
 {
-  GMT_tdxHandleToGameMaterial	hMaterial;
+  ACP_tdxHandleOfMaterial		hVisualMaterial;
   ACP_tdxIndex					xNbFaces;
   ACP_tdxIndex					xNbElementUV;
   ACP_tdxIndex					xNbUVStages;

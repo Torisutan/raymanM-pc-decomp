@@ -60,7 +60,7 @@ void CUnknown0059857C::FUN_00549560(CUnknownSet<unsigned long> &r_oPlayers, tdst
 {
     for (CUnknownMap<unsigned long, CUnknown0054AC50 *>::iterator oIt = m_oPlayers.begin(); oIt != m_oPlayers.end(); ++oIt)
     {
-        if (((p_stObject->m_oPlayers.find((*oIt).first) != p_stObject->m_oPlayers.end()) ? 1 : 0) == ucHas && (*(*oIt).second & p_stObject->m_oFlags).fn_bUnknownInlinedAny())
+        if (((p_stObject->m_oPlayers.find((*oIt).first) != p_stObject->m_oPlayers.end()) ? 1 : 0) == ucHas && (*(*oIt).second & p_stObject->m_oFlags).m_ulFlags)
             r_oPlayers.insert((*oIt).first);
     }
 }
@@ -151,7 +151,7 @@ void CUnknown0059857C::FUN_00549C60(unsigned long ulPlayer, CUnknown00544800 *po
     CUnknown0054CEA0 oFlags;
     CUnknownInlinedBits<32> oId;
 
-    fn_vUnknownInlinedRead(po_Bits, oId.m_ulValue, 32);
+    oId.m_ulValue = po_Bits->FUN_00542600(32);
 
     CUnknownInlinedBits<8> oLocal = po_Bits->FUN_00542600(8);
 
@@ -284,7 +284,7 @@ void CUnknown0059857C::fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *p
 
     oNew.fn_vUnknownInlinedRemoveDefault();
 
-    if (oNew.fn_bUnknownInlinedAny())
+    if (oNew.m_ulFlags)
     {
         for (CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.begin(); oIt != m_oObjects.end();)
         {
@@ -292,7 +292,7 @@ void CUnknown0059857C::fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *p
             unsigned long        ulSlot = (*oObject).first;
             tdstUnknown00548CA0 *p_stObject = (*oObject).second;
 
-            if (p_stObject->m_oName.empty() && (p_stObject->m_oFlags & oNew).fn_bUnknownInlinedAny())
+            if (p_stObject->m_oName.empty() && (p_stObject->m_oFlags & oNew).m_ulFlags)
             {
                 int iHas = (p_stObject->m_oPlayers.find(ulPlayer) != p_stObject->m_oPlayers.end()) ? 1 : 0;
 

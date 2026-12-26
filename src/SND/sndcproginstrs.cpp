@@ -9,11 +9,6 @@ template <class T> inline void fn_vUnknownInlinedWrite(unsigned char *p_ucBase, 
     *(T *)&p_ucBase[uiOffset] = oValue;
 }
 
-template <class T> inline void fn_vUnknownInlinedRead(unsigned char *p_ucBase, unsigned int uiOffset, T &ro_Value)
-{
-    ro_Value = *(T *)&p_ucBase[uiOffset];
-}
-
 static inline unsigned short fn_uwUnknownInlinedGetOperand(CProgExecContext &ro_Context)
 {
     return *(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];

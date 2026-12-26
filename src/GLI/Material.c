@@ -106,7 +106,7 @@ void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso)
         {
             GLI_vGetVisualSetLOD(hPhysicalObject->_hVisualSet, 0, &xThreshold, &hObject);
             for (j = 0; j < hObject->xNbElements; j++)
-                FUN_00415740((struct GLI_tdstMaterial_ *)((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[j])->hMaterial);
+                FUN_00415740(((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[j])->hVisualMaterial);
         }
     }
 }

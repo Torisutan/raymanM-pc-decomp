@@ -253,21 +253,6 @@ struct tdstEngineObject_ *CUnknown004A2C40::FUN_004A30B0(void)
     return m_p_stObject;
 }
 
-inline void fn_vUnknownInlined(CUnknown00544A40 *po_Bits, bool bValue)
-{
-    FUN_00544B60(po_Bits, bValue, 1);
-}
-
-inline void fn_vUnknownInlined(CUnknown00544A40 *po_Bits, unsigned long ulValue)
-{
-    do
-    {
-        FUN_00544B60(po_Bits, ulValue & 63, 6);
-        ulValue >>= 6;
-        fn_vUnknownInlined(po_Bits, ulValue != 0);
-    } while (ulValue);
-}
-
 CUnknown004A2F40::CUnknown004A2F40(CUnknown004A1F30 *po_Vars, HIE_tdxHandleToSuperObject hPerso)
     : CUnknown004A2C40(po_Vars, hPerso), m_p_ucData(NULL), m_uiNbBytes(0)
 {
@@ -281,7 +266,7 @@ CUnknown004A2F40::CUnknown004A2F40(CUnknown004A1F30 *po_Vars, HIE_tdxHandleToSup
     MAT_tdstTransformation    *p_stMatrix = hPerso->hLocalMatrix;
     CUnknown00544A40          *po_Bits = FUN_004A2A70(FUN_004A2890(&oBits, *p_stMatrix), hGenerator);
 
-    fn_vUnknownInlined(po_Bits, ulNbBits);
+    fn_vUnknownInlinedPieces(po_Bits, ulNbBits, 6);
     po_Vars->FUN_004A1F60(&oBits);
 
     CUnknown0054CEA0 oFlags;

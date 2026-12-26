@@ -14,8 +14,6 @@ struct CUUID
     CUUID(void);
     CUUID(const CUUID &ro_Id);
     CUUID(unsigned int uiHighWord, unsigned int uiLowWord) : m_uiHighWord(uiHighWord), m_uiLowWord(uiLowWord) {}
-    unsigned int fn_uiUnknownInlinedGetHighWord(void) const { return m_uiHighWord; }
-    unsigned int fn_uiUnknownInlinedGetLowWord(void) const { return m_uiLowWord; }
     int operator==(const CUUID &ro_Id) const { return m_uiHighWord == ro_Id.m_uiHighWord && m_uiLowWord == ro_Id.m_uiLowWord; }
     bool operator<(const CUUID &ro_Id) const
     {

@@ -7,14 +7,14 @@ LINK 6.00.8447, `-O2 -Gy`).
 
 ## Status
 
-**`RaymanM.exe`**: 7150 game functions (1,293,347 bytes; C++ unwind funclets and handler stubs, import thunks and the statically linked libraries D3DX8, IJG JPEG, maplay and the VC6 runtime excluded). **7062 are byte-exact** (97.00% of the code) and 1 more are written but not yet exact.
+**`RaymanM.exe`**: 7150 game functions (1,293,416 bytes; C++ unwind funclets and handler stubs, import thunks and the statically linked libraries D3DX8, IJG JPEG, maplay and the VC6 runtime excluded). **7069 are byte-exact** (97.12% of the code) and 0 more are written but not yet exact.
 
 | Module | Written | Byte-exact | Exact bytes |
 |---|---:|---:|---:|
 | NET | 1987 | 1987 | 240,824 |
-| SND | 1460 | 1459 | 197,010 |
+| SND | 1465 | 1465 | 198,202 |
 | AI | 1021 | 1021 | 258,163 |
-| GAM | 900 | 900 | 125,180 |
+| GAM | 901 | 901 | 125,640 |
 | GLI | 380 | 380 | 114,664 |
 | ORB | 191 | 191 | 15,638 |
 | IPT | 176 | 176 | 17,522 |

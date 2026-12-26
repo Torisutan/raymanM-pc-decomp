@@ -93,6 +93,7 @@ template <class T> struct slist : public slist_base<T>
         Node *_Ptr;
     };
     slist(void) : slist_base<T>(sallocator<T>()) {}
+    explicit slist(const sallocator<T> &ro_Alloc) : slist_base<T>(ro_Alloc) {}
 
     slist(int) {}
     iterator begin(void) { return (Node *)_Head->m_poNext; }

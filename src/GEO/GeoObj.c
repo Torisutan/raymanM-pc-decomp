@@ -335,7 +335,7 @@ ACP_tdxBool GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject,
 	if (_lMultiTextureIndex == -1)
 	{
 		GLI_xGetMaterialTextureScrollingCoef(
-			(ACP_tdxHandleOfMaterial)p_stElement->hMaterial,
+			p_stElement->hVisualMaterial,
 			0,
 			&bScrollMode,
 			&xUSpeed ,
@@ -343,7 +343,7 @@ ACP_tdxBool GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject,
 	}
 	else
 	{
-		FUN_0040E530((ACP_tdxHandleOfMaterial)p_stElement->hMaterial, _lMultiTextureIndex, &xUSpeed, &xVSpeed);
+		FUN_0040E530(p_stElement->hVisualMaterial, _lMultiTextureIndex, &xUSpeed, &xVSpeed);
 		bScrollMode = 1;
 	}
 	if (!bScrollMode)
@@ -533,7 +533,7 @@ GMT_tdxHandleToGameMaterial FUN_0050F180(ACP_tdxHandleOfObject hObject, ACP_tdxI
     switch (hObject->d_xListOfElementsTypes[xElement])
     {
     case 1:
-        return ((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement])->hMaterial;
+        return (GMT_tdxHandleToGameMaterial)((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement])->hVisualMaterial;
     case 2:
         GEO_xGetFaceMapDescriptorGameMaterial(((GEO_tdstElementFaceMapDescriptors *)hObject->d_stListOfElements[xElement])->d_stListOfFacesQuadrupled[xIndex].hFaceMapDescriptor, &hMaterial);
         return hMaterial;

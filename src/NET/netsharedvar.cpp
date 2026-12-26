@@ -56,15 +56,10 @@ bool CUnknown004A21C0::fv_bHasChanged(void)
     return false;
 }
 
-inline void fn_vUnknownInlined(CUnknown00544A40 *po_Bits, bool bValue)
-{
-    FUN_00544B60(po_Bits, bValue, 1);
-}
-
 void CUnknown004A21C0::fv_vUnknown4(CUnknown00544A40 *po_Bits)
 {
     m_cOld = *m_p_cValue;
-    fn_vUnknownInlined(po_Bits, m_cOld != 0);
+    fn_vUnknownInlinedBit(po_Bits, m_cOld != 0);
 }
 
 void CUnknown004A21C0::fv_vUnknown8(CUnknown00544800 *po_Bits)

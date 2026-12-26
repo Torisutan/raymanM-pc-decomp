@@ -752,12 +752,12 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
     if (xDist > 5000.0f)
         return;
     DAT_006152D0 = 0;
-    if (FUN_004154D0((struct GLI_tdstMaterial_ *)p_stElement->hMaterial))
+    if (FUN_004154D0(p_stElement->hVisualMaterial))
         DAT_006152D0 = 1;
     DAT_005AF0F0 = 0;
-    if (FUN_00415500((struct GLI_tdstMaterial_ *)p_stElement->hMaterial))
+    if (FUN_00415500(p_stElement->hVisualMaterial))
         DAT_005AF0F0 = 1;
-    if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[0].a2_fSpeedTrans[0] == 0.0f && ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[0].a2_fSpeedTrans[1] == 0.0f)
+    if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] == 0.0f && p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] == 0.0f)
         bStatic = 1;
     if (p_stBuffer != NULL && bStatic)
     {
@@ -777,9 +777,9 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
         }
         else
             d_stParticle = a_stParticle;
-        xStepU = ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->stDiffuse.xR;
-        xStepV = ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->stDiffuse.xG;
-        xNoise = ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->stAmbient.xB;
+        xStepU = p_stElement->hVisualMaterial->stDiffuse.xR;
+        xStepV = p_stElement->hVisualMaterial->stDiffuse.xG;
+        xNoise = p_stElement->hVisualMaterial->stAmbient.xB;
         if (xStepU <= 0.1f)
             xStepU = 0.1f;
         if (xStepV <= 0.1f)
@@ -787,8 +787,8 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
         p_stIndex = p_stElement->d_stListOfFacesTripled;
         p_stIndexUV = p_stElement->d_stListOfFacesTripledIndexUV;
         d_stUV = p_stElement->d_stListOfElementUV;
-        xScrollU = DAT_00628860 * ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[0].a2_fSpeedTrans[0] * 1000.0f;
-        xScrollV = DAT_00628860 * ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[0].a2_fSpeedTrans[1] * 1000.0f;
+        xScrollU = DAT_00628860 * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] * 1000.0f;
+        xScrollV = DAT_00628860 * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] * 1000.0f;
         for (ulFace = 0; ulFace < p_stElement->xNbFaces; ulFace++)
         {
             lA = p_stIndex->a3_xIndex[0];
@@ -840,7 +840,7 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
         DAT_006152C8 = ulNbParticles;
     else
         DAT_006152C8 = (unsigned long)((1.0f - (xDist - 40.0f) * (1.0f / 4960.0f)) * ulNbParticles);
-    DAT_006152B8 = ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->uwNumberOfDisplayNode ? ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->uwNumberOfDisplayNode : 1;
+    DAT_006152B8 = p_stElement->hVisualMaterial->uwNumberOfDisplayNode ? p_stElement->hVisualMaterial->uwNumberOfDisplayNode : 1;
     GLI_g_bDrawingSprites = 1;
     for (DAT_006152BC = 0; DAT_006152BC < DAT_006152B8; DAT_006152BC++)
     {
@@ -850,10 +850,10 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
             {
                 GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
                 if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
-                    FUN_00426090((GLI_tdstQuadGenerator *)p_stElement->hMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+                    FUN_00426090((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
             }
             else if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
-                FUN_00425C30((GLI_tdstQuadGenerator *)p_stElement->hMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+                FUN_00425C30((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
         }
         else
         {
@@ -861,10 +861,10 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
             {
                 GLI_BIG_GLOBALS->xGlobalAlpha = 1.0f;
                 if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
-                    FUN_00425750((GLI_tdstQuadGenerator *)p_stElement->hMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+                    FUN_00425750((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
             }
             else if (DAT_006152C8 && DAT_006152C8 > DAT_006152BC)
-                FUN_00425540((GLI_tdstQuadGenerator *)p_stElement->hMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
+                FUN_00425540((GLI_tdstQuadGenerator *)p_stElement->hVisualMaterial, &d_stParticle[DAT_006152BC], DAT_006152C8 - DAT_006152BC);
         }
     }
     GLI_g_bDrawingSprites = 0;

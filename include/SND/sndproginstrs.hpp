@@ -341,6 +341,11 @@ public:
     static void fs_vXorChar(CProgExecContext &ro_Context);
     static void fs_vXorInt(CProgExecContext &ro_Context);
 };
+
+template <class T> inline void fn_vUnknownInlinedRead(unsigned char *p_ucBase, unsigned int uiOffset, T &ro_Value)
+{
+    ro_Value = *(T *)&p_ucBase[uiOffset];
+}
 }
 
 #endif

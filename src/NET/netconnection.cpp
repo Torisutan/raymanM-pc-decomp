@@ -182,7 +182,7 @@ void CUnknown005426B0::FUN_00541EA0(void)
             fn_vUnknownInlinedTime(&oMessage, m_ulUnknown2C);
             fn_vUnknownInlinedNumber(&oMessage, m_oUnknown28);
             fn_vUnknownInlinedNumber(&oMessage, m_oUnknown24);
-            fn_vUnknownInlinedPiecesTo(&oMessage, ulNbMessages, 6);
+            fn_vUnknownInlinedPieces(&oMessage, ulNbMessages, 6);
             FUN_00544D60(&oMessage, oBits.get());
             FUN_00544DF0(&oMessage);
             fv_vUnknown4(&oMessage);

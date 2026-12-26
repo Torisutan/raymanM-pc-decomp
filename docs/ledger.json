@@ -9064,6 +9064,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00440FF0": {
+  "name": "SAV2_fn_xGetAValueAtIndex",
+  "src": "src/GAM/GamSave2.c",
+  "len": 460,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004411C0": {
   "name": "SAV2_fn_vSetASingleValue",
   "src": "src/GAM/GamSave2.c",
@@ -13201,6 +13208,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00468A80": {
+  "name": "??1?$slist@VCUnknown00479B70@usnd@@@usnd@@QAE@XZ",
+  "src": "src/SND/sndcunknown00468100.cpp",
+  "len": 145,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00468B20": {
   "name": "usnd::CUnknown00479B70::~CUnknown00479B70",
   "src": "src/SND/sndcunknown00468100.cpp",
@@ -13768,6 +13782,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046BDE0": {
+  "name": "usnd::CUnknown0046BC90::FUN_0046BDE0",
+  "src": "src/SND/sndcunknown0046bc90.cpp",
+  "len": 252,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046BEE0": {
   "name": "gs_roIdObjPtrMgr@sndcunknown0046bf00$init",
   "src": "src/SND/sndcunknown0046bf00.cpp",
@@ -14185,8 +14206,8 @@
   "name": "usnd::CUnknown0046DB60::CUnknown0046DB60",
   "src": "src/SND/sndcunknown0046db60.cpp",
   "len": 375,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0046DCE0": {
   "name": "usnd::CUnknown0046DB60::FUN_0046DCE0",
@@ -16159,6 +16180,13 @@
   "name": "?insert@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@VCObjectVarType@2@@2@U_Kfn@?$map@Usstring@usnd@@VCObjectVarType@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@VCObjectVarType@2@@2@U_Kfn@?$map@Usstring@usnd@@VCObjectVarType@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBUsstring@usnd@@VCObjectVarType@2@@2@@Z",
   "src": "src/SND/sndcobjectvartypes.cpp",
   "len": 442,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004778A0": {
+  "name": "?_M_create_node@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@VCObjectVarType@2@@2@U_Kfn@?$map@Usstring@usnd@@VCObjectVarType@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBUsstring@usnd@@VCObjectVarType@2@@usnd@@@2@ABU?$spair@$$CBUsstring@usnd@@VCObjectVarType@2@@2@@Z",
+  "src": "src/SND/sndcobjectvartypes.cpp",
+  "len": 194,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -21423,6 +21451,20 @@
   "name": "usnd::CProgExecLib::fs_vOutputDebugString",
   "src": "src/SND/sndcprogexeclib.cpp",
   "len": 249,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00494140": {
+  "name": "usnd::CProgExecLib::fs_vCreateRes",
+  "src": "src/SND/sndcprogexeclib.cpp",
+  "len": 216,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00494220": {
+  "name": "?s_oName@?L@??fs_vCreateRes@CProgExecLib@usnd@@SAXAAVCProgExecContext@3@PAE@Z@4Usstring@3@A$destruct",
+  "src": "src/SND/sndcprogexeclib.cpp",
+  "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },

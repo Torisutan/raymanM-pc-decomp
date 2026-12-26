@@ -155,7 +155,7 @@ bool CUnknown006275C0::FUN_0049D970(int iUnknown)
 
             CUnknown0054CEA0 oFlags;
 
-            oFlags.fn_vUnknownInlinedSet(1);
+            oFlags.m_ulFlags |= 1;
             DAT_007661F4->FUN_0054CF80(oFlags);
             return true;
         }

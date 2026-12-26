@@ -23,53 +23,53 @@ CUnknown005985C0::~CUnknown005985C0()
 void CUnknown005985C0::fv_vUnknown3C(unsigned long ulPlayer, const char *szName)
 {
     CUnknown005986F0::fv_vUnknown3C(ulPlayer, szName);
-    fn_poUnknownInlinedSession()->fv_vUnknown3C(ulPlayer, szName);
+    m_oSession.fv_vUnknown3C(ulPlayer, szName);
 }
 
 long CUnknown005985C0::fv_lUnknown4(unsigned long ulPlayer)
 {
-    return fn_poUnknownInlinedSession()->fv_lUnknown4(ulPlayer);
+    return m_oSession.fv_lUnknown4(ulPlayer);
 }
 
 CUnknown005984E0 *CUnknown005985C0::fv_poUnknown8(unsigned long ulPlayer)
 {
-    return fn_poUnknownInlinedSession()->fv_poUnknown8(ulPlayer);
+    return m_oSession.fv_poUnknown8(ulPlayer);
 }
 
 bool CUnknown005985C0::fv_bUnknownC(unsigned long ulPlayer)
 {
-    return fn_poUnknownInlinedSession()->fv_bUnknownC(ulPlayer);
+    return m_oSession.fv_bUnknownC(ulPlayer);
 }
 
 long CUnknown005985C0::fv_lUnknown10(void)
 {
-    return fn_poUnknownInlinedSession()->fv_lUnknown10();
+    return m_oSession.fv_lUnknown10();
 }
 
 long CUnknown005985C0::fv_lUnknown14(void)
 {
-    return fn_poUnknownInlinedSession()->fv_lUnknown14();
+    return m_oSession.fv_lUnknown14();
 }
 
 void CUnknown005985C0::fv_vUnknown18(unsigned long ulUnknown)
 {
     CUnknown005986F0::fv_vUnknown18(ulUnknown);
-    fn_poUnknownInlinedSession()->fv_vUnknown18(ulUnknown);
+    m_oSession.fv_vUnknown18(ulUnknown);
 }
 
 long CUnknown005985C0::fv_lUnknown1C(unsigned long ulPlayer)
 {
-    return fn_poUnknownInlinedSession()->fv_lUnknown1C(ulPlayer);
+    return m_oSession.fv_lUnknown1C(ulPlayer);
 }
 
 long CUnknown005985C0::fv_lUnknown20(unsigned long ulUnknown)
 {
-    return fn_poUnknownInlinedSession()->fv_lUnknown20(ulUnknown);
+    return m_oSession.fv_lUnknown20(ulUnknown);
 }
 
 bool CUnknown005985C0::fv_bUnknown24(void)
 {
-    return fn_poUnknownInlinedSession()->fv_bUnknown24();
+    return m_oSession.fv_bUnknown24();
 }
 
 long CUnknown005985C0::fv_lUnknown28(void)
@@ -91,14 +91,14 @@ int CUnknown005985C0::fv_iUnknown2C(void)
 
 bool CUnknown005985C0::fv_bUnknown30(void)
 {
-    return CUnknown005986F0::fv_bUnknown30() && fn_poUnknownInlinedSession()->fv_bUnknown30();
+    return CUnknown005986F0::fv_bUnknown30() && m_oSession.fv_bUnknown30();
 }
 
 void CUnknown005985C0::fv_vUnknown34(unsigned long ulTime, bool bUnknown)
 {
     CUnknown005986F0::fv_vUnknown34(ulTime, bUnknown);
-    fn_poUnknownInlinedWay()->fv_vUnknown14();
-    fn_poUnknownInlinedSession()->fv_vUnknown34(ulTime, bUnknown);
+    m_oWay.fv_vUnknown14();
+    m_oSession.fv_vUnknown34(ulTime, bUnknown);
 }
 
 void CUnknown005985C0::FUN_0054CDC0(unsigned long ulType, CUnknown005956C0 *po_Handler, CUnknown00598460 *po_Message)

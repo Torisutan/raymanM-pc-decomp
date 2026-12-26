@@ -110,8 +110,6 @@ public:
     virtual void fv_vUnknown3C(unsigned long ulPlayer, const char *szName);
     virtual CUnknown005984E0 *fv_poUnknown40(unsigned long ulPlayer, const char *szName);
     void FUN_0054CDC0(unsigned long ulType, CUnknown005956C0 *po_Handler, CUnknown00598460 *po_Message);
-    CUnknown00598678 *fn_poUnknownInlinedSession(void) { return &m_oSession; }
-    CUnknown0059852C *fn_poUnknownInlinedWay(void) { return &m_oWay; }
     CUnknown00598480 m_oSession;
     CUnknown00598750 m_oWay;
 };

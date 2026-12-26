@@ -48,3 +48,43 @@ char *usnd::CUnknown0046BC90::FUN_0046BD80(void)
     }
     return p_cFound;
 }
+
+bool usnd::CUnknown0046BC90::FUN_0046BDE0(sstring &ro_Line)
+{
+    bool bAnswer = false;
+
+    if (m_hFile != INVALID_HANDLE_VALUE)
+    {
+        ro_Line = "";
+        while (!bAnswer && m_uiPos < f_uiGetSize())
+        {
+            char        *p_cEnd = FUN_0046BD80();
+            unsigned int uiNb;
+
+            if (p_cEnd)
+            {
+                uiNb = p_cEnd - m_p_cPos;
+                ro_Line.append(m_p_cPos, m_p_cPos + uiNb);
+            }
+            else
+            {
+                p_cEnd = m_p_cPos + 1;
+                uiNb = 1;
+            }
+
+            char *p_cNext = p_cEnd;
+
+            if (m_p_cPos < m_p_cBlock2 && p_cEnd >= m_p_cBlock2)
+                f_bFillBlock1();
+            if (p_cEnd == m_p_cEnd)
+            {
+                f_bFillBlock2();
+                p_cNext = m_p_cBlock1;
+            }
+            m_p_cPos = p_cNext;
+            m_uiPos += uiNb;
+            bAnswer = !ro_Line.empty() && f_bIsAtLineEnd();
+        }
+    }
+    return bAnswer;
+}

@@ -58,6 +58,41 @@ void usnd::CProgExecLib::fs_vOutputDebugString(CProgExecContext &ro_Context, uns
     }
 }
 
+/* 0x00494140 */
+void usnd::CProgExecLib::fs_vCreateRes(CProgExecContext &ro_Context, unsigned char *p_ucParams)
+{
+    CObjPtr o_Dest(ro_Context);
+
+    if (o_Dest.f_bWriteAccess())
+    {
+        if (p_ucParams)
+        {
+            unsigned int uiHighWord;
+            unsigned int uiLowWord;
+
+            fn_vUnknownInlinedRead(p_ucParams, 0, uiHighWord);
+            fn_vUnknownInlinedRead(p_ucParams, 4, uiLowWord);
+
+            CUUID     o_Id(uiHighWord, uiLowWord);
+            CResData *po_Data = (CResData *)CIdObjPtrMgr::fs_roGetInst().f_poGetIdObj(o_Id);
+
+            if (po_Data)
+            {
+                CResObj       *po_ResObj = po_Data->fv_poCreateResObj();
+                static sstring s_oName;
+                unsigned int   uiId;
+
+                ro_Context.m_poContext->fv_bGetRunningObjUserData(*ro_Context.m_poResObj, s_oName, uiId);
+                ro_Context.m_poContext->fv_vAddRunningObj(*po_ResObj, s_oName, true, ro_Context.m_poResObj);
+                o_Dest.f_vWrite(po_ResObj);
+                ro_Context.m_poContext->fv_vReleaseRunningObjRef(*po_ResObj);
+            }
+            else
+                o_Dest.f_vWrite(0);
+        }
+    }
+}
+
 /* 0x00494230 */
 void usnd::CProgExecLib::fs_vfAbs(CProgExecContext &ro_Context, unsigned char *p_ucParams)
 {

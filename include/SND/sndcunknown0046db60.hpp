@@ -68,7 +68,12 @@ public:
         return FUN_0046DCE0(ro_Result, ro_Name, fs_bUnknown0046DA60) || m_oUnknown4.FUN_004626A0(ro_Name, ro_Result);
     }
     bool FUN_0046E060(CUnknown00462A20 &ro_Name);
-    slist<CUnknown00462A20 *> m_oDirectories;
+
+    struct tdoDirectories : public slist<CUnknown00462A20 *>
+    {
+        tdoDirectories(void) : slist<CUnknown00462A20 *>(sallocator<CUnknown00462A20 *>()) {}
+    };
+    tdoDirectories            m_oDirectories;
     CUnknown00462A20          m_oUnknown4;
 };
 }

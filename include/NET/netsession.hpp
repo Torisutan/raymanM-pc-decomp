@@ -366,12 +366,9 @@ public:
     {
         CUnknown0054CEA0 oDefault;
 
-        oDefault.fn_vUnknownInlinedInvert();
+        oDefault.m_ulFlags = ~oDefault.m_ulFlags;
         m_ulFlags &= oDefault.m_ulFlags;
     }
-    void fn_vUnknownInlinedInvert(void) { m_ulFlags = ~m_ulFlags; }
-    bool fn_bUnknownInlinedAny(void) const { return m_ulFlags != 0; }
-    void fn_vUnknownInlinedSet(unsigned long ulFlags) { m_ulFlags |= ulFlags; }
     unsigned long m_ulFlags;
 };
 

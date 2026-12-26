@@ -268,7 +268,8 @@ template <int iInst> struct smalloc_alloc
 
 typedef smalloc_alloc<0> salloc;
 
-template <class T1, class T2> inline void construct(T1 *poPtr, const T2 &ro_Value) { ::new (poPtr) T1(ro_Value); }
+template <class T1, class T2> inline void _Construct(T1 *poPtr, const T2 &ro_Value) { ::new (poPtr) T1(ro_Value); }
+template <class T1, class T2> inline void construct(T1 *poPtr, const T2 &ro_Value) { _Construct(poPtr, ro_Value); }
 
 template <class T> struct sallocator
 {

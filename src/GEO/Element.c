@@ -71,7 +71,7 @@ void GEO_vSetGameMaterialOfIndexedTriangles(
 {
     GEO_tdstElementIndexedTriangles *p =
         (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[hElement];
-    p->hMaterial = hMaterial;
+    p->hVisualMaterial = (ACP_tdxHandleOfMaterial)hMaterial;
 }
 
 /* 0x0050CDF0 */
@@ -82,7 +82,7 @@ void GEO_vGetGameMaterialOfIndexedTriangles(
 {
     GEO_tdstElementIndexedTriangles *p =
         (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[hElement];
-    *p_hMaterial = p->hMaterial;
+    *p_hMaterial = (GMT_tdxHandleToGameMaterial)p->hVisualMaterial;
 }
 
 GEO_tdstElementPoints *GEO_p_stAllocElementPoints(ACP_tdxIndex xNumberOfPoints);

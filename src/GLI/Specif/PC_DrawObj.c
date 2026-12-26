@@ -276,8 +276,8 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
     long bFound;
     long lNbStages;
 
-    if (!GLI_g_ulUnknown84738C || !FUN_00410960(hObject) || p_stElement->ulUnknown2C || FUN_00415530(p_stElement->hMaterial)
-        || ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMultiTextureType == 2)
+    if (!GLI_g_ulUnknown84738C || !FUN_00410960(hObject) || p_stElement->ulUnknown2C || FUN_00415530(p_stElement->hVisualMaterial)
+        || p_stElement->hVisualMaterial->ulMultiTextureType == 2)
         return 0;
     xNbMax = p_stElement->xUnknown32 == 0 ? (short)FUN_004106A0(p_stElement) : p_stElement->xUnknown32;
     ulUsage = 0x200;
@@ -371,8 +371,8 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
         d_ulColor = (unsigned long *)HMU_fn_p_vMalloc(ISI_fn_xGetNbVertexRLI(hRLI) * sizeof(unsigned long), 1);
         p_xColor = ISI_fn_dGetVertexRLI(hRLI);
         d_xLightMapU = ISI_fn_dGetVertexRLILODLightMapU(hRLI, 0);
-        if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[0].c_Operator != 3
-            && (p_stElement->ucUnknown31 || !hObject->d_dfVertexTransparency || !((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[0].ulSetMaterialFunction]))
+        if (p_stElement->hVisualMaterial->a_stMultiMaterial[0].c_Operator != 3
+            && (p_stElement->ucUnknown31 || !hObject->d_dfVertexTransparency || !((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[0].ulSetMaterialFunction]))
         {
             if (p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6)
             {
@@ -424,7 +424,7 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                 DAT_0084B618 += 3;
                 if (hRLI && !DAT_0084B5F8)
                 {
-                    if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                    if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                         *(unsigned long *)p_xVertex = d_ulColor[*p_xPoint] | 0xFF000000;
                     else
                         *(unsigned long *)p_xVertex = d_ulColor[*p_xPoint];
@@ -438,27 +438,27 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                     p_xVertex += 2;
                     DAT_0084B618 += 2;
                 }
-                for (l = 0; l < (long)((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulNbTextureStages; l++)
+                for (l = 0; l < (long)p_stElement->hVisualMaterial->ulNbTextureStages; l++)
                 {
                     if (DAT_0084B5F8 && hRLI)
                     {
                         if ((p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6) && l < 2 && d_ulLightMapColor)
                         {
-                            if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                            if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint] | 0xFF000000;
                             else
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint];
-                            if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[l].ulSetMaterialFunction])
-                                *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
+                            if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
+                                *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
                         }
                         else
                         {
-                            if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                            if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint] | 0xFF000000;
                             else
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint];
-                            if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[l].ulSetMaterialFunction])
-                                *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
+                            if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
+                                *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
                         }
                         a5_p_ulColor[l]++;
                     }
@@ -473,20 +473,20 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                     {
                         if ((p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6) && d_ulLightMapColor)
                         {
-                            if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                            if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint] | 0xFF000000;
                             else
                                 *a5_p_ulColor[l] = d_ulLightMapColor[*p_xPoint];
                         }
                         else
                         {
-                            if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                            if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint] | 0xFF000000;
                             else
                                 *a5_p_ulColor[l] = d_ulColor[*p_xPoint];
                         }
-                        if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[l].ulSetMaterialFunction])
-                            *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
+                        if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
+                            *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
                         a5_p_ulColor[l]++;
                     }
                 }
@@ -500,19 +500,19 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                     DAT_0084B618 += 2;
                 }
                 if (!hRLI)
-                    l = (short)((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulNbTextureStages;
+                    l = (short)p_stElement->hVisualMaterial->ulNbTextureStages;
                 else
-                    l = (short)((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulNbTextureStages + 1;
+                    l = (short)p_stElement->hVisualMaterial->ulNbTextureStages + 1;
                 for (; l < DAT_0084B5FC; l++)
                 {
                     if (DAT_0084B5F8 && hRLI)
                     {
-                        if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                        if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                             *a5_p_ulColor[l] = d_ulColor[*p_xPoint] | 0xFF000000;
                         else
                             *a5_p_ulColor[l] = d_ulColor[*p_xPoint];
-                        if (hObject->d_dfVertexTransparency && l < 4 && ((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[l].ulSetMaterialFunction])
-                            *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
+                        if (hObject->d_dfVertexTransparency && l < 4 && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction])
+                            *a5_p_ulColor[l] = (*a5_p_ulColor[l] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[l].ulSetMaterialFunction][*p_xPoint] * 255.0f) << 24);
                         a5_p_ulColor[l]++;
                     }
                 }
@@ -539,7 +539,7 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
             DAT_0084B618 += 3;
             if (hRLI && !DAT_0084B5F8)
             {
-                if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                     *(unsigned long *)p_xVertex = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
                 else
                     *(unsigned long *)p_xVertex = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]];
@@ -553,28 +553,28 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                 p_xVertex += 2;
                 DAT_0084B618 += 2;
             }
-            lNbStages = ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulNbTextureStages ? ((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulNbTextureStages : 1;
+            lNbStages = p_stElement->hVisualMaterial->ulNbTextureStages ? p_stElement->hVisualMaterial->ulNbTextureStages : 1;
             for (j = 0; j < lNbStages; j++)
             {
                 if (DAT_0084B5F8 && hRLI)
                 {
                     if ((p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6) && j < 2 && d_ulLightMapColor)
                     {
-                        if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                        if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
                         else
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xUnknown34[0][xFace]];
-                        if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[j].ulSetMaterialFunction])
-                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
+                        if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
+                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
                     }
                     else
                     {
-                        if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                        if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
                         else
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]];
-                        if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[j].ulSetMaterialFunction])
-                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
+                        if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
+                            *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
                     }
                     a5_p_ulColor[j]++;
                 }
@@ -589,20 +589,20 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
                 {
                     if ((p_stElement->ulUnknown48 == 3 || p_stElement->ulUnknown48 == 4 || p_stElement->ulUnknown48 == 6) && d_ulLightMapColor)
                     {
-                        if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                        if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
                         else
                             *a5_p_ulColor[j] = d_ulLightMapColor[p_stElement->a2_d_xUnknown34[0][xFace]];
                     }
                     else
                     {
-                        if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMaterialType & 0x4000000)
+                        if (p_stElement->hVisualMaterial->ulMaterialType & 0x4000000)
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]] | 0xFF000000;
                         else
                             *a5_p_ulColor[j] = d_ulColor[p_stElement->a2_d_xUnknown34[0][xFace]];
                     }
-                    if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[j].ulSetMaterialFunction])
-                        *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
+                    if (hObject->d_dfVertexTransparency && ((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction])
+                        *a5_p_ulColor[j] = (*a5_p_ulColor[j] & 0xFFFFFF) | ((unsigned long)(long)(((float **)hObject->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[j].ulSetMaterialFunction][p_stElement->a2_d_xUnknown34[0][xFace]] * 255.0f) << 24);
                     a5_p_ulColor[j]++;
                 }
             }
@@ -646,9 +646,9 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
         do
         {
             i++;
-            if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[i].c_UVSource == 4)
+            if (p_stElement->hVisualMaterial->a_stMultiMaterial[i].c_UVSource == 4)
                 bFound = 1;
-        } while (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[i].c_Flags & 0x40);
+        } while (p_stElement->hVisualMaterial->a_stMultiMaterial[i].c_Flags & 0x40);
         if (bFound)
             p_stBuffers->ulUnknown04++;
     }
@@ -1508,7 +1508,7 @@ void FUN_00413AB0(void *p_vElement)
     unsigned long ulFormat;
     unsigned long ulColorFormat;
 
-    if (((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->ulMultiTextureType == 2)
+    if (p_stElement->hVisualMaterial->ulMultiTextureType == 2)
         return;
     lPass = (p_stElement->ulUnknown48 == 3);
     if (GLI_BIG_GLOBALS->hCurrentMaterial->ulCoefChangeCounter > p_stBuffers->ulUnknown00)
@@ -1559,7 +1559,7 @@ void FUN_00413AB0(void *p_vElement)
     {
         if (!GLI_g_ulUnknown84738C && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((ulFormat = p_stBuffers->ulVertexFormat) & 0x40))
         {
-            if (bUpdateColors == 1 && (!((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[lPass].ulSetMaterialFunction] || GLI_BIG_GLOBALS->pvUnknown_5A590))
+            if (bUpdateColors == 1 && (!((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[lPass].ulSetMaterialFunction] || GLI_BIG_GLOBALS->pvUnknown_5A590))
             {
                 bUpdateColors = 0;
                 ucSize = 7;
@@ -1583,7 +1583,7 @@ void FUN_00413AB0(void *p_vElement)
                 } while (--lNb);
                 p_stBuffers->p_stVertexBuffer->lpVtbl->Unlock(p_stBuffers->p_stVertexBuffer);
             }
-            if (!GLI_BIG_GLOBALS->pvUnknown_5A590 && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[lPass].ulSetMaterialFunction])
+            if (!GLI_BIG_GLOBALS->pvUnknown_5A590 && ((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[lPass].ulSetMaterialFunction])
             {
                 ulColorFormat = p_stBuffers->ulVertexFormat;
                 ucColorSize = 7;
@@ -1604,7 +1604,7 @@ void FUN_00413AB0(void *p_vElement)
                 lNb = p_stBuffers->lNbVertices;
                 do
                 {
-                    p_stColorVertex->ulColor = (p_stColorVertex->ulColor & 0xFFFFFF) | ((unsigned long)(long)(((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[((struct GLI_tdstMaterial_ *)p_stElement->hMaterial)->a_stMultiMaterial[lPass].ulSetMaterialFunction][*p_xIndex] * 255.0f) << 24);
+                    p_stColorVertex->ulColor = (p_stColorVertex->ulColor & 0xFFFFFF) | ((unsigned long)(long)(((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[lPass].ulSetMaterialFunction][*p_xIndex] * 255.0f) << 24);
                     p_stColorVertex = (GLI_tdstColorVertex *)((float *)p_stColorVertex + ucColorSize);
                     p_xIndex += p_stElement->xNbUVStages + 1;
                 } while (--lNb);
@@ -4254,7 +4254,7 @@ extern long FUN_004109A0(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiositie
 
 void FUN_004205E0(GEO_tdstElementIndexedTriangles *p_stElement, long *d_lUnknown)
 {
-    struct GLI_tdstMaterial_ *hMaterial = (struct GLI_tdstMaterial_ *)p_stElement->hMaterial;
+    struct GLI_tdstMaterial_ *hMaterial = p_stElement->hVisualMaterial;
 
     if (hMaterial->ulNbTextureStages < 2)
     {
