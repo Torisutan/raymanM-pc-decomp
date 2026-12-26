@@ -136,7 +136,9 @@ bool CArenaConnectionList::FUN_004ABD80(int iUnknown)
 
 bool CArenaConnectionList::FUN_004ABE50(int iUnknown0, int iUnknown1)
 {
-    tSessions::iterator oIt = m_oUnknownDC.find(iUnknown0);
+    tSessions::iterator oIt;
+
+    oIt = m_oUnknownDC.find(iUnknown0);
 
     if (oIt != m_oUnknownDC.end())
     {
@@ -171,7 +173,9 @@ bool CArenaConnectionList::FUN_004ABE50(int iUnknown0, int iUnknown1)
 
 bool CArenaConnectionList::FUN_004AC020(int iUnknown)
 {
-    tSessions::iterator oIt = m_oUnknownDC.find(iUnknown);
+    tSessions::iterator oIt;
+
+    oIt = m_oUnknownDC.find(iUnknown);
 
     if (oIt == m_oUnknownDC.end())
         return false;

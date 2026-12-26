@@ -179,3 +179,8 @@ void CUnknown0059852C::FUN_0054E4A0(unsigned long ulPlayer, CUnknown00544800 *po
     {
     }
 }
+
+void FUN_0054E500(const char *szText)
+{
+    throw _STL::runtime_error(szText);
+}

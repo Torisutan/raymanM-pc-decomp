@@ -104,6 +104,8 @@ class clAsyncDBQuery : public CUnknown00562F80
 public:
     clAsyncDBQuery(void);
     int FUN_00563F80(clBaseList *po_Bases, CUnknown00562C40 *po_Result);
+    void fn_vSetTimeInlined(void) { m_iTime = time(NULL); }
+    int  fn_iGetIdleTimeInlined(void) { return time(NULL) - m_iTime; }
     int           m_iUnknown10;
     int           m_iId;
     int           m_iState;

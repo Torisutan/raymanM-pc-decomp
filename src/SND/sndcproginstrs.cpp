@@ -4,6 +4,16 @@
 
 using namespace usnd;
 
+template <class T> inline void fn_vUnknownInlinedWrite(unsigned char *p_ucBase, unsigned int uiOffset, T oValue)
+{
+    *(T *)&p_ucBase[uiOffset] = oValue;
+}
+
+static inline unsigned short fn_uwUnknownInlinedGetOperand(CProgExecContext &ro_Context)
+{
+    return *(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
+}
+
 const tdpfn_vProgInstr usnd::CProgInstrs::m_saFnLUT[151] =
 {
     fs_vErrorFn, fs_vErrorFn, fs_vErrorFn, fs_vJmp, fs_vJmpTrue,
@@ -300,10 +310,12 @@ void usnd::CProgInstrs::fs_vAssignString(CProgExecContext &ro_Context)
     sstring    oValue;
 
     ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadString(ro_Context, oValue);
-    if (bAccess)
-        o_Dest.f_vWrite(oValue);
+    {
+        bool bAccess = o_Dest.f_bWriteAccess();
+        fs_vReadString(ro_Context, oValue);
+        if (bAccess)
+            o_Dest.f_vWrite(oValue);
+    }
 }
 
 /* 0x0048A5E0 */
@@ -339,16 +351,18 @@ void usnd::CProgInstrs::fs_vChar2String(CProgExecContext &ro_Context)
     char       szText[2];
 
     ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadChar(ro_Context, (unsigned char &)szText[0]);
-    if (bAccess)
     {
-        if (szText[0] == 0)
-            o_Dest.f_vWrite(" ");
-        else
+        bool bAccess = o_Dest.f_bWriteAccess();
+        fs_vReadChar(ro_Context, (unsigned char &)szText[0]);
+        if (bAccess)
         {
-            szText[1] = 0;
-            o_Dest.f_vWrite(szText);
+            if (szText[0] == 0)
+                o_Dest.f_vWrite(" ");
+            else
+            {
+                szText[1] = 0;
+                o_Dest.f_vWrite(szText);
+            }
         }
     }
 }
@@ -365,7 +379,7 @@ void usnd::CProgInstrs::fs_vConstrString(CProgExecContext &ro_Context)
     {
         void *pv_String = salloc::allocate(sizeof(sstring));
 
-        *(sstring **)&p_ucBase[uiOffset] = new (pv_String) sstring;
+        fn_vUnknownInlinedWrite(p_ucBase, uiOffset, new (pv_String) sstring);
     }
     else
         fs_vWarning(ro_Context, "String constr: Write to NULL Ptr!");
@@ -592,11 +606,13 @@ void usnd::CProgInstrs::fs_vEqString(CProgExecContext &ro_Context)
     sstring  oValue2;
 
     ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadString(ro_Context, oValue1);
-    fs_vReadString(ro_Context, oValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(oValue1 == oValue2);
+    {
+        bool bAccess = o_Dest.f_bWriteAccess();
+        fs_vReadString(ro_Context, oValue1);
+        fs_vReadString(ro_Context, oValue2);
+        if (bAccess)
+            o_Dest.f_vWrite(oValue1 == oValue2);
+    }
 }
 
 /* 0x0048B120 */
@@ -685,11 +701,13 @@ void usnd::CProgInstrs::fs_vGeString(CProgExecContext &ro_Context)
     CBoolPtr o_Dest(ro_Context);
 
     ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadString(ro_Context, oValue1);
-    fs_vReadString(ro_Context, oValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(oValue1 >= oValue2);
+    {
+        bool bAccess = o_Dest.f_bWriteAccess();
+        fs_vReadString(ro_Context, oValue1);
+        fs_vReadString(ro_Context, oValue2);
+        if (bAccess)
+            o_Dest.f_vWrite(oValue1 >= oValue2);
+    }
 }
 
 /* 0x0048B570 */
@@ -760,11 +778,13 @@ void usnd::CProgInstrs::fs_vGtString(CProgExecContext &ro_Context)
     CBoolPtr o_Dest(ro_Context);
 
     ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadString(ro_Context, oValue1);
-    fs_vReadString(ro_Context, oValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(oValue1 > oValue2);
+    {
+        bool bAccess = o_Dest.f_bWriteAccess();
+        fs_vReadString(ro_Context, oValue1);
+        fs_vReadString(ro_Context, oValue2);
+        if (bAccess)
+            o_Dest.f_vWrite(oValue1 > oValue2);
+    }
 }
 
 /* 0x0048B8A0 */
@@ -777,12 +797,11 @@ void usnd::CProgInstrs::fs_vHandlerCall(CProgExecContext &ro_Context)
     oName = sstring(ro_Context.m_czStrings + iOffset);
 
     void *pv_Params = ro_Context.m_uiBasePos < ro_Context.m_uiStackSize ? &ro_Context.m_p_ucStack[ro_Context.m_uiBasePos] : 0;
-    CResObj *poObj = ro_Context.m_poResObj;
     tdstHandlerCall stCall;
 
     stCall.m_poName = &oName;
     stCall.m_pvParams = pv_Params;
-    poObj->fv_vExecCmd(0x3EB, &stCall);
+    ro_Context.m_poResObj->fv_vExecCmd(0x3EB, &stCall);
 }
 
 /* 0x0048BA20 */
@@ -985,11 +1004,13 @@ void usnd::CProgInstrs::fs_vLeString(CProgExecContext &ro_Context)
     CBoolPtr o_Dest(ro_Context);
 
     ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadString(ro_Context, oValue1);
-    fs_vReadString(ro_Context, oValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(oValue1 <= oValue2);
+    {
+        bool bAccess = o_Dest.f_bWriteAccess();
+        fs_vReadString(ro_Context, oValue1);
+        fs_vReadString(ro_Context, oValue2);
+        if (bAccess)
+            o_Dest.f_vWrite(oValue1 <= oValue2);
+    }
 }
 
 /* 0x0048C450 */
@@ -1112,11 +1133,13 @@ void usnd::CProgInstrs::fs_vLtString(CProgExecContext &ro_Context)
     CBoolPtr o_Dest(ro_Context);
 
     ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadString(ro_Context, oValue1);
-    fs_vReadString(ro_Context, oValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(oValue1 < oValue2);
+    {
+        bool bAccess = o_Dest.f_bWriteAccess();
+        fs_vReadString(ro_Context, oValue1);
+        fs_vReadString(ro_Context, oValue2);
+        if (bAccess)
+            o_Dest.f_vWrite(oValue1 < oValue2);
+    }
 }
 
 /* 0x0048C920 */
@@ -1274,11 +1297,13 @@ void usnd::CProgInstrs::fs_vNeString(CProgExecContext &ro_Context)
     CBoolPtr o_Dest(ro_Context);
 
     ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadString(ro_Context, oValue1);
-    fs_vReadString(ro_Context, oValue2);
-    if (bAccess)
-        o_Dest.f_vWrite(oValue1 != oValue2);
+    {
+        bool bAccess = o_Dest.f_bWriteAccess();
+        fs_vReadString(ro_Context, oValue1);
+        fs_vReadString(ro_Context, oValue2);
+        if (bAccess)
+            o_Dest.f_vWrite(oValue1 != oValue2);
+    }
 }
 
 /* 0x0048CF40 */
@@ -1467,18 +1492,17 @@ void usnd::CProgInstrs::fs_vPushEnum(CProgExecContext &ro_Context)
 void usnd::CProgInstrs::FUN_0048D510(CProgExecContext &ro_Context)
 {
     ro_Context.m_uiCodePos += 2;
-    if (*(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos] == eOperandHdlr)
+    if (fn_uwUnknownInlinedGetOperand(ro_Context) == eOperandHdlr)
     {
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
-        const char *czName = ro_Context.m_czStrings + iOffset;
 
         ro_Context.m_uiCodePos += 6;
 
-        sstring oName(czName);
+        sstring oName(ro_Context.m_czStrings + iOffset);
         CHandler *poHdlr = ro_Context.m_poHdlrMgr->fv_poGetHdlr(oName);
 
         ro_Context.m_poContext->fv_vAddRunningObjRef(*ro_Context.m_poResObj);
-        *(CHandler **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos] = poHdlr;
+        fn_vUnknownInlinedWrite(ro_Context.m_p_ucStack, ro_Context.m_uiStackPos, poHdlr);
         ro_Context.m_uiStackPos += 8;
     }
     else

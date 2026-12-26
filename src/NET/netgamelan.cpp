@@ -175,7 +175,6 @@ int CUnknown004AF1A0::FUN_004AF900(const char *szAddress, unsigned short uwPort)
 
 int CUnknown004AF1A0::FUN_004AFD50(void)
 {
-    clPointerList<clDataList *>::iterator oIt;
     int            iSize = 0;
     clDataList     oList;
     unsigned short uwPort = 0;
@@ -183,7 +182,7 @@ int CUnknown004AF1A0::FUN_004AFD50(void)
     char          *p_cData;
 
     memset(a129_cAddress, 0, sizeof(a129_cAddress));
-    for (oIt = m_oToSend.begin(); oIt != m_oToSend.end();)
+    for (clPointerList<clDataList *>::iterator oIt = m_oToSend.begin(); oIt != m_oToSend.end();)
     {
         (*oIt)->FUN_005582D0(a129_cAddress, 0, 128);
         (*oIt)->FUN_00558520((short *)&uwPort, 1);

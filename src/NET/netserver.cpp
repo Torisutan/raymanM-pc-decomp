@@ -73,6 +73,11 @@ void CUnknown005986F0::FUN_0054EB40(unsigned long ulPlayer)
     }
 }
 
+CUnknown005984E0 *CUnknown005986F0::fv_poUnknown40(unsigned long ulPlayer, const char *szName)
+{
+    return new CUnknown005986D8(ulPlayer, szName, this, fn_poUnknownInlinedSessionWay());
+}
+
 void CUnknown005986F0::fv_vUnknown3C(unsigned long ulPlayer, const char *szName)
 {
     CUnknown00598678::fv_vUnknown3C(ulPlayer, szName);

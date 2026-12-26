@@ -14,11 +14,12 @@ void usnd::CBaseProgInstrs::fs_vError(CProgExecContext &ro_Context, const sstrin
 {
     sstring      oText = sstring("Program: ") + ro_Message;
     char         szText[200];
-    unsigned int uiSize = oText.size();
+    unsigned int uiSize;
 
-    oText.c_str();
-    if (uiSize > sizeof(szText) - 1)
+    if (oText.size() > sizeof(szText) - 1)
         uiSize = sizeof(szText) - 1;
+    else
+        uiSize = oText.size();
     szText[uiSize] = 0;
 }
 
@@ -27,76 +28,80 @@ void usnd::CBaseProgInstrs::fs_vWarning(CProgExecContext &ro_Context, const sstr
 {
     sstring      oText = sstring("Program: ") + ro_Message;
     char         szText[200];
-    unsigned int uiSize = oText.size();
+    unsigned int uiSize;
 
-    oText.c_str();
-    if (uiSize > sizeof(szText) - 1)
+    if (oText.size() > sizeof(szText) - 1)
         uiSize = sizeof(szText) - 1;
+    else
+        uiSize = oText.size();
     szText[uiSize] = 0;
 }
 
 /* 0x00490290 */
 void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Value)
 {
+    int iOffset;
+    CVarAccess *poAccess;
+    TTypedVar<int> *poVar;
+    int iValue;
     unsigned short uwOperand = *(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
 
     switch (uwOperand)
     {
     case eOperandInt:
     {
-        int oValue = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
-        ri_Value = oValue;
-    }
-        ro_Context.m_uiCodePos += 6;
+        iValue = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        ri_Value = iValue;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         return;
+    }
     case eOperandLocal:
     case 14:
     {
-        int oValue = *(int *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
-        ri_Value = oValue;
-    }
-        ro_Context.m_uiCodePos += 6;
+        iValue = *(int *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        ri_Value = iValue;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         return;
+    }
     case eOperandProgGlobal:
     case 8:
     {
-        int oValue = *(int *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
-        ri_Value = oValue;
-    }
-        ro_Context.m_uiCodePos += 6;
+        iValue = *(int *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        ri_Value = iValue;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         return;
+    }
     case eOperandParam:
     {
-        int oValue = *(int *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
-        ri_Value = oValue;
-    }
-        ro_Context.m_uiCodePos += 6;
+        iValue = *(int *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
+        ri_Value = iValue;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         return;
+    }
     case eOperandOutParam:
     case 18:
     {
-        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
+        iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
         case 1:
         {
-            int oValue = *(int *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
-
-            ri_Value = oValue;
+            iValue = *(int *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            ri_Value = iValue;
             bOk = true;
             break;
         }
         case 2:
         {
-            TTypedVar<int> *poVar = (TTypedVar<int> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            poVar = (TTypedVar<int> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eInt)
             {
                 poVar->f_vValueAccessed();
-                int oValue = poVar->m_oValue;
-                ri_Value = oValue;
+                iValue = poVar->m_oValue;
+                ri_Value = iValue;
                 bOk = true;
             }
             break;
@@ -109,27 +114,27 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
             fs_vWarning(ro_Context, oText);
             ri_Value = 0;
         }
-        ro_Context.m_uiCodePos += 6;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         return;
     }
     case 9:
     case 10:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
-        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        poAccess = ro_Context.m_poVarAccess4C;
+        iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Context.m_uiCodePos += 6;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         if (poAccess)
         {
             const char *czName = ro_Context.m_czStrings + iOffset;
-            TTypedVar<int> *poVar = (TTypedVar<int> *)poAccess->fv_poGetVar(czName);
+            poVar = (TTypedVar<int> *)poAccess->fv_poGetVar(czName);
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eInt)
             {
                 poVar->f_vValueAccessed();
-                int oValue = poVar->m_oValue;
-                ri_Value = oValue;
+                iValue = poVar->m_oValue;
+                ri_Value = iValue;
                 bOk = true;
             }
         }
@@ -146,20 +151,18 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
     case 12:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
-        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        poAccess = ro_Context.m_poVarAccess50;
+        iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Context.m_uiCodePos += 6;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         if (poAccess)
         {
             const char *czName = ro_Context.m_czStrings + iOffset;
-            TTypedVar<int> *poVar = (TTypedVar<int> *)poAccess->fv_poGetVar(czName);
+            poVar = (TTypedVar<int> *)poAccess->fv_poGetVar(czName);
 
-            if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eInt)
+            if (poVar && poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eInt)
             {
-                poVar->f_vValueAccessed();
-                int oValue = poVar->m_oValue;
-                ri_Value = oValue;
+                ri_Value = poVar->f_oGetValue();
                 bOk = true;
             }
         }
@@ -187,69 +190,68 @@ void usnd::CBaseProgInstrs::fs_vReadInt(CProgExecContext &ro_Context, int &ri_Va
 /* 0x00490740 */
 void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &rf_Value)
 {
+    CVarAccess *poAccess;
+    const char *czName;
+    TTypedVar<float> *poVar;
+    float fValue;
     unsigned short uwOperand = *(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
 
     switch (uwOperand)
     {
     case eOperandFloat:
     {
-        float fValue = *(float *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
-
+        fValue = *(float *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         rf_Value = fValue;
-    }
-        ro_Context.m_uiCodePos += 6;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         return;
+    }
     case eOperandLocal:
     case 14:
     {
-        float fValue = *(float *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
-
+        fValue = *(float *)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         rf_Value = fValue;
-    }
-        ro_Context.m_uiCodePos += 6;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         return;
+    }
     case eOperandProgGlobal:
     case 8:
     {
-        float fValue = *(float *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
-
+        fValue = *(float *)&ro_Context.m_p_ucGlobals[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         rf_Value = fValue;
-    }
-        ro_Context.m_uiCodePos += 6;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         return;
+    }
     case eOperandParam:
     {
-        float fValue = *(float *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
-
+        fValue = *(float *)&ro_Context.m_p_ucParams[*(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2]];
         rf_Value = fValue;
-    }
-        ro_Context.m_uiCodePos += 6;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         return;
+    }
     case eOperandOutParam:
     case 18:
     {
-        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
         bool bOk = false;
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
         switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
         {
         case 1:
         {
-            float oValue = (float)(*(float *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue * 1.0);
-
-            rf_Value = oValue;
+            fValue = *(float *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            rf_Value = fValue;
             bOk = true;
             break;
         }
         case 2:
         {
-            TTypedVar<float> *poVar = (TTypedVar<float> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            poVar = (TTypedVar<float> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eFloat)
             {
                 poVar->f_vValueAccessed();
-                float oValue = poVar->m_oValue;
-                rf_Value = oValue;
+                fValue = poVar->m_oValue;
+                rf_Value = fValue;
                 bOk = true;
             }
             break;
@@ -262,27 +264,27 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
             fs_vWarning(ro_Context, oText);
             rf_Value = 0.0f;
         }
-        ro_Context.m_uiCodePos += 6;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         return;
     }
     case 9:
     case 10:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        poAccess = ro_Context.m_poVarAccess4C;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Context.m_uiCodePos += 6;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         if (poAccess)
         {
-            const char *czName = ro_Context.m_czStrings + iOffset;
-            TTypedVar<float> *poVar = (TTypedVar<float> *)poAccess->fv_poGetVar(czName);
+            czName = ro_Context.m_czStrings + iOffset;
+            poVar = (TTypedVar<float> *)poAccess->fv_poGetVar(czName);
 
             if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eFloat)
             {
                 poVar->f_vValueAccessed();
-                float oValue = poVar->m_oValue;
-                rf_Value = oValue;
+                fValue = poVar->m_oValue;
+                rf_Value = fValue;
                 bOk = true;
             }
         }
@@ -299,20 +301,18 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
     case 12:
     {
         bool bOk = false;
-        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        poAccess = ro_Context.m_poVarAccess50;
         int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
 
-        ro_Context.m_uiCodePos += 6;
+        ro_Context.fn_vUnknownInlinedNextOperand();
         if (poAccess)
         {
-            const char *czName = ro_Context.m_czStrings + iOffset;
-            TTypedVar<float> *poVar = (TTypedVar<float> *)poAccess->fv_poGetVar(czName);
+            czName = ro_Context.m_czStrings + iOffset;
+            poVar = (TTypedVar<float> *)poAccess->fv_poGetVar(czName);
 
-            if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eFloat)
+            if (poVar && poVar->m_poType->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->m_poType)->f_eGetBaseType() == CBaseVarType::eFloat)
             {
-                poVar->f_vValueAccessed();
-                float oValue = poVar->m_oValue;
-                rf_Value = oValue;
+                rf_Value = poVar->f_oGetValue();
                 bOk = true;
             }
         }
@@ -507,12 +507,12 @@ void usnd::CBaseProgInstrs::fs_vWriteString(CProgExecContext &ro_Context, unsign
     switch (uwOperand)
     {
     case eOperandLocal:
-        rui_Offset = ro_Context.m_uiStackPos - *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        rui_Offset = ro_Context.m_uiStackPos - ro_Context.f_iGetOperand();
         rp_ucBase = ro_Context.m_p_ucStack;
         ro_Context.m_uiCodePos += 6;
         break;
     case eOperandProgGlobal:
-        rui_Offset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        rui_Offset = ro_Context.f_iGetOperand();
         rp_ucBase = ro_Context.m_p_ucGlobals;
         ro_Context.m_uiCodePos += 6;
         break;
@@ -960,8 +960,12 @@ void usnd::CBaseProgInstrs::fs_vReadStringRef(CProgExecContext &ro_Context, sstr
         ro_Context.fn_vUnknownInlinedNextOperand();
         return;
     case eOperandParam:
-        rpo_Value = **(sstring ***)&ro_Context.m_p_ucParams[ro_Context.f_iGetOperand()];
+    {
+        sstring **ppo_Value = *(sstring ***)&ro_Context.m_p_ucParams[ro_Context.f_iGetOperand()];
+
+        rpo_Value = *ppo_Value;
         ro_Context.m_uiCodePos += 6;
+    }
         return;
     default:
     {

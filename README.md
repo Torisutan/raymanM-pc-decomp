@@ -7,38 +7,38 @@ LINK 6.00.8447, `-O2 -Gy`).
 
 ## Status
 
-**`RaymanM.exe`**: 7170 game functions (1,278,743 bytes; C++ unwind funclets and handler stubs, import thunks and the statically linked D3DX8 and IJG JPEG libraries excluded). **6998 are byte-exact** (94.88% of the code) and 24 more are written but not yet exact.
+**`RaymanM.exe`**: 7150 game functions (1,293,090 bytes; C++ unwind funclets and handler stubs, import thunks and the statically linked D3DX8 and IJG JPEG libraries excluded). **7024 are byte-exact** (96.07% of the code) and 5 more are written but not yet exact.
 
 | Module | Written | Byte-exact | Exact bytes |
 |---|---:|---:|---:|
-| NET | 1975 | 1971 | 233,051 |
-| SND | 1435 | 1416 | 177,758 |
-| AI | 1020 | 1020 | 251,615 |
-| GAM | 899 | 898 | 120,243 |
-| GLI | 380 | 380 | 115,070 |
+| NET | 1979 | 1979 | 239,749 |
+| SND | 1435 | 1431 | 186,113 |
+| AI | 1021 | 1021 | 258,163 |
+| GAM | 900 | 899 | 124,994 |
+| GLI | 380 | 380 | 114,664 |
 | ORB | 190 | 190 | 15,598 |
-| IPT | 176 | 176 | 17,099 |
-| AGO | 135 | 135 | 62,279 |
+| IPT | 176 | 176 | 17,522 |
+| AGO | 135 | 135 | 63,197 |
 | MEC | 111 | 111 | 58,941 |
-| FIL | 70 | 70 | 15,078 |
-| INO | 63 | 63 | 12,845 |
-| GEO | 60 | 60 | 12,876 |
-| COL | 55 | 55 | 16,810 |
-| Mat | 49 | 49 | 22,926 |
+| FIL | 71 | 71 | 15,099 |
+| INO | 63 | 63 | 12,903 |
+| GEO | 60 | 60 | 12,982 |
+| COL | 55 | 55 | 16,835 |
+| Mat | 49 | 49 | 24,038 |
 | HIE | 47 | 47 | 9,043 |
 | SCT | 42 | 42 | 8,302 |
 | INT | 31 | 31 | 16,204 |
 | PLD | 26 | 26 | 5,155 |
-| TXT | 25 | 25 | 7,089 |
+| TXT | 25 | 25 | 7,191 |
 | HMU | 24 | 24 | 1,624 |
-| TMR | 22 | 22 | 3,383 |
+| TMR | 22 | 22 | 3,556 |
 | SAI | 21 | 21 | 1,775 |
 | VID | 21 | 21 | 3,153 |
 | IPO | 18 | 18 | 3,548 |
 | MMG | 18 | 18 | 2,244 |
-| MOR | 18 | 18 | 6,565 |
+| MOR | 18 | 18 | 6,670 |
 | VIG | 17 | 17 | 2,597 |
-| GMT | 16 | 16 | 322 |
+| GMT | 16 | 16 | 348 |
 | ISI | 15 | 15 | 2,780 |
 | ERM | 8 | 8 | 818 |
 | SHW | 6 | 6 | 2,536 |
@@ -48,7 +48,7 @@ LINK 6.00.8447, `-O2 -Gy`).
 | MNC | 4 | 4 | 1,026 |
 | MTH | 4 | 4 | 353 |
 | GliGlou | 2 | 2 | 31 |
-| PCS | 2 | 2 | 63 |
+| PCS | 2 | 2 | 80 |
 | PIC | 1 | 1 | 259 |
 
 _Generated on 2026-12-26._

@@ -7790,6 +7790,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00439110": {
+  "name": "fn_vDemoReadCompressedTransform",
+  "src": "src/GAM/specif/PC/Demos.c",
+  "len": 2904,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00439C70": {
   "name": "fn_vDecompressVector",
   "src": "src/GAM/specif/PC/Demos.c",
@@ -19939,8 +19946,8 @@
   "name": "usnd::CProgInstrs::fs_vAssignString",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 201,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048A5E0": {
   "name": "usnd::CProgInstrs::fs_vChar2Float",
@@ -19960,15 +19967,15 @@
   "name": "usnd::CProgInstrs::fs_vChar2String",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 327,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048A7F0": {
   "name": "usnd::CProgInstrs::fs_vConstrString",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 356,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048A960": {
   "name": "usnd::CProgInstrs::fs_vDecChar",
@@ -20065,8 +20072,8 @@
   "name": "usnd::CProgInstrs::fs_vEqString",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 306,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048B120": {
   "name": "usnd::CProgInstrs::fs_vFloat2String",
@@ -20107,8 +20114,8 @@
   "name": "usnd::CProgInstrs::fs_vGeString",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 345,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048B570": {
   "name": "usnd::CProgInstrs::fs_vGtChar",
@@ -20142,15 +20149,15 @@
   "name": "usnd::CProgInstrs::fs_vGtString",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 345,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048B8A0": {
   "name": "usnd::CProgInstrs::fs_vHandlerCall",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 374,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048BA20": {
   "name": "usnd::CProgInstrs::fs_vIncChar",
@@ -20247,8 +20254,8 @@
   "name": "usnd::CProgInstrs::fs_vLeString",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 345,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048C450": {
   "name": "usnd::CProgInstrs::fs_vLogNotInt",
@@ -20310,8 +20317,8 @@
   "name": "usnd::CProgInstrs::fs_vLtString",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 345,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048C920": {
   "name": "usnd::CProgInstrs::fs_vMethodCall",
@@ -20387,8 +20394,8 @@
   "name": "usnd::CProgInstrs::fs_vNeString",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 311,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048CF40": {
   "name": "usnd::CProgInstrs::fs_vNegChar",
@@ -20485,8 +20492,8 @@
   "name": "usnd::CProgInstrs::FUN_0048D510",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 346,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0048D670": {
   "name": "usnd::CProgInstrs::fs_vPushInt",
@@ -21080,15 +21087,15 @@
   "name": "usnd::CBaseProgInstrs::fs_vReadInt",
   "src": "src/SND/sndcbaseproginstrs.cpp",
   "len": 1194,
-  "verdict": "MISMATCH",
-  "diffs": 3
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00490740": {
   "name": "usnd::CBaseProgInstrs::fs_vReadFloat",
   "src": "src/SND/sndcbaseproginstrs.cpp",
   "len": 1125,
-  "verdict": "MISMATCH",
-  "diffs": 3
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00490BB0": {
   "name": "usnd::CBaseProgInstrs::fs_vReadString",
@@ -21101,8 +21108,8 @@
   "name": "usnd::CBaseProgInstrs::fs_vWriteString",
   "src": "src/SND/sndcbaseproginstrs.cpp",
   "len": 320,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x00491450": {
   "name": "usnd::CBaseProgInstrs::fs_vReadObj",
@@ -21129,8 +21136,8 @@
   "name": "usnd::CBaseProgInstrs::fs_vReadStringRef",
   "src": "src/SND/sndcbaseproginstrs.cpp",
   "len": 606,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x004922D0": {
   "name": "usnd::CBaseProgInstrs::fs_vReadEnum",
@@ -26281,15 +26288,15 @@
   "name": "CArenaConnectionList::FUN_004ABE50",
   "src": "src/NET/netgamearena.cpp",
   "len": 454,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x004AC020": {
   "name": "CArenaConnectionList::FUN_004AC020",
   "src": "src/NET/netgamearena.cpp",
   "len": 325,
-  "verdict": "MISMATCH",
-  "diffs": 2
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x004AC170": {
   "name": "CArenaConnectionList::FUN_004AC170",
@@ -26785,8 +26792,8 @@
   "name": "CUnknown004AF1A0::FUN_004AFD50",
   "src": "src/NET/netgamelan.cpp",
   "len": 488,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x004AFF40": {
   "name": "CUnknown004AF1A0::FUN_004AFF40",
@@ -41418,6 +41425,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0054D0A0": {
+  "name": "CUnknown00598620::fv_vUnknown4",
+  "src": "src/NET/netflags.cpp",
+  "len": 524,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0054D2B0": {
   "name": "CUnknown00598620::fv_vUnknown8",
   "src": "src/NET/netflags.cpp",
@@ -41754,6 +41768,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0054E500": {
+  "name": "FUN_0054E500",
+  "src": "src/NET/netplayers.cpp",
+  "len": 193,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0054E5D0": {
   "name": "?_M_erase@?$_Rb_tree@KU?$pair@$$CBKPAVCUnknown005984E0@@@_STL@@U?$_Select1st@U?$pair@$$CBKPAVCUnknown005984E0@@@_STL@@@2@U?$less@K@2@V?$CUnknownAllocator@U?$pair@$$CBKPAVCUnknown005984E0@@@_STL@@@@@_STL@@AAEXPAU?$_Rb_tree_node@U?$pair@$$CBKPAVCUnknown005984E0@@@_STL@@@2@@Z",
   "src": "src/NET/netplayers.cpp",
@@ -41849,6 +41870,13 @@
   "name": "CUnknown005986F0::FUN_0054EB40",
   "src": "src/NET/netserver.cpp",
   "len": 39,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054EB70": {
+  "name": "CUnknown005986F0::fv_poUnknown40",
+  "src": "src/NET/netserver.cpp",
+  "len": 116,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -46913,6 +46941,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00563F80": {
+  "name": "clAsyncDBQuery::FUN_00563F80",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
+  "len": 754,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00564280": {
   "name": "LocInit@netgamedbfields$init",
   "src": "src/NET/netgamedbfields.cpp",
@@ -48450,8 +48485,8 @@
   "name": "CUnknown0056DC80::FUN_0056E690",
   "src": "src/NET/netgamegsmessage.cpp",
   "len": 498,
-  "verdict": "MISMATCH",
-  "diffs": 1
+  "verdict": "EXACT",
+  "diffs": 0
  },
  "0x0056E890": {
   "name": "CUnknown0056DC80::FUN_0056E890",

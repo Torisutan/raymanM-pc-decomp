@@ -979,7 +979,10 @@ bool CUnknown0056DC80::FUN_0056E690(void)
         if (!FUN_0056E890())
             return false;
         FUN_0056E930();
-        if (m_poProtocol->fn_iGetIdleTimeInlined() > m_iUnknown34 && m_bUnknown40)
+
+        int iIdleTime = m_poProtocol->fn_iGetIdleTimeInlined();
+
+        if (iIdleTime > m_iUnknown34 && m_bUnknown40)
         {
             clDataList   oList;
             clGSMessage *po_Message;
@@ -988,7 +991,10 @@ bool CUnknown0056DC80::FUN_0056E690(void)
             FUN_0056E410(po_Message);
             delete po_Message;
         }
-        if (fn_iGetErrorInlined())
+
+        int iError = fn_iGetErrorInlined();
+
+        if (iError)
             return false;
     }
     if (m_poUDP)

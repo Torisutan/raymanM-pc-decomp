@@ -300,6 +300,7 @@ public:
     virtual void fv_vUnknown58(void) {}
     virtual void fv_vUnknown5C(void);
     void FUN_0054E150(unsigned long ulPlayer, unsigned long ulUnknown, const char *szName);
+    CUnknown0059852C *fn_poUnknownInlinedSessionWay(void) { return m_poWay; }
     int               m_iState;
     unsigned long     m_ulUnknown8;
     unsigned long     m_ulUnknownC;

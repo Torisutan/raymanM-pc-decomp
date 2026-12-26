@@ -86,13 +86,14 @@ extern HIE_tdstSuperObject *GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *);
 extern void fn_v_TranslateOneSpoImmediateTeleportation(HIE_tdstSuperObject *_hSpo, MTH3D_tdstVector *_p_stTranslation);
 __inline float fn_fUncompressNumber(short sValue);
 
-short fn_sCompressNumber(float xValue)
+__inline short fn_sCompressNumber(float xValue)
 {
     char szBuffer[80];
     unsigned int ulValue;
     unsigned int sign_bit;
     int expf;
     unsigned int mantissa;
+    short sValue;
 
     ulValue = *(unsigned int *)&xValue;
     sign_bit = ulValue & 0x80000000;
@@ -115,10 +116,14 @@ short fn_sCompressNumber(float xValue)
         expf += 15;
         expf <<= 10;
     }
-    ulValue = (mantissa >> 13);
-    ulValue |= (sign_bit >> 16);
+    sign_bit >>= 16;
+    mantissa >>= 13;
+    ulValue = 0;
+    ulValue |= sign_bit;
     ulValue |= expf;
-    return (short)ulValue;
+    ulValue |= mantissa;
+    sValue = (short)ulValue;
+    return sValue;
 }
 
 void fn_vDecompressTransform(MAT_tdstTransformation *_p_stMatrix, tdstDemoCompressedTransform *_p_stCompressedTransform)
@@ -164,6 +169,169 @@ __inline float fn_fUncompressNumber(short sValue)
     ulValue |= expf;
     ulValue |= sign_bit;
     return *(float *)&ulValue;
+}
+
+/* 0x00439110 */
+extern void MAT_fn_vQuatToMatrix(MTH4D_tdstMatrix *_p_stMatrix, float _xX, float _xY, float _xZ, float _xW);
+void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform *_p_stCompressedTransform)
+{
+    short *p_coef;
+
+    memset(_p_stCompressedTransform, 0, 42);
+    p_coef = _p_stCompressedTransform->a_sCoef;
+    memcpy(&_p_stCompressedTransform->uwType, gp_DEMO_CurrentPosInMemory, 2);
+    gp_DEMO_CurrentPosInMemory += 2;
+    switch (_p_stCompressedTransform->uwType)
+    {
+    case 1:
+        p_coef[19] = 0x3C00;
+        p_coef[18] = 0x3C00;
+        p_coef[17] = 0x3C00;
+        p_coef[16] = 0x3C00;
+        p_coef[15] = 0x3C00;
+        p_coef[10] = 0x3C00;
+        p_coef[5] = 0x3C00;
+        p_coef[0] = 0x3C00;
+        break;
+    case 2:
+        p_coef[19] = 0x3C00;
+        p_coef[18] = 0x3C00;
+        p_coef[17] = 0x3C00;
+        p_coef[16] = 0x3C00;
+        p_coef[15] = 0x3C00;
+        p_coef[10] = 0x3C00;
+        p_coef[5] = 0x3C00;
+        p_coef[0] = 0x3C00;
+        memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        break;
+    case 3:
+        memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
+        memcpy(p_coef, gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        p_coef[0] = p_coef[5] = p_coef[10] = p_coef[15] = p_coef[16] = p_coef[17] = p_coef[18] = p_coef[19] = p_coef[0];
+        break;
+    case 4:
+        memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
+        memcpy(&p_coef[16], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        p_coef[0] = p_coef[16];
+        p_coef[5] = p_coef[17];
+        p_coef[10] = p_coef[18];
+        break;
+    case 5:
+    {
+        MTH4D_tdstMatrix stMatrix;
+        MTH4D_tdstVector *p_stVector;
+        float xTemp;
+        memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
+        memcpy(p_coef, gp_DEMO_CurrentPosInMemory, 8);
+        gp_DEMO_CurrentPosInMemory += 8;
+        MAT_fn_vQuatToMatrix(&stMatrix, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+        p_coef = _p_stCompressedTransform->a_sCoef;
+        p_stVector = &stMatrix.stCol_0;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_stVector = &stMatrix.stCol_1;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_stVector = &stMatrix.stCol_2;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_coef = _p_stCompressedTransform->a_sCoef;
+        p_coef[19] = 0x3C00;
+        p_coef[18] = 0x3C00;
+        p_coef[17] = 0x3C00;
+        p_coef[16] = 0x3C00;
+        break;
+    }
+    case 6:
+    {
+        MTH4D_tdstMatrix stMatrix;
+        float xScale;
+        MTH4D_tdstVector *p_stVector;
+        float xTemp;
+        memcpy(&_p_stCompressedTransform->a_sCoef[12], gp_DEMO_CurrentPosInMemory, 6);
+        gp_DEMO_CurrentPosInMemory += 6;
+        _p_stCompressedTransform->a_sCoef[15] = 0x3C00;
+        memcpy(&_p_stCompressedTransform->a_sCoef[16], gp_DEMO_CurrentPosInMemory, 2);
+        gp_DEMO_CurrentPosInMemory += 2;
+        memcpy(p_coef, gp_DEMO_CurrentPosInMemory, 8);
+        gp_DEMO_CurrentPosInMemory += 8;
+        MAT_fn_vQuatToMatrix(&stMatrix, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+        xScale = fn_fUncompressNumber(_p_stCompressedTransform->a_sCoef[16]);
+        FUN_00524F30(&stMatrix.stCol_0, xScale, &stMatrix.stCol_0);
+        stMatrix.stCol_0.xW = 0.0f;
+        FUN_00524F30(&stMatrix.stCol_1, xScale, &stMatrix.stCol_1);
+        stMatrix.stCol_1.xW = 0.0f;
+        FUN_00524F30(&stMatrix.stCol_2, xScale, &stMatrix.stCol_2);
+        stMatrix.stCol_2.xW = 0.0f;
+        p_coef = _p_stCompressedTransform->a_sCoef;
+        p_stVector = &stMatrix.stCol_0;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_stVector = &stMatrix.stCol_1;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_stVector = &stMatrix.stCol_2;
+        xTemp = p_stVector->xX;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xY;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xZ;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        xTemp = p_stVector->xW;
+        *p_coef++ = fn_sCompressNumber(xTemp);
+        p_coef = _p_stCompressedTransform->a_sCoef;
+        p_coef[17] = p_coef[18] = p_coef[16];
+        p_coef[19] = 0x3C00;
+        break;
+    }
+    case 7:
+        memcpy(_p_stCompressedTransform, gp_DEMO_CurrentPosInMemory, 42);
+        gp_DEMO_CurrentPosInMemory += 42;
+        break;
+    case 8:
+        memcpy(_p_stCompressedTransform, gp_DEMO_CurrentPosInMemory, 42);
+        gp_DEMO_CurrentPosInMemory += 42;
+        break;
+    }
 }
 
 void fn_vDecompressVector(MTH3D_tdstVector *_p_stVector, signed char *_p_cCompressedVector, MTH3D_tdstVector *_p_stPreviousVector)
