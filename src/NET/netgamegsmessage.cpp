@@ -39,6 +39,54 @@ void FUN_0056FE10(char *p_cData, int iSize)
         p_cData[i] ^= (char)(i - 0x77);
 }
 
+void FUN_0056FE40(char *p_cData, int iSize)
+{
+    double dSide;
+    int    iSide;
+    int    iLine;
+    int    iColumn;
+    int    i;
+    int    iNb;
+    short *p_wSquare;
+
+    FUN_0056FE10(p_cData, iSize);
+    dSide = sqrt(iSize);
+    iSide = (int)dSide;
+    if (iSide < dSide)
+        iSide++;
+    iNb = iSide * iSide;
+    p_wSquare = (short *)FUN_0049CB30(iNb * sizeof(short));
+    memset(p_wSquare, -1, iNb * sizeof(short));
+    iLine = 0;
+    iColumn = 0;
+    for (i = 0; i < iSize; i++)
+    {
+        if (iColumn >= iSide)
+        {
+            iColumn = iLine + 2;
+            iLine = iSide - 1;
+        }
+        else if (iLine < 0)
+        {
+            iLine = iColumn;
+            iColumn = 0;
+        }
+        p_wSquare[iLine * iSide + iColumn] = (unsigned char)p_cData[i];
+        iLine--;
+        iColumn++;
+    }
+    i = 0;
+    for (iLine = 0; iLine < iSide; iLine++)
+    {
+        for (iColumn = 0; iColumn < iSide; iColumn++)
+        {
+            if (p_wSquare[iLine * iSide + iColumn] != -1)
+                p_cData[i++] = (char)p_wSquare[iLine * iSide + iColumn];
+        }
+    }
+    FUN_0049CB70(p_wSquare);
+}
+
 void FUN_0056FF30(char *p_cData, int iSize)
 {
     double dSide;

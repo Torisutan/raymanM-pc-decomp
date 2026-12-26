@@ -717,6 +717,19 @@ short __stdcall TMR_fn_wWait( unsigned long ulTimeToWait )
     return (0);
 }
 
+/* 0x0053EEB0 */
+
+void __cdecl TMR_PC_fn_vReadTSC(unsigned __int64 *p_uOut)
+{
+    __asm
+    {
+        rdtsc
+        mov  ebx, p_uOut
+        mov  dword ptr [ebx], eax
+        mov  dword ptr [ebx + 4], edx
+    }
+}
+
 
 unsigned long __cdecl TMR_PC_fn_ulCalibrateTscFreq(void)
 {
@@ -921,6 +934,22 @@ unsigned long __cdecl TMR_PC_fn_bHasCPUID(void)
     }
 
     return ulResult;
+}
+
+/* 0x0053F220 */
+
+unsigned long __cdecl TMR_PC_fn_ulGetCPUSignature(void)
+{
+    unsigned long ulSig;
+
+    __asm
+    {
+        mov  eax, 1
+        _emit 0x0F
+        _emit 0xA2
+        mov  ulSig, eax
+    }
+    return ulSig;
 }
 
 

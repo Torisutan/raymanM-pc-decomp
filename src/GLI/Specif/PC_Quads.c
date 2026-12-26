@@ -870,6 +870,78 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
     GLI_g_bDrawingSprites = 0;
 }
 
+IDirect3DVertexBuffer8 *FUN_004273F0(long lNbQuads)
+{
+    IDirect3DVertexBuffer8 *p_stVertexBuffer;
+    D3DVERTEXBUFFER_DESC stDesc;
+    HRESULT hResult;
+
+    stDesc.Usage = 0x200;
+    if (!FUN_0040E6D0())
+        stDesc.Usage = 0x210;
+    stDesc.Size = lNbQuads * sizeof(GLI_tdstSpriteVertex);
+    stDesc.FVF = 0x142;
+    stDesc.Pool = 0;
+
+    GLI_g_stObjectCounters.lNbVertexBuffersCreated++;
+    hResult = GLI_g_p_stD3DDevice->lpVtbl->CreateVertexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.FVF, stDesc.Pool, &p_stVertexBuffer);
+    if (hResult < 0)
+    {
+        FUN_0040E8E0(hResult);
+        return NULL;
+    }
+    return p_stVertexBuffer;
+}
+
+IDirect3DIndexBuffer8 *FUN_00427450(long lNbQuads)
+{
+    IDirect3DIndexBuffer8 *p_stIndexBuffer;
+    unsigned short *p_uwIndex = NULL;
+    D3DINDEXBUFFER_DESC stDesc;
+    unsigned long ulNbVertices;
+    unsigned long i;
+    HRESULT hResult;
+
+    ulNbVertices = lNbQuads * 4;
+    stDesc.Usage = 0x200;
+    if (!FUN_0040E6D0())
+        stDesc.Usage = 0x210;
+    stDesc.Format = 0x65;
+    stDesc.Pool = 2;
+    stDesc.Size = ulNbVertices * 6 / 4 * sizeof(short);
+    GLI_g_stObjectCounters.lNbIndexBuffersCreated++;
+    hResult = GLI_g_p_stD3DDevice->lpVtbl->CreateIndexBuffer(GLI_g_p_stD3DDevice, stDesc.Size, stDesc.Usage, stDesc.Format, stDesc.Pool, &p_stIndexBuffer);
+    if (hResult < 0)
+    {
+        FUN_0040E8E0(hResult);
+        return NULL;
+    }
+    if (p_stIndexBuffer->lpVtbl->Lock(p_stIndexBuffer, 0, 0, (BYTE **)&p_uwIndex, 0x2000) < 0)
+    {
+        GLI_g_stObjectCounters.lNbElementsReleased++;
+        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        return NULL;
+    }
+    if (p_uwIndex == NULL)
+        return NULL;
+    for (i = 0; i < ulNbVertices * 6 / 24; i++)
+    {
+        p_uwIndex[i * 6] = (unsigned short)(i * 4);
+        p_uwIndex[i * 6 + 1] = (unsigned short)(i * 4 + 1);
+        p_uwIndex[i * 6 + 2] = (unsigned short)(i * 4 + 2);
+        p_uwIndex[i * 6 + 3] = (unsigned short)(i * 4);
+        p_uwIndex[i * 6 + 4] = (unsigned short)(i * 4 + 2);
+        p_uwIndex[i * 6 + 5] = (unsigned short)(i * 4 + 3);
+    }
+    if (p_stIndexBuffer->lpVtbl->Unlock(p_stIndexBuffer) < 0)
+    {
+        GLI_g_stObjectCounters.lNbElementsReleased++;
+        p_stIndexBuffer->lpVtbl->Release(p_stIndexBuffer);
+        return NULL;
+    }
+    return p_stIndexBuffer;
+}
+
 /* 0x00427870 */
 void GLI_vDisplaySerialParticleRain(GLD_tdstViewportAttributes *p_stViewportAttributes, AGO2_RainParticle *pParticleArray, int NumberOfParticles, void *pMaterial, float sx, float sy)
 {

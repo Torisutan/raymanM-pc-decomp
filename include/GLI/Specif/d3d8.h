@@ -256,6 +256,15 @@ typedef struct _D3DVERTEXBUFFER_DESC
     DWORD     FVF;
 } D3DVERTEXBUFFER_DESC;
 
+typedef struct _D3DINDEXBUFFER_DESC
+{
+    D3DFORMAT Format;
+    DWORD     Type;
+    DWORD     Usage;
+    DWORD     Pool;
+    UINT      Size;
+} D3DINDEXBUFFER_DESC;
+
 struct IDirect3DVertexBuffer8Vtbl
 {
     D3D_SLOT(0); D3D_SLOT(1);

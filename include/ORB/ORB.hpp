@@ -24,6 +24,7 @@ public:
     void FUN_005540A0(unsigned char ucFlag);
     void FUN_005540B0(unsigned char ucFlag);
     bool FUN_005540D0(unsigned char ucFlag);
+    float fn_xUnknownInlined1C(void) { return m_xUnknown1C; }
     long             m_lId;
     long             m_lButtonSet;
     unsigned char    m_ucUnknownC;

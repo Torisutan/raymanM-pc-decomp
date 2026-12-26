@@ -656,6 +656,227 @@ int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd)
     return 0;
 }
 
+static unsigned long GAM_PC_g_ulUnknown5C006C = 0;
+static unsigned long GAM_PC_g_ulUnknown5C0070 = 0;
+static unsigned long GAM_PC_g_ulUnknown5AC400 = 1;
+
+LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+{
+    LRESULT lResult = -1;
+    int     iHandled = 0;
+    int     iAction = 0;
+
+    switch (uMsg)
+    {
+        case WM_SETFOCUS:
+            GAM_PC_g_ulUnknown5AC400 = 1;
+            break;
+
+        case WM_ACTIVATE:
+            if (wParam == 0)
+                iAction = 1;
+            break;
+
+        case WM_MOVE:
+        case WM_SIZE:
+            if (GAM_PC_g_ulPausePending != 0 && GAM_PC_g_ulPauseFlag == 0)
+            {
+                lResult = 0;
+                FUN_00401B70();
+                iHandled = 1;
+            }
+            break;
+
+        case WM_CLOSE:
+            PostMessageA((HWND)*g_hWnd, WM_DESTROY, 0, 0);
+            iHandled = 1;
+            lResult = 1;
+            break;
+
+        case WM_DESTROY:
+            iAction = 3;
+            break;
+
+        case WM_ACTIVATEAPP:
+            if (GAM_PC_g_ulNoPauseThisTime == 0)
+                iAction = wParam ? 2 : 1;
+            else
+                iHandled = 1;
+            break;
+
+        case WM_GETMINMAXINFO:
+        {
+            int iCySize = GetSystemMetrics(SM_CYSIZE);
+            MINMAXINFO *p_stMinMax = (MINMAXINFO *)lParam;
+
+            if (p_stMinMax->ptMinTrackSize.x < 50)
+                p_stMinMax->ptMinTrackSize.x = 50;
+            p_stMinMax->ptMinTrackSize.y = iCySize + 50;
+            lResult = 0;
+            iHandled = 0;
+            break;
+        }
+
+        case WM_SETCURSOR:
+            if (GAM_PC_g_ulPausePending != 0 && GAM_PC_g_ulPauseFlag != 0)
+            {
+                SetCursor(NULL);
+                iHandled = 1;
+                lResult = 1;
+            }
+            break;
+
+        case WM_KEYUP:
+            switch (wParam)
+            {
+                case VK_LWIN:
+                case VK_RWIN:
+                    iAction = 1;
+                    break;
+                case VK_APPS:
+                    iHandled = 1;
+                    lResult = 0;
+                    break;
+            }
+            break;
+
+        case WM_SYSKEYUP:
+            switch (wParam)
+            {
+                case VK_F4:
+                    iAction = 3;
+                    break;
+                case VK_RETURN:
+                    if (GAM_PC_g_ulPausePending != 0)
+                    {
+                        iHandled = GAM_PC_fn_ulDispatchWmActivate();
+                        IPT_fn_vActivateAllEntryElements();
+                    }
+                    break;
+                case VK_TAB:
+                    if (GAM_PC_g_ulUnknown5C006C == 0)
+                        iAction = 1;
+                    break;
+            }
+            break;
+
+        case WM_NCMOUSEMOVE:
+            if (GAM_PC_g_ulPausePending != 0 && GAM_PC_g_ulPauseFlag != 0)
+            {
+                iHandled = 1;
+                lResult = 0;
+            }
+            break;
+
+        case WM_NCLBUTTONDOWN:
+        case WM_NCLBUTTONUP:
+        case WM_NCLBUTTONDBLCLK:
+        case WM_NCRBUTTONDOWN:
+        case WM_NCRBUTTONUP:
+        case WM_NCRBUTTONDBLCLK:
+        case WM_NCMBUTTONDOWN:
+        case WM_NCMBUTTONUP:
+        case WM_NCMBUTTONDBLCLK:
+            iHandled = 1;
+            lResult = 0;
+            break;
+
+        case WM_SYSKEYDOWN:
+            switch (wParam)
+            {
+                case VK_RETURN:
+                    IPT_fn_vResetInputEntry();
+                    IPT_fn_vDesactivateAllEntryElements();
+                    break;
+
+                case VK_MENU:
+                    if (!(lParam & 0x40000000))
+                        GAM_PC_g_ulUnknown5C006C = GAM_PC_g_ulUnknown5C0070;
+                    if (GAM_PC_g_ulPausePending != 0 && GAM_PC_g_ulPauseFlag != 0)
+                    {
+                        iHandled = 1;
+                        lResult = 0;
+                    }
+                    break;
+            }
+            break;
+
+        case WM_SYSCOMMAND:
+            switch (wParam)
+            {
+                case SC_SIZE:
+                case SC_MOVE:
+                case SC_KEYMENU:
+                    if (GAM_PC_g_ulPausePending != 0 && GAM_PC_g_ulPauseFlag != 0)
+                    {
+                        iHandled = 1;
+                        lResult = 0;
+                    }
+                    break;
+
+                case SC_CLOSE:
+                    PostMessageA((HWND)*g_hWnd, WM_DESTROY, 0, 0);
+                    iHandled = 1;
+                    lResult = 1;
+                    break;
+
+                case SC_MINIMIZE:
+                    iHandled = 0;
+                    break;
+
+                case SC_SCREENSAVE:
+                case SC_MONITORPOWER:
+                    iHandled = 1;
+                    break;
+            }
+            break;
+
+        case WM_USER:
+            iHandled = GAM_PC_fn_vDispatchWmUser(wParam, lParam);
+            break;
+
+        case WM_POWER:
+        case WM_POWERBROADCAST:
+            iHandled = GAM_PC_fn_vHandleWmPowerBroadcast(wParam, lParam, &lResult);
+            break;
+    }
+
+    if (iAction != 0)
+    {
+        if (iAction == 3)
+        {
+            if (GAM_PC_g_ulUnknown5C0070 != 2)
+            {
+                ShowCursor(TRUE);
+                GAM_PC_fn_vSignalEngineAndPostQuit();
+                GAM_PC_g_ulUnknown5C0070 = 2;
+            }
+        }
+        else if (iAction == 1)
+        {
+            if (GAM_PC_g_ulUnknown5C0070 == 0)
+            {
+                iHandled = GAM_PC_fn_vEnterPauseOnDeactivate(1);
+                GAM_PC_g_ulUnknown5C0070 = 1;
+                GAM_PC_g_ulUnknown5AC400 = 0;
+            }
+        }
+        else if (iAction == 2)
+        {
+            if (GAM_PC_g_ulUnknown5C0070 == 1 && GAM_PC_g_ulUnknown5AC400 != 0)
+            {
+                iHandled = GAM_PC_fn_vRestoreEngineOnActivate();
+                GAM_PC_g_ulUnknown5C0070 = 0;
+                GAM_PC_g_ulUnknown5C006C = 1;
+            }
+        }
+    }
+
+    if (iHandled == 0)
+        return DefWindowProcA(hWnd, uMsg, wParam, lParam);
+    return lResult;
+}
+
 #include "GLD/GLD_Pub.h"
 
 #include "MMG/CpaMmg.h"
