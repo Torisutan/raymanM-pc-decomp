@@ -1,3 +1,4 @@
+#include "SND/sndcboolrefparam.hpp"
 #include "SND/sndcwavresdata.hpp"
 
 using namespace usnd;
@@ -31,6 +32,25 @@ usnd::CPCStreamWavResObj::CPCStreamWavResObj(CPCWavResData &ro_ResData)
 
         m_poSource = new CUnknown0047D660(m_poFlow, st_Format, po_Edi->m_p_stMpegInfo->m_uiNbSamples, po_Edi->m_p_stMpegInfo->m_uiOffset);
     }
+}
+
+usnd::CPCStreamWavResObj::~CPCStreamWavResObj()
+{
+    if (m_pvHandle)
+    {
+        m_poSample->fv_vUnknownC(m_pvHandle);
+        m_pvHandle = NULL;
+    }
+    if (m_poEndTarget)
+        m_poEndTarget->fv_vUnknown1(this, NULL);
+    if (m_poSample)
+    {
+        delete m_poSample;
+        m_poSample = NULL;
+    }
+    delete m_poFile;
+    delete m_poSource;
+    delete m_poFlow;
 }
 
 void usnd::CPCStreamWavResObj::FUN_0047C920(CPCStreamWavResObj *po_Other)
@@ -92,6 +112,145 @@ void usnd::CPCStreamWavResObj::fv_vNotify(void *pv_Sender, void *pv_Param)
         if (po_Sample)
             ((CUnknown00486E80 *)po_Sample)->m_oMarkers.FUN_004A6360(m_poFlow->fv_uiGetPos());
     }
+}
+
+void usnd::CPCStreamWavResObj::fv_vExecCmd(unsigned int uiCmd, void *pv_Param)
+{
+    m_oCritSect.f_vEnter();
+    switch (uiCmd)
+    {
+    case 0:
+        fv_vPlay();
+        break;
+    case 1:
+        if (m_poEndTarget)
+        {
+            m_poEndTarget->fv_vUnknown1(this, NULL);
+            m_poEndTarget = NULL;
+        }
+        CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
+        break;
+    case 4:
+        ((CBoolRefParam *)pv_Param)->f_vSetValue(fv_bIsPlaying());
+        break;
+    case 0x3E8:
+        m_poNext = *(CPCStreamWavResObj **)pv_Param;
+        break;
+    case 0x3E9:
+        if (m_poNext)
+        {
+            CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
+            CNotifTarget *po_Target = *(CNotifTarget **)pv_Param;
+
+            if (m_poEndTarget)
+                m_poEndTarget->fv_vUnknown1(this, NULL);
+            m_poEndTarget = po_Target;
+            if (m_poSample)
+                ((CUnknown00486E80 *)m_poSample)->m_oMarkers.FUN_00486720(this, NULL);
+            else
+                m_poLoopTarget = this;
+        }
+        break;
+    case 0x3EA:
+    {
+        CPCStreamWavResObj *po_Other = *(CPCStreamWavResObj **)pv_Param;
+        CUnknown00486E80 *po_Stream = ((CUnknown00486E80 *)m_poSample);
+
+        po_Stream->m_oMarkers.FUN_00486880();
+        po_Stream->m_oMarkers2.FUN_00486880();
+        po_Other->FUN_0047C920(this);
+        m_poSample = NULL;
+        m_pvHandle = NULL;
+        break;
+    }
+    case 0x3EE:
+    {
+        CWaveFileIdObj *po_File = ((CPCWavResData &)f_roGetResData()).m_oWaveFile;
+        const sstring *po_Name = ((tdstMarkerTarget *)pv_Param)->m_po_Name;
+        CNotifTarget *po_Target = ((tdstMarkerTarget *)pv_Param)->m_poTarget;
+
+        for (smultimap<unsigned int, sstring, less<unsigned int> >::iterator o_It = po_File->m_poEdiWaveFile->m_oMarkers.begin(); o_It != po_File->m_poEdiWaveFile->m_oMarkers.end(); ++o_It)
+        {
+            sstring &ro_Name = (*o_It).second;
+            unsigned int uiPos = (*o_It).first;
+
+            if (m_poSample && ro_Name == *po_Name)
+                ((CUnknown00486E80 *)m_poSample)->m_oMarkers.FUN_00486590(uiPos, po_Target, &ro_Name);
+            else if (ro_Name == *po_Name)
+                m_oMarkers.insert(tdoMarkers::V(uiPos, CMarkerNotifInfo(po_Target, &ro_Name)));
+        }
+        break;
+    }
+    case 0x3EF:
+    {
+        CEdiWaveFile *po_Edi = ((CWaveFileIdObj *)((CPCWavResData &)f_roGetResData()).m_oWaveFile)->m_poEdiWaveFile;
+        const sstring *po_Name = *(const sstring **)pv_Param;
+
+        for (smultimap<unsigned int, sstring, less<unsigned int> >::iterator o_It = po_Edi->m_oMarkers.begin(); o_It != po_Edi->m_oMarkers.end(); ++o_It)
+            if ((*o_It).second == *po_Name)
+            {
+                unsigned int uiPos = (*o_It).first;
+                unsigned int uiOffset = po_Edi->m_p_stFormat->wBitsPerSample / 8 * po_Edi->m_p_stFormat->nChannels * uiPos;
+
+                if (m_poSample)
+                    ((CUnknown00486E80 *)m_poSample)->m_oMarkers.FUN_004A6360(uiPos);
+                else
+                    m_iPos = uiPos;
+                m_poFlow->fv_uiSetPos(uiOffset, CFlow::E_Begin);
+                break;
+            }
+        break;
+    }
+    case 0x3F0:
+    {
+        CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
+
+        m_poLoopTarget = *(CNotifTarget **)pv_Param;
+        if (m_poSample)
+            ((CUnknown00486E80 *)m_poSample)->m_oMarkers.FUN_00486720(this, NULL);
+        break;
+    }
+    case 0x3F1:
+    {
+        CPCWavResData &ro_ResData = (CPCWavResData &)f_roGetResData();
+
+        m_poFlow->fv_uiSetPos(0, CFlow::E_Begin);
+
+        CUnknown0046FD30 *po_Sample = m_poSample;
+
+        if (po_Sample)
+            ((CUnknown00486E80 *)po_Sample)->m_oMarkers.FUN_004A6360(m_poFlow->fv_uiGetPos());
+        break;
+    }
+    case 0x3F2:
+    {
+        CNotifTarget *po_Target = *(CNotifTarget **)pv_Param;
+
+        if (m_poSample)
+            FUN_0047D050(NULL, po_Target);
+        else
+            m_poAllTarget = po_Target;
+        break;
+    }
+    case 0x3F3:
+    {
+        const sstring *po_Name = ((tdstMarkerTarget *)pv_Param)->m_po_Name;
+        CNotifTarget *po_Target = ((tdstMarkerTarget *)pv_Param)->m_poTarget;
+
+        if (m_poSample)
+            FUN_0047D050(po_Name, po_Target);
+        else
+        {
+            m_poNameTarget = po_Target;
+            m_poName = po_Name;
+        }
+        break;
+    }
+    default:
+        CWavResObj::fv_vExecCmd(uiCmd, pv_Param);
+        break;
+    }
+    m_oCritSect.f_vLeave();
 }
 
 void usnd::CPCStreamWavResObj::FUN_0047D050(const sstring *po_Name, CNotifTarget *po_Target)

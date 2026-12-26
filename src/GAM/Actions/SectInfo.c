@@ -216,6 +216,40 @@ void fn_vSectInfoDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTree
 }
 
 
+
+static __inline long HIE_fn_lGetNumberOfChildren(HIE_tdxHandleToSuperObject _hSprObj)
+{
+	return HIE_M_lGetNumberOfChildren(_hSprObj);
+}
+
+
+void fn_vSectInfoInitForSingleCharacter(HIE_tdxHandleToSuperObject hCharacter,struct MTH3D_tdstVector_ *hPosition)
+{
+	HIE_tdxHandleToSuperObject testSO;
+	MS_tdxHandleToSectInfo hSectInfo;
+	MS_tdxHandleToMSLight hLight;
+
+	hSectInfo = M_GetMSHandle(hCharacter,SectInfo);
+
+	testSO = (HIE_tdxHandleToSuperObject)SECT_fn_hResearchInWhatSectorIAm(SECT_hFatherSector,hPosition);
+
+
+	hSectInfo->hCurrentSector = testSO ? testSO : HIE_fn_hGetChildNumber(SECT_hFatherSector,HIE_fn_lGetNumberOfChildren(SECT_hFatherSector)-1);
+
+	SECT_fn_vSetCharacterPointerInCharacterList(hSectInfo->hNodeInSector, hCharacter);
+
+	if( (hLight = M_GetMSHandle(hCharacter,MSLight)) != 0 )
+	{
+		SECT_fn_vSetHandleOfLightsInDNMLightsList(
+			fn_hMSLightGetLightNodeInSector(hLight),
+			fn_p_stMSLightGetLight(hLight)
+			);
+	}
+
+
+	fn_vInsertObjectInSectorList(hSectInfo->hCurrentSector,hCharacter);
+}
+
 /* 0x00437210 */
 void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter)
 {

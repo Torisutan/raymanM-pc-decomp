@@ -15,6 +15,72 @@ usnd::CResObjState::~CResObjState()
         delete m_poObj;
 }
 
+void usnd::CResObjState::f_vScanAvailableCommands(void)
+{
+    const CCmdInterface &ro_Commands = m_poObj->m_roResType.m_oCommands;
+    static const sstring so_Playable("Playable");
+    static const sstring so_Res2D("Res2D");
+    static const sstring so_Res3D("Res3D");
+
+    m_bPlayable = ro_Commands.FUN_00482B00(so_Playable) != 0;
+    m_bRes2D = ro_Commands.FUN_00482B00(so_Res2D) != 0;
+
+    CBoolRefParam oValue;
+
+    m_poObj->fv_vExecCmd(0x17, &oValue);
+    m_bUnknown16 = oValue.f_bGetValue();
+    m_poObj->fv_vExecCmd(0x16, &oValue);
+    if (oValue.f_bGetValue())
+    {
+        m_bRes3D = true;
+        ro_Commands.FUN_00482B00(so_Res3D);
+    }
+    else
+        m_bRes3D = false;
+
+    static const sstring so_ProgramResData("CProgramResData");
+
+    if (m_poParent)
+    {
+        m_bParentCmds = m_poParent->m_roResType.m_oDataClassName == so_ProgramResData;
+        if (m_bParentCmds)
+        {
+            CBoolRefParam oDone;
+            tdstParentCmd stCmd;
+            unsigned int  uiCmd;
+
+            stCmd.m_p_uiCmd = &uiCmd;
+            stCmd.m_pvParam = &oDone;
+            m_bUnknown18 = true;
+            uiCmd = 6;
+            m_poParent->fv_vExecCmd(0x3EA, &stCmd);
+            if (oDone.f_bGetValue() == true)
+                m_bUnknown18 = false;
+            if (m_bUnknown18)
+            {
+                uiCmd = 9;
+                m_poParent->fv_vExecCmd(0x3EA, &stCmd);
+                if (oDone.f_bGetValue() == true)
+                    m_bUnknown18 = false;
+            }
+            if (m_bUnknown18)
+            {
+                uiCmd = 12;
+                m_poParent->fv_vExecCmd(0x3EA, &stCmd);
+                if (oDone.f_bGetValue() == true)
+                    m_bUnknown18 = false;
+            }
+            if (m_bUnknown18)
+            {
+                uiCmd = 14;
+                m_poParent->fv_vExecCmd(0x3EA, &stCmd);
+                if (oDone.f_bGetValue() == true)
+                    m_bUnknown18 = false;
+            }
+        }
+    }
+}
+
 char usnd::CResObjState::FUN_00482290(void)
 {
     if (!m_bPlayable)

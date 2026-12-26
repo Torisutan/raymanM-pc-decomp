@@ -37,7 +37,7 @@ public:
     unsigned int  m_uiInstanceId;
     bool          m_bPlayable;
     bool          m_bRes2D;
-    bool          m_bUnknown16;
+    char          m_bUnknown16;
     bool          m_bRes3D;
     bool          m_bUnknown18;
     bool          m_bParentCmds;

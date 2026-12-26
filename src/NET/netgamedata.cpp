@@ -243,6 +243,67 @@ void clDataList::FUN_00557F70(const int &r_iValue)
     FUN_00557C50(a32_cText);
 }
 
+bool clDataList::FUN_00557FB0(clDataStr *po_Text, unsigned int uiIndex)
+{
+    bool bError = false;
+
+    if (uiIndex < size())
+    {
+        iterator oIt = begin();
+
+        for (unsigned int uiElt = 0; uiElt < uiIndex; uiElt++)
+            ++oIt;
+        if ((*oIt)->m_iType == C_iText)
+            po_Text->fn_vSet((clDataStr *)*oIt);
+        else
+            bError = true;
+    }
+    else
+        bError = true;
+    return bError ? false : true;
+}
+
+bool clDataList::FUN_005580B0(clDataBin *po_Data, unsigned int uiIndex)
+{
+    bool bError = false;
+
+    if (uiIndex < size())
+    {
+        iterator oIt = begin();
+
+        for (unsigned int uiElt = 0; uiElt < uiIndex; uiElt++)
+            ++oIt;
+        if ((*oIt)->m_iType == C_iBytes)
+            po_Data->fn_vSet((clDataBin *)*oIt);
+        else
+            bError = true;
+    }
+    else
+        bError = true;
+    return bError ? false : true;
+}
+
+bool clDataList::FUN_00558140(clDataList *po_List, unsigned int uiIndex)
+{
+    bool bError = false;
+
+    po_List->clear();
+    if (fn_bUnknownInlinedHas(uiIndex) && po_List != this)
+    {
+        iterator oIt = begin();
+
+        for (unsigned int uiElt = 0; uiElt < uiIndex; uiElt++)
+            ++oIt;
+        if ((*oIt)->m_iType == C_iList)
+            po_List->FUN_00557410((clDataList *)*oIt);
+        else
+            bError = true;
+    }
+    else
+        bError = true;
+    return bError ? false : true;
+}
+
 clData *clDataList::FUN_00558950(unsigned int uiIndex)
 {
     if (uiIndex < size())
@@ -401,6 +462,39 @@ bool clDataSerialize::FUN_00558E20(const clDataBin *po_Source, const char *&r_p_
     return bError ? false : true;
 }
 
+bool clDataSerialize::FUN_00558ED0(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List)
+{
+    bool        bError = false;
+    const char *p_cPos = r_p_cPos;
+    const char *p_cEnd = po_Source->end();
+    clDataBin  *po_New = new clDataBin;
+
+    if (p_cPos != p_cEnd && p_cPos + 1 != p_cEnd)
+    {
+        unsigned long ulSize;
+        char         *p_cSize = (char *)&ulSize;
+
+        p_cSize[0] = *p_cPos++;
+        p_cSize[1] = *p_cPos++;
+        p_cSize[2] = *p_cPos++;
+        p_cSize[3] = *p_cPos++;
+        ulSize = ntohl(ulSize);
+        if (p_cEnd - p_cPos >= ulSize && ulSize <= 0xFFFFFFFF)
+        {
+            r_p_cPos = p_cPos;
+            p_cPos += ulSize;
+            po_New->insert(po_New->begin(), r_p_cPos, p_cPos);
+        }
+        else
+            bError = true;
+    }
+    else
+        bError = true;
+    po_List->push_back(po_New);
+    r_p_cPos = p_cPos;
+    return bError ? false : true;
+}
+
 bool clDataSerialize::FUN_00559020(clDataList *po_List, clDataBin *po_Dest)
 {
     po_Dest->clear();
@@ -413,4 +507,24 @@ bool clDataSerialize::FUN_00559150(const clDataStr *po_Text, clDataBin *po_Dest)
     po_Dest->insert(po_Dest->end(), po_Text->begin(), po_Text->end());
     po_Dest->push_back(0);
     return true;
+}
+
+bool clDataSerialize::FUN_00559370(const clDataBin *po_Data, clDataBin *po_Dest)
+{
+    bool bError = false;
+
+    if (po_Data->size() <= 0xFFFFFFFF)
+    {
+        unsigned long ulSize = htonl(po_Data->size());
+
+        po_Dest->push_back(m_cBytes);
+        po_Dest->push_back((char)((unsigned char *)&ulSize)[0]);
+        po_Dest->push_back((char)((unsigned char *)&ulSize)[1]);
+        po_Dest->push_back((char)((unsigned char *)&ulSize)[2]);
+        po_Dest->push_back((char)((unsigned char *)&ulSize)[3]);
+        po_Dest->insert(po_Dest->end(), po_Data->begin(), po_Data->end());
+    }
+    else
+        bError = true;
+    return bError ? false : true;
 }

@@ -62,6 +62,7 @@ public:
     CProgExecContext(CResObj &ro_ResObj, const tdpfn_poGetFn &ro_pfnGetFn);
 
     int f_iGetOperand(void) { return *(int *)&m_p_ucCode[m_uiCodePos + 2]; }
+    void fn_vUnknownInlinedNextOperand(void) { m_uiCodePos += 6; }
     unsigned char *f_p_ucGetParams(void) { if (m_uiBasePos < m_uiStackSize) return &m_p_ucStack[m_uiBasePos]; return 0; }
     const tdpfn_poGetFn &m_ro_pfnGetFn;
     CHdlrMgr            *m_poHdlrMgr;

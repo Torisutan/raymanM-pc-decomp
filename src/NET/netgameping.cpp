@@ -2,6 +2,33 @@
 #include "NET/netgame.hpp"
 #include <process.h>
 
+struct IP_OPTION_INFORMATION
+{
+    unsigned char  Ttl;
+    unsigned char  Tos;
+    unsigned char  Flags;
+    unsigned char  OptionsSize;
+    unsigned char *OptionsData;
+};
+
+struct ICMP_ECHO_REPLY
+{
+    unsigned long         Address;
+    unsigned long         Status;
+    unsigned long         RoundTripTime;
+    unsigned short        DataSize;
+    unsigned short        Reserved;
+    void                 *Data;
+    IP_OPTION_INFORMATION Options;
+};
+
+extern "C"
+{
+HANDLE WINAPI IcmpCreateFile(void);
+BOOL WINAPI IcmpCloseHandle(HANDLE hIcmp);
+DWORD WINAPI IcmpSendEcho(HANDLE hIcmp, unsigned long ulAddress, void *p_vData, WORD uwSize, IP_OPTION_INFORMATION *p_stOptions, void *p_vReply, DWORD ulReplySize, DWORD ulTimeout);
+}
+
 static HANDLE gs_hMutex = NULL;
 
 unsigned int __stdcall FUN_00566D20(void *p_vThread);
@@ -18,6 +45,57 @@ void CServerPingEx::FUN_00565D60(void)
 {
     gs_hMutex = CreateMutex(NULL, FALSE, NULL);
     ReleaseMutex(gs_hMutex);
+}
+
+int CServerPingEx::FUN_00565D80(unsigned long ulAddress, unsigned long ulTimeout, HANDLE hStop)
+{
+    IP_OPTION_INFORMATION stOptions;
+    int                   iResult;
+    int                   iSum;
+
+    if (gs_hMutex == NULL)
+        FUN_00565D60();
+    if (ulAddress == INADDR_NONE)
+        return -2;
+    if (WaitForSingleObject(gs_hMutex, 300) == WAIT_OBJECT_0)
+    {
+        HANDLE hIcmp = IcmpCreateFile();
+
+        ReleaseMutex(gs_hMutex);
+        if (hIcmp != INVALID_HANDLE_VALUE)
+        {
+            iSum = 0;
+            stOptions.Ttl = 32;
+            stOptions.Tos = 8;
+            stOptions.Flags = 2;
+            stOptions.OptionsSize = 0;
+            stOptions.OptionsData = NULL;
+            if (WaitForSingleObject(hStop, 0) != WAIT_OBJECT_0)
+            {
+                void            *p_vData = GlobalAlloc(GPTR, 20);
+                ICMP_ECHO_REPLY *p_stReply = (ICMP_ECHO_REPLY *)GlobalAlloc(GPTR, 180);
+                int              iNb = IcmpSendEcho(hIcmp, ulAddress, p_vData, 20, &stOptions, p_stReply, 180, ulTimeout);
+
+                if (iNb != 0)
+                {
+                    for (int iReply = 0; iReply < iNb; iReply++)
+                        iSum += p_stReply[iReply].RoundTripTime;
+                    iResult = iSum / iNb;
+                }
+                else
+                    iResult = -2;
+                GlobalFree(p_vData);
+                GlobalFree(p_stReply);
+            }
+            else
+                iResult = -4;
+            if (WaitForSingleObject(gs_hMutex, INFINITE) == WAIT_OBJECT_0)
+                IcmpCloseHandle(hIcmp);
+            ReleaseMutex(gs_hMutex);
+            return iResult;
+        }
+    }
+    return -3;
 }
 
 CUnknown00565ED0::CUnknown00565ED0(void)
@@ -243,4 +321,16 @@ bool CUnknown00566430::FUN_00566C30(const char *szName, int iNb)
         return true;
     }
     return false;
+}
+
+unsigned int __stdcall FUN_00566D20(void *p_vThread)
+{
+    CServerPingEx     oPing;
+    CUnknown00565ED0 *po_Thread = (CUnknown00565ED0 *)p_vThread;
+    int               iResult = oPing.FUN_00565D80(po_Thread->m_ulAddress, 2000, po_Thread->m_hStop);
+
+    if (WaitForSingleObject(po_Thread->m_hStop, 0) != WAIT_OBJECT_0)
+        po_Thread->FUN_00566090(iResult);
+    SetEvent(po_Thread->m_hStopped);
+    return iResult;
 }

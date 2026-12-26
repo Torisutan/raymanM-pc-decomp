@@ -273,8 +273,13 @@ public:
     }
     void fn_vSet(const tString &r_oText)
     {
-        if (this != &r_oText)
+        if (&r_oText != this)
             *(tString *)this = r_oText;
+    }
+    void fn_vSet(const clDataStr *po_Text)
+    {
+        if (po_Text != this)
+            fn_vSet(*(const tString *)po_Text);
     }
     virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent);
     virtual void fv_vPrintShort(_STL::ostream &r_oStream) { r_oStream << '"' << *this << "\" "; }
@@ -295,6 +300,11 @@ public:
     virtual void fv_vSet(const char *p_cData, int iSize);
     virtual void clear(void) { erase(begin(), end()); }
     void FUN_00556B00(const tBytes &r_oData);
+    void fn_vSet(const clDataBin *po_Data)
+    {
+        if (po_Data != this)
+            FUN_00556B00(*(const tBytes *)po_Data);
+    }
 };
 
 class clDataLong : public clData
@@ -334,6 +344,7 @@ public:
     virtual int  fv_iGetNbElements(void);
     void fn_vRemoveFirstInlined(void) { pop_front(); }
     void FUN_00557410(const clDataList *po_List);
+    bool fn_bUnknownInlinedHas(unsigned int uiIndex) { return uiIndex < size(); }
     void FUN_00557C50(const char *szText);
     void FUN_00557DB0(const void *p_vData, int iSize);
     void FUN_00557E90(clDataList *po_List);

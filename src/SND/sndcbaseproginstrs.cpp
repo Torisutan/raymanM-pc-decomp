@@ -337,6 +337,168 @@ void usnd::CBaseProgInstrs::fs_vReadFloat(CProgExecContext &ro_Context, float &r
     }
 }
 
+void usnd::CBaseProgInstrs::fs_vReadString(CProgExecContext &ro_Context, sstring &ro_Value)
+{
+    unsigned short uwOperand = *(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
+
+    switch (uwOperand)
+    {
+    case eOperandString:
+    {
+        int         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        const char *czValue = ro_Context.m_czStrings + iOffset;
+
+        ro_Value = sstring(czValue);
+    }
+        ro_Context.fn_vUnknownInlinedNextOperand();
+        return;
+    case eOperandLocal:
+    case 14:
+    {
+        int       iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        sstring *poValue = *(sstring **)(ro_Context.m_p_ucStack + ro_Context.m_uiStackPos - iOffset);
+
+        if (!poValue)
+        {
+            sstring oText("Read NULL local string variable");
+
+            fs_vWarning(ro_Context, oText);
+            ro_Value = sstring("");
+        }
+        else
+            ro_Value = *poValue;
+        ro_Context.fn_vUnknownInlinedNextOperand();
+        return;
+    }
+    case eOperandProgGlobal:
+    case 8:
+    {
+        int      iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        sstring *poValue = *(sstring **)&ro_Context.m_p_ucGlobals[iOffset];
+
+        if (!poValue)
+        {
+            sstring oText("Read NULL prog global string variable");
+
+            fs_vWarning(ro_Context, oText);
+            (sstring::Base &)ro_Value = sstring("");
+        }
+        else
+            (sstring::Base &)ro_Value = *poValue;
+        ro_Context.fn_vUnknownInlinedNextOperand();
+        return;
+    }
+    case eOperandParam:
+    {
+        int         iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        const char *czValue = (char *)&ro_Context.m_p_ucParams[iOffset];
+
+        (sstring::Base &)ro_Value = sstring(czValue);
+    }
+        ro_Context.fn_vUnknownInlinedNextOperand();
+        return;
+    case eOperandOutParam:
+    case 18:
+    {
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+        bool bOk = false;
+
+        switch (((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_eType)
+        {
+        case 1:
+            (sstring::Base &)ro_Value = **(sstring **)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+            bOk = true;
+            break;
+        case 2:
+        {
+            TTypedVar<sstring> *poVar = (TTypedVar<sstring> *)((tdstOutParam *)&ro_Context.m_p_ucParams[iOffset])->m_pvValue;
+
+            if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eString)
+            {
+                (sstring::Base &)ro_Value = poVar->f_oGetValue();
+                bOk = true;
+            }
+            break;
+        }
+        }
+        if (!bOk)
+        {
+            sstring oText("illegal formal out string parameter");
+
+            fs_vWarning(ro_Context, oText);
+            (sstring::Base &)ro_Value = sstring("");
+        }
+        ro_Context.fn_vUnknownInlinedNextOperand();
+        return;
+    }
+    case 9:
+    case 10:
+    {
+        bool bOk = false;
+        CVarAccess *poAccess = ro_Context.m_poVarAccess4C;
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+
+        ro_Context.m_uiCodePos += 6;
+        if (poAccess)
+        {
+            const char *czName = ro_Context.m_czStrings + iOffset;
+            TTypedVar<sstring> *poVar = (TTypedVar<sstring> *)poAccess->fv_poGetVar(czName);
+
+            if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eString)
+            {
+                (sstring::Base &)ro_Value = poVar->f_oGetValue();
+                bOk = true;
+            }
+        }
+        if (!bOk)
+        {
+            sstring oText("Read illegal external global string parameter");
+
+            (sstring::Base &)ro_Value = sstring("");
+            fs_vWarning(ro_Context, oText);
+        }
+        return;
+    }
+    case 11:
+    case 12:
+    {
+        bool bOk = false;
+        CVarAccess *poAccess = ro_Context.m_poVarAccess50;
+        int iOffset = *(int *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos + 2];
+
+        ro_Context.m_uiCodePos += 6;
+        if (poAccess)
+        {
+            const char *czName = ro_Context.m_czStrings + iOffset;
+            TTypedVar<sstring> *poVar = (TTypedVar<sstring> *)poAccess->fv_poGetVar(czName);
+
+            if (poVar && poVar->f_poGetType()->f_eGetType() == CSndVarType::eBaseType && ((const CBaseVarType *)poVar->f_poGetType())->f_eGetBaseType() == CBaseVarType::eString)
+            {
+                (sstring::Base &)ro_Value = poVar->f_oGetValue();
+                bOk = true;
+            }
+        }
+        if (!bOk)
+        {
+            sstring oText("Read illegal owner string parameter");
+
+            (sstring::Base &)ro_Value = sstring("");
+            fs_vWarning(ro_Context, oText);
+        }
+        return;
+    }
+    default:
+    {
+        sstring oText("Read illegal string parameter");
+
+        fs_vError(ro_Context, oText);
+        ro_Context.m_uiCodePos += 6;
+        (sstring::Base &)ro_Value = sstring("");
+    }
+        return;
+    }
+}
+
 /* 0x00491310 */
 void usnd::CBaseProgInstrs::fs_vWriteString(CProgExecContext &ro_Context, unsigned char *&rp_ucBase, unsigned int &rui_Offset)
 {
@@ -764,6 +926,50 @@ void usnd::CBaseProgInstrs::fs_vReadBool(CProgExecContext &ro_Context, bool &rb_
         fs_vError(ro_Context, oText);
         ro_Context.m_uiCodePos += 6;
         rb_Value = false;
+    }
+        return;
+    }
+}
+
+void usnd::CBaseProgInstrs::fs_vReadStringRef(CProgExecContext &ro_Context, sstring *&rpo_Value)
+{
+    unsigned short uwOperand = *(unsigned short *)&ro_Context.m_p_ucCode[ro_Context.m_uiCodePos];
+
+    switch (uwOperand)
+    {
+    case eOperandLocal:
+    case 14:
+        rpo_Value = *(sstring **)&ro_Context.m_p_ucStack[ro_Context.m_uiStackPos - ro_Context.f_iGetOperand()];
+        if (!rpo_Value)
+        {
+            sstring oText("Read NULL local string variable");
+
+            fs_vWarning(ro_Context, oText);
+        }
+        ro_Context.fn_vUnknownInlinedNextOperand();
+        return;
+    case eOperandProgGlobal:
+    case 8:
+        rpo_Value = **(sstring ***)&ro_Context.m_p_ucGlobals[ro_Context.f_iGetOperand()];
+        if (!rpo_Value)
+        {
+            sstring oText("Read NULL prog global string variable");
+
+            fs_vWarning(ro_Context, oText);
+        }
+        ro_Context.fn_vUnknownInlinedNextOperand();
+        return;
+    case eOperandParam:
+        rpo_Value = **(sstring ***)&ro_Context.m_p_ucParams[ro_Context.f_iGetOperand()];
+        ro_Context.m_uiCodePos += 6;
+        return;
+    default:
+    {
+        sstring oText("read illegal string reference");
+
+        fs_vError(ro_Context, oText);
+        ro_Context.m_uiCodePos += 6;
+        rpo_Value = 0;
     }
         return;
     }

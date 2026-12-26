@@ -196,6 +196,36 @@ void __cdecl GLI_xSetMaterialTexture( ACP_tdxHandleOfMaterial hMaterial, struct 
 	hMaterial->a_stMultiMaterial[0].c_Operator = 2;
 }
 
+void __cdecl GLI_xSetMaterialTextureScrollingCoef( ACP_tdxHandleOfMaterial hMaterial , long lNumberOfTexture , long bSwitch , MTH_tdxReal fUSpeed , MTH_tdxReal fVSpeed )
+{
+	double dUSpeed, dVSpeed;
+
+	dUSpeed = fUSpeed;
+	if ((float)dUSpeed != MTH_C_ZERO)
+	{
+		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] = (float)dUSpeed;
+		hMaterial->a_stMultiMaterial[0].c_Flags |= 2;
+	}
+	else
+	{
+		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] = (float)dUSpeed;
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~2;
+		hMaterial->a_stMultiMaterial[0].c_Flags |= 0x10;
+	}
+	dVSpeed = fVSpeed;
+	if ((float)dVSpeed != MTH_C_ZERO)
+	{
+		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] = (float)dVSpeed;
+		hMaterial->a_stMultiMaterial[0].c_Flags |= 4;
+	}
+	else
+	{
+		hMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] = (float)dVSpeed;
+		hMaterial->a_stMultiMaterial[0].c_Flags &= ~4;
+		hMaterial->a_stMultiMaterial[0].c_Flags |= 0x10;
+	}
+}
+
 void __cdecl GLI_xSetMaterialTextureDecalage( ACP_tdxHandleOfMaterial hMaterial , long lNumberOfTexture , long bSwitch , MTH_tdxReal fUSpeed , MTH_tdxReal fVSpeed )
 {
 	if (bSwitch)

@@ -100,9 +100,8 @@ struct tdstUnknown005498C0
 struct tdstUnknown0054A180
 {
     tdstUnknown0054A180(unsigned long ulSlot, unsigned long ulLocal, tdstUnknown00548CA0 *p_stObject) : m_ulSlot(ulSlot), m_ulLocal(ulLocal), m_p_stObject(p_stObject) {}
-    CUnknown005451A0    *fn_po_Bits(void);
 
-    CUnknown005451A0 *fn_po_UnknownInlinedBits(void)
+    CUnknown005451A0 *fn_po_Bits(void)
     {
         CUnknown005451A0 *po_Bits = new CUnknown005451A0(0x43);
 
@@ -233,9 +232,7 @@ public:
     }
     void fn_vUnknownInlinedLocal(unsigned long ulPlayer, unsigned long ulSlot, unsigned long ulLocal, tdstUnknown00548CA0 *p_stObject)
     {
-        tdstUnknown0054A180 stMessage(ulSlot, ulLocal, p_stObject);
-
-        fn_vUnknownInlinedSendTo(ulPlayer, stMessage.fn_po_UnknownInlinedBits());
+        fn_vUnknownInlinedSendTo(ulPlayer, tdstUnknown0054A180(ulSlot, ulLocal, p_stObject).fn_po_Bits());
         p_stObject->m_oPlayers.insert(ulPlayer);
     }
     void fn_vUnknownInlinedVars(unsigned long ulPlayer, unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject)

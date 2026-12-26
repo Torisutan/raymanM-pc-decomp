@@ -3219,6 +3219,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00410F50": {
+  "name": "FUN_00410F50",
+  "src": "src/GLI/Specif/PC_DrawObj.c",
+  "len": 4215,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00411FD0": {
   "name": "FUN_00411FD0",
   "src": "src/GLI/Specif/PC_DrawObj.c",
@@ -3244,6 +3251,13 @@
   "name": "FUN_004128C0",
   "src": "src/GLI/Specif/PC_DrawObj.c",
   "len": 52,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00412900": {
+  "name": "FUN_00412900",
+  "src": "src/GLI/Specif/PC_DrawObj.c",
+  "len": 448,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -3545,6 +3559,13 @@
   "name": "GLI_xSetMaterialTexture",
   "src": "src/GLI/Material.c",
   "len": 93,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00414EE0": {
+  "name": "GLI_xSetMaterialTextureScrollingCoef",
+  "src": "src/GLI/Material.c",
+  "len": 79,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -7171,6 +7192,13 @@
   "name": "fn_vSectInfoDesinit",
   "src": "src/GAM/Actions/SectInfo.c",
   "len": 145,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00437190": {
+  "name": "fn_vSectInfoInitForSingleCharacter",
+  "src": "src/GAM/Actions/SectInfo.c",
+  "len": 125,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -16323,6 +16351,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047C780": {
+  "name": "usnd::CPCStreamWavResObj::~CPCStreamWavResObj",
+  "src": "src/SND/sndcpcstreamwavresobj.cpp",
+  "len": 415,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047C920": {
   "name": "usnd::CPCStreamWavResObj::FUN_0047C920",
   "src": "src/SND/sndcpcstreamwavresobj.cpp",
@@ -16334,6 +16369,13 @@
   "name": "usnd::CPCStreamWavResObj::fv_vNotify",
   "src": "src/SND/sndcpcstreamwavresobj.cpp",
   "len": 261,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047CC20": {
+  "name": "usnd::CPCStreamWavResObj::fv_vExecCmd",
+  "src": "src/SND/sndcpcstreamwavresobj.cpp",
+  "len": 1060,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -17412,6 +17454,41 @@
   "name": "usnd::CResObjState::~CResObjState",
   "src": "src/SND/sndcresobjstate.cpp",
   "len": 88,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00481FD0": {
+  "name": "usnd::CResObjState::f_vScanAvailableCommands",
+  "src": "src/SND/sndcresobjstate.cpp",
+  "len": 635,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00482250": {
+  "name": "?so_ProgramResData@?5??f_vScanAvailableCommands@CResObjState@usnd@@QAEXXZ@4Usstring@3@B$destruct",
+  "src": "src/SND/sndcresobjstate.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00482260": {
+  "name": "?so_Res3D@?1??f_vScanAvailableCommands@CResObjState@usnd@@QAEXXZ@4Usstring@3@B$destruct",
+  "src": "src/SND/sndcresobjstate.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00482270": {
+  "name": "?so_Res2D@?1??f_vScanAvailableCommands@CResObjState@usnd@@QAEXXZ@4Usstring@3@B$destruct",
+  "src": "src/SND/sndcresobjstate.cpp",
+  "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00482280": {
+  "name": "?so_Playable@?1??f_vScanAvailableCommands@CResObjState@usnd@@QAEXXZ@4Usstring@3@B$destruct",
+  "src": "src/SND/sndcresobjstate.cpp",
+  "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -19984,6 +20061,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00490BB0": {
+  "name": "usnd::CBaseProgInstrs::fs_vReadString",
+  "src": "src/SND/sndcbaseproginstrs.cpp",
+  "len": 1884,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00491310": {
   "name": "usnd::CBaseProgInstrs::fs_vWriteString",
   "src": "src/SND/sndcbaseproginstrs.cpp",
@@ -20009,6 +20093,13 @@
   "name": "usnd::CBaseProgInstrs::fs_vReadBool",
   "src": "src/SND/sndcbaseproginstrs.cpp",
   "len": 1215,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00492070": {
+  "name": "usnd::CBaseProgInstrs::fs_vReadStringRef",
+  "src": "src/SND/sndcbaseproginstrs.cpp",
+  "len": 606,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -39675,6 +39766,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00549C60": {
+  "name": "?FUN_00549C60@CUnknown0059857C@@QAEXKPAVCUnknown00544800@@@Z",
+  "src": "src/NET/netsharedserver.cpp",
+  "len": 1303,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0054A180": {
   "name": "tdstUnknown0054A180::fn_po_Bits",
   "src": "src/NET/netsharedserver.cpp",
@@ -39808,6 +39906,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0054B700": {
+  "name": "?insert@?$set@KU?$less@K@_STL@@V?$CUnknownAllocator@K@@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@KU?$_Const_traits@K@_STL@@@_STL@@_N@2@ABK@Z",
+  "src": "src/NET/netsharedserver.cpp",
+  "len": 153,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0054B7A0": {
   "name": "?fv_vUnknown8@?$CUnknown0059859C@VCUnknown0054AC50@@@@UAEXKK@Z",
   "src": "src/NET/netsharedserver.cpp",
@@ -39833,6 +39938,13 @@
   "name": "??1?$auto_ptr@UtdstUnknown00548CA0@@@_STL@@QAE@XZ",
   "src": "src/NET/netsharedserver.cpp",
   "len": 37,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054B9B0": {
+  "name": "??0?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@QAE@ABV01@@Z",
+  "src": "src/NET/netsharedserver.cpp",
+  "len": 179,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -39962,6 +40074,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0054C400": {
+  "name": "?insert_unique@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@@2@V?$CUnknownAllocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@_STL@@@@@_STL@@QAE?AU?$pair@U?$_Rb_tree_iterator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@_STL@@U?$_Nonconst_traits@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@_STL@@@2@@_STL@@_N@2@ABU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@2@@Z",
+  "src": "src/NET/netsharedserver.cpp",
+  "len": 416,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0054C5A0": {
   "name": "?_M_range_initialize@?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@AAEXPBD0@Z",
   "src": "src/NET/netserverway.cpp",
@@ -40008,6 +40127,20 @@
   "name": "?_M_create_node@?$_Rb_tree@KKU?$_Identity@K@_STL@@U?$less@K@2@V?$CUnknownAllocator@K@@@_STL@@IAEPAU?$_Rb_tree_node@K@2@ABK@Z",
   "src": "src/NET/netsharedserver.cpp",
   "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054C830": {
+  "name": "?_M_create_node@?$_Rb_tree@V?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@2@U?$_Select1st@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@_STL@@@2@U?$less@V?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@@2@V?$CUnknownAllocator@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@_STL@@@@@_STL@@IAEPAU?$_Rb_tree_node@U?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@_STL@@@2@ABU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@K@2@@Z",
+  "src": "src/NET/netsharedserver.cpp",
+  "len": 165,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054C8E0": {
+  "name": "?_M_range_initialize@?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@AAEXPAD0Uforward_iterator_tag@2@@Z",
+  "src": "src/NET/netsharedserver.cpp",
+  "len": 102,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -42699,6 +42832,27 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00557FB0": {
+  "name": "?FUN_00557FB0@clDataList@@QAE_NPAVclDataStr@@I@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 255,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x005580B0": {
+  "name": "?FUN_005580B0@clDataList@@QAE_NPAVclDataBin@@I@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 139,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00558140": {
+  "name": "?FUN_00558140@clDataList@@QAE_NPAV1@I@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 124,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00558950": {
   "name": "clDataList::FUN_00558950",
   "src": "src/NET/netgamedata.cpp",
@@ -42748,6 +42902,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00558ED0": {
+  "name": "?FUN_00558ED0@clDataSerialize@@QAE_NPBVclDataBin@@AAPBDPAVclDataList@@@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 322,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00559020": {
   "name": "clDataSerialize::FUN_00559020",
   "src": "src/NET/netgamedata.cpp",
@@ -42759,6 +42920,13 @@
   "name": "clDataSerialize::FUN_00559150",
   "src": "src/NET/netgamedata.cpp",
   "len": 218,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00559370": {
+  "name": "?FUN_00559370@clDataSerialize@@QAE_NPBVclDataBin@@PAV2@@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 360,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -45779,6 +45947,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00565D80": {
+  "name": "?FUN_00565D80@CServerPingEx@@QAEHKKPAX@Z",
+  "src": "src/NET/netgameping.cpp",
+  "len": 324,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00565ED0": {
   "name": "CUnknown00565ED0::CUnknown00565ED0",
   "src": "src/NET/netgameping.cpp",
@@ -45951,6 +46126,13 @@
   "name": "CUnknown00566430::FUN_00566C30",
   "src": "src/NET/netgameping.cpp",
   "len": 239,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00566D20": {
+  "name": "?FUN_00566D20@@YGIPAX@Z",
+  "src": "src/NET/netgameping.cpp",
+  "len": 97,
   "verdict": "EXACT",
   "diffs": 0
  },
