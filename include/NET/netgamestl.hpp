@@ -1,12 +1,7 @@
 #ifndef NET_NETGAMESTL_HPP
 #define NET_NETGAMESTL_HPP
 
-#include <iostream>
-#include <string>
-#include <vector>
-#include <list>
-#include <map>
-#include <set>
+#include <stddef.h>
 
 extern "C"
 {
@@ -25,7 +20,17 @@ public:
     void *operator new(size_t uiSize) { return FUN_0049CB30(uiSize); }
     void operator delete(void *p_vMem) { FUN_0049CB70(p_vMem); }
 };
+}
 
+#include <iostream>
+#include <string>
+#include <vector>
+#include <list>
+#include <map>
+#include <set>
+
+namespace ExtAlloc
+{
 template <class T> class Allocator
 {
 public:

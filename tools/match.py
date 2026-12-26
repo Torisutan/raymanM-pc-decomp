@@ -47,11 +47,14 @@ def main():
     diffs = core.masked_diff(code, relocs, pe, va)
     wrong = [] if diffs else core.constant_diffs(code, targets, consts, pe, va)
     labels = [] if diffs or wrong else core.label_diffs(coff, syms[name], len(code), pe, va)
-    diffs += len(wrong) + len(labels)
+    imports = [] if diffs else core.import_diffs(code, targets, pe, va)
+    diffs += len(wrong) + len(labels) + len(imports)
     print("%s %08X len=%d relocs=%d diffs=%d -> %s" % (name, va, len(code), len(relocs), diffs,
                                                        "EXACT" if diffs == 0 else "DIFF"))
     for line in wrong:
         print("  constant  " + line)
+    for line in imports:
+        print("  import  " + line)
     for line in labels:
         print("  label     " + line)
     if diffs and not wrong and not labels and not a.q:

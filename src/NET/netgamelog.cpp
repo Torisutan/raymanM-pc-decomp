@@ -192,7 +192,7 @@ void CUnknown0056EDA0::FUN_0056FB60(char *szDate)
     struct tm *p_stTime;
 
     tTime = time(NULL);
-    p_stTime = localtime(&tTime);
+    p_stTime = gmtime(&tTime);
     sprintf(szDate, "[%.2d/%.2d/%.2d, %.2d:%.2d:%.2d]", p_stTime->tm_mday, p_stTime->tm_mon + 1, p_stTime->tm_year + 1900, p_stTime->tm_hour, p_stTime->tm_min, p_stTime->tm_sec);
 }
 

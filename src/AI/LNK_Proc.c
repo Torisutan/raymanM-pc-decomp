@@ -584,7 +584,7 @@ tdstNodeInterpret* LNK_fn_SetUnlaunch(HIE_tdstSuperObject* p_SuperObjPerso, tdst
     fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
     p_link = fn_p_SPO2Link(hNewSuperObjPerso);
     if (p_link)
-        fn_ChangeState(p_link, 2, 1);
+        FUN_004F5710(p_link, LS_Unlaunch, 1);
     return p_stTree;
 }
 

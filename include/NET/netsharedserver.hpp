@@ -256,14 +256,14 @@ public:
     }
     template <class M> void fn_vUnknownInlinedSend(CUnknownSet<unsigned long> &r_oPlayers, M &r_stMessage, unsigned long ulUnknown)
     {
-        CUnknown005451A0 *po_Bits = NULL;
+        CUnknown00544A40 *po_Bits = NULL;
 
         for (CUnknownSet<unsigned long>::iterator oIt = r_oPlayers.begin(); oIt != r_oPlayers.end(); ++oIt)
         {
             if (po_Bits == NULL)
                 po_Bits = r_stMessage.fn_po_UnknownInlinedBits();
             else
-                po_Bits = new CUnknown005451A0(*po_Bits);
+                po_Bits = new CUnknown00544A40(*po_Bits);
             FUN_0054B610(*oIt, po_Bits, ulUnknown, 0);
         }
     }

@@ -69,11 +69,19 @@ clPlayer::clPlayer(const char *szName, unsigned short uwId, bool bInvisible)
 {
     strcpy(m_a16_cName, szName);
     m_uwId = uwId;
-    m_iUnknown20 = 0;
-    m_iUnknown28 = 0;
+    m_p_cUnknown20 = NULL;
+    m_p_cUnknown28 = NULL;
     m_iUnknown2C = 0;
     m_iUnknown24 = 0;
     m_bInvisible = bInvisible;
+}
+
+clPlayer::~clPlayer()
+{
+    if (m_p_cUnknown20)
+        FUN_0049CB70(m_p_cUnknown20);
+    if (m_p_cUnknown28)
+        FUN_0049CB70(m_p_cUnknown28);
 }
 
 bool clPlayer::FUN_0055FF00(unsigned char ucGroup)

@@ -79,7 +79,30 @@ sstring usnd::CUnknown00478390::FUN_004781A0(const char *szPath)
 
 usnd::CUnknown00478390::~CUnknown00478390()
 {
-    fn_vUnknownInlinedDelete();
+    for (iterator it = begin(); it != end(); it++)
+        delete (*it).second;
+}
+
+CUnknown00477EA0 *usnd::CUnknown00478390::FUN_00478530(const char *szPath, const char *szName, const char *szExtension)
+{
+    sstring           o_Name(FUN_00477FE0(szPath, szName, szExtension));
+    sstring           o_Path(FUN_004781A0(szPath));
+    CUnknown00477EA0 *poFile = NULL;
+    iterator          o_It;
+
+    if (!o_Name.empty() && !o_Path.empty())
+    {
+        o_It = find(o_Name);
+
+        if (o_It != end())
+            poFile = (*o_It).second;
+        else
+        {
+            poFile = new CUnknown00477EA0((o_Path + o_Name).c_str());
+            insert(V(o_Name, poFile));
+        }
+    }
+    return poFile;
 }
 
 CUnknown00477EA0 *usnd::CUnknown00478390::FUN_004786F0(const char *szPath, const char *szName, const char *szExtension)

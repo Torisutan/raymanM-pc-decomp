@@ -1,6 +1,7 @@
 #include "NET/netshared.hpp"
 #include <windows.h>
 #include <malloc.h>
+#include <time.h>
 
 extern "C" long FUN_0049C9F0(long lPlayer);
 extern "C" long FUN_0049B660(void);
@@ -289,7 +290,7 @@ extern "C" long FUN_0049C900(void)
 {
     if (DAT_0062757C)
         return DAT_0062757C->fv_lUnknown38();
-    return timeGetTime();
+    return clock();
 }
 
 extern "C" void FUN_0049c920(char *szText)

@@ -41,7 +41,7 @@ public:
     bool FUN_0055E520(void);
     bool FUN_0055E7F0(unsigned short uwPlayer, clGameMessage *po_Message);
     char *FUN_0055E9F0(unsigned short *p_uwPlayer, unsigned char *p_ucType, int *p_iSize);
-    void FUN_0055EA60(void *p_vData) { FUN_0049CB70(p_vData); }
+    void FUN_0055EA60(char *p_cData);
     void FUN_0055EA70(unsigned short uwPlayer, unsigned char ucType, const char *p_cData, int iSize);
     bool FUN_0055EB20(unsigned short uwPlayer, clGameMessage *po_Message);
     bool FUN_0055EBC0(unsigned short uwPlayer, clGameMessage *po_Message);

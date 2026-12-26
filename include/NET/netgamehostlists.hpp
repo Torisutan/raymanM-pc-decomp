@@ -20,6 +20,7 @@ class clPlayer : public clPointerList<clGroup *>
 {
 public:
     clPlayer(const char *szName, unsigned short uwId, bool bInvisible);
+    ~clPlayer();
     bool FUN_0055FF00(unsigned char ucGroup);
     bool FUN_0055FF70(unsigned char ucGroup, unsigned short uwId);
     bool FUN_0055FFA0(unsigned char ucGroup, unsigned short uwId);
@@ -29,9 +30,9 @@ public:
     void FUN_00560050(void);
     char           m_a16_cName[16];
     unsigned short m_uwId;
-    int            m_iUnknown20;
+    char          *m_p_cUnknown20;
     int            m_iUnknown24;
-    int            m_iUnknown28;
+    char          *m_p_cUnknown28;
     int            m_iUnknown2C;
     bool           m_bInvisible;
 };

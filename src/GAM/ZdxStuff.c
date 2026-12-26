@@ -757,14 +757,14 @@ COL_tdstCollideObject *ZDX_fn_hGetGeoObjOfTypeAndMatrixFromZdxInfos(
 
     if (_ucModuleOrCharacter)
     {
-        hModuleIfZoom = hModule = ZDX_M_hGetSuperObjectInChannel(
+        hModuleIfZoom = hModule = fn_hGetSuperObjectInChannel(
             fn_h3dDataGetChannelSOList(M_GetMSHandle(_hCharacter, 3dData)), _ucChannelNumber);
         if (!hModule)
             return NULL;
         lType = (long)hModule->ulTypeOfLinkedObject;
         if ((lType & (HIE_C_ulPO | HIE_C_ulPO_Mirror)) == 0)
         {
-            hModuleIfZoom = ZDX_M_hGetSuperObjectInChannel(
+            hModuleIfZoom = fn_hGetSuperObjectInChannel(
                 fn_h3dDataGetChannelSOList(M_GetMSHandle(_hCharacter, 3dData)),
                 (unsigned short)(_ucChannelNumber + C_wMaskForZoom));
             if (!hModuleIfZoom)

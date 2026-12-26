@@ -1,8 +1,8 @@
 #ifndef NET_NETGAMESOCKET_HPP
 #define NET_NETGAMESOCKET_HPP
 
-#include <time.h>
 #include "NET/netgame.hpp"
+#include <time.h>
 
 extern "C" void __cdecl FUN_00576520(const char *szFormat, ...);
 
@@ -137,7 +137,6 @@ class clTCPClient : public clTCPProtocol
 public:
     clTCPClient(void) {}
     clTCPClient(const clInternetSocket &r_oSocket, const tString &r_oAddress, unsigned short uwPort);
-    virtual ~clTCPClient() {}
     bool FUN_00575D60(const tString &r_oAddress, unsigned short uwPort);
     tString        m_oRemoteAddress;
     unsigned short m_uwRemotePort;
@@ -149,7 +148,6 @@ class clTCPServer : public clTCPProtocol
 {
 public:
     clTCPServer(void) {}
-    virtual ~clTCPServer() {}
     bool FUN_00575E50(unsigned short uwPort);
     clTCPClient *FUN_00576130(void);
     tString        m_oAddress;

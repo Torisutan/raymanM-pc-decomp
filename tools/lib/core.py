@@ -39,6 +39,7 @@ CC_FLAGS = ["/nologo", "/c"] + os.environ.get("RM_CC_FLAGS", "/O2 /Gy /MD").spli
 class PE:
     def __init__(self, path):
         self.path = path
+        self._imports = None
         self.data = open(path, "rb").read()
         d = self.data
         pe = struct.unpack_from("<I", d, 0x3C)[0]
@@ -53,6 +54,25 @@ class PE:
             vs, va, rs, ro = struct.unpack_from("<IIII", d, so + 40 * i + 8)
             ch = struct.unpack_from("<I", d, so + 40 * i + 36)[0]
             self.sections.append((name, self.base + va, max(vs, rs), ro, rs, ch))
+
+    def imports(self):
+        """{address of the slot in the import table: (dll, name or ordinal)}"""
+        if self._imports is None:
+            def word(va):
+                return struct.unpack("<I", self.read(va, 4))[0]
+
+            def text(va):
+                return self.read(va, 512).split(b"\0")[0].decode("latin1")
+            found, d = {}, self.base + struct.unpack_from("<I", self.data, struct.unpack_from("<I", self.data, 0x3C)[0] + 0x80)[0]
+            while word(d + 12):
+                dll, names, slot = text(self.base + word(d + 12)), self.base + (word(d) or word(d + 16)), self.base + word(d + 16)
+                while word(names):
+                    v = word(names)
+                    found[slot] = (dll, v & 0xFFFF if v >> 31 else text(self.base + v + 2))
+                    names, slot = names + 4, slot + 4
+                d += 20
+            self._imports = found
+        return self._imports
 
     def section_of(self, va):
         for s in self.sections:
@@ -289,6 +309,36 @@ def constant_diffs(code, targets, consts, pe, va):
     return out
 
 
+# imports retail's table lists by number only: WS2_32 as in VC6's WS2_32.LIB, DSOUND as in the DirectX 8 SDK
+_WINSOCK = """1 accept 2 bind 3 closesocket 4 connect 5 getpeername 6 getsockname 7 getsockopt 8 htonl 9 htons 10
+ioctlsocket 11 inet_addr 12 inet_ntoa 13 listen 14 ntohl 15 ntohs 16 recv 17 recvfrom 18 select 19 send 20
+sendto 21 setsockopt 22 shutdown 23 socket 52 gethostbyname 57 gethostname 111 WSAGetLastError 115 WSAStartup 116 WSACleanup 151 __WSAFDIsSet"""
+ORDINALS = {("WS2_32.dll", int(n)): f for n, f in zip(_WINSOCK.split()[::2], _WINSOCK.split()[1::2])}
+ORDINALS["DSOUND.dll", 11] = "DirectSoundCreate8"
+
+
+def import_diffs(code, targets, pe, va):
+    """DLL functions an otherwise EXACT function calls that are not the ones retail calls: ['ours: timeGetTime  retail: clock'].
+    masked_diff skips the slot of the import table, symbol_refs leaves imports to this."""
+    out = []
+    for off, sym in targets:
+        slot = int.from_bytes(pe.read(va + off, 4), "little")
+        if not sym.startswith("__imp_"):
+            near = (va + off + 4 + slot) & 0xFFFFFFFF
+            # call of the linker's jump to an import; nops behind it: a C function of our own (5426A0)
+            if off < 1 or code[off - 1] != 0xE8 or not pe.is_code(near) or pe.read(near, 2) != b"\xff\x25" or pe.read(near + 6, 2) == b"\x90\x90":
+                continue
+            slot = int.from_bytes(pe.read(near + 2, 4), "little")
+        ours = full = sym[6:] if sym.startswith("__imp_") else sym
+        if not ours.startswith("?"):
+            ours = re.sub(r"@\d+$", "", ours[1:] if ours.startswith("_") else ours)
+        dll, name = pe.imports().get(slot, ("", "no import"))
+        name = ORDINALS.get((dll, name), name)
+        if name not in (full, ours, "_" + ours):  # oldnames.lib: stricmp is _stricmp
+            out.append("ours: %s  retail: %s" % (ours, name if isinstance(name, str) else "%s #%d" % (dll, name)))
+    return out
+
+
 def label_diffs(coff, func, size, pe, va):
     """Relocations of an otherwise EXACT function that lead to another place than in retail: ['+0x203 ...'].
     masked_diff skips the addresses of jump tables, of the code after a catch and of the exception tables. The labels
@@ -505,6 +555,7 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None):
         d = masked_diff(f[0], f[1], pe, va)
         wrong = ["constant " + x for x in constant_diffs(f[0], f[2], consts, pe, va)] if d == 0 else []
         if d == 0:
+            wrong += ["import " + x for x in import_diffs(f[0], f[2], pe, va)]
             wrong += ["label " + x for x in label_diffs(coff, syms[name if name in fns else fn_name(name)], len(f[0]), pe, va)]
         out[name] = ("EXACT" if d == 0 and not wrong else "DIFF", d + len(wrong), len(f[0]))
         if wrong:

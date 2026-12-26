@@ -1,9 +1,9 @@
 #ifndef NET_NETGAME_HPP
 #define NET_NETGAME_HPP
 
+#include "NET/netgamestl.hpp"
 #include <winsock2.h>
 #include <stdio.h>
-#include "NET/netgamestl.hpp"
 #include "NET/netgameapi.hpp"
 
 class clSessionCallbacks

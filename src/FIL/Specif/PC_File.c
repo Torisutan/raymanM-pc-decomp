@@ -142,7 +142,7 @@ char *fn_szGetEngineDLLPath(void)
 void fn_vSetGameDataPath(char *szDirectory)
 {
     strcpy(FIL_PATH_BUFFER(0), szDirectory);
-    _strlwr(FIL_PATH_BUFFER(0));
+    _strupr(FIL_PATH_BUFFER(0));
 }
 
 char *fn_szGetGameDataPath(void)

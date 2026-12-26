@@ -181,7 +181,7 @@ tdstNodeInterpret *fn_p_stCode4FormateTexte(HIE_tdstSuperObject * p_SuperObjPers
 		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
 		pszStringDestination = fn_szGetStringFromTextOrStringParam(&stParam);
 		strcpy(szTmpString, pszStringSource);
-		if (_stricmp(pszStringFormat, "\\0") != 0)
+		if (_strcmpi(pszStringFormat, "\\0") != 0)
 			strcat(szTmpString, pszStringFormat);
 		strcpy(pszStringDestination, szTmpString);
 		break;
@@ -293,7 +293,6 @@ tdstNodeInterpret* fn_p_stSetLocalLightOnOff(HIE_tdstSuperObject* p_SuperObjPers
     return p_stTree;
 }
 
-extern int strcasecmp(const char* s1, const char* s2);
 extern void fn_vSetDistanceWaypointMin(float xDistWP);
 extern void fn_vSetDistanceWaypointMax(float xDistWP);
 extern void HIE_fn_SO_vSetOutLineMode(HIE_tdstSuperObject * _hSO, char bMode, unsigned int ulColor);

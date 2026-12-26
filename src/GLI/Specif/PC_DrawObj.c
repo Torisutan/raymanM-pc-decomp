@@ -1712,7 +1712,7 @@ void FUN_00414200(void *p_vElement, long lType)
     }
 }
 
-void FUN_00414bf0(GLD_tdstViewportAttributes *p_stVpt)
+void GLI_vSetScissors(GLD_tdstViewportAttributes *p_stVpt)
 {
     D3DVIEWPORT8 stViewport;
 

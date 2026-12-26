@@ -153,7 +153,6 @@ extern void AskForLevelStart(void);
 extern void PS2MC_fn_vStopPrompts(void);
 extern void fn_vSetDoTransition(int bDoTransition);
 extern int g_BlackScreenUntilNextMap;
-extern int strcasecmp(const char* p_cS1, const char* p_cS2);
 extern MAT_tdstTransformation* POS_fn_hCopyMatrix(MAT_tdstTransformation* p_stDst, MAT_tdstTransformation* p_stSrc);
 extern void GAM_fn_vPlaceCameraAfterTeleport(HIE_tdstSuperObject* _hCamera, MAT_tdstTransformation* hGlobalMatrix);
 

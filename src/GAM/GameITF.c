@@ -1042,7 +1042,7 @@ void GAM_PC_fn_vCreateEngineThread(void)
                            0,
                            &ulThreadId);
     GAM_PC_g_hEngineThread = hThread;
-    SetThreadPriority(hThread, 0x80);
+    SetPriorityClass(hThread, HIGH_PRIORITY_CLASS);
 }
 
 /* 0x004016A0 */

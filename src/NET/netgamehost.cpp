@@ -90,6 +90,12 @@ unsigned char *__stdcall FUN_0055BBA0(unsigned short *p_uwPlayer, unsigned char 
     return (unsigned char *)g_poUnknown00766214->FUN_0055E9F0(p_uwPlayer, p_ucType, (int *)p_ulNbBytes);
 }
 
+void __stdcall FUN_0055BBC0(unsigned char *p_ucData)
+{
+    if (g_poUnknown00766214)
+        g_poUnknown00766214->FUN_0055EA60((char *)p_ucData);
+}
+
 bool CUnknown0055BC50::FUN_0055CFE0(void)
 {
     if (FUN_00567AC0() && m_iArenaEnd == 0 && !FUN_00567AF0())
@@ -235,6 +241,11 @@ char *CUnknown0055BC50::FUN_0055E9F0(unsigned short *p_uwPlayer, unsigned char *
         return p_cData;
     }
     return NULL;
+}
+
+void CUnknown0055BC50::FUN_0055EA60(char *p_cData)
+{
+    FUN_0049CB70(p_cData);
 }
 
 void CUnknown0055BC50::FUN_0055EA70(unsigned short uwPlayer, unsigned char ucType, const char *p_cData, int iSize)
