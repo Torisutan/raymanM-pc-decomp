@@ -11780,6 +11780,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004609B0": {
+  "name": "??RCUnknown004609B0@@QBE_NABUCUUID@usnd@@0@Z",
+  "src": "src/SND/sndunknown00460430.cpp",
+  "len": 33,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004609E0": {
   "name": "SND_fn_bUnloadBank",
   "src": "src/SND/sndunknown00460430.cpp",
@@ -15525,6 +15532,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00474740": {
+  "name": "usnd::CActorProgramContext::fv_poCreateVar",
+  "src": "src/SND/sndcactorprogramcontext.cpp",
+  "len": 444,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00474900": {
   "name": "usnd::CActorProgramContext::fv_poGetVar",
   "src": "src/SND/sndcactorprogramcontext.cpp",
@@ -19158,10 +19172,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00486080": {
+  "name": "usnd::CUnknown00486080::CUnknown00486080",
+  "src": "src/SND/sndcsamplemarkers.cpp",
+  "len": 192,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00486140": {
   "name": "usnd::CUnknown00486080::~CUnknown00486080",
   "src": "src/SND/sndcsamplemarkers.cpp",
   "len": 270,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00486250": {
+  "name": "usnd::CUnknown00486080::fv_vGetData",
+  "src": "src/SND/sndcsamplemarkers.cpp",
+  "len": 600,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -19204,6 +19232,13 @@
   "name": "usnd::CUnknown00486080::FUN_00486880",
   "src": "src/SND/sndcsamplemarkers.cpp",
   "len": 81,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004868E0": {
+  "name": "?insert_equal@?$stree@IU?$spair@$$CBIUCMarkerNotifInfo@usnd@@@usnd@@U_Kfn@?$multimap@IUCMarkerNotifInfo@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAE?AUiterator@12@ABU?$spair@$$CBIUCMarkerNotifInfo@usnd@@@2@@Z",
+  "src": "src/SND/sndcsamplemarkers.cpp",
+  "len": 369,
   "verdict": "EXACT",
   "diffs": 0
  },

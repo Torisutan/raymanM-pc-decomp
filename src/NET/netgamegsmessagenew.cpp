@@ -13,8 +13,6 @@ clGSMessage::clGSMessage(unsigned char ucType, unsigned char ucUnknownA, unsigne
         m_poData = new clDataList;
 }
 
-inline clDataList *fn_po_UnknownInlinedData(clGSMessage *po_Message) { return po_Message->m_poData; }
-
 void clGSMessage::fv_vUnknown2(_STL::ostream &r_oStream)
 {
     char a128_cName[128];
@@ -92,7 +90,7 @@ void clGSMessage::fv_vUnknown2(_STL::ostream &r_oStream)
         }
         else
         {
-            fn_po_UnknownInlinedData(this)->fv_vPrintShort(r_oStream);
+            fn_po_UnknownInlinedData()->fv_vPrintShort(r_oStream);
             r_oStream << "\n";
         }
     }

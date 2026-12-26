@@ -11,9 +11,9 @@ void CUnknown00476020::fv_vVarChanged(CVar &ro_Var)
         static sstring o_SwitchEnvironement("iSwitchEnvironement");
         int s32_Switch = -1;
 
-        if (ro_Var.m_oName == o_SwitchMaterial)
+        if (ro_Var.f_roUnknownGetName() == o_SwitchMaterial)
             s32_Switch = 1;
-        if (ro_Var.m_oName == o_SwitchEnvironement)
+        if (ro_Var.f_roUnknownGetName() == o_SwitchEnvironement)
             s32_Switch = 0;
         if (s32_Switch != -1)
             ((TTypedVar<int> &)ro_Var).f_vSetValue(po_Actor->mpoActorType->mstIActor.Switch(po_Actor->ms32ACPObjectId, s32_Switch));

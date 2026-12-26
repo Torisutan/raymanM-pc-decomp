@@ -434,6 +434,7 @@ public:
     virtual void  fv_vUnknown2(_STL::ostream &r_oStream);
     virtual void  fv_vUnknown3(void);
     void FUN_00570680(unsigned short uwType, char *szName);
+    clDataList *fn_po_UnknownInlinedData(void) { return m_poData; }
     void FUN_00570A70(unsigned char ucType, char *szName);
     unsigned char m_ucUnknownC;
     unsigned char m_ucUnknownD;

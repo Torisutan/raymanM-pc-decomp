@@ -123,6 +123,17 @@ void usnd::CActorProgramContext::fv_vRemoveRunningObj(CResObj &ro_Obj)
         ms_poNotifTarget->fv_vUnknown1(m_poActor, po_State->m_poObj);
 }
 
+/* 0x00474740 */
+CVar *usnd::CActorProgramContext::fv_poCreateVar(const sstring &ro_Name, const CSndVarType &ro_Type, const CVarData *po_Data)
+{
+    CVar *po_Var = ro_Type.fv_poCreateVar(ro_Name.c_str(), po_Data);
+
+    m_oVars.insert(CActorVarPtrMap::V(po_Var->f_roUnknownGetName().c_str(), po_Var));
+    if (ms_poNotifTarget)
+        ms_poNotifTarget->fv_vUnknown2(m_poActor, po_Var);
+    return po_Var;
+}
+
 /* 0x00474900 */
 CVar *usnd::CActorProgramContext::fv_poGetVar(const char *sz_Name)
 {

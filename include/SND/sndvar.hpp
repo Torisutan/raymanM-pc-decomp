@@ -136,6 +136,7 @@ public:
     CVar(const sstring &ro_Name);
     virtual ~CVar();
     const CSndVarType *f_poGetType(void) const { return m_poType; }
+    const sstring &f_roUnknownGetName(void) const { return m_oName; }
     void f_vValueChanged(void);
     void f_vValueAccessed(void);
     void f_vAddNotifTarget(CVarNotifTarget &ro_Target);

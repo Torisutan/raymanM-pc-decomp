@@ -10,10 +10,10 @@ struct CUnknown004609B0
 {
     bool operator()(const CUUID &ro_Left, const CUUID &ro_Right) const
     {
-        if (ro_Right.m_uiLowWord == ro_Left.m_uiLowWord)
-            return ro_Left.m_uiHighWord < ro_Right.m_uiHighWord;
+        if (ro_Left.fn_uiUnknownInlinedGetLowWord() == ro_Right.fn_uiUnknownInlinedGetLowWord())
+            return ro_Left.fn_uiUnknownInlinedGetHighWord() < ro_Right.fn_uiUnknownInlinedGetHighWord();
         else
-            return ro_Left.m_uiLowWord < ro_Right.m_uiLowWord;
+            return ro_Left.fn_uiUnknownInlinedGetLowWord() < ro_Right.fn_uiUnknownInlinedGetLowWord();
     }
 };
 

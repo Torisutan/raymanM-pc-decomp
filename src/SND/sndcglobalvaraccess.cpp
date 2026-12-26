@@ -29,7 +29,7 @@ CVar *usnd::CGlobalVarAccess::fv_poCreateVar(const sstring &ro_Name, const CSndV
 {
     CVar *po_Var = ro_Type.fv_poCreateVar(ro_Name, po_Data);
 
-    m_oVars.insert(CGlobalVarMap::V(po_Var->m_oName.c_str(), po_Var));
+    m_oVars.insert(CGlobalVarMap::V(po_Var->f_roUnknownGetName().c_str(), po_Var));
     return po_Var;
 }
 

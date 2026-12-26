@@ -15,5 +15,5 @@ void CUnknown0059855C::fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po
 
     FUN_00544D20(po_New, po_Player->m_oName.c_str(), 8);
     FUN_00544D20(po_New, szText, 8);
-    DAT_00766200->FUN_0054F040(m_ulType, 0, po_New);
+    fn_vUnknownInlinedSendTo(0, po_New);
 }

@@ -49,7 +49,6 @@ struct tdstUnknown00548CA0
     tdstUnknown00548CA0(void);
     unsigned long FUN_0054B6F0(void) { return m_ulOwner; }
     void          fn_vUnknownInlinedOwner(CUnknownInlinedBits<8> oOwner) { m_ulOwner = oOwner; }
-    void          fn_vUnknownInlinedChanged(unsigned long ulSection) { m_oUnknown38.insert(ulSection); }
     void fn_vUnknownInlinedClear(void)
     {
         m_ulOwner = 0;
@@ -216,7 +215,7 @@ public:
     void FUN_00549C60(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
     void FUN_0054A310(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
     void FUN_0054A450(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
-    bool fn_bUnknownInlinedHasType(const unsigned long &r_ulType) { return m_oTypes.find(r_ulType) != m_oTypes.end(); }
+    bool fn_bUnknownInlinedIsFree(const unsigned long &r_ulType) { return m_oTypes.find(r_ulType) == m_oTypes.end(); }
     void fn_vUnknownInlinedType(const unsigned long &r_ulType, tdstUnknown00548C80 *p_stType) { m_oTypes[r_ulType] = p_stType; }
     void FUN_0054AC60(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
     void FUN_0054AFB0(unsigned long ulPlayer, CUnknown00544800 *po_Bits);

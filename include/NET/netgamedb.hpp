@@ -105,6 +105,7 @@ public:
     clAsyncDBQuery(void);
     int FUN_00563F80(clBaseList *po_Bases, CUnknown00562C40 *po_Result);
     void fn_vSetTimeInlined(void) { m_iTime = time(NULL); }
+    int  fn_iUnknownInlinedId(void) { return m_iUnknown10; }
     int  fn_iGetIdleTimeInlined(void) { return time(NULL) - m_iTime; }
     int           m_iUnknown10;
     int           m_iId;
@@ -150,6 +151,7 @@ class CUnknown00563D40 : public clAsyncDBQuery
 {
 public:
     CUnknown00563D40(int iPlayer, const char *szPlayer, clFieldList *po_Fields);
+    int fn_iUnknownInlinedPlayer(void) { return m_iPlayer; }
     int m_iPlayer;
 };
 

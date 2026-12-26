@@ -220,7 +220,7 @@ void CUnknown0059857C::FUN_0054A310(unsigned long ulPlayer, CUnknown00544800 *po
 
     oSlot.m_ulFlag = FUN_005448A0(po_Bits, 16);
 
-    unsigned long ulSection = FUN_005448A0(po_Bits, 5);
+    CUnknownInlinedBits<5> oSection = FUN_005448A0(po_Bits, 5);
     CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.find(oSlot.m_ulFlag);
 
     if (oIt == m_oObjects.end())
@@ -229,10 +229,10 @@ void CUnknown0059857C::FUN_0054A310(unsigned long ulPlayer, CUnknown00544800 *po
     tdstUnknown00548CA0 *p_stObject = (*oIt).second;
     tdstUnknown00548C80 *p_stType = p_stObject->m_p_stType;
 
-    if (ulSection >= p_stType->m_oElements.size())
+    if (oSection >= p_stType->m_oElements.size())
         FUN_0054E500("Update received with invalid section ID");
-    po_Bits->FUN_00544F60(p_stObject->m_p_ucVars, p_stType->m_oElements[ulSection].m_ulUnknown0, p_stType->m_oElements[ulSection + 1].m_ulUnknown0 - p_stType->m_oElements[ulSection].m_ulUnknown0);
-    p_stObject->fn_vUnknownInlinedChanged(ulSection);
+    po_Bits->FUN_00544F60(p_stObject->m_p_ucVars, p_stType->m_oElements[oSection].m_ulUnknown0, p_stType->m_oElements[oSection + 1].m_ulUnknown0 - p_stType->m_oElements[oSection].m_ulUnknown0);
+    p_stObject->m_oUnknown38.insert(oSection);
 }
 
 void CUnknown0059857C::FUN_0054A450(unsigned long ulPlayer, CUnknown00544800 *po_Bits)
@@ -326,7 +326,7 @@ void CUnknown0059857C::FUN_0054AC60(unsigned long ulPlayer, CUnknown00544800 *po
 
     unsigned long ulNbElements = fn_ulUnknownInlinedPieces(po_Bits, 5);
 
-    if (!fn_bUnknownInlinedHasType(oType.m_ulFlag))
+    if (fn_bUnknownInlinedIsFree(oType.m_ulFlag))
     {
         tdstUnknown00548C80 *p_stType = new tdstUnknown00548C80(oType.m_ulFlag);
         unsigned long        ulBit = 0;

@@ -23,9 +23,6 @@ bool CUnknown0055BC50::FUN_0055F6D0(void)
     return FUN_0055F710() ? true : false;
 }
 
-inline int fn_iUnknownInlinedId(clAsyncDBQuery *po_Query) { return po_Query->m_iUnknown10; }
-inline int fn_iUnknownInlinedPlayer(clAsyncDBQuery *po_Query) { return ((CUnknown00563D40 *)po_Query)->m_iPlayer; }
-
 bool CUnknown0055BC50::FUN_0055F710(void)
 {
     clPointerList<clAsyncDBQuery *>::iterator oIt = m_oUnknown118.begin();
@@ -44,7 +41,7 @@ bool CUnknown0055BC50::FUN_0055F710(void)
             oIt = m_oUnknown118.erase(oIt);
             break;
         case 1:
-            FUN_0055D280(new clSimpleResultSet(fn_iUnknownInlinedId(*oIt), &oResult));
+            FUN_0055D280(new clSimpleResultSet((*oIt)->fn_iUnknownInlinedId(), &oResult));
             oIt = m_oUnknown118.erase(oIt);
             break;
         case 0:
@@ -87,7 +84,7 @@ bool CUnknown0055BC50::FUN_0055F870(void)
         }
         else
         {
-            iPlayer = fn_iUnknownInlinedPlayer(*oIt);
+            iPlayer = ((CUnknown00563D40 *)*oIt)->fn_iUnknownInlinedPlayer();
             switch ((*oIt)->FUN_00563F80(m_poBases, &oResult))
             {
             case -1:
