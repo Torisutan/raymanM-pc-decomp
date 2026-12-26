@@ -12,7 +12,7 @@ usnd::CPCStreamWavResObj::CPCStreamWavResObj(CPCWavResData &ro_ResData)
     CStdFileSrcFlow *po_Flow = new CStdFileSrcFlow;
 
     m_poFile = po_Flow;
-    po_Flow->f_bOpen(po_File->m_oUnknown20.c_str());
+    po_Flow->f_bOpen(po_File->m_oUnknown20.m_oText.c_str());
 
     unsigned int uiPos = po_File->f_poGetEdiWaveFile()->m_uiDataPos;
 

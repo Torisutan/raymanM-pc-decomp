@@ -22,6 +22,10 @@ CRTTIClass *usnd::CWaveFileIdObj::fs_poCreateObj(void)
     return new CWaveFileIdObj;
 }
 
+usnd::CWaveFileIdObj::CWaveFileIdObj(void) : m_fUnknown10(0.0f), m_bUnknown14(true), m_bUnknown15(false), m_uiUnknown18(0), m_uiUnknown1C(0)
+{
+}
+
 /* 0x0047EA50 */
 const CClassInfo &usnd::CWaveFileIdObj::fv_roGetClassInfo(void) const
 {
@@ -55,9 +59,9 @@ void usnd::CWaveFileIdObj::fv_vWriteToFlow(CDestFlow &ro_Flow)
 
         CFlowContext *po_Context = CFlowContext::fs_poGetFlowContext(ro_Flow);
 
-        if (FUN_004620B0(po_Context->m_oName.c_str(), m_oUnknown20.c_str(), cz_Path, MAX_PATH))
-            m_oUnknown2C = cz_Path;
-        WriteToFlow(ro_Flow, m_oUnknown2C);
+        if (FUN_004620B0(po_Context->m_oName.c_str(), m_oUnknown20.m_oText.c_str(), cz_Path, MAX_PATH))
+            m_oUnknown2C.m_oText = cz_Path;
+        WriteToFlow(ro_Flow, m_oUnknown2C.m_oText);
     }
     else
     {
@@ -66,8 +70,8 @@ void usnd::CWaveFileIdObj::fv_vWriteToFlow(CDestFlow &ro_Flow)
         {
             CFlowContext *po_Context = CFlowContext::fs_poGetFlowContext(ro_Flow);
 
-            if (&po_Context->m_oName != &m_oUnknown20)
-                m_oUnknown20.assign(po_Context->m_oName.begin(), po_Context->m_oName.end());
+            if (&po_Context->m_oName != &m_oUnknown20.m_oText)
+                m_oUnknown20.m_oText.assign(po_Context->m_oName.begin(), po_Context->m_oName.end());
         }
 
         unsigned int uiPos = ro_Flow.fv_uiGetPos();

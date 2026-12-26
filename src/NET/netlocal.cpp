@@ -1,5 +1,16 @@
 #include "NET/netserver.hpp"
 
+CUnknown005985C0::CUnknown005985C0(CUnknown0059852C *po_Way) : CUnknown005986F0(po_Way), m_oSession(new CUnknown00598750)
+{
+    CUnknown00598750 *po_Other = (CUnknown00598750 *)m_oSession.m_poWay;
+
+    po_Other->fn_vUnknownInlinedOther(&m_oWay);
+    po_Other->fn_vUnknownInlinedName(fn_poUnknownInlinedSessionWay()->m_oName.c_str());
+    m_oWay.fn_vUnknownInlinedName(fn_poUnknownInlinedSessionWay()->m_oName.c_str());
+    m_oWay.fn_vUnknownInlinedOther(po_Other);
+    m_oWay.fv_vUnknown4(this);
+}
+
 long CUnknown005986F0::fv_lUnknown38(void)
 {
     return FUN_005426A0();

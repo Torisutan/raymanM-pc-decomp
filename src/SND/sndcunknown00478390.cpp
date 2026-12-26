@@ -54,6 +54,28 @@ bool usnd::CUnknown00477EA0::FUN_00477EA0(CUnknown00477EA0 *poFile, const char *
     return bResult;
 }
 
+CUnknown0047E990 usnd::CUnknown00478390::FUN_00477FE0(const char *szPath, const char *szName, const char *szExtension)
+{
+    sstring o_Name("");
+
+    if (szName)
+    {
+        o_Name = szName;
+        if (szExtension && !strrchr(szName, '.'))
+            o_Name.push_back('.');
+        o_Name += szExtension;
+    }
+    else if (szPath)
+    {
+        const char *szPoint = strrchr(szPath, '.');
+        const char *szSlash = strrchr(szPath, '\\');
+
+        if (szPoint && szSlash)
+            o_Name += szSlash + 1;
+    }
+    return o_Name;
+}
+
 sstring usnd::CUnknown00478390::FUN_004781A0(const char *szPath)
 {
     sstring o_Name("");
@@ -85,21 +107,21 @@ usnd::CUnknown00478390::~CUnknown00478390()
 
 CUnknown00477EA0 *usnd::CUnknown00478390::FUN_00478530(const char *szPath, const char *szName, const char *szExtension)
 {
-    sstring           o_Name(FUN_00477FE0(szPath, szName, szExtension));
+    CUnknown0047E990  o_Name(FUN_00477FE0(szPath, szName, szExtension));
     sstring           o_Path(FUN_004781A0(szPath));
     CUnknown00477EA0 *poFile = NULL;
     iterator          o_It;
 
-    if (!o_Name.empty() && !o_Path.empty())
+    if (!o_Name.m_oText.empty() && !o_Path.empty())
     {
-        o_It = find(o_Name);
+        o_It = find(o_Name.m_oText);
 
         if (o_It != end())
             poFile = (*o_It).second;
         else
         {
-            poFile = new CUnknown00477EA0((o_Path + o_Name).c_str());
-            insert(V(o_Name, poFile));
+            poFile = new CUnknown00477EA0((o_Path + o_Name.m_oText).c_str());
+            insert(V(o_Name.m_oText, poFile));
         }
     }
     return poFile;
@@ -107,13 +129,13 @@ CUnknown00477EA0 *usnd::CUnknown00478390::FUN_00478530(const char *szPath, const
 
 CUnknown00477EA0 *usnd::CUnknown00478390::FUN_004786F0(const char *szPath, const char *szName, const char *szExtension)
 {
-    sstring           o_Name(FUN_00477FE0(szPath, szName, szExtension));
+    CUnknown0047E990  o_Name(FUN_00477FE0(szPath, szName, szExtension));
     sstring           o_Path(FUN_004781A0(szPath));
     CUnknown00477EA0 *poFile = NULL;
 
-    if (!o_Name.empty() && !o_Path.empty())
+    if (!o_Name.m_oText.empty() && !o_Path.empty())
     {
-        iterator o_It = find(o_Name);
+        iterator o_It = find(o_Name.m_oText);
 
         if (o_It != end())
             poFile = (*o_It).second;

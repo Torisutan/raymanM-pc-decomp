@@ -83,6 +83,8 @@ public:
     virtual void fv_vUnknown20(CUnknown00544A40 *po_Bits);
     virtual void fv_vUnknown28(unsigned long ulPlayer, CUnknown00544A40 *po_Bits);
     void FUN_0054F570(unsigned char *p_ucData, unsigned int uiNbBytes);
+
+    void fn_vUnknownInlinedOther(CUnknown00598750 *po_Other) { m_poOther = po_Other; }
     CUnknownVector<unsigned char> m_oData;
     CUnknown00598750           *m_poOther;
 };

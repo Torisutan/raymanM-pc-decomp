@@ -326,6 +326,8 @@ public:
     virtual void fv_vPrintShort(_STL::ostream &r_oStream) const;
     virtual void fv_vPrint(void);
     virtual int  fv_iGetSize(void);
+
+    char fn_cUnknownInlinedNetByte(unsigned int uiByte) const { return ((const char *)&m_ulNetValue)[uiByte]; }
     unsigned long m_ulNetValue;
     long          m_lValue;
 };

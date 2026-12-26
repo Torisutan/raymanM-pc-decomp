@@ -458,6 +458,14 @@ struct sstring : public sbasic_string<char, sallocator<char> >
     sstring &operator=(const sstring &ro_String) { Base::operator=(ro_String); return *this; }
 };
 
+struct CUnknown0047E990
+{
+    CUnknown0047E990(void) {}
+    CUnknown0047E990(const char *szName) : m_oText(szName) {}
+    CUnknown0047E990(const sstring &ro_Name) : m_oText(ro_Name) {}
+    sstring m_oText;
+};
+
 inline sstring operator+(const sstring &ro_Left, const sstring &ro_Right)
 {
     sstring o_Result(ro_Left);

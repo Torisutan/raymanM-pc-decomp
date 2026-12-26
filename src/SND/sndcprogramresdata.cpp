@@ -154,6 +154,61 @@ void usnd::CProgramResData::fv_vReadFromFlow(CSrcFlow &ro_Flow)
     m_oHdr.f_vInitHandlers(m_p_ucData);
 }
 
+/* 0x00473700 */
+void usnd::CProgramResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
+{
+    unsigned int uiHdrSize = m_oHdr.m_uiUnknown00 + m_oHdr.m_uiUnknown04 * 8;
+
+    CResData::fv_vWriteToFlow(ro_Flow);
+    if (fv_roGetClassInfo().m_uiVersion == 4)
+        WriteToFlow(ro_Flow, m_oUnknown14);
+    WriteToFlow(ro_Flow, uiHdrSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown00);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown04);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiMainStackSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiConstrStackSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiDestrStackSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiNbHandlers);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiNbFns);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiGlobalsSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiStringsPos);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiStringsSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiDestrPos);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiDestrSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiConstrPos);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiConstrSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiMainPos);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiMainSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiHandlersPos);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiHandlersSize);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown48);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown4C);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown50);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown54);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown58);
+    WriteToFlow(ro_Flow, m_oHdr.m_uiUnknown5C);
+
+    unsigned int uiSize = FUN_00473D30();
+
+    if (uiSize)
+    {
+        for (unsigned int ui = 0; ui < uiSize; ui++)
+        {
+            char cByte = m_p_ucData[ui];
+
+            WriteToFlow(ro_Flow, cByte);
+        }
+        unsigned int uiNb = m_oUnknownEC.size();
+
+        WriteToFlow(ro_Flow, uiNb);
+
+        slist< CIdObjPtr<CResData> >::iterator it;
+
+        for (it = m_oUnknownEC.begin(); it != m_oUnknownEC.end(); ++it)
+            (*it).f_vWriteToFlow(ro_Flow);
+    }
+}
+
 unsigned int usnd::CProgramResData::FUN_00473D30(void) const
 {
     if (m_oHdr.m_uiHandlersPos == -1)

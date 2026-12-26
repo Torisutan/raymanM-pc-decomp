@@ -130,7 +130,9 @@ void usnd::CWavResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
     if (m_bUnknown38)
     {
         WriteToFlow(ro_Flow, m_oWaveFileIds.size());
-        for (smap<unsigned int, CUUID, less<unsigned int> >::iterator it = m_oWaveFileIds.begin(); it != m_oWaveFileIds.end(); it++)
+        smap<unsigned int, CUUID, less<unsigned int> >::iterator it;
+
+        for (it = m_oWaveFileIds.begin(); it != m_oWaveFileIds.end(); it++)
         {
             unsigned int uiLanguage = (*it).first;
             CUUID o_Id = (*it).second;

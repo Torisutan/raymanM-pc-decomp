@@ -14,6 +14,8 @@ extern "C"
 
 template <class T> class CUnknownList : public _STL::list<T, CUnknownAllocator<T> >
 {
+public:
+    CUnknownList(void) {}
 };
 
 class CUnknown00554000 : public CUnknownNetMemory

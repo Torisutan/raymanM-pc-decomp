@@ -57,8 +57,7 @@ template <class T> struct slist_base
     Node *_Head;
 };
 
-struct sbidirectional_tag {};
-template <class I> inline void __sdistance(I o_First, I o_Last, size_t &ro_Count, sbidirectional_tag)
+template <class I> inline void sdistance(I o_First, I o_Last, size_t &ro_Count)
 {
     while (o_First != o_Last)
     {
@@ -66,7 +65,6 @@ template <class I> inline void __sdistance(I o_First, I o_Last, size_t &ro_Count
         ++ro_Count;
     }
 }
-template <class I> inline void sdistance(I o_First, I o_Last, size_t &ro_Count) { __sdistance(o_First, o_Last, ro_Count, sbidirectional_tag()); }
 
 template <class T> struct slist : public slist_base<T>
 {

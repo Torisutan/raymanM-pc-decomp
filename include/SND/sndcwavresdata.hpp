@@ -119,8 +119,8 @@ public:
     bool          m_bUnknown15;
     unsigned int  m_uiUnknown18;
     unsigned int  m_uiUnknown1C;
-    sstring       m_oUnknown20;
-    sstring       m_oUnknown2C;
+    CUnknown0047E990 m_oUnknown20;
+    CUnknown0047E990 m_oUnknown2C;
     CEdiWaveFile *m_poEdiWaveFile;
     unsigned int  m_uiUnknown3C;
 };

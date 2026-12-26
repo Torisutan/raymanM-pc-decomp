@@ -259,6 +259,8 @@ public:
     virtual void fv_vUnknown28(unsigned long ulPlayer, class CUnknown00544A40 *po_Bits) {}
     virtual void fv_vUnknown2C(unsigned long ulPlayer, class CUnknown00544A40 *po_Bits) {}
     void FUN_0054E4A0(unsigned long ulPlayer, class CUnknown00544800 *po_Bits);
+
+    void fn_vUnknownInlinedName(const char *szName) { m_oName = szName; }
     CUnknown00598678 *m_poSession;
     tdNetString      m_oName;
 };

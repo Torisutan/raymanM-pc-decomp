@@ -15357,6 +15357,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00473700": {
+  "name": "usnd::CProgramResData::fv_vWriteToFlow",
+  "src": "src/SND/sndcprogramresdata.cpp",
+  "len": 1575,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00473D30": {
   "name": "usnd::CProgramResData::FUN_00473D30",
   "src": "src/SND/sndcprogramresdata.cpp",
@@ -16257,6 +16264,13 @@
   "name": "usnd::CUnknown00477EA0::FUN_00477EA0",
   "src": "src/SND/sndcunknown00478390.cpp",
   "len": 308,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00477FE0": {
+  "name": "usnd::CUnknown00478390::FUN_00477FE0",
+  "src": "src/SND/sndcunknown00478390.cpp",
+  "len": 438,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -17720,6 +17734,13 @@
   "name": "usnd::CWaveFileIdObj::fs_poCreateObj",
   "src": "src/SND/sndcwavefileidobj.cpp",
   "len": 87,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0047E990": {
+  "name": "usnd::CWaveFileIdObj::CWaveFileIdObj",
+  "src": "src/SND/sndcwavefileidobj.cpp",
+  "len": 182,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -41404,6 +41425,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0054C9F0": {
+  "name": "CUnknown005985C0::CUnknown005985C0",
+  "src": "src/NET/netlocal.cpp",
+  "len": 386,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0054CB80": {
   "name": "CUnknown005986F0::fv_lUnknown38",
   "src": "src/NET/netlocal.cpp",
@@ -43133,6 +43161,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x005525B0": {
+  "name": "??0?$_List_base@PAUHIE_tdstSuperObject_@@V?$CUnknownAllocator@PAUHIE_tdstSuperObject_@@@@@_STL@@QAE@ABV?$CUnknownAllocator@PAUHIE_tdstSuperObject_@@@@@Z",
+  "src": "src/ORB/ORBMenu.cpp",
+  "len": 40,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x005525E0": {
   "name": "?_M_empty_initialize@?$stree@IU?$spair@$$CBIUCUUID@usnd@@@usnd@@U_Kfn@?$map@IUCUUID@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEXXZ",
   "src": "src/SND/sndcwavresdata.cpp",
@@ -44274,6 +44309,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00559230": {
+  "name": "clDataSerialize::FUN_00559230",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 314,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00559370": {
   "name": "?FUN_00559370@clDataSerialize@@QAE_NPBVclDataBin@@PAV2@@Z",
   "src": "src/NET/netgamedata.cpp",
@@ -44313,6 +44355,13 @@
   "name": "?insert@?$list@PAVclData@@V?$Allocator@PAVclData@@@ExtAlloc@@@_STL@@QAE?AU?$_List_iterator@PAVclData@@U?$_Nonconst_traits@PAVclData@@@_STL@@@2@U32@ABQAVclData@@@Z",
   "src": "src/NET/netgamedata.cpp",
   "len": 38,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00559750": {
+  "name": "?_M_set@?$vector@DV?$Allocator@D@ExtAlloc@@@_STL@@IAEXPAD00@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 23,
   "verdict": "EXACT",
   "diffs": 0
  },

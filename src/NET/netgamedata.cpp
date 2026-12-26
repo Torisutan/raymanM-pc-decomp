@@ -624,6 +624,14 @@ bool clDataSerialize::FUN_00559150(const clDataStr *po_Text, clDataBin *po_Dest)
     return true;
 }
 
+bool clDataSerialize::FUN_00559230(const clDataLong *po_Long, clDataBin *po_Dest)
+{
+    po_Dest->push_back(m_cLong);
+    for (unsigned int uiByte = 0; uiByte < sizeof(po_Long->m_ulNetValue); uiByte++)
+        po_Dest->push_back(po_Long->fn_cUnknownInlinedNetByte(uiByte));
+    return true;
+}
+
 bool clDataSerialize::FUN_00559370(const clDataBin *po_Data, clDataBin *po_Dest)
 {
     bool bError = false;

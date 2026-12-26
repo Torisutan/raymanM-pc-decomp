@@ -37,8 +37,7 @@ inline void WriteToFlow(CDestFlow &ro_Flow, unsigned int uiValue)
 {
     if (CFlowContextManager::fs_roGetInst().f_eGetWritingMode() == 1)
     {
-        unsigned int ui = uiValue;
-        uiValue = ((ui & 0xFF0000) | (ui >> 16)) >> 8 | ((ui & 0xFF00) | (ui << 16)) << 8;
+        uiValue = ((uiValue & 0xFF0000) | (uiValue >> 16)) >> 8 | ((uiValue & 0xFF00) | (uiValue << 16)) << 8;
     }
     ro_Flow.fv_uiWrite(&uiValue, 4, 1);
 }
