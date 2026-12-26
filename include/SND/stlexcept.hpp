@@ -3,23 +3,18 @@
 
 #include <string.h>
 #include <stdexcpt.h>
+#include "SND/stlalloc.hpp"
 
 namespace _STL
 {
 
-struct __node_alloc
-{
-    static void *allocate(size_t __n);
-    static void deallocate(void *__p, size_t __n);
-};
-
-template <class _Tp> class allocator
+template <class _Tp, class _Alloc> class __allocator
 {
 public:
-    allocator() {}
-    allocator(const allocator<_Tp> &) {}
-    static _Tp *allocate(size_t __n) { return __n == 0 ? 0 : (_Tp *)__node_alloc::allocate(__n * sizeof(_Tp)); }
-    static void deallocate(_Tp *__p, size_t __n) { if (__p != 0) __node_alloc::deallocate(__p, __n * sizeof(_Tp)); }
+    __allocator() {}
+    __allocator(const __allocator<_Tp, _Alloc> &) {}
+    static _Tp *allocate(size_t __n) { return __n == 0 ? 0 : (_Tp *)_Alloc::allocate(__n * sizeof(_Tp)); }
+    static void deallocate(_Tp *__p, size_t __n) { if (__p != 0 && __n != 0) _Alloc::deallocate(__p, __n * sizeof(_Tp)); }
 };
 
 template <class _Tp, class _Alloc> class _String_base
@@ -93,7 +88,7 @@ public:
     const _CharT *c_str() const { return _M_start; }
 };
 
-typedef basic_string<char, allocator<char> > string;
+typedef basic_string<char, __allocator<char, _Node_alloc> > string;
 
 class __Named_exception : public exception
 {
@@ -130,7 +125,7 @@ public:
 
 template <class _Tp, class _Alloc> void _String_base<_Tp, _Alloc>::_M_throw_length_error() const
 {
-    throw length_error(string("basic_string"));
+    throw length_error("basic_string");
 }
 }
 

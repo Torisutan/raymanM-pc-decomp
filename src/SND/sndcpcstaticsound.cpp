@@ -2,18 +2,6 @@
 
 using namespace usnd;
 
-usnd::CUnknown0047DC80::~CUnknown0047DC80()
-{
-    if (m_p_ucData)
-        usnd_free(m_p_ucData);
-    while (!m_oBuffers.empty())
-    {
-        if (m_oBuffers.front())
-            m_oBuffers.front()->Release();
-        m_oBuffers.pop_front();
-    }
-}
-
 bool usnd::CUnknown0047DFF0::fv_bUnknown4(void)
 {
     WAVEFORMATEX *p_stFormat = &m_poSamples->m_stFormat;

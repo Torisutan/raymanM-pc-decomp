@@ -283,6 +283,8 @@ struct IDirect3DIndexBuffer8 { struct IDirect3DIndexBuffer8Vtbl *lpVtbl; };
 HRESULT WINAPI D3DXCreateTexture(IDirect3DDevice8 *, UINT, UINT, UINT, DWORD, D3DFORMAT, DWORD, IDirect3DTexture8 **);
 HRESULT WINAPI D3DXLoadSurfaceFromSurface(IDirect3DSurface8 *, const PALETTEENTRY *, const RECT *, IDirect3DSurface8 *,
                                           const PALETTEENTRY *, const RECT *, DWORD, DWORD);
+HRESULT WINAPI D3DXLoadSurfaceFromMemory(IDirect3DSurface8 *, const PALETTEENTRY *, const RECT *, const void *,
+                                         D3DFORMAT, UINT, const PALETTEENTRY *, const RECT *, DWORD, D3DCOLOR);
 HRESULT WINAPI D3DXGetErrorStringA(HRESULT, LPSTR, UINT);
 
 #endif

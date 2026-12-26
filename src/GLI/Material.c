@@ -84,6 +84,77 @@ void FUN_00415740(struct GLI_tdstMaterial_ *p_stMaterial)
     }
 }
 
+#include "GAM/PlayAnim.h"
+#include "GEO.h"
+#include "PO/POStruc.h"
+#include "GLI/VisuS_st.h"
+
+void fn_vSetUnusedTextures(struct tdstEngineObject_ *hPerso)
+{
+    PO_tdstPhysicalObject *hPhysicalObject;
+    tdxHandleToObjectsTablesList hObjectsTable;
+    ACP_tdxHandleOfObject hObject;
+    MTH_tdxReal xThreshold;
+    unsigned long i;
+    unsigned long j;
+
+    hObjectsTable = hPerso->h_3dData->h_CurrentObjectsTable;
+    for (i = 0; i < 1; i++)
+    {
+        hPhysicalObject = (PO_tdstPhysicalObject *)hObjectsTable->d_stObjectsTable[i].h_Target;
+        if (hPhysicalObject != NULL)
+        {
+            GLI_vGetVisualSetLOD(hPhysicalObject->_hVisualSet, 0, &xThreshold, &hObject);
+            for (j = 0; j < hObject->xNbElements; j++)
+                FUN_00415740((struct GLI_tdstMaterial_ *)((GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[j])->hMaterial);
+        }
+    }
+}
+
+void FUN_004158A0(ACP_tdxHandleOfObject hObject)
+{
+    ACP_tdxIndex xElement;
+    ACP_tdxIndex xFace;
+    GMT_tdxHandleToGameMaterial hMaterial;
+    GEO_tdstElementIndexedTriangles *p_stElement;
+    float *p_fAlpha;
+    unsigned long ulFunction;
+    long lStage;
+
+    for (xElement = 0; xElement < hObject->xNbElements; xElement++)
+    {
+        if (hObject->d_xListOfElementsTypes[xElement] == GEO_C_xElementIndexedTriangles)
+        {
+            p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement];
+            if (hObject->d_dfVertexTransparency)
+            {
+                GEO_vGetGameMaterialOfIndexedTriangles(hObject, xElement, &hMaterial);
+                for (lStage = 0; lStage < 1; lStage++)
+                    ulFunction = ((struct GLI_tdstMaterial_ *)hMaterial)->a_stMultiMaterial[lStage].ulSetMaterialFunction;
+                p_fAlpha = ((float **)hObject->d_dfVertexTransparency)[ulFunction];
+                if (p_fAlpha)
+                {
+                    for (xFace = 0; xFace < p_stElement->xNbFaces; xFace++)
+                    {
+                        if (p_fAlpha[p_stElement->d_stListOfFacesTripled[xFace].a3_xIndex[0]] != 1.0
+                            || p_fAlpha[p_stElement->d_stListOfFacesTripled[xFace].a3_xIndex[1]] != 1.0
+                            || p_fAlpha[p_stElement->d_stListOfFacesTripled[xFace].a3_xIndex[2]] != 1.0)
+                        {
+                            p_stElement->ucUnknown31 = 0;
+                            return;
+                        }
+                    }
+                    p_stElement->ucUnknown31 = 1;
+                }
+                else
+                    p_stElement->ucUnknown31 = 1;
+            }
+            else
+                p_stElement->ucUnknown31 = 1;
+        }
+    }
+}
+
 #include "GLI/Specif/PC_DevInfo.h"
 
 unsigned char g_bHasTextureAnimationFinished = 0;

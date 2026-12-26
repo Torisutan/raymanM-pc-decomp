@@ -633,6 +633,97 @@ tdstCouple* fn_p_stGetHierarchy(tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame
     return NULL;
 }
 
+extern tdstA3dGENERAL_ForTransitions *fn_p_stFindFreeMergeA3dGeneral(unsigned short *p_uwIndex);
+
+/* 0x00446D40 */
+tdstAnim3d* fn_p_stCreateIntermediateAnimation(tdstAnim3d* p_stPreviousAnim, tdstAnim3d* p_stNextAnim, unsigned short uwPreviousFrame, unsigned int ulNumberOfFramesForIntermAnim, float xNLParameter)
+{
+    tdstAnim3d* p_stNewAnim;
+    tdstA3dGENERAL_ForTransitions* p_stA3dGENERAL;
+    tdstA3dGENERAL* p_stCurrentA3dGENERAL;
+    tdstA3dGENERAL* p_stNextA3dGENERAL;
+    tdstMorphData ax_stTempoMorphArray[64];
+    tdstChannel* p_stCurrentChannel;
+    tdstChannel* p_stNextChannel;
+    unsigned short uwT_CurrentNTTO;
+    unsigned short uwT_NextNTTO;
+    int iNbMorphTask;
+    unsigned short uwCnt1;
+    unsigned short uwCnt2;
+    unsigned short* p_CurrentFrameNumOfNTTO;
+    unsigned short* p_NextFrameNumOfNTTO;
+    unsigned short uwNumOfA3dGENERAL;
+
+    if (p_stPreviousAnim->ucFlagMergeAnim == 1)
+        return NULL;
+
+    uwNumOfA3dGENERAL = p_stPreviousAnim->uwNumOfA3dGENERAL;
+    p_stCurrentA3dGENERAL = fn_p_GetA3dGENERAL(uwNumOfA3dGENERAL, uwPreviousFrame);
+    uwNumOfA3dGENERAL = p_stNextAnim->uwNumOfA3dGENERAL;
+    p_stNextA3dGENERAL = fn_p_GetA3dGENERAL(uwNumOfA3dGENERAL, 0);
+
+    p_stNewAnim = (tdstAnim3d*)HMU_fn_p_vMalloc(sizeof(tdstAnim3d), 1);
+    if (p_stNewAnim == NULL)
+        return NULL;
+
+    p_stNewAnim->uwNumberOfFrames = (unsigned short)ulNumberOfFramesForIntermAnim;
+    p_stNewAnim->ucFrameRate = p_stPreviousAnim->ucFrameRate;
+    p_stNewAnim->ucMaxNumberOfElements = p_stPreviousAnim->ucMaxNumberOfElements;
+    p_stNewAnim->d_stAnimEvent = NULL;
+    p_stNewAnim->ucNumberOfEvents = 0;
+
+    p_stCurrentChannel = &gp_stChannels[p_stCurrentA3dGENERAL->uwNumOfFirstChannel];
+    uwT_CurrentNTTO = gp_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + uwPreviousFrame].uwNumOfSavedFrame;
+    p_stNextChannel = &gp_stChannels[p_stNextA3dGENERAL->uwNumOfFirstChannel];
+    uwT_NextNTTO = gp_stOnlyFrames[p_stNextA3dGENERAL->uwNumOfFirstOnlyFrame].uwNumOfSavedFrame;
+    iNbMorphTask = 0;
+
+    for (uwCnt1 = 0; (uwCnt1 < p_stCurrentA3dGENERAL->uwNumberOfChannels) && (iNbMorphTask < 64); uwCnt1++)
+    {
+        p_CurrentFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame + uwT_CurrentNTTO];
+        p_NextFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stNextChannel->uwNumOfFirstFrame + uwT_NextNTTO];
+        if (((unsigned char)gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject == 0) && ((unsigned char)gp_stNTTO[*p_NextFrameNumOfNTTO].uwTypeOfObject == 0)
+            && (gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucNumberInTable != gp_stNTTO[*p_NextFrameNumOfNTTO].ucNumberInTable))
+        {
+            for (uwCnt2 = 0; (uwCnt2 < ulNumberOfFramesForIntermAnim) && (64 > iNbMorphTask); uwCnt2++)
+            {
+                ax_stTempoMorphArray[iNbMorphTask].ucNbTarget = 1;
+                ax_stTempoMorphArray[iNbMorphTask].a_xIndexTargetMT[0] = gp_stNTTO[*p_NextFrameNumOfNTTO].ucNumberInTable;
+                ax_stTempoMorphArray[iNbMorphTask].a_ucMorphingAmountMT[0] = (uwCnt2 * 100) / ulNumberOfFramesForIntermAnim;
+                ax_stTempoMorphArray[iNbMorphTask].uwChannelNumber = uwCnt1;
+                ax_stTempoMorphArray[iNbMorphTask].uwFrameNumber = uwCnt2;
+                iNbMorphTask++;
+            }
+        }
+        p_stCurrentChannel++;
+        p_stNextChannel++;
+    }
+
+    if (iNbMorphTask == 0)
+    {
+        p_stNewAnim->d_stMorphDataArray = NULL;
+    }
+    else
+    {
+        p_stNewAnim->d_stMorphDataArray = (tdstMorphData*)HMU_fn_p_vMalloc(iNbMorphTask * sizeof(tdstMorphData), 1);
+        if (p_stNewAnim->d_stMorphDataArray != NULL)
+            memcpy(p_stNewAnim->d_stMorphDataArray, ax_stTempoMorphArray, iNbMorphTask * sizeof(tdstMorphData));
+    }
+
+    p_stNewAnim->ucFlagMergeAnim = 1;
+    p_stA3dGENERAL = fn_p_stFindFreeMergeA3dGeneral(&p_stNewAnim->uwNumOfA3dGENERAL);
+    if (p_stA3dGENERAL != NULL)
+    {
+        p_stA3dGENERAL->uwPrevious = p_stPreviousAnim->uwNumOfA3dGENERAL;
+        p_stA3dGENERAL->uwNext = p_stNextAnim->uwNumOfA3dGENERAL;
+        p_stA3dGENERAL->uwPreviousFrame = uwPreviousFrame;
+        p_stA3dGENERAL->uwNumberOfMorphData = (unsigned short)iNbMorphTask;
+        p_stA3dGENERAL->xNLParameter = xNLParameter;
+        return p_stNewAnim;
+    }
+    return NULL;
+}
+
 void fn_vDeleteIntermediateAnimation(tdstAnim3d* p_stTempoAnim)
 {
     fn_vReleaseMergeA3dGeneral(p_stTempoAnim->uwNumOfA3dGENERAL);

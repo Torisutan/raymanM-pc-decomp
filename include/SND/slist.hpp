@@ -38,7 +38,7 @@ template <class T> struct slist_base
             throw;
         }
     }
-    ~slist_base() { clear(); sallocator<Node>::deallocate(_Head, 1); }
+    ~slist_base() { clear(); _M_put_node(_Head); }
     void clear(void)
     {
         Node *po_Node = (Node *)_Head->m_poNext;
@@ -47,11 +47,12 @@ template <class T> struct slist_base
             Node *po_Old = po_Node;
             po_Node = (Node *)po_Node->m_poNext;
             sallocator<T>::destroy(&po_Old->m_oValue);
-            sallocator<Node>::deallocate(po_Old, 1);
+            _M_put_node(po_Old);
         }
         _Head->m_poNext = _Head;
         _Head->m_poPrev = _Head;
     }
+    void _M_put_node(Node *po_Node) { sallocator<Node>::deallocate(po_Node, 1); }
     Node *_Head;
 };
 
@@ -139,7 +140,8 @@ template <class T> struct slist : public slist_base<T>
 
         po_Prev->m_poNext = po_Next;
         po_Next->m_poPrev = po_Prev;
-        sallocator<Node>::deallocate(po_Node, 1);
+        sallocator<T>::destroy(&po_Node->m_oValue);
+        _M_put_node(po_Node);
         return iterator((Node *)po_Next);
     }
     void push_back(const T &ro_Value) { insert(end(), ro_Value); }

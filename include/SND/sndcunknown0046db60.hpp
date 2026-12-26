@@ -6,6 +6,7 @@
 #include "SND/sndcflowcontext.hpp"
 #include "SND/slist.hpp"
 #include "SND/sstring.hpp"
+#include "SND/sndfile.h"
 
 namespace usnd
 {
@@ -43,6 +44,14 @@ public:
     typedef bool (*tdfnCallback)(CUnknown00462A20 *poDirectory, const CUnknown00462A20 &ro_Name, CUnknown00462A20 &ro_Result);
     CUnknown0046DB60(void);
     ~CUnknown0046DB60() { FUN_0046E000(); }
+
+    void fn_vUnknownInlinedAddCurrentDirectory(void)
+    {
+        char szDirectory[0x100];
+
+        if (SND_fn_bGetCurrentDirectory(szDirectory, sizeof(szDirectory)))
+            FUN_004622D0(szDirectory);
+    }
     bool FUN_004622D0(const char *szDirectory) { return FUN_0046DD30(CUnknown00462A20(sstring(szDirectory))); }
     bool FUN_004623F0(const char *szDirectory) { return FUN_0046E060(CUnknown00462A20(sstring(szDirectory))); }
     bool FUN_00462510(char *szPath, const char *szName)
@@ -51,7 +60,12 @@ public:
 
         return f_bSearch(o_Result, CUnknown00462A20(sstring(szName))) && strcpy(szPath, o_Result.c_str());
     }
-    bool FUN_004628C0(const char *szDirectory);
+
+    bool fn_bUnknownInlinedIsKnown(const CUnknown00462A20 &ro_Name) { return FUN_0046DCE0(CUnknown00462A20(""), ro_Name, fs_bUnknown0046DA30); }
+    bool FUN_004628C0(const char *szDirectory)
+    {
+        return fn_bUnknownInlinedIsKnown(CUnknown00462A20(sstring(szDirectory)));
+    }
     static bool fs_bUnknown0046DA30(CUnknown00462A20 *poDirectory, const CUnknown00462A20 &ro_Name, CUnknown00462A20 &ro_Result);
     static bool fs_bUnknown0046DA60(CUnknown00462A20 *poDirectory, const CUnknown00462A20 &ro_Name, CUnknown00462A20 &ro_Result);
     bool FUN_0046DCE0(CUnknown00462A20 &ro_Result, const CUnknown00462A20 &ro_Name, tdfnCallback pfnCallback);

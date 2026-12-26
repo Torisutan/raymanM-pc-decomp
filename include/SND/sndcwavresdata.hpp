@@ -213,7 +213,19 @@ public:
     {
         f_vSetFormat(ro_Format);
     }
-    ~CUnknown0047DC80();
+    ~CUnknown0047DC80()
+    {
+        if (m_p_ucData)
+            usnd_free(m_p_ucData);
+        while (!m_oBuffers.empty())
+        {
+            IDirectSoundBuffer *p_stBuffer = m_oBuffers.front();
+
+            if (p_stBuffer)
+                p_stBuffer->Release();
+            m_oBuffers.pop_front();
+        }
+    }
     void f_vSetFormat(const sUnknown0047DA30 &ro_Format)
     {
         memset(&m_stFormat, 0, sizeof(m_stFormat));
@@ -229,7 +241,8 @@ public:
         InterlockedIncrement(&m_lNbUsers);
         return this;
     }
-    void f_vRemoveUser(void) { if (InterlockedDecrement(&m_lNbUsers) < 0) delete this; }
+    void f_vRemoveUser(void) { if (InterlockedDecrement(&m_lNbUsers) < 0) fn_vUnknownInlinedDelete(); }
+    void fn_vUnknownInlinedDelete(void) { delete this; }
     unsigned char *f_p_ucGetData(void)
     {
         if (!m_p_ucData)
@@ -252,7 +265,12 @@ public:
     unsigned char *m_p_ucData;
     unsigned int   m_uiSize;
     WAVEFORMATEX   m_stFormat;
-    slist<IDirectSoundBuffer *> m_oBuffers;
+    struct tdoBuffers : public slist<IDirectSoundBuffer *>
+    {
+        tdoBuffers(void) {}
+        tdoBuffers(int) : slist<IDirectSoundBuffer *>(0) {}
+    };
+    tdoBuffers m_oBuffers;
 };
 
 class CUnknown0047DFF0

@@ -46,6 +46,42 @@ char *IPT_fn_szGetCommandLine(void)
     return IPT_g_hInputStructure.szLineCommand;
 }
 
+void IPT_fn_vDecomposeCommandLine(void)
+{
+    char *szLine;
+    char *szSource;
+    char *szDest;
+    char c;
+    char (*d_szParameter)[IPT_C_lCommandLineLength] = IPT_gs_a_szCommandLineParameter;
+
+    szLine = IPT_g_hInputStructure.szLineCommand;
+    IPT_fn_vCleanString(szLine);
+
+    strcpy(IPT_gs_szCommandLineAction, IPT_g_hInputStructure.szLineCommand);
+    if (strchr(IPT_gs_szCommandLineAction, ' '))
+        *strchr(IPT_gs_szCommandLineAction, ' ') = 0;
+
+    if (strchr(IPT_g_hInputStructure.szLineCommand, ' '))
+        strcpy(IPT_gs_szCommandLineAllParameters, strchr(IPT_g_hInputStructure.szLineCommand, ' ') + 1);
+
+    for (IPT_gs_ucCommandLineNumberOfParameters = 0; IPT_gs_ucCommandLineNumberOfParameters < IPT_C_ucMaxCommandParameters; IPT_gs_ucCommandLineNumberOfParameters++)
+    {
+        szLine = strchr(szLine, ' ');
+        if (szLine == NULL)
+            break;
+        szLine++;
+        szSource = szLine;
+        szDest = d_szParameter[IPT_gs_ucCommandLineNumberOfParameters];
+        do
+        {
+            c = *szSource++;
+            *szDest++ = c;
+        } while (c);
+        if (strchr(IPT_gs_a_szCommandLineParameter[IPT_gs_ucCommandLineNumberOfParameters], ' '))
+            *strchr(IPT_gs_a_szCommandLineParameter[IPT_gs_ucCommandLineNumberOfParameters], ' ') = 0;
+    }
+}
+
 unsigned char IPT_fn_bIsCommandValid(struct IPT_tdstCommandElement_ *hCommand)
 {
     unsigned char bReturn = 0;

@@ -1,15 +1,7 @@
 #include <math.h>
-#include "SND/sndclink.hpp"
+#include "SND/sndceventactormap.hpp"
 
 extern "C" void __stdcall SND_fn_vGetDefaultRollOff(RollOffParam *rolloff);
-
-class CEventActorMap : public usnd::smap<int, CExtraEventActor *, usnd::less<int> >
-{
-public:
-    unsigned char FUN_00476260(CVar *po_Var, CExtraEventActor *po_Actor);
-};
-
-extern CEventActorMap &FUN_00476180(void);
 
 extern unsigned char FUN_00467CB0(const CResData &ro_ResData, CActorProgramContext &ro_Context);
 
@@ -17,7 +9,7 @@ extern unsigned char FUN_00467CB0(const CResData &ro_ResData, CActorProgramConte
 CExtraEventActor::~CExtraEventActor()
 {
     CEventActorMap &ro_Actors = FUN_00476180();
-    usnd::smap<int, CExtraEventActor *, usnd::less<int> >::iterator it;
+    CEventActorMap::iterator it;
 
     for (it = ro_Actors.begin(); it != ro_Actors.end(); it++)
     {

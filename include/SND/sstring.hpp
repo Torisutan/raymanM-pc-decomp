@@ -73,6 +73,8 @@ template <class I1, class I2, class P> I1 ssearch(I1 o_First1, I1 o_Last1, I2 o_
 template <class T> inline const T &smax(const T &ro_A, const T &ro_B) { return ro_A < ro_B ? ro_B : ro_A; }
 template <class T> inline const T &smin(const T &ro_A, const T &ro_B) { return ro_B < ro_A ? ro_B : ro_A; }
 
+const size_t &FUN_0046E190(const size_t &ro_A, const size_t &ro_B);
+
 template <class T, class A> struct sstring_base
 {
     T *_M_start;
@@ -115,7 +117,7 @@ template <class T, class A> struct sstring_base
     }
     void _M_throw_out_of_range(void) const
     {
-        throw _STL::out_of_range(_STL::string("basic_string"));
+        throw _STL::out_of_range("basic_string");
     }
 };
 
@@ -190,7 +192,7 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     {
         if (uiPos > size())
             _M_throw_out_of_range();
-        erase(begin() + uiPos, begin() + uiPos + smin(uiCount, size() - uiPos));
+        erase(_M_start + uiPos, _M_start + (uiPos + FUN_0046E190(uiCount, size() - uiPos)));
         return *this;
     }
     size_t find(const sbasic_string &ro_String, size_t uiPos = 0) const

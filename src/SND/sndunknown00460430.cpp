@@ -1,4 +1,4 @@
-#define _CRTIMP
+#undef _DLL
 #include <stdio.h>
 #include <string.h>
 #include "SND/sndcunknown0046bf00.hpp"

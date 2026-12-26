@@ -17,7 +17,7 @@ public:
     CProgramHdr(void);
     void f_vSetDefaultValues(void);
     void f_vInitHandlers(unsigned char *p_ucData);
-    unsigned int FUN_004804C0(const sstring &ro_Name);
+    inline unsigned int FUN_004804C0(const sstring &ro_Name);
     unsigned int m_uiUnknown00;
     unsigned int m_uiUnknown04;
     unsigned int m_uiMainStackSize;
