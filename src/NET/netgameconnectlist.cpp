@@ -1,5 +1,16 @@
 #include "NET/netgamesocket.hpp"
 
+clConnectList::clConnectList(int iFlags, int iUnknown18, unsigned char ucUnknown1C, unsigned char ucUnknown1D, int iUnknown20)
+{
+    iFlags |= 0x10;
+    m_iUnknown18 = iUnknown18;
+    m_ucUnknown1C = ucUnknown1C;
+    m_ucUnknown1D = ucUnknown1D;
+    m_iUnknown20 = iUnknown20;
+    m_iFlags = iFlags;
+    m_poSocket = new CUnknown0056DC80(iFlags, iUnknown18, ucUnknown1C, ucUnknown1D, iUnknown20);
+}
+
 clConnectList::~clConnectList()
 {
     delete m_poSocket;

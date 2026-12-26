@@ -119,6 +119,60 @@ int CUnknown004AF1A0::FUN_004AF700(void)
     return 1;
 }
 
+int CUnknown004AF1A0::FUN_004AF900(const char *szAddress, unsigned short uwPort)
+{
+    int iResult = 0;
+    const char *p_cAddress = szAddress;
+    char a161_cId[161];
+    clDataList oMessage;
+    clDataList oValues;
+    clDataList oSend;
+    clDataList *po_New = new clDataList;
+
+    FUN_004B07C0(a161_cId);
+    if (szAddress != NULL && uwPort != 0)
+    {
+        oValues.FUN_00557C50(m_a33_cUnknown40);
+        oValues.FUN_00557C50(m_a33_cUnknown61);
+        oValues.FUN_00557C50(m_a129_cUnknown82);
+        oValues.FUN_00557F70(m_uwUnknown104);
+        oValues.FUN_00557C50(m_a1025_cUnknown106);
+        oValues.FUN_00557F70(m_iUnknown508);
+        oValues.FUN_00557F70(m_iUnknown50C);
+        oValues.FUN_00557F70(m_iUnknown510);
+        oValues.FUN_00557F70(m_iUnknown514);
+        oMessage.FUN_00557F70(6);
+        oMessage.FUN_00557E90(&oValues);
+        oSend.FUN_00557C50(a161_cId);
+        oSend.FUN_00557E90(&oMessage);
+        po_New->FUN_00557C50(p_cAddress);
+        po_New->FUN_00557F70(uwPort);
+        po_New->FUN_00557E90(&oSend);
+        m_oToSend.push_back(po_New);
+        iResult = 1;
+        return iResult;
+    }
+    else
+    {
+        oValues.FUN_00557C50(m_a33_cUnknown40);
+        oValues.FUN_00557C50(m_a33_cUnknown61);
+        oValues.FUN_00557C50(m_a129_cUnknown82);
+        oValues.FUN_00557F70(m_uwUnknown104);
+        oValues.FUN_00557C50(m_a1025_cUnknown106);
+        oValues.FUN_00557F70(m_iUnknown508);
+        oValues.FUN_00557F70(m_iUnknown50C);
+        oValues.FUN_00557F70(m_iUnknown510);
+        oValues.FUN_00557F70(m_iUnknown514);
+        oMessage.FUN_00557F70(6);
+        oMessage.FUN_00557E90(&oValues);
+        po_New->FUN_00557C50(a161_cId);
+        po_New->FUN_00557E90(&oMessage);
+        m_oToBroadcast.push_back(po_New);
+    }
+    iResult = 1;
+    return iResult;
+}
+
 int CUnknown004AF1A0::FUN_004AFD50(void)
 {
     clPointerList<clDataList *>::iterator oIt;

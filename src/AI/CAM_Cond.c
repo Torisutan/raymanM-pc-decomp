@@ -67,6 +67,20 @@ typedef unsigned short AI_GMT_tdxMask;
 
 #include "MEC/dnmcame.h"
 
+tdstNodeInterpret *__cdecl fn_p_stIsInStereoMode(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+	*p_lValue = SND_fn_bGetStereoSound();
+	return(p_stTree);
+}
+
+tdstNodeInterpret *__cdecl fn_p_stIsMusicPlaying(
+    HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
+{
+	*p_lValue = SND_fn_bIsMusicPlayingSound();
+	return(p_stTree);
+}
+
 /* 0x005023B0 */
 tdstNodeInterpret *__cdecl CAM_fn_p_stIs(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)

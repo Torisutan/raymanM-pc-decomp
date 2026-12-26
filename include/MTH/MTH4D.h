@@ -10,7 +10,7 @@ static __inline void MTH4D_vCopyVector(MTH4D_tdstVector *_p_stDest, MTH4D_tdstVe
     *_p_stDest = *_p_stSource;
 }
 
-static __inline void MTH4D_vSetVector(MTH4D_tdstVector *_p_stDest, float _xX, float _xY, float _xZ, float _xW)
+static __inline void FUN_005280B0(MTH4D_tdstVector *_p_stDest, float _xX, float _xY, float _xZ, float _xW)
 {
     _p_stDest->xX = _xX;
     _p_stDest->xY = _xY;
@@ -23,7 +23,7 @@ static __inline float MTH4D_fn_xSqrVector(MTH4D_tdstVector *_p_stVector)
     return MTH3D_M_xSqrVector(_p_stVector);
 }
 
-static __inline void MTH4D_vMulScalarVector(MTH4D_tdstVector *_p_stDest, float _xScalar, MTH4D_tdstVector *_p_stVector)
+static __inline void FUN_00524F30(MTH4D_tdstVector *_p_stDest, float _xScalar, MTH4D_tdstVector *_p_stVector)
 {
     MTH3D_M_vMulScalarVectorORG(_p_stDest, _xScalar, _p_stVector);
     _p_stDest->xW = 1.0f;
@@ -39,7 +39,7 @@ static __inline void MTH4D_vCrossProductVector(MTH4D_tdstVector *_p_stDest, MTH4
 
 static __inline void MTH4D_vNormalizeVector(MTH4D_tdstVector *_p_stVector)
 {
-    MTH4D_vMulScalarVector(_p_stVector, 1.0f / (float)sqrt((double)MTH4D_fn_xSqrVector(_p_stVector)), _p_stVector);
+    FUN_00524F30(_p_stVector, 1.0f / (float)sqrt((double)MTH4D_fn_xSqrVector(_p_stVector)), _p_stVector);
 }
 
 static __inline void MTH4D_vNegVector(MTH4D_tdstVector *_p_stDest, MTH4D_tdstVector *_p_stVector)
@@ -143,7 +143,7 @@ static __inline void MTH4D_fn_vInvertRotationMatrix2(MTH4D_tdstMatrix *_p_stDest
     _p_stDest->stCol_3.xW = _p_stA->stCol_3.xW;
 }
 
-static __inline void MTH4D_vTransposeRotationMatrix(MTH4D_tdstMatrix *_p_stMatrix)
+static __inline void FUN_005251A0(MTH4D_tdstMatrix *_p_stMatrix)
 {
     float xTemp;
 
@@ -155,7 +155,7 @@ static __inline void MTH4D_vTransposeRotationMatrix(MTH4D_tdstMatrix *_p_stMatri
 static __inline void MTH4D_vInvertRotationMatrix(MTH4D_tdstMatrix *_p_stDest, MTH4D_tdstMatrix *_p_stA)
 {
     if (_p_stDest == _p_stA)
-        MTH4D_vTransposeRotationMatrix(_p_stA);
+        FUN_005251A0(_p_stA);
     else
         MTH4D_fn_vInvertRotationMatrix2(_p_stDest, _p_stA);
 }

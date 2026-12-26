@@ -32,9 +32,9 @@ static __inline void MAT_vQuatToMatrix(MTH4D_tdstMatrix* _p_stMatrix, MTH4D_tdst
 
 static __inline void MAT_vSetIdentityRotation(MAT_tdstTransformation* _hTransform)
 {
-    MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_0, 1.0f, 0.0f, 0.0f, 0.0f);
-    MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_1, 0.0f, 1.0f, 0.0f, 0.0f);
-    MTH4D_vSetVector(&_hTransform->stTransformMatrix.stCol_2, 0.0f, 0.0f, 1.0f, 0.0f);
+    FUN_005280B0(&_hTransform->stTransformMatrix.stCol_0, 1.0f, 0.0f, 0.0f, 0.0f);
+    FUN_005280B0(&_hTransform->stTransformMatrix.stCol_1, 0.0f, 1.0f, 0.0f, 0.0f);
+    FUN_005280B0(&_hTransform->stTransformMatrix.stCol_2, 0.0f, 0.0f, 1.0f, 0.0f);
 }
 
 #define MTH4D_vCopyRotationMatrix(_p_stDest, _p_stSource) { \

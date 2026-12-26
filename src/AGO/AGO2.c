@@ -1281,6 +1281,42 @@ void AGO2_ShrinkFire(AGO2_Part* p)
 
 extern void GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector *pPosition, struct GLI_tdstMaterial_ *pMaterial, float SizeX, float SizeY, float U1, float V1, float U2, float V2, GLD_tdstViewportAttributes *p_stViewport, unsigned int AnimTime);
 
+unsigned char AGO2_CreateFireWall(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
+{
+    unsigned int i;
+    int bFound;
+    float *p1;
+    float *p2;
+    AGO2_Part *pNew;
+    bFound = 0;
+    i = 0;
+    while (i < g_ulNumberOfAgos2 && !bFound)
+    {
+        pNew = &g_pAGO2Parts[i];
+        if (pNew->ulBaseID == p->ulBaseID && (long)pNew->Vector4.xX == (long)xParam1)
+            bFound = 1;
+        else
+            i++;
+    }
+    if (bFound)
+    {
+        pNew = &g_pAGO2Parts[i];
+        p1 = (float *)&pNew->Position; p2 = (float *)&p->Position;
+        *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+        p1 = (float *)&pNew->Direction; p2 = (float *)&p->Direction;
+        *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++; *p1++ = *p2++;
+        pNew->ulType = 0;
+        p = pNew;
+    }
+    p->xTransparency = 255.0f;
+    p->Vector4.xX = xParam1;
+    p->xSize[0] = 1.0f;
+    p->xSize[1] = 1.0f;
+    if (bFound)
+        return 0;
+    return 1;
+}
+
 void AGO2_DisplayFireWall(AGO2_Part *p)
 {
     MTH3D_tdstVector pdir;

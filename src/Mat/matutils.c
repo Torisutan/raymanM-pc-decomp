@@ -15,7 +15,7 @@ void MAT_fn_vZoom(MAT_tdstTransformation* _hTransform, float _xZoomFactor)
     case MAT_eTransform_Translation:
         _hTransform->eType = MAT_eTransform_Zoom;
         p_stMatrix->stCol_0.xX = p_stMatrix->stCol_1.xY = p_stMatrix->stCol_2.xZ = _xZoomFactor;
-        MTH4D_vSetVector(&_hTransform->stScaleVector, _xZoomFactor, _xZoomFactor, _xZoomFactor, 1.0f);
+        FUN_005280B0(&_hTransform->stScaleVector, _xZoomFactor, _xZoomFactor, _xZoomFactor, 1.0f);
         break;
     case MAT_eTransform_Rotation:
         _hTransform->eType = MAT_eTransform_RotationZoom;
@@ -23,9 +23,9 @@ void MAT_fn_vZoom(MAT_tdstTransformation* _hTransform, float _xZoomFactor)
     case MAT_eTransform_RotationScale:
         MTH3D_M_vMulScalarVector(&_hTransform->stScaleVector, _xZoomFactor, &_hTransform->stScaleVector);
     case MAT_eTransform_ComplexRotationScale:
-        MTH4D_vMulScalarVector(&p_stMatrix->stCol_0, _xZoomFactor, &p_stMatrix->stCol_0);
-        MTH4D_vMulScalarVector(&p_stMatrix->stCol_1, _xZoomFactor, &p_stMatrix->stCol_1);
-        MTH4D_vMulScalarVector(&p_stMatrix->stCol_2, _xZoomFactor, &p_stMatrix->stCol_2);
+        FUN_00524F30(&p_stMatrix->stCol_0, _xZoomFactor, &p_stMatrix->stCol_0);
+        FUN_00524F30(&p_stMatrix->stCol_1, _xZoomFactor, &p_stMatrix->stCol_1);
+        FUN_00524F30(&p_stMatrix->stCol_2, _xZoomFactor, &p_stMatrix->stCol_2);
         p_stMatrix->stCol_0.xW = p_stMatrix->stCol_1.xW = p_stMatrix->stCol_2.xW = 0.0f;
         break;
     case MAT_eTransform_Zoom:

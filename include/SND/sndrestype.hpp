@@ -28,37 +28,18 @@ typedef slist<const CCmdDescr *> CCmdDescrList;
 class CCmdInterface;
 
 typedef smap<unsigned int, CCmdDescr, less<unsigned int> > CCmdDescrMapBase;
-
-struct CCmdDescrMap1 : public CCmdDescrMapBase
-{
-    CCmdDescrMap1(const less<unsigned int> &ro_Pred = less<unsigned int>(), const sallocator<V> &ro_Alloc = sallocator<V>()) : CCmdDescrMapBase(ro_Pred, ro_Alloc) {}
-};
-
-struct CCmdDescrMap : public CCmdDescrMap1
-{
-    CCmdDescrMap(void) {}
-};
-
 typedef smap<sstring, const CCmdInterface *, less<sstring> > CCmdInterfacePtrMap;
 
-struct CCmdInterfacePtrMap1 : public CCmdInterfacePtrMap
+struct CCmdDescrMap : public CCmdDescrMapBase
 {
-    CCmdInterfacePtrMap1(const less<sstring> &ro_Pred = less<sstring>(), const sallocator<V> &ro_Alloc = sallocator<V>()) : CCmdInterfacePtrMap(ro_Pred, ro_Alloc) {}
 };
 
-struct CInterfaceMap : public CCmdInterfacePtrMap1
+struct CInterfaceMap : public CCmdInterfacePtrMap
 {
-    CInterfaceMap(void) {}
 };
 
-struct CSubInterfaceMap1 : public CCmdInterfacePtrMap
+struct CSubInterfaceMap : public CCmdInterfacePtrMap
 {
-    CSubInterfaceMap1(void) : CCmdInterfacePtrMap(less<sstring>(), sallocator<V>()) {}
-};
-
-struct CSubInterfaceMap : public CSubInterfaceMap1
-{
-    CSubInterfaceMap(void) {}
 };
 
 class CCmdInterface

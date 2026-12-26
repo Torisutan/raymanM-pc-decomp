@@ -8,6 +8,40 @@ clInternetSocket::clInternetSocket(void)
     m_iError = 0;
 }
 
+bool clInternetSocket::FUN_00555370(void)
+{
+    bool bWaiting = false;
+    char a32_cData[32];
+    int  iTime;
+    int  iRead;
+
+    if (!g_poSocketsClosed)
+        return false;
+    iTime = time(NULL);
+    clPointerList<tdSocketClosed *>::iterator oIt = g_poSocketsClosed->begin();
+    while (oIt != g_poSocketsClosed->end())
+    {
+        bWaiting = true;
+        iRead = recv((*oIt)->m_hSocket, a32_cData, sizeof(a32_cData), 0);
+        if (iTime > (*oIt)->m_iTime)
+            iRead = 0;
+        switch (iRead)
+        {
+        case 0:
+            closesocket((*oIt)->m_hSocket);
+            oIt = g_poSocketsClosed->erase(oIt);
+            break;
+        case SOCKET_ERROR:
+            WSAGetLastError();
+        default:
+            ++oIt;
+        }
+    }
+    if (g_poSocketsClosed->empty())
+        delete g_poSocketsClosed;
+    return bWaiting;
+}
+
 bool clInternetSocket::FUN_00555430(int iType, int iProtocol, int iFamily)
 {
     bool bError = false;

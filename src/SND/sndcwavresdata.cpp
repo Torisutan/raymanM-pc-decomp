@@ -25,6 +25,10 @@ const CClassInfo &usnd::CWavResData::fv_roGetClassInfo(void) const
     return fs_roGetPrivateClassInfo();
 }
 
+usnd::CWavResData::~CWavResData()
+{
+}
+
 /* 0x0047B900 */
 CResType &usnd::CWavResData::fv_roGetResType(void)
 {

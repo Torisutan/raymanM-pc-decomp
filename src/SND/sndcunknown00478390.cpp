@@ -54,6 +54,11 @@ bool usnd::CUnknown00477EA0::FUN_00477EA0(CUnknown00477EA0 *poFile, const char *
     return bResult;
 }
 
+usnd::CUnknown00478390::~CUnknown00478390()
+{
+    fn_vUnknownInlinedDelete();
+}
+
 CUnknown00477EA0 *usnd::CUnknown00478390::FUN_004786F0(const char *szPath, const char *szName, const char *szExtension)
 {
     sstring           o_Name(FUN_00477FE0(szPath, szName, szExtension));

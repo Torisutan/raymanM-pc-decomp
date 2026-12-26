@@ -82,8 +82,8 @@ template <class T, class A> struct sstring_base
     static T *_S_allocate(size_t uiCount) { return uiCount == 0 ? 0 : A::allocate(uiCount); }
     static void _S_deallocate(T *poPtr, size_t uiCount)
     {
-        if (poPtr != 0 && uiCount != 0)
-            salloc::deallocate(poPtr, uiCount);
+        if (poPtr != 0)
+            A::deallocate(poPtr, uiCount);
     }
     size_t max_size(void) const { return (size_t)-1 / sizeof(T) - 1; }
     void _M_allocate_block(size_t uiSize)

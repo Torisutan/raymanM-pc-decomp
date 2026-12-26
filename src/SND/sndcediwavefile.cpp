@@ -23,6 +23,27 @@ usnd::CEdiWaveFile::CEdiWaveFile(void)
 {
 }
 
+usnd::CEdiWaveFile::~CEdiWaveFile()
+{
+    if (m_p_stFormat)
+    {
+        usnd_free(m_p_stFormat);
+        m_p_stFormat = NULL;
+        m_iFormatSize = 0;
+    }
+    if (m_p_stMpegInfo)
+    {
+        usnd_free(m_p_stMpegInfo);
+        m_p_stMpegInfo = NULL;
+    }
+    if (m_poCues)
+    {
+        delete [] m_poCues;
+        m_poCues = NULL;
+    }
+    m_oMarkers.clear();
+}
+
 /* 0x00487B90 */
 bool usnd::CEdiWaveFile::fv_bRead(const sstring &ro_Name, bool bLoad)
 {

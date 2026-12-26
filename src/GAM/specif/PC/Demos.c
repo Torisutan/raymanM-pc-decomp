@@ -129,19 +129,19 @@ void fn_vDecompressTransform(MAT_tdstTransformation *_p_stMatrix, tdstDemoCompre
     _p_stMatrix->eType = _p_stCompressedTransform->uwType;
     p_coef = _p_stCompressedTransform->a_sCoef;
     p_stVector = &_p_stMatrix->stTransformMatrix.stCol_0;
-    MTH4D_vSetVector(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+    FUN_005280B0(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
     p_coef += 4;
     p_stVector = &_p_stMatrix->stTransformMatrix.stCol_1;
-    MTH4D_vSetVector(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+    FUN_005280B0(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
     p_coef += 4;
     p_stVector = &_p_stMatrix->stTransformMatrix.stCol_2;
-    MTH4D_vSetVector(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+    FUN_005280B0(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
     p_coef += 4;
     p_stVector = &_p_stMatrix->stTransformMatrix.stCol_3;
-    MTH4D_vSetVector(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+    FUN_005280B0(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
     p_coef += 4;
     p_stVector = &_p_stMatrix->stScaleVector;
-    MTH4D_vSetVector(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
+    FUN_005280B0(p_stVector, fn_fUncompressNumber(p_coef[0]), fn_fUncompressNumber(p_coef[1]), fn_fUncompressNumber(p_coef[2]), fn_fUncompressNumber(p_coef[3]));
 }
 
 __inline float fn_fUncompressNumber(short sValue)

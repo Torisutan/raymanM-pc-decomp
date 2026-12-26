@@ -46,7 +46,10 @@ public:
     static CUnknown00626EE0 *ms_poNotifTarget;
     CResObjState m_oHead;
     CActorObj   *m_poActor;
-    CVarPtrMap   m_oVars;
+    struct tdoVars : public CVarPtrMap
+    {
+    };
+    tdoVars      m_oVars;
     CCritSect    m_oCritSect;
 };
 }

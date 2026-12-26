@@ -104,7 +104,9 @@ inline void fn_vUnknownInlinedPiecesTo(CUnknown00544A40 *po_Bits, unsigned long 
 {
     do
     {
-        FUN_00544B60(po_Bits, ulValue & ((1 << uiNbBits) - 1), uiNbBits);
+        unsigned long ulPiece = ulValue & ((1 << uiNbBits) - 1);
+
+        FUN_00544B60(po_Bits, ulPiece, uiNbBits);
         ulValue >>= uiNbBits;
         fn_vUnknownInlinedBit(po_Bits, ulValue != 0);
     } while (ulValue);

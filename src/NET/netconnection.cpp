@@ -1,6 +1,9 @@
 #include "NET/netbits.hpp"
 #include "NET/netsession.hpp"
 
+#undef min
+#undef max
+
 struct tdstUnknownDeleteBits
 {
     template <class _Tp> void operator()(_Tp &r_stMessage) { delete r_stMessage.m_po_Bits; }
@@ -65,12 +68,235 @@ void CUnknown005426B0::FUN_00541DA0(void)
     m_ulStart2 = 0;
 }
 
+struct tdstUnknown00543C20
+{
+    bool operator()(const tdstUnknown00548240 &r_stFirst, const tdstUnknown00548240 &r_stSecond) { return r_stFirst.m_oUnknown8.m_ulFlag > r_stSecond.m_oUnknown8.m_ulFlag; }
+};
+
+struct tdstUnknown00542B50
+{
+    bool operator()(const tdstUnknown00548240 &r_stMessage) { return r_stMessage.m_ulUnknownC == 0; }
+};
+
+inline void fn_vUnknownInlinedLess(unsigned long &r_ulNb)
+{
+    r_ulNb = (r_ulNb - 1) & 15;
+}
+
+struct tdstUnknownInlinedCount
+{
+    void operator()(tdstUnknown00548240 &r_stMessage)
+    {
+        if (r_stMessage.m_ulUnknownC < 15)
+            fn_vUnknownInlinedLess(r_stMessage.m_ulUnknownC);
+    }
+};
+
+struct tdstUnknownInlinedDelete
+{
+    void operator()(tdstUnknown00548240 &r_stMessage) { r_stMessage.FUN_005422C0(); }
+};
+
+typedef CUnknownVector<tdstUnknown00548240> tdoUnknownMessages;
+
+inline tdoUnknownMessages::iterator fn_oUnknownInlinedRemove(tdoUnknownMessages::iterator oFirst, tdoUnknownMessages::iterator oLast)
+{
+    return _STL::remove_if(oFirst, oLast, tdstUnknown00542B50());
+}
+
+inline void fn_vUnknownInlinedEraseFirst(tdoUnknownMessages &r_oMessages, tdoUnknownMessages::iterator oLast)
+{
+    r_oMessages.erase(r_oMessages.begin(), oLast);
+}
+
+inline void fn_vUnknownInlinedType(CUnknown00544A40 *po_Bits, CUnknown005480F0 oType) { po_Bits->FUN_00542290(oType.m_ulFlag, 4); }
+
+inline void fn_vUnknownInlinedBits(CUnknown00544A40 *po_Bits, CUnknown00544A40 *po_From) { FUN_00544D60(po_Bits, po_From); }
+
+inline void fn_vUnknownInlinedTime(CUnknown00544A40 *po_Bits, unsigned long ulTime) { FUN_00544B00(po_Bits, ulTime); }
+
+inline void fn_vUnknownInlinedNumber(CUnknown00544A40 *po_Bits, CUnknownInlinedNumber oNumber) { FUN_00544B60(po_Bits, oNumber.m_ulNumber, 24); }
+
+void CUnknown005426B0::FUN_00541EA0(void)
+{
+    unsigned long ulTime = FUN_005426A0();
+
+    if (ulTime == m_ulUnknown40)
+        return;
+    if (m_ulUnknown3C && ulTime - m_ulUnknown40 < m_ulUnknown3C)
+    {
+        _STL::for_each(m_oUnknown14.begin(), m_oUnknown14.end(), tdstUnknownInlinedDelete());
+        m_oUnknown14.clear();
+        return;
+    }
+    m_ulUnknown40 = ulTime;
+    {
+        _STL::auto_ptr<CUnknown005451A0> oBits;
+        unsigned long                    ulNbMessages = 0;
+        unsigned long                    ulNbBits = 0;
+
+        if (!m_oUnknown8.empty())
+        {
+            oBits.__set(new CUnknown005451A0(0x2000));
+            for (CUnknownVector<tdstUnknown00548100>::iterator oIt = m_oUnknown8.begin(); oIt != m_oUnknown8.end(); ++oIt)
+            {
+                unsigned long ulSize = FUN_00544DA0((*oIt).m_po_Bits) + 4;
+                unsigned long ulNew = ulNbBits + ulSize;
+
+                if (ulNew > 0x2000)
+                    break;
+                ulNbBits = ulNew;
+                fn_vUnknownInlinedPiecesOf(oBits.get(), ulSize, 8);
+                fn_vUnknownInlinedType(oBits.get(), (*oIt).m_oType);
+                fn_vUnknownInlinedBits(oBits.get(), (*oIt).m_po_Bits);
+                ulNbMessages++;
+            }
+        }
+        if (!m_oUnknown14.empty())
+        {
+            if (!oBits.get())
+                oBits.__set(new CUnknown005451A0(0x2000));
+            _STL::stable_sort(m_oUnknown14.begin(), m_oUnknown14.end(), tdstUnknown00543C20());
+
+            tdoUnknownMessages::iterator oIt = m_oUnknown14.begin();
+
+            for (; oIt != m_oUnknown14.end(); ++oIt)
+            {
+                unsigned long ulSize = FUN_00544DA0((*oIt).m_po_Bits) + 4;
+                unsigned long ulNew = ulNbBits + ulSize;
+
+                if (ulNew > 0x2000)
+                    break;
+                ulNbBits = ulNew;
+                fn_vUnknownInlinedType(oBits.get(), (*oIt).m_oType);
+                fn_vUnknownInlinedBits(oBits.get(), (*oIt).m_po_Bits);
+                (*oIt).fn_vUnknownInlinedDelete();
+            }
+            fn_vUnknownInlinedEraseFirst(m_oUnknown14, oIt);
+            m_oUnknown14.erase(fn_oUnknownInlinedRemove(m_oUnknown14.begin(), m_oUnknown14.end()), m_oUnknown14.end());
+            _STL::for_each(m_oUnknown14.begin(), m_oUnknown14.end(), tdstUnknownInlinedCount());
+        }
+        if (oBits.get())
+        {
+            CUnknown00544A40 oMessage(FUN_00544DC0(oBits.get()) + 8);
+
+            fn_vUnknownInlinedTime(&oMessage, FUN_005426A0());
+            fn_vUnknownInlinedTime(&oMessage, m_ulUnknown2C);
+            fn_vUnknownInlinedNumber(&oMessage, m_ulUnknown28);
+            fn_vUnknownInlinedNumber(&oMessage, m_ulUnknown24);
+            fn_vUnknownInlinedPiecesTo(&oMessage, ulNbMessages, 6);
+            FUN_00544D60(&oMessage, oBits.get());
+            FUN_00544DF0(&oMessage);
+            fv_vUnknown4(&oMessage);
+            if (!m_ulStart2)
+                m_ulStart2 = FUN_005426A0();
+            m_ulNbUnknown70 += FUN_00544DA0(&oMessage);
+        }
+    }
+    fn_vUnknownInlinedNop();
+    fn_vUnknownInlinedNop();
+    fn_vUnknownInlinedNop();
+}
+
 void CUnknown00544A40::FUN_00542290(unsigned long ulValue, unsigned int uiNbBits)
 {
     if (uiNbBits > 24)
         FUN_00544B00(this, ulValue);
     else
         FUN_00544B60(this, ulValue, uiNbBits);
+}
+
+inline void fn_vUnknownInlinedDeleteBits(tdstUnknown00548100 &r_stMessage) { delete r_stMessage.m_po_Bits; }
+
+inline void CUnknown005426B0::fn_vUnknownInlinedReceived(unsigned long ulNumber)
+{
+    if (ulNumber > m_ulUnknown24)
+    {
+        CUnknownVector<tdstUnknown00548100>::iterator oEnd = &m_oUnknown8[_STL::min((unsigned int)(ulNumber - m_ulUnknown24), m_oUnknown8.size())];
+
+        for (CUnknownVector<tdstUnknown00548100>::iterator oIt = m_oUnknown8.begin(); oIt != oEnd; ++oIt)
+            fn_vUnknownInlinedDeleteBits(*oIt);
+        m_oUnknown8.erase(m_oUnknown8.begin(), oEnd);
+        m_ulUnknown24 = ulNumber;
+    }
+}
+
+void CUnknown005426B0::FUN_00542320(CUnknown00544800 *po_Bits)
+{
+    if (!m_ulStart)
+        m_ulStart = FUN_005426A0();
+    m_ulNbUnknown50 += FUN_00544DE0(po_Bits);
+
+    unsigned long ulTime = po_Bits->FUN_00542600(32);
+
+    if (ulTime <= m_ulUnknown2C)
+    {
+        m_ulNbUnknown54 += po_Bits->m_iNbBits;
+        po_Bits->FUN_00542600(32);
+        fn_vUnknownInlinedReceived(po_Bits->FUN_00542600(24));
+        return;
+    }
+    m_ulUnknown2C = ulTime;
+
+    unsigned long ulSent = po_Bits->FUN_00542600(32);
+    unsigned long ulNow = FUN_005426A0();
+
+    m_ulUnknown34 = ulNow - ulSent;
+    m_ulUnknown30 = m_ulUnknown2C - (ulNow + ulSent) / 2;
+    if (m_ulUnknown34 < 5000)
+    {
+        m_ulUnknown44 += m_ulUnknown34;
+        m_ulUnknown48++;
+    }
+
+    unsigned long ulReceived = FUN_005448A0(po_Bits, 24);
+
+    if (ulReceived > m_ulUnknown24)
+    {
+        CUnknownVector<tdstUnknown00548100>::iterator oEnd = &m_oUnknown8[_STL::min((unsigned int)(ulReceived - m_ulUnknown24), m_oUnknown8.size())];
+
+        for (CUnknownVector<tdstUnknown00548100>::iterator oIt = m_oUnknown8.begin(); oIt != oEnd; ++oIt)
+            fn_vUnknownInlinedDeleteBits(*oIt);
+        m_oUnknown8.erase(m_oUnknown8.begin(), oEnd);
+        m_ulUnknown24 = ulReceived;
+    }
+
+    unsigned long ulFirst = FUN_005448A0(po_Bits, 24);
+    unsigned long ulNbMessages = fn_ulUnknownInlinedPiecesOf(po_Bits, 6);
+
+    if (ulFirst + ulNbMessages < m_ulUnknown28)
+        FUN_0054E500("Inconsistency in received message ID field");
+
+    int iNbOld = _STL::max(0, (int)(m_ulUnknown28 - ulFirst));
+
+    ulNbMessages -= iNbOld;
+    while (iNbOld--)
+    {
+        unsigned long ulNbBits = fn_ulUnknownInlinedPiecesOf(po_Bits, 8);
+
+        FUN_005449F0(po_Bits, ulNbBits);
+        m_ulNbUnknown54 += ulNbBits;
+    }
+    if (ulNbMessages)
+    {
+        do
+        {
+            fn_ulUnknownInlinedPiecesOf(po_Bits, 8);
+
+            unsigned long ulType = FUN_005448A0(po_Bits, 4);
+
+            fv_vUnknownC(ulType, po_Bits);
+            m_ulUnknown28 = (m_ulUnknown28 + 1) & 0xFFFFFF;
+        } while (--ulNbMessages);
+    }
+    while (true)
+    {
+        unsigned long ulType = FUN_005448A0(po_Bits, 4);
+
+        if (!po_Bits->m_iNbBits || !ulType)
+            break;
+        fv_vUnknownC(ulType, po_Bits);
+    }
 }
 
 unsigned long CUnknown00544800::FUN_00542600(unsigned int uiNbBits)

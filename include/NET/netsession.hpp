@@ -167,6 +167,7 @@ struct tdstUnknown00548240
     unsigned long           m_ulUnknownC;
     void FUN_0054EF70(void);
     void FUN_005422C0(void) { delete m_po_Bits; }
+    void fn_vUnknownInlinedDelete(void) { FUN_005422C0(); }
 };
 
 class CUnknownInlinedNumber
@@ -189,6 +190,7 @@ public:
     unsigned long FUN_00541D90(void);
     void          FUN_00541DA0(void);
     void          FUN_00541EA0(void);
+    void          fn_vUnknownInlinedReceived(unsigned long ulNumber);
     void          FUN_00542320(class CUnknown00544800 *po_Bits);
     unsigned long FUN_00542630(void);
     double FUN_005426B0(void);

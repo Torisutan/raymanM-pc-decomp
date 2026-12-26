@@ -4,6 +4,13 @@
 #include <set>
 #include "NET/netserver.hpp"
 
+inline void CUnknown00544A40::FUN_00542290(unsigned long ulValue, unsigned int uiNbBits)
+{
+    if (uiNbBits > 24)
+        FUN_00544B00(this, ulValue);
+    else
+        FUN_00544B60(this, ulValue, uiNbBits);
+}
 template <class T> class CUnknownSet : public _STL::set<T, _STL::less<T>, CUnknownAllocator<T> >
 {
 };
@@ -68,14 +75,44 @@ struct tdstUnknown00548CA0
 struct tdstUnknown005498C0
 {
     tdstUnknown005498C0(unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject) : m_ulSlot(ulSlot), m_p_stObject(p_stObject) {}
-    CUnknown005451A0    *fn_po_Bits(void);
+
+    CUnknown005451A0 *fn_po_Bits(void)
+    {
+        CUnknown005451A0 *po_Bits = new CUnknown005451A0(m_p_stObject->m_ulNbBits + 0x61);
+        unsigned long     ulOwner = m_p_stObject->FUN_0054B6F0();
+
+        po_Bits->FUN_00542290(1, 3);
+        po_Bits->FUN_00542290(m_p_stObject->m_oId.m_ulFlag, 32);
+        po_Bits->FUN_00542290(m_ulSlot, 16);
+        po_Bits->FUN_00542290(m_p_stObject->m_p_stType->m_ulType, 8);
+        po_Bits->FUN_00542290(m_p_stObject->m_p_stType->m_ulUnknown4, 8);
+        po_Bits->FUN_00542290(ulOwner, 8);
+        if (!m_p_stObject->m_oName.empty())
+            FUN_00544D20(po_Bits, m_p_stObject->m_oName.begin(), 8);
+        else if (m_p_stObject->m_p_ucData)
+            FUN_00544CC0(po_Bits, m_p_stObject->m_p_ucData, m_p_stObject->m_ulNbBits);
+        return po_Bits;
+    }
     unsigned long        m_ulSlot;
     tdstUnknown00548CA0 *m_p_stObject;
 };
 
 struct tdstUnknown0054A180
 {
+    tdstUnknown0054A180(unsigned long ulSlot, unsigned long ulLocal, tdstUnknown00548CA0 *p_stObject) : m_ulSlot(ulSlot), m_ulLocal(ulLocal), m_p_stObject(p_stObject) {}
     CUnknown005451A0    *fn_po_Bits(void);
+
+    CUnknown005451A0 *fn_po_UnknownInlinedBits(void)
+    {
+        CUnknown005451A0 *po_Bits = new CUnknown005451A0(0x43);
+
+        po_Bits->FUN_00542290(2, 3);
+        po_Bits->FUN_00542290(m_p_stObject->m_oId, 32);
+        po_Bits->FUN_00542290(m_ulSlot, 16);
+        po_Bits->FUN_00542290(m_ulLocal, 8);
+        po_Bits->FUN_00542290(m_p_stObject->FUN_0054B6F0(), 8);
+        return po_Bits;
+    }
     unsigned long        m_ulSlot;
     unsigned long        m_ulLocal;
     tdstUnknown00548CA0 *m_p_stObject;
@@ -84,7 +121,18 @@ struct tdstUnknown0054A180
 struct tdstUnknown0054A220
 {
     tdstUnknown0054A220(unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject) : m_ulSlot(ulSlot), m_p_stObject(p_stObject) {}
-    CUnknown005451A0    *fn_po_Bits(void);
+
+    CUnknown005451A0 *fn_po_Bits(void)
+    {
+        CUnknown005451A0 *po_Bits = new CUnknown005451A0(m_p_stObject->m_p_stType->m_ulNbBits + 0x18);
+        unsigned long     ulLast = m_p_stObject->m_p_stType->m_oElements.size() - 1;
+
+        po_Bits->FUN_00542290(3, 3);
+        po_Bits->FUN_00542290(m_ulSlot, 16);
+        po_Bits->FUN_00542290(ulLast, 5);
+        FUN_00544CC0(po_Bits, m_p_stObject->m_p_ucVars, m_p_stObject->m_p_stType->m_ulNbBits);
+        return po_Bits;
+    }
     unsigned long        m_ulSlot;
     tdstUnknown00548CA0 *m_p_stObject;
 };
@@ -92,7 +140,15 @@ struct tdstUnknown0054A220
 struct tdstUnknown0054A670
 {
     tdstUnknown0054A670(unsigned long ulSlot) : m_ulSlot(ulSlot) {}
-    CUnknown005451A0 *fn_po_Bits(void);
+
+    CUnknown005451A0 *fn_po_Bits(void)
+    {
+        CUnknown005451A0 *po_Bits = new CUnknown005451A0(0x13);
+
+        po_Bits->FUN_00542290(5, 3);
+        po_Bits->FUN_00542290(m_ulSlot, 16);
+        return po_Bits;
+    }
     unsigned long     m_ulSlot;
 };
 
@@ -173,6 +229,13 @@ public:
         tdstUnknown005498C0 stMessage(ulSlot, p_stObject);
 
         fn_vUnknownInlinedSendTo(ulPlayer, stMessage.fn_po_Bits());
+        p_stObject->m_oPlayers.insert(ulPlayer);
+    }
+    void fn_vUnknownInlinedLocal(unsigned long ulPlayer, unsigned long ulSlot, unsigned long ulLocal, tdstUnknown00548CA0 *p_stObject)
+    {
+        tdstUnknown0054A180 stMessage(ulSlot, ulLocal, p_stObject);
+
+        fn_vUnknownInlinedSendTo(ulPlayer, stMessage.fn_po_UnknownInlinedBits());
         p_stObject->m_oPlayers.insert(ulPlayer);
     }
     void fn_vUnknownInlinedVars(unsigned long ulPlayer, unsigned long ulSlot, tdstUnknown00548CA0 *p_stObject)

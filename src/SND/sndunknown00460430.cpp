@@ -16,7 +16,9 @@ struct CUnknown004609B0
     }
 };
 
-typedef sset<CUUID, CUnknown004609B0> tdoIds;
+struct tdoIds : public sset<CUUID, CUnknown004609B0>
+{
+};
 
 static CUnknown0046A600 &gs_roBanks = CUnknown0046A600::fs_roGetInst();
 static CUnknown00468100 &gs_roSource = gs_roBanks.m_oUnknownC;

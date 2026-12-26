@@ -369,6 +369,68 @@ void IPO_fn_vInternalComputeRLI(IPO_tdstInstanciatedPhysicalObject* _hIPO, float
     }
 }
 
+void IPO_fn_vInternalComputeRLI_Normal(IPO_tdstInstanciatedPhysicalObject *_hIPO, float _fRatio)
+{
+    float fOtherRatio;
+    short xCurrentVertex;
+    short xNumberOfVertices1;
+    short xNumberOfVertices2;
+    short xNumberOfVerticesInCurrent;
+    ISI_tdstColor *p_tdstColor1;
+    ISI_tdstColor *p_tdstColor2;
+    ISI_tdstColor *p_tdstUsedColor1;
+    ISI_tdstColor *p_tdstUsedColor2;
+    ISI_tdstColor *p_tdstColorResult;
+    float *p_fUsedUV1;
+    float *p_fUsedUV2;
+    float *p_fUV_LM;
+    float *p_fUV_LM1;
+    float *p_fUV_LM2;
+
+    fOtherRatio = 1.0f - _fRatio;
+    if (_hIPO->hReceivedLightIntensity == NULL)
+        return;
+    p_tdstColorResult = ISI_fn_dGetVertexRLI(_hIPO->hReceivedLightIntensity);
+    if (_hIPO->a_hRadiosity[IPO_g_ucCurrentRadiosityIndex])
+        p_tdstColor1 = ISI_fn_dGetVertexRLI(_hIPO->a_hRadiosity[IPO_g_ucCurrentRadiosityIndex]);
+    else
+        p_tdstColor1 = NULL;
+    if (_hIPO->a_hRadiosity[IPO_g_ucNextRadiosityIndex])
+        p_tdstColor2 = ISI_fn_dGetVertexRLI(_hIPO->a_hRadiosity[IPO_g_ucNextRadiosityIndex]);
+    else
+        p_tdstColor2 = NULL;
+    xNumberOfVerticesInCurrent = ISI_fn_xGetNbVertexRLILOD(_hIPO->hReceivedLightIntensity, 0);
+    xNumberOfVertices1 = _hIPO->a_hRadiosity[IPO_g_ucCurrentRadiosityIndex] ? ISI_fn_xGetNbVertexRLILOD(_hIPO->a_hRadiosity[IPO_g_ucCurrentRadiosityIndex], 0) : xNumberOfVerticesInCurrent;
+    xNumberOfVertices2 = _hIPO->a_hRadiosity[IPO_g_ucNextRadiosityIndex] ? ISI_fn_xGetNbVertexRLILOD(_hIPO->a_hRadiosity[IPO_g_ucNextRadiosityIndex], 0) : xNumberOfVerticesInCurrent;
+    xNumberOfVertices1 = (xNumberOfVertices1 < xNumberOfVertices2) ? xNumberOfVertices1 : xNumberOfVertices2;
+    p_fUV_LM1 = (float *)ISI_fn_dGetVertexRLILODLightMapU(_hIPO->a_hRadiosity[IPO_g_ucCurrentRadiosityIndex], 0);
+    p_fUV_LM2 = (float *)ISI_fn_dGetVertexRLILODLightMapU(_hIPO->a_hRadiosity[IPO_g_ucNextRadiosityIndex], 0);
+    p_fUV_LM = (float *)ISI_fn_dGetVertexRLILODLightMapU(_hIPO->hReceivedLightIntensity, 0);
+    for (xCurrentVertex = 0; xCurrentVertex < xNumberOfVertices1; xCurrentVertex++)
+    {
+        p_tdstUsedColor1 = (p_tdstColor1 == NULL) ? &IPO_g_tdstBlack : &p_tdstColor1[xCurrentVertex];
+        p_fUsedUV1 = &p_fUV_LM1[xCurrentVertex];
+        p_fUsedUV2 = &p_fUV_LM2[xCurrentVertex];
+        p_tdstUsedColor2 = (p_tdstColor2 == NULL) ? &IPO_g_tdstBlack : &p_tdstColor2[xCurrentVertex];
+        p_tdstColorResult[xCurrentVertex].xRed = (short)(fOtherRatio * (float)p_tdstUsedColor1->xRed + _fRatio * (float)p_tdstUsedColor2->xRed);
+        p_tdstColorResult[xCurrentVertex].xGreen = (short)(fOtherRatio * (float)p_tdstUsedColor1->xGreen + _fRatio * (float)p_tdstUsedColor2->xGreen);
+        p_tdstColorResult[xCurrentVertex].xBlue = (short)(fOtherRatio * (float)p_tdstUsedColor1->xBlue + _fRatio * (float)p_tdstUsedColor2->xBlue);
+        p_tdstColorResult[xCurrentVertex].xAlpha = (short)(fOtherRatio * (float)p_tdstUsedColor1->xAlpha + _fRatio * (float)p_tdstUsedColor2->xAlpha);
+        p_fUV_LM[xCurrentVertex] = fOtherRatio * *p_fUsedUV1 + _fRatio * *p_fUsedUV2;
+    }
+    if (xNumberOfVerticesInCurrent > xNumberOfVertices1)
+    {
+        for (xCurrentVertex = xNumberOfVertices1; xCurrentVertex < xNumberOfVerticesInCurrent; xCurrentVertex++)
+        {
+            p_tdstColorResult[xCurrentVertex].xRed = 0;
+            p_tdstColorResult[xCurrentVertex].xGreen = 0;
+            p_tdstColorResult[xCurrentVertex].xBlue = 0;
+            p_tdstColorResult[xCurrentVertex].xAlpha = 0;
+            p_fUV_LM[xCurrentVertex] = 0.5f;
+        }
+    }
+}
+
 /* 0x00520D70 */
 void IPO_fn_vInternalComputeRLI_Add(IPO_tdstInstanciatedPhysicalObject* _hIPO, float _fRatio, float _fPreviousRatio)
 {

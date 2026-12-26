@@ -31,6 +31,12 @@ struct CUnknown00477EA0
 struct CUnknown00478390 : public smap<sstring, CUnknown00477EA0 *, less<sstring> >
 {
     ~CUnknown00478390();
+
+    void fn_vUnknownInlinedDelete(void)
+    {
+        for (iterator it = begin(); it != end(); ++it)
+            delete (*it).second;
+    }
     static sstring FUN_00477FE0(const char *szPath, const char *szName, const char *szExtension);
     static sstring FUN_004781A0(const char *szPath);
     CUnknown00477EA0 *FUN_00478530(const char *szPath, const char *szName, const char *szExtension);

@@ -7,6 +7,11 @@ extern "C" void *usnd_malloc(unsigned int uiSize);
 extern "C" void usnd_free(void *pvPtr);
 extern "C" void *usnd_memset(void *pv_Dest, int iValue, unsigned int uiSize);
 
+namespace _STL
+{
+template <class _Tp> inline void destroy(_Tp *__p) { __p->~_Tp(); }
+}
+
 namespace usnd
 {
 struct sTreeLink
@@ -255,12 +260,13 @@ _Rb_tree_rebalance_for_erase(sTreeLink* __z,
   return __y;
 }
 
-struct salloc
+template <int iInst> struct smalloc_alloc
 {
     static void *allocate(unsigned int uiSize, const void *pvHint = 0) { return uiSize != 0 ? usnd_malloc(uiSize) : 0; }
-    static void _S_dealloc(void *pvPtr, unsigned int uiSize) { usnd_free(pvPtr); }
-    static void deallocate(void *pvPtr, unsigned int uiSize) { _S_dealloc(pvPtr, uiSize); }
+    static void deallocate(void *pvPtr, unsigned int uiSize) { usnd_free(pvPtr); }
 };
+
+typedef smalloc_alloc<0> salloc;
 
 template <class T1, class T2> inline void construct(T1 *poPtr, const T2 &ro_Value) { new (poPtr) T1(ro_Value); }
 
@@ -275,7 +281,7 @@ template <class T> struct sallocator
         if (uiCount != 0)
             salloc::deallocate(poPtr, uiCount * sizeof(T));
     }
-    static void destroy(T *poPtr) { poPtr->~T(); }
+    static void destroy(T *poPtr) { _STL::destroy(poPtr); }
 };
 
 template <class T> struct less
@@ -361,18 +367,13 @@ template <class IT> inline void _Distance(IT o_First, IT o_Last, unsigned int &r
     _Distance2(o_First, o_Last, ro_uiCount, bidirectional_iterator_tag());
 }
 
-template <class T, class A> struct salloc_proxy : public A
-{
-    salloc_proxy(const A &ro_Alloc, T *poPtr) : A(ro_Alloc), _M_data(poPtr) {}
-    T *allocate(unsigned int uiCount) { return sallocator<T>::allocate(uiCount); }
-    T *_M_data;
-};
-
 template <class V> struct stree_base
 {
-    stree_base(const sallocator<V> &ro_Alloc) : _HeadLink(0) { _HeadLink = salloc_proxy<sTreeNode<V>, sallocator<V> >(ro_Alloc, 0).allocate(1); }
+    stree_base(const sallocator<V> &ro_Alloc) : _HeadLink(0) { _HeadLink = _M_get_node(); }
+    sTreeNode<V> *_M_get_node(void) { return sallocator< sTreeNode<V> >::allocate(1); }
     sallocator<V> get_allocator(void) const { return sallocator<V>(); }
-    ~stree_base() { sallocator< sTreeNode<V> >::deallocate(_HeadLink, 1); }
+    void _M_put_node(sTreeNode<V> *po_Node) { sallocator< sTreeNode<V> >::deallocate(po_Node, 1); }
+    ~stree_base() { _M_put_node(_HeadLink); }
     sTreeNode<V> *_HeadLink;
 };
 
@@ -403,6 +404,9 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         bool operator!=(const const_iterator &ro_It) const { return _Ptr != ro_It._Ptr; }
     };
     stree(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : stree_base<V>(ro_Alloc), _Size(0), key_compare(ro_Pred) { _M_empty_initialize(); }
+    Node *&_M_root(void) const { return (Node *&)_HeadLink->m_poParent; }
+    Node *&_M_leftmost(void) const { return (Node *&)_HeadLink->m_poLeft; }
+    Node *&_M_rightmost(void) const { return (Node *&)_HeadLink->m_poRight; }
     void _M_empty_initialize(void)
     {
         _HeadLink->m_eColor = 0;
@@ -447,7 +451,6 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         }
         return *this;
     }
-    sTreeLink *&_M_root(void) { return _HeadLink->m_poParent; }
     sallocator<V> get_allocator(void) const { return stree_base<V>::get_allocator(); }
     Node *_M_clone_node(Node *po_Node)
     {
@@ -488,10 +491,7 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         }
         return po_Top;
     }
-    ~stree() { _Free(); }
-
-    void _Free(void) { _Free2(); }
-    void _Free2(void) { clear(); }
+    ~stree() { clear(); }
     iterator begin(void) { return (Node *)_HeadLink->m_poLeft; }
     iterator end(void) { return _HeadLink; }
     const_iterator begin(void) const { return (Node *)_HeadLink->m_poLeft; }
@@ -568,18 +568,18 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     void _M_destroy_node(Node *po_Node)
     {
         sallocator<V>::destroy(&po_Node->m_oValue);
-        sallocator<Node>::deallocate(po_Node, 1);
+        _M_put_node(po_Node);
     }
     Node *_M_create_node(const V &ro_Value)
     {
-        Node *po_Node = sallocator<Node>::allocate(1);
+        Node *po_Node = _M_get_node();
         try
         {
             construct(&po_Node->m_oValue, ro_Value);
         }
         catch (...)
         {
-            sallocator<Node>::deallocate(po_Node, 1);
+            _M_put_node(po_Node);
             throw;
         }
         return po_Node;
@@ -720,10 +720,10 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     {
         if (_Size != 0)
         {
-            _Erase((Node *)_HeadLink->m_poParent);
-            _HeadLink->m_poLeft = _HeadLink;
-            _HeadLink->m_poParent = 0;
-            _HeadLink->m_poRight = _HeadLink;
+            _Erase(_M_root());
+            _M_leftmost() = _HeadLink;
+            _M_root() = 0;
+            _M_rightmost() = _HeadLink;
             _Size = 0;
         }
     }
@@ -732,7 +732,7 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     CMP          key_compare;
 };
 
-template <class K, class T, class CMP> struct smap
+template <class K, class T, class CMP> struct map
 {
     typedef spair<const K, T> V;
     struct _Kfn
@@ -741,8 +741,9 @@ template <class K, class T, class CMP> struct smap
     };
     typedef stree<K, V, _Kfn, CMP> _Imp;
     typedef typename _Imp::iterator iterator;
-    smap(void) : _Tr(CMP(), sallocator<V>()) {}
-    explicit smap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : _Tr(ro_Pred, ro_Alloc) {}
+    map(void) : _Tr(CMP(), sallocator<V>()) {}
+    map(const map<K, T, CMP> &ro_Map) : _Tr(ro_Map._Tr) {}
+    explicit map(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : _Tr(ro_Pred, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -766,7 +767,7 @@ template <class K, class T, class CMP> struct smap
     _Imp _Tr;
 };
 
-template <class K, class T, class CMP> struct smultimap
+template <class K, class T, class CMP> struct multimap
 {
     typedef spair<const K, T> V;
     struct _Kfn
@@ -775,8 +776,9 @@ template <class K, class T, class CMP> struct smultimap
     };
     typedef stree<K, V, _Kfn, CMP> _Imp;
     typedef typename _Imp::iterator iterator;
-    smultimap(void) {}
-    smultimap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : _Tr(ro_Pred, ro_Alloc) {}
+    multimap(void) : _Tr(CMP(), sallocator<V>()) {}
+    multimap(const multimap<K, T, CMP> &ro_Map) : _Tr(ro_Map._Tr) {}
+    multimap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : _Tr(ro_Pred, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -787,7 +789,7 @@ template <class K, class T, class CMP> struct smultimap
     _Imp _Tr;
 };
 
-template <class K, class CMP> struct sset
+template <class K, class CMP> struct set
 {
     struct _Kfn
     {
@@ -795,9 +797,9 @@ template <class K, class CMP> struct sset
     };
     typedef stree<K, K, _Kfn, CMP> _Imp;
     typedef typename _Imp::const_iterator iterator;
-    sset(void) {}
-
-    sset(int) : _Tr(CMP(), sallocator<K>()) {}
+    set(void) : _Tr(CMP(), sallocator<K>()) {}
+    set(const set<K, CMP> &ro_Set) : _Tr(ro_Set._Tr) {}
+    explicit set(const CMP &ro_Pred, const sallocator<K> &ro_Alloc) : _Tr(ro_Pred, ro_Alloc) {}
     iterator begin(void) const { return _Tr.begin(); }
     iterator end(void) const { return _Tr.end(); }
     unsigned int size(void) const { return _Tr.size(); }
@@ -811,6 +813,29 @@ template <class K, class CMP> struct sset
     iterator find(const K &ro_Key) const { return _Tr.find(ro_Key); }
     void clear(void) { _Tr.clear(); }
     _Imp _Tr;
+};
+
+template <class K, class T, class CMP> struct smap : public map<K, T, CMP>
+{
+    typedef typename map<K, T, CMP>::V V;
+    smap(void) : map<K, T, CMP>(CMP(), sallocator<V>()) {}
+    smap(const smap<K, T, CMP> &ro_Map) : map<K, T, CMP>(ro_Map) {}
+    explicit smap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : map<K, T, CMP>(ro_Pred, ro_Alloc) {}
+};
+
+template <class K, class T, class CMP> struct smultimap : public multimap<K, T, CMP>
+{
+    typedef typename multimap<K, T, CMP>::V V;
+    smultimap(void) {}
+    smultimap(const smultimap<K, T, CMP> &ro_Map) : multimap<K, T, CMP>(ro_Map) {}
+    explicit smultimap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : multimap<K, T, CMP>(ro_Pred, ro_Alloc) {}
+};
+
+template <class K, class CMP> struct sset : public set<K, CMP>
+{
+    sset(void) {}
+    sset(const sset<K, CMP> &ro_Set) : set<K, CMP>(ro_Set) {}
+    explicit sset(const CMP &ro_Pred, const sallocator<K> &ro_Alloc) : set<K, CMP>(ro_Pred, ro_Alloc) {}
 };
 }
 

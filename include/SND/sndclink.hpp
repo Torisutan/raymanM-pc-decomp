@@ -28,11 +28,7 @@ struct stMiniStackDesc
 
 class CLinkTypeActor;
 
-struct CUnknownMap1 : public CHandlerMap
-{
-};
-
-struct CUnknownMap : public CUnknownMap1
+struct CUnknownMap : public CHandlerMap
 {
 };
 

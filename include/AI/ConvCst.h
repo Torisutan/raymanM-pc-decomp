@@ -24,4 +24,6 @@
 
 #define C_REAL_PARAM		"X"
 
+#define C_SUPEROBJECT_PARAM		"9"
+
 #endif

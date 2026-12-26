@@ -25,6 +25,13 @@ const CClassInfo &usnd::CProgramResData::fv_roGetClassInfo(void) const
     return fs_roGetPrivateClassInfo();
 }
 
+usnd::CProgramResData::~CProgramResData()
+{
+    if (m_p_ucData)
+        usnd_free(m_p_ucData);
+    m_p_ucData = NULL;
+}
+
 /* 0x00473360 */
 CResType &usnd::CProgramResData::fv_roGetResType(void)
 {

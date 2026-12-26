@@ -16,7 +16,6 @@ public:
 
     struct tdoIds : public sset<CUUID, less<CUUID> >
     {
-        tdoIds(void) : sset<CUUID, less<CUUID> >(0) {}
     };
     tdoIds            m_oIds;
     CUnknown00468100 &m_roUnknownC;

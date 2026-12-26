@@ -10,6 +10,15 @@ usnd::CActorProgramContext::CActorProgramContext(CActorObj *po_Actor) : m_poActo
         ms_poNotifTarget->fv_vUnknown4(m_poActor);
 }
 
+usnd::CActorProgramContext::~CActorProgramContext()
+{
+    f_vKill();
+    if (ms_poNotifTarget)
+        ms_poNotifTarget->fv_vUnknown5(m_poActor);
+    for (CVarPtrMap::iterator it = m_oVars.begin(); it != m_oVars.end(); it++)
+        delete (*it).second;
+}
+
 /* 0x00474250 */
 void usnd::CActorProgramContext::fv_uiGetAllRunningObjs(slist<CResObj *> &ro_Objs)
 {

@@ -440,6 +440,87 @@ tdstNodeInterpret *fn_p_stCollideReinitCommunicationProc(HIE_tdstSuperObject *p_
 	return p_stTree;
 }
 
+extern void fn_vUpdateSuperObjectAfter3DChanges(HIE_tdstSuperObject* hSO, MAT_tdstTransformation* hMatrix, MTH3D_tdstVector* p_stTranslation, unsigned char bPerso);
+tdstNodeInterpret* fn_p_st3DProc_ForReorientation(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
+{
+	tdstGetSetParam stParam;
+	tdeProcedureId eProcedureId = p_stTree[-1].uId.eProcedureId;
+	HIE_tdstSuperObject* hNewSuperObjPerso = p_SuperObjPerso;
+	HIE_tdstSuperObject* hChannelSuperObject = NULL;
+	HIE_tdstSuperObject* hCharSO;
+	unsigned char uwChannel = C_ucUnknownChannel;
+	unsigned char uwSecondaryMode;
+	MTH3D_tdstVector stImposedAxis, stProposedAxis, stGlobalTranslation, stInducedTranslation;
+	unsigned char bTranslationChanged = 0;
+	unsigned char bGlobalVectors = 1;
+	MTH3D_tdstVector stTmp;
+	HIE_tdstSuperObject* hChild;
+	MAT_tdstTransformation* hMatrix;
+
+	fn_vGetUltraOperatorPerso(fn_ucGetProcedureUltraOperator(eProcedureId), p_SuperObjPerso, &hNewSuperObjPerso);
+	hCharSO = hNewSuperObjPerso;
+	switch (eProcedureId)
+	{
+	case eProc_SetFullModuleOrientationWithOffset:
+	case eProc_SetFullModuleOrientation:
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		uwChannel = M_GetSetParam_ucValue(&stParam);
+		if (uwChannel == C_ucUnknownChannel)
+			return fn_p_stSwapNextParameter(p_stTree);
+		hChannelSuperObject = (uwChannel <= M_GetMSHandle(hNewSuperObjPerso, 3dData)->ulNumberOfChannels) ? fn_hGetSuperObjectInChannel(M_GetMSHandle(hNewSuperObjPerso, 3dData)->hArrayOfChannels, uwChannel) : NULL;
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		bGlobalVectors = M_GetSetParam_ucValue(&stParam);
+		bTranslationChanged |= (eProcedureId == eProc_SetFullModuleOrientationWithOffset);
+	case eProc_SetFullPersoOrientation:
+	case eProc_SetFullPersoOrientationWithOffset:
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		stImposedAxis = M_GetSetParam_stVectorValue(&stParam);
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		stProposedAxis = M_GetSetParam_stVectorValue(&stParam);
+		p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+		uwSecondaryMode = M_GetSetParam_ucValue(&stParam);
+		bTranslationChanged |= (eProcedureId == eProc_SetFullPersoOrientationWithOffset);
+		if (bTranslationChanged)
+		{
+			p_stTree = fn_p_stEvalTree(p_SuperObjPerso, p_stTree, &stParam);
+			stGlobalTranslation = M_GetSetParam_stVectorValue(&stParam);
+		}
+		break;
+	default:
+		return p_stTree;
+	}
+	HIE_fn_vUpdateGlobalMatrix(hNewSuperObjPerso);
+	if (uwChannel != C_ucUnknownChannel)
+	{
+		if (!bGlobalVectors)
+		{
+			hMatrix = hNewSuperObjPerso->hGlobalMatrix;
+			MAT_fn_vApplyOnVector(&stImposedAxis, hMatrix, &stImposedAxis);
+			MAT_fn_vApplyOnVector(&stProposedAxis, hMatrix, &stProposedAxis);
+		}
+		if (hChannelSuperObject)
+			hNewSuperObjPerso = hChannelSuperObject;
+	}
+	hMatrix = hNewSuperObjPerso->hGlobalMatrix;
+	if (bTranslationChanged)
+		MAT_fn_vApplyOnVector(&stInducedTranslation, hMatrix, &stGlobalTranslation);
+	AI_vComputeNewRotationMatrix(hMatrix, stImposedAxis, stProposedAxis, uwSecondaryMode);
+	if (bTranslationChanged)
+	{
+		MAT_fn_vApplyOnVector(&stTmp, hMatrix, &stGlobalTranslation);
+		MTH3D_M_vSubVector(&stInducedTranslation, &stInducedTranslation, &stTmp);
+		POS_fn_vGetTranslationVector(hMatrix, &stGlobalTranslation);
+		MTH3D_M_vAddVector(&stGlobalTranslation, &stGlobalTranslation, &stInducedTranslation);
+		POS_fn_vSetTranslationVector(hMatrix, &stGlobalTranslation);
+	}
+	fn_vUpdateSuperObjectAfter3DChanges(hNewSuperObjPerso, hMatrix, bTranslationChanged ? &stGlobalTranslation : NULL, (ACP_tdxBool)(uwChannel == C_ucUnknownChannel));
+	for (hChild = hNewSuperObjPerso->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
+		HIE_fn_vInvalidateHierarchy(hChild);
+	if (uwChannel != C_ucUnknownChannel)
+		fn_v3dDataSetAnimMatrixHasChanged(M_GetMSHandle(hCharSO, 3dData));
+	return p_stTree;
+}
+
 /* 0x004C9840 */
 void AI_vComputeNewRotationMatrix(MAT_tdstTransformation* hMatrix, MTH3D_tdstVector stImposedAxis, MTH3D_tdstVector stProposedAxis, unsigned short uwMode)
 {

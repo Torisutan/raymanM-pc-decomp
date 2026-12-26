@@ -4,6 +4,10 @@
 
 using namespace usnd;
 
+usnd::CUnknown00468100::CUnknown00468100(void)
+{
+}
+
 usnd::CUnknown00468100::~CUnknown00468100()
 {
 }
@@ -89,6 +93,56 @@ bool usnd::CUnknown00468100::fv_bUnknown4(const sstring &ro_FileName)
         m_oUnknown10.insert(tdoObjs::V(po_New->m_oId, po_New));
     }
     return true;
+}
+
+void usnd::CUnknown00468100::fv_vUnknown8(sset<CUUID, less<CUUID> > &ro_Ids)
+{
+    tdoSorted o_Infos;
+    sset<CUUID, less<CUUID> >::iterator o_Id;
+
+    for (o_Id = ro_Ids.begin(); o_Id != ro_Ids.end(); o_Id++)
+    {
+        tdoObjs::iterator o_Obj;
+
+        o_Obj = m_oUnknown10.find(*o_Id);
+        if (o_Obj == m_oUnknown10.end())
+        {
+            tdoInfos::iterator o_It;
+
+            o_It = m_oUnknown4.find(*o_Id);
+
+            if (o_It != m_oUnknown4.end())
+                o_Infos.insert(tdoSorted::V((*o_It).second.m_oFileName.c_str(), CUnknown00479B70((*o_It).second)));
+        }
+    }
+
+    sstring         o_FileName("");
+    CStdFileSrcFlow o_File;
+
+    for (tdoSorted::iterator o_It = o_Infos.begin(); o_It != o_Infos.end(); ++o_It)
+    {
+        CUnknown00479B70 &ro_Info = (*o_It).second;
+
+        if (o_FileName != ro_Info.m_oFileName)
+        {
+            o_FileName = ro_Info.m_oFileName;
+            o_File.f_vClose();
+            if (!o_File.f_bOpen(o_FileName.c_str()))
+                return;
+        }
+        o_File.fv_uiSetPos(ro_Info.m_uiPos, CFlow::E_Begin);
+
+        CConfinedSrcFlow o_Flow(o_File, ro_Info.m_uiSize);
+        CFlowContext     o_Context(false, o_FileName, o_Flow, o_File.fv_uiGetPos());
+        sstring          o_Name;
+
+        CSrcFlowHelper::fs_vRead(o_Flow, o_Name);
+
+        CIdObj *po_New = (CIdObj *)CClassFactory::fs_roGetInst().f_poCreateObj(ro_Info.m_oClassName.c_str());
+
+        po_New->fv_vReadFromFlow(o_Flow);
+        m_oUnknown10.insert(tdoObjs::V(po_New->m_oId, po_New));
+    }
 }
 
 void usnd::CUnknown00468100::FUN_004694A0(void)
