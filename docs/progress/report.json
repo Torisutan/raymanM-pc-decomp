@@ -8,8 +8,8 @@
 "matchedFunctions": 7080,
 "matchedFunctionsPercent": 99.021,
 "completeCode": "0",
-"totalUnits": 464,
-"completeUnits": 464
+"totalUnits": 458,
+"completeUnits": 458
 },
 "units": [
 {
@@ -24241,13 +24241,13 @@
 "name": "src/NET/netgameconfig.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "9326",
-"matchedCode": "9326",
+"totalCode": "9238",
+"matchedCode": "9238",
 "matchedCodePercent": 100.0,
-"totalFunctions": 48,
-"matchedFunctions": 48,
+"totalFunctions": 40,
+"matchedFunctions": 40,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "9326"
+"completeCode": "9238"
 },
 "functions": [
 {
@@ -24267,54 +24267,6 @@
 "size": "190",
 "fuzzyMatchPercent": 100.0,
 "address": "5628256"
-},
-{
-"name": "LocInit@netgameconfig$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5628448"
-},
-{
-"name": "LocInit@netgameconfig$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5628464"
-},
-{
-"name": "LocInit@netgameconfig$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5628480"
-},
-{
-"name": "LocInit@netgameconfig$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5628496"
-},
-{
-"name": "IosInit@netgameconfig$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5628512"
-},
-{
-"name": "IosInit@netgameconfig$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5628528"
-},
-{
-"name": "IosInit@netgameconfig$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5628544"
-},
-{
-"name": "IosInit@netgameconfig$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5628560"
 },
 {
 "name": "??_G?$clPointerMap@V?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@@UAEPAXI@Z",
@@ -24544,13 +24496,13 @@
 "name": "src/NET/netgameconnectelem.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1934",
-"matchedCode": "1934",
+"totalCode": "1846",
+"matchedCode": "1846",
 "matchedCodePercent": 100.0,
-"totalFunctions": 24,
-"matchedFunctions": 24,
+"totalFunctions": 16,
+"matchedFunctions": 16,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1934"
+"completeCode": "1846"
 },
 "functions": [
 {
@@ -24642,54 +24594,6 @@
 "size": "22",
 "fuzzyMatchPercent": 100.0,
 "address": "5689664"
-},
-{
-"name": "LocInit@netgameconnectelem$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5691776"
-},
-{
-"name": "LocInit@netgameconnectelem$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5691792"
-},
-{
-"name": "LocInit@netgameconnectelem$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5691808"
-},
-{
-"name": "LocInit@netgameconnectelem$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5691824"
-},
-{
-"name": "IosInit@netgameconnectelem$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5691840"
-},
-{
-"name": "IosInit@netgameconnectelem$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5691856"
-},
-{
-"name": "IosInit@netgameconnectelem$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5691872"
-},
-{
-"name": "IosInit@netgameconnectelem$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5691888"
 },
 {
 "name": "??1?$clPointerList@PAVclGameMessage@@@@UAE@XZ",
@@ -24889,13 +24793,13 @@
 "name": "src/NET/netgameconnectlist.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2784",
-"matchedCode": "2784",
+"totalCode": "2872",
+"matchedCode": "2872",
 "matchedCodePercent": 100.0,
-"totalFunctions": 21,
-"matchedFunctions": 21,
+"totalFunctions": 29,
+"matchedFunctions": 29,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2784"
+"completeCode": "2872"
 },
 "functions": [
 {
@@ -25011,6 +24915,54 @@
 "size": "140",
 "fuzzyMatchPercent": 100.0,
 "address": "5691632"
+},
+{
+"name": "LocInit@netgameconnectlist$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5691776"
+},
+{
+"name": "LocInit@netgameconnectlist$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5691792"
+},
+{
+"name": "LocInit@netgameconnectlist$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5691808"
+},
+{
+"name": "LocInit@netgameconnectlist$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5691824"
+},
+{
+"name": "IosInit@netgameconnectlist$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5691840"
+},
+{
+"name": "IosInit@netgameconnectlist$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5691856"
+},
+{
+"name": "IosInit@netgameconnectlist$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5691872"
+},
+{
+"name": "IosInit@netgameconnectlist$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5691888"
 },
 {
 "name": "??1?$clPointerMap@HPAVclConnectElem@@@@UAE@XZ",
@@ -25507,15 +25459,39 @@
 "name": "src/NET/netgamedb.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1068",
-"matchedCode": "1068",
+"totalCode": "4201",
+"matchedCode": "4201",
 "matchedCodePercent": 100.0,
-"totalFunctions": 5,
-"matchedFunctions": 5,
+"totalFunctions": 40,
+"matchedFunctions": 40,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1068"
+"completeCode": "4201"
 },
 "functions": [
+{
+"name": "clDBInfo::clDBInfo",
+"size": "106",
+"fuzzyMatchPercent": 100.0,
+"address": "5642592"
+},
+{
+"name": "CUnknown005619D0::CUnknown005619D0",
+"size": "266",
+"fuzzyMatchPercent": 100.0,
+"address": "5642704"
+},
+{
+"name": "??_G?$clPointerList@PAVclDBMessage@@@@UAEPAXI@Z",
+"size": "27",
+"fuzzyMatchPercent": 100.0,
+"address": "5642992"
+},
+{
+"name": "CUnknown005619D0::FUN_00561B10",
+"size": "443",
+"fuzzyMatchPercent": 100.0,
+"address": "5643024"
+},
 {
 "name": "CUnknown005619D0::FUN_00561CD0",
 "size": "354",
@@ -25545,75 +25521,6 @@
 "size": "79",
 "fuzzyMatchPercent": 100.0,
 "address": "5644512"
-}
-]
-},
-{
-"name": "src/NET/netgamedbasyncanswer.cpp",
-"measures": {
-"fuzzyMatchPercent": 100.0,
-"totalCode": "754",
-"matchedCode": "754",
-"matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
-"matchedFunctionsPercent": 100.0,
-"completeCode": "754"
-},
-"functions": [
-{
-"name": "clAsyncDBQuery::FUN_00563F80",
-"size": "754",
-"fuzzyMatchPercent": 100.0,
-"address": "5652352"
-}
-]
-},
-{
-"name": "src/NET/netgamedbasyncquery.cpp",
-"measures": {
-"fuzzyMatchPercent": 100.0,
-"totalCode": "116",
-"matchedCode": "116",
-"matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
-"matchedFunctionsPercent": 100.0,
-"completeCode": "116"
-},
-"functions": [
-{
-"name": "clAsyncDBQuery::clAsyncDBQuery",
-"size": "116",
-"fuzzyMatchPercent": 100.0,
-"address": "5652224"
-}
-]
-},
-{
-"name": "src/NET/netgamedbbases.cpp",
-"measures": {
-"fuzzyMatchPercent": 100.0,
-"totalCode": "2336",
-"matchedCode": "2336",
-"matchedCodePercent": 100.0,
-"totalFunctions": 25,
-"matchedFunctions": 25,
-"matchedFunctionsPercent": 100.0,
-"completeCode": "2336"
-},
-"functions": [
-{
-"name": "clDBInfo::clDBInfo",
-"size": "106",
-"fuzzyMatchPercent": 100.0,
-"address": "5642592"
-},
-{
-"name": "??_G?$clPointerList@PAVclDBMessage@@@@UAEPAXI@Z",
-"size": "27",
-"fuzzyMatchPercent": 100.0,
-"address": "5642992"
 },
 {
 "name": "??_GclBaseList@@UAEPAXI@Z",
@@ -25752,27 +25659,141 @@
 "size": "136",
 "fuzzyMatchPercent": 100.0,
 "address": "5646912"
+},
+{
+"name": "LocInit@netgamedb$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5647136"
+},
+{
+"name": "LocInit@netgamedb$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5647152"
+},
+{
+"name": "LocInit@netgamedb$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5647168"
+},
+{
+"name": "LocInit@netgamedb$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5647184"
+},
+{
+"name": "IosInit@netgamedb$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5647200"
+},
+{
+"name": "IosInit@netgamedb$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5647216"
+},
+{
+"name": "IosInit@netgamedb$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5647232"
+},
+{
+"name": "IosInit@netgamedb$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5647248"
 }
 ]
 },
 {
-"name": "src/NET/netgamedbconnect.cpp",
+"name": "src/NET/netgamedbasyncanswer.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "266",
-"matchedCode": "266",
+"totalCode": "1113",
+"matchedCode": "1113",
 "matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
+"totalFunctions": 12,
+"matchedFunctions": 12,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "266"
+"completeCode": "1113"
 },
 "functions": [
 {
-"name": "CUnknown005619D0::CUnknown005619D0",
-"size": "266",
+"name": "clSimpleResultSet::clSimpleResultSet",
+"size": "132",
 "fuzzyMatchPercent": 100.0,
-"address": "5642704"
+"address": "5652048"
+},
+{
+"name": "clSimpleResultSet::~clSimpleResultSet",
+"size": "23",
+"fuzzyMatchPercent": 100.0,
+"address": "5652192"
+},
+{
+"name": "clAsyncDBQuery::clAsyncDBQuery",
+"size": "116",
+"fuzzyMatchPercent": 100.0,
+"address": "5652224"
+},
+{
+"name": "clAsyncDBQuery::FUN_00563F80",
+"size": "754",
+"fuzzyMatchPercent": 100.0,
+"address": "5652352"
+},
+{
+"name": "LocInit@netgamedbasyncanswer$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5653120"
+},
+{
+"name": "LocInit@netgamedbasyncanswer$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5653136"
+},
+{
+"name": "LocInit@netgamedbasyncanswer$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5653152"
+},
+{
+"name": "LocInit@netgamedbasyncanswer$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5653168"
+},
+{
+"name": "IosInit@netgamedbasyncanswer$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5653184"
+},
+{
+"name": "IosInit@netgamedbasyncanswer$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5653200"
+},
+{
+"name": "IosInit@netgamedbasyncanswer$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5653216"
+},
+{
+"name": "IosInit@netgamedbasyncanswer$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5653232"
 }
 ]
 },
@@ -25780,63 +25801,15 @@
 "name": "src/NET/netgamedbfields.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2375",
-"matchedCode": "2375",
+"totalCode": "2287",
+"matchedCode": "2287",
 "matchedCodePercent": 100.0,
-"totalFunctions": 26,
-"matchedFunctions": 26,
+"totalFunctions": 18,
+"matchedFunctions": 18,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2375"
+"completeCode": "2287"
 },
 "functions": [
-{
-"name": "LocInit@netgamedbfields$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5653120"
-},
-{
-"name": "LocInit@netgamedbfields$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5653136"
-},
-{
-"name": "LocInit@netgamedbfields$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5653152"
-},
-{
-"name": "LocInit@netgamedbfields$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5653168"
-},
-{
-"name": "IosInit@netgamedbfields$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5653184"
-},
-{
-"name": "IosInit@netgamedbfields$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5653200"
-},
-{
-"name": "IosInit@netgamedbfields$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5653216"
-},
-{
-"name": "IosInit@netgamedbfields$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5653232"
-},
 {
 "name": "clField::clField",
 "size": "103",
@@ -25975,37 +25948,16 @@
 ]
 },
 {
-"name": "src/NET/netgamedbopen.cpp",
-"measures": {
-"fuzzyMatchPercent": 100.0,
-"totalCode": "443",
-"matchedCode": "443",
-"matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
-"matchedFunctionsPercent": 100.0,
-"completeCode": "443"
-},
-"functions": [
-{
-"name": "CUnknown005619D0::FUN_00561B10",
-"size": "443",
-"fuzzyMatchPercent": 100.0,
-"address": "5643024"
-}
-]
-},
-{
 "name": "src/NET/netgamedbquery.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "3691",
-"matchedCode": "3691",
+"totalCode": "3971",
+"matchedCode": "3971",
 "matchedCodePercent": 100.0,
-"totalFunctions": 14,
-"matchedFunctions": 14,
+"totalFunctions": 25,
+"matchedFunctions": 25,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "3691"
+"completeCode": "3971"
 },
 "functions": [
 {
@@ -26015,7 +25967,25 @@
 "address": "5610768"
 },
 {
+"name": "clExpectedPlayer::clExpectedPlayer",
+"size": "53",
+"fuzzyMatchPercent": 100.0,
+"address": "5647264"
+},
+{
+"name": "clExpectedPlayers::FUN_00562BE0",
+"size": "94",
+"fuzzyMatchPercent": 100.0,
+"address": "5647328"
+},
+{
 "name": "CUnknown00562C40::CUnknown00562C40",
+"size": "45",
+"fuzzyMatchPercent": 100.0,
+"address": "5647424"
+},
+{
+"name": "??0CUnknown00562C40@@QAE@PBV0@@Z",
 "size": "197",
 "fuzzyMatchPercent": 100.0,
 "address": "5647472"
@@ -26091,54 +26061,54 @@
 "size": "106",
 "fuzzyMatchPercent": 100.0,
 "address": "5651120"
-}
-]
 },
 {
-"name": "src/NET/netgamedbresult.cpp",
-"measures": {
+"name": "LocInit@netgamedbquery$init",
+"size": "10",
 "fuzzyMatchPercent": 100.0,
-"totalCode": "45",
-"matchedCode": "45",
-"matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
-"matchedFunctionsPercent": 100.0,
-"completeCode": "45"
-},
-"functions": [
-{
-"name": "CUnknown00562C40::CUnknown00562C40",
-"size": "45",
-"fuzzyMatchPercent": 100.0,
-"address": "5647424"
-}
-]
+"address": "5651232"
 },
 {
-"name": "src/NET/netgamedbresultset.cpp",
-"measures": {
+"name": "LocInit@netgamedbquery$construct",
+"size": "11",
 "fuzzyMatchPercent": 100.0,
-"totalCode": "155",
-"matchedCode": "155",
-"matchedCodePercent": 100.0,
-"totalFunctions": 2,
-"matchedFunctions": 2,
-"matchedFunctionsPercent": 100.0,
-"completeCode": "155"
-},
-"functions": [
-{
-"name": "clSimpleResultSet::clSimpleResultSet",
-"size": "132",
-"fuzzyMatchPercent": 100.0,
-"address": "5652048"
+"address": "5651248"
 },
 {
-"name": "clSimpleResultSet::~clSimpleResultSet",
-"size": "23",
+"name": "LocInit@netgamedbquery$atexit",
+"size": "12",
 "fuzzyMatchPercent": 100.0,
-"address": "5652192"
+"address": "5651264"
+},
+{
+"name": "LocInit@netgamedbquery$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5651280"
+},
+{
+"name": "IosInit@netgamedbquery$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5651296"
+},
+{
+"name": "IosInit@netgamedbquery$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5651312"
+},
+{
+"name": "IosInit@netgamedbquery$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5651328"
+},
+{
+"name": "IosInit@netgamedbquery$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5651344"
 }
 ]
 },
@@ -26146,13 +26116,13 @@
 "name": "src/NET/netgamedbsetquery.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "591",
-"matchedCode": "591",
+"totalCode": "766",
+"matchedCode": "766",
 "matchedCodePercent": 100.0,
-"totalFunctions": 10,
-"matchedFunctions": 10,
+"totalFunctions": 3,
+"matchedFunctions": 3,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "591"
+"completeCode": "766"
 },
 "functions": [
 {
@@ -26162,58 +26132,16 @@
 "address": "5644592"
 },
 {
-"name": "LocInit@netgamedbsetquery$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5651232"
-},
-{
-"name": "LocInit@netgamedbsetquery$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5651248"
-},
-{
-"name": "LocInit@netgamedbsetquery$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5651264"
-},
-{
-"name": "LocInit@netgamedbsetquery$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5651280"
-},
-{
-"name": "IosInit@netgamedbsetquery$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5651296"
-},
-{
-"name": "IosInit@netgamedbsetquery$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5651312"
-},
-{
-"name": "IosInit@netgamedbsetquery$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5651328"
-},
-{
-"name": "IosInit@netgamedbsetquery$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5651344"
-},
-{
 "name": "CUnknown00563BA0::CUnknown00563BA0",
 "size": "408",
 "fuzzyMatchPercent": 100.0,
 "address": "5651360"
+},
+{
+"name": "??0CUnknown00563D40@@QAE@HPBDPAVclFieldList@@@Z",
+"size": "263",
+"fuzzyMatchPercent": 100.0,
+"address": "5651776"
 }
 ]
 },
@@ -26221,63 +26149,15 @@
 "name": "src/NET/netgamedbvalues.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "576",
-"matchedCode": "576",
+"totalCode": "488",
+"matchedCode": "488",
 "matchedCodePercent": 100.0,
-"totalFunctions": 13,
-"matchedFunctions": 13,
+"totalFunctions": 5,
+"matchedFunctions": 5,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "576"
+"completeCode": "488"
 },
 "functions": [
-{
-"name": "LocInit@netgamedbvalues$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5639392"
-},
-{
-"name": "LocInit@netgamedbvalues$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5639408"
-},
-{
-"name": "LocInit@netgamedbvalues$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5639424"
-},
-{
-"name": "LocInit@netgamedbvalues$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5639440"
-},
-{
-"name": "IosInit@netgamedbvalues$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5639456"
-},
-{
-"name": "IosInit@netgamedbvalues$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5639472"
-},
-{
-"name": "IosInit@netgamedbvalues$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5639488"
-},
-{
-"name": "IosInit@netgamedbvalues$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5639504"
-},
 {
 "name": "CUnknown00560D60::CUnknown00560D60",
 "size": "175",
@@ -26566,13 +26446,13 @@
 "name": "src/NET/netgamegsmessage.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "9025",
-"matchedCode": "9025",
+"totalCode": "9113",
+"matchedCode": "9113",
 "matchedCodePercent": 100.0,
-"totalFunctions": 39,
-"matchedFunctions": 39,
+"totalFunctions": 47,
+"matchedFunctions": 47,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "9025"
+"completeCode": "9113"
 },
 "functions": [
 {
@@ -26808,6 +26688,54 @@
 "size": "29",
 "fuzzyMatchPercent": 100.0,
 "address": "5711648"
+},
+{
+"name": "LocInit@netgamegsmessage$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5711680"
+},
+{
+"name": "LocInit@netgamegsmessage$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5711696"
+},
+{
+"name": "LocInit@netgamegsmessage$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5711712"
+},
+{
+"name": "LocInit@netgamegsmessage$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5711728"
+},
+{
+"name": "IosInit@netgamegsmessage$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5711744"
+},
+{
+"name": "IosInit@netgamegsmessage$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5711760"
+},
+{
+"name": "IosInit@netgamegsmessage$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5711776"
+},
+{
+"name": "IosInit@netgamegsmessage$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5711792"
 }
 ]
 },
@@ -26869,13 +26797,13 @@
 "name": "src/NET/netgamehost.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "3978",
-"matchedCode": "3978",
+"totalCode": "4066",
+"matchedCode": "4066",
 "matchedCodePercent": 100.0,
-"totalFunctions": 44,
-"matchedFunctions": 44,
+"totalFunctions": 52,
+"matchedFunctions": 52,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "3978"
+"completeCode": "4066"
 },
 "functions": [
 {
@@ -27141,6 +27069,54 @@
 "size": "60",
 "fuzzyMatchPercent": 100.0,
 "address": "5633552"
+},
+{
+"name": "LocInit@netgamehost$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5633616"
+},
+{
+"name": "LocInit@netgamehost$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5633632"
+},
+{
+"name": "LocInit@netgamehost$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5633648"
+},
+{
+"name": "LocInit@netgamehost$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5633664"
+},
+{
+"name": "IosInit@netgamehost$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5633680"
+},
+{
+"name": "IosInit@netgamehost$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5633696"
+},
+{
+"name": "IosInit@netgamehost$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5633712"
+},
+{
+"name": "IosInit@netgamehost$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5633728"
 }
 ]
 },
@@ -27148,13 +27124,13 @@
 "name": "src/NET/netgamehostdb.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1272",
-"matchedCode": "1272",
+"totalCode": "1184",
+"matchedCode": "1184",
 "matchedCodePercent": 100.0,
-"totalFunctions": 13,
-"matchedFunctions": 13,
+"totalFunctions": 5,
+"matchedFunctions": 5,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1272"
+"completeCode": "1184"
 },
 "functions": [
 {
@@ -27168,54 +27144,6 @@
 "size": "58",
 "fuzzyMatchPercent": 100.0,
 "address": "5624448"
-},
-{
-"name": "LocInit@netgamehostdb$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5633616"
-},
-{
-"name": "LocInit@netgamehostdb$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5633632"
-},
-{
-"name": "LocInit@netgamehostdb$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5633648"
-},
-{
-"name": "LocInit@netgamehostdb$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5633664"
-},
-{
-"name": "IosInit@netgamehostdb$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5633680"
-},
-{
-"name": "IosInit@netgamehostdb$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5633696"
-},
-{
-"name": "IosInit@netgamehostdb$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5633712"
-},
-{
-"name": "IosInit@netgamehostdb$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5633728"
 },
 {
 "name": "CUnknown0055BC50::FUN_0055F6D0",
@@ -27241,13 +27169,13 @@
 "name": "src/NET/netgamehostinit.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "6436",
-"matchedCode": "6436",
+"totalCode": "6524",
+"matchedCode": "6524",
 "matchedCodePercent": 100.0,
-"totalFunctions": 37,
-"matchedFunctions": 37,
+"totalFunctions": 45,
+"matchedFunctions": 45,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "6436"
+"completeCode": "6524"
 },
 "functions": [
 {
@@ -27449,6 +27377,54 @@
 "address": "5627872"
 },
 {
+"name": "LocInit@netgamehostinit$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5628448"
+},
+{
+"name": "LocInit@netgamehostinit$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5628464"
+},
+{
+"name": "LocInit@netgamehostinit$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5628480"
+},
+{
+"name": "LocInit@netgamehostinit$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5628496"
+},
+{
+"name": "IosInit@netgamehostinit$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5628512"
+},
+{
+"name": "IosInit@netgamehostinit$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5628528"
+},
+{
+"name": "IosInit@netgamehostinit$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5628544"
+},
+{
+"name": "IosInit@netgamehostinit$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5628560"
+},
+{
 "name": "?_Destroy@_STL@@YGXPAU?$pair@$$CBV?$basic_string@DV?$char_traits@D@_STL@@V?$Allocator@D@ExtAlloc@@@_STL@@PAVclSection@@@1@@Z",
 "size": "12",
 "fuzzyMatchPercent": 100.0,
@@ -27478,13 +27454,13 @@
 "name": "src/NET/netgamehostlists.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "3037",
-"matchedCode": "3037",
+"totalCode": "2862",
+"matchedCode": "2862",
 "matchedCodePercent": 100.0,
-"totalFunctions": 44,
-"matchedFunctions": 44,
+"totalFunctions": 51,
+"matchedFunctions": 51,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "3037"
+"completeCode": "2862"
 },
 "functions": [
 {
@@ -27746,10 +27722,52 @@
 "address": "5638032"
 },
 {
-"name": "??0CUnknown00563D40@@QAE@HPBDPAVclFieldList@@@Z",
-"size": "263",
+"name": "LocInit@netgamehostlists$init",
+"size": "10",
 "fuzzyMatchPercent": 100.0,
-"address": "5651776"
+"address": "5638288"
+},
+{
+"name": "LocInit@netgamehostlists$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5638304"
+},
+{
+"name": "LocInit@netgamehostlists$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5638320"
+},
+{
+"name": "LocInit@netgamehostlists$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5638336"
+},
+{
+"name": "IosInit@netgamehostlists$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5638352"
+},
+{
+"name": "IosInit@netgamehostlists$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5638368"
+},
+{
+"name": "IosInit@netgamehostlists$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5638384"
+},
+{
+"name": "IosInit@netgamehostlists$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5638400"
 }
 ]
 },
@@ -28078,13 +28096,13 @@
 "name": "src/NET/netgamelobby.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2001",
-"matchedCode": "2001",
+"totalCode": "2529",
+"matchedCode": "2529",
 "matchedCodePercent": 100.0,
-"totalFunctions": 34,
-"matchedFunctions": 34,
+"totalFunctions": 33,
+"matchedFunctions": 33,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2001"
+"completeCode": "2529"
 },
 "functions": [
 {
@@ -28196,6 +28214,12 @@
 "address": "5668192"
 },
 {
+"name": "CUnknown00567BE0::FUN_00567D80",
+"size": "743",
+"fuzzyMatchPercent": 100.0,
+"address": "5668224"
+},
+{
 "name": "CUnknown00567BE0::FUN_00568070",
 "size": "18",
 "fuzzyMatchPercent": 100.0,
@@ -28278,7 +28302,22 @@
 "size": "11",
 "fuzzyMatchPercent": 100.0,
 "address": "5670080"
+}
+]
 },
+{
+"name": "src/NET/netgamelobbyconnect.cpp",
+"measures": {
+"fuzzyMatchPercent": 100.0,
+"totalCode": "215",
+"matchedCode": "215",
+"matchedCodePercent": 100.0,
+"totalFunctions": 2,
+"matchedFunctions": 2,
+"matchedFunctionsPercent": 100.0,
+"completeCode": "215"
+},
+"functions": [
 {
 "name": "CUnknown005684D0::FUN_005684D0",
 "size": "51",
@@ -28290,27 +28329,6 @@
 "size": "164",
 "fuzzyMatchPercent": 100.0,
 "address": "5670160"
-}
-]
-},
-{
-"name": "src/NET/netgamelobbyreceive.cpp",
-"measures": {
-"fuzzyMatchPercent": 100.0,
-"totalCode": "743",
-"matchedCode": "743",
-"matchedCodePercent": 100.0,
-"totalFunctions": 1,
-"matchedFunctions": 1,
-"matchedFunctionsPercent": 100.0,
-"completeCode": "743"
-},
-"functions": [
-{
-"name": "CUnknown00567BE0::FUN_00567D80",
-"size": "743",
-"fuzzyMatchPercent": 100.0,
-"address": "5668224"
 }
 ]
 },
@@ -28852,13 +28870,13 @@
 "name": "src/NET/netgamemsgqueue.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2175",
-"matchedCode": "2175",
+"totalCode": "2087",
+"matchedCode": "2087",
 "matchedCodePercent": 100.0,
-"totalFunctions": 24,
-"matchedFunctions": 24,
+"totalFunctions": 16,
+"matchedFunctions": 16,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2175"
+"completeCode": "2087"
 },
 "functions": [
 {
@@ -28896,54 +28914,6 @@
 "size": "136",
 "fuzzyMatchPercent": 100.0,
 "address": "5696656"
-},
-{
-"name": "LocInit@netgamemsgqueue$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5711680"
-},
-{
-"name": "LocInit@netgamemsgqueue$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5711696"
-},
-{
-"name": "LocInit@netgamemsgqueue$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5711712"
-},
-{
-"name": "LocInit@netgamemsgqueue$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5711728"
-},
-{
-"name": "IosInit@netgamemsgqueue$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5711744"
-},
-{
-"name": "IosInit@netgamemsgqueue$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5711760"
-},
-{
-"name": "IosInit@netgamemsgqueue$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5711776"
-},
-{
-"name": "IosInit@netgamemsgqueue$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5711792"
 },
 {
 "name": "clRcvElement::clRcvElement",
@@ -29911,13 +29881,13 @@
 "name": "src/NET/netgamescores.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2424",
-"matchedCode": "2424",
+"totalCode": "2189",
+"matchedCode": "2189",
 "matchedCodePercent": 100.0,
-"totalFunctions": 34,
-"matchedFunctions": 34,
+"totalFunctions": 24,
+"matchedFunctions": 24,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2424"
+"completeCode": "2189"
 },
 "functions": [
 {
@@ -30063,66 +30033,6 @@
 "size": "136",
 "fuzzyMatchPercent": 100.0,
 "address": "5642272"
-},
-{
-"name": "LocInit@netgamescores$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5647136"
-},
-{
-"name": "LocInit@netgamescores$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5647152"
-},
-{
-"name": "LocInit@netgamescores$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5647168"
-},
-{
-"name": "LocInit@netgamescores$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5647184"
-},
-{
-"name": "IosInit@netgamescores$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5647200"
-},
-{
-"name": "IosInit@netgamescores$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5647216"
-},
-{
-"name": "IosInit@netgamescores$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5647232"
-},
-{
-"name": "IosInit@netgamescores$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5647248"
-},
-{
-"name": "clExpectedPlayer::clExpectedPlayer",
-"size": "53",
-"fuzzyMatchPercent": 100.0,
-"address": "5647264"
-},
-{
-"name": "clExpectedPlayers::FUN_00562BE0",
-"size": "94",
-"fuzzyMatchPercent": 100.0,
-"address": "5647328"
 }
 ]
 },
@@ -31424,54 +31334,6 @@
 },
 "functions": [
 {
-"name": "LocInit@netgamestoredproc$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5638288"
-},
-{
-"name": "LocInit@netgamestoredproc$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5638304"
-},
-{
-"name": "LocInit@netgamestoredproc$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5638320"
-},
-{
-"name": "LocInit@netgamestoredproc$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5638336"
-},
-{
-"name": "IosInit@netgamestoredproc$init",
-"size": "10",
-"fuzzyMatchPercent": 100.0,
-"address": "5638352"
-},
-{
-"name": "IosInit@netgamestoredproc$construct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5638368"
-},
-{
-"name": "IosInit@netgamestoredproc$atexit",
-"size": "12",
-"fuzzyMatchPercent": 100.0,
-"address": "5638384"
-},
-{
-"name": "IosInit@netgamestoredproc$destruct",
-"size": "11",
-"fuzzyMatchPercent": 100.0,
-"address": "5638400"
-},
-{
 "name": "clProcArg::FUN_00560910",
 "size": "22",
 "fuzzyMatchPercent": 100.0,
@@ -31542,6 +31404,54 @@
 "size": "136",
 "fuzzyMatchPercent": 100.0,
 "address": "5639248"
+},
+{
+"name": "LocInit@netgamestoredproc$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5639392"
+},
+{
+"name": "LocInit@netgamestoredproc$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5639408"
+},
+{
+"name": "LocInit@netgamestoredproc$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5639424"
+},
+{
+"name": "LocInit@netgamestoredproc$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5639440"
+},
+{
+"name": "IosInit@netgamestoredproc$init",
+"size": "10",
+"fuzzyMatchPercent": 100.0,
+"address": "5639456"
+},
+{
+"name": "IosInit@netgamestoredproc$construct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5639472"
+},
+{
+"name": "IosInit@netgamestoredproc$atexit",
+"size": "12",
+"fuzzyMatchPercent": 100.0,
+"address": "5639488"
+},
+{
+"name": "IosInit@netgamestoredproc$destruct",
+"size": "11",
+"fuzzyMatchPercent": 100.0,
+"address": "5639504"
 }
 ]
 },

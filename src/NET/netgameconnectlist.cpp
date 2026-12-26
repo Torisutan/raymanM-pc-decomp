@@ -1,4 +1,5 @@
 #include "NET/netgamesocket.hpp"
+#include <iostream>
 
 clConnectList::clConnectList(int iFlags, int iUnknown18, unsigned char ucUnknown1C, unsigned char ucUnknown1D, int iUnknown20)
 {

@@ -45654,57 +45654,57 @@
   "diffs": 0
  },
  "0x0055E220": {
-  "name": "LocInit@netgameconfig$init",
-  "src": "src/NET/netgameconfig.cpp",
+  "name": "LocInit@netgamehostinit$init",
+  "src": "src/NET/netgamehostinit.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055E230": {
-  "name": "LocInit@netgameconfig$construct",
-  "src": "src/NET/netgameconfig.cpp",
+  "name": "LocInit@netgamehostinit$construct",
+  "src": "src/NET/netgamehostinit.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055E240": {
-  "name": "LocInit@netgameconfig$atexit",
-  "src": "src/NET/netgameconfig.cpp",
+  "name": "LocInit@netgamehostinit$atexit",
+  "src": "src/NET/netgamehostinit.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055E250": {
-  "name": "LocInit@netgameconfig$destruct",
-  "src": "src/NET/netgameconfig.cpp",
+  "name": "LocInit@netgamehostinit$destruct",
+  "src": "src/NET/netgamehostinit.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055E260": {
-  "name": "IosInit@netgameconfig$init",
-  "src": "src/NET/netgameconfig.cpp",
+  "name": "IosInit@netgamehostinit$init",
+  "src": "src/NET/netgamehostinit.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055E270": {
-  "name": "IosInit@netgameconfig$construct",
-  "src": "src/NET/netgameconfig.cpp",
+  "name": "IosInit@netgamehostinit$construct",
+  "src": "src/NET/netgamehostinit.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055E280": {
-  "name": "IosInit@netgameconfig$atexit",
-  "src": "src/NET/netgameconfig.cpp",
+  "name": "IosInit@netgamehostinit$atexit",
+  "src": "src/NET/netgamehostinit.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055E290": {
-  "name": "IosInit@netgameconfig$destruct",
-  "src": "src/NET/netgameconfig.cpp",
+  "name": "IosInit@netgamehostinit$destruct",
+  "src": "src/NET/netgamehostinit.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
@@ -45962,57 +45962,57 @@
   "diffs": 0
  },
  "0x0055F650": {
-  "name": "LocInit@netgamehostdb$init",
-  "src": "src/NET/netgamehostdb.cpp",
+  "name": "LocInit@netgamehost$init",
+  "src": "src/NET/netgamehost.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055F660": {
-  "name": "LocInit@netgamehostdb$construct",
-  "src": "src/NET/netgamehostdb.cpp",
+  "name": "LocInit@netgamehost$construct",
+  "src": "src/NET/netgamehost.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055F670": {
-  "name": "LocInit@netgamehostdb$atexit",
-  "src": "src/NET/netgamehostdb.cpp",
+  "name": "LocInit@netgamehost$atexit",
+  "src": "src/NET/netgamehost.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055F680": {
-  "name": "LocInit@netgamehostdb$destruct",
-  "src": "src/NET/netgamehostdb.cpp",
+  "name": "LocInit@netgamehost$destruct",
+  "src": "src/NET/netgamehost.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055F690": {
-  "name": "IosInit@netgamehostdb$init",
-  "src": "src/NET/netgamehostdb.cpp",
+  "name": "IosInit@netgamehost$init",
+  "src": "src/NET/netgamehost.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055F6A0": {
-  "name": "IosInit@netgamehostdb$construct",
-  "src": "src/NET/netgamehostdb.cpp",
+  "name": "IosInit@netgamehost$construct",
+  "src": "src/NET/netgamehost.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055F6B0": {
-  "name": "IosInit@netgamehostdb$atexit",
-  "src": "src/NET/netgamehostdb.cpp",
+  "name": "IosInit@netgamehost$atexit",
+  "src": "src/NET/netgamehost.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0055F6C0": {
-  "name": "IosInit@netgamehostdb$destruct",
-  "src": "src/NET/netgamehostdb.cpp",
+  "name": "IosInit@netgamehost$destruct",
+  "src": "src/NET/netgamehost.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
@@ -46368,57 +46368,57 @@
   "diffs": 0
  },
  "0x00560890": {
-  "name": "LocInit@netgamestoredproc$init",
-  "src": "src/NET/netgamestoredproc.cpp",
+  "name": "LocInit@netgamehostlists$init",
+  "src": "src/NET/netgamehostlists.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005608A0": {
-  "name": "LocInit@netgamestoredproc$construct",
-  "src": "src/NET/netgamestoredproc.cpp",
+  "name": "LocInit@netgamehostlists$construct",
+  "src": "src/NET/netgamehostlists.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005608B0": {
-  "name": "LocInit@netgamestoredproc$atexit",
-  "src": "src/NET/netgamestoredproc.cpp",
+  "name": "LocInit@netgamehostlists$atexit",
+  "src": "src/NET/netgamehostlists.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005608C0": {
-  "name": "LocInit@netgamestoredproc$destruct",
-  "src": "src/NET/netgamestoredproc.cpp",
+  "name": "LocInit@netgamehostlists$destruct",
+  "src": "src/NET/netgamehostlists.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005608D0": {
-  "name": "IosInit@netgamestoredproc$init",
-  "src": "src/NET/netgamestoredproc.cpp",
+  "name": "IosInit@netgamehostlists$init",
+  "src": "src/NET/netgamehostlists.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005608E0": {
-  "name": "IosInit@netgamestoredproc$construct",
-  "src": "src/NET/netgamestoredproc.cpp",
+  "name": "IosInit@netgamehostlists$construct",
+  "src": "src/NET/netgamehostlists.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005608F0": {
-  "name": "IosInit@netgamestoredproc$atexit",
-  "src": "src/NET/netgamestoredproc.cpp",
+  "name": "IosInit@netgamehostlists$atexit",
+  "src": "src/NET/netgamehostlists.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00560900": {
-  "name": "IosInit@netgamestoredproc$destruct",
-  "src": "src/NET/netgamestoredproc.cpp",
+  "name": "IosInit@netgamehostlists$destruct",
+  "src": "src/NET/netgamehostlists.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
@@ -46515,57 +46515,57 @@
   "diffs": 0
  },
  "0x00560CE0": {
-  "name": "LocInit@netgamedbvalues$init",
-  "src": "src/NET/netgamedbvalues.cpp",
+  "name": "LocInit@netgamestoredproc$init",
+  "src": "src/NET/netgamestoredproc.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00560CF0": {
-  "name": "LocInit@netgamedbvalues$construct",
-  "src": "src/NET/netgamedbvalues.cpp",
+  "name": "LocInit@netgamestoredproc$construct",
+  "src": "src/NET/netgamestoredproc.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00560D00": {
-  "name": "LocInit@netgamedbvalues$atexit",
-  "src": "src/NET/netgamedbvalues.cpp",
+  "name": "LocInit@netgamestoredproc$atexit",
+  "src": "src/NET/netgamestoredproc.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00560D10": {
-  "name": "LocInit@netgamedbvalues$destruct",
-  "src": "src/NET/netgamedbvalues.cpp",
+  "name": "LocInit@netgamestoredproc$destruct",
+  "src": "src/NET/netgamestoredproc.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00560D20": {
-  "name": "IosInit@netgamedbvalues$init",
-  "src": "src/NET/netgamedbvalues.cpp",
+  "name": "IosInit@netgamestoredproc$init",
+  "src": "src/NET/netgamestoredproc.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00560D30": {
-  "name": "IosInit@netgamedbvalues$construct",
-  "src": "src/NET/netgamedbvalues.cpp",
+  "name": "IosInit@netgamestoredproc$construct",
+  "src": "src/NET/netgamestoredproc.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00560D40": {
-  "name": "IosInit@netgamedbvalues$atexit",
-  "src": "src/NET/netgamedbvalues.cpp",
+  "name": "IosInit@netgamestoredproc$atexit",
+  "src": "src/NET/netgamestoredproc.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00560D50": {
-  "name": "IosInit@netgamedbvalues$destruct",
-  "src": "src/NET/netgamedbvalues.cpp",
+  "name": "IosInit@netgamestoredproc$destruct",
+  "src": "src/NET/netgamestoredproc.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
@@ -46789,35 +46789,35 @@
  },
  "0x00561960": {
   "name": "clDBInfo::clDBInfo",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 106,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005619D0": {
   "name": "CUnknown005619D0::CUnknown005619D0",
-  "src": "src/NET/netgamedbconnect.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 266,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00561AE0": {
   "name": "??_D?$clPointerList@PAVclDBMessage@@@@QAEXXZ",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 5,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00561AF0": {
   "name": "??_G?$clPointerList@PAVclDBMessage@@@@UAEPAXI@Z",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 27,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00561B10": {
   "name": "CUnknown005619D0::FUN_00561B10",
-  "src": "src/NET/netgamedbopen.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 443,
   "verdict": "EXACT",
   "diffs": 0
@@ -46866,161 +46866,161 @@
  },
  "0x00562190": {
   "name": "??_GclBaseList@@UAEPAXI@Z",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 27,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005621B0": {
   "name": "clBaseList::~clBaseList",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 236,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005622A0": {
   "name": "??_G?$clPointerList@PAVclDBInfo@@@@UAEPAXI@Z",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 27,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005622C0": {
   "name": "clBaseList::FUN_005622C0",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 352,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562420": {
   "name": "clBaseList::FUN_00562420",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 4,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562430": {
   "name": "clBaseList::FUN_00562430",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562440": {
   "name": "clBaseList::FUN_00562440",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 15,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562450": {
   "name": "clBaseList::FUN_00562450",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 112,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005624C0": {
   "name": "clBaseList::FUN_005624C0",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 33,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005624F0": {
   "name": "clBaseList::FUN_005624F0",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 17,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562510": {
   "name": "clBaseList::FUN_00562510",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 120,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562590": {
   "name": "clBaseList::FUN_00562590",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 17,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005625B0": {
   "name": "clBaseList::FUN_005625B0",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 106,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562620": {
   "name": "clBaseList::FUN_00562620",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 267,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562730": {
   "name": "clBaseList::FUN_00562730",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 62,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562770": {
   "name": "CUnknown005619D0::~CUnknown005619D0",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 168,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562820": {
   "name": "clBaseList::FUN_00562820",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 13,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562830": {
   "name": "??1?$clPointerList@PAVclDBMessage@@@@UAE@XZ",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 136,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005628C0": {
   "name": "?pop_front@?$clPointerList@PAVclDBMessage@@@@UAEXXZ",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 66,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562910": {
   "name": "?pop_back@?$clPointerList@PAVclDBMessage@@@@UAEXXZ",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 87,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562970": {
   "name": "?erase@?$clPointerList@PAVclDBMessage@@@@UAE?AU?$_List_iterator@PAVclDBMessage@@U?$_Nonconst_traits@PAVclDBMessage@@@_STL@@@_STL@@U23@@Z",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 71,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005629C0": {
   "name": "?erase@?$clPointerList@PAVclDBMessage@@@@UAE?AU?$_List_iterator@PAVclDBMessage@@U?$_Nonconst_traits@PAVclDBMessage@@@_STL@@@_STL@@U23@0@Z",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 121,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562A40": {
   "name": "??1?$clPointerList@PAVclDBInfo@@@@UAE@XZ",
-  "src": "src/NET/netgamedbbases.cpp",
+  "src": "src/NET/netgamedb.cpp",
   "len": 136,
   "verdict": "EXACT",
   "diffs": 0
@@ -47033,84 +47033,84 @@
   "diffs": 0
  },
  "0x00562B20": {
-  "name": "LocInit@netgamescores$init",
-  "src": "src/NET/netgamescores.cpp",
+  "name": "LocInit@netgamedb$init",
+  "src": "src/NET/netgamedb.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562B30": {
-  "name": "LocInit@netgamescores$construct",
-  "src": "src/NET/netgamescores.cpp",
+  "name": "LocInit@netgamedb$construct",
+  "src": "src/NET/netgamedb.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562B40": {
-  "name": "LocInit@netgamescores$atexit",
-  "src": "src/NET/netgamescores.cpp",
+  "name": "LocInit@netgamedb$atexit",
+  "src": "src/NET/netgamedb.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562B50": {
-  "name": "LocInit@netgamescores$destruct",
-  "src": "src/NET/netgamescores.cpp",
+  "name": "LocInit@netgamedb$destruct",
+  "src": "src/NET/netgamedb.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562B60": {
-  "name": "IosInit@netgamescores$init",
-  "src": "src/NET/netgamescores.cpp",
+  "name": "IosInit@netgamedb$init",
+  "src": "src/NET/netgamedb.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562B70": {
-  "name": "IosInit@netgamescores$construct",
-  "src": "src/NET/netgamescores.cpp",
+  "name": "IosInit@netgamedb$construct",
+  "src": "src/NET/netgamedb.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562B80": {
-  "name": "IosInit@netgamescores$atexit",
-  "src": "src/NET/netgamescores.cpp",
+  "name": "IosInit@netgamedb$atexit",
+  "src": "src/NET/netgamedb.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562B90": {
-  "name": "IosInit@netgamescores$destruct",
-  "src": "src/NET/netgamescores.cpp",
+  "name": "IosInit@netgamedb$destruct",
+  "src": "src/NET/netgamedb.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562BA0": {
   "name": "clExpectedPlayer::clExpectedPlayer",
-  "src": "src/NET/netgamescores.cpp",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 53,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562BE0": {
   "name": "clExpectedPlayers::FUN_00562BE0",
-  "src": "src/NET/netgamescores.cpp",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 94,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562C40": {
   "name": "CUnknown00562C40::CUnknown00562C40",
-  "src": "src/NET/netgamedbresult.cpp",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 45,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00562C70": {
-  "name": "CUnknown00562C40::CUnknown00562C40",
+  "name": "??0CUnknown00562C40@@QAE@PBV0@@Z",
   "src": "src/NET/netgamedbquery.cpp",
   "len": 197,
   "verdict": "EXACT",
@@ -47201,57 +47201,57 @@
   "diffs": 0
  },
  "0x00563B20": {
-  "name": "LocInit@netgamedbsetquery$init",
-  "src": "src/NET/netgamedbsetquery.cpp",
+  "name": "LocInit@netgamedbquery$init",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00563B30": {
-  "name": "LocInit@netgamedbsetquery$construct",
-  "src": "src/NET/netgamedbsetquery.cpp",
+  "name": "LocInit@netgamedbquery$construct",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00563B40": {
-  "name": "LocInit@netgamedbsetquery$atexit",
-  "src": "src/NET/netgamedbsetquery.cpp",
+  "name": "LocInit@netgamedbquery$atexit",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00563B50": {
-  "name": "LocInit@netgamedbsetquery$destruct",
-  "src": "src/NET/netgamedbsetquery.cpp",
+  "name": "LocInit@netgamedbquery$destruct",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00563B60": {
-  "name": "IosInit@netgamedbsetquery$init",
-  "src": "src/NET/netgamedbsetquery.cpp",
+  "name": "IosInit@netgamedbquery$init",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00563B70": {
-  "name": "IosInit@netgamedbsetquery$construct",
-  "src": "src/NET/netgamedbsetquery.cpp",
+  "name": "IosInit@netgamedbquery$construct",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00563B80": {
-  "name": "IosInit@netgamedbsetquery$atexit",
-  "src": "src/NET/netgamedbsetquery.cpp",
+  "name": "IosInit@netgamedbquery$atexit",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00563B90": {
-  "name": "IosInit@netgamedbsetquery$destruct",
-  "src": "src/NET/netgamedbsetquery.cpp",
+  "name": "IosInit@netgamedbquery$destruct",
+  "src": "src/NET/netgamedbquery.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
@@ -47265,28 +47265,28 @@
  },
  "0x00563D40": {
   "name": "??0CUnknown00563D40@@QAE@HPBDPAVclFieldList@@@Z",
-  "src": "src/NET/netgamehostlists.cpp",
+  "src": "src/NET/netgamedbsetquery.cpp",
   "len": 263,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00563E50": {
   "name": "clSimpleResultSet::clSimpleResultSet",
-  "src": "src/NET/netgamedbresultset.cpp",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 132,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00563EE0": {
   "name": "clSimpleResultSet::~clSimpleResultSet",
-  "src": "src/NET/netgamedbresultset.cpp",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 23,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00563F00": {
   "name": "clAsyncDBQuery::clAsyncDBQuery",
-  "src": "src/NET/netgamedbasyncquery.cpp",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 116,
   "verdict": "EXACT",
   "diffs": 0
@@ -47299,57 +47299,57 @@
   "diffs": 0
  },
  "0x00564280": {
-  "name": "LocInit@netgamedbfields$init",
-  "src": "src/NET/netgamedbfields.cpp",
+  "name": "LocInit@netgamedbasyncanswer$init",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00564290": {
-  "name": "LocInit@netgamedbfields$construct",
-  "src": "src/NET/netgamedbfields.cpp",
+  "name": "LocInit@netgamedbasyncanswer$construct",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005642A0": {
-  "name": "LocInit@netgamedbfields$atexit",
-  "src": "src/NET/netgamedbfields.cpp",
+  "name": "LocInit@netgamedbasyncanswer$atexit",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005642B0": {
-  "name": "LocInit@netgamedbfields$destruct",
-  "src": "src/NET/netgamedbfields.cpp",
+  "name": "LocInit@netgamedbasyncanswer$destruct",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005642C0": {
-  "name": "IosInit@netgamedbfields$init",
-  "src": "src/NET/netgamedbfields.cpp",
+  "name": "IosInit@netgamedbasyncanswer$init",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005642D0": {
-  "name": "IosInit@netgamedbfields$construct",
-  "src": "src/NET/netgamedbfields.cpp",
+  "name": "IosInit@netgamedbasyncanswer$construct",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005642E0": {
-  "name": "IosInit@netgamedbfields$atexit",
-  "src": "src/NET/netgamedbfields.cpp",
+  "name": "IosInit@netgamedbasyncanswer$atexit",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005642F0": {
-  "name": "IosInit@netgamedbfields$destruct",
-  "src": "src/NET/netgamedbfields.cpp",
+  "name": "IosInit@netgamedbasyncanswer$destruct",
+  "src": "src/NET/netgamedbasyncanswer.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
@@ -48147,7 +48147,7 @@
  },
  "0x00567D80": {
   "name": "CUnknown00567BE0::FUN_00567D80",
-  "src": "src/NET/netgamelobbyreceive.cpp",
+  "src": "src/NET/netgamelobby.cpp",
   "len": 743,
   "verdict": "EXACT",
   "diffs": 0
@@ -48252,14 +48252,14 @@
  },
  "0x005684D0": {
   "name": "CUnknown005684D0::FUN_005684D0",
-  "src": "src/NET/netgamelobby.cpp",
+  "src": "src/NET/netgamelobbyconnect.cpp",
   "len": 51,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00568510": {
   "name": "CUnknown005684D0::FUN_00568510",
-  "src": "src/NET/netgamelobby.cpp",
+  "src": "src/NET/netgamelobbyconnect.cpp",
   "len": 164,
   "verdict": "EXACT",
   "diffs": 0
@@ -48636,57 +48636,57 @@
   "diffs": 0
  },
  "0x0056D980": {
-  "name": "LocInit@netgameconnectelem$init",
-  "src": "src/NET/netgameconnectelem.cpp",
+  "name": "LocInit@netgameconnectlist$init",
+  "src": "src/NET/netgameconnectlist.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0056D990": {
-  "name": "LocInit@netgameconnectelem$construct",
-  "src": "src/NET/netgameconnectelem.cpp",
+  "name": "LocInit@netgameconnectlist$construct",
+  "src": "src/NET/netgameconnectlist.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0056D9A0": {
-  "name": "LocInit@netgameconnectelem$atexit",
-  "src": "src/NET/netgameconnectelem.cpp",
+  "name": "LocInit@netgameconnectlist$atexit",
+  "src": "src/NET/netgameconnectlist.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0056D9B0": {
-  "name": "LocInit@netgameconnectelem$destruct",
-  "src": "src/NET/netgameconnectelem.cpp",
+  "name": "LocInit@netgameconnectlist$destruct",
+  "src": "src/NET/netgameconnectlist.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0056D9C0": {
-  "name": "IosInit@netgameconnectelem$init",
-  "src": "src/NET/netgameconnectelem.cpp",
+  "name": "IosInit@netgameconnectlist$init",
+  "src": "src/NET/netgameconnectlist.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0056D9D0": {
-  "name": "IosInit@netgameconnectelem$construct",
-  "src": "src/NET/netgameconnectelem.cpp",
+  "name": "IosInit@netgameconnectlist$construct",
+  "src": "src/NET/netgameconnectlist.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0056D9E0": {
-  "name": "IosInit@netgameconnectelem$atexit",
-  "src": "src/NET/netgameconnectelem.cpp",
+  "name": "IosInit@netgameconnectlist$atexit",
+  "src": "src/NET/netgameconnectlist.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0056D9F0": {
-  "name": "IosInit@netgameconnectelem$destruct",
-  "src": "src/NET/netgameconnectelem.cpp",
+  "name": "IosInit@netgameconnectlist$destruct",
+  "src": "src/NET/netgameconnectlist.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
@@ -49329,57 +49329,57 @@
   "diffs": 0
  },
  "0x00572740": {
-  "name": "LocInit@netgamemsgqueue$init",
-  "src": "src/NET/netgamemsgqueue.cpp",
+  "name": "LocInit@netgamegsmessage$init",
+  "src": "src/NET/netgamegsmessage.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00572750": {
-  "name": "LocInit@netgamemsgqueue$construct",
-  "src": "src/NET/netgamemsgqueue.cpp",
+  "name": "LocInit@netgamegsmessage$construct",
+  "src": "src/NET/netgamegsmessage.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00572760": {
-  "name": "LocInit@netgamemsgqueue$atexit",
-  "src": "src/NET/netgamemsgqueue.cpp",
+  "name": "LocInit@netgamegsmessage$atexit",
+  "src": "src/NET/netgamegsmessage.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00572770": {
-  "name": "LocInit@netgamemsgqueue$destruct",
-  "src": "src/NET/netgamemsgqueue.cpp",
+  "name": "LocInit@netgamegsmessage$destruct",
+  "src": "src/NET/netgamegsmessage.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00572780": {
-  "name": "IosInit@netgamemsgqueue$init",
-  "src": "src/NET/netgamemsgqueue.cpp",
+  "name": "IosInit@netgamegsmessage$init",
+  "src": "src/NET/netgamegsmessage.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00572790": {
-  "name": "IosInit@netgamemsgqueue$construct",
-  "src": "src/NET/netgamemsgqueue.cpp",
+  "name": "IosInit@netgamegsmessage$construct",
+  "src": "src/NET/netgamegsmessage.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005727A0": {
-  "name": "IosInit@netgamemsgqueue$atexit",
-  "src": "src/NET/netgamemsgqueue.cpp",
+  "name": "IosInit@netgamegsmessage$atexit",
+  "src": "src/NET/netgamegsmessage.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005727B0": {
-  "name": "IosInit@netgamemsgqueue$destruct",
-  "src": "src/NET/netgamemsgqueue.cpp",
+  "name": "IosInit@netgamegsmessage$destruct",
+  "src": "src/NET/netgamegsmessage.cpp",
   "len": 11,
   "verdict": "EXACT",
   "diffs": 0

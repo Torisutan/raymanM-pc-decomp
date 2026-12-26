@@ -3,6 +3,7 @@
 #include "NET/netgamelobby.hpp"
 #include <stdio.h>
 #include <string.h>
+#include <iostream>
 
 extern CUnknown0056EDA0 *g_poUnknown0076621C;
 

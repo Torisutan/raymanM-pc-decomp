@@ -1,5 +1,7 @@
+#include <winsock2.h>
 #include "NET/netgamelobby.hpp"
 #include <string.h>
+#include <iostream>
 
 CUnknown00567BE0 *g_poUnknown00766240;
 
@@ -140,6 +142,68 @@ bool CUnknown00567BE0::FUN_00567D60(char *szName)
     return false;
 }
 
+bool CUnknown00567BE0::FUN_00567D80(void)
+{
+    unsigned char ucWay;
+    unsigned char ucType;
+    unsigned char ucReason;
+    char          szText[1025];
+    clGSMessage  *po_Message;
+
+    if (m_poConnect == NULL)
+        return false;
+    if (!m_poConnect->FUN_0056CD00())
+    {
+        m_pfnUnknown34();
+        return false;
+    }
+    while ((po_Message = (clGSMessage *)m_poConnect->FUN_0056D110(&ucWay)) != NULL)
+    {
+        if (m_poLog)
+            m_poLog->FUN_0056EEA0(5, "ARENA", "ARENA", "RCV", po_Message);
+        switch (po_Message->m_ucType)
+        {
+        case 0x27:
+        {
+            clDataList oList;
+
+            ucReason = po_Message->m_ucType;
+            po_Message->m_poData->FUN_00558740(&ucType, sizeof(ucType), 0);
+            po_Message->m_poData->FUN_00558140(&oList, 1);
+            oList.FUN_005582D0(szText, 0, sizeof(szText));
+            break;
+        }
+        case 0x26:
+            ucReason = po_Message->m_ucType;
+            po_Message->m_poData->FUN_00558740(&ucType, sizeof(ucType), 0);
+            strcpy(szText, "");
+            break;
+        default:
+            ucType = po_Message->m_ucType;
+            ucReason = 0;
+            break;
+        }
+        switch (ucType)
+        {
+        case 3:
+        case 15:
+            FUN_00568090(po_Message->m_poData);
+            break;
+        case 0x30:
+            FUN_005680E0(po_Message->m_poData);
+            break;
+        case 2:
+            FUN_00568070(ucReason, szText);
+            break;
+        default:
+            po_Message->fv_vUnknown2(_STL::cout);
+            break;
+        }
+        delete po_Message;
+    }
+    return true;
+}
+
 bool CUnknown00567BE0::FUN_00568070(unsigned char ucReason, const char *szReason)
 {
     m_pfnUnknown30(ucReason, szReason);
@@ -196,23 +260,5 @@ bool CUnknown00567BE0::FUN_00568340(char *szName)
     oList.FUN_00557DB0(&m_iId, sizeof(m_iId));
     if (m_poConnect)
         m_poConnect->FUN_00568510(4, &oList);
-    return true;
-}
-
-bool CUnknown005684D0::FUN_005684D0(const char *szAddress, int iPort)
-{
-    strcpy(m_a132_cServer, szAddress);
-    m_iServerPort = iPort;
-    return FUN_0056CCA0(m_a132_cServer, m_iServerPort);
-}
-
-bool CUnknown005684D0::FUN_00568510(unsigned char ucType, clDataList *po_Data)
-{
-    clGSMessage *po_Message = new clGSMessage(ucType, 0, 9, 2, po_Data);
-
-    if (g_poUnknown00766240->m_poLog)
-        g_poUnknown00766240->m_poLog->FUN_0056EEA0(5, "ARENA", "DEBUG", "SEND", po_Message);
-    FUN_0056CE50(po_Message);
-    delete po_Message;
     return true;
 }

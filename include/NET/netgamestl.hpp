@@ -22,7 +22,7 @@ public:
 };
 }
 
-#include <iostream>
+#include <ostream>
 #include <string>
 #include <vector>
 #include <list>
@@ -96,7 +96,6 @@ public:
     typedef _STL::list<T, ExtAlloc::Allocator<T> > tList;
     typedef typename tList::iterator iterator;
     typedef typename tList::reverse_iterator reverse_iterator;
-    clPointerList(void) {}
     virtual ~clPointerList() { clear(); }
     virtual void clear(void) { erase(begin(), end()); }
     virtual void pop_front(void)

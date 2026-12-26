@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+#include <iostream>
 
 CUnknown0055BC50 *g_poUnknown00766214;
 extern CUnknown0056EDA0 *g_poUnknown0076621C;

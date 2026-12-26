@@ -1,5 +1,6 @@
 #include "NET/netgamehostlists.hpp"
 #include <string.h>
+#include <iostream>
 
 void clProcArg::FUN_00560910(void)
 {

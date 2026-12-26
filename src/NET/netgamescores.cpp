@@ -218,19 +218,3 @@ clPlayerInfo *clScoreList::FUN_005616C0(unsigned short uwId)
     }
     return NULL;
 }
-
-clExpectedPlayer::clExpectedPlayer(const char *szName)
-{
-    strcpy(m_a16_cName, szName);
-    m_iUnknown14 = 0;
-}
-
-bool clExpectedPlayers::FUN_00562BE0(const char *szName)
-{
-    for (iterator oIt = begin(); oIt != end(); ++oIt)
-    {
-        if (strcmp((*oIt)->m_a16_cName, szName) == 0)
-            return true;
-    }
-    return false;
-}

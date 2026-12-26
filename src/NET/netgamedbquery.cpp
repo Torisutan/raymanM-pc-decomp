@@ -1,10 +1,38 @@
 #include "NET/netgamedb.hpp"
+#include "NET/netgamehostlists.hpp"
 #include "NET/netgamelog.hpp"
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
+#include <iostream>
 
 extern CUnknown0056EDA0 *g_poUnknown0076621C;
+
+clExpectedPlayer::clExpectedPlayer(const char *szName)
+{
+    strcpy(m_a16_cName, szName);
+    m_iUnknown14 = 0;
+}
+
+bool clExpectedPlayers::FUN_00562BE0(const char *szName)
+{
+    for (iterator oIt = begin(); oIt != end(); ++oIt)
+    {
+        if (strcmp((*oIt)->m_a16_cName, szName) == 0)
+            return true;
+    }
+    return false;
+}
+
+CUnknown00562C40::CUnknown00562C40(void)
+{
+    m_iUnknown10 = 0;
+    m_iUnknown4 = 0;
+    m_uiUnknown8 = 0;
+    m_iUnknownC = 0;
+    m_poUnknown18 = NULL;
+    m_poUnknown1C = NULL;
+}
 
 CUnknown00562C40::CUnknown00562C40(const CUnknown00562C40 *po_Result)
 {

@@ -1,8 +1,30 @@
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#include <exception>
 #include "NET/netgamedb.hpp"
 #include "NET/netgamelog.hpp"
 #include <stdio.h>
+#include <iostream>
 
 extern CUnknown0056EDA0 *g_poUnknown0076621C;
+
+clSimpleResultSet::clSimpleResultSet(int iId, const CUnknown00562C40 *po_Result)
+{
+    m_iId = iId;
+    m_poResult = new CUnknown00562C40(po_Result);
+}
+
+clSimpleResultSet::~clSimpleResultSet()
+{
+    delete m_poResult;
+}
+
+clAsyncDBQuery::clAsyncDBQuery(void)
+{
+    m_iState = 0;
+    m_ucMode = 1;
+    m_iUnknown24 = 1;
+}
 
 int clAsyncDBQuery::FUN_00563F80(clBaseList *po_Bases, CUnknown00562C40 *po_Result)
 {

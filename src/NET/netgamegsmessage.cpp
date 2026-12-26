@@ -1,5 +1,6 @@
 #include "NET/netgamesocket.hpp"
 #include <math.h>
+#include <iostream>
 
 unsigned char FUN_0056FDB0(const char *p_cHead)
 {

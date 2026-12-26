@@ -187,10 +187,19 @@ def compile_c(src, outdir, extra=(), include=(), flags=None):
     # retail's C++ has exception frames, except the files with the C interfaces of the game service (docs/toolchain.md)
     cxx = ["-GX"] if cpp and os.path.basename(src).lower() not in NO_EH else []
     if cpp and os.path.basename(src).startswith("netgame"):
-        cxx.append("-Gz")  # the game service library: its templates without _STLP_CALL are __stdcall
+        # the game service library: its templates without _STLP_CALL are __stdcall, and it had a precompiled header
+        pch = obj[:-4] + ".pch"
+        cxx += ["-Gz", "-YX", "-Fp" + pch]
     cmd = [os.path.join(VC6_BIN[0], "CL.EXE")] + (flags or CC_FLAGS) + cxx + list(extra) + ["/Fo" + obj, src]
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
+    if "-YX" in cxx and p.returncode == 0:
+        # retail's objects were made with a header file that was there already: the first run creates it, the second
+        # one uses it, and the order in which inline functions are compiled differs (56EEA0 is exact only this way)
+        os.remove(obj)
+        p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
     ok = p.returncode == 0 and os.path.exists(obj)
+    if "-YX" in cxx and os.path.exists(pch):
+        os.remove(pch)
     return (obj if ok else None), p.stdout + p.stderr
 
 
