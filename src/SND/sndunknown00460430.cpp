@@ -10,9 +10,10 @@ struct CUnknown004609B0
 {
     bool operator()(const CUUID &ro_Left, const CUUID &ro_Right) const
     {
-        if (ro_Left.m_uiLowWord == ro_Right.m_uiLowWord)
-            return ro_Left.m_uiHighWord < ro_Right.m_uiHighWord;
-        return ro_Left.m_uiLowWord < ro_Right.m_uiLowWord;
+        if (ro_Left.fn_uiUnknownInlinedGetLowWord() == ro_Right.fn_uiUnknownInlinedGetLowWord())
+            return ro_Left.fn_uiUnknownInlinedGetHighWord() < ro_Right.fn_uiUnknownInlinedGetHighWord();
+        else
+            return ro_Left.fn_uiUnknownInlinedGetLowWord() < ro_Right.fn_uiUnknownInlinedGetLowWord();
     }
 };
 
@@ -73,6 +74,32 @@ unsigned int FUN_00460560(const sstring &ro_Text)
     unsigned char c7 = fn_ucUnknownHexDigit(szText[7]);
 
     return ((((((((((((((unsigned int)c0 << 4) | c1) << 4) | c2) << 4) | c3) << 4) | c4) << 4) | c5) << 4) | c6) << 4) | c7;
+}
+
+extern "C" int __stdcall FUN_004607A0(const char *szName)
+{
+    char szFile[0x400];
+    char szPath[0x400];
+
+    sprintf(szFile, "%s.bnh", szName);
+    if (FUN_004624E0(szFile, szPath))
+    {
+        CUnknown0046BC90 o_File(szPath);
+        sstring          o_Line("");
+
+        while (true)
+        {
+            if (!o_File.FUN_0046BDE0(o_Line))
+                break;
+
+            const char *szLine = o_Line.c_str();
+            sstring     o_Low(szLine + 21);
+            sstring     o_High(szLine + 9);
+
+            gs_oIds.insert(CUUID(FUN_00460560(o_High), FUN_00460560(o_Low)));
+        }
+    }
+    return 0;
 }
 
 extern "C" int __stdcall SND_fn_bUnloadBank(const char *szName)

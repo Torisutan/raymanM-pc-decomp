@@ -196,7 +196,6 @@ public:
     double FUN_005426B0(void);
     double FUN_00542730(void);
     double FUN_00542780(void);
-    void fn_vUnknownInlinedNop(void) {}
     CUnknownVector<tdstUnknown00548100>  m_oUnknown8;
     CUnknownVector<tdstUnknown00548240>  m_oUnknown14;
     CUnknownInlinedNumber m_oUnknown20;

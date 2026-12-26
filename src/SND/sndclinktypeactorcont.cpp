@@ -40,6 +40,66 @@ int fn_bGhostObjectInfo(int s32_Unused0, int s32_Unused1, char *pch_String, int 
     return strncpy(pch_String, "Nul string", s32_Size) != NULL;
 }
 
+static SndReal fn_s32GhostObjectCoordinate(long obj)
+{
+    return 0;
+}
+
+static unsigned char fn_u8GhostObjectReverb(long obj)
+{
+    return 0;
+}
+
+static void fn_vGhostObjectExtraCoef(long obj, SND_tduRefEvt evt, SndReal *pitch, SndReal *pan, SndReal *vol)
+{
+    if (pitch)
+        *pitch = 0x10000;
+    if (pan)
+        *pan = 0x400000;
+    if (vol)
+        *vol = 0x400000;
+}
+
+static SND_tdxHandleToSoundInfo fn_s32GhostObjectSwitch(long obj, long type_switch)
+{
+    return 0;
+}
+
+static SndBool fn_bGhostObjectLink(long obj, long micro)
+{
+    return 1;
+}
+
+static int fn_bGhostObjectLinkBis(int s32_Unused0, int s32_Unused1, int s32_Unused2)
+{
+    return 1;
+}
+
+static const tdstAllRetObjectSound gst_IGhostActor =
+{
+    fn_s32GhostObjectCoordinate, fn_s32GhostObjectCoordinate, fn_s32GhostObjectCoordinate,
+    fn_s32GhostObjectCoordinate, fn_s32GhostObjectCoordinate, fn_s32GhostObjectCoordinate,
+    fn_u8GhostObjectReverb,
+    fn_vGhostObjectExtraCoef,
+    fn_s32GhostObjectSwitch,
+    fn_bGhostObjectLink,
+    fn_bObjectPosition,
+    fn_bObjectPosition,
+    fn_bGhostObjectLinkBis,
+    fn_bGhostObjectRollOff,
+    fn_bGhostObjectInfo
+};
+
+static inline int fn_bUnknownInlinedIsComplete(const tdstAllRetObjectSound *pst_IActor)
+{
+    return pst_IActor
+        && pst_IActor->X && pst_IActor->Y && pst_IActor->Z
+        && pst_IActor->VX && pst_IActor->VY && pst_IActor->VZ
+        && pst_IActor->REVERB && pst_IActor->ExtraCoef && pst_IActor->Switch && pst_IActor->MicroLink
+        && pst_IActor->pfnPosition && pst_IActor->pfnVelocity && pst_IActor->pfnMicroLink
+        && pst_IActor->pfnRollOff && pst_IActor->pfnInfo;
+}
+
 extern "C" long __stdcall SND_fn_s32AddVolumeLineSound(void);
 
 /* 0x00463990 */
@@ -64,6 +124,35 @@ CLinkTypeActor *CLinkTypeActorCont::mfn_poGetActorTypeFromId(int s32_TypeId)
     if (oIt != end())
         po_Answer = (*oIt).second;
     return po_Answer;
+}
+
+/* 0x00463B00 */
+int CLinkTypeActorCont::mfn_s32AddActorType(int s32_VolId, const tdstAllRetObjectSound *pst_IActor)
+{
+    static int s32_TypeId = 0;
+    int s32_Answer = -1;
+    const tdstAllRetObjectSound *pst_Table = &gst_IGhostActor;
+    char ch_Buffer[256];
+
+    if (fn_bUnknownInlinedIsComplete(pst_IActor))
+        pst_Table = pst_IActor;
+
+    fn_bGetVolumeLineModifierString(s32_VolId, ch_Buffer, 256);
+    TTypedVar<float> *po_Var = (TTypedVar<float> *)CGlobalVarAccess::fs_roGetInst().fv_poGetVar(ch_Buffer);
+    if (po_Var)
+    {
+        CLinkTypeActor *po_Type = new CLinkTypeActor(*po_Var, s32_TypeId, s32_VolId, pst_Table);
+
+        if (po_Type)
+        {
+            usnd::spair<const int, CLinkTypeActor *> o_Pair(s32_TypeId, po_Type);
+
+            insert(o_Pair);
+            s32_Answer = s32_TypeId;
+        }
+        s32_TypeId++;
+    }
+    return s32_Answer;
 }
 
 /* 0x00463F30 */

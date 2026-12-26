@@ -218,54 +218,6 @@ bool CUnknown0055BC50::FUN_0055E520(void)
     return true;
 }
 
-bool CUnknown0055BC50::FUN_0055E7F0(unsigned short uwPlayer, clGameMessage *po_Message)
-{
-    if (po_Message->m_iSize < 1)
-        return false;
-
-    unsigned char ucType = po_Message->m_p_ucData[0];
-
-    switch (ucType)
-    {
-    case 0xED:
-        FUN_0055F310(uwPlayer);
-        break;
-    case 0xFA:
-        FUN_0055EEA0(uwPlayer, (char *)po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
-        break;
-    case 0xF0:
-        FUN_0055F400(uwPlayer);
-        break;
-    case 0xF8:
-        if (!FUN_0055F1D0(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1))
-            break;
-        break;
-    case 0xF7:
-        FUN_0055F1D0(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
-        break;
-    case 0xF6:
-        FUN_0055F200(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
-        break;
-    case 0xF5:
-        FUN_0055F230(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
-        break;
-    case 0xF4:
-        FUN_0055F270(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
-        break;
-    case 0xEF:
-        FUN_0055F2B0(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
-        break;
-    case 0xEE:
-        FUN_0055F2F0(uwPlayer, po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
-        break;
-    default:
-        FUN_0055EA70(uwPlayer, ucType, (char *)po_Message->m_p_ucData + 1, po_Message->m_iSize - 1);
-        break;
-    }
-    m_poPlayers->FUN_00560620(uwPlayer);
-    return true;
-}
-
 char *CUnknown0055BC50::FUN_0055E9F0(unsigned short *p_uwPlayer, unsigned char *p_ucType, int *p_iSize)
 {
     clPointerList<clServerMessage *>::iterator oIt = m_oMessages.begin();

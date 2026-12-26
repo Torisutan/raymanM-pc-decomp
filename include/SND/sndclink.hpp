@@ -107,7 +107,7 @@ class CLinkActor : public usnd::slist<CExtraEventActor *>
 {
 public:
     SND_M_UsndNewDelete
-    CLinkActor(int s32_ObjectId, CLinkTypeActor *po_Type) : ms32ACPObjectId(s32_ObjectId), mpoType(po_Type)
+    CLinkActor(int s32_ObjectId, CLinkTypeActor *po_Type) : usnd::slist<CExtraEventActor *>(0), ms32ACPObjectId(s32_ObjectId), mpoType(po_Type)
     {
         mfn_poAddExtraEventActorInstance(-1, NULL);
     }

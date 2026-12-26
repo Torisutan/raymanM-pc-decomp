@@ -29,10 +29,6 @@ CUnknown005426B0::CUnknown005426B0(void)
     m_ulStart2 = 0;
     m_ulLastRead = 0;
     m_ulLastRead2 = 0;
-    fn_vUnknownInlinedNop();
-    fn_vUnknownInlinedNop();
-    fn_vUnknownInlinedNop();
-    fn_vUnknownInlinedNop();
 }
 
 CUnknown005426B0::~CUnknown005426B0()
@@ -193,9 +189,6 @@ void CUnknown005426B0::FUN_00541EA0(void)
             m_ulNbUnknown70 += FUN_00544DA0(&oMessage);
         }
     }
-    fn_vUnknownInlinedNop();
-    fn_vUnknownInlinedNop();
-    fn_vUnknownInlinedNop();
 }
 
 void CUnknown00544A40::FUN_00542290(unsigned long ulValue, unsigned int uiNbBits)

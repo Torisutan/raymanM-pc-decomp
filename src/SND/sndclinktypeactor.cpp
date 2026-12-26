@@ -38,6 +38,64 @@ CLinkActor *CLinkTypeActor::mfn_poGetActorFromIdInTypeActorInstance(int s32_Obje
     return poActor;
 }
 
+/* 0x00465E10 */
+CLinkActor *CLinkTypeActor::mfn_poAddActorInTypeActorInstance(int s32_ObjectId, int s32_ChannelId)
+{
+    CLinkActor *poActor = mfn_poGetActorFromIdInTypeActorInstance(s32_ObjectId);
+
+    if (!poActor)
+    {
+        CLinkActor *poNew = new CLinkActor(s32_ObjectId, this);
+
+        if (poNew)
+        {
+            usnd::spair<const int, CLinkActor *> o_Pair(s32_ObjectId, poNew);
+
+            iterator o_It = _Tr.insert(o_Pair).first;
+            poActor = poNew;
+        }
+    }
+    return poActor;
+}
+
+unsigned char CLinkTypeActor::FUN_00465F70(int s32_ObjectId)
+{
+    unsigned char b_Answer = 0;
+
+    switch (s32_ObjectId)
+    {
+    case -2:
+    {
+        usnd::slist<int> o_Objects;
+
+        for (iterator it = begin(); it != end(); it++)
+            o_Objects.push_front((*it).first);
+        b_Answer = FUN_00466480(o_Objects);
+        break;
+    }
+    default:
+    {
+        iterator it;
+
+        it = find(s32_ObjectId);
+        if (it != end())
+        {
+            CLinkActor *poActor = (*it).second;
+
+            poActor->mfn_bExecuteActorInstance(1, 0);
+            if (s32_ObjectId != -1)
+            {
+                delete poActor;
+                erase(it);
+            }
+            b_Answer = 1;
+        }
+        break;
+    }
+    }
+    return b_Answer;
+}
+
 unsigned char CLinkTypeActor::FUN_00466480(usnd::slist<int> &ro_Objects)
 {
     unsigned char b_Answer = 1;
@@ -50,6 +108,48 @@ unsigned char CLinkTypeActor::FUN_00466480(usnd::slist<int> &ro_Objects)
         b_Answer = FUN_00465F70(s32_ObjectId) && b_Answer;
         if (s32_ObjectId == -2)
             break;
+    }
+    return b_Answer;
+}
+
+unsigned char CLinkTypeActor::FUN_004664D0(void)
+{
+    usnd::slist<int> o_Objects;
+    unsigned char b_Answer = 1;
+    iterator it;
+
+    for (it = begin(); it != end(); it++)
+    {
+        if (!(*it).second->mfn_bSynchroniseActorInstance())
+        {
+            o_Objects.push_front((*it).first);
+            b_Answer = 0;
+        }
+    }
+    if (!o_Objects.empty())
+        FUN_00466480(o_Objects);
+    return b_Answer;
+}
+
+/* 0x004665E0 */
+unsigned char CLinkTypeActor::mfn_bExecuteActorInTypeActorInstance(int s32_CmdId, int s32_ObjectId)
+{
+    unsigned char b_Answer = 0;
+
+    if (s32_ObjectId != -2)
+    {
+        iterator it = find(s32_ObjectId);
+        if (it != end())
+            b_Answer = (*it).second->mfn_bExecuteActorInstance(s32_CmdId, -2);
+    }
+    else
+    {
+        usnd::slist<int> o_Objects;
+        iterator it;
+
+        for (it = begin(); it != end(); it++)
+            o_Objects.push_back((*it).first);
+        b_Answer = FUN_00466730(s32_CmdId, o_Objects);
     }
     return b_Answer;
 }

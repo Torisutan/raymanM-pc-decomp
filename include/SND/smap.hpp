@@ -403,6 +403,7 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
         bool operator==(const const_iterator &ro_It) const { return _Ptr == ro_It._Ptr; }
         bool operator!=(const const_iterator &ro_It) const { return _Ptr != ro_It._Ptr; }
     };
+    explicit stree(const CMP &ro_Pred) : stree_base<V>(sallocator<V>()), _Size(0), key_compare(ro_Pred) { _M_empty_initialize(); }
     stree(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : stree_base<V>(ro_Alloc), _Size(0), key_compare(ro_Pred) { _M_empty_initialize(); }
     Node *&_M_root(void) const { return (Node *&)_HeadLink->m_poParent; }
     Node *&_M_leftmost(void) const { return (Node *&)_HeadLink->m_poLeft; }
@@ -687,24 +688,33 @@ template <class K, class V, class KFN, class CMP> struct stree : protected stree
     {
         if (o_It._Ptr == _HeadLink->m_poLeft)
         {
-            if (size() > 0 && key_compare(KFN::_Get(ro_Value), KFN::_Get(((Node *)o_It._Ptr)->m_oValue)))
+            if (size() > 0 && key_compare(KFN::_Get(ro_Value), _S_key(o_It._Ptr)))
                 return _Insert(o_It._Ptr, o_It._Ptr, ro_Value);
-            else if (key_compare(KFN::_Get(((Node *)o_It._Ptr)->m_oValue), KFN::_Get(ro_Value)))
-            {
-                iterator o_After = o_It;
-
-                ++o_After;
-                if (o_After == end() || key_compare(KFN::_Get(ro_Value), KFN::_Get(((Node *)o_After._Ptr)->m_oValue)))
-                {
-                    if (o_It._Ptr->m_poRight == 0)
-                        return _Insert(0, o_It._Ptr, ro_Value);
-                    return _Insert(o_After._Ptr, o_After._Ptr, ro_Value);
-                }
+            else
                 return insert(ro_Value).first;
-            }
-            return o_It;
         }
-        return insert(ro_Value).first;
+        else if (o_It._Ptr == _HeadLink)
+        {
+            if (key_compare(_S_key(_HeadLink->m_poRight), KFN::_Get(ro_Value)))
+                return _Insert(0, _HeadLink->m_poRight, ro_Value);
+            else
+                return insert(ro_Value).first;
+        }
+        else
+        {
+            iterator o_Before = o_It;
+
+            --o_Before;
+            if (key_compare(_S_key(o_Before._Ptr), KFN::_Get(ro_Value)) && key_compare(KFN::_Get(ro_Value), _S_key(o_It._Ptr)))
+            {
+                if (o_Before._Ptr->m_poRight == 0)
+                    return _Insert(0, o_Before._Ptr, ro_Value);
+                else
+                    return _Insert(o_It._Ptr, o_It._Ptr, ro_Value);
+            }
+            else
+                return insert(ro_Value).first;
+        }
     }
     void _Erase(Node *po_Node)
     {
@@ -743,6 +753,7 @@ template <class K, class T, class CMP> struct map
     typedef typename _Imp::iterator iterator;
     map(void) : _Tr(CMP(), sallocator<V>()) {}
     map(const map<K, T, CMP> &ro_Map) : _Tr(ro_Map._Tr) {}
+    explicit map(const CMP &ro_Pred) : _Tr(ro_Pred) {}
     explicit map(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : _Tr(ro_Pred, ro_Alloc) {}
     iterator begin(void) { return _Tr.begin(); }
     iterator end(void) { return _Tr.end(); }
@@ -820,6 +831,7 @@ template <class K, class T, class CMP> struct smap : public map<K, T, CMP>
     typedef typename map<K, T, CMP>::V V;
     smap(void) : map<K, T, CMP>(CMP(), sallocator<V>()) {}
     smap(const smap<K, T, CMP> &ro_Map) : map<K, T, CMP>(ro_Map) {}
+    explicit smap(const CMP &ro_Pred) : map<K, T, CMP>(ro_Pred) {}
     explicit smap(const CMP &ro_Pred, const sallocator<V> &ro_Alloc) : map<K, T, CMP>(ro_Pred, ro_Alloc) {}
 };
 

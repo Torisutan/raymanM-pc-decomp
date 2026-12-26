@@ -11710,6 +11710,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004607A0": {
+  "name": "FUN_004607A0",
+  "src": "src/SND/sndunknown00460430.cpp",
+  "len": 435,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00460960": {
   "name": "usnd::iterator_base::_Dec",
   "src": "src/SND/sndclinkmicrocont.cpp",
@@ -11885,6 +11892,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004613D0": {
+  "name": "?_Insert@?$stree@UCUUID@usnd@@U12@U_Kfn@?$set@UCUUID@usnd@@UCUnknown004609B0@@@2@UCUnknown004609B0@@@usnd@@QAE?AUiterator@12@PAUsTreeLink@2@0ABUCUUID@2@@Z",
+  "src": "src/SND/sndunknown00460430.cpp",
+  "len": 414,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00461570": {
   "name": "usnd::_Rb_tree_rotate_left",
   "src": "src/SND/sndclinkmicrocont.cpp",
@@ -11896,6 +11910,13 @@
   "name": "usnd::_Rb_tree_rotate_right",
   "src": "src/SND/sndclinkmicrocont.cpp",
   "len": 74,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00461610": {
+  "name": "?_M_create_node@?$stree@UCUUID@usnd@@U12@U_Kfn@?$set@UCUUID@usnd@@UCUnknown004609B0@@@2@UCUnknown004609B0@@@usnd@@QAEPAU?$sTreeNode@UCUUID@usnd@@@2@ABUCUUID@2@@Z",
+  "src": "src/SND/sndunknown00460430.cpp",
+  "len": 123,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12263,6 +12284,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00463350": {
+  "name": "?append@?$sbasic_string@DU?$sallocator@D@usnd@@@usnd@@QAEAAU12@PBD0@Z",
+  "src": "src/SND/sndunknown004621d0.cpp",
+  "len": 441,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00463510": {
   "name": "?assign@?$sbasic_string@DU?$sallocator@D@usnd@@@usnd@@QAEAAU12@PBD0@Z",
   "src": "src/SND/sndcunknown0046db60.cpp",
@@ -12281,6 +12309,13 @@
   "name": "usnd::ssearch",
   "src": "src/SND/sndcunknown0046db60.cpp",
   "len": 150,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463680": {
+  "name": "usnd::__copy",
+  "src": "src/SND/sndunknown004621d0.cpp",
+  "len": 37,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12407,6 +12442,13 @@
   "name": "CLinkTypeActorCont::mfn_poGetActorTypeFromId",
   "src": "src/SND/sndclinktypeactorcont.cpp",
   "len": 81,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00463B00": {
+  "name": "CLinkTypeActorCont::mfn_s32AddActorType",
+  "src": "src/SND/sndclinktypeactorcont.cpp",
+  "len": 638,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12774,10 +12816,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00465E10": {
+  "name": "CLinkTypeActor::mfn_poAddActorInTypeActorInstance",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 317,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00465F50": {
   "name": "??_GCLinkActor@@UAEPAXI@Z",
   "src": "src/SND/sndclinkactor.cpp",
   "len": 30,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00465F70": {
+  "name": "CLinkTypeActor::FUN_00465F70",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 327,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -12795,6 +12851,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004664D0": {
+  "name": "CLinkTypeActor::FUN_004664D0",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 260,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004665E0": {
+  "name": "CLinkTypeActor::mfn_bExecuteActorInTypeActorInstance",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 321,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00466730": {
   "name": "CLinkTypeActor::FUN_00466730",
   "src": "src/SND/sndclinktypeactor.cpp",
@@ -12806,6 +12876,13 @@
   "name": "?_Erase@?$stree@HU?$spair@$$CBHPAVCLinkActor@@@usnd@@U_Kfn@?$map@HPAVCLinkActor@@U?$less@H@usnd@@@2@U?$less@H@2@@usnd@@QAEXPAU?$sTreeNode@U?$spair@$$CBHPAVCLinkActor@@@usnd@@@2@@Z",
   "src": "src/SND/sndclinktypeactor.cpp",
   "len": 48,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004667B0": {
+  "name": "?clear@?$slist_base@H@usnd@@QAEXXZ",
+  "src": "src/SND/sndclinktypeactor.cpp",
+  "len": 43,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -13327,6 +13404,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0046A6C0": {
+  "name": "usnd::CUnknown0046A600::FUN_0046A6C0",
+  "src": "src/SND/sndcunknown0046a600.cpp",
+  "len": 307,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0046A800": {
   "name": "usnd::CUnknown0046A600::FUN_0046A800",
   "src": "src/SND/sndcunknown0046a600.cpp",
@@ -13338,6 +13422,20 @@
   "name": "usnd::CUnknown0046A600::FUN_0046A900",
   "src": "src/SND/sndcunknown0046a600.cpp",
   "len": 147,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046A9A0": {
+  "name": "?insert@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCUnknown0046BF00@2@@2@U_Kfn@?$map@Usstring@usnd@@PAVCUnknown0046BF00@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCUnknown0046BF00@2@@2@U_Kfn@?$map@Usstring@usnd@@PAVCUnknown0046BF00@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBUsstring@usnd@@PAVCUnknown0046BF00@2@@2@@Z",
+  "src": "src/SND/sndcunknown0046a600.cpp",
+  "len": 442,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0046AB60": {
+  "name": "?_M_create_node@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCUnknown0046BF00@2@@2@U_Kfn@?$map@Usstring@usnd@@PAVCUnknown0046BF00@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBUsstring@usnd@@PAVCUnknown0046BF00@2@@usnd@@@2@ABU?$spair@$$CBUsstring@usnd@@PAVCUnknown0046BF00@2@@2@@Z",
+  "src": "src/SND/sndcunknown0046a600.cpp",
+  "len": 203,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -14594,6 +14692,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004706D0": {
+  "name": "usnd::CMicroManager::fv_vConvertParams3Dto2D",
+  "src": "src/SND/sndcmicromanager.cpp",
+  "len": 439,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00470890": {
   "name": "usnd::CFlowContextManager::f_eGetWritingMode",
   "src": "src/SND/sndcflowcontextmanager.cpp",
@@ -14675,6 +14780,13 @@
   "name": "usnd::CFlowContextManager::fv_poGetFlowContext",
   "src": "src/SND/sndcflowcontextmanager.cpp",
   "len": 89,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00470CB0": {
+  "name": "usnd::CFlowContextManager::fv_bUnregisterContext",
+  "src": "src/SND/sndcflowcontextmanager.cpp",
+  "len": 360,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -15994,6 +16106,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004781A0": {
+  "name": "usnd::CUnknown00478390::FUN_004781A0",
+  "src": "src/SND/sndcunknown00478390.cpp",
+  "len": 494,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00478390": {
   "name": "usnd::CUnknown00478390::~CUnknown00478390",
   "src": "src/SND/sndcunknown00478390.cpp",
@@ -16012,6 +16131,13 @@
   "name": "usnd::CUnknown00478390::FUN_004786F0",
   "src": "src/SND/sndcunknown00478390.cpp",
   "len": 207,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004787C0": {
+  "name": "?push_back@?$sbasic_string@DU?$sallocator@D@usnd@@@usnd@@QAEXD@Z",
+  "src": "src/SND/sndcunknown00478390.cpp",
+  "len": 95,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -16113,6 +16239,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00479050": {
+  "name": "usnd::CClassFactory::FUN_00479050",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 416,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004791F0": {
   "name": "?_Erase@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCClassInfo@2@@2@U_Kfn@?$map@Usstring@usnd@@PAVCClassInfo@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEXPAU?$sTreeNode@U?$spair@$$CBUsstring@usnd@@PAVCClassInfo@2@@usnd@@@2@@Z",
   "src": "src/SND/sndcclassfactory.cpp",
@@ -16131,6 +16264,13 @@
   "name": "?o_Inst@?1??fs_roGetLocal@?$TSingleInst@VCClassFactory@usnd@@@usnd@@SAAAVCClassFactory@2@XZ@$AV32@A",
   "src": "src/SND/sndcclassfactory.cpp",
   "len": 10,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00479510": {
+  "name": "?_M_create_node@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PAVCClassInfo@2@@2@U_Kfn@?$map@Usstring@usnd@@PAVCClassInfo@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBUsstring@usnd@@PAVCClassInfo@2@@usnd@@@2@ABU?$spair@$$CBUsstring@usnd@@PAVCClassInfo@2@@2@@Z",
+  "src": "src/SND/sndcclassfactory.cpp",
+  "len": 204,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -17758,6 +17898,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004806B0": {
+  "name": "?insert@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@I@2@U_Kfn@?$map@Usstring@usnd@@IU?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@I@2@U_Kfn@?$map@Usstring@usnd@@IU?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBUsstring@usnd@@I@2@@Z",
+  "src": "src/SND/sndcprogramhdr.cpp",
+  "len": 442,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00480870": {
   "name": "?_M_create_node@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@I@2@U_Kfn@?$map@Usstring@usnd@@IU?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBUsstring@usnd@@I@usnd@@@2@ABU?$spair@$$CBUsstring@usnd@@I@2@@Z",
   "src": "src/SND/sndcprogramhdr.cpp",
@@ -18129,6 +18276,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004826E0": {
+  "name": "usnd::CCmdInterface::f_vInsertInterface",
+  "src": "src/SND/sndccmdinterface.cpp",
+  "len": 503,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004828E0": {
   "name": "usnd::CCmdInterface::FUN_004828E0",
   "src": "src/SND/sndccmdinterface.cpp",
@@ -18154,6 +18308,27 @@
   "name": "usnd::CCmdInterface::FUN_00482B00",
   "src": "src/SND/sndccmdinterface.cpp",
   "len": 204,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00482BD0": {
+  "name": "?clear@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$map@IVCCmdDescr@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEXXZ",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 88,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00482C30": {
+  "name": "?insert@?$map@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE?AUiterator@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@2@U342@ABU?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@@Z",
+  "src": "src/SND/sndccmdinterface.cpp",
+  "len": 458,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00482E00": {
+  "name": "??0?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@usnd@@QAE@ABUsstring@1@ABQBVCCmdInterface@1@@Z",
+  "src": "src/SND/sndccmdinterface.cpp",
+  "len": 292,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -18185,10 +18360,45 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00483360": {
+  "name": "?_Copy@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@usnd@@@2@PAU32@0@Z",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 243,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00483610": {
   "name": "?_M_create_node@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$map@IVCCmdDescr@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@@2@ABU?$spair@$$CBIVCCmdDescr@usnd@@@2@@Z",
   "src": "src/SND/sndccmdinterface.cpp",
   "len": 133,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004836A0": {
+  "name": "?_M_create_node@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@usnd@@@2@ABU?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@@Z",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 204,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00483770": {
+  "name": "usnd::CStdCmdInterfaces::CStdCmdInterfaces",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 1910,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00483EF0": {
+  "name": "usnd::CStdInterfaceMap::~CStdInterfaceMap",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 151,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00483F90": {
+  "name": "usnd::CCmdInterface::~CCmdInterface",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 371,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -18220,10 +18430,52 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00484280": {
+  "name": "usnd::CStdCmdInterfaces::FUN_00484280",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 382,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00484400": {
   "name": "??1?$spair@$$CBUsstring@usnd@@VCCmdInterface@2@@usnd@@QAE@XZ",
   "src": "src/SND/sndcstdcmdinterfaces.cpp",
   "len": 279,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00484520": {
+  "name": "??1?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$map@IVCCmdDescr@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAE@XZ",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 149,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004845C0": {
+  "name": "??1?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@PBVCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@PBVCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@XZ",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 149,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00484660": {
+  "name": "usnd::CCmdDescrMap::CCmdDescrMap",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 216,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00484740": {
+  "name": "usnd::CInterfaceMap::CInterfaceMap",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 216,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00484820": {
+  "name": "??0?$smap@Usstring@usnd@@VCCmdInterface@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE@ABU?$less@Usstring@usnd@@@1@@Z",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 65,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -18241,10 +18493,24 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00484890": {
+  "name": "?_Copy@?$stree@IU?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@U_Kfn@?$map@IVCCmdDescr@usnd@@U?$less@I@2@@2@U?$less@I@2@@usnd@@QAEPAU?$sTreeNode@U?$spair@$$CBIVCCmdDescr@usnd@@@usnd@@@2@PAU32@0@Z",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 226,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00484980": {
   "name": "?_Erase@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@VCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@VCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAEXPAU?$sTreeNode@U?$spair@$$CBUsstring@usnd@@VCCmdInterface@2@@usnd@@@2@@Z",
   "src": "src/SND/sndcstdcmdinterfaces.cpp",
   "len": 56,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x004849C0": {
+  "name": "?insert@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@VCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@VCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@QAE?AU?$spair@Uiterator@?$stree@Usstring@usnd@@U?$spair@$$CBUsstring@usnd@@VCCmdInterface@2@@2@U_Kfn@?$map@Usstring@usnd@@VCCmdInterface@2@U?$less@Usstring@usnd@@@2@@2@U?$less@Usstring@usnd@@@2@@usnd@@_N@2@ABU?$spair@$$CBUsstring@usnd@@VCCmdInterface@2@@2@@Z",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 442,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -18259,6 +18525,13 @@
   "name": "?destroy@_STL@@YAXPAU?$spair@$$CBUsstring@usnd@@VCCmdInterface@2@@usnd@@@Z",
   "src": "src/SND/sndcstdcmdinterfaces.cpp",
   "len": 9,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00484C80": {
+  "name": "??_G?$spair@$$CBUsstring@usnd@@VCCmdInterface@2@@usnd@@QAEPAXI@Z",
+  "src": "src/SND/sndcstdcmdinterfaces.cpp",
+  "len": 30,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -19477,13 +19750,6 @@
   "name": "usnd::CProgInstrs::fs_vAssignString",
   "src": "src/SND/sndcproginstrs.cpp",
   "len": 201,
-  "verdict": "EXACT",
-  "diffs": 0
- },
- "0x0048A400": {
-  "name": "usnd::CProgInstrs::fs_vBool2String",
-  "src": "src/SND/sndcproginstrs.cpp",
-  "len": 472,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -38933,13 +39199,6 @@
   "verdict": "EXACT",
   "diffs": 0
  },
- "0x00541C80": {
-  "name": "CUnknown005426B0::CUnknown005426B0",
-  "src": "src/NET/netconnection.cpp",
-  "len": 160,
-  "verdict": "EXACT",
-  "diffs": 0
- },
  "0x00541D20": {
   "name": "??_GCUnknown005426B0@@UAEPAXI@Z",
   "src": "src/NET/netconnection.cpp",
@@ -38965,13 +39224,6 @@
   "name": "CUnknown005426B0::FUN_00541DA0",
   "src": "src/NET/netconnection.cpp",
   "len": 256,
-  "verdict": "EXACT",
-  "diffs": 0
- },
- "0x00541EA0": {
-  "name": "?FUN_00541EA0@CUnknown005426B0@@QAEXXZ",
-  "src": "src/NET/netconnection.cpp",
-  "len": 1004,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -40375,13 +40627,6 @@
   "verdict": "EXACT",
   "diffs": 0
  },
- "0x00549C60": {
-  "name": "?FUN_00549C60@CUnknown0059857C@@QAEXKPAVCUnknown00544800@@@Z",
-  "src": "src/NET/netsharedserver.cpp",
-  "len": 1303,
-  "verdict": "EXACT",
-  "diffs": 0
- },
  "0x0054A180": {
   "name": "tdstUnknown0054A180::fn_po_Bits",
   "src": "src/NET/netsharedserver.cpp",
@@ -40410,13 +40655,6 @@
   "verdict": "EXACT",
   "diffs": 0
  },
- "0x0054A450": {
-  "name": "CUnknown0059857C::FUN_0054A450",
-  "src": "src/NET/netsharedserver.cpp",
-  "len": 531,
-  "verdict": "EXACT",
-  "diffs": 0
- },
  "0x0054A670": {
   "name": "tdstUnknown0054A670::fn_po_Bits",
   "src": "src/NET/netsharedserver.cpp",
@@ -40435,13 +40673,6 @@
   "name": "CUnknown0059857C::fv_vUnknown4",
   "src": "src/NET/netsharedserver.cpp",
   "len": 164,
-  "verdict": "EXACT",
-  "diffs": 0
- },
- "0x0054AA90": {
-  "name": "CUnknown0059857C::fv_vUnknown18",
-  "src": "src/NET/netsharedserver.cpp",
-  "len": 438,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -40473,24 +40704,10 @@
   "verdict": "EXACT",
   "diffs": 0
  },
- "0x0054B040": {
-  "name": "CUnknown0059857C::FUN_0054B040",
-  "src": "src/NET/netsharedserver.cpp",
-  "len": 494,
-  "verdict": "EXACT",
-  "diffs": 0
- },
  "0x0054B230": {
   "name": "CUnknown0059857C::fv_vUnknown0",
   "src": "src/NET/netsharedserver.cpp",
   "len": 244,
-  "verdict": "EXACT",
-  "diffs": 0
- },
- "0x0054B330": {
-  "name": "CUnknown0059857C::FUN_0054B330",
-  "src": "src/NET/netsharedserver.cpp",
-  "len": 725,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -44939,13 +45156,6 @@
   "verdict": "EXACT",
   "diffs": 0
  },
- "0x0055E7F0": {
-  "name": "CUnknown0055BC50::FUN_0055E7F0",
-  "src": "src/NET/netgamehost.cpp",
-  "len": 500,
-  "verdict": "EXACT",
-  "diffs": 0
- },
  "0x0055E9F0": {
   "name": "CUnknown0055BC50::FUN_0055E9F0",
   "src": "src/NET/netgamehost.cpp",
@@ -46427,13 +46637,6 @@
   "name": "clAsyncDBQuery::clAsyncDBQuery",
   "src": "src/NET/netgamedbasyncquery.cpp",
   "len": 116,
-  "verdict": "EXACT",
-  "diffs": 0
- },
- "0x00563F80": {
-  "name": "?FUN_00563F80@clAsyncDBQuery@@QAEHPAVclBaseList@@PAVCUnknown00562C40@@@Z",
-  "src": "src/NET/netgamedbasyncanswer.cpp",
-  "len": 754,
   "verdict": "EXACT",
   "diffs": 0
  },

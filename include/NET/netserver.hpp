@@ -128,7 +128,6 @@ public:
     NET_M_UnknownNewDelete
     CUnknown005956C0(void) : m_ulUnknown8(0), m_ulUnknownC(100) {}
     void fn_vUnknownInlinedType(unsigned long ulType) { m_ulType = ulType; }
-    void fn_vUnknownInlinedNop(void) {}
     virtual void fv_vUnknown0(unsigned long ulTime) {}
     virtual void fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits) = 0;
     virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown) = 0;

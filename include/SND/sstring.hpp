@@ -213,7 +213,22 @@ template <class T, class A> struct sbasic_string : public sstring_base<T, A>
     sbasic_string &append(const T *czFirst, const T *czLast);
     sbasic_string &append(size_t uiCount, T cChar);
     sbasic_string &append(const sbasic_string &ro_String) { return append(ro_String.begin(), ro_String.end()); }
+    sbasic_string &append(const sbasic_string &ro_String, size_t uiPos, size_t uiCount)
+    {
+        if (uiPos > ro_String.size())
+            _M_throw_out_of_range();
+        return append(ro_String.begin() + uiPos, ro_String.begin() + uiPos + FUN_0046E190(uiCount, ro_String.size() - uiPos));
+    }
+    void push_back(T cChar)
+    {
+        if (_M_finish + 1 == _M_end_of_storage)
+            reserve(size() + smax(size(), (size_t)1));
+        _M_construct_null(_M_finish + 1);
+        *_M_finish = cChar;
+        ++_M_finish;
+    }
     sbasic_string &operator+=(const sbasic_string &ro_String) { return append(ro_String); }
+    sbasic_string &operator+=(T cChar) { push_back(cChar); return *this; }
     sbasic_string &operator+=(const T *czString) { return append(czString, czString + strlen(czString)); }
     static int _M_compare(const T *czFirst1, const T *czLast1, const T *czFirst2, const T *czLast2)
     {
@@ -279,16 +294,34 @@ inline char *_S_fill_n(char *czFirst, size_t uiCount, char cChar)
     return czFirst;
 }
 
-template <class T> inline T *_S_uninitialized_copy(const T *poFirst, const T *poLast, T *poResult)
+struct random_access_iterator_tag
 {
-    for (int i = poLast - poFirst; i > 0; --i)
+};
+
+template <class I, class O, class D> inline O __copy(I o_First, I o_Last, O o_Result, random_access_iterator_tag, D *)
+{
+    for (D i = o_Last - o_First; i > 0; --i)
     {
-        *poResult = *poFirst;
-        ++poFirst;
-        ++poResult;
+        *o_Result = *o_First;
+        ++o_First;
+        ++o_Result;
     }
-    return poResult;
+    return o_Result;
 }
+template <class I, class D> inline void __distance(I o_First, I o_Last, D &ro_Count, random_access_iterator_tag) { ro_Count += o_Last - o_First; }
+template <class I> inline random_access_iterator_tag __iterator_category(const I &) { return random_access_iterator_tag(); }
+template <class I, class D> inline void distance(I o_First, I o_Last, D &ro_Count) { __distance(o_First, o_Last, ro_Count, __iterator_category(o_First)); }
+struct __true_type
+{
+};
+
+template <class I> inline void __destroy_aux(I, I, __true_type) {}
+template <class I, class T> inline void __destroy(I o_First, I o_Last, T *) { __destroy_aux(o_First, o_Last, __true_type()); }
+template <class T> inline T *__value_type(const T *) { return 0; }
+template <class I> inline void destroy(I o_First, I o_Last) { __destroy(o_First, o_Last, __value_type(o_First)); }
+template <class T> inline int *__distance_type(const T *) { return 0; }
+template <class I, class O> inline O copy(I o_First, I o_Last, O o_Result) { return __copy(o_First, o_Last, o_Result, __iterator_category(o_First), __distance_type(o_First)); }
+template <class T> inline T *_S_uninitialized_copy(const T *poFirst, const T *poLast, T *poResult) { return copy(poFirst, poLast, poResult); }
 
 template <class T, class A> sbasic_string<T, A> &sbasic_string<T, A>::append(size_t uiCount, T cChar)
 {
@@ -309,6 +342,63 @@ template <class T, class A> sbasic_string<T, A> &sbasic_string<T, A>::append(siz
         }
         *_M_finish = cChar;
         _M_finish += uiCount;
+    }
+    return *this;
+}
+
+template <class T, class A> sbasic_string<T, A> &sbasic_string<T, A>::append(const T *czFirst, const T *czLast)
+{
+    if (czFirst != czLast)
+    {
+        const size_t uiOldSize = size();
+        int uiCount = 0;
+
+        distance(czFirst, czLast, uiCount);
+
+        if (uiCount > max_size() || uiOldSize > max_size() - uiCount)
+            _M_throw_length_error();
+        if (uiOldSize + uiCount > capacity())
+        {
+            const size_t uiNew = uiOldSize + smax(uiOldSize, (size_t)uiCount) + 1;
+            T           *p_oStart = _S_allocate(uiNew);
+            T           *p_oFinish = p_oStart;
+
+            try
+            {
+                p_oFinish = _S_uninitialized_copy((const T *)_M_start, (const T *)_M_finish, p_oStart);
+                p_oFinish = _S_copy(czFirst, czLast, p_oFinish);
+                _M_construct_null(p_oFinish);
+            }
+            catch (...)
+            {
+                destroy(p_oStart, p_oFinish);
+                _S_deallocate(p_oStart, uiNew);
+                throw;
+            }
+            destroy(_M_start, _M_finish + 1);
+            _M_deallocate_block();
+            _M_start = p_oStart;
+            _M_finish = p_oFinish;
+            _M_end_of_storage = p_oStart + uiNew;
+        }
+        else
+        {
+            const T *czNext = czFirst;
+
+            ++czNext;
+            _S_copy(czNext, czLast, _M_finish + 1);
+            try
+            {
+                _M_construct_null(_M_finish + uiCount);
+            }
+            catch (...)
+            {
+                destroy(_M_finish + 1, _M_finish + uiCount);
+                throw;
+            }
+            *_M_finish = *czFirst;
+            _M_finish += uiCount;
+        }
     }
     return *this;
 }

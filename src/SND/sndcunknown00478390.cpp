@@ -54,6 +54,28 @@ bool usnd::CUnknown00477EA0::FUN_00477EA0(CUnknown00477EA0 *poFile, const char *
     return bResult;
 }
 
+sstring usnd::CUnknown00478390::FUN_004781A0(const char *szPath)
+{
+    sstring o_Name("");
+
+    if (szPath)
+    {
+        const char *szPoint = strrchr(szPath, '.');
+        const char *szSlash = strrchr(szPath, '\\');
+
+        if (szSlash == strrchr(szPath, 0))
+            o_Name = szPath;
+        else if (!szPoint)
+        {
+            o_Name = szPath;
+            o_Name += '\\';
+        }
+        else
+            o_Name.append(szPath, 0, szSlash - szPath + 1);
+    }
+    return o_Name;
+}
+
 usnd::CUnknown00478390::~CUnknown00478390()
 {
     fn_vUnknownInlinedDelete();

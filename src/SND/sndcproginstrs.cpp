@@ -306,30 +306,6 @@ void usnd::CProgInstrs::fs_vAssignString(CProgExecContext &ro_Context)
         o_Dest.f_vWrite(oValue);
 }
 
-/* 0x0048A400 */
-void usnd::CProgInstrs::fs_vBool2String(CProgExecContext &ro_Context)
-{
-    CStringPtr o_Dest(ro_Context);
-    bool       bValue;
-
-    ro_Context.m_uiCodePos += 2;
-    bool bAccess = o_Dest.f_bWriteAccess();
-    fs_vReadBool(ro_Context, bValue);
-    if (bAccess)
-    {
-        sstring oText;
-
-        if (bValue)
-        {
-            oText = "true";
-            oText.c_str();
-        }
-        else
-            oText = "false";
-        o_Dest.f_vWrite(oText);
-    }
-}
-
 /* 0x0048A5E0 */
 void usnd::CProgInstrs::fs_vChar2Float(CProgExecContext &ro_Context)
 {

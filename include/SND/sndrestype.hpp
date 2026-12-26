@@ -38,10 +38,6 @@ struct CInterfaceMap : public CCmdInterfacePtrMap
 {
 };
 
-struct CSubInterfaceMap : public CCmdInterfacePtrMap
-{
-};
-
 class CCmdInterface
 {
 public:
@@ -55,12 +51,13 @@ public:
 
     mutable CCmdDescrMap     m_oCommands;
     mutable CInterfaceMap    m_oInterfaces;
-    mutable CSubInterfaceMap m_oSubInterfaces;
+    mutable CInterfaceMap    m_oSubInterfaces;
     sstring                     m_oName;
 };
 
 struct CStdInterfaceMap : public smap<sstring, CCmdInterface, less<sstring> >
 {
+    CStdInterfaceMap(void) : smap<sstring, CCmdInterface, less<sstring> >(less<sstring>()) {}
 };
 
 class CStdCmdInterfaces
