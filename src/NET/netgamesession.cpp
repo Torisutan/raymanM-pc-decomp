@@ -1272,3 +1272,32 @@ bool CUnknown005958F0::FUN_004A9B20(void)
     }
     return false;
 }
+
+void CUnknown005958F0::FUN_004A9EF0(char *szDest, const char *szSource)
+{
+    strcpy(szDest, szSource);
+}
+
+bool CUnknown005958F0::FUN_004AA470(void (__stdcall *pf_vUnknown)(int, int))
+{
+    m_poCallbacks->FUN_004A63C0(pf_vUnknown);
+    return true;
+}
+
+bool CUnknown005958F0::FUN_004AA490(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+{
+    m_poCallbacks->FUN_004A63D0(pf_vUnknown);
+    return true;
+}
+
+bool CUnknown005958F0::FUN_004AA4B0(void (__stdcall *pf_vUnknown)(int, char *, int))
+{
+    m_poCallbacks->FUN_004A63A0(pf_vUnknown);
+    return true;
+}
+
+bool CUnknown005958F0::FUN_004AA4D0(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
+{
+    m_poCallbacks->FUN_004A63B0(pf_vUnknown);
+    return true;
+}

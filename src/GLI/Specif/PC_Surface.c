@@ -112,7 +112,7 @@ void __cdecl FUN_004240D0(IDirect3DSurface8 *p_stSurface, GLD_tdstPixelFormat *p
     }
 }
 
-void __cdecl FUN_004241C0(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam)
+void __cdecl GLI_fn_vBlitSurfaceForBlitInBackBuffer(IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam)
 {
     RECT stSrcRect;
     RECT stDstRect;
@@ -349,7 +349,7 @@ unsigned char __cdecl FUN_00424BD0(D3DFORMAT eFormat)
     return GLI_g_p_stD3D->lpVtbl->CheckDeviceFormat(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, GLI_g_eAdapterFormat, 0, D3DRTYPE_TEXTURE, eFormat) == 0;
 }
 
-void __cdecl FUN_00424050(IDirect3DSurface8 **pp_stSurface)
+void __cdecl GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface)
 {
     IDirect3DSurface8 *p_stSurface = *pp_stSurface;
 

@@ -98,3 +98,8 @@ void clLoginCB::FUN_004A63D0(void (__stdcall *pf_vUnknown)(unsigned char, int))
 {
     m_pf_vUnknown7 = pf_vUnknown;
 }
+
+void clLoginCB::FUN_004A6360(void (__stdcall *pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
+{
+    m_pf_vUnknown0 = pf_vUnknown;
+}

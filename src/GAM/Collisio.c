@@ -61,9 +61,9 @@ extern COL_tdstCollisionCase *COL_g_stCollisionCaseReal;
 #define COL_PC_HIE_C_ulPO                0x00000008u
 #define COL_PC_HIE_C_Flag_ulHidden       0x00000002u
 
-ACP_tdxBool fn_bIsGeometricObjectValidForCollision(ACP_tdxHandleOfObject _hGeoObj)
+ACP_tdxBool fn_bIsGeometricObjectValidForCollision(COL_tdstCollideObject *_hGeoObj)
 {
-    return (ACP_tdxBool)(GEO_xGetGeometricObjectNumberOfPoints(_hGeoObj) >= 1);
+    return (ACP_tdxBool)(COL_xGetCollideObjectNumberOfPoints(_hGeoObj) >= 1);
 }
 
 long __cdecl COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstacle,
@@ -118,7 +118,6 @@ long __cdecl COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstac
     return lResult;
 }
 
-/* 0x00541640 */
 void fn_vCollideStaticCharacterWithStaticPhysicals(
     HIE_tdstSuperObject      *_hDynamicCharacter,
     ACP_tdxHandleOfObject     _hDynamicGeoCol,

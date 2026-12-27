@@ -145,7 +145,6 @@ unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_st
     return 1;
 }
 
-/* 0x0041CCF0 */
 void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
                        MTH3D_tdstVector *pDirection,
                        MTH_tdxReal Transparency,
@@ -186,7 +185,7 @@ extern unsigned long GLI_g_ulNbSpriteVertices;
 extern GLI_tdstSpriteVertex *GLI_g_d_stSpriteVertices;
 extern void FUN_00417A50(long lNbVertices);
 
-long FUN_0041cd60(MTH3D_tdstVector *p_stPosition, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, float xU0, float xV0, float xU1, float xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulPriority)
+long GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector *p_stPosition, struct GLI_tdstMaterial_ *hMaterial, float xSizeX, float xSizeY, float xU0, float xV0, float xU1, float xV1, struct GLD_tdstViewportAttributes_ *p_stVpt, unsigned long ulPriority)
 {
     MTH3D_tdstVector stUp;
     MTH3D_tdstVector stRight;
@@ -334,4 +333,8 @@ void FUN_0041D3C0(void)
         GLI_g_stRenderStates.lZWriteEnable = 1;
     }
     GLI_g_ucUnknown5AE861 = 0xFF;
+}
+
+void __cdecl GLI_vSetLensFlareRef(void *p_vRef)
+{
 }

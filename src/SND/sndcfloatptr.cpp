@@ -202,3 +202,14 @@ bool usnd::CFloatPtr::f_bReadWriteAccess(float &rf_Value)
             return false;
     }
 }
+
+void usnd::CFloatPtr::f_vWrite(float fValue)
+{
+    if (m_bIsVar)
+    {
+        if (m_poVar)
+            m_poVar->f_vSetValue(fValue);
+    }
+    else if (m_p_fValue)
+        *m_p_fValue = fValue;
+}

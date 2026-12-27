@@ -3,9 +3,6 @@
 
 
 
-
-
-
 #include "GAM/Always.h"
 #include "GAM/GameEng.h"
 #include "GAM/MainChar.h"
@@ -18,26 +15,7 @@ static int g_swAlwaysNumber = -1;
 
 
 
-
-
 #include "GAM/Macros.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -61,11 +39,7 @@ static int g_swAlwaysNumber = -1;
 
 
 
-
 #include "AI.h"
-
-
-
 
 
 #include "GAM/Family.h"
@@ -77,10 +51,6 @@ static int g_swAlwaysNumber = -1;
 #include "ERM/CpaError.h"
 #include "GAM/Micros.h"
 #include "MEC.h"
-
-
-
-
 
 
 
@@ -99,7 +69,6 @@ static int g_swAlwaysNumber = -1;
 #include "GAM/Actions/MSUnk2C.h"
 ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
-/* 0x0043EA10 */
 void fn_vLastDesinitAlwaysStructure(void)
 {
     fn_vKillAllAlways();
@@ -132,7 +101,6 @@ void fn_vKillAllAlwaysModel(void)
     }
 }
 
-/* 0x0043EA90 */
 void __cdecl fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
 {
     unsigned long i;
@@ -144,7 +112,6 @@ void __cdecl fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
     }
 }
 
-/* 0x0043EAC0 */
 unsigned char __cdecl fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngineObject)
 {
 
@@ -152,7 +119,6 @@ unsigned char __cdecl fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngine
 	return (unsigned char)(p_stEngineObject->h_StandardGame->ucMiscFlags & GAM_C_Always ? TRUE : FALSE);
 }
 
-/* 0x0043EAE0 */
 unsigned char __cdecl fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineObject)
 {
 
@@ -183,7 +149,6 @@ HIE_tdstSuperObject* fn_p_stDemoAllocateAlways(int otObjectModelType, HIE_tdstSu
     return fn_p_stAllocateAlways(otObjectModelType, p_stFatherSuperObject, _hGenerator, uwAction, p_stMatrix);
 }
 
-/* 0x0043EB50 */
 HIE_tdxHandleToSuperObject __cdecl fn_p_stAllocateAlways(
     tdObjectType                otObjectModelType,
     HIE_tdxHandleToSuperObject  p_stFatherSuperObject,
@@ -255,7 +220,7 @@ HIE_tdxHandleToSuperObject __cdecl fn_p_stAllocateAlways(
                 fn_v3dDataSetMatrix(p_stEngineObject->h_3dData,p_stMatrix);
             }
 
-            POS_fn_vMulMatrixMatrix( HIE_fn_hGetSuperObjectGlobalMatrix(h_stSuperObject) , HIE_fn_hGetSuperObjectGlobalMatrix(p_stFatherSuperObject) , HIE_fn_hGetSuperObjectMatrix(h_stSuperObject) );
+            MAT_fn_vCompose( HIE_fn_hGetSuperObjectGlobalMatrix(h_stSuperObject) , HIE_fn_hGetSuperObjectGlobalMatrix(p_stFatherSuperObject) , HIE_fn_hGetSuperObjectMatrix(h_stSuperObject) );
             HIE_fn_vValidateGlobalMatrix(h_stSuperObject);
 
             p_stTempVector = POS_fn_p_stGetTranslationVector (HIE_fn_hGetSuperObjectGlobalMatrix(h_stSuperObject));
@@ -350,7 +315,6 @@ void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
     p_stEngineObject = (tdstEngineObject *)HIE_fn_hGetSuperObjectObject(h_SuperObject);
 
 
-
     if (p_stEngineObject->h_StandardGame->otObjectModelType == C_InvalidObjectType) {
         Erm_M_UpdateLastError(Game, C_ucErmDefaultChannel, E_uwGameKillAlwaysByRankInvalidObject, C_lErmNoDebugData, C_ucErmNoOpenInfoWindow, C_ucNeverStopForDebug, NULL);
         Erm_M_ClearLastError(C_ucErmDefaultChannel);
@@ -406,7 +370,6 @@ void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
 
     memset(p_stEngineObject,0,sizeof(struct tdstEngineObject_));
 }
-
 
 void fn_vKillAllAlways()
 {
@@ -464,7 +427,6 @@ unsigned long __cdecl fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject *_
 }
 
 
-/* 0x0043F150 */
 void fn_vKillAllAlwaysInNonActiveSectors(void)
 {
     struct tdstEngineObject_ *p_stAlwaysEngObj;

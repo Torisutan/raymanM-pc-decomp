@@ -73,7 +73,7 @@ extern float PS2_dl_cosf(float val);
 extern float PS2_dl_sinf(float val);
 extern float AGO2_g_pfCosTable[512];
 extern void FUN_00419D30(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, MTH3D_tdstVector *p_stC, float xU0, float xV0, float xU1, float xV1, MTH3D_tdstVector *p_stD, MTH3D_tdstVector *p_stE, MTH3D_tdstVector *p_stF, float xU2, float xV2, float xU3, float xV3, struct GLI_tdstMaterial_ *hMaterial);
-extern void FUN_00419980(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, MTH3D_tdstVector *p_stC, MTH3D_tdstVector *p_stD, float xU0, float xV0, float xU1, float xV1, struct GLI_tdstMaterial_ *hMaterial);
+extern void GLI_vDrawWorldQuadWithUVsOpt(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, MTH3D_tdstVector *p_stC, MTH3D_tdstVector *p_stD, float xU0, float xV0, float xU1, float xV1, struct GLI_tdstMaterial_ *hMaterial);
 extern float fabsf(float x);
 extern void GLI_vDrawWorldTwoTrianglesWithUVs(GLD_tdstViewportAttributes* p_stViewport, float* p1, float* p2, float* p3, float U1, float V1, float U2, float V2, float* p4, float* p5, float* p6, float U3, float V3, float U4, float V4, struct GLI_tdstMaterial_* pMaterial);
 extern unsigned int g_AGO2_MEM_NbOfAllocatedBlocs;
@@ -2374,7 +2374,7 @@ void AGO2_DisplayCylinder(AGO2_Part *p)
         P4.xX = p->Direction.xX + (c1 * V1.xX + s1 * V2.xX);
         P4.xY = p->Direction.xY + (c1 * V1.xY + s1 * V2.xY);
         P4.xZ = p->Direction.xZ + (c1 * V1.xZ + s1 * V2.xZ);
-        FUN_00419980((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, (MTH3D_tdstVector *)&P3, (MTH3D_tdstVector *)&P1, (MTH3D_tdstVector *)&P2, (MTH3D_tdstVector *)&P4, CurrentV, 0.0f, OldV, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+        GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, (MTH3D_tdstVector *)&P3, (MTH3D_tdstVector *)&P1, (MTH3D_tdstVector *)&P2, (MTH3D_tdstVector *)&P4, CurrentV, 0.0f, OldV, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
         P1.xX = P3.xX;
         P1.xY = P3.xY;
         P1.xZ = P3.xZ;
@@ -2384,7 +2384,7 @@ void AGO2_DisplayCylinder(AGO2_Part *p)
         OldV = CurrentV;
         angle += 0.628f;
     }
-    FUN_00419980((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, (MTH3D_tdstVector *)&FirstP1, (MTH3D_tdstVector *)&P1, (MTH3D_tdstVector *)&P2, (MTH3D_tdstVector *)&FirstP2, CurrentV + 0.1f, 0.0f, CurrentV, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
+    GLI_vDrawWorldQuadWithUVsOpt((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, (MTH3D_tdstVector *)&FirstP1, (MTH3D_tdstVector *)&P1, (MTH3D_tdstVector *)&P2, (MTH3D_tdstVector *)&FirstP2, CurrentV + 0.1f, 0.0f, CurrentV, 1.0f, (struct GLI_tdstMaterial_ *)p->pMaterial1);
 }
 
 void AGO2_DisplayAuraStorm(AGO2_Part *p)
@@ -2549,4 +2549,66 @@ unsigned int AGO2_MEM_Alloc(unsigned int Size)
     g_AGO2_MEM_NbOfAllocatedBlocs++;
     g_AGO2_MEM_CurrentHandle++;
     return g_AGO2_MEM_CurrentHandle - 1;
+}
+
+void AGO2_FadeFlow(AGO2_Part* p)
+{
+    AGO2_FlowParticle* p_stFlowParticle;
+    unsigned int i;
+    unsigned int OneIsAlive;
+    float TimeDiffTrsp;
+
+    if (!p->hGroup)
+    {
+        p->GroupNumber = 0;
+        p->ulType |= 1;
+        return;
+    }
+    p_stFlowParticle = (AGO2_FlowParticle*)AGO2_MEM_GetPointerFromHandle(p->hGroup);
+    if (!p_stFlowParticle)
+    {
+        printf("AGO2MEM DECONNE UN MAX !!!\n");
+        return;
+    }
+    OneIsAlive = 0;
+    TimeDiffTrsp = g_fTimeDifference * p->xTransparencySpeed;
+    for (i = 0; i < p->GroupNumber; i++)
+    {
+        if (!(p_stFlowParticle->Flags & 1))
+        {
+            p_stFlowParticle->xTransparency -= TimeDiffTrsp;
+            if (p_stFlowParticle->xTransparency < 0.0f)
+            {
+                p_stFlowParticle->xTransparency = 0.0f;
+                p_stFlowParticle->Flags |= 1;
+            }
+            else
+            {
+                OneIsAlive = 1;
+            }
+        }
+        p_stFlowParticle++;
+    }
+    if (!OneIsAlive)
+    {
+        p->ulType |= 1;
+    }
+}
+
+void AGO2_ProcessIce(AGO2_Part *p)
+{
+    p->ulType |= 1;
+}
+
+void AGO2_ProcessEmpty(AGO2_Part *p)
+{
+}
+
+void AGO2_ProcessLightning(AGO2_Part *p)
+{
+}
+
+unsigned char AGO2_CreateOrdinaryParticle(unsigned int ulParticleType, AGO2_Part *p, AGO_V4D *Position, AGO_V4D *Direction, AGO_V4D *Vector1, AGO_V4D *Vector2, AGO_V4D *Vector3, AGO_V4D *Vector4, void *pMaterial1, void *pMaterial2, float xParam1, float xParam2, float xParam3, float xParam4, struct HIE_tdstSuperObject_ *pLaunchingCharacter, unsigned int ParticleNumber)
+{
+    return 1;
 }

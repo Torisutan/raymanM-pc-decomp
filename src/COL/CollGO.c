@@ -9,15 +9,15 @@
 void __cdecl COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(COL_tdstGVForCollision *p_stGV)
 {
 
-    POS_fn_vSetIdentityMatrix(&p_stGV->stInvMatrix);
-    POS_fn_vSetIdentityMatrix(&p_stGV->stD2ST0TransformMatrix);
-    POS_fn_vSetIdentityMatrix(&p_stGV->stD2ST1TransformMatrix);
-    POS_fn_vSetIdentityMatrix(&p_stGV->stS2DT0TransformMatrix);
-    POS_fn_vSetIdentityMatrix(&p_stGV->stS2DT1TransformMatrix);
+    MAT_fn_vSetIdentity(&p_stGV->stInvMatrix);
+    MAT_fn_vSetIdentity(&p_stGV->stD2ST0TransformMatrix);
+    MAT_fn_vSetIdentity(&p_stGV->stD2ST1TransformMatrix);
+    MAT_fn_vSetIdentity(&p_stGV->stS2DT0TransformMatrix);
+    MAT_fn_vSetIdentity(&p_stGV->stS2DT1TransformMatrix);
 
-    POS_fn_vInvertMatrix(&p_stGV->stInvMatrix, p_stGV->p_stStaticGeomObjMatrix);
-    POS_fn_vMulMatrixMatrix(&p_stGV->stD2ST0TransformMatrix, &p_stGV->stInvMatrix, p_stGV->p_stT0DynamicGeomObjMatrix);
-    POS_fn_vMulMatrixMatrix(&p_stGV->stD2ST1TransformMatrix, &p_stGV->stInvMatrix, p_stGV->p_stT1DynamicGeomObjMatrix);
+    MAT_fn_vInvert(&p_stGV->stInvMatrix, p_stGV->p_stStaticGeomObjMatrix);
+    MAT_fn_vCompose(&p_stGV->stD2ST0TransformMatrix, &p_stGV->stInvMatrix, p_stGV->p_stT0DynamicGeomObjMatrix);
+    MAT_fn_vCompose(&p_stGV->stD2ST1TransformMatrix, &p_stGV->stInvMatrix, p_stGV->p_stT1DynamicGeomObjMatrix);
 
     if (!COL_fn_bGetSurfaceInGeometricObject(p_stGV->p_stDynamicColObj))
     {
@@ -36,7 +36,7 @@ void __cdecl COL_fn_vInitCollideStaticGeomObjWithStaticGeomObj(COL_tdstGVForColl
     }
     else
     {
-        p_stGV->xStaticScale = POS_fn_xGetMaxScale(p_stGV->p_stStaticGeomObjMatrix);
+        p_stGV->xStaticScale = MAT_fn_xGetMaxScale(p_stGV->p_stStaticGeomObjMatrix);
     }
 }
 
@@ -126,7 +126,7 @@ ACP_tdxBool __cdecl COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(
 
     (void)_bDynamicGeomObjHasZoomInsteadOfScale;
 
-    POS_fn_vMulMatrixVertex(&stDinGPoint, _p_stDynamicGeometricObjectMatrix,
+    MAT_fn_vApplyOnVertex(&stDinGPoint, _p_stDynamicGeometricObjectMatrix,
                             COL_fn_pGetCenterPointOfBoundingSphere(_hDynamicGeometricObject));
 
     if (!_bHasABoxBoundingVolume)
@@ -140,7 +140,7 @@ ACP_tdxBool __cdecl COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(
         }
         else
         {
-            POS_fn_vMulMatrixVertex(&stSinGPoint, _p_stStaticGeometricObjectMatrix,
+            MAT_fn_vApplyOnVertex(&stSinGPoint, _p_stStaticGeometricObjectMatrix,
                 &((COL_tdstBoundingSphere *)_hStaticGeometricObject)->stCenterPoint);
         }
 
@@ -148,9 +148,9 @@ ACP_tdxBool __cdecl COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(
             _bStaticGeomObjHasNoTransformationMatrix
                 ? COL_fn_xGetRadiusOfBoundingSphere((COL_tdstBoundingSphere *)_hStaticGeometricObject)
                 : MTH_M_xMul(COL_fn_xGetRadiusOfBoundingSphere((COL_tdstBoundingSphere *)_hStaticGeometricObject),
-                             POS_fn_xGetMaxScale(_p_stStaticGeometricObjectMatrix)),
+                             MAT_fn_xGetMaxScale(_p_stStaticGeometricObjectMatrix)),
             MTH_M_xMul(COL_fn_xGetRadiusOfBoundingSphere(_hDynamicGeometricObject),
-                       POS_fn_xGetMaxScale(_p_stDynamicGeometricObjectMatrix)));
+                       MAT_fn_xGetMaxScale(_p_stDynamicGeometricObjectMatrix)));
 
         return MTH_M_bLessEqual(MTH3D_M_xVectorGapSqr(&stDinGPoint, &stSinGPoint),
                                 MTH_M_xSqr(xRadiusSum));
@@ -167,7 +167,7 @@ ACP_tdxBool __cdecl COL_fn_bDetectCollisionStaticGeomObjWithStaticGeomObj(
             POS_fn_vGetTranslationVectorReadOnly(_p_stStaticGeometricObjectMatrix), p_stSMinBoxPoint);
 
         xRadiusDinG = MTH_M_xMul(COL_fn_xGetRadiusOfBoundingSphere(_hDynamicGeometricObject),
-                                 POS_fn_xGetMaxScale(_p_stDynamicGeometricObjectMatrix));
+                                 MAT_fn_xGetMaxScale(_p_stDynamicGeometricObjectMatrix));
         COL_fn_vComputeBoundingBoxOfSphere(&stMinDinGPoint, &stMaxDinGPoint, &stDinGPoint, xRadiusDinG);
 
         return COL_fn_bDetectCollisionBetweenTwoParallelBoxes(&stMaxSinGPoint, &stMinSinGPoint,

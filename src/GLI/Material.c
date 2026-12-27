@@ -156,7 +156,6 @@ void FUN_004158A0(ACP_tdxHandleOfObject hObject)
 }
 
 #include "GLI/Specif/PC_DevInfo.h"
-
 unsigned char g_bHasTextureAnimationFinished = 0;
 unsigned char g_bTakeCareOfAnimationCoordination = 0;
 unsigned char g_bOneShotAnim = 0;
@@ -176,7 +175,6 @@ void __cdecl GLI_xSetMaterialAmbientCoef( ACP_tdxHandleOfMaterial hMaterial, str
 	hMaterial->ulCoefChangeCounter++;
 }
 
-/* 0x00414D50 */
 void __cdecl GLI_xGetMaterialAmbientCoef( ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_ *p_stColor )
 {
 	*p_stColor = hMaterial->stAmbient;
@@ -188,7 +186,6 @@ void __cdecl GLI_xSetMaterialColor( ACP_tdxHandleOfMaterial hMaterial, struct GE
 	hMaterial->ulCoefChangeCounter++;
 }
 
-/* 0x00414DB0 */
 void __cdecl GLI_xGetMaterialColor( ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_ *p_stColor )
 {
 	*p_stColor = hMaterial->stColor;
@@ -200,7 +197,6 @@ void __cdecl GLI_xSetMaterialDiffuseCoef( ACP_tdxHandleOfMaterial hMaterial, str
 	hMaterial->ulCoefChangeCounter++;
 }
 
-/* 0x00414E10 */
 void __cdecl GLI_xGetMaterialDiffuseCoef( ACP_tdxHandleOfMaterial hMaterial, struct GEO_tdstColor_ *p_stColor )
 {
 	*p_stColor = hMaterial->stDiffuse;
@@ -216,7 +212,6 @@ void __cdecl GLI_xSetMaterialType( ACP_tdxHandleOfMaterial hMaterial, unsigned l
 	hMaterial->ulMaterialType = xMType;
 }
 
-/* 0x00414E60 */
 void __cdecl GLI_vSetMaterialAsChromed ( ACP_tdxHandleOfMaterial hMaterial , long bChromed )
 {
     if (bChromed != 0) {
@@ -394,7 +389,6 @@ void __cdecl GLI_xGetMaterialTextureScrollingCoef(ACP_tdxHandleOfMaterial hMater
     }
 }
 
-/* 0x00415120 */
 void __cdecl GLI_vRefreshAllCyclingTextures(MTH_tdxReal fCoef)
 {
     gs_fCoefOfMultiplicationForScolledTextures  = fCoef;
@@ -652,4 +646,12 @@ void __cdecl GLI_vSetCurrentAnimatedTextureNumber(ACP_tdxHandleOfMaterial hMater
     GLI_xGetMaterialType(hMaterial, &lNumber);
     GLI_xSetMaterialTexture(hMaterial, hMaterial->p_stActualAnimatedTExtureNode->p_stTexture);
     GLI_xSetMaterialType(hMaterial, lNumber);
+}
+
+void __cdecl GLI_xGetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, long *p_lSpecularExponent, struct GEO_tdstColor_ *p_stColor)
+{
+}
+
+void __cdecl GLI_xSetMaterialSpecularCoef(ACP_tdxHandleOfMaterial hMaterial, long lSpecularExponent, struct GEO_tdstColor_ *p_stColor)
+{
 }

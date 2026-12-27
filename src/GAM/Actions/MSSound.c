@@ -6,25 +6,11 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 #define D_MSSound_StructureDefine
 #include "GAM.h"
 #include "SND/SND.h"
 #include "SND/sound3D.h"
 #include "GAM/Actions/MSSound.h"
-
 
 
 
@@ -148,14 +134,12 @@ void fn_vMSSoundSetMechaCharacter(MS_tdxHandleToMSSound h_MSSound, struct HIE_td
     h_MSSound->hMechaCharacter = hMechaCharacter;
 }
 
-/* 0x00443EE0 */
 void __cdecl fn_vMSSoundInitValueSAI(MS_tdxHandleToMSSound h_MSSound)
 {
     SAI_fn_bInsertLongInTable((void *)&h_MSSound->stRollOff.rDistSatur, C_Sound_SAIInitFlags);
     SAI_fn_bInsertLongInTable((void *)&h_MSSound->stRollOff.rDistBackGround, C_Sound_SAIInitFlags);
 }
 
-/* 0x00443F00 */
 void __cdecl fn_vMSSoundFreeInitValueSAI(MS_tdxHandleToMSSound h_MSSound)
 {
     SAI_fn_bRemoveValueFromTable((void *)&h_MSSound->stRollOff.rDistSatur, C_Sound_SAIInitFlags);
@@ -166,4 +150,36 @@ void __cdecl fn_vMSSoundFreeInitValueSAI(MS_tdxHandleToMSSound h_MSSound)
 unsigned long fn_ulMSSoundSizeOf()
 {
     return(sizeof(struct tdstMSSound_));
+}
+
+
+void __cdecl fn_vMSSoundSavedValueSAI(MS_tdxHandleToMSSound h_MSSound)
+{
+}
+
+
+SndReal fn_xMSSoundGetSaturationDistance(MS_tdxHandleToMSSound h_MSSound)
+{
+    return h_MSSound->stRollOff.rDistSatur;
+}
+
+SndReal fn_xMSSoundGetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound)
+{
+    return h_MSSound->stRollOff.rDistBackGround;
+}
+
+HIE_tdstSuperObject *fn_hMSSoundGetMechaCharacter(MS_tdxHandleToMSSound h_MSSound)
+{
+    return h_MSSound->hMechaCharacter;
+}
+
+
+void fn_vMSSoundSetSaturationDistance(MS_tdxHandleToMSSound h_MSSound, SndReal _xSaturationDistance)
+{
+    h_MSSound->stRollOff.rDistSatur = _xSaturationDistance;
+}
+
+void fn_vMSSoundSetBackGroundDistance(MS_tdxHandleToMSSound h_MSSound, SndReal _xBackGroundDistance)
+{
+    h_MSSound->stRollOff.rDistBackGround = _xBackGroundDistance;
 }

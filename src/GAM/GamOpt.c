@@ -7,7 +7,7 @@ extern long g_lSoundVolumeLineVoices;
 extern long g_lSoundVolumeLineAmbiance;
 extern long g_lSoundVolumeLineMenu;
 extern void SND_fn_vSetVolumeLineSound(long s32_LineId, long s32_VolValue);
-extern void FUN_00541110(long s32_Value);
+extern void VID_fn_vSetVideoSoundVolume(long s32_Value);
 void fn_vChangeDetailsValue(unsigned long _ulValue);
 void GAM_fn_vSetVolumeMusic(long s32_Value);
 void GAM_fn_vSetVolumeSound(long s32_Value);
@@ -47,7 +47,7 @@ extern long g_lSoundVolumeLineVoices;
 extern long g_lSoundVolumeLineAmbiance;
 extern long g_lSoundVolumeLineMenu;
 extern void SND_fn_vSetVolumeLineSound(long s32_LineId, long s32_VolValue);
-extern void FUN_00541110(long s32_Value);
+extern void VID_fn_vSetVideoSoundVolume(long s32_Value);
 #define M_ClampVolume(s32_Value) ((0 > (127 < (s32_Value) ? 127 : (s32_Value))) ? 0 : (127 < (s32_Value) ? 127 : (s32_Value)))
 void fn_vChangeDetailsValue(unsigned long _ulValue);
 void GAM_fn_vSetVolumeMusic(long s32_Value);
@@ -60,7 +60,7 @@ void GAM_fn_vSetVolumeMusic(long s32_Value)
 {
     g_stGameOptions.s32VolumeMusic = M_ClampVolume(s32_Value);
     SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMusic, g_stGameOptions.s32VolumeMusic);
-    FUN_00541110(g_stGameOptions.s32VolumeMusic);
+    VID_fn_vSetVideoSoundVolume(g_stGameOptions.s32VolumeMusic);
 }
 
 void GAM_fn_vSetVolumeSound(long s32_Value)
@@ -85,9 +85,4 @@ void GAM_fn_vSetVolumeMenu(long s32_Value)
 {
     g_stGameOptions.s32VolumeMenu = M_ClampVolume(s32_Value);
     SND_fn_vSetVolumeLineSound(g_lSoundVolumeLineMenu, g_stGameOptions.s32VolumeMenu);
-}
-
-short FUN_00440600(void)
-{
-    return -1;
 }

@@ -174,7 +174,7 @@ void GLI_v_StartDrawingRain(GLD_tdstViewportAttributes *_p_stViewport)
         GLI_g_p_stQuadVertex = NULL;
 }
 
-long FUN_004276B0(struct GLI_tdstMaterial_ *hMaterial)
+long GLI_xRefreshAnimatedTextureIfNeeded(struct GLI_tdstMaterial_ *hMaterial)
 {
     if (hMaterial != NULL && hMaterial->uwNumberOfDisplayNode > 1)
     {
@@ -1532,4 +1532,8 @@ void GLI_vDisplaySerialBees(GLD_tdstViewportAttributes *p_stViewportAttributes, 
     }
     else
         GLI_g_p_stQuadVertexBuffer->lpVtbl->Unlock(GLI_g_p_stQuadVertexBuffer);
+}
+
+void GLI_v_StopDrawingRain(GLD_tdstViewportAttributes *_p_stViewport)
+{
 }

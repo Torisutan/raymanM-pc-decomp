@@ -284,7 +284,7 @@ float fn_xAngleVectorVertical(MTH3D_tdstVector* stVectorU, MTH3D_tdstVector* stV
     return xAngle;
 }
 
-static __inline void MTH4D_vMulMatrix3DVectorWithoutBuffer(MTH3D_tdstVector *VectDest, MTH4D_tdstMatrix *MatA, MTH3D_tdstVector *VectA)
+__inline void MTH4D_vMulMatrix3DVectorWithoutBuffer(MTH3D_tdstVector *VectDest, MTH4D_tdstMatrix *MatA, MTH3D_tdstVector *VectA)
 {
     VectDest->xX = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xX,VectA->xX),MTH_M_xMul(MatA->stCol_1.xX,VectA->xY),MTH_M_xMul(MatA->stCol_2.xX,VectA->xZ));
     VectDest->xY = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xY,VectA->xX),MTH_M_xMul(MatA->stCol_1.xY,VectA->xY),MTH_M_xMul(MatA->stCol_2.xY,VectA->xZ));
@@ -334,4 +334,9 @@ void fn_CollisionRayCast(HIE_tdstSuperObject* hSender, MTH3D_tdstVector* p_vPoin
     g_hSuperObjectHit = 0;
     g_hColMatHit = 0;
     fn_vComputeCollideResult(hSender);
+}
+
+int fn_bIsValidObject(HIE_tdstSuperObject *pPerso)
+{
+    return pPerso != 0;
 }

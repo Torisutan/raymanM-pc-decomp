@@ -25,8 +25,6 @@ extern CPA_EXPORT void HIE_fn_vPopOnCameraMatrixStack();
 
 void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject *_hSprObj);
 
-void HIE_fn_vComputeNewRelativeScaleMatrix(HIE_tdstSuperObject *_hSprObj);
-
 void HIE_fn_vChangeFather(HIE_tdstSuperObject *_hSprObj, HIE_tdstSuperObject *_hNewFather, unsigned char _bFirstChild);
 
 void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj);

@@ -46,3 +46,7 @@ MTH_tdxReal GLI_vGetGlobalAlpha(void)
 {
     return GLI_BIG_GLOBALS->xGlobalAlpha * 255.0f;
 }
+
+void GLI_xComputeLightForObject(GEO_tdstGeometricObject *p_stObj, GEO_tdstColor *Tab_stColor, long bShadows)
+{
+}

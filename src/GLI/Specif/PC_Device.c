@@ -43,7 +43,7 @@ GLI_tdstObjectCounters GLI_g_stObjectCounters;
 GLI_tdstRenderStates   GLI_g_stRenderStates;
 GLI_tdstTextureStage   GLI_g_a_stTextureStages[8];
 
-BOOL FUN_0040D9A0(void);
+long GLI_xIsGliInit(void);
 void FUN_00402EA0(long lParam);
 void FUN_00412AC0(void *p_v1, void *p_v2);
 void FUN_00412C10(void *p_v);
@@ -95,7 +95,7 @@ void __cdecl FUN_0040E300(long lParam1, long lParam2)
 
 void __cdecl FUN_0040E320(BOOL bClearZBuffer, BOOL bClearTarget, unsigned long ulColor)
 {
-    if (FUN_0040D9A0())
+    if (GLI_xIsGliInit())
         GLI_g_p_stD3DDevice->lpVtbl->Clear(GLI_g_p_stD3DDevice, 0, NULL, (GLI_g_bHasStencil ? D3DCLEAR_STENCIL : 0) | (bClearZBuffer ? D3DCLEAR_ZBUFFER : 0) | (bClearTarget ? D3DCLEAR_TARGET : 0), (((ulColor & 0xFF) << 16) | (ulColor & 0xFF00) | ((ulColor >> 16) & 0xFF)), 1.0f, 0);
 }
 
@@ -193,7 +193,7 @@ void __cdecl FUN_0040E890(void)
 
 void __cdecl FUN_0040E3A0(void)
 {
-    if (!FUN_0040D9A0())
+    if (!GLI_xIsGliInit())
         return;
     if (GLI_g_bFirstFlip)
     {

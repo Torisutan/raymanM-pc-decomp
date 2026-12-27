@@ -621,3 +621,45 @@ int GAM_fn_bInitSoundTypes(void)
     memset(ga_pstBlockEventSlotMemory, 0, sizeof(ga_pstBlockEventSlotMemory));
     return 1;
 }
+
+int fn_s32RetObjectCoordinateNull(int s32_ObjectId)
+{
+    return 0;
+}
+
+int fn_s32RetObjectSwitchNull(int s32_ObjectId, int s32_InfoId)
+{
+    return 0;
+}
+
+int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId)
+{
+    return 1;
+}
+
+int fn_bObjectPositionNull(int s32_ObjectId, int s32_ChannelId, _stVector *pst_Vector)
+{
+    int b_Answer = 0;
+
+    if (pst_Vector != NULL)
+    {
+        pst_Vector->f32x = 0.0f;
+        pst_Vector->f32y = 0.0f;
+        pst_Vector->f32z = 0.0f;
+        b_Answer = 1;
+    }
+    return b_Answer;
+}
+
+int fn_bRetObjectRollOffNull(int s32_ObjectId, int s32_Unused, RollOffParam *pst_RollOff)
+{
+    int b_Answer = 0;
+
+    if (pst_RollOff != NULL)
+    {
+        pst_RollOff->rDistBackGround = 0;
+        pst_RollOff->rDistSatur = 0;
+        b_Answer = 1;
+    }
+    return b_Answer;
+}

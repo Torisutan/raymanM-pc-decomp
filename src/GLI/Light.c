@@ -62,13 +62,11 @@ void __cdecl GLI_PC_fn_vBlendLightAlpha(void);
 extern void MAT_fn_vSetIdentity(MAT_tdstTransformation* p_stMatrix);
 void *HMU_fn_p_vMalloc(unsigned long ulSize, long lHeap);
 
-/* 0x00416A00 */
 void __cdecl GLI_vResetTableOfActiveLightsForChar(char _cValue)
 {
     memset((void *)g_ucTableOfActiveLightsForChar, (int)_cValue, C_lMaxLightInViewport);
 }
 
-/* 0x00416A20 */
 void __cdecl GLI_vSetLightActivityForChar(int iNum, unsigned char ucState)
 {
     g_ucTableOfActiveLightsForChar[iNum] = ucState;
@@ -115,19 +113,16 @@ unsigned char GLI_bDoesLightAffectBV(struct GLI_tdstLight_ *p_stLight, MTH3D_tds
     }
 }
 
-/* 0x00416B40 */
 void __cdecl GLI_vAddLightToViewport(struct GLD_tdstViewportAttributes_ *p_stVpt,
                                      struct GLI_tdstLight_ *p_stLight)
 {
 	if( gs_CurrentNumberOfLightInViewport == C_lMaxLightInViewport )
 	{
-
 		return;
 	}
 	gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = p_stLight;
 }
 
-/* 0x00416B60 */
 void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsigned long lNbLightsToPop)
 {
     gs_CurrentNumberOfLightInViewport -= lNbLightsToPop;
@@ -137,7 +132,6 @@ void GLI_vPopLightsInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt , unsi
     }
 }
 
-/* 0x00416B80 */
 void __cdecl GLI_vClearListOfLightInViewport(struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
     gs_CurrentNumberOfLightInViewport = 0;
@@ -287,7 +281,7 @@ void GLI_vGetLightAlphas(struct GLI_tdstLight_* p_stLight, float* p_xLittleAlpha
     *p_xBigAlpha = p_stLight->xBigAlpha;
 }
 
-short FUN_00417000(struct GLI_tdstLight_ *p_stLight)
+short GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight)
 {
     return p_stLight->lTypeOfLight;
 }
@@ -387,4 +381,14 @@ void FUN_004176E0(struct GLD_tdstViewportAttributes_ *_p_stVpt, MTH3D_tdstVector
     if (gs_CurrentNumberOfLightInViewport == C_lMaxLightInViewport)
         return;
     gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &GLI_g_stUnknown00847880;
+}
+
+MTH_tdxReal GLI_fn_xFogGetNear(struct GLI_tdstLight_ *p_stLight)
+{
+    return p_stLight->xNear;
+}
+
+MTH_tdxReal GLI_fn_xFogGetFar(struct GLI_tdstLight_ *p_stLight)
+{
+    return p_stLight->xFar;
 }

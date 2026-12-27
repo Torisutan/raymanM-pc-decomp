@@ -8,32 +8,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include <stdio.h>
 #include <string.h>
 #include <malloc.h>
@@ -67,12 +41,8 @@
 #include "GMT/GmtFunct.h"
 #include "GEO/GeoBdVol.h"
 #include "ERM/CpaError.h"
-
-
 #include "GAM/ErrGame.h"
 #include "GAM/Specif/PC_WinMain.h"
-
-
 #if defined(RAYMAN2_LANGUAGE_ONCE)
 #endif
 #if defined(RAYMAN2_ADVANCED_SETTINGS)
@@ -80,7 +50,6 @@
 #if defined(RAYMAN2_DREAMCAST_LEVELS)
 #endif
 #include "SPO.h"
-
 #include "POS.h"
 #include "GAM/PlayAnim.h"
 #include "SAI/SAI.h"
@@ -162,57 +131,9 @@ SND_tduRefEvt g_stBeginMapSoundEvent;
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "AI/AI_Proto.h"
 #include "GAM/GamSave.h"
 #include "GAM/Specif/PC_GamSave.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -242,22 +163,10 @@ SND_tduRefEvt g_stBeginMapSoundEvent;
 
 
 
-
-
-
-
-
-
-
-
-
-
 #include "FON/FonPub.h"
 
 #include "SND/sound3D.h"
 #include "SND/sndldbin.h"
-
-
 
 
 
@@ -270,34 +179,7 @@ SND_tduRefEvt g_stBeginMapSoundEvent;
 
 
 
-
-
-
-
-
-
-
 #include "GAM/Micros.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -328,13 +210,6 @@ SND_tduRefEvt g_stBeginMapSoundEvent;
 
 
 extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
-
-
-
-
-
-
-
 
 
 
@@ -544,28 +419,6 @@ unsigned char EngineIsFrozen(void)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* 0x0042B880 */
 void fn_vInitGameLoop(void)
 {
     unsigned char ucEngineMode;
@@ -609,19 +462,6 @@ void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject);
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 extern int iNumLoop;
 
 
@@ -635,7 +475,6 @@ void *fn_hGetDrawSemaphore(void);
 GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
 
 GLD_tdhViewport fn_hGetGLDViewport(unsigned long _ulValue);
-/* 0x0042BF30 */
 void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject)
 {
     HIE_tdstSuperObject *hChild;
@@ -648,7 +487,6 @@ void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject)
 }
 
 
-/* 0x0042BF60 */
 void fn_vVerifySomeProgramVariables()
 {
 
@@ -671,17 +509,7 @@ void fn_vVerifySomeProgramVariables()
 
 
 
-
-
-
 static unsigned char GAM_PC_g_ucFirstLevelLoadDone = 0;
-
-
-
-
-
-
-
 
 
 static unsigned long GAM_PC_g_ulBeforeFirstInitLevelLoop = 1;
@@ -713,8 +541,6 @@ extern ACP_tdxBool g_bInGameMenu;
 
 
 void  fn_vLastDeinitMorphTaskList();
-
-
 
 
 
@@ -755,3 +581,8 @@ typedef char GAM_ct_assert_timer_tick[(offsetof(tdstEngineTimerStructure, ulTick
 typedef char GAM_ct_assert_timer_sizeof[(sizeof(tdstEngineTimerStructure) == 0x70) ? 1 : -1];
 #undef GAM_M_AssertEngineOffset
 #endif
+
+
+void fn_vDesinitEngineWhenLeaveApplication(void)
+{
+}

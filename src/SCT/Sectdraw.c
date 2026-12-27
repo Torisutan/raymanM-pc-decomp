@@ -79,7 +79,7 @@ void FUN_0053DE90(void)
     DAT_005BC500 = 1;
 }
 
-extern void FUN_00402ea0();
+extern void FUN_00402EA0();
 
 void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_stVpt, SECT_tdxHandleOfSectorObject _hSectorObject, long _lCullingResult)
 {
@@ -93,11 +93,10 @@ void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_
         if (ucLighted & 2)
             GLI_vAddLightToViewport(_p_stVpt, hElement->hDNMLights);
         if (ucLighted & 4)
-            FUN_00402ea0(hElement->hDNMLights);
+            FUN_00402EA0(hElement->hDNMLights);
     }
 }
 
-/* 0x0053DF00 */
 void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
 	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	HIE_tdstSuperObject *_hSprObjSector)
@@ -137,12 +136,12 @@ short SECT_fn_xSendStaticLightsToViewportForChar(struct GLD_tdstViewportAttribut
             xNotAdd++;
         }
         if (ucLighted & 4)
-            FUN_00402ea0(hStaticLight);
+            FUN_00402EA0(hStaticLight);
     }
     return xNotAdd;
 }
 
-extern short FUN_00417000(struct GLI_tdstLight_ *p_stLight);
+extern short GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight);
 void SECT_fn_vSendFogToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, HIE_tdstSuperObject *_hSprObjSector)
 {
     SECT_tdxHandleOfSectorObject hSectorObject;
@@ -160,7 +159,7 @@ void SECT_fn_vSendFogToViewport(struct GLD_tdstViewportAttributes_ *_p_stVpt, HI
     LST2_M_StaticForEachElementOf(&hSectorObject->stListOfStaticLights, hStaticLightsElement, xI)
     {
         hStaticLight = hStaticLightsElement->hStaticLights;
-        if (FUN_00417000(hStaticLight) == 6)
+        if (GLI_lGetLightType(hStaticLight) == 6)
         {
             GLI_xGetLightColor(hStaticLight, &stColor);
             GLI_vSetFog2(GLI_fn_xFogGetBlendNear(hStaticLight), GLI_fn_xFogGetNear(hStaticLight), GLI_fn_xFogGetBlendFar(hStaticLight), GLI_fn_xFogGetFar(hStaticLight), GLI_fn_xFogGetInfinite(hStaticLight), &stColor);

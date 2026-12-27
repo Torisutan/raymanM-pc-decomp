@@ -136,7 +136,7 @@ extern void fn_vClearPlayanimTempGeometricObjects(void);
 extern void FUN_00439D50(void);
 extern void HIE_fn_vInitMatrixStack(void);
 extern unsigned char HIE_fn_bInitCameraMatrixStack(GLD_tdstViewportAttributes *);
-extern void FUN_00436CB0(unsigned char);
+extern void fn_vDisplayFix(unsigned char);
 unsigned char g_bSectorDisplayPriorityFixed = 0;
 unsigned char g_a4_ucSectorDisplayPriority[4];
 unsigned char g_ucCurrentViewport = 0;
@@ -306,7 +306,7 @@ void fn_vOneTrame(void)
             CAM_fn_vActualizeAViewport(4);
             HIE_fn_vInitMatrixStack();
             HIE_fn_bInitCameraMatrixStack(&g_stEngineStructure.a_stViewportAttr[4]);
-            FUN_00436CB0(4);
+            fn_vDisplayFix(4);
             fn_vClearPlayanimTempGeometricObjects();
             p_fn_vReadInput();
             FUN_00439D50();

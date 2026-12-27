@@ -183,7 +183,10 @@ def compile_c(src, outdir, extra=(), include=(), flags=None, stlport=True):
     env = dict(os.environ)
     env["PATH"] = os.pathsep.join(VC6_BIN + [env.get("PATH", "")])
     cpp = src.lower().endswith(".cpp")
-    env["INCLUDE"] = ";".join(list(include) + ([STLPORT] if cpp and stlport and STLPORT and os.path.basename(src).lower() not in VC6_STL else []) + [os.path.join(VC6, "VC98", "Include")] + ([JPEG6B] if JPEG6B else []))
+    # not for the files that use other containers: those of VC6 itself (note N206), and the sound library, which is
+    # older and has its classes in std (the type names in retail's .data); STLport 4.1's headers redefine std
+    own_stl = os.path.basename(src).lower() in VC6_STL or os.path.basename(src).lower().startswith("snd")
+    env["INCLUDE"] = ";".join(list(include) + ([STLPORT] if cpp and stlport and STLPORT and not own_stl else []) + [os.path.join(VC6, "VC98", "Include")] + ([JPEG6B] if JPEG6B else []))
     obj = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0] + ".obj")
     # retail's C++ has exception frames, except the files with the C interfaces of the game service (docs/toolchain.md)
     cxx = ["-GX"] if cpp and os.path.basename(src).lower() not in NO_EH else []
@@ -541,7 +544,7 @@ def symbol_refs(code, targets, pe, va, statics=(), unit=""):
 def ref_name(sym, statics=(), unit=""):
     """The name of a symbol in symbol_refs."""
     # constructors and STLport's function templates keep the decorated name: only it tells overloads apart
-    name = sym if sym.startswith("??0") or "@_STL@@Y" in sym else fn_name(sym)
+    name = sym if sym.startswith("??0") or "@_STL@@Y" in sym or "@std@@Y" in sym else fn_name(sym)
     return name + "@" + unit if sym in statics else name
 
 

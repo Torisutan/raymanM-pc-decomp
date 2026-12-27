@@ -17,7 +17,7 @@
 
 extern unsigned char fn_ucChangeComportIntell(struct tdstMind_ *hMind, struct tdstComport_ *hComport);
 
-unsigned char FUN_004421C0(CINE_tdstCine *hCine)
+unsigned char CINE_fn_bIsCinePlaying(CINE_tdstCine *hCine)
 {
     CINE_tdstCineActor *hActor;
 

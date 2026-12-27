@@ -274,3 +274,7 @@ int tdstUnknown00545740::FUN_00546390(unsigned long ulNbBits, unsigned long ulFl
     m_oElements.push_back(tdstUnknown00545740Element(ulNbBits, ulFlags, ulUnknown8));
     return m_oElements.size() - 1;
 }
+
+void CUnknown007661E0::fn_vUnknownMode0(CUnknown00544800 *po_Bits)
+{
+}

@@ -37,7 +37,6 @@ unsigned char fn_ucSetFieldDefaultFunction(void)
     return 0;
 }
 
-/* 0x00506CD0 */
 unsigned char __cdecl fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      tdstGetSetParam *p_stGetSetParam)
 {
@@ -48,7 +47,6 @@ unsigned char __cdecl fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject 
     return(C_VALID_GET);
 }
 
-/* 0x00506D00 */
 unsigned char __cdecl fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      tdstGetSetParam *p_stGetSetParam)
 {
@@ -89,7 +87,6 @@ unsigned char fn_ucSetFieldShadowScaleY(HIE_tdstSuperObject *hSuperObjPerso, tds
     return(C_VALID_SET);
 }
 
-/* 0x00506DB0 */
 unsigned char __cdecl fn_ucGetFieldPosition(HIE_tdstSuperObject *hSuperObjPerso,
                                             tdstGetSetParam *p_stGetSetParam)
 {
@@ -110,7 +107,7 @@ unsigned char fn_ucGetFieldOrientation(HIE_tdstSuperObject *hSuperObjPerso, tdst
 	MTH3D_tdstVector stVertexDirection, stVertex;
 
 	MTH3D_M_vSetVectorElements(&stVertexDirection, MTH_C_ZERO, MTH_C_MinusONE, MTH_C_ZERO);
-	POS_fn_vMulMatrixVertex(&stVertexDirection,HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso),&stVertexDirection);
+	MAT_fn_vApplyOnVertex(&stVertexDirection,HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso),&stVertexDirection);
 
 	    {
         MTH3D_tdstVector *p_stTrans = (MTH3D_tdstVector *)&hSuperObjPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
@@ -124,7 +121,6 @@ unsigned char fn_ucGetFieldOrientation(HIE_tdstSuperObject *hSuperObjPerso, tdst
 	return(C_VALID_GET);
 }
 
-/* 0x00506EE0 */
 unsigned char __cdecl fn_ucGetFieldSpeed(HIE_tdstSuperObject *hSuperObjPerso,
                                          tdstGetSetParam *p_stGetSetParam)
 {
@@ -148,7 +144,6 @@ unsigned char __cdecl fn_ucGetFieldSpeed(HIE_tdstSuperObject *hSuperObjPerso,
 	return(C_VALID_GET);
 }
 
-/* 0x00506F40 */
 unsigned char __cdecl fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso,
                                              tdstGetSetParam *p_stGetSetParam)
 {
@@ -174,7 +169,6 @@ unsigned char __cdecl fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso
 	return(C_VALID_GET);
 }
 
-/* 0x00506FA0 */
 unsigned char __cdecl fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjPerso,
                                                  tdstGetSetParam *p_stGetSetParam)
 {
@@ -182,7 +176,7 @@ unsigned char __cdecl fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjP
 	MTH3D_tdstVector *p_stI = NULL,*p_stJ = NULL,*p_stK = NULL;
 
 	p_stAbsolutePosition  =  HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso);
-	POS_fn_vGetRotationMatrix(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
+	MAT_fn_vGetRotationVectors(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
 	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,p_stI);
 
     return(C_VALID_GET);
@@ -195,7 +189,7 @@ unsigned char __cdecl fn_ucGetFieldAbsoluteAxisY(HIE_tdxHandleToSuperObject hSup
 	MTH3D_tdstVector *p_stI = NULL,*p_stJ = NULL,*p_stK = NULL;
 
 	p_stAbsolutePosition  =  HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso);
-	POS_fn_vGetRotationMatrix(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
+	MAT_fn_vGetRotationVectors(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
 	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,p_stI);
 
     return(C_VALID_GET);
@@ -208,7 +202,7 @@ unsigned char __cdecl fn_ucGetFieldAbsoluteAxisZ(HIE_tdxHandleToSuperObject hSup
 	MTH3D_tdstVector *p_stI = NULL,*p_stJ = NULL,*p_stK = NULL;
 
 	p_stAbsolutePosition  =  HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso);
-	POS_fn_vGetRotationMatrix(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
+	MAT_fn_vGetRotationVectors(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
 	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,p_stI);
 
     return(C_VALID_GET);

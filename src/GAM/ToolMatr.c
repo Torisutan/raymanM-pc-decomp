@@ -12,7 +12,7 @@ void fn_vTurnMatrixX(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
     MTH3D_tdstVector I, J, K;
     MTH_tdxReal xCos, xSin;
 
-    POS_fn_vSetIdentityMatrix(&TmpMatrix);
+    MAT_fn_vSetIdentity(&TmpMatrix);
     xCos = MTH_M_xCos(_xAngle);
     xSin = MTH_M_xSin(_xAngle);
     if (MTH_M_bIsNullWithEpsilon(xCos, CAM_C_xAngleEpsilon))
@@ -22,8 +22,8 @@ void fn_vTurnMatrixX(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
     MTH3D_M_vSetBaseIVector(&I);
     MTH3D_M_vSetVectorElements(&J, MTH_C_ZERO, xCos, xSin);
     MTH3D_M_vSetVectorElements(&K, MTH_C_ZERO, MTH_M_xNeg(xSin), xCos);
-    POS_fn_vSetRotationMatrix(&TmpMatrix, &I, &J, &K);
-    POS_fn_vMulMatrixMatrix(_p_stMatrix, _p_stMatrix, &TmpMatrix);
+    MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
+    MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
 }
 
 void fn_vTurnMatrixY(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
@@ -32,7 +32,7 @@ void fn_vTurnMatrixY(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
     MTH3D_tdstVector I, J, K;
     MTH_tdxReal xCos, xSin;
 
-    POS_fn_vSetIdentityMatrix(&TmpMatrix);
+    MAT_fn_vSetIdentity(&TmpMatrix);
     xCos = MTH_M_xCos(_xAngle);
     xSin = MTH_M_xSin(_xAngle);
     if (MTH_M_bIsNullWithEpsilon(xCos, CAM_C_xAngleEpsilon))
@@ -42,8 +42,8 @@ void fn_vTurnMatrixY(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
     MTH3D_M_vSetVectorElements(&I, xCos, MTH_C_ZERO, MTH_M_xNeg(xSin));
     MTH3D_M_vSetBaseJVector(&J);
     MTH3D_M_vSetVectorElements(&K, xSin, MTH_C_ZERO, xCos);
-    POS_fn_vSetRotationMatrix(&TmpMatrix, &I, &J, &K);
-    POS_fn_vMulMatrixMatrix(_p_stMatrix, _p_stMatrix, &TmpMatrix);
+    MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
+    MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
 }
 
 void fn_vTurnMatrixZ(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
@@ -52,7 +52,7 @@ void fn_vTurnMatrixZ(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
     MTH3D_tdstVector I, J, K;
     MTH_tdxReal xCos, xSin;
 
-    POS_fn_vSetIdentityMatrix(&TmpMatrix);
+    MAT_fn_vSetIdentity(&TmpMatrix);
     xCos = MTH_M_xCos(_xAngle);
     xSin = MTH_M_xSin(_xAngle);
     if (MTH_M_bIsNullWithEpsilon(xCos, CAM_C_xAngleEpsilon))
@@ -62,6 +62,6 @@ void fn_vTurnMatrixZ(POS_tdstCompletePosition *_p_stMatrix, MTH_tdxReal _xAngle)
     MTH3D_M_vSetVectorElements(&I, xCos, xSin, MTH_C_ZERO);
     MTH3D_M_vSetVectorElements(&J, MTH_M_xNeg(xSin), xCos, MTH_C_ZERO);
     MTH3D_M_vSetBaseKVector(&K);
-    POS_fn_vSetRotationMatrix(&TmpMatrix, &I, &J, &K);
-    POS_fn_vMulMatrixMatrix(_p_stMatrix, _p_stMatrix, &TmpMatrix);
+    MAT_fn_vSetRotationVectors(&TmpMatrix, &I, &J, &K);
+    MAT_fn_vCompose(_p_stMatrix, _p_stMatrix, &TmpMatrix);
 }

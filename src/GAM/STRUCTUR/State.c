@@ -41,7 +41,6 @@ tdxHandleToTransition fn_hIfExistTransitionalWithTargetState(tdxHandleToState  h
 	return NULL;
 }
 
-/* 0x00447FE0 */
 long __cdecl fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_TargetState)
 {
   struct tdstProhibit_ *p_stProhibit;
@@ -81,4 +80,14 @@ tdxHandleToState fn_h_TmpStateAlloc(void)
     h_State->ucTransitionStatusFlag = 0;
     h_State->scSpeedAnim = 1;
     return h_State;
+}
+
+struct tdstAnim3d_ *fn_p_stGetAnimInState(tdxHandleToState h_State)
+{
+    return h_State->p_stAnim;
+}
+
+void fn_h_TmpStateFree(tdxHandleToState h_State)
+{
+    HMU_fn_vFree((void **)&h_State, 1);
 }

@@ -7,7 +7,7 @@ extern "C" void *usnd_malloc(unsigned int uiSize);
 extern "C" void usnd_free(void *pvPtr);
 extern "C" void *usnd_memset(void *pv_Dest, int iValue, unsigned int uiSize);
 
-namespace _STL
+namespace std
 {
 template <class _Tp> inline void destroy(_Tp *__p) { __p->~_Tp(); }
 }
@@ -282,7 +282,7 @@ template <class T> struct sallocator
         if (uiCount != 0)
             salloc::deallocate(poPtr, uiCount * sizeof(T));
     }
-    static void destroy(T *poPtr) { _STL::destroy(poPtr); }
+    static void destroy(T *poPtr) { std::destroy(poPtr); }
 };
 
 template <class T> struct less

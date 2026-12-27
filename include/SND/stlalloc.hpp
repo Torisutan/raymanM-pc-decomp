@@ -16,7 +16,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long __ms);
 #define __NODE_ALLOCATOR_THREADS false
 #endif
 
-namespace _STL
+namespace std
 {
 inline unsigned long _Atomic_swap(volatile unsigned long *__p, unsigned long __q)
 {

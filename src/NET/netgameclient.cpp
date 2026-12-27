@@ -1,6 +1,6 @@
 #include "NET/netgame.hpp"
 
-void FUN_00576520(const char *szFormat, ...);
+extern "C" void __cdecl FUN_00576520(const char *szFormat, ...);
 
 CUnknown00595908::CUnknown00595908(void)
 {

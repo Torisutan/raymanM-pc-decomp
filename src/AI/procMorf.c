@@ -4,15 +4,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
 #include "AI.h"
 #include "AI/ProtProc.h"
 #include "GAM/GameEng.h"
@@ -73,19 +64,13 @@
 
 
 
-
 #include "GAM/Clock.h"
-
-
-
 
 #include "IPT/IPT_Main.h"
 
 #include "IPT/IPT_Def.h"
 #include "GAM/STRUCTUR/State.h"
 #include "GAM/PlayAnim/Anim.h"
-
-
 
 
 
@@ -118,12 +103,8 @@
 
 
 
-
-
-
 #include "AI/CFast.h"
 #define AI_M_ucGetProcedureUltra(eProcedureId)   (a_stProcedureTable[eProcedureId].bUltraProcedureFlag)
-
 
 
 
@@ -133,13 +114,9 @@
 #define AI_MAGNET_RECOVERING   3
 
 
-
-
 #include "MGT/MGTProto.h"
 #include "AI/AI_Erm.h"
 #include "AI/AIMacros.h"
-
-
 
 
 
@@ -163,20 +140,7 @@
 
 
 
-
-
-
-
-
-
-
-
 #define AI_C_ACTION_CHANGE_COMPORT            8
-
-
-
-
-
 
 
 
@@ -185,18 +149,9 @@
 #include "MEC.h"
 
 
-
 #include "GAM/Objinit.h"
 
 #include "GAM/ia_dnm.h"
-
-
-
-
-
-
-
-
 
 
 
@@ -218,10 +173,7 @@
 
 
 
-
-
 #include "GAM/ChanList.h"
-
 
 
 
@@ -239,29 +191,7 @@
 
 
 
-
-
 #include "GLI/Material.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -273,19 +203,7 @@
 
 
 
-
-
-
-
-
 #include "GAM/GamOpt.h"
-
-
-
-
-
-
-
 
 
 
@@ -312,18 +230,7 @@
 
 
 
-
-
-
-
-
-
-
-
 #include "SND/sound3D.h"
-
-
-
 
 
 
@@ -356,31 +263,8 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 #include "GAM/Actions/SectInfo.h"
 #include "GLD/GLD_Pub.h"
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -394,32 +278,11 @@
 #include "GEO/Element.h"
 
 
-
-
 #include "AI/AI_Struc.h"
 #include "AI/List.h"
 #include "GAM/PlayAnim.h"
 #include "AI/CAM_Base.h"
 #include "HIE/HieSpObj.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -461,7 +324,6 @@
 
 
 
-
 #include "MOR/MOR.h"
 
 
@@ -483,17 +345,7 @@
 
 
 
-
-
-
-
-
 #include "GAM/STRUCTUR/Engmode.h"
-
-
-
-
-
 
 
 
@@ -558,58 +410,8 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "GAM/Micros.h"
-
-
-
 #include "SND/sndldbin.h"
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -638,34 +440,7 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "MTH/MTH_Real.h"
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -673,10 +448,6 @@
 
 #include "GAM/Specif/PC_SaveSlot.h"
 #include "GLI/Memory.h"
-
-
-
-
 
 
 
@@ -791,7 +562,6 @@ tdstNodeInterpret* fn_p_stPrepareMorphMT(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
-/* 0x004FF950 */
 tdstNodeInterpret *__cdecl fn_p_stStopMorph(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -806,7 +576,6 @@ tdstNodeInterpret *__cdecl fn_p_stStopMorph(
 }
 
 
-/* 0x004FF9A0 */
 tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -823,23 +592,6 @@ tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
 
     return p_stTree;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

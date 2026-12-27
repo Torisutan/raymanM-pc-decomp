@@ -917,3 +917,8 @@ void fn_vUpdateFrameMatrixForSubAnim(void *_p_stSuperObject, tdstFrame3d *_p_stF
         p_stCurrentChannel++;
     }
 }
+
+tdstEvent *fn_p_GetEventsAddress(struct tdstAnim3d_ *_p_stAnim3d, unsigned long _ulFrame, struct tdstObjectsTablesList_ *_h_ObjectsTablesListElement)
+{
+    return _p_stAnim3d->d_stAnimEvent;
+}

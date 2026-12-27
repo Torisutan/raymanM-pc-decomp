@@ -8,7 +8,6 @@
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
 #include "GAM.h"
-
 #include "MEC/MECTools.h"
 #include "MEC/MECOpt.h"
 
@@ -54,8 +53,8 @@ POS_tdxHandleToPosition hMatrix, POS_tdxHandleToPosition hInvMatrix)
     if (!DNM_M_bDynamicsIsMechanicChange(p_stDynamic))
         MTH3D_M_vSubVector (&stPreviousTranslation, &stPreviousTranslation, DNM_M_pDynamicsGetInertiaTranslation(p_stDynamic));
 
-    POS_fn_vRotateVector ( &stTranslation, hInvMatrix, &stTranslation );
-    POS_fn_vRotateVector ( &stPreviousTranslation, hInvMatrix, &stPreviousTranslation );
+    MAT_fn_vRotateVector ( &stTranslation, hInvMatrix, &stTranslation );
+    MAT_fn_vRotateVector ( &stPreviousTranslation, hInvMatrix, &stPreviousTranslation );
 
     MTH3D_M_vGetVectorElements ( &Ux, &Uy, &Uz, &stTranslation );
     MTH3D_M_vGetVectorElements ( &Vx, &Vy, &Vz, &stPreviousTranslation );
@@ -70,7 +69,7 @@ POS_tdxHandleToPosition hMatrix, POS_tdxHandleToPosition hInvMatrix)
     xEpsilon = MTH_M_xAdd ( MTH_M_xDiv(MTH_M_xMul(MTH_M_xSub(xFps, 60.0f), 0.000001f), 140.0f),
     MTH_M_xDiv(MTH_M_xMul(MTH_M_xSub(200.0f, xFps), 0.0001f), 140.0f) );
 
-    POS_fn_vRotateVector ( &stMove, hMatrix, &stMove );
+    MAT_fn_vRotateVector ( &stMove, hMatrix, &stMove );
 
     MEC_fn_vRoundVector (&stMove, xEpsilon);
 
@@ -245,14 +244,14 @@ POS_tdxHandleToPosition hInvMatrix
     if (DNM_M_bDynamicsIsRelativeImposeSpeed(p_stDynamic) && !MTH3D_M_bIsNullVector(&stTranslation))
     {
         MEC_fn_vInvertMatrix (p_stDynamic,hInvMatrix,hMatrix);
-        POS_fn_vRotateVector ( &stTranslation, hInvMatrix, &stTranslation );
+        MAT_fn_vRotateVector ( &stTranslation, hInvMatrix, &stTranslation );
     }
 
     if (DNM_M_bDynamicsIsImposeSpeedX(p_stDynamic)) MTH3D_M_vSetXofVector (&stTranslation,MTH3D_M_xGetXofVector(&stImposeMove));
     if (DNM_M_bDynamicsIsImposeSpeedY(p_stDynamic)) MTH3D_M_vSetYofVector (&stTranslation,MTH3D_M_xGetYofVector(&stImposeMove));
     if (DNM_M_bDynamicsIsImposeSpeedZ(p_stDynamic)) MTH3D_M_vSetZofVector (&stTranslation,MTH3D_M_xGetZofVector(&stImposeMove));
 
-    if (DNM_M_bDynamicsIsRelativeImposeSpeed(p_stDynamic) && !MTH3D_M_bIsNullVector(&stTranslation)) POS_fn_vRotateVector ( &stTranslation, hMatrix, &stTranslation );
+    if (DNM_M_bDynamicsIsRelativeImposeSpeed(p_stDynamic) && !MTH3D_M_bIsNullVector(&stTranslation)) MAT_fn_vRotateVector ( &stTranslation, hMatrix, &stTranslation );
 
     MTH3D_M_vAddVector ( &stImposeMove, p_stPreviousPosition, &stTranslation );
     {
@@ -342,7 +341,6 @@ void __cdecl MEC_fn_vProposeSpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT
 	POS_fn_vSetTranslationVector ( hCurrentMatrix, &stProposeMove );
 }
 
-/* 0x00537420 */
 void __cdecl MEC_fn_vAddStream (
 	DNM_tdstDynamics *p_stDynamic,
 	MTH_tdxReal xDT,
@@ -370,7 +368,6 @@ void MEC_fn_vImposeRotation(DNM_tdstDynamics* p_stDynamic)
                               &p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix);
 }
 
-/* 0x005374A0 */
 void __cdecl MEC_fn_vAdditionnalTranslation ( DNM_tdstDynamics *p_stDynamic )
 {
 	POS_tdxHandleToPosition hCurrentMatrix;

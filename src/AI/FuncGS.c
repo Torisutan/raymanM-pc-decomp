@@ -270,3 +270,8 @@ tdstNodeInterpret *FUN_00500A50(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 	M_AIFatalError(E_uwAIFatalNotValidFunction);
 	return p_stTree;
 }
+
+long FUN_0040FB40(HIE_tdstSuperObject *hPerso)
+{
+    return 0;
+}

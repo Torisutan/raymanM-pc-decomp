@@ -119,3 +119,11 @@ void CUnknown004A3660::FUN_004A3810(unsigned long ulTime)
         m_oUnknown34.m_fZ = m_oUnknown4.m_oSpeed.m_fZ * dTime + m_oUnknown4.m_oPosition.m_fZ;
     }
 }
+
+void CUnknown004A3660::FUN_0056FD50(unsigned long ulTime)
+{
+}
+
+void CUnknown004A3660::fn_vUnknownMode3(unsigned long ulTime)
+{
+}

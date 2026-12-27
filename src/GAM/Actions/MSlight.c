@@ -37,25 +37,7 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "GAM/Actions/MSlight.h"
-
-
-
-
 
 
 
@@ -78,16 +60,13 @@
 
 
 
-
 #include "SCT/SectExt.h"
 
 
 
 
 
-
 #include "GLI/Object.h"
-
 
 
 
@@ -234,7 +213,6 @@ unsigned int fn_ulLightSizeOf(void)
     return 0x40;
 }
 
-/* 0x004316C0 */
 void __cdecl fn_vLightAlloc(struct tdstEngineObject_ *p_stObject)
 {
     if (p_stObject == NULL)
@@ -364,7 +342,6 @@ void __cdecl fn_vLightInit(struct tdstEngineObject_ *p_stObject, enum tdeObjectT
 	}
 }
 
-/* 0x00431A80 */
 void __cdecl fn_vLightDesinit(struct tdstEngineObject_ *p_stObject, int eObjectInit)
 {
     if (p_stObject == NULL)
@@ -395,38 +372,30 @@ void __cdecl fn_vLightCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struc
     fn_vMSLightSetLightNodeInSector(_p_stObjectDest->h_MSLight, hLightInSector);
 }
 
-/* 0x00431B70 */
 SECT_tdxHandleOfElementLstDNMLights fn_hMSLightGetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight)
 {
    return _hMSLight->hLightInSector;
 }
-/* 0x00431B80 */
 void fn_vMSLightSetLightNodeInSector(MS_tdxHandleToMSLight _hMSLight,SECT_tdxHandleOfElementLstDNMLights _hLightNode)
 {
    _hMSLight->hLightInSector = _hLightNode;
 }
-/* 0x00431B90 */
 void __cdecl fn_vMSLightSetTypeOfLight(void *h, long lTypeOfLight)     { GLI_vSetLightType(fn_p_stMSLightGetLight(h), lTypeOfLight); }
 unsigned char __cdecl fn_ucMSLightGetOnOff(void *h)
 {
 
-
-
     GLI_xGetLightState(fn_p_stMSLightGetLight(h), (long *)(void *)&h);
     return (unsigned char)(unsigned long)h;
 }
-
 void fn_vMSLightSetOnOff(MS_tdxHandleToMSLight h_MSLight,unsigned char ucOnOff)
 {
  GLI_xSetLightState(fn_p_stMSLightGetLight(h_MSLight),ucOnOff);
 }
 
-/* 0x00431280 */
 void __cdecl fn_vMSCreateLightWithType(void *h_MSLight, long lTypeOfLight)
 {
     GLI_xCreateLight((struct GLI_tdstLight_ **)fn_pp_stMSLightGetLight(h_MSLight), lTypeOfLight);
 }
-/* 0x004312A0 */
 MTH_tdxReal __cdecl fn_xMSLightGetFar(void *h)
 {
     MTH_tdxReal xFar,xNear;
@@ -434,26 +403,22 @@ MTH_tdxReal __cdecl fn_xMSLightGetFar(void *h)
     GLI_vGetLightNearFar(fn_p_stMSLightGetLight(h), &xNear, &xFar);
     return xFar;
 }
-/* 0x00431C00 */
 void __cdecl fn_vMSLightSetNearFar(void *h, MTH_tdxReal xNear, MTH_tdxReal xFar)
 {
     GLI_vSetLightNearFar(fn_p_stMSLightGetLight(h), xNear, xFar);
 }
-/* 0x00431C30 */
 void __cdecl fn_vMSLightSetLittleAlpha(void *h, MTH_tdxReal xAlpha)
 {
     MTH_tdxReal xLittleIni, xBigIni;
     GLI_vGetLightAlphas(fn_p_stMSLightGetLight(h), &xLittleIni, &xBigIni);
     GLI_vSetLightAlphas(fn_p_stMSLightGetLight(h), xAlpha, xBigIni);
 }
-/* 0x00431C80 */
 void __cdecl fn_vMSLightSetBigAlpha(void *h, MTH_tdxReal xAlpha)
 {
     MTH_tdxReal xLittleIni, xBigIni;
     GLI_vGetLightAlphas(fn_p_stMSLightGetLight(h), &xLittleIni, &xBigIni);
     GLI_vSetLightAlphas(fn_p_stMSLightGetLight(h), xLittleIni, xAlpha);
 }
-/* 0x00431CD0 */
 void __cdecl fn_vMSLightSetColor(void *h, GEO_tdstColor *p_stColor)   { GLI_xSetLightColor(fn_p_stMSLightGetLight(h), p_stColor); }
 void __cdecl fn_vMSLightSetColorRGBA(void *h, float xR, float xG, float xB, float xA)
 {
@@ -470,22 +435,12 @@ void __cdecl fn_vMSLightSetColorRGBA(void *h, float xR, float xG, float xB, floa
 
 
 
-
-
-
-
-
-
-
-
-
 /* 0x00431D30 */
 struct GLI_tdstLight_* fn_p_stMSLightGetLight(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->p_stLight;
 }
 
-/* 0x00431D40 */
 void fn_vMSLightSetLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bLocalLight) {
  h_MSLight->bLocalLight=bLocalLight;
 }
@@ -496,11 +451,9 @@ unsigned char fn_bMSLightGetLocalLight(struct tdstMSLight_* h_MSLight)
     return h_MSLight->bLocalLight;
 }
 
-/* 0x00431D60 */
 void fn_vMSLightSetOnlyLocalLight(MS_tdxHandleToMSLight h_MSLight,unsigned char bOnlyLocalLight) {
  h_MSLight->bOnlyLocalLight=bOnlyLocalLight;
 }
-
 void fn_vMSLightSetOffset(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal xX,MTH_tdxReal xY,MTH_tdxReal xZ)
 {
 	MTH3D_M_vSetXofVector(&h_MSLight->stOffsetVect,xX);
@@ -532,7 +485,6 @@ unsigned char fn_bMSLightGetPulse(struct tdstMSLight_* h_MSLight)
 {
     return h_MSLight->bPulsing;
 }
-
 
 void fn_vMSLightGetDirection(MS_tdxHandleToMSLight h_MSLight,MTH_tdxReal *p_xX,MTH_tdxReal *p_xY,MTH_tdxReal *p_xZ)
 {
@@ -602,7 +554,6 @@ void FUN_004323c0(MTH3D_tdstVector* p_stDest, MTH3D_tdstVector* p_stSrc)
     p_stDest->xZ = p_stSrc->xZ;
 }
 
-/* 0x004323E0 */
 unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* ucIndex1, unsigned char* ucIndex2, float* xPercent)
 {
     if (hMSLight)
@@ -615,7 +566,6 @@ unsigned char fn_ucGetNumberOfRLI(struct tdstMSLight_* hMSLight, unsigned char* 
     return 0;
 }
 
-/* 0x00432410 */
 unsigned char fn_ucGetNumberOfRLIFromCharacter (HIE_tdstSuperObject *hSprObj, unsigned char *p_ucIndex1, unsigned char *p_ucIndex2, MTH_tdxReal *p_xPercent) {
     unsigned char ucNbRLIUse=0 ;
 
@@ -627,7 +577,6 @@ unsigned char fn_ucGetNumberOfRLIFromCharacter (HIE_tdstSuperObject *hSprObj, un
 }
 
 
-/* 0x00432430 */
 void __cdecl fn_vMSLightSetRLIParameter(MS_tdxHandleToMSLight hMSLight, long lNbRLI, long lIndex1, long lIndex2, long lPercent)
 {
     if (hMSLight)
@@ -638,7 +587,6 @@ void __cdecl fn_vMSLightSetRLIParameter(MS_tdxHandleToMSLight hMSLight, long lNb
         hMSLight->ucBlendPercent = (unsigned char)lPercent;
     }
 }
-
 
 
 
@@ -664,4 +612,9 @@ struct GLI_tdstLight_* HIE_fn_hGetSuperObjectLight(HIE_tdstSuperObject* p_SuperO
         return (hMSLight && fn_bMSLightGetLocalLight(hMSLight) ? fn_p_stMSLightGetLight(hMSLight) : NULL);
     }
     return NULL;
+}
+
+
+void __cdecl fn_vLightSavedValueSAI(MS_tdxHandleToMSLight _h_MSLight)
+{
 }

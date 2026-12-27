@@ -80,7 +80,6 @@ void GAM_fn_vCreateListOfLevel(void)
 void fn_vChangeEngineMode(tdeEngineMode eNewMode)
 {
 
-
 	if (g_stEngineStructure.eEngineMode == EM_ModeInvalid)
 	{
 		M_GameWarningError(E_uwGameChangeEngineModeOldMode);
@@ -92,7 +91,6 @@ void fn_vChangeEngineMode(tdeEngineMode eNewMode)
 	g_stEngineStructure.eEngineMode = eNewMode;
 }
 
-/* 0x0042D310 */
 long __cdecl fn_lAToI(char *szString)
 {
 
@@ -295,7 +293,7 @@ extern void GLI_vSignalCurrentMemoryChannel(unsigned char ucChannel);
 
 
 long fn_lAToI(char* _szNumber);
-void GAM_fn_vAskToChangeLevel(char* szNewLevelName)
+void GAM_fn_vAskToChangeLevel(char* szNewLevelName, ACP_tdxBool _bAskForAutosave)
 {
     long lSubMapNumber;
     char szLevelName[80];
@@ -526,7 +524,7 @@ extern void FUN_0044CD10(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF)
 extern void FUN_0044AD70(FIL_tdstGF *p_stGF);
 extern void FUN_00424AA0(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight);
 extern unsigned char __cdecl FUN_00423F90(struct IDirect3DSurface8 **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixel);
-extern void __cdecl FUN_00424050(struct IDirect3DSurface8 **pp_stSurface);
+extern void __cdecl GLI_fn_vFreeSurfaceForBlit(struct IDirect3DSurface8 **pp_stSurface);
 extern unsigned char *__cdecl FUN_00424080(struct IDirect3DSurface8 *p_stSurface);
 extern void __cdecl FUN_004240B0(struct IDirect3DSurface8 *p_stSurface, unsigned char **pp_ucBuffer);
 extern void __cdecl FUN_004240D0(struct IDirect3DSurface8 *p_stSurface, GLD_tdstPixelFormat *p_stPixelFormat);
@@ -610,11 +608,109 @@ unsigned char GAM_fn_bLoadBitmapForAGO(long NumeroBitmap, char *p_ucFilenameOrMe
         if (p_ucBitMap != stGF.p_ucBitMap && p_ucBitMap != NULL)
             HMU_fn_vFree((void **)&p_ucBitMap, 1);
         FUN_0044AD70(&stGF);
-        FUN_00424050(&p_stSurface);
+        GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
         return 0;
     }
     FUN_004240B0(p_stSurface, &p_ucBuffer);
     FUN_00510a20(NumeroVp, NumeroBitmap, (MTH_tdxReal *)p_stVect1, (MTH_tdxReal *)p_stVect2, (long)p_stSurface, ulWidth, stGF.lHeight);
     FUN_0044AD70(&stGF);
     return 1;
+}
+
+
+
+void GAM_fn_vAskToChangeLevelWithTransition(char* szNewLevelName, ACP_tdxBool _bAskForAutosave)
+{
+    long lSubMapNumber;
+    char szLevelName[80];
+    char* p_cDelimiter;
+    HIE_tdstSuperObject* hMaincharacter;
+    MAT_tdstTransformation* hNewPosition;
+    MAT_tdstTransformation* hGlobalMatrix;
+    long lEntryNumber;
+    HIE_tdstSuperObject* hSectorBeforeTeleport;
+    HIE_tdstSuperObject* hSectorAfterTeleport;
+    HIE_tdstSuperObject* hCamera;
+    MTH3D_tdstVector stVertex;
+    MTH3D_tdstVector stTemp;
+    unsigned char uc_ViewPortIndex;
+
+    if (g_bReInitAllDynamicActors)
+    {
+        fn_vReInitAllDynamicActors();
+        g_bReInitAllDynamicActors = 0;
+    }
+    strcpy(szLevelName, szNewLevelName);
+    p_cDelimiter = strchr(szLevelName, '$');
+    if (p_cDelimiter == NULL)
+    {
+        fn_vSetNextLevelName(szNewLevelName);
+        fn_vChangeEngineMode(6);
+    }
+    else
+    {
+        *p_cDelimiter++ = 0;
+        if (_stricmp(szLevelName, fn_p_szGetLevelName()))
+        {
+            fn_vSetNextLevelName(szNewLevelName);
+            fn_vChangeEngineMode(6);
+        }
+        else
+        {
+            lSubMapNumber = fn_lAToI(p_cDelimiter);
+            if (lSubMapNumber != (long)((fn_lGetSubMapNumber() & 0xFFFF0000) >> 16))
+            {
+                hMaincharacter = MC_fn_hGetCharacterInMainCharacterNode(MC_fn_hGetFirstMainCharNode());
+                p_cDelimiter = strchr(++p_cDelimiter, '$');
+                if (p_cDelimiter == NULL)
+                    lEntryNumber = 0;
+                else
+                    lEntryNumber = fn_lAToI(++p_cDelimiter);
+                hNewPosition = GAM_fn_hGetSubMapPosition(lSubMapNumber, lEntryNumber);
+                if (hNewPosition)
+                {
+                    hSectorBeforeTeleport = M_GetMSHandle(hMaincharacter, SectInfo)->hCurrentSector;
+                    hGlobalMatrix = hMaincharacter->hGlobalMatrix;
+                    *hGlobalMatrix = *hNewPosition;
+                    if (hMaincharacter->hFatherDyn != gp_stDynamicWorld)
+                    {
+                        if (M_GetMSHandle(hMaincharacter, StandardGame)->ucPlatFormType)
+                        {
+                            HIE_tdstSuperObject* hWorld = gp_stDynamicWorld;
+                            HIE_M_vIsolate(hMaincharacter);
+                            HIE_M_vAddHead(hWorld, hMaincharacter);
+                        }
+                        else
+                        {
+                            HIE_tdstSuperObject* hWorld = gp_stDynamicWorld;
+                            HIE_M_vIsolate(hMaincharacter);
+                            HIE_M_vAddTail(hWorld, hMaincharacter);
+                        }
+                    }
+                    *(MAT_tdstTransformation*)SAI_fn_p_vGetTableValuePointerOf(&M_GetMSHandle(hMaincharacter, 3dData)->stGLIObjectMatrix, 0x32) = *hGlobalMatrix;
+                    fn_vInitOneObject(hMaincharacter->hLinkedObject.p_stCharacter, 3);
+                    HIE_fn_vComputeNewRelativeMatrix(hMaincharacter);
+                    MEC_fn_vImposeActorMatrix(hMaincharacter);
+                    for (uc_ViewPortIndex = 0; uc_ViewPortIndex < g_stEngineStructure.ucNumberOfPlayersInMultiMode; uc_ViewPortIndex++)
+                    {
+                        hCamera = CAM_fn_hGetActiveCamera(uc_ViewPortIndex);
+                        CAM_fn_vUpdateTargetPosition(M_GetMSHandle(hCamera, Cineinfo));
+                        fn_vInitAveragePositionDatasIfNecessary(M_GetMSHandle(hCamera, Cineinfo));
+                        MTH3D_M_vSetVectorElements(&stVertex, 0.0f, 2.0f, 2.0f);
+                        MAT_fn_vApplyOnVertex(&stVertex, hGlobalMatrix, &stVertex);
+                        CAM_fn_vForceCameraPos(hCamera, &stVertex);
+                        MTH3D_M_vSetVectorElements(&stTemp, 0.0f, 0.0f, 1.0f);
+                        CAM_fn_vForceCameraTgt(hCamera, (MTH3D_tdstVector *)&hGlobalMatrix->stTransformMatrix.stCol_3, &stTemp);
+                        CAM_fn_vForceBestPosition(hCamera);
+                    }
+                    hSectorAfterTeleport = M_GetMSHandle(hMaincharacter, SectInfo)->hCurrentSector;
+                    if (hSectorAfterTeleport != hSectorBeforeTeleport)
+                    {
+                        fn_vInitObjectsWhenPlayerChangeSector(hMaincharacter, hSectorAfterTeleport, hSectorBeforeTeleport);
+                        fn_vSetLevelName(szNewLevelName);
+                    }
+                }
+            }
+        }
+    }
 }

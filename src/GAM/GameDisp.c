@@ -6,7 +6,7 @@
 #include "GAM/ErrGame.h"
 
 extern unsigned long SCT_g_ulDisplayingAgos;
-extern void FUN_00436cb0(unsigned char _ucIndex);
+extern void fn_vDisplayFix(unsigned char _ucIndex);
 
 extern unsigned char g_ucDebugCamera;
 
@@ -127,6 +127,6 @@ void GAM_MultiVP_fn_vDisplayAllInOneViewPort(unsigned char _ucIndex)
         AGO_vReDisplayAllParts(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
     SCT_g_ulDisplayingAgos = 0;
     GLI_xSendListToViewport(&g_stEngineStructure.a_stViewportAttr[_ucIndex]);
-    FUN_00436cb0(_ucIndex);
+    fn_vDisplayFix(_ucIndex);
     CAM_vDisplayInfo();
 }

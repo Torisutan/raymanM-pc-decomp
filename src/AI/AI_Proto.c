@@ -1,23 +1,5 @@
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include <string.h>
 
 #include "AI.h"
@@ -37,23 +19,7 @@
 #include "MMG/CpaMmg.h"
 #include "AI/List.h"
 
-
-
 unsigned char AI_g_ucMemoryBlockUsed;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -81,11 +47,6 @@ unsigned char AI_g_ucMemoryBlockUsed;
 
 
 unsigned char AI_g_ucDynamicAlloc = FALSE;
-
-
-
-
-
 
 
 
@@ -126,7 +87,6 @@ void AI_fn_vFirstInit(void)
         g_ucAIModuleId = Erm_fn_ucInitErrMsg();
 }
 
-/* 0x004C6290 */
 ACP_tdxBool __cdecl fn_bDoIntelligencePerso(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     AI_tdstMind *p_stPerso = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
@@ -140,7 +100,6 @@ ACP_tdxBool __cdecl fn_bDoIntelligencePerso(HIE_tdstSuperObject *p_SuperObjPerso
         return FALSE;
 }
 
-/* 0x004C62C0 */
 ACP_tdxBool __cdecl fn_bDoReflexPerso(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     AI_tdstMind *p_stPerso = AI_M_stGetMindOfSuperObj(p_SuperObjPerso);
@@ -212,7 +171,6 @@ void fn_vReinitDesignerVariablesWithFlags(AI_tdstMind* p_stMind, tdeObjectTreeIn
     }
 }
 
-/* 0x004C6410 */
 void __cdecl ReinitDesignerVariables(AI_tdstMind *p_stMind)
 {
     if (p_stMind != NULL)
@@ -261,10 +219,6 @@ void __cdecl ReinitDesignerVariables(AI_tdstMind *p_stMind)
         }
     }
 }
-
-
-
-
 
 
 
@@ -347,7 +301,6 @@ void __cdecl AI_fn_vInsertDsgVarInSAI(AI_tdstMind *p_stMind)
   }
 }
 
-/* 0x004C6680 */
 void __cdecl fn_vReinitAIComport(AI_tdstMind *p_stMind)
 {
 
@@ -371,7 +324,6 @@ void __cdecl fn_vReinitAIComport(AI_tdstMind *p_stMind)
     }
 }
 
-/* 0x004C66C0 */
 void __cdecl fn_vReinitAI(AI_tdstMind *p_stMind)
 {
     if (p_stMind != NULL)
@@ -381,7 +333,6 @@ void __cdecl fn_vReinitAI(AI_tdstMind *p_stMind)
     }
 }
 
-/* 0x004C66E0 */
 void __cdecl fn_vReinitAIComportWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)
 {
     eObjIniType = eObjIniType;
@@ -390,7 +341,6 @@ void __cdecl fn_vReinitAIComportWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeIn
 
 void __cdecl fn_vReinitDesignerVariablesWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType);
 
-/* 0x004C66F0 */
 void __cdecl fn_vReinitAIWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObjIniType)
 {
     if (p_stMind != NULL)
@@ -403,7 +353,6 @@ void __cdecl fn_vReinitAIWithFlags(AI_tdstMind *p_stMind, tdeObjectTreeInit eObj
     }
 }
 
-/* 0x004C6720 */
 char *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
                                                  unsigned long ulSize)
 {
@@ -415,7 +364,6 @@ char *__cdecl fn_p_cSimulateAllocDsgMemBuffer(char **p_ptr,
     return p_cDsgMemBuffer;
 }
 
-/* 0x004C6750 */
 tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
     char **p_ptr, tdstDsgVar **p_p_stDsgVar, unsigned long ulSize)
 {
@@ -432,7 +380,6 @@ tdstDsgMem *__cdecl fn_p_stSimulateAllocDsgMem(
     return p_stDsgMem;
 }
 
-/* 0x004C6790 */
 tdstActionTableEntry *__cdecl fn_p_stSimulateAllocActionTableEntry(
     char **p_ptr,
     unsigned char ucActionTableNbEntry)
@@ -445,7 +392,6 @@ tdstActionTableEntry *__cdecl fn_p_stSimulateAllocActionTableEntry(
     return p_stActionTableEntry;
 }
 
-/* 0x004C67D0 */
 tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
     char **p_ptr,
     unsigned char ucActionTableNbEntry)
@@ -483,7 +429,6 @@ tdstActionTable *__cdecl fn_p_stSimulateAllocActionTable(
     return p_stActionTable;
 }
 
-/* 0x004C6840 */
 tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
     char **p_ptr, tdstScriptAI **p_p_stScriptAI,
     unsigned char ucActionTableNbEntry)
@@ -508,7 +453,6 @@ tdstIntelligence *__cdecl fn_p_stSimulateAllocIntelligence(
     return p_stIntelligence;
 }
 
-/* 0x004C6890 */
 void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
                                                        AI_tdstMind *p_stMindDst)
 {
@@ -628,4 +572,14 @@ void __cdecl fn_vSimulateMindAllocationFromAnotherMind(AI_tdstMind *p_stMindSrc,
             }
         }
     }
+}
+
+
+void fn_vSecondPassOfMindLoading(AI_tdxHandleToMind p_stMind, ACP_tdxBool _bPersoInFix, enum tdeObjectTreeInit_ _eObjectInit)
+{
+}
+
+
+void fn_vTestUnusedComport()
+{
 }

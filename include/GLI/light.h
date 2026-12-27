@@ -60,7 +60,7 @@ void			GLI_vGetLightNearFar ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal *p_
 void			GLI_vSetLightAlphas ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal xLittleAlpha, MTH_tdxReal xBigAlpha);
 void			GLI_vGetLightAlphas ( struct GLI_tdstLight_ *p_stLight , MTH_tdxReal *p_xLittleAlpha, MTH_tdxReal *p_xBigAlpha);
 
-long			GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight );
+short			GLI_lGetLightType(struct GLI_tdstLight_ *p_stLight );
 void			GLI_vSetLightType (struct GLI_tdstLight_ *p_stLight ,long lNewType);
 
 void			GLI_xGetLightBackgroundColor ( struct GLI_tdstLight_ *p_stLight , struct GEO_tdstColor_ *p_stColor ) ;

@@ -19,7 +19,7 @@ extern VID_tdstGeneral VID_g_stGeneralVideos;
 extern unsigned char g_ucVIDModuleId;
 extern char g_szCdRomExePath[];
 extern char *FUN_0050CB80(void);
-extern void FUN_004600D0(void);
+extern void __stdcall SND_fn_vKillAllObjectSound(void);
 extern void GAM_PC_fn_vPauseHandshake(void);
 extern GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
 extern unsigned char FUN_004243D0(struct IDirect3DTexture8 **pp_stTexture, unsigned long ulWidth, unsigned long ulHeight, unsigned char ucBPP);
@@ -202,7 +202,7 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     g_stVideoQuality.ucDisplayBPP = (unsigned char)GLI_fn_lDisplayModeBPP();
     gs_hStopVideo = IPT_fn_hGetEntryActionHandle("StopVideo");
     if (bStopSound)
-        FUN_004600D0();
+        SND_fn_vKillAllObjectSound();
     VIDSPE_fn_vSetVideoQuality(g_stVideoQuality.ucBPP, g_stVideoQuality.ucRealQuality);
     if (p_szDirectFileName == NULL)
     {

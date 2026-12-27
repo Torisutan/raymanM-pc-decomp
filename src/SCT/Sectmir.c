@@ -55,7 +55,7 @@ void __cdecl SCT_fn_vGetSymMatrixOfCameraInMirror(POS_tdstCompletePosition *_p_s
     MTH3D_M_vSetVectorElements(&stSymmetry.stCol_0, xXX, xXY, xXZ);
     MTH3D_M_vSetVectorElements(&stSymmetry.stCol_1, xXY, xYY, xYZ);
     MTH3D_M_vSetVectorElements(&stSymmetry.stCol_2, xXZ, xYZ, xZZ);
-    POS_fn_vSetRotationMatrix(&stReflection, &stSymmetry.stCol_0, &stSymmetry.stCol_1, &stSymmetry.stCol_2);
+    MAT_fn_vSetRotationVectors(&stReflection, &stSymmetry.stCol_0, &stSymmetry.stCol_1, &stSymmetry.stCol_2);
 
     MTH3D_M_vCopyVector(&stTrans, POS_fn_p_stGetTranslationVector(&stInvSource));
     MTH3D_M_vSubVector(&stReflected, &stTrans, _p_stPlanePoint);
@@ -127,7 +127,7 @@ int fn_iZCompare(void* arg1, void* arg2)
     return x;
 }
 
-extern unsigned char FUN_0042E4B0(void);
+extern unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void);
 extern void FUN_00424670(void);
 extern void FUN_00424860(void);
 extern struct GLI_tdstTexture_ *FUN_004248A0(void);
@@ -189,7 +189,7 @@ void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsol
         GLI_vFogOn();
     }
 
-    if (FUN_0042E4B0() >= 2)
+    if (GAM_MultiVP_fn_ucGetNumberOfPlayers() >= 2)
         shNbOfMirror = 0;
     else
         SCT_fn_vFindAllMirrorsInVisibleSector(_p_stVpt, _hSprObjSector, hHandleOfMirror, p_hHandleOfGeometricMirror, hSectorOfMirror, &shNbOfMirror);

@@ -18,7 +18,6 @@
 
 GMT_tdxHandleToGameMaterial gs_hMaterial = NULL;
 
-/* 0x0050A020 */
 void GEO_xMergeSpheres(
     MTH3D_tdstVector *p_stOutCenter, MTH_tdxReal *p_xOutRadius,
     MTH3D_tdstVector *p_stCenterA,   MTH_tdxReal  xRadiusA,
@@ -46,7 +45,6 @@ void GEO_xMergeSpheres(
     *p_xOutRadius = (xRadiusA + xDist + xRadiusB) * 0.5f;
 }
 
-/* 0x0050ED20 */
 void GEO_xGrowSphereWithPoint(
     MTH3D_tdstVector *p_stOutCenter, MTH_tdxReal *p_xOutRadius,
     MTH3D_tdstVector *p_stInCenter,  MTH_tdxReal  xInRadius,
@@ -79,7 +77,6 @@ void GEO_xComputeSpriteRadius(GEO_tdstIndexedSprite *p_stSprite, MTH_tdxReal *p_
     *p_xOutRadius = MTH_M_xSqrt(xW * xW + xH * xH);
 }
 
-/* 0x0050EE60 */
 void GEO_fn_vAddObjectToSphere(
     GEO_tdstGeometricObject *p_stObj,
     MTH3D_tdstVector        *p_stCenter,

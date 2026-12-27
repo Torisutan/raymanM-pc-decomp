@@ -136,7 +136,7 @@ extern void FUN_0042B910(long);
 extern void FUN_0042BAC0(long);
 extern void FUN_00441a90(void);
 extern void FUN_0040E4A0(void);
-extern void FUN_004600D0(void);
+extern void __stdcall SND_fn_vKillAllObjectSound(void);
 extern void fn_vDesInitDeadLoop(void);
 extern void fn_vStopEngineClock(void);
 extern void SPO_ReinitSuperimposedArray(void);
@@ -483,7 +483,7 @@ void fn_vDesInitLevelLoop(void)
     FUN_0040E4A0();
     GLI_g_d_xNoise = NULL;
     GLI_g_hQuadMaterial = NULL;
-    FUN_004600D0();
+    SND_fn_vKillAllObjectSound();
     FUN_00402EA0(0);
     fn_vDesInitDeadLoop();
     fn_vStopEngineClock();
@@ -506,4 +506,8 @@ void fn_vDesInitLevelLoop(void)
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hAlwaysActiveCharactersList);
     if (g_stEngineStructure.eEngineMode == 6)
         VID_fn_vPlayVideoIfAskedAfterLevel();
+}
+
+void __stdcall FUN_0056FD50(void *p_vUnknown)
+{
 }

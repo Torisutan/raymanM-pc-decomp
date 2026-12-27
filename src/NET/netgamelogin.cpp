@@ -330,3 +330,21 @@ bool CUnknown00595900::FUN_004AACC0(unsigned char *p_ucUnknown0, int *p_iUnknown
         return false;
     return true;
 }
+
+bool CUnknown00595900::FUN_004A9020(void (__stdcall *pf_vUnknown)(unsigned char, char *, char *, char *, char *, char *, char *, char *, int))
+{
+    m_poCallbacks->FUN_004A6360(pf_vUnknown);
+    return true;
+}
+
+bool CUnknown00595900::FUN_004A9040(void (__stdcall *pf_vUnknown)(unsigned char, int))
+{
+    m_poCallbacks->FUN_004A6380(pf_vUnknown);
+    return true;
+}
+
+bool CUnknown00595900::FUN_004A9060(void (__stdcall *pf_vUnknown)(unsigned char, int))
+{
+    m_poCallbacks->FUN_004A6390(pf_vUnknown);
+    return true;
+}

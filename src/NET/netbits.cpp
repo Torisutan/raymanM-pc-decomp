@@ -280,3 +280,8 @@ void CUnknown00544A40::FUN_00545010(unsigned char *p_ucData, unsigned int uiFirs
     if (uiNbBits)
         FUN_00544B60(this, *p_ucByte >> (8 - uiNbBits), uiNbBits);
 }
+
+unsigned char *fn_p_ucUnknown00544A40Data(CUnknown00544A40 *po_Bits)
+{
+    return po_Bits->m_oData.begin();
+}

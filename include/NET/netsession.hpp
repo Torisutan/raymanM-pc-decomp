@@ -613,7 +613,7 @@ void FUN_0054E500(const char *szText);
 void FUN_00548500(int iError);
 void FUN_0054E500(const char *szText);
 extern "C" bool __stdcall FUN_004A3E60(char *szText);
-void FUN_004AE720(void);
+int __stdcall FUN_004AE720(void);
 extern "C" bool __stdcall FUN_004A3EB0(void);
 
 #endif

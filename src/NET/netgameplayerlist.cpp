@@ -89,3 +89,9 @@ tdfnData CCallbackList::FUN_0055B930(unsigned char ucType)
     }
     return NULL;
 }
+
+CData::~CData()
+{
+    if (m_p_cData)
+        FUN_0049CB70(m_p_cData);
+}

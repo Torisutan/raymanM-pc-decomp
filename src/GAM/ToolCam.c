@@ -15,7 +15,6 @@
 
 #include "GAM/ZeMem.h"
 #define CAM_p_pGameMallocInHLM(sz)   fnp_vGameMallocInHLM((unsigned int)(sz))
-
 void CAM_fn_vLoadCameraConstants(void);
 
 tdstViewportManagement *CAM_fn_p_stGetViewPortManagement(long lViewport)
@@ -33,7 +32,6 @@ HIE_tdstSuperObject *__cdecl CAM_fn_hGetActiveCamera(long _lViewportNumber)
 	return (hViewport->hCamera);
 }
 
-/* 0x00437710 */
 void __cdecl CAM_fn_vAssignCameraToAViewport(long _lViewportNumber, void *_hCamera)
 {
 	tdxHandleToViewportManagement	hViewport;
@@ -85,7 +83,6 @@ void CAM_fn_vReInitCameras(void)
     }
 }
 
-/* 0x004377E0 */
 ACP_tdxBool __cdecl CAM_fn_bSuperObjectIsACamera(HIE_tdstSuperObject *hSuperObj)
 {
     if (hSuperObj->ulTypeOfLinkedObject != HIE_C_ulActor)
@@ -199,4 +196,8 @@ void CAM_fn_vActualizeAViewport(long _lViewport)
             GEO_fn_vComputeCameraParametersForCulling(&g_stEngineStructure.a_stViewportAttr[_lViewport], 10000.0f);
         }
     }
+}
+
+void CAM_vDisplayInfo(void)
+{
 }

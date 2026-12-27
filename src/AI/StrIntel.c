@@ -7,17 +7,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 #include <stddef.h>
 
 #include "acp_base.h"
@@ -38,7 +27,6 @@ void __cdecl fn_vOnAIErm_M_UpdateLastError(unsigned short FatalErrorNum, char *s
     Erm_M_UpdateLastError(AI, C_ucErmDefaultChannel, FatalErrorNum, C_lErmNoDebugData, C_ucErmOpenInfoWindow, C_ucAllowStopForDebug, szMsg);
 }
 
-/* 0x004E8670 */
 void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence)
 {
     (void) fn_ucChangeComportIntell(p_stIntelligence, (tdstComport *)M_GetNoComportInit(p_stIntelligence));
@@ -47,7 +35,6 @@ void __cdecl fn_vReinitComport(tdstIntelligence *p_stIntelligence)
 
 #include "AI/ActTable.h"
 
-/* 0x004E8690 */
 unsigned char __cdecl fn_ucChangeComportIntell(
     tdstIntelligence *p_stIntelligence,
     tdstComport      *p_stComport)
@@ -66,7 +53,6 @@ unsigned char __cdecl fn_ucChangeComportIntell(
     return TRUE;
 }
 
-/* 0x004E86D0 */
 unsigned char __cdecl fn_ucGetTreeNbParam(tdstNodeInterpret *p_stTree)
 {
     unsigned char ucNbParam = 0;
@@ -79,20 +65,4 @@ unsigned char __cdecl fn_ucGetTreeNbParam(tdstNodeInterpret *p_stTree)
         p_stTree++;
     }
     return (ucNbParam);
-}
-
-
-
-
-/* 0x004ECE40 */
-void fn_vPutInList(tdstList* p_List, HIE_tdstSuperObject* p_Perso)
-{
-
-    if (p_List->ucNbElt < p_List->ucMaxSize)
-    {
-        p_List->p_hTabElt[p_List->ucNbElt++] = p_Perso;
-    }
-
-    else
-        fn_vOnAIErm_M_UpdateLastError(14, NULL);
 }

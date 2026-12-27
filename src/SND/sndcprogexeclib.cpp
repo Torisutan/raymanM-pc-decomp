@@ -348,3 +348,11 @@ tdpfn_vLibFn usnd::CProgExecLib::fs_poGetFn(unsigned int uiFn)
     }
     return 0;
 }
+
+void usnd::CProgExecLib::fs_viSetTimer(CProgExecContext &ro_Context, unsigned char *p_ucParams)
+{
+}
+
+void usnd::CProgExecLib::fs_vKillTimer(CProgExecContext &ro_Context, unsigned char *p_ucParams)
+{
+}

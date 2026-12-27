@@ -2458,7 +2458,6 @@ void CreateType1204AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDir
     }
 }
 
-/* 0x00514870 */
 int __cdecl AGO_CompareVector(MTH3D_tdstVector *v1, MTH3D_tdstVector *v2)
 {
 	int i;
@@ -2469,7 +2468,6 @@ int __cdecl AGO_CompareVector(MTH3D_tdstVector *v1, MTH3D_tdstVector *v2)
 	return 1;
 }
 
-/* 0x005148A0 */
 void AGO_vTransformHandVector(MTH_tdxReal *Position, MTH_tdxReal *Direction)
 {
 	MTH_tdxReal other[3];
@@ -2668,7 +2666,7 @@ float g_a_fCirclingScale[16] =
 };
 extern void FUN_0051a0c0(GLD_tdstViewportAttributes *_p_stViewport, tdstCirclingSprites *p_stGroup);
 extern void FUN_0041AA40(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, void *hMaterial, float xSize, GLD_tdstViewportAttributes *p_stVpt, float xAnimTime, long bFading, float xAlphaA, float xAlphaB);
-extern long FUN_0041cd60(MTH3D_tdstVector *p_stPosition, void *hMaterial, float fScaleX, float fScaleY, float fU0, float fV0, float fU1, float fV1, GLD_tdstViewportAttributes *_p_stViewport, long lFlag);
+extern long GLI_vDrawWorldSpriteWithUVsOpt(MTH3D_tdstVector *p_stPosition, void *hMaterial, float fScaleX, float fScaleY, float fU0, float fV0, float fU1, float fV1, GLD_tdstViewportAttributes *_p_stViewport, long lFlag);
 
 int g_bAGO2TypesRegistered = 0;
 extern void AGO2_vFirstInitAndRegisterAGO2Types(void);
@@ -4180,7 +4178,6 @@ void AGO_vAddLogoPart(MTH_tdxReal parameter, void *hVisualMaterial)
     LogoMaterials[MTH_M_xRealToLong(parameter)] = hVisualMaterial;
 }
 
-/* 0x00519810 */
 void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDirection, MTH_tdxReal parameter)
 {
 
@@ -4242,7 +4239,6 @@ void AGO_vTrianglesInit(void)
     g_NbAGO_Triangles = 0;
 }
 
-/* 0x005199C0 */
 void AGO_vCreateTriangle(float c1[3], float c2[3], float c3[3], void *VisualMat,
                          float U1, float V1, float U2, float V2, float U3, float V3,
                          float DelayTime, unsigned long Parameter)
@@ -4290,7 +4286,6 @@ void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *_p_stViewport
                                float uvs[3][2],
                                void *pVisualMaterial);
 
-/* 0x00519AB0 */
 void AGO_vDisplayTriangles(GLD_tdstViewportAttributes *p_stVpt)
 {
     AGO_Triangles *p;
@@ -4560,7 +4555,7 @@ void FUN_0051a0c0(GLD_tdstViewportAttributes *_p_stViewport, tdstCirclingSprites
         lRow = lFrame >> 2;
         fU = (float)(lFrame - lRow * 4) * 0.25f;
         fV = (float)lRow * 0.25f;
-        FUN_0041cd60(&stPosition, p_stGroup->hMaterial, g_a_fCirclingScale[i], g_a_fCirclingScale[i], fU, fV, fU + 0.25f, fV + 0.25f, _p_stViewport, 1);
+        GLI_vDrawWorldSpriteWithUVsOpt(&stPosition, p_stGroup->hMaterial, g_a_fCirclingScale[i], g_a_fCirclingScale[i], fU, fV, fU + 0.25f, fV + 0.25f, _p_stViewport, 1);
     }
 }
 

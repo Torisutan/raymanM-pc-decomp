@@ -14,21 +14,18 @@
 extern int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject* _hSectorObject);
 extern int SECT_fn_bIsSectorNewlyInactive(HIE_tdstSuperObject* _hSectorObject);
 
-/* 0x0053C3D0 */
 void SECT_fn_vGetMinPointInBorder (SECT_tdxHandleOfSectorObject  _hSector,
 								   MTH3D_tdstVector				*_p_stMinPoint)
 {
     MTH3D_M_vCopyVector(_p_stMinPoint, &_hSector->stMinMaxPoints[0]);
 }
 
-/* 0x0053C3F0 */
 void SECT_fn_vGetMaxPointInBorder (SECT_tdxHandleOfSectorObject	 _hSector,
 								   MTH3D_tdstVector				*_p_stMaxPoint)
 {
     MTH3D_M_vCopyVector(_p_stMaxPoint, &_hSector->stMinMaxPoints[1]);
 }
 
-/* 0x0053C410 */
 void SECT_fn_vGetCenterOfBorder (SECT_tdxHandleOfSectorObject _hSector,
 								 MTH3D_tdstVector			 *_p_stCenter)
 {
@@ -48,7 +45,6 @@ struct SECT_tdstListOfDNMLights_* SECT_fn_hCreateElementLstDNMLights(void)
     return hDNMLightsElement;
 }
 
-/* 0x0053C4B0 */
 BOOL SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSectorObject _hSector)
 {
     MTH3D_tdstVector stMin, stMax;
@@ -68,7 +64,6 @@ BOOL SECT_fn_bIsInBorderBox (MTH3D_tdstVector *_p_stPosition, SECT_tdxHandleOfSe
     return TRUE;
 }
 
-/* 0x0053C540 */
 HIE_tdstSuperObject *__cdecl SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObject *SECT_hFatherSector,
                                                               MTH3D_tdstVector *p_stAbsolutePosition)
 {
@@ -145,7 +140,6 @@ HIE_tdstSuperObject *__cdecl SECT_fn_hResearchInWhatSectorIAm(HIE_tdstSuperObjec
     return hSectorWhereIAm;
 }
 
-/* 0x0053C690 */
 void SCT_fn_vTestChangeSectorWithHistory (MTH3D_tdstVector			 *_p_stBeforeAbsolutePosition,
                                           MTH3D_tdstVector			 *_p_stAfterAbsolutePosition,
                                           HIE_tdstSuperObject		**_p_hSectorSOWhereIWas)
@@ -200,41 +194,35 @@ void SCT_fn_vTestChangeSectorWithHistory (MTH3D_tdstVector			 *_p_stBeforeAbsolu
 
 }
 
-/* 0x0053C770 */
 void __cdecl SECT_fn_vIsolateCharListNode(void *_hNode)
 {
 
     LST2_M_DynamicIsolate((SECT_tdxHandleOfElementLstCharacter)_hNode);
 }
 
-/* 0x0053C7D0 */
 void __cdecl SECT_fn_vAddTailCharListNode(HIE_tdstSuperObject *hSector,
                                           SECT_tdxHandleOfElementLstCharacter hNode)
 {
     LST2_M_DynamicAddTail(&((SECT_tdstSector *)HIE_fn_hGetSuperObjectObject(hSector))->stListOfCharacters, hNode);
 }
 
-/* 0x0053C870 */
 void __cdecl SECT_fn_vAddHeadCharListNode(HIE_tdstSuperObject *hSector,
                                           SECT_tdxHandleOfElementLstCharacter hNode)
 {
     LST2_M_DynamicAddHead(&((SECT_tdstSector *)HIE_fn_hGetSuperObjectObject(hSector))->stListOfCharacters, hNode);
 }
 
-/* 0x0053C910 */
 void __cdecl SECT_fn_vAddTailDNMLightsListNode(HIE_tdstSuperObject *hSector,
                                                SECT_tdxHandleOfElementLstDNMLights hNode)
 {
     LST2_M_DynamicAddTail(&((SECT_tdstSector *)HIE_fn_hGetSuperObjectObject(hSector))->stListOfDNMLights, hNode);
 }
 
-/* 0x0053C9B0 */
 ACP_tdxBool SECT_fn_bIsThisSectorVirtual(HIE_tdstSuperObject *_hSprObjSector)
 {
     return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSprObjSector))->xVirtual;
 }
 
-/* 0x0053C9C0 */
 char fn_cGetSectorCameraType(HIE_tdstSuperObject *_hSector)
 {
     return ((SECT_tdxHandleOfSectorObject)HIE_fn_hGetSuperObjectObject(_hSector))->cCameraType;
@@ -351,4 +339,28 @@ void FUN_0053CB70(void)
 {
     if (g_ucSCTModuleId == 0xFF)
         g_ucSCTModuleId = Erm_fn_ucInitErrMsg();
+}
+
+void SECT_fn_vSetCharacterPointerInCharacterList(SECT_tdxHandleOfElementLstCharacter hCharacterElement, HIE_tdxHandleToSuperObject hSectorSuperObject)
+{
+    hCharacterElement->hPointerOfCharacter = hSectorSuperObject;
+}
+
+void SECT_fn_vSetHandleOfLightsInDNMLightsList(SECT_tdxHandleOfElementLstDNMLights hDNMLightsElement, struct GLI_tdstLight_ *hDNMLights)
+{
+    hDNMLightsElement->hDNMLights = hDNMLights;
+}
+
+SECT_tdxHandleOfElementLstCharacter SECT_fn_hCreateElementLstCharacter(void)
+{
+    SECT_tdxHandleOfElementLstCharacter hCharacterElement;
+
+    GEO_M_CPAMalloc(hCharacterElement, SECT_tdxHandleOfElementLstCharacter, sizeof(struct SECT_tdstListOfSOCharacters_), E_uwGEONotEnoughtMemory);
+    LST2_M_DynamicInitElement(hCharacterElement);
+    return hCharacterElement;
+}
+
+void SECT_fn_vIsolateDNMLightsListNode(SECT_tdxHandleOfElementLstDNMLights hNode)
+{
+    LST2_M_DynamicIsolate(hNode);
 }

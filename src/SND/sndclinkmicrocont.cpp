@@ -115,3 +115,14 @@ CLinkMicroCont &CLinkMicroCont::mfn_roGetInstance(void)
 CLinkMicroCont::~CLinkMicroCont()
 {
 }
+
+CLinkMicro *CLinkMicroCont::mfn_poGetLinkMicro(int s32_MicroId)
+{
+    CLinkMicro *po_Answer = NULL;
+    iterator oIt;
+
+    oIt = find(s32_MicroId);
+    if (oIt != end())
+        po_Answer = (*oIt).second;
+    return po_Answer;
+}

@@ -4,7 +4,7 @@ extern "C"
 {
 #include "SPO/HieExt.h"
 extern void HIE_fn_vUpdateGlobalMatrix(HIE_tdstSuperObject *hSO);
-extern void FUN_005298b0(struct DNM_stDynamics *p_stDynamics, MAT_tdstTransformation *p_stMatrix);
+extern void MEC_vImposeRotationMatrix(struct DNM_stDynamics *p_stDynamics, MAT_tdstTransformation *p_stMatrix);
 }
 
 CUnknown004A2060::CUnknown004A2060(unsigned long ulVarId, CUnknown005480F0 oFlag, unsigned char ucNumber, int iUnknown14, int iTimeOut)
@@ -160,7 +160,7 @@ void CUnknown004A2280::fv_vUnknown8(CUnknown00544800 *po_Bits)
     MS_tdxHandleToDynam h_Dynam = m_hSuperObject->hLinkedObject.p_stCharacter->h_Dynam;
 
     if (h_Dynam)
-        FUN_005298b0(fn_p_stDynamGetDynamics(h_Dynam), m_hSuperObject->hGlobalMatrix);
+        MEC_vImposeRotationMatrix(fn_p_stDynamGetDynamics(h_Dynam), m_hSuperObject->hGlobalMatrix);
     m_stOld = *m_hSuperObject->hGlobalMatrix;
 }
 
@@ -229,4 +229,9 @@ void CUnknown004A24D0::fv_vUnknown8(CUnknown00544800 *po_Bits)
 
     m_oUnknown24.FUN_004A36E0(m_oPosition, m_oSpeed, m_oUnknown, ulTime, DAT_007661E4->fv_lUnknown38());
     m_oUnknown24.FUN_004A3660(m_oPosition, m_oUnknown);
+}
+
+unsigned long CUnknown004A2060::FUN_004A2030(void)
+{
+    return m_iUnknown4;
 }

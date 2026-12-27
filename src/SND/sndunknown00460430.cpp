@@ -76,7 +76,7 @@ unsigned int FUN_00460560(const sstring &ro_Text)
     return ((((((((((((((unsigned int)c0 << 4) | c1) << 4) | c2) << 4) | c3) << 4) | c4) << 4) | c5) << 4) | c6) << 4) | c7;
 }
 
-extern "C" int __stdcall FUN_004607A0(const char *szName)
+extern "C" int __stdcall SND_fn_bLoadBank(const char *szName)
 {
     char szFile[0x400];
     char szPath[0x400];

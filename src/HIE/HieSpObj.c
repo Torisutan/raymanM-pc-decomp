@@ -26,7 +26,6 @@ unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_
 #include "MMG/CpaMmg.h"
 #include "MMG/ErrMmg.h"
 #include "ERM/CpaError.h"
-
 #include "GEO/GeoMem.h"
 #include <stdlib.h>
 #include <string.h>
@@ -47,7 +46,6 @@ long FUN_0040A8F0(HIE_tdxHandleToSuperObject _hSprObj)
     return _hSprObj != NULL;
 }
 
-/* 0x0040A900 */
 void HIE_fn_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj,
                                          void *_hObj,
                                          unsigned long _ulType)
@@ -62,7 +60,6 @@ void HIE_fn_vSetSuperObjectObjectAndType(HIE_tdstSuperObject *_hSprObj,
 
 extern ACP_tdxIndex g_xFixIndexSave;
 
-/* 0x0040A930 */
 void SPO_ReinitSuperimposedArray(void)
 {
     short xIndex;
@@ -77,7 +74,6 @@ void SPO_ReinitSuperimposedArray(void)
     g_xFixIndexSave = 0;
 }
 
-/* 0x0040A980 */
 HIE_tdstSuperObject * HIE_fn_hGetElementFormFixViewport(short xIndex)
 {
     if (xIndex < g_xFixIndex)
@@ -88,7 +84,6 @@ HIE_tdstSuperObject * HIE_fn_hGetElementFormFixViewport(short xIndex)
     return NULL;
 }
 
-/* 0x0040A9A0 */
 void HIE_fn_SO_vSetSuperimposedFlag(HIE_tdstSuperObject *_hSO)
 {
     if ((_hSO->ulFlags & HIE_C_Flag_ulSuperimposed) == HIE_C_Flag_ulSuperimposed)
@@ -105,7 +100,6 @@ void HIE_fn_SO_vSetSuperimposedFlag(HIE_tdstSuperObject *_hSO)
     }
 }
 
-/* 0x0040A9E0 */
 void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject *_hSO)
 {
     short xIndex;
@@ -137,7 +131,6 @@ void HIE_fn_SO_vClearSuperimposedFlag(HIE_tdstSuperObject *_hSO)
     }
 }
 
-/* 0x0040AAE0 */
 void HIE_fn_SO_SwitchSuperImposedTab(long lParam)
 {
     int i;
@@ -173,7 +166,6 @@ void HIE_fn_SO_SwitchSuperImposedTab(long lParam)
     }
 }
 
-/* 0x0040ABF0 */
 void HIE_fn_vSetSuperObjectExcluLight(HIE_tdstSuperObject *_hSprObj,
                                       unsigned char _bExcluLight)
 {
@@ -187,7 +179,6 @@ void HIE_fn_vSetSuperObjectExcluLight(HIE_tdstSuperObject *_hSprObj,
     }
 }
 
-/* 0x0040AC20 */
 void HIE_fn_vIsolate(HIE_tdstSuperObject *_hSprObj)
 {
 
@@ -271,7 +262,6 @@ HIE_tdxHandleToSuperObject HIE_fn_hForceGetSuperObjectPrevBrother(HIE_tdxHandleT
     return _hSprObj;
 }
 
-/* 0x0040AE00 */
 HIE_tdstSuperObject *HIE_fn_hGetChildNumber(HIE_tdstSuperObject *_hParent, long _lNumber)
 {
     HIE_tdstSuperObject *hChild;
@@ -281,7 +271,6 @@ HIE_tdstSuperObject *HIE_fn_hGetChildNumber(HIE_tdstSuperObject *_hParent, long 
     return hChild;
 }
 
-/* 0x0040AE20 */
 void HIE_fn_vInvalidateAllGlobalMatrices(void)
 {
     HIE_gs_lCurrentFrame++;
@@ -292,7 +281,6 @@ void HIE_fn_vInvalidateAllGlobalMatrices(void)
     }
 }
 
-/* 0x0040AE40 */
 void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject *_hSprObj)
 {
     if (_hSprObj->lLastComputeFrame == HIE_C_lCounterNotValid)
@@ -310,7 +298,6 @@ void HIE_fn_vInvalidateOneGlobalMatrix(HIE_tdstSuperObject *_hSprObj)
     }
 }
 
-/* 0x0040AE70 */
 void HIE_fn_vInitGlobalMatrixFrameCounter(long lValue)
 {
     if (lValue != HIE_C_lCounterNotValid)
@@ -319,7 +306,6 @@ void HIE_fn_vInitGlobalMatrixFrameCounter(long lValue)
         HIE_gs_lCurrentFrame = lValue + 1;
 }
 
-/* 0x0040AE90 */
 void HIE_fn_vPushMatrix(HIE_tdstSuperObject *hSprObj)
 {
     if (HIE_fn_bIsGlobalMatrixValid(hSprObj))
@@ -328,7 +314,7 @@ void HIE_fn_vPushMatrix(HIE_tdstSuperObject *hSprObj)
     }
     else
     {
-        POS_fn_vMulMatrixMatrix(
+        MAT_fn_vCompose(
             (POS_tdstCompletePosition *)hSprObj->hGlobalMatrix,
             (POS_tdstCompletePosition *)HIE_g_a_hMatrixStack[HIE_g_lNbMatrixInStack - 1],
             (POS_tdstCompletePosition *)hSprObj->hLocalMatrix);
@@ -337,24 +323,21 @@ void HIE_fn_vPushMatrix(HIE_tdstSuperObject *hSprObj)
     }
 }
 
-/* 0x0040AEF0 */
 void HIE_fn_vPushOnCameraMatrixStack(HIE_tdstSuperObject *_hSprObj)
 {
     HIE_fn_bPushOnCameraMatrixStack(_hSprObj->hLocalMatrix);
 }
 
-/* 0x0040AF00 */
 void HIE_fn_vComputeNewRelativeMatrix(HIE_tdstSuperObject *_hSprObj)
 {
     POS_tdstCompletePosition stTemp;
 
-    POS_fn_vInvertMatrix(&stTemp, (POS_tdstCompletePosition *)_hSprObj->hFatherDyn->hGlobalMatrix);
-    POS_fn_vMulMatrixMatrix((POS_tdstCompletePosition *)_hSprObj->hLocalMatrix,
+    MAT_fn_vInvert(&stTemp, (POS_tdstCompletePosition *)_hSprObj->hFatherDyn->hGlobalMatrix);
+    MAT_fn_vCompose((POS_tdstCompletePosition *)_hSprObj->hLocalMatrix,
                             &stTemp,
                             (POS_tdstCompletePosition *)_hSprObj->hGlobalMatrix);
 }
 
-/* 0x0040AF40 */
 void HIE_fn_vChangeFather(HIE_tdstSuperObject *_hSprObj,
                           HIE_tdstSuperObject *_hNewFather,
                           unsigned char _bAtHead)
@@ -369,10 +352,9 @@ void HIE_fn_vChangeFather(HIE_tdstSuperObject *_hSprObj,
     {
         HIE_M_vAddTail(_hNewFather, _hSprObj);
     }
-    HIE_fn_vComputeNewRelativeScaleMatrix(_hSprObj);
+    HIE_fn_vComputeNewRelativeMatrix(_hSprObj);
 }
 
-/* 0x0040B020 */
 void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject *_hSprObj)
 {
     HIE_tdstSuperObject *hChild;
@@ -380,10 +362,9 @@ void HIE_fn_vRefreshHierarchy(HIE_tdstSuperObject *_hSprObj)
     HIE_fn_vPushMatrix(_hSprObj);
     for (hChild = _hSprObj->hFirstElementDyn; hChild != NULL; hChild = hChild->hNextBrotherDyn)
         HIE_fn_vRefreshHierarchy(hChild);
-    HIE_fn_vPopMatrix();
+    HIE_fn_bPopMatrix();
 }
 
-/* 0x0040B050 */
 void HIE_fn_vInvalidateHierarchy(HIE_tdstSuperObject *_hSprObj)
 {
     HIE_tdstSuperObject *hChild;

@@ -78,3 +78,12 @@ void fn_vReInitAllDynamicAlwaysActiveState(void)
     for (hCharNode = fn_hGetFirstAlwaysActiveCharNode(); hCharNode; hCharNode = fn_hGetNextAlwaysActiveCharNode(hCharNode, 0))
         hCharNode->bDynamicAlwaysActive = 1;
 }
+
+
+HIE_tdxHandleToSuperObject fn_hGetCharacterInAlwaysActiveCharacterNode(tdxHandleToAlwaysActiveCharacterNode hCharNode)
+{
+    tdstAlwaysActiveCharacter *p_stCharNode;
+
+    p_stCharNode = (tdstAlwaysActiveCharacter *)hCharNode;
+    return p_stCharNode->hAlwActSuperObject;
+}

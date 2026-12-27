@@ -43,22 +43,11 @@ ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 
 
-
-
-
-
-
-
-
 #define C_xCorrectionVector MTH_C_Inv5
 
 #include "GAM/Actions/StdGame.h"
 #include "GAM/AlwAct.h"
 #include "SCT/SectExt.h"
-
-
-
-
 
 
 
@@ -90,7 +79,6 @@ unsigned long fn_ulSectInfoSizeOf(void)
 	return(sizeof(tdstSectInfo));
 }
 
-/* 0x00436EA0 */
 void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 {
 	if (p_stObject==NULL)
@@ -103,7 +91,6 @@ void __cdecl fn_vSectInfoAlloc(struct tdstEngineObject_ *p_stObject)
 }
 
 
-/* 0x00436F10 */
 MS_tdxHandleToSectInfo __cdecl fn_h_SectInfoRealAlloc(void)
 {
 	MS_tdxHandleToSectInfo h_SectInfo;
@@ -195,7 +182,6 @@ void __cdecl fn_vSectInfoInit(struct tdstEngineObject_ *p_stObject, enum tdeObje
 		}
 }
 
-/* 0x004370F0 */
 void fn_vSectInfoDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)
 {
 	if (p_stObject==NULL)
@@ -256,7 +242,6 @@ void fn_vSectInfoInitForSingleCharacter(HIE_tdxHandleToSuperObject hCharacter,st
 	fn_vInsertObjectInSectorList(hSectInfo->hCurrentSector,hCharacter);
 }
 
-/* 0x00437210 */
 void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter)
 {
 
@@ -276,7 +261,6 @@ void __cdecl fn_vInsertObjectInSectorList(HIE_tdstSuperObject *hSector, HIE_tdst
 }
 
 
-/* 0x00437270 */
 void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter)
 {
     MS_tdxHandleToMSLight hMSLight;
@@ -297,7 +281,6 @@ void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstS
 }
 
 
-/* 0x004372D0 */
 void __cdecl fn_vRemoveObjectInSectorList(HIE_tdstSuperObject *hCharacter)
 {
     SECT_fn_vIsolateCharListNode(M_GetMSHandle(hCharacter,SectInfo)->hNodeInSector);
@@ -430,7 +413,6 @@ void GAM_fn_vSectInfoTestChangeSectorForCharacter(HIE_tdstSuperObject * _hCharac
     MTH3D_M_vCopyVector(&p_stSectInfo->stPreviousPosition, &stCurrentPosition);
 }
 
-/* 0x0043B530 */
 POS_tdstCompletePosition *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long lEntry)
 {
     long lSubMapNumber;
@@ -443,4 +425,10 @@ POS_tdstCompletePosition *__cdecl GAM_fn_hGetSubMapPosition(long lSubMap, long l
             return p_stLink->p_stPosition;
     }
     return NULL;
+}
+
+
+void __cdecl fn_vSectInfoSetCurrentSector(MS_tdxHandleToSectInfo h_SectInfo, HIE_tdstSuperObject *hCurrentSector)
+{
+    h_SectInfo->hCurrentSector = hCurrentSector;
 }

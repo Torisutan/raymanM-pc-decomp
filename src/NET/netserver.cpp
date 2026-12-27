@@ -201,3 +201,8 @@ void CUnknown005986F0::fv_vUnknown54(unsigned long ulPlayer)
     m_ulUnknown30 = 0;
     CUnknown00598678::fv_vUnknown44(ulPlayer);
 }
+
+void tdstUnknown00548100::FUN_0054EF70(void)
+{
+    m_po_Bits = new CUnknown00544A40(*m_po_Bits);
+}

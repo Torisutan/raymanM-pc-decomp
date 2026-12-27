@@ -11,3 +11,13 @@ void usnd::CProgramContext::f_vSetVarAccess(CVarAccess *po_First, CVarAccess *po
     m_poVarAccess04 = po_First;
     m_poVarAccess08 = po_Second;
 }
+
+usnd::CVarAccess *usnd::CProgramContext::f_poGetVarAccess04(void)
+{
+    return m_poVarAccess04;
+}
+
+usnd::CVarAccess *usnd::CProgramContext::f_poGetVarAccess08(void)
+{
+    return m_poVarAccess08;
+}

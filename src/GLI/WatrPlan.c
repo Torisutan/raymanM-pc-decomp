@@ -86,7 +86,6 @@ char GLI_fn_SinusEffect_cIsSecondViewportAffected(void)
     return g_cSinusEffectFlag & 1;
 }
 
-/* 0x00415E30 */
 void __cdecl GLI_fn_SinusEffect_vSetFreq(long _lXFreq, long _lYFreq, long _lZFreq)
 {
     a3_lSinEffectFreq[0] = _lXFreq;
@@ -103,7 +102,6 @@ void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq)
     a3_lSinEffectFreqRLI[2] = _lZFreq;
 }
 
-/* 0x00415E70 */
 void __cdecl GLI_fn_SinusEffect_vSetAmplitude(MTH3D_tdstVector *_p_stAmpVector)
 {
     MTH3D_M_vCopyVector(&stSinEffectAmp, _p_stAmpVector);
@@ -244,4 +242,28 @@ void __cdecl GLI_vInitWaterplaneModule(void)
     xSinusEffectDepthStart = 0x41200000;
     g_cSinusEffectState = 0;
     g_cSinusEffectFlag = 0;
+}
+
+void GLI_vSetSinusEffectOnRLIAmp(MTH_tdxReal xRed, MTH_tdxReal xGreen, MTH_tdxReal xBlue)
+{
+}
+
+void GLI_vSetSinusEffectOnRLIBase(MTH_tdxReal xRed, MTH_tdxReal xGreen, MTH_tdxReal xBlue)
+{
+}
+
+void GLI_vSetWaterplane(struct GLD_tdstViewportAttributes_ *p_stVpt, MTH3D_tdstVector *p_stNormale, MTH_tdxReal xDistance)
+{
+}
+
+void GLI_vSetWaterplaneOn()
+{
+}
+
+void GLI_vSetWaterplaneOff()
+{
+}
+
+void GLI_vWaterplaneDisable2DSinus()
+{
 }

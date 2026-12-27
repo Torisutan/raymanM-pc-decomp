@@ -19,7 +19,6 @@
 
 unsigned long       fn_ulDetermineUsefulDT(void);
 
-/* 0x00505160 */
 void fnv_MoveAToB
 (
     HIE_tdstSuperObject *p_SuperObjPerso,
@@ -63,7 +62,6 @@ void fnv_MoveAToB
     MTH3D_M_vAddVector(_p_stDest, &stTempVector, _p_stCurrent);
 }
 
-/* 0x00505330 */
 void fnv_TurnAWithB
 (
     HIE_tdstSuperObject *p_SuperObjPerso,
@@ -388,7 +386,7 @@ unsigned char __cdecl fn_ucCamCinePosATgtBTurnPosH(HIE_tdstSuperObject *p_SuperO
     MTH3D_M_vCopyVector(&stCurrentCameraPos, &HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso)->stTransformMatrix.stCol_3);
 
     p_stPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso);
-    POS_fn_vGetRotationMatrix(p_stPersoGlobalMatrix, &stTempVector, &stTempVector, &stAxis);
+    MAT_fn_vGetRotationVectors(p_stPersoGlobalMatrix, &stTempVector, &stTempVector, &stAxis);
 
     MTH3D_M_vCopyVector(&stTempVector, fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso));
     fnv_TurnAWithB
@@ -433,7 +431,7 @@ unsigned char __cdecl fn_ucCamCinePosATgtBTurnPosV(HIE_tdstSuperObject *p_SuperO
     MTH3D_M_vCopyVector(&stCurrentCameraPos, &HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso)->stTransformMatrix.stCol_3);
 
     p_stPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso);
-    POS_fn_vGetRotationMatrix(p_stPersoGlobalMatrix, &stAxis, &stTempVector, &stTempVector);
+    MAT_fn_vGetRotationVectors(p_stPersoGlobalMatrix, &stAxis, &stTempVector, &stTempVector);
 
     MTH3D_M_vCopyVector(&stTempVector, fn_p_stGetActionParamp_stVertex(0, p_SuperObjPerso));
     fnv_TurnAWithB
@@ -478,7 +476,7 @@ unsigned char __cdecl fn_ucCamCinePosATgtBTurnTgtH(HIE_tdstSuperObject *p_SuperO
     MTH3D_M_vCopyVector(&stCurrentCameraPos, &HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso)->stTransformMatrix.stCol_3);
 
     p_stPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso);
-    POS_fn_vGetRotationMatrix(p_stPersoGlobalMatrix, &stTempVector, &stTempVector, &stAxis);
+    MAT_fn_vGetRotationVectors(p_stPersoGlobalMatrix, &stTempVector, &stTempVector, &stAxis);
 
     MTH3D_M_vCopyVector(&stTempVector, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
     fnv_TurnAWithB
@@ -524,7 +522,7 @@ unsigned char __cdecl fn_ucCamCinePosATgtBTurnTgtV(HIE_tdstSuperObject *p_SuperO
     MTH3D_M_vCopyVector(&stCurrentCameraPos, &HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso)->stTransformMatrix.stCol_3);
 
     p_stPersoGlobalMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso);
-    POS_fn_vGetRotationMatrix(p_stPersoGlobalMatrix, &stAxis, &stTempVector, &stTempVector);
+    MAT_fn_vGetRotationVectors(p_stPersoGlobalMatrix, &stAxis, &stTempVector, &stTempVector);
 
     MTH3D_M_vCopyVector(&stTempVector, fn_p_stGetActionParamp_stVertex(1, p_SuperObjPerso));
     fnv_TurnAWithB

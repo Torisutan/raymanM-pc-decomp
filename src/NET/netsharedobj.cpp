@@ -7,7 +7,6 @@ extern "C"
 extern struct tdstEngineObject_ *fn_p_stFindObjectByItsPersonalType(tdObjectType otPersonalType, HIE_tdxHandleToSuperObject p_stSuperObject);
 extern void fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType);
 extern void FUN_004403d0(const char *szName, const char *szText);
-extern unsigned long FUN_004e3ee0(MS_tdxHandleToStandardGame h_StandardGame);
 extern struct HIE_tdstSuperObject_ *FUN_0043eb50(unsigned long ulType, HIE_tdxHandleToSuperObject hWorld, HIE_tdxHandleToSuperObject hGenerator, long lUnknown2, MAT_tdstTransformation *p_stMatrix);
 extern int FUN_0049B730(void);
 }
@@ -277,7 +276,7 @@ CUnknown004A2F40::CUnknown004A2F40(CUnknown004A1F30 *po_Vars, HIE_tdxHandleToSup
 
     int iUnknown = p_stObject->h_Unknown_2C->cUnknown04 == 9;
 
-    FUN_00545340(FUN_004e3ee0(FUN_004A30B0()->h_StandardGame), iUnknown, oFlags, &oBits);
+    FUN_00545340(fn_otStandardGameGetModelType(FUN_004A30B0()->h_StandardGame), iUnknown, oFlags, &oBits);
 }
 
 CUnknown004A2F40::CUnknown004A2F40(unsigned long ulType, unsigned long ulId, CUnknown00544800 *po_Bits)
@@ -353,7 +352,7 @@ CUnknown004A3320::CUnknown004A3320(CUnknown004A1F30 *po_Vars, HIE_tdxHandleToSup
         iUnknown = 1;
     else if ((unsigned char)p_stObject->h_Unknown_2C->cUnknown04 == FUN_0049B730())
         iUnknown = 5;
-    FUN_00545240(FUN_004e3ee0(p_stObject->h_StandardGame), iUnknown, oFlags, szName);
+    FUN_00545240(fn_otStandardGameGetModelType(p_stObject->h_StandardGame), iUnknown, oFlags, szName);
 }
 
 bool CUnknown004A3320::fv_bUnknownC(bool bUnknown)

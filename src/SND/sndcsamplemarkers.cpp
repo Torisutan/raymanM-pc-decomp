@@ -118,3 +118,8 @@ void usnd::CUnknown00486080::FUN_004A6360(unsigned int uiPos)
 {
     m_uiPos = uiPos;
 }
+
+unsigned int usnd::CUnknown00486080::f_uiGetPos(void)
+{
+    return m_uiPos;
+}

@@ -402,13 +402,13 @@ void fn_v_TranslateOneCharacterImmediateTeleportation(HIE_tdstSuperObject* _hPer
 }
 
 void FUN_00449AF0(HIE_tdstSuperObject* _hPerso, MAT_tdstTransformation* _p_Transformation);
-void FUN_00449BE0(HIE_tdstSuperObject* _hPerso, MAT_tdstTransformation* _p_Transformation);
+void fn_v_RotateOneSpoLinkedToOneSPO(HIE_tdstSuperObject* _hPerso, MAT_tdstTransformation* _p_Transformation);
 void fn_v_RotateOneCharacterLinkedToOneSPO(HIE_tdstSuperObject* _hPerso, MAT_tdstTransformation* _p_Transformation)
 {
     if (_hPerso->hLinkedObject.p_stCharacter->h_Dynam)
         FUN_00449AF0(_hPerso, _p_Transformation);
     else
-        FUN_00449BE0(_hPerso, _p_Transformation);
+        fn_v_RotateOneSpoLinkedToOneSPO(_hPerso, _p_Transformation);
 }
 
 void FUN_00449AF0(HIE_tdstSuperObject* _hPerso, MAT_tdstTransformation* _p_Transformation)

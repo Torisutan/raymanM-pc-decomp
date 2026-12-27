@@ -43,6 +43,8 @@ def _read_coff(path):
         value, secnum, typ, sclass, naux = struct.unpack_from("<iHHBB", raw, 8)
         symbols.append(dict(name=sym_name(raw), value=value, secnum=secnum,
                             typ=typ, sclass=sclass, idx=i))
+        if sclass == 3 and naux and value == 0 and 0 < secnum <= nsec and "select" not in sections[secnum - 1]:
+            sections[secnum - 1]["select"] = data[off + 18 + 14]  # COMDAT: 1 = defined once, 2 = any copy (inline)
         i += 1 + naux
     return data, sections, symbols
 

@@ -28,3 +28,7 @@ void FUN_004638F0(void)
     FUN_0046E920();
     FUN_0046E590();
 }
+
+void CUnknown00463840::FUN_00402EA0(void)
+{
+}

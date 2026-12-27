@@ -47,7 +47,6 @@ float GEO_xGetZFarTransparencyZone(void)
     return GEO_g_xZFarTransparencyZone;
 }
 
-/* 0x0050E120 */
 void GEO_vSetZFarTransparencyZone(MTH_tdxReal _xZ)
 {
     GEO_g_xZFarTransparencyZone = _xZ;
@@ -86,13 +85,13 @@ long _lCullingResult
     if (p_stMatrix->eType == MAT_eTransform_Scale || p_stMatrix->eType == MAT_eTransform_Zoom || p_stMatrix->eType == MAT_eTransform_RotationScale || p_stMatrix->eType == MAT_eTransform_RotationZoom || p_stMatrix->eType == MAT_eTransform_ComplexRotationScale)
     {
 
-        xRadius = MTH_M_xMul(xRadius,POS_fn_xGetMaxScale(p_stMatrix));
+        xRadius = MTH_M_xMul(xRadius,MAT_fn_xGetMaxScale(p_stMatrix));
     }
 
     p_stSpecifAttrib3D = (GLI_tdstSpecificAttributesFor3D *) p_stVpt -> p_vSpecificToXD;
     hCamera = p_stSpecifAttrib3D->p_stCam;
 
-    POS_fn_vMulMatrixVertex (&stCenter,p_stMatrix,p_stShereCenter);
+    MAT_fn_vApplyOnVertex (&stCenter,p_stMatrix,p_stShereCenter);
 
     _lCullingResult |= GEO_C_lCullingIntersect;
 
@@ -226,7 +225,6 @@ void GEO_fn_vComputeCameraParametersForCulling(GLD_tdstViewportAttributes* p_stV
     GEO_g_xZFar = _xZFar;
 }
 
-/* 0x0050E510 */
 long GEO_lCullingSphereNoMMM(
     GLD_tdstViewportAttributes *p_stVpt,
     MTH3D_tdstVector        *p_stShereCenter,
@@ -398,7 +396,6 @@ long						_lCullingResult)
     return _lCullingResult;
 }
 
-/* 0x0050ECC0 */
 long GEO_lCullingSphere(
     GLD_tdstViewportAttributes *p_stVpt,
     MTH3D_tdstVector        *p_stSphereCenter,
@@ -407,7 +404,7 @@ long GEO_lCullingSphere(
     long                     _lCullingresult)
 {
     POS_tdstCompletePosition stCombined;
-    POS_fn_vMulMatrixMatrix(
+    MAT_fn_vCompose(
         &stCombined,
         &((GLI_tdstSpecificAttributesFor3D *) p_stVpt->p_vSpecificToXD)->p_stCam->stMatrix,
         p_stMatrix);

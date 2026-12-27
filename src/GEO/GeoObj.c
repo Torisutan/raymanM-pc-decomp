@@ -38,7 +38,6 @@ void GEO_vCreateElementIndexedTriangles(GEO_tdstGeometricObject* hObject, short*
     hObject->d_stListOfElements[xElementToBuild] = GEO_p_stAllocElementIndexedTriangles(xNbFaces, xNbElementUV, xNbUVStages);
 }
 
-/* 0x0050D160 */
 void GEO_xComputeNormalWeightedBySurf(
     MTH3D_tdstVector *p_stPResult,
     MTH3D_tdstVector *p_stPA,
@@ -53,7 +52,6 @@ void GEO_xComputeNormalWeightedBySurf(
     MTH3D_M_vCrossProductVectorWithoutBuffer(p_stPResult, &stEdgeAB, &stEdgeAC);
 }
 
-/* 0x0050D220 */
 void GEO_xComputeObjectNormals(GEO_tdstGeometricObject *p_stObj)
 {
     MTH3D_tdstVector *p_stVertex, *p_stLastVertex, stNormalResult;
@@ -248,7 +246,6 @@ void GEO_vCreateGeometricObject(
     (*p_hObject)->xNbEdges = 0;
 }
 
-/* 0x0050DB20 */
 void GEO_vSetPointOfObject(
     ACP_tdxHandleOfObject hObject,
     MTH3D_tdstVector *p_stPoint,
@@ -257,7 +254,6 @@ void GEO_vSetPointOfObject(
     *(hObject->d_stListOfPoints + xIndexOfPoint) = *p_stPoint;
 }
 
-/* 0x0050DB50 */
 void GEO_vGetPointOfObject(
     ACP_tdxHandleOfObject hObject,
     MTH3D_tdstVector *p_stPoint,
@@ -266,21 +262,20 @@ void GEO_vGetPointOfObject(
     *p_stPoint = *(hObject->d_stListOfPoints + xIndexOfPoint);
 }
 
-extern void FUN_0050d7a0(ACP_tdxHandleOfObject hObject);
+extern void GEO_xComputeIndexUsedByElements(ACP_tdxHandleOfObject hObject);
 extern void FUN_004158A0(ACP_tdxHandleOfObject hObject);
 void GEO_vEndModifyObject(ACP_tdxHandleOfObject hObject)
 {
     GEO_xComputeObjectNormals(hObject);
-    FUN_0050d7a0(hObject);
+    GEO_xComputeIndexUsedByElements(hObject);
     GEO_vComputeObjectListOfParallelBox(hObject);
     FUN_004158A0(hObject);
 
     hObject->xBoudingSphereCenter = hObject->d_stListOfPoints[0];
     hObject->xBoudingSphereRadius = 0.0f;
-    GEO_xComputeObjectSphereBox(hObject, &hObject->xBoudingSphereCenter, &hObject->xBoudingSphereRadius);
+    GEO_fn_vAddObjectToSphere(hObject, &hObject->xBoudingSphereCenter, &hObject->xBoudingSphereRadius);
 }
 
-/* 0x0050DBD0 */
 void
 GEO_vGetNormalOfGeometricObjectElement
 (
@@ -394,7 +389,6 @@ ACP_tdxBool GEO_vGetFaceSurfaceSpeed(ACP_tdxHandleOfObject hObject,
 	return 1;
 }
 
-/* 0x0050DF70 */
 void GEO_vCreateObjectListOfParallelBox(
     ACP_tdxHandleOfObject hObject,
     ACP_tdxIndex          xNumberOfParallelBoxes)
@@ -416,7 +410,6 @@ void GEO_vCreateObjectListOfParallelBox(
     }
 }
 
-/* 0x0050E000 */
 void GEO_vComputeObjectListOfParallelBox(ACP_tdxHandleOfObject hObject)
 {
     ACP_tdxIndex xIndex;
@@ -427,7 +420,6 @@ void GEO_vComputeObjectListOfParallelBox(ACP_tdxHandleOfObject hObject)
         GEO_vComputeObjectParallelBox(hObject, xIndex);
 }
 
-/* 0x0050E040 */
 GEO_tdxHandleToParallelBox GEO_hGetParallelBox(
     ACP_tdxHandleOfObject hObject,
     ACP_tdxIndex          xParallelBox)

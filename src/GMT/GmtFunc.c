@@ -29,12 +29,6 @@ void GMT_fn_vDestroyFor3DOS(GMT_tdstGameMaterial* hGameMat)
     HMU_fn_vFree((void**)&hGameMat, 0);
 }
 
-/* 0x00402F80 */
-GMT_tdstCollideMaterial* GMT_fn_hGetCollideMaterial(GMT_tdstGameMaterial* hGameMat)
-{
-    return hGameMat->hCollideMaterial;
-}
-
 /* 0x00403010 */
 MTH3D_tdstVector* GMT_fn_p_stGetCollideMaterialDirectionHandle(GMT_tdstCollideMaterial* hCollideMaterial)
 {

@@ -408,3 +408,38 @@ void clFriendsCB::fv_vUnknown16(unsigned char ucUnknown0, int iUnknown1, int iUn
     if (m_pf_vUnknown16)
         m_pf_vUnknown16(ucUnknown0, iUnknown1, iUnknown2, iUnknown3, iUnknown4);
 }
+
+void clSessionCB::FUN_004A6360(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+{
+    m_pf_vUnknown0 = pf_vUnknown;
+}
+
+void clSessionCB::FUN_004A6380(void (__stdcall *pf_vUnknown)(unsigned char, int, char *, int))
+{
+    m_pf_vUnknown2 = pf_vUnknown;
+}
+
+void clSessionCB::FUN_004A6390(void (__stdcall *pf_vUnknown)(int))
+{
+    m_pf_vUnknown3 = pf_vUnknown;
+}
+
+void clSessionCB::FUN_004A63A0(void (__stdcall *pf_vUnknown)(int, char *, int))
+{
+    m_pf_vUnknown4 = pf_vUnknown;
+}
+
+void clSessionCB::FUN_004A63B0(void (__stdcall *pf_vUnknown)(char *, int, int, int, int, int, int, char *, int, char *, char *))
+{
+    m_pf_vUnknown5 = pf_vUnknown;
+}
+
+void clSessionCB::FUN_004A63C0(void (__stdcall *pf_vUnknown)(int, int))
+{
+    m_pf_vUnknown6 = pf_vUnknown;
+}
+
+void clSessionCB::FUN_004A63D0(void (__stdcall *pf_vUnknown)(unsigned char, int, int))
+{
+    m_pf_vUnknown7 = pf_vUnknown;
+}

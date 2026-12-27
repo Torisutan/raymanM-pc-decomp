@@ -151,3 +151,8 @@ void usnd::CActorResData::fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs)
             ro_Objs.push_back(po_Obj);
     }
 }
+
+void usnd::CActorResData::FUN_004A5F20(CVarAccess *po_VarAccess)
+{
+    m_poVarAccess = po_VarAccess;
+}

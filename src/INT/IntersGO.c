@@ -22,7 +22,6 @@
 
 unsigned long g_xMask = 0;
 
-/* 0x0050A5E0 */
 void INT_fn_vViewAndAddFaceElementInList ( ACP_tdxIndex xNbMaxElements,
                                            ACP_tdxIndex *p_xNbElements,
                                            GLI_tdstDataOfElement *d_stDataOfElement,
@@ -1011,8 +1010,8 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( COL_tdstCollideObject *p
   ACP_tdxIndex xVertexIndex;
   ACP_tdxIndex xEdgeIndex;
 
-  xScale1 = POS_fn_xGetMaxScale ( _p_stMatrix1 );
-  xScale2 = POS_fn_xGetMaxScale ( _p_stMatrix2 );
+  xScale1 = MAT_fn_xGetMaxScale ( _p_stMatrix1 );
+  xScale2 = MAT_fn_xGetMaxScale ( _p_stMatrix2 );
 
   for ( xElementIndex1 = 0 ; xElementIndex1 < p_stGeomObj1->xNbElements ; xElementIndex1++ )
   {
@@ -1026,7 +1025,7 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( COL_tdstCollideObject *p
 
           p_stIndexedSphere1 = p_stElementSpheres1->d_stListOfSpheres + xDataElementIndex1;
 
-          POS_fn_vMulMatrixVertex (& stCenter1 , _p_stMatrix1 , p_stGeomObj1 -> d_stListOfPoints + p_stIndexedSphere1 -> xCenterPoint);
+          MAT_fn_vApplyOnVertex (& stCenter1 , _p_stMatrix1 , p_stGeomObj1 -> d_stListOfPoints + p_stIndexedSphere1 -> xCenterPoint);
 
           for ( xElementIndex2 = 0 ; xElementIndex2 < p_stGeomObj2->xNbElements ; xElementIndex2++ )
           {
@@ -1040,7 +1039,7 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( COL_tdstCollideObject *p
 
                   p_stIndexedSphere2 = p_stElementSpheres2->d_stListOfSpheres + xDataElementIndex2;
 
-                  POS_fn_vMulMatrixVertex (& stCenter2 , _p_stMatrix2 , p_stGeomObj2 -> d_stListOfPoints + p_stIndexedSphere2 -> xCenterPoint);
+                  MAT_fn_vApplyOnVertex (& stCenter2 , _p_stMatrix2 , p_stGeomObj2 -> d_stListOfPoints + p_stIndexedSphere2 -> xCenterPoint);
 
                   if (INT_fn_bIntersectSphereWithSphere (& stCenter1 , MTH_M_xMul (p_stIndexedSphere1 -> xRadius , xScale1) ,
                                                          & stCenter2 , MTH_M_xMul (p_stIndexedSphere2 -> xRadius , xScale2)))
@@ -1055,11 +1054,11 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( COL_tdstCollideObject *p
               case GEO_C_xElementAlignedBoxes :
                {
 
-                POS_fn_vInvertMatrix( &stInvMatrix2, _p_stMatrix2 );
+                MAT_fn_vInvert( &stInvMatrix2, _p_stMatrix2 );
 
-                POS_fn_vMulMatrixMatrix( &st12TransformMatrix, &stInvMatrix2, _p_stMatrix1 );
+                MAT_fn_vCompose( &st12TransformMatrix, &stInvMatrix2, _p_stMatrix1 );
 
-                POS_fn_vMulMatrixVertex ( &stCenter1in2, &st12TransformMatrix, p_stGeomObj1->d_stListOfPoints + p_stIndexedSphere1->xCenterPoint );
+                MAT_fn_vApplyOnVertex ( &stCenter1in2, &st12TransformMatrix, p_stGeomObj1->d_stListOfPoints + p_stIndexedSphere1->xCenterPoint );
 
                 p_stElementAlignedBoxes2 = (GEO_tdstElementAlignedBoxes *)(p_stGeomObj2->d_stListOfElements[xElementIndex2]);
 
@@ -1090,11 +1089,11 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( COL_tdstCollideObject *p
       case GEO_C_xElementAlignedBoxes :
        {
 
-        POS_fn_vInvertMatrix( &stInvMatrix2, _p_stMatrix2 );
+        MAT_fn_vInvert( &stInvMatrix2, _p_stMatrix2 );
 
-        POS_fn_vMulMatrixMatrix( &st12TransformMatrix, &stInvMatrix2, _p_stMatrix1 );
+        MAT_fn_vCompose( &st12TransformMatrix, &stInvMatrix2, _p_stMatrix1 );
 
-        POS_fn_vInvertMatrix( &st21TransformMatrix, &st12TransformMatrix );
+        MAT_fn_vInvert( &st21TransformMatrix, &st12TransformMatrix );
 
         p_stElementAlignedBoxes1 = (GEO_tdstElementAlignedBoxes *)(p_stGeomObj1->d_stListOfElements[xElementIndex1]);
 
@@ -1115,7 +1114,7 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( COL_tdstCollideObject *p
 
                   p_stIndexedSphere2 = p_stElementSpheres2->d_stListOfSpheres + xDataElementIndex2;
 
-                  POS_fn_vMulMatrixVertex ( &stCenter2in1, &st21TransformMatrix, p_stGeomObj2->d_stListOfPoints + p_stIndexedSphere2->xCenterPoint );
+                  MAT_fn_vApplyOnVertex ( &stCenter2in1, &st21TransformMatrix, p_stGeomObj2->d_stListOfPoints + p_stIndexedSphere2->xCenterPoint );
 
                   if (INT_fn_bIntersectSphereWithBox ( &stCenter2in1, MTH_M_xDiv ( MTH_M_xMul ( p_stIndexedSphere2->xRadius, xScale2 ), xScale1 ),
                                                        p_stGeomObj1->d_stListOfPoints + p_stIndexedAlignedBox1->xMinPoint,
@@ -1142,7 +1141,7 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( COL_tdstCollideObject *p
                   for ( xVertexIndex = 0 ; xVertexIndex < COL_C_xNbVerticesPerBox ; xVertexIndex++ )
                   {
 
-                    POS_fn_vMulMatrixVertex ( &(a8_st8VBox2in1[xVertexIndex]), &st21TransformMatrix, &(a8_st8VBox2[xVertexIndex]) );
+                    MAT_fn_vApplyOnVertex ( &(a8_st8VBox2in1[xVertexIndex]), &st21TransformMatrix, &(a8_st8VBox2[xVertexIndex]) );
                   }
 
                   for ( xEdgeIndex = 0 ; xEdgeIndex < COL_C_xNbEdgesPerBox ; xEdgeIndex++ )
@@ -1167,7 +1166,7 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( COL_tdstCollideObject *p
                   for ( xVertexIndex = 0 ; xVertexIndex < COL_C_xNbVerticesPerBox ; xVertexIndex++ )
                   {
 
-                    POS_fn_vMulMatrixVertex ( &(a8_st8VBox1in2[xVertexIndex]), &st12TransformMatrix, &(a8_st8VBox1[xVertexIndex]) );
+                    MAT_fn_vApplyOnVertex ( &(a8_st8VBox1in2[xVertexIndex]), &st12TransformMatrix, &(a8_st8VBox1[xVertexIndex]) );
                   }
 
                   for ( xEdgeIndex = 0 ; xEdgeIndex < COL_C_xNbEdgesPerBox ; xEdgeIndex++ )

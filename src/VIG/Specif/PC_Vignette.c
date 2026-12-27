@@ -3,15 +3,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
 #include "cpa_std.h"
 #include "GAM/Specif/PC_DrawLock.h"
 #include "TMP/Tmp_Ext.h"
@@ -23,13 +14,6 @@
 #include <string.h>
 #include "GLI.h"
 #include "GLI/Specif/PC_DllInterface.h"
-
-
-
-
-
-
-
 
 
 
@@ -52,15 +36,11 @@
 #include "GLI/Init_Gli.h"
 #include "GAM/Specif/PC_GameITF.h"
 
-
-
 unsigned char g_ucVIGModuleId = C_ucModuleNotInitialized;
 
 
 GLI_PC_tdstProgressUi VIG_g_stActualVignette;
 unsigned char VIG_g_bExtendedVignettesEnabled;
-
-
 
 unsigned short VIG_g_hGLDDevice = 0;
 unsigned short VIG_g_hGLDViewport = 0;
@@ -70,7 +50,7 @@ struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile = NULL;
 char VIG_gs_szVignettesPath[100];
 
 
-void FUN_0040F930(long lNumberOfFrames);
+void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame);
 void FUN_0044C300(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
 void FUN_0044C090(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
 void FUN_0044BC10(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
@@ -84,60 +64,6 @@ CDAPFN_DECLARE_GLOBAL(VIG_fn_vAddBarToVignette);
 CDAPFN_DECLARE_GLOBAL(VIG_fn_vLoadBMPVignette);
 CDAPFN_DEFINE_RECORDS(VIG_fn_vAddBarToVignette);
 CDAPFN_DEFINE_RECORDS(VIG_fn_vLoadBMPVignette);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -213,35 +139,12 @@ void __cdecl VIG_fn_vCloseBigFileVignette(void)
     FIL_fn_vCloseConcatFile(&VIG_g_hConcatVignetteFile);
 }
 
-/* 0x0040C170 */
 void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2, void *h_pGdiHandle)
 {
     VIG_g_hGLDDevice   = p_uArg1;
     VIG_g_hGLDViewport = p_uArg2;
     GLI_PC_g_hOverlaySemaphore = h_pGdiHandle;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -321,9 +224,9 @@ void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade)
 
     GAM_PC_M_ulWaitDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
     GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
-    FUN_004241C0(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
+    GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
     if (bFade)
-        FUN_0040F930(4);
+        GLI_fn_vDoCompleteFadeIn(4);
     else
         GLD_bFlipDeviceWithSynchro(VIG_g_hGLDDevice, C_NoSynchro);
     GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
@@ -342,7 +245,7 @@ void __cdecl GLI_RefreshUiSurfaceUnsynchronized(void)
     GLD_tdstViewportAttributes stViewAttrib;
 
     GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
-    FUN_004241C0(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
+    GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
 }
 
 
@@ -416,7 +319,7 @@ void __cdecl VIG_fn_vFreeVignette(void)
     VIG_g_stActualVignette.ucProgressBarEnabled = 0;
     VIG_g_stActualVignette.szName[0] = 0;
     if (VIG_g_stActualVignette.p_stSurface != NULL)
-        FUN_00424050(&VIG_g_stActualVignette.p_stSurface);
+        GLI_fn_vFreeSurfaceForBlit(&VIG_g_stActualVignette.p_stSurface);
 }
 
 
@@ -463,7 +366,7 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
     ucBitsPerPixel = (unsigned char)(stGF.ucBytesPerPixel << 3);
     strcpy(VIG_g_stActualVignette.szName, szFile);
     if (VIG_g_stActualVignette.p_stSurface != NULL)
-        FUN_00424050(&VIG_g_stActualVignette.p_stSurface);
+        GLI_fn_vFreeSurfaceForBlit(&VIG_g_stActualVignette.p_stSurface);
     VIG_g_stActualVignette.ucBitsPerPixel = FUN_00423F90(&VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, ucBitsPerPixel);
     VIG_g_stActualVignette.p_ucBuffer = FUN_00424080(VIG_g_stActualVignette.p_stSurface);
     if (VIG_g_stActualVignette.ucBitsPerPixel == ucBitsPerPixel)

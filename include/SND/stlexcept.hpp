@@ -5,7 +5,7 @@
 #include <stdexcpt.h>
 #include "SND/stlalloc.hpp"
 
-namespace _STL
+namespace std
 {
 
 template <class _Tp, class _Alloc> class __allocator

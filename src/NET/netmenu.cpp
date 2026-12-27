@@ -6,7 +6,7 @@ extern "C"
 #include "GAM/Specif/PC_GameITF.h"
 }
 
-int __stdcall FUN_004AE520(const char *szName, void *hWindow);
+int __stdcall FUN_004AE520(const char *szName, int iUnknown98);
 int __stdcall FUN_004AE5B0(char *p_cAddress, char *p_cUnknown1, int *p_iUnknown2, char *p_cUnknown3, int *p_iUnknown4, char *p_cUnknown5);
 extern "C" void FUN_0049B380(long lMode);
 
@@ -15,7 +15,7 @@ static long                gs_lUnknown;
 
 extern "C" void FUN_0049CDA0(void)
 {
-    FUN_004AE520("RAYMANMP", GAM_fn_hGetWindowHandle());
+    FUN_004AE520("RAYMANMP", (int)GAM_fn_hGetWindowHandle());
 }
 
 extern "C" void FUN_0049CDC0(void)

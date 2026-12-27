@@ -218,3 +218,8 @@ void CUnknown006275C0::FUN_0049DB10(int iUnknown)
 {
     m_cUnknownB1 = iUnknown;
 }
+
+void CUnknown006275C0::FUN_004A5EA0(int iUnknown)
+{
+    m_iUnknown28 = iUnknown;
+}

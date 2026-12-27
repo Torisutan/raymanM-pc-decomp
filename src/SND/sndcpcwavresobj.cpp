@@ -63,3 +63,8 @@ void usnd::CUnknown00487240::FUN_00487240(void *pv_This)
 {
     ((CNotifTarget *)pv_This)->fv_vNotify(NULL, 0);
 }
+
+void *usnd::CUnknown00487240::FUN_00509FC0(CNotifTarget *po_This)
+{
+    return po_This;
+}

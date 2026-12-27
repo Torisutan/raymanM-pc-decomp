@@ -53,10 +53,10 @@ void __cdecl VIG_fn_vOpenBigFileVignette(char *path);
 void __cdecl VIG_fn_vCloseBigFileVignette(void);
 
 unsigned char __cdecl FUN_00423F90(struct IDirect3DSurface8 **pp_stSurface, long lWidth, long lHeight, unsigned char ucBitsPerPixel);
-void __cdecl FUN_00424050(struct IDirect3DSurface8 **pp_stSurface);
+void __cdecl GLI_fn_vFreeSurfaceForBlit(struct IDirect3DSurface8 **pp_stSurface);
 unsigned char *__cdecl FUN_00424080(struct IDirect3DSurface8 *p_stSurface);
 void __cdecl FUN_004240B0(struct IDirect3DSurface8 *p_stSurface, unsigned char **pp_ucBuffer);
 void __cdecl FUN_004240D0(struct IDirect3DSurface8 *p_stSurface, struct GLD_tdstPixelFormat_ *p_stPixelFormat);
-void __cdecl FUN_004241C0(struct IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
+void __cdecl GLI_fn_vBlitSurfaceForBlitInBackBuffer(struct IDirect3DSurface8 *p_stSurface, long lWidth, long lHeight, long lLeft, long lTop, long lRight, long lBottom, long lParam);
 
 #endif

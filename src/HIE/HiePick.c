@@ -75,7 +75,6 @@ unsigned char fn_bDetectIntersectSegmentWithBoundingSphere(MAT_tdstTransformatio
     return INT_fn_bDetectIntersectSegmentWithSphere(_p_stVertexA, _p_stVectAB, &stGlobalSphereCenter, xScaledRadius);
 }
 
-/* 0x00409070 */
 short HIE_bIntersectSegmentWithSuperObject(
     MTH3D_tdstVector    *p_stVertexA,
     MTH3D_tdstVector    *p_stVectAB,

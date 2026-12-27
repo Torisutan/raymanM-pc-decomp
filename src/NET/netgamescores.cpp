@@ -218,3 +218,7 @@ clPlayerInfo *clScoreList::FUN_005616C0(unsigned short uwId)
     }
     return NULL;
 }
+
+void clScoreList::FUN_00402EA0(void)
+{
+}

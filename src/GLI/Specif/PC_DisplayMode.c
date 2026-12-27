@@ -97,7 +97,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
         FUN_0040F800();
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
-    FUN_00424050(&p_stSurface);
+    GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
 }
 
 void FUN_0040F7E0(unsigned long ulNumberOfFrame)
@@ -148,11 +148,11 @@ void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame)
     p_stBackBuffer->lpVtbl->Release(p_stBackBuffer);
     while (GLI_g_ulFadeCurrentFrameIn < GLI_g_ulFadeNumberOfFrameIn)
     {
-        FUN_004241C0(p_stSurface, stRect.right - stRect.left, stRect.bottom - stRect.top, stRect.left, stRect.top, stRect.right, stRect.bottom, 0);
+        GLI_fn_vBlitSurfaceForBlitInBackBuffer(p_stSurface, stRect.right - stRect.left, stRect.bottom - stRect.top, stRect.left, stRect.top, stRect.right, stRect.bottom, 0);
         FUN_0040FAA0();
         GLD_bFlipDeviceWithSynchro(fn_hGetGLDDevice(0), C_DefaultSynchro);
     }
-    FUN_00424050(&p_stSurface);
+    GLI_fn_vFreeSurfaceForBlit(&p_stSurface);
 }
 
 void GLI_fn_vInitInstantFadeIn(unsigned long ulNumberOfFrame)
@@ -176,4 +176,38 @@ void FUN_0040FAA0(void)
 long GLI_fn_lGetNumberOfDisplayModes(void)
 {
     return 0;
+}
+
+long __cdecl GLI_PC_bInitDisplayModes(void)
+{
+    return 1;
+}
+
+long __cdecl GLI_PC_fn_bApplyDeferredMode(void)
+{
+    return 1;
+}
+
+long __cdecl GLI_fn_lChooseDisplayMode(void)
+{
+    return 1;
+}
+
+long __cdecl GLI_fn_lGetDisplayModeDescription(long lMode, char *szName)
+{
+    return 1;
+}
+
+long __cdecl GLI_fn_lRequestNewDisplayMode(long lSlot)
+{
+    return 1;
+}
+
+long __cdecl GLI_lIsDisplayModeAvailable(long lSlot)
+{
+    return 1;
+}
+
+void __cdecl GLI_fn_vSetBrightness(long lValue)
+{
 }

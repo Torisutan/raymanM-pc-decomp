@@ -140,11 +140,10 @@ void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
     }
     if (_hSprObj->ulFlags & 0x80000)
         FUN_00416990(0, _hSprObj->ulOutlineColor, 0.5f);
-    HIE_fn_vPopMatrix();
-    HIE_fn_vPopOnCameraMatrixStack();
+    HIE_fn_bPopMatrix();
+    HIE_fn_bPopOnCameraMatrixStack();
 }
 
-/* 0x00409CE0 */
 void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
                                              HIE_tdstSuperObject *hSprObj,
                                              long DrawMask)
@@ -181,8 +180,8 @@ void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
     if ((unsigned char)(hSprObj->ulFlags >> 16) & 0x02)
         GLI_xSetViewportLightsOnOff(1);
 
-    HIE_fn_vPopMatrix();
-    HIE_fn_vPopOnCameraMatrixStack();
+    HIE_fn_bPopMatrix();
+    HIE_fn_bPopOnCameraMatrixStack();
 }
 
 void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, MTH_tdxReal xPercent);
@@ -424,12 +423,12 @@ void HIE_fn_vSendCharacterToViewport
         HIE_fn_vSetSuperObjectDrawMask(_hSprObj , ulDrawMask );
     }
 
-    HIE_fn_vPopMatrix();
+    HIE_fn_bPopMatrix();
     HIE_fn_bPopOnCameraMatrixStack();
 
     if( bOnPlatform )
     {
-        HIE_fn_vPopMatrix ();
+        HIE_fn_bPopMatrix ();
         HIE_fn_bPopOnCameraMatrixStack();
     }
     GLI_g_CurrentSkinIndex = -1;
@@ -620,11 +619,10 @@ void HIE_fn_vSendSPOToFixViewport
         }
     }
 
-    HIE_fn_vPopMatrix ();
-    HIE_fn_vPopOnCameraMatrixStack();
+    HIE_fn_bPopMatrix ();
+    HIE_fn_bPopOnCameraMatrixStack();
 }
 
-/* 0x0040B080 */
 void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, MTH_tdxReal xPercent)
 {
     g_ucNbRLIUse = ucNbRLI;

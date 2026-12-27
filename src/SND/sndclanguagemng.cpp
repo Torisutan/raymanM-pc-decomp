@@ -18,3 +18,8 @@ CLanguageMng &usnd::CLanguageMng::fs_roGetInst(void)
 
     return ro_Inst;
 }
+
+unsigned int usnd::CLanguageMng::f_uiGetCurrentLanguage(void)
+{
+    return m_uiCurrentLanguage;
+}

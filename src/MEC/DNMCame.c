@@ -47,7 +47,6 @@ DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraUpdate ( DNM_tdstDynamics *_p_s
 
 extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation *_hMatrix, MTH3D_tdstVector *_p_stVector);
 
-/* 0x0052A1A0 */
 MTH_tdxReal CAM_fn_xComputeHorizontalAngle(
 	MTH3D_tdstVector	*_p_stOrgVector,
 	MTH3D_tdstVector	*_p_stDestVector,
@@ -94,7 +93,6 @@ MTH_tdxReal CAM_fn_xComputeHorizontalAngle(
 	return (xAngle);
 }
 
-/* 0x0052A410 */
 MTH_tdxReal CAM_fn_xComputeVerticalAngle(
 	MTH3D_tdstVector	*_p_stOrgVector,
 	MTH3D_tdstVector	*_p_stDestVector,
@@ -168,7 +166,6 @@ MTH_tdxReal CAM_fn_xComputeVerticalAngle(
 	return (xAngle);
 }
 
-/* 0x0052A7F0 */
 void __cdecl DNM_fn_vDynamicsTakeCareOfLastMove (MTH3D_tdstVector *_p_stShiftingResult, MTH3D_tdstVector *_p_stLastShifting, MTH_tdxReal _xCutAngleFactor)
 {
 	MTH3D_tdstVector stTempVector, stTempVector1;
@@ -199,7 +196,6 @@ void __cdecl DNM_fn_vDynamicsTakeCareOfLastMove (MTH3D_tdstVector *_p_stShifting
 	}
 }
 
-/* 0x0052A970 */
 void __cdecl DNM_fn_vDynamicsCameraPositionParsing (
 	MTH_tdxReal _xSpeed, MTH_tdxReal _xIncSpeed, MTH_tdxReal _xDecSpeed, MTH_tdxReal _xLastNorm,
 	char _cIgnoreParsing, char _cIgnoreInertia,
@@ -275,7 +271,6 @@ void __cdecl DNM_fn_vDynamicsCameraPositionParsing (
 	MTH3D_M_vAddVector(_p_stDestPos, _p_stActualPos, _p_stShiftingResult);
 }
 
-/* 0x0052AB80 */
 MTH_tdxReal __cdecl DNM_fn_xDynamicsCameraAngleParsing (
 	MTH_tdxReal _xSpeed, MTH_tdxReal _xIncSpeed, MTH_tdxReal _xDecSpeed,
 	MTH_tdxReal _xRequestAngle, MTH_tdxReal _xLastAngle,
@@ -534,7 +529,6 @@ long CAM_lHaveITakeSThgIntoTheMug(
 	return 0;
 }
 
-/* 0x0052B4D0 */
 ACP_tdxBool __cdecl CAM_fn_bVectorIsNull (MTH3D_tdstVector *_p_stVector, MTH_tdxReal _xEpsilon)
 {
 	MTH_tdxReal xX, xY, xZ, xVal;
@@ -548,7 +542,6 @@ ACP_tdxBool __cdecl CAM_fn_bVectorIsNull (MTH3D_tdstVector *_p_stVector, MTH_tdx
 	return (MTH_M_bIsNullWithEpsilon(xVal, _xEpsilon));
 }
 
-/* 0x0052B550 */
 char __cdecl MTH_bCompareVectors (MTH3D_tdstVector *_p_stFirst, MTH3D_tdstVector *_p_stSecond, MTH_tdxReal _xEpsilon)
 {
 	MTH3D_tdstVector stTempPoint;
@@ -558,7 +551,6 @@ char __cdecl MTH_bCompareVectors (MTH3D_tdstVector *_p_stFirst, MTH3D_tdstVector
 	return CAM_fn_bVectorIsNull(&stTempPoint, _xEpsilon);
 }
 
-/* 0x0052B5C0 */
 char __cdecl CAM_fn_cNormalHere (MTH3D_tdstVector *_p_stArray, MTH3D_tdstVector *_p_stVector, unsigned int uiNum)
 {
 	unsigned int uiIndex;
@@ -857,7 +849,7 @@ DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraUpdate (
 
 		CAM_fn_vComputeCameraSystemAxis(_p_stDynamics, _h_SupObj, _p_stNewPosition, _p_stNewTarget, &stXVector, &stYVector, &stZVector);
 
-		POS_fn_vSetRotationMatrix(hMatrix, &stXVector, &stYVector, &stZVector);
+		MAT_fn_vSetRotationVectors(hMatrix, &stXVector, &stYVector, &stZVector);
 	}
 
 	POS_fn_vSetTranslationVector(hMatrix, _p_stNewPosition);
@@ -867,7 +859,6 @@ DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraUpdate (
 	return _p_stDynamics;
 }
 
-/* 0x0052CAC0 */
 DNM_tdstDynamics * __cdecl DNM_p_stDynamicsCameraMechanics(
     DNM_tdstDynamics *_p_stDynamics,
     HIE_tdstSuperObject *_hSupObj,

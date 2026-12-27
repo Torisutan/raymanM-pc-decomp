@@ -131,3 +131,14 @@ bool usnd::CBoolPtr::f_bWriteAccess(void)
     }
     return bResult;
 }
+
+void usnd::CBoolPtr::f_vWrite(bool bValue)
+{
+    if (m_bIsVar)
+    {
+        if (m_poVar)
+            m_poVar->f_vSetValue(bValue);
+    }
+    else if (m_p_bValue)
+        *m_p_bValue = bValue;
+}

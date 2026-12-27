@@ -10,7 +10,6 @@
 #include "INT/IntersGO.h"
 #include "PIC/Picking.h"
 
-/* 0x0053B520 */
 BOOL PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos,
                                               MTH3D_tdstVector *p_stVertex12,
                                               GEO_tdstGeometricObject *p_stObject ,
@@ -36,11 +35,11 @@ BOOL PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos,
 		MTH3D_tdstVector stTemp;
 		ACP_tdxIndex i;
 
-		POS_fn_vMulMatrixVertex(&stTemp, g_p_stCurrentMatrix, p_stCameraPos);
+		MAT_fn_vApplyOnVertex(&stTemp, g_p_stCurrentMatrix, p_stCameraPos);
 
 		for(i=0; i<xNbElements; i++)
 		{
-			POS_fn_vMulMatrixVertex(&(p_stPickedObject->aDEF_stDataOfElement[i].stHit),
+			MAT_fn_vApplyOnVertex(&(p_stPickedObject->aDEF_stDataOfElement[i].stHit),
 				g_p_stCurrentMatrix,
 				&(p_stPickedObject->aDEF_stDataOfElement[i].stHit));
 

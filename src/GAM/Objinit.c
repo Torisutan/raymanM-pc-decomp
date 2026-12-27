@@ -5,14 +5,6 @@
 
 
 
-
-
-
-
-
-
-
-
 #include "GAM.h"
 #include "MMG/Specif/PC_DscFile.h"
 #include "GAM/InitEnum.h"
@@ -51,12 +43,7 @@ struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
 
 
-
-
-
 #include "GAM/ToolCam.h"
-
-
 
 
 
@@ -80,33 +67,8 @@ struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
 
 
-
-
-
-
-
-
 #include "SPO/HieMtStk.h"
 #include "HIE/HieSpObj.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -127,15 +89,7 @@ struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
 
 
-
-
-
 #pragma intrinsic(memcpy)
-
-
-
-
-
 
 
 
@@ -157,21 +111,6 @@ ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "GAM/Actions/3dData.h"
 
 extern void HIE_vChangeFatherAsFirstChild(HIE_tdstSuperObject* hFatherSupObj, HIE_tdstSuperObject* hSupObj);
@@ -182,9 +121,6 @@ extern unsigned short g_DEMO_KeybTest;
 extern void MAT_fn_vSetIdentity(MAT_tdstTransformation* _hTransform);
 extern GEO_tdxHandleToMatrix HIE_g_a_hMatrixStack[];
 extern unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame);
-
-
-
 
 
 #include "TEX.H"
@@ -289,7 +225,7 @@ void __cdecl fn_vForceActiveAnObject(struct tdstEngineObject_ *p_stObject)
         MTH3D_tdstVector *p_stTrans = (MTH3D_tdstVector *)&HIE_fn_hGetSuperObjectMatrix(M_GetSuperObject(p_stObject))->stTransformMatrix.stCol_3;
         MTH3D_M_vCopyVector(&hPosition, p_stTrans);
     }
-    POS_fn_vMulMatrixVertex(&hPosition, hMatrix, &hPosition);
+    MAT_fn_vApplyOnVertex(&hPosition, hMatrix, &hPosition);
     fn_vSectInfoInitForSingleCharacter(M_GetSuperObject(p_stObject), &hPosition);
     fn_vStandardGameSetIsActivable(p_stObject->h_StandardGame, 1);
     M_ActivateObject(p_stObject);
@@ -319,7 +255,6 @@ void __cdecl fn_vForceActiveAnObject(struct tdstEngineObject_ *p_stObject)
     }
 }
 
-/* 0x00438430 */
 void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)
 {
     PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
@@ -333,7 +268,6 @@ void __cdecl fn_vDesactiveAnObject(struct tdstEngineObject_ *p_stObject)
     }
 }
 
-/* 0x004384A0 */
 void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject)
 {
     PLA_fn_vDesInitAllChildOfCharacter(M_GetSuperObject(p_stObject), p_stObject);
@@ -358,7 +292,6 @@ void __cdecl fn_vKillEngineObjectNotAlways(struct tdstEngineObject_ *p_stObject)
     SND_fn_vKillObjectSound2((long)M_GetSuperObject(p_stObject), g_lSoundObjectTypeAnim);
 }
 
-/* 0x00438520 */
 void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_ *p_stEngObj)
 {
     MS_tdxHandleToStandardGame hStdGame = p_stEngObj->h_StandardGame;
@@ -376,7 +309,6 @@ void fn_vKillEngineObjectOrAlwaysByPointer(struct tdstEngineObject_ *p_stEngObj)
     }
 }
 
-/* 0x00438570 */
 void __cdecl fn_vInitAllObjectsWhenMapJustLoaded(void)
 {
     HIE_fn_vInitMatrixStack();
@@ -384,7 +316,6 @@ void __cdecl fn_vInitAllObjectsWhenMapJustLoaded(void)
     fn_vInitAlwaysModel(OTI_MapLoaded);
 }
 
-/* 0x00438590 */
 void fn_vInitAllObjectsWorld(int eObjIniType)
 {
     fn_vInitAllObjectTree(eObjIniType, gp_stDynamicWorld);
@@ -415,7 +346,6 @@ void fn_vReInitActorsWhenSectorBecomesActive(HIE_tdstSuperObject *_hSector)
 	}
 }
 
-/* 0x00438640 */
 void __cdecl fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject *hCharacter,
                                            HIE_tdstSuperObject *hCurrentSector,
                                            HIE_tdstSuperObject *hPreviousSector)
@@ -465,7 +395,6 @@ void __cdecl fn_vInitObjectsWhenPlayerChangeSector(HIE_tdstSuperObject *hCharact
 	}
 }
 
-/* 0x004386C0 */
 void __cdecl fn_vForceReinitAllObjects(void)
 {
     HIE_fn_vInitMatrixStack();
@@ -531,7 +460,6 @@ void fn_vSnifThePlayerIsDeadWithResurrectionAt(HIE_tdstSuperObject *_hCharacterP
     fn_vChangeEngineMode(8);
 }
 
-/* 0x00438840 */
 void __cdecl fn_vInitAllObjectsWhenPlayerDead(void)
 {
     HIE_fn_vInitMatrixStack();
@@ -560,7 +488,7 @@ void __cdecl fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, HIE_tdst
     HIE_M_ForEachChildOf(p_stSupObject,p_stChild,i)
     fn_vInitAllObjectTree(eObjIniType,p_stChild);
 
-    HIE_fn_vPopMatrix();
+    HIE_fn_bPopMatrix();
 
 
     p_stObject = (tdstEngineObject *)HIE_fn_hGetSuperObjectObject(p_stSupObject);
@@ -640,7 +568,7 @@ void __cdecl fn_vInitAllObjectTree(enum tdeObjectTreeInit_ eObjIniType, HIE_tdst
 
 
         HIE_fn_vPushMatrix(p_stSupObject);
-        HIE_fn_vPopMatrix();
+        HIE_fn_bPopMatrix();
 
 
         if (((struct tdstEngineObject_ *)(HIE_fn_hGetSuperObjectObject(p_stSupObject)))->h_Dynam!=NULL)
@@ -722,4 +650,15 @@ void GAM_fn_vSetActorToLoad(tdstEngineObject* p_stEngineObject)
 unsigned char GAM_fn_bIsActorToLoad(unsigned char ucActorId)
 {
     return GAM_bIsIdToLoad(&GAM_g_stTheListOfActorsToLoad, ucActorId);
+}
+
+
+void fn_vInitAllObjectsWhenNewGameStart(void)
+{
+}
+
+
+HIE_tdxHandleToSuperObject fn_p_stFreeEngineSuperObject(HIE_tdxHandleToSuperObject p_stSuperObject)
+{
+    return p_stSuperObject;
 }

@@ -125,13 +125,13 @@ template <class T, class A> struct sstring_base
     ~sstring_base() { _M_deallocate_block(); }
     void _M_throw_length_error(void) const
     {
-        _STL::string o_Text("basic_string");
+        std::string o_Text("basic_string");
 
-        throw _STL::length_error(o_Text);
+        throw std::length_error(o_Text);
     }
     void _M_throw_out_of_range(void) const
     {
-        throw _STL::out_of_range("basic_string");
+        throw std::out_of_range("basic_string");
     }
 };
 

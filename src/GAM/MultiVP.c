@@ -30,7 +30,7 @@ long FUN_0042E460(void)
 }
 
 
-unsigned char FUN_0042E4B0(void)
+unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void)
 {
     return g_stEngineStructure.ucNumberOfPlayersInMultiMode;
 }

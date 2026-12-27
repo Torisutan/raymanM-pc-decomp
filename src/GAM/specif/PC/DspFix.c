@@ -18,8 +18,8 @@ unsigned int GAM_g_dwOldBottom;
 unsigned int GAM_g_dwOldRight;
 
 extern tdstDisplayVignetteDuringPlaying g_stDisplayVignetteDuringPlaying;
-extern void FUN_0040cd40(char *_szName);
-extern void FUN_0040cd50(void);
+extern void VIG_fn_vLoadVignetteInStructure(char *_szName);
+extern void VIG_fn_vFreeVignette(void);
 
 extern void FUN_004141A0(void);
 extern void GLI_RefreshUiSurfaceUnsynchronized(void);
@@ -55,12 +55,12 @@ void fn_vAskToDisplayVignette(char *_szName)
     if (_szName)
     {
         g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette = 1;
-        FUN_0040cd40(_szName);
+        VIG_fn_vLoadVignetteInStructure(_szName);
     }
     else
     {
         g_stDisplayVignetteDuringPlaying.bAskToDisplayVignette = 0;
-        FUN_0040cd50();
+        VIG_fn_vFreeVignette();
     }
 }
 

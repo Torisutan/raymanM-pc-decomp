@@ -637,3 +637,7 @@ bool clInternetSocket::FUN_005566D0(const struct sockaddr_in *p_stAddress, char 
         bError = true;
     return bError ? false : true;
 }
+
+extern "C" void __cdecl FUN_00576520(const char *szFormat, ...)
+{
+}

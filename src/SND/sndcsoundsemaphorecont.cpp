@@ -100,3 +100,14 @@ unsigned char CSoundSemaphoreCont::mfn_bRemoveSoundSemaphore(int s32_ChannelId)
     }
     return b_Answer;
 }
+
+CSoundSemaphore *CSoundSemaphoreCont::mfn_poFindSoundSemaphore(int s32_ChannelId)
+{
+    CSoundSemaphore *po_Answer = NULL;
+    iterator oIt;
+
+    oIt = find(s32_ChannelId);
+    if (oIt != end())
+        po_Answer = (*oIt).second;
+    return po_Answer;
+}

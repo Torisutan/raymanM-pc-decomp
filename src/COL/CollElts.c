@@ -86,3 +86,13 @@ GMT_tdxHandleToGameMaterial COL_hGetGameMaterialOfIndexedAlignedBox(
     return ((COL_tdstElementAlignedBoxes *)hObject->d_stListOfElements[hElement])
         ->d_stListOfAlignedBoxes[xNumberOfAlignedBox].hMaterial;
 }
+
+short COL_lGetAlignedBoxNbBoxes(COL_tdstCollideObject *hObject, short hElement)
+{
+    return ((COL_tdstElementAlignedBoxes *)hObject->d_stListOfElements[hElement])->xNbAlignedBoxes;
+}
+
+void COL_vGetGameMaterialOfIndexedTriangles(COL_tdstCollideObject *hObject, short hElement, GMT_tdxHandleToGameMaterial *p_hMaterial)
+{
+    *p_hMaterial = ((COL_tdstElementIndexedTriangles *)hObject->d_stListOfElements[hElement])->hMaterial;
+}

@@ -33,9 +33,8 @@
 #include "GAM/Collisio.h"
 #include "MTH/MTH_Real.h"
 
-extern void MAT_fn_vApplyOnVertexInlined(MTH3D_tdstVector* VectDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* VectA);
+extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector* VectDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* VectA);
 
-/* 0x004E7E10 */
 char *__cdecl fn_szGetStringFromTextOrStringParam(tdstGetSetParam *p_stValue)
 {
   char *pszString = NULL;
@@ -59,7 +58,7 @@ void fn_vGetCenterOfBoundingVolume(HIE_tdstSuperObject* hPerso, MTH3D_tdstVector
     COL_tdstBoundingSphere* hBoundingSphere;
     hBoundingSphere = (COL_tdstBoundingSphere*)hPerso->hCollideBoundingVolume;
     if (hBoundingSphere) {
-        MAT_fn_vApplyOnVertexInlined(p_stVertex, hPerso->hGlobalMatrix, (MTH3D_tdstVector*)&hBoundingSphere->stCenterPoint);
+        MAT_fn_vApplyOnVertex(p_stVertex, hPerso->hGlobalMatrix, (MTH3D_tdstVector*)&hBoundingSphere->stCenterPoint);
     } else {
         unsigned int* p_ulPos = (unsigned int*)&hPerso->hGlobalMatrix->stTransformMatrix.stCol_3;
         ((unsigned int*)p_stVertex)[0] = p_ulPos[0];
@@ -139,13 +138,12 @@ MTH_tdxReal fn_xExtendedDistanceBetweenPerso(HIE_tdstSuperObject *p_SuperObjPers
     if (ucFlags != C_DISTANCE_MASK)
     {
 
-        POS_fn_vInvertIsoMatrix(&stMatrix, HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso2));
-        POS_fn_vMulMatrixVector(&stVertex1, &stMatrix, &stVertex1);
+        MAT_fn_vInvertRotation(&stMatrix, HIE_fn_hGetSuperObjectGlobalMatrix(p_SuperObjPerso2));
+        MAT_fn_vApplyOnVector(&stVertex1, &stMatrix, &stVertex1);
     }
     return (fn_xInternalDistance(&stVertex1, ucFlags));
 }
 
-/* 0x004E8120 */
 MTH_tdxReal __cdecl fn_xComputeDirectionAngle(MTH3D_tdstVector *p_stVector)
 {
     MTH_tdxReal xRealX, xRealY, xAngle;
@@ -166,7 +164,6 @@ MTH_tdxReal __cdecl fn_xComputeDirectionAngle(MTH3D_tdstVector *p_stVector)
     return (xAngle);
 }
 
-/* 0x004E81C0 */
 MTH_tdxReal __cdecl fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowed, MTH_tdxReal xAngleToFollow)
 {
     MTH_tdxReal xDeltaAngle = MTH_M_xSub(xAngleToFollow, xAngleFollowed);
@@ -188,7 +185,6 @@ MTH_tdxReal __cdecl fn_xComputeBestEcartDirectionAngle(MTH_tdxReal xAngleFollowe
     return (xDeltaAngle);
 }
 
-/* 0x004E8220 */
 DNM_tdstReport *fn_pstGetDNMReport(HIE_tdxHandleToSuperObject p_SuperObjPerso)
 {
     MS_tdxHandleToDynam h_Dynam;
@@ -201,7 +197,6 @@ DNM_tdstReport *fn_pstGetDNMReport(HIE_tdxHandleToSuperObject p_SuperObjPerso)
     return DNM_M_p_stDynamicsGetReport(p_stDynamics);
 }
 
-/* 0x004E8250 */
 MTH_tdxReal fn_xRealModuloAround(MTH_tdxReal xFrom,MTH_tdxReal xModulus,MTH_tdxReal xValue)
 {
 
@@ -222,7 +217,6 @@ MTH_tdxReal fn_xRealModuloAround(MTH_tdxReal xFrom,MTH_tdxReal xModulus,MTH_tdxR
 	return(xValue);
 }
 
-/* 0x004E82A0 */
 unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam *p_stParam)
 {
 	unsigned char ucIsThereFloat = (unsigned char) M_IsFloatType(p_stParam);
@@ -244,7 +238,6 @@ unsigned char fn_ucIsThereFloatIfYesConvertItToInteger(tdstGetSetParam *p_stPara
 	return(ucIsThereFloat);
 }
 
-/* 0x004E8310 */
 unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam *p_stParam1,
                                                          tdstGetSetParam *p_stParam2)
 {
@@ -267,7 +260,6 @@ unsigned char __cdecl fn_ucAreThereFloatIfYesConvertThem(tdstGetSetParam *p_stPa
 	return(ucIsThereFloat);
 }
 
-/* 0x004E8340 */
 unsigned char __cdecl fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MTH_tdxReal xAngle)
 {
     struct DNM_stDynamics* pstDynamic;
@@ -288,7 +280,6 @@ unsigned char __cdecl fn_ucInternalTurn(HIE_tdstSuperObject *p_SuperObjPerso, MT
     return FALSE;
 }
 
-/* 0x004E8370 */
 void fn_vConvertParamToColor(struct tdstGetSetParam_ *p_stParam,struct GEO_tdstColor_ *p_stColor)
 {
 	MTH_tdxReal lValue, fValue, fFactor = MTH_M_xConstFloatToReal(0.01f);
@@ -330,7 +321,6 @@ void fn_vConvertParamToColor(struct tdstGetSetParam_ *p_stParam,struct GEO_tdstC
 	p_stColor->xA = fValue;
 }
 
-/* 0x004E84B0 */
 void fn_vConvertColorToParam(struct GEO_tdstColor_ *p_stColor,struct tdstGetSetParam_ *p_stParam)
 {
 	M_GetSetParam_RedValue(p_stParam)	=(unsigned char) (100*p_stColor->xR);

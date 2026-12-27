@@ -248,3 +248,7 @@ void CUnknown0056EDA0::FUN_0056FC90(void)
         m_iTime = time(NULL);
     }
 }
+
+void CUnknown0056EDA0::FUN_0056FD50(const char *szText)
+{
+}

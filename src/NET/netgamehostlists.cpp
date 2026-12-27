@@ -359,3 +359,12 @@ void clPlayerList::FUN_00560620(unsigned short uwId)
     if (po_Player)
         po_Player->FUN_00560050();
 }
+
+bool clGroup::FUN_005615E0(void)
+{
+    iterator oIt = begin();
+
+    while (oIt != end())
+        oIt = erase(oIt);
+    return true;
+}

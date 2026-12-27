@@ -9,14 +9,14 @@
 
 #define C_MSUnk2C_SAIInitFlags ((unsigned short)0x0032)
 
-extern void FUN_00402ea0(long lCode, ...);
-extern void FUN_0049c820(void *hUnknown, unsigned long ulRank);
+extern void FUN_00402EA0(long lCode, ...);
+extern void FUN_0049C820(void *hUnknown, unsigned long ulRank);
 extern void FUN_0049c940(HIE_tdstSuperObject *hSuperObject, long bUnknown);
 
 #define C_MSUnk2C_SAIInitFlags ((unsigned short)0x0032)
 
-extern void FUN_00402ea0(long lCode, ...);
-extern void FUN_0049c820(void *hUnknown, unsigned long ulRank);
+extern void FUN_00402EA0(long lCode, ...);
+extern void FUN_0049C820(void *hUnknown, unsigned long ulRank);
 extern void FUN_0049c940(HIE_tdstSuperObject *hSuperObject, long bUnknown);
 
 MS_tdxHandleToMSUnk2C FUN_004439e0(void);
@@ -35,9 +35,9 @@ MS_tdxHandleToMSUnk2C FUN_004439e0(void);
 void FUN_004439a0(struct tdstEngineObject_ *p_stObject)
 {
     if (p_stObject == NULL)
-        FUN_00402ea0(2);
+        FUN_00402EA0(2);
     if (p_stObject->h_Unknown_2C != NULL)
-        FUN_00402ea0(4);
+        FUN_00402EA0(4);
     p_stObject->h_Unknown_2C = FUN_004439e0();
     FUN_00443b70(p_stObject->h_Unknown_2C);
 }
@@ -45,9 +45,9 @@ void FUN_004439a0(struct tdstEngineObject_ *p_stObject)
 void FUN_004439f0(struct tdstEngineObject_ *p_stObject)
 {
     if (p_stObject == NULL)
-        FUN_00402ea0(2);
+        FUN_00402EA0(2);
     if (p_stObject->h_Unknown_2C == NULL)
-        FUN_00402ea0(3);
+        FUN_00402EA0(3);
     FUN_00443bd0(p_stObject->h_Unknown_2C);
     HMU_fn_vFree((void **)&p_stObject->h_Unknown_2C, 0);
 }
@@ -55,20 +55,20 @@ void FUN_004439f0(struct tdstEngineObject_ *p_stObject)
 void FUN_00443a30(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject == NULL)
-        FUN_00402ea0(2);
+        FUN_00402EA0(2);
     if (p_stObject->h_Unknown_2C == NULL)
-        FUN_00402ea0(3);
+        FUN_00402EA0(3);
     switch ((long)eObjectInit)
     {
     case 1:
         FUN_00443b70(p_stObject->h_Unknown_2C);
-        FUN_00402ea0((long)p_stObject->h_Unknown_2C);
+        FUN_00402EA0((long)p_stObject->h_Unknown_2C);
         if (p_stObject->h_StandardGame != NULL && p_stObject->h_StandardGame->h_SuperObject != NULL)
             FUN_0049c940(p_stObject->h_StandardGame->h_SuperObject, 0);
         break;
     case 2:
         if (p_stObject->h_Unknown_2C->hUnknown14 != NULL)
-            FUN_00402ea0(6);
+            FUN_00402EA0(6);
         break;
     case 5:
         FUN_0049c940(p_stObject->h_StandardGame->h_SuperObject, 1);
@@ -87,7 +87,7 @@ long FUN_00443b30(struct tdstEngineObject_ *p_stObject, unsigned long ulRank)
 {
     if (p_stObject->h_Unknown_2C->hUnknown14 != NULL)
     {
-        FUN_0049c820(p_stObject->h_Unknown_2C->hUnknown14, ulRank);
+        FUN_0049C820(p_stObject->h_Unknown_2C->hUnknown14, ulRank);
         p_stObject->h_Unknown_2C->hUnknown14 = NULL;
         return 1;
     }
@@ -134,7 +134,7 @@ void FUN_00443c30(MS_tdxHandleToMSUnk2C hMSUnk2C)
 void FUN_00443ad0(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject == NULL)
-        FUN_00402ea0(2);
+        FUN_00402EA0(2);
     if (p_stObject->h_Unknown_2C == NULL)
-        FUN_00402ea0(3);
+        FUN_00402EA0(3);
 }

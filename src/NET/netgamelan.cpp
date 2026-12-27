@@ -472,3 +472,17 @@ int FUN_004B0A70(const char *p_cHead)
     memcpy((char *)&iSize + 1, p_cHead, 3);
     return ntohl(iSize);
 }
+
+unsigned short CUnknown004AF1A0::FUN_004B0A70(const char *p_cHead)
+{
+    int iSize = 0;
+
+    memcpy((char *)&iSize + 1, p_cHead, 3);
+    return ntohl(iSize);
+}
+
+void CUnknown004AF1A0::FUN_00570030(char *p_cHead, int iSize)
+{
+    iSize = htonl(iSize);
+    memcpy(p_cHead, (char *)&iSize + 1, 3);
+}

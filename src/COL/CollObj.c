@@ -354,3 +354,18 @@ COL_tdstCollideObject* COL_fn_hTransformTableOfObjectInOneObjectForGAM(COL_tdstC
     _hGeoObj->xNbPoints = xNbPoints;
     return _hGeoObj;
 }
+
+MTH_tdxReal COL_fn_xGetRadiusOfBoundingSphere(COL_tdstBoundingSphere *_hBoundingSphere)
+{
+    return _hBoundingSphere->xRadius;
+}
+
+MTH3D_tdstVector *COL_fn_pGetCenterPointOfBoundingSphere(COL_tdstBoundingSphere *_hBoundingSphere)
+{
+    return &_hBoundingSphere->stCenterPoint;
+}
+
+short COL_xGetCollideObjectNumberOfElementsMax(COL_tdstCollideObject *hObject)
+{
+    return hObject->xNbElements;
+}

@@ -43,7 +43,6 @@
 #include "GAM.h"
 #include "SPO/HieMtStk.h"
 
-/* 0x00521A60 */
 void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount)
 {
     float       *pf    = pfDst;
@@ -59,7 +58,6 @@ void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount)
     }
 }
 
-/* 0x00521AF0 */
 void ISI_ColGEOToISI(short *psDst, const float *pfSrc, long lCount)
 {
     long lX;
@@ -223,4 +221,9 @@ void FUN_00521EC0(unsigned long *p_ulDst, short *p_sSrc, long lCount, float *p_f
             p_sColor += 4;
         }
     }
+}
+
+ACP_tdxIndex ISI_fn_xGetNbLOD(ACP_tdxHandleToRadiosity hRLI)
+{
+    return ISI_M_p_stGetRLI(hRLI)->xNbLOD;
 }

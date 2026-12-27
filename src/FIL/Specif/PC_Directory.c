@@ -42,7 +42,6 @@ void __cdecl FIL_PC_fn_vAddMatchToFileNameList(FIL_tdxHandleToFileNameList hFile
     }
 }
 
-/* 0x0044D6B0 */
 void __cdecl FIL_PC_fn_vSearchOneDirectory(FIL_tdxHandleToFileNameList hFileNameList,
                                             char *szPattern,
                                             unsigned long ulAttrib)
@@ -120,4 +119,9 @@ void FUN_0044D740(FIL_tdxHandleToFileNameList hFileNameList, char *szDirectory, 
             FIL_PC_fn_vAddMatchToFileNameList(hFileNameList, szDirectory, &finddata, ulAttrib);
         _findclose(hFind);
     }
+}
+
+unsigned long FIL_fn_ulGetNumberOfFiles(FIL_tdstFileNameList *hFileNameList)
+{
+    return hFileNameList->hFileNameListAnchor.lNumberOfElementsDyn;
 }

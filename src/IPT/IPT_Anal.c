@@ -133,7 +133,6 @@ float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement)
 long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement);
 long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement);
 
-/* 0x00406FB0 */
 long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
 {
     if (_hEntryElement != NULL && _hEntryElement->lState > 0)
@@ -141,7 +140,6 @@ long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
     return IPT_C_FALSE;
 }
 
-/* 0x00406FF0 */
 long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
 {
 
@@ -150,7 +148,7 @@ long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
     return IPT_C_TRUE;
 }
 
-extern unsigned int INO_fn_ulJoyPreviousButtons(struct stDevice* _hDev);
+extern unsigned int INO_PC_ulGetHistoricRecordFirstDword(struct stDevice* _hDev);
 
 unsigned char __cdecl IPT_fn_bAKeyJustPressed(void)
 {
@@ -189,7 +187,7 @@ unsigned char IPT_fn_bAButtonPadJustPressed(void)
             do
             {
                 if (((IPT_g_ulPadAndJoyButtonFlag[j - 12] & *(unsigned int*)((char*)hPad->m_p_stState + 4)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]) &&
-                    !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_fn_ulJoyPreviousButtons(hPad, 1)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
+                    !((IPT_g_ulPadAndJoyButtonFlag[j - 12] & INO_PC_ulGetHistoricRecordFirstDword(hPad, 1)) == IPT_g_ulPadAndJoyButtonFlag[j - 12]))
                 {
                     return 1;
                 }

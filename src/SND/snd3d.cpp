@@ -364,3 +364,37 @@ extern "C" void __stdcall SND_fn_vDisplayError(unsigned short uwErrNum, char *me
 #line 579 "X:\\CPA\\tempgrp\\snd\\src\\snd3d.cpp"
     FUN_00467FA0(message, __FILE__, __LINE__);
 }
+
+
+extern "C" void SND_fn_vSetDopplerFactorSound(SndReal factor)
+{
+}
+
+extern "C" void SND_fn_vChangeVolumeSound(long indice, long type, long lNewVolume)
+{
+}
+
+extern "C" void SND_fn_vSetStereoSound(SndBool active)
+{
+}
+
+extern "C" void SND_PrintUsedStaticMemory(void)
+{
+}
+
+
+extern "C" SndBool SND_fn_bGetStereoSound(void)
+{
+    return 1;
+}
+
+
+extern "C" SndBool SND_fn_bIsMusicPlayingSound(void)
+{
+    return 0;
+}
+
+extern "C" SND_tdstBlockEvent *SND_fn_pstGetLastEventForObjectTypeSound(long type)
+{
+    return 0;
+}
