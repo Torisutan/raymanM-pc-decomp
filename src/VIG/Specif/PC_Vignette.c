@@ -3,6 +3,7 @@
 
 
 
+
 #include "cpa_std.h"
 #include "GAM/Specif/PC_DrawLock.h"
 #include "TMP/Tmp_Ext.h"
@@ -139,14 +140,13 @@ void __cdecl VIG_fn_vCloseBigFileVignette(void)
     FIL_fn_vCloseConcatFile(&VIG_g_hConcatVignetteFile);
 }
 
+/* 0x0040C170 */
 void __cdecl GLI_PC_fn_vSetOverlayDevice(unsigned short p_uArg1, unsigned short p_uArg2, void *h_pGdiHandle)
 {
     VIG_g_hGLDDevice   = p_uArg1;
     VIG_g_hGLDViewport = p_uArg2;
     GLI_PC_g_hOverlaySemaphore = h_pGdiHandle;
 }
-
-
 
 
 

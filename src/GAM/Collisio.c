@@ -118,6 +118,7 @@ long __cdecl COL_lHaveITakeSThgIntoTheMug(DNM_tdstMecObstacle *_a_stResultObstac
     return lResult;
 }
 
+/* 0x00541640 */
 void fn_vCollideStaticCharacterWithStaticPhysicals(
     HIE_tdstSuperObject      *_hDynamicCharacter,
     ACP_tdxHandleOfObject     _hDynamicGeoCol,

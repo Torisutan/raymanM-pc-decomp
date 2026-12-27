@@ -86,6 +86,7 @@ char GLI_fn_SinusEffect_cIsSecondViewportAffected(void)
     return g_cSinusEffectFlag & 1;
 }
 
+/* 0x00415E30 */
 void __cdecl GLI_fn_SinusEffect_vSetFreq(long _lXFreq, long _lYFreq, long _lZFreq)
 {
     a3_lSinEffectFreq[0] = _lXFreq;
@@ -102,6 +103,7 @@ void GLI_fn_SinusEffect_vSetFreqRLI(int _lXFreq, int _lYFreq, int _lZFreq)
     a3_lSinEffectFreqRLI[2] = _lZFreq;
 }
 
+/* 0x00415E70 */
 void __cdecl GLI_fn_SinusEffect_vSetAmplitude(MTH3D_tdstVector *_p_stAmpVector)
 {
     MTH3D_M_vCopyVector(&stSinEffectAmp, _p_stAmpVector);

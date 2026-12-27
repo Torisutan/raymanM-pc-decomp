@@ -29,6 +29,7 @@ void RND_fn_vFirstInitRandom(void)
     RND_g_stRandomStructure.hLastUsedIndex = 0;
 }
 
+/* 0x0053BAF0 */
 RND_tdxHandleToRandomIndex __cdecl RND_fn_hReserveANewHandleIndex(void)
 {
     if (RND_g_stRandomStructure.hLastUsedIndex > RND_C_MaxIndex) {
@@ -40,6 +41,7 @@ RND_tdxHandleToRandomIndex __cdecl RND_fn_hReserveANewHandleIndex(void)
     return (RND_g_stRandomStructure.hLastUsedIndex - 1);
 }
 
+/* 0x0053BB30 */
 void RDN_fn_vSetRandomSeed(RND_tdxHandleToRandomIndex _lIndexNumber, long _lNewSeed)
 {
     unsigned long ulValue;

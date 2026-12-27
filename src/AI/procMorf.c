@@ -53,15 +53,11 @@
 #include "GMT/GmtFunct.h"
 #include "SCT/Sector.h"
 #include "MTH/MTH_flt.h"
-#if defined(RAYMAN2_LANGUAGE_ONCE)
-#endif
 
 #include "AI/ActTable.h"
 #include "AI/Intell.h"
 
 #include "MEC/MecBase.h"
-
-
 
 
 #include "GAM/Clock.h"
@@ -103,10 +99,9 @@
 
 
 
+
 #include "AI/CFast.h"
 #define AI_M_ucGetProcedureUltra(eProcedureId)   (a_stProcedureTable[eProcedureId].bUltraProcedureFlag)
-
-
 
 
 #define AI_MAGNET_ON           1
@@ -124,7 +119,10 @@
 
 
 
+
+
 #include "GLI/watrplan.h"
+
 
 
 
@@ -149,9 +147,17 @@
 #include "MEC.h"
 
 
+
+
 #include "GAM/Objinit.h"
 
 #include "GAM/ia_dnm.h"
+
+
+
+
+
+
 
 
 
@@ -173,7 +179,10 @@
 
 
 
+
+
 #include "GAM/ChanList.h"
+
 
 
 
@@ -195,12 +204,7 @@
 
 
 
-
-
-
-
 #include "AGO/AGO_pub.h"
-
 
 
 #include "GAM/GamOpt.h"
@@ -213,10 +217,9 @@
 
 
 
+
+
 #include "AI/GSParam.h"
-
-
-
 
 
 
@@ -244,18 +247,7 @@
 
 
 
-
 #include "GAM/Basic.h"
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -278,17 +270,13 @@
 #include "GEO/Element.h"
 
 
+
+
 #include "AI/AI_Struc.h"
 #include "AI/List.h"
 #include "GAM/PlayAnim.h"
 #include "AI/CAM_Base.h"
 #include "HIE/HieSpObj.h"
-
-
-
-
-
-
 
 
 
@@ -342,9 +330,6 @@
 
 
 
-
-
-
 #include "GAM/STRUCTUR/Engmode.h"
 
 
@@ -352,8 +337,11 @@
 
 
 
-
 #include "MEC/dnmdynam.h"
+
+
+
+
 
 
 
@@ -422,6 +410,11 @@
 
 
 
+
+
+
+
+
 #define C_Pad_DefaultXMinCalibration -50
 #define C_Pad_DefaultXMaxCalibration 50
 #define C_Pad_DefaultYMinCalibration -50
@@ -439,16 +432,12 @@
 
 
 
-
 #include "MTH/MTH_Real.h"
-
-
 
 
 
 #include "GAM/Specif/PC_SaveSlot.h"
 #include "GLI/Memory.h"
-
 
 
 
@@ -562,6 +551,7 @@ tdstNodeInterpret* fn_p_stPrepareMorphMT(HIE_tdstSuperObject* p_SuperObjPerso, t
     return p_stTree;
 }
 
+/* 0x004FF950 */
 tdstNodeInterpret *__cdecl fn_p_stStopMorph(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree)
 {
@@ -576,6 +566,7 @@ tdstNodeInterpret *__cdecl fn_p_stStopMorph(
 }
 
 
+/* 0x004FF9A0 */
 tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -592,6 +583,7 @@ tdstNodeInterpret *__cdecl fn_p_stIsMorphing(
 
     return p_stTree;
 }
+
 
 
 

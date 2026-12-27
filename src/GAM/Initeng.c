@@ -43,12 +43,6 @@
 #include "ERM/CpaError.h"
 #include "GAM/ErrGame.h"
 #include "GAM/Specif/PC_WinMain.h"
-#if defined(RAYMAN2_LANGUAGE_ONCE)
-#endif
-#if defined(RAYMAN2_ADVANCED_SETTINGS)
-#endif
-#if defined(RAYMAN2_DREAMCAST_LEVELS)
-#endif
 #include "SPO.h"
 #include "POS.h"
 #include "GAM/PlayAnim.h"
@@ -88,7 +82,6 @@
 #include "GLI/Object.h"
 
 
-
 HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot = NULL;
 
 #include "GAM/MainChar.h"
@@ -124,13 +117,6 @@ SND_tduRefEvt g_stBeginMapSoundEvent;
 
 
 
-
-
-
-
-
-
-
 #include "AI/AI_Proto.h"
 #include "GAM/GamSave.h"
 #include "GAM/Specif/PC_GamSave.h"
@@ -142,17 +128,10 @@ SND_tduRefEvt g_stBeginMapSoundEvent;
 
 
 
-
-
-
-
-
-
-
-
 #include "IPT/IPT_Str.h"
 #include "IPT/IPT.h"
 #include "GAM/STRUCTUR/Input_s.h"
+
 
 
 
@@ -210,6 +189,7 @@ SND_tduRefEvt g_stBeginMapSoundEvent;
 
 
 extern POS_tdstCompletePosition *POS_g_p_stIdentityMatrix;
+
 
 
 
@@ -399,26 +379,7 @@ unsigned char EngineIsFrozen(void)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* 0x0042B880 */
 void fn_vInitGameLoop(void)
 {
     unsigned char ucEngineMode;
@@ -461,9 +422,7 @@ void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject);
 
 
 
-
 extern int iNumLoop;
-
 
 
 
@@ -475,6 +434,7 @@ void *fn_hGetDrawSemaphore(void);
 GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
 
 GLD_tdhViewport fn_hGetGLDViewport(unsigned long _ulValue);
+/* 0x0042BF30 */
 void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject)
 {
     HIE_tdstSuperObject *hChild;
@@ -487,6 +447,7 @@ void fn_vReinitTheStaticHierarchie(HIE_tdstSuperObject *hSuperObject)
 }
 
 
+/* 0x0042BF60 */
 void fn_vVerifySomeProgramVariables()
 {
 
@@ -548,7 +509,6 @@ void  fn_vLastDeinitMorphTaskList();
 
 #include "acp_base.h"
 #include <stddef.h>
-#ifdef ACP_PC_RETAIL_LAYOUT
 #define GAM_M_AssertEngineOffset(field, off) \
     typedef char GAM_ct_assert_eng_##field[(offsetof(tdstEngineStructure, field) == (off)) ? 1 : -1]
 GAM_M_AssertEngineOffset(eEngineMode,        0x000);
@@ -580,7 +540,6 @@ typedef char GAM_ct_assert_timer_useful[(offsetof(tdstEngineTimerStructure, ulUs
 typedef char GAM_ct_assert_timer_tick[(offsetof(tdstEngineTimerStructure, ulTickPerMS) == 0x6c) ? 1 : -1];
 typedef char GAM_ct_assert_timer_sizeof[(sizeof(tdstEngineTimerStructure) == 0x70) ? 1 : -1];
 #undef GAM_M_AssertEngineOffset
-#endif
 
 
 void fn_vDesinitEngineWhenLeaveApplication(void)

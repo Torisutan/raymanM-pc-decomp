@@ -60,6 +60,7 @@ unsigned long fn_ulMicroSizeOf()
     return sizeof(struct tdstMicro_);
 }
 
+/* 0x0043F630 */
 void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 {
 	MTH3D_tdstVector stI, stJ, stK;
@@ -91,6 +92,7 @@ void fn_vMicroAlloc(struct tdstEngineObject_ *p_stObject)
 }
 
 
+/* 0x0043F700 */
 MS_tdxHandleToMicro fn_h_MicroRealAlloc()
 {
    MS_tdxHandleToMicro h_MS_Micro;
@@ -101,6 +103,7 @@ MS_tdxHandleToMicro fn_h_MicroRealAlloc()
 }
 
 
+/* 0x0043F720 */
 void __cdecl fn_vMicroFree(struct tdstEngineObject_ *p_stObject)
 {
    if (p_stObject==NULL)
@@ -111,8 +114,6 @@ void __cdecl fn_vMicroFree(struct tdstEngineObject_ *p_stObject)
 
    M_GameFreeInHLM(p_stObject->h_Micro);
 }
-
-
 
 
 
@@ -142,6 +143,7 @@ void fn_vMicroInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ 
    }
 }
 
+/* 0x0043F820 */
 void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
    if (p_stObject==NULL)
@@ -165,6 +167,7 @@ void fn_vMicroDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeIn
 }
 
 
+/* 0x0043F890 */
 void fn_vMicroCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc)
 {
 
@@ -201,6 +204,7 @@ void fn_vMicroSetActivationFlag(tdstEngineObject* hEngObj, struct tdstMicro_* h_
     h_MS_Micro->bIsActive = _bActive;
 }
 
+/* 0x0043F910 */
 struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex)
 {
    MIC_tdxHandleToMicro hMicro;
@@ -215,6 +219,7 @@ struct tdstEngineObject_ * fn_hReturnHandleMicroFromIndex(long lIndex)
 }
 
 
+/* 0x0043F930 */
 void fn_vAddMicro(struct tdstEngineObject_* hEngObj)
 {
     struct tdstIndexMicros_* hMicro;
@@ -248,6 +253,7 @@ void fn_vDeleteMicro(tdstEngineObject* _hEngObj)
     }
 }
 
+/* 0x0043FA70 */
 void fn_vRemoveAllMicros()
 {
    MIC_tdxHandleToMicro hMicro,hNextElement;

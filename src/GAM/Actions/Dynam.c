@@ -1,4 +1,5 @@
 
+
 #include <stddef.h>
 #include <string.h>
 
@@ -19,25 +20,10 @@
 
 
 
-
-
-
-
 #define DNM_C_xCloneComplexBytes   0x338
 #define DNM_C_xCloneAdvancedBytes  0x1DC
 #define DNM_C_xCloneBaseBytes      0x154
 #define DNM_C_xCloneReportBytes    sizeof(DNM_tdstReport)
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -87,11 +73,13 @@
 
 
 
+
 unsigned long fn_ulDynamSizeOf()
 {
 	return(sizeof(struct tdstDynam_));
 }
 
+/* 0x00445140 */
 void __cdecl fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject)
 {
 
@@ -110,6 +98,7 @@ void __cdecl fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject)
 }
 
 
+/* 0x004451D0 */
 MS_tdxHandleToDynam __cdecl fn_h_DynamRealAlloc(void)
 {
 	MS_tdxHandleToDynam h_Dynam;
@@ -120,6 +109,7 @@ MS_tdxHandleToDynam __cdecl fn_h_DynamRealAlloc(void)
 }
 
 
+/* 0x00445200 */
 void __cdecl fn_v_DynamicAlloc(MS_tdxHandleToDynam h_Dynam, eDynamicSize eSize,
                                ACP_tdxBool bCollision, ACP_tdxBool bAlways)
 {
@@ -210,6 +200,7 @@ void fn_vDynamFree(tdstEngineObject* p_stObject)
     fn_v_DynamicFree(p_stObject->h_Dynam);
 }
 
+/* 0x00445410 */
 void __cdecl fn_vDynamInit(struct tdstEngineObject_ *p_stObject, tdeObjectTreeInit eObjIniType)
 {
 
@@ -220,6 +211,7 @@ void __cdecl fn_vDynamInit(struct tdstEngineObject_ *p_stObject, tdeObjectTreeIn
     }
 }
 
+/* 0x00445450 */
 void __cdecl fn_vDynamDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObjectTreeInit_ eObjectInit)
 {
     if (p_stObject==NULL)
@@ -253,6 +245,8 @@ void __cdecl fn_vDynamDesinit(struct tdstEngineObject_ *p_stObject, enum tdeObje
 
 
 
+
+/* 0x004454D0 */
 void __cdecl fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
                                     struct tdstEngineObject_ *_p_stObjectSrc)
 {
@@ -317,6 +311,7 @@ void __cdecl fn_vDynamCopyClone(struct tdstEngineObject_ *_p_stObjectDest,
 }
 
 
+/* 0x004455E0 */
 DNM_tdstDynamics * __cdecl fn_p_stDynamGetDynamicsSO(HIE_tdstSuperObject *hSupObj)
 {
     struct tdstEngineObject_ *h_Object;

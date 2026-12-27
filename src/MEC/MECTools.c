@@ -35,6 +35,7 @@ extern void MAT_fn_vTranslate(MAT_tdstTransformation* _hTransform, MTH3D_tdstVec
 
 #include "HDL/HDL.h"
 
+/* 0x0052DA00 */
 ACP_tdxBool __cdecl MEC_fn_bWallNormal (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stNormal)
 {
 	MTH_tdxReal xDotProduct;
@@ -48,6 +49,7 @@ ACP_tdxBool __cdecl MEC_fn_bWallNormal (DNM_tdstDynamics *p_stDynamic, MTH3D_tds
 		return (ACP_tdxBool)0;
 }
 
+/* 0x0052DA60 */
 ACP_tdxBool __cdecl MEC_fn_bGroundNormal (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stNormal)
 {
 	MTH_tdxReal xDotProduct;
@@ -61,6 +63,7 @@ ACP_tdxBool __cdecl MEC_fn_bGroundNormal (DNM_tdstDynamics *p_stDynamic, MTH3D_t
 		return (ACP_tdxBool)0;
 }
 
+/* 0x0052DA90 */
 ACP_tdxBool __cdecl MEC_fn_bCeilObstacle (DNM_tdstDynamics *p_stDynamic, DNM_tdstMecObstacle *p_stObstacle)
 {
 	MTH_tdxReal xDotProduct;
@@ -123,6 +126,7 @@ float MEC_fn_xGetRebound(DNM_tdstDynamics* p_stDynamic, DNM_tdstMecObstacle* p_s
     return xRebound;
 }
 
+/* 0x0052DB90 */
 void __cdecl MEC_fn_vComputeCollisionTranslation ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, MTH3D_tdstVector *p_stMove )
 {
 	long lCounter;
@@ -156,6 +160,7 @@ void __cdecl MEC_fn_vComputeCollisionTranslation ( long lObstacle, DNM_tdstMecOb
 	}
 }
 
+/* 0x0052DCE0 */
 void __cdecl MEC_fn_vDeleteWallEdge ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic )
 {
 	long lCounter;
@@ -201,6 +206,7 @@ void __cdecl MEC_fn_vDeleteWallEdge ( long lObstacle, DNM_tdstMecObstacle *p_stO
 	}
 }
 
+/* 0x0052DE80 */
 void __cdecl MEC_fn_vDeleteUnderGroundWall ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, DNM_tdstMecObstacle *p_stGroundObstacle )
 {
 	long lCounter;
@@ -311,6 +317,7 @@ DNM_tdstMecObstacle * __cdecl MEC_fn_pSelectGround (
 	return p_stGroundObstacle;
 }
 
+/* 0x0052E200 */
 ACP_tdxBool __cdecl MEC_fn_bDetectStep ( DNM_tdstDynamics *p_stDynamic, long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstMecObstacle *p_stGroundObstacle, MTH3D_tdstVector *p_stMoveDirection )
 {
 	long lCounter;
@@ -360,6 +367,7 @@ ACP_tdxBool __cdecl MEC_fn_bDetectStep ( DNM_tdstDynamics *p_stDynamic, long lOb
 	return bStep;
 }
 
+/* 0x0052E440 */
 void __cdecl MEC_fn_vComputeSpeed (DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT)
 {
 	MTH3D_tdstVector stSpeed;
@@ -380,6 +388,7 @@ void __cdecl MEC_fn_vComputeSpeed (DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xD
 	DNM_M_vDynamicsSetPreviousSpeed (p_stDynamic, &stSpeed);
 }
 
+/* 0x0052E4D0 */
 void __cdecl MEC_fn_vInitMatrix (DNM_tdstDynamics *p_stDynamic)
 {
 	POS_tdxHandleToPosition hCurrentMatrix, hPreviousMatrix, hAbsolutePreviousMatrix;
@@ -433,6 +442,7 @@ void __cdecl MEC_fn_vTranslateMatrixOn (DNM_tdstDynamics *p_stDynamic, MTH3D_tds
 	POS_fn_vSetTranslationVector ( hPreviousMatrix, &stVector );
 }
 
+/* 0x0052E660 */
 void __cdecl MEC_fn_vAdjustScaleVector (DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector)
 {
 	MTH3D_M_vSetXofVector ( p_stVector, MTH_M_xMul(MTH3D_M_xGetXofVector (p_stVector),DNM_M_p_stDynamicsGetScaleX(p_stDynamic)) );
@@ -467,6 +477,7 @@ void __cdecl MEC_fn_vAdjustSpeed (DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT
 	POS_fn_vSetTranslationVector (hCurrentMatrix, &stNewPosition);
 }
 
+/* 0x0052E850 */
 MTH_tdxReal __cdecl MEC_fn_vRoundReal (MTH_tdxReal xReal, MTH_tdxReal xEpsilon)
 {
 	long lValue;
@@ -478,6 +489,7 @@ MTH_tdxReal __cdecl MEC_fn_vRoundReal (MTH_tdxReal xReal, MTH_tdxReal xEpsilon)
 	return MTH_M_xMul (xReal, xEpsilon);
 }
 
+/* 0x0052E870 */
 void __cdecl MEC_fn_vRoundVector (MTH3D_tdstVector *p_stVector, MTH_tdxReal xEpsilon)
 {
 	MTH3D_M_vSetXofVector ( p_stVector, MEC_fn_vRoundReal ( MTH3D_M_xGetXofVector(p_stVector), xEpsilon ) );
@@ -511,6 +523,7 @@ MTH_tdxReal MEC_fn_xConvertScale ( MTH_tdxReal xValue, ACP_tdxBool _bFrameComp )
     return xTmpValue;
 }
 
+/* 0x0052E950 */
 void __cdecl MEC_fn_vDeleteOnGroundBackFace ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector, DNM_tdstMecObstacle *p_stGroundObstacle )
 {
 	MTH3D_tdstVector stVector, stAdjustVector;
@@ -554,6 +567,7 @@ void __cdecl MEC_fn_vDeleteOnGroundBackFace ( long lObstacle, DNM_tdstMecObstacl
 	}
 }
 
+/* 0x0052EB20 */
 void __cdecl MEC_fn_vDeleteGiBackFace ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic, MTH3D_tdstVector *p_stVector )
 {
 	long lCounter;
@@ -674,6 +688,7 @@ void __cdecl MEC_fn_vDeleteBaseBackFace ( long lObstacle, DNM_tdstMecObstacle *p
     }
 }
 
+/* 0x0052EF80 */
 void __cdecl MEC_fn_vDeleteNoCollidedGroundFace ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic )
 {
 	long lCounter;
@@ -694,6 +709,7 @@ void __cdecl MEC_fn_vDeleteNoCollidedGroundFace ( long lObstacle, DNM_tdstMecObs
 	}
 }
 
+/* 0x0052EFD0 */
 void __cdecl MEC_fn_vDeleteHangingObstacle ( long lObstacle, DNM_tdstMecObstacle *p_stObstacle, DNM_tdstDynamics *p_stDynamic )
 {
 	long lCounter;
@@ -746,6 +762,7 @@ void __cdecl MEC_fn_vDeleteHangingObstacle ( long lObstacle, DNM_tdstMecObstacle
 	}
 }
 
+/* 0x0052F130 */
 void __cdecl MEC_fn_vDeleteNullTranslationObstacle ( long lObstacle, DNM_tdstMecObstacle *a_stObstacle )
 {
 	long lCounter;
@@ -759,6 +776,7 @@ void __cdecl MEC_fn_vDeleteNullTranslationObstacle ( long lObstacle, DNM_tdstMec
 	}
 }
 
+/* 0x0052F1D0 */
 HIE_tdstSuperObject *__cdecl MEC_fn_hGetFatherActor (HIE_tdstSuperObject *hSupObj)
 {
 	HIE_tdstSuperObject *hActor = hSupObj;
@@ -789,6 +807,7 @@ void __cdecl MEC_fn_vComputeStream ( MTH3D_tdstVector *p_stStream, DNM_tdstDynam
 		MTH3D_M_vMulScalarVector ( p_stStream, DNM_M_xDynamicsGetPreviousSlide(p_stDynamic), p_stStream );
 }
 
+/* 0x0052F270 */
 void __cdecl MEC_fn_vComputeInertiaTranslation ( DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT )
 {
 	MTH3D_tdstVector stVector;
@@ -808,6 +827,7 @@ ACP_tdxBool MEC_fn_bMainActor (HIE_tdxHandleToSuperObject hSupObj)
 	return (fn_ulStandardGameGetCustomBitsSO(hSupObj) & C_ulDNM_RAYMAN_CUSTOM_BIT) == C_ulDNM_RAYMAN_CUSTOM_BIT;
 }
 
+/* 0x0052F330 */
 ACP_tdxBool __cdecl MEC_fn_bNoMove (DNM_tdstDynamics *p_stDynamic)
 {
 	if ( !MTH3D_M_bIsNullVector(DNM_M_pDynamicsGetPreviousSpeed(p_stDynamic)) ) return FALSE;

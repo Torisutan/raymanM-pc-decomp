@@ -1,91 +1,13 @@
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #define __ERROR_STRINGS__
-#include <stdint.h>
 #include "INO/INO.h"
 #include "GEO.h"
 #include "GLI.h"
 #include "INO/Specif/PC_INO.h"
 #include "INO/Keyboard.h"
 #include "GLI/Memory.h"
-#ifdef USE_SDL
-#else
 #include "INO/Specif/dinput.h"
-#define INO_PC_M_bInitInput(hInstance, hWindow)    INO_PC_bInitDirectInput((hInstance), (hWindow))
-#define INO_PC_M_vReleaseInput()                   INO_PC_fn_vReleaseDirectInput()
-#define INO_PC_M_wReadMouse(pDevice)               INO_PC_wReadMouseDI(pDevice)
-#define INO_PC_M_wReadJoystick(pDevice)            INO_PC_wReadJoystickDI(pDevice)
-#endif
 #include "MMG/CpaMmg.h"
 #include "MMG/ErrMmg.h"
 #define __DeclareGlobalVariableErrINO_h__
@@ -93,25 +15,7 @@
 
 
 
-
-
-
-
-
-
-
 INO_tdhDevice INO_PC_g_a_hDevices[INO_C_wNbMaxDevice];
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -124,42 +28,8 @@ INO_tdhDevice INO_PC_g_a_hDevices[INO_C_wNbMaxDevice];
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 HWND      INO_PC_g_hWnd;
 HINSTANCE INO_PC_g_hInstance;
-
-
-
-
-
 
 
 
@@ -175,7 +45,6 @@ typedef struct INO_stForceFeedBack_ {
     LPDIRECTINPUTEFFECT  m_lpDIEffect;
 } INO_stForceFeedBack;
 
-#ifndef USE_SDL
 typedef struct INO_PC_tdstDeviceSlot_ {
     DIDEVICEINSTANCEA   stInstance;
     LPDIRECTINPUTDEVICE8A lpDIDevice;
@@ -184,26 +53,12 @@ typedef struct INO_PC_tdstDeviceSlot_ {
     INO_tdstDevice     *p_stDevice;
 } INO_PC_tdstDeviceSlot;
 
-
-
 INO_PC_tdstDeviceSlot INO_PC_g_aSlotTable[INO_C_wNbMaxDevice];
-
-
 
 
 #define INO_PC_SLOT_SUBTYPE(i)    GET_DIDEVICE_TYPE(INO_PC_g_aSlotTable[i].stInstance.dwDevType)
 #define INO_PC_SLOT_DIDEV(i)      (INO_PC_g_aSlotTable[i].lpDIDevice)
 #define INO_PC_SLOT_RECORD(i)     (INO_PC_g_aSlotTable[i].p_stDevice)
-#endif
-
-
-
-
-
-
-
-
-
 
 
 short __cdecl INO_PC_wRefreshDeviceCaps(INO_tdstDevice *pDevice);
@@ -215,10 +70,6 @@ short __cdecl INO_PC_wReadJoystickDemo(INO_tdstDevice *pDevice);
 short __cdecl INO_PC_wReadJoystickDI(INO_tdstDevice *pDevice);
 
 #define INO_PC_C_wMaxActiveKey    0x80
-
-
-
-
 
 unsigned short INO_g_a_wActiveKey[INO_PC_C_wMaxActiveKey];
 
@@ -235,24 +86,7 @@ float __cdecl INO_PC_xGetMouseAxis(INO_tdstDevice *pDevice);
 
 
 
-
-
-
-
 short __cdecl INO_PC_wReleaseDeviceSlot(INO_tdstDevice *pDevice);
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 DIDEVCAPS     INO_PC_stDevCapsDX5;
 DIDEVCAPS_DX3 INO_PC_stDevCapsDX3;
@@ -271,8 +105,6 @@ int __cdecl INO_PC_lGetStoredValue(void);
 
 #include "IPT/IPT.h"
 #include "IPT/Specif/PC_Anal.h"
-
-
 
 
 short INO_PC_g_bInited;
@@ -392,7 +224,7 @@ short __cdecl INO_fn_wInit(HINSTANCE hInstance, HWND hWindow)
         }
         for (i = 0; i < INO_C_wNbMaxDevice; i++)
             INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
-        if (INO_PC_M_bInitInput(hInstance, hWindow) == 0)
+        if (INO_PC_bInitDirectInput(hInstance, hWindow) == 0)
             return 0;
         INO_PC_g_bInited = 1;
         srand((unsigned int)time(NULL));
@@ -412,7 +244,7 @@ void __cdecl INO_fn_vRelease(void)
                 INO_fn_wReleaseDevice(INO_PC_g_a_hDevices[i]);
             }
         }
-        INO_PC_M_vReleaseInput();
+        INO_PC_fn_vReleaseDirectInput();
     }
     INO_PC_g_bInited = 0;
 }
@@ -1417,7 +1249,7 @@ short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice)
     short sRead;
 
     if (INO_PC_lGetStoredValue() != 0 && INO_PC_lGetStoredValue() != 1) {
-        INO_PC_M_wReadMouse(pDevice);
+        INO_PC_wReadMouseDI(pDevice);
         if (((INO_PC_tdstMouseState *)pDevice->m_p_stState)->ulButtons != 0UL) {
             INO_PC_vSetStoredValue(1);
         }
@@ -1426,7 +1258,7 @@ short __cdecl INO_PC_ReadMouse(INO_tdstDevice *pDevice)
     if ((INO_PC_lGetStoredValue() & 0x3) == 0x3) {
         sRead = INO_PC_wReadMouseDemo(pDevice);
     } else {
-        sRead = INO_PC_M_wReadMouse(pDevice);
+        sRead = INO_PC_wReadMouseDI(pDevice);
     }
     if (sRead != 0) {
         INO_PC_fn_vAccumulateMouseAxes(pDevice);
@@ -2101,7 +1933,7 @@ short __cdecl INO_PC_ReadJoystick(INO_tdstDevice *pDevice)
     if ((INO_PC_lGetStoredValue() & 0x5) == 0x5) {
         sRead = INO_PC_wReadJoystickDemo(pDevice);
     } else {
-        sRead = INO_PC_M_wReadJoystick(pDevice);
+        sRead = INO_PC_wReadJoystickDI(pDevice);
     }
     if (sRead != 0) {
         INO_PC_fn_vUpdateAxisFlags(pDevice);

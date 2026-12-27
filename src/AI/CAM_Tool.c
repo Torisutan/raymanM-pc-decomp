@@ -32,6 +32,7 @@ extern char cRefAxisIsAlreadyComputed;
 extern char cNoDynChangeTheta;
 #include "AI/CAM_Vis.h"
 
+/* 0x004DA060 */
 void CAM_memcpy(void *dest, void *src, long size)
 {
 	register long *psrc = (long*)src;
@@ -49,6 +50,7 @@ void CAM_memcpy(void *dest, void *src, long size)
 	}
 }
 
+/* 0x004DA0B0 */
 void CAM_fn_vSetResetInternalFlag(
 	MS_tdxHandleToCineinfo	_hCineInfo,
 	unsigned short			*_p_uwCurrentValue,
@@ -131,6 +133,7 @@ void CAM_fn_vForceCameraTgt(HIE_tdstSuperObject *_hSuperObjCamera, MTH3D_tdstVec
 	MTH3D_M_vNullVector(DNM_M_p_stReportGetLastTgtMove(p_stReport));
 }
 
+/* 0x004DA290 */
 ACP_tdxBool CAM_fn_bPersoIsMoving(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stMove)
 {
 
@@ -152,6 +155,7 @@ ACP_tdxBool CAM_fn_bPersoIsMoving(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstV
 	return FALSE;
 }
 
+/* 0x004DA320 */
 ACP_tdxBool CAM_fn_bPersoIsTurning(HIE_tdstSuperObject *_h_SuperObjPerso, MTH_tdxReal *_p_xAngularSpeed)
 {
 
@@ -186,6 +190,7 @@ ACP_tdxBool CAM_fn_bPersoIsTurning(HIE_tdstSuperObject *_h_SuperObjPerso, MTH_td
 	return FALSE;
 }
 
+/* 0x004DA380 */
 ACP_tdxBool CAM_fn_bPersoOnFace(HIE_tdstSuperObject *_h_SuperObjPerso, MTH3D_tdstVector *_p_stNormal)
 {
 
@@ -210,6 +215,7 @@ ACP_tdxBool CAM_fn_bPersoOnFace(HIE_tdstSuperObject *_h_SuperObjPerso, MTH3D_tds
 	return TRUE;
 }
 
+/* 0x004DA3D0 */
 HIE_tdstSuperObject *CAM_fn_hGetFather(HIE_tdstSuperObject *_h_SuperObjPerso)
 {
 	MS_tdxHandleToDynam			h_Dynam;
@@ -229,6 +235,7 @@ HIE_tdstSuperObject *CAM_fn_hGetFather(HIE_tdstSuperObject *_h_SuperObjPerso)
 
 	return DNM_M_hDynamicsGetPlatformSO(p_stDynamics);
 }
+/* 0x004DA410 */
 void CAM_fn_vComputeProjection(
 	MTH3D_tdstVector	*_p_sDestVector,
 	MTH3D_tdstVector	*_p_sSrcVector,
@@ -239,7 +246,6 @@ void CAM_fn_vComputeProjection(
 	MTH3D_tdstVector	stNormPart;
 
 	xScalar = MTH3D_M_xDotProductVector(_p_sSrcVector, _p_sNormVector);
-
 	if (!MTH_M_bEqualZero(xScalar))
 	{
 		MTH3D_M_vMulScalarVector(&stNormPart, xScalar, _p_sNormVector);
@@ -252,6 +258,7 @@ void CAM_fn_vComputeProjection(
 	}
 }
 
+/* 0x004DA4C0 */
 MTH_tdxReal CAM_fn_xComputeRotation(
 	MTH3D_tdstVector	*_p_stDestVector,
 	MTH3D_tdstVector	*_p_stSrcVector,
@@ -308,6 +315,7 @@ MTH_tdxReal CAM_fn_xComputeRotation(
 #endif
 }
 
+/* 0x004DA720 */
 ACP_tdxBool __cdecl CAM_fn_bEqualVectorWithEpsilon(MTH3D_tdstVector *_p_stVector1,
                                                    MTH3D_tdstVector *_p_stVector2,
                                                    MTH_tdxReal _xEpsilon)
@@ -323,6 +331,7 @@ ACP_tdxBool __cdecl CAM_fn_bEqualVectorWithEpsilon(MTH3D_tdstVector *_p_stVector
     return 1;
 }
 
+/* 0x004DA790 */
 void CAM_fn_vCheckValidityOfComputedAngles(
 	MS_tdxHandleToInternalCineinfo	_hIntCineInfo,
 	MTH_tdxReal						*_p_xHorizontalAngle,
@@ -347,6 +356,7 @@ void CAM_fn_vCheckValidityOfComputedAngles(
 	*_p_xVerticalAngle = CAM_fn_xSetAngleInInterval02Pi(*_p_xVerticalAngle);
 }
 
+/* 0x004DA810 */
 void CAM_fn_vComputeAnglesBetweenTwoVectors(
 	MS_tdxHandleToInternalCineinfo	_hIntCineInfo,
 	MTH3D_tdstVector				*_p_stSourceVector,
@@ -361,6 +371,7 @@ void CAM_fn_vComputeAnglesBetweenTwoVectors(
 	CAM_fn_vCheckValidityOfComputedAngles(_hIntCineInfo, _p_xHorizontalAngle, _p_xVerticalAngle);
 }
 
+/* 0x004DA860 */
 MTH_tdxReal CAM_fn_xSetAngleInIntervalPiPi(MTH_tdxReal _xAngle)
 {
 	if (MTH_M_bGreater(_xAngle, MTH_C_Pi))
@@ -371,6 +382,7 @@ MTH_tdxReal CAM_fn_xSetAngleInIntervalPiPi(MTH_tdxReal _xAngle)
 		return (_xAngle);
 }
 
+/* 0x004DA8C0 */
 MTH_tdxReal CAM_fn_xSetAngleInInterval02Pi(MTH_tdxReal _xAngle)
 {
 	if (MTH_M_bLess(_xAngle, MTH_C_ZERO))
@@ -380,6 +392,7 @@ MTH_tdxReal CAM_fn_xSetAngleInInterval02Pi(MTH_tdxReal _xAngle)
 	else
 		return (_xAngle);
 }
+/* 0x004DA900 */
 void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stAxis,  MTH3D_tdstVector *_p_stAxisZ)
 {
 	MTH3D_tdstVector			stFirstComplementaryAxis;
@@ -416,6 +429,7 @@ void CAM_fn_vGetPersoSightAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVect
 	MTH3D_M_vNegVector(_p_stAxis, _p_stAxis);
 }
 
+/* 0x004DA9B0 */
 MTH_tdxReal __cdecl Cam_fn_xComputeProjectionRail(MTH3D_tdstVector *_p_stTargetedPersoPos,
                                                   MTH3D_tdstVector *_p_stWpPosition,
                                                   MTH3D_tdstVector *_p_stDestWpPosition)
@@ -458,6 +472,7 @@ MTH_tdxReal __cdecl Cam_fn_xComputeProjectionRail(MTH3D_tdstVector *_p_stTargete
     return (MTH3D_M_xVectorGap(&stProjectedPoint, _p_stTargetedPersoPos));
 }
 
+/* 0x004DABA0 */
 void Cam_fn_vComputeMovingOnRail
 (
 	CAM_tdstUpdateCamera    *_p_stStruct,
@@ -621,6 +636,7 @@ void CAM_fn_vInitCameraStructure(HIE_tdstSuperObject *_hSuperObjPerso, CAM_tdstU
 	}
 }
 
+/* 0x004DB350 */
 void CAM_fn_vSendParametersToParsing(CAM_tdstUpdateCamera *_p_stStruct)
 {
 
@@ -722,6 +738,7 @@ void CAM_fn_vSendParametersToParsing(CAM_tdstUpdateCamera *_p_stStruct)
 
 extern char cCanTestStatic;
 
+/* 0x004DB5F0 */
 void CAM_fn_vForceBestPosition(HIE_tdstSuperObject *_hCamera)
 {
     MS_tdxHandleToCineinfo hCineinfo;

@@ -3,6 +3,7 @@
 #include "GAM/ObjsTbls.h"
 #include "GAM/PlayAnim.h"
 
+/* 0x00445600 */
 void __cdecl fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdxHandleToSuperObject p_stSuperObject,
                                                          unsigned short w_ObjectA, unsigned short w_ObjectB)
 {
@@ -23,6 +24,7 @@ void __cdecl fn_vExchangeTwoObjectsInCurrentObjectsTable(HIE_tdxHandleToSuperObj
            sizeof(struct tdstObjectsTableElement_));
 }
 
+/* 0x00445680 */
 void __cdecl fn_vCopyObjectFromObjectTabletoAnother(tdxHandleToObjectsTablesList _hTargetTable,
                                                     tdxHandleToObjectsTablesList _hSourceTable,
                                                     unsigned short _uwTargetObject,
@@ -33,6 +35,7 @@ void __cdecl fn_vCopyObjectFromObjectTabletoAnother(tdxHandleToObjectsTablesList
     _hTargetTable->d_stObjectsTable[_uwTargetObject] = _hSourceTable->d_stObjectsTable[_uwSourceObject];
 }
 
+/* 0x004456C0 */
 unsigned short __cdecl fn_uwGetObjectTableNumberOfelements(tdxHandleToObjectsTablesList _hTargetTable)
 {
     if (_hTargetTable)
@@ -41,12 +44,14 @@ unsigned short __cdecl fn_uwGetObjectTableNumberOfelements(tdxHandleToObjectsTab
         return 0;
 }
 
+/* 0x004456E0 */
 void __cdecl fn_vReInitObjectTable(tdstObjectsTablesList *p_stList)
 {
     memcpy(p_stList->d_stObjectsTable, p_stList->d_stInitObjectsTable,
            (unsigned int)p_stList->wNumberOfElement * 20);
 }
 
+/* 0x00445710 */
 ACP_tdxBool __cdecl fn_bObjectTableHasZde(tdxHandleToObjectsTablesList _hObjectTableList)
 {
     return (ACP_tdxBool) ((_hObjectTableList -> wZDxUsed & C_wObjectTableHasZde) != 0);

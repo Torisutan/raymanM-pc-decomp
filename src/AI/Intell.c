@@ -13,8 +13,6 @@
 #include "AI/StrIntel.h"
 #include "AI/AI_Struc.h"
 #include "AI/ActTable.h"
-#if defined(RAYMAN2_DREAMCAST_LEVELS)
-#endif
 
 unsigned char g_ucAIModuleId = 0xFF;
 

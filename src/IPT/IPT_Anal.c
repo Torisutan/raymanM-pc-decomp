@@ -133,6 +133,7 @@ float IPT_fn_xGetAnalogicValue(IPT_tdstEntryElement* _hEntryElement)
 long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement);
 long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement);
 
+/* 0x00406FB0 */
 long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
 {
     if (_hEntryElement != NULL && _hEntryElement->lState > 0)
@@ -140,6 +141,7 @@ long __cdecl IPT_fn_bIsValidated(IPT_tdstEntryElement *_hEntryElement)
     return IPT_C_FALSE;
 }
 
+/* 0x00406FF0 */
 long __cdecl IPT_fn_bIsInvalidated(IPT_tdstEntryElement *_hEntryElement)
 {
 

@@ -22,6 +22,7 @@
 
 unsigned long g_xMask = 0;
 
+/* 0x0050A5E0 */
 void INT_fn_vViewAndAddFaceElementInList ( ACP_tdxIndex xNbMaxElements,
                                            ACP_tdxIndex *p_xNbElements,
                                            GLI_tdstDataOfElement *d_stDataOfElement,

@@ -26,11 +26,8 @@ extern CPA_EXPORT ACP_tdxBool GLI_vAdjustCameraToMirror(
 						   struct GLI_tdstCamera_ *pstCamera,
 						   GLD_tdstViewportAttributes *p_stVpt,
 						   long lDrawModeMask);
-
 void GLI_fn_vInitMenuBackground(void);
-
 void __cdecl GLI_fn_vDisplayMenuBackground(void *pvParam);
-
 extern struct GEO_tdstGeometricObject_ *GLI_g_hMenuBackgroundObject;
 extern void                            *GLI_gp_stMenuBackgroundElement;
 

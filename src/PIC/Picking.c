@@ -10,6 +10,7 @@
 #include "INT/IntersGO.h"
 #include "PIC/Picking.h"
 
+/* 0x0053B520 */
 BOOL PIC_bIntersectSegmentWithGeometricObject(MTH3D_tdstVector *p_stCameraPos,
                                               MTH3D_tdstVector *p_stVertex12,
                                               GEO_tdstGeometricObject *p_stObject ,

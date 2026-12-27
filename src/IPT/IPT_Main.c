@@ -1,20 +1,6 @@
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 #define __ERROR_STRINGS__
-#include <stdint.h>
 
 
 #define D_IPT_Input_VariableDefine
@@ -306,17 +292,6 @@ struct IPT_tdstScriptValue_ IPT_g_hScriptKeyWordValue[] =
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
 {
 
@@ -370,10 +345,6 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
 
 
 #include "IPT/IPT_Def.h"
-
-
-
-
 
 
 #define IPT_PC_ulMemSizeStash LST2_M_DynamicGetNumberOfElements(&IPT_g_hInputStructure.hEntryElement)
@@ -1159,7 +1130,6 @@ char *__cdecl IPT_fn_p_szGetNameOfKeyName(unsigned short uwKeyCode, unsigned cha
 #include "acp_base.h"
 #include "IPT/IPT_Str.h"
 #include <stddef.h>
-#ifdef ACP_PC_RETAIL_LAYOUT
 typedef char IPT_ct_assert_HistoricElement_size[(sizeof(IPT_tdstHistoricElement) == 6) ? 1 : -1];
 typedef char IPT_ct_assert_KeyWordElement_size[(sizeof(IPT_tdstKeyWordElement) == 0xC) ? 1 : -1];
 typedef char IPT_ct_assert_EntryElement_size[(sizeof(IPT_tdstEntryElement) == 0x1C) ? 1 : -1];
@@ -1168,7 +1138,6 @@ typedef char IPT_ct_assert_xAnalog_off[(offsetof(IPT_tdstEntryElement, xAnalogic
 typedef char IPT_ct_assert_Input_KeyboardType[(offsetof(IPT_tdstInput, ucKeyboardType) == 0x16B0) ? 1 : -1];
 typedef char IPT_ct_assert_Input_EventHistoric[(offsetof(IPT_tdstInput, hEventHistoric) == 0x16D0) ? 1 : -1];
 typedef char IPT_ct_assert_Device_size[(sizeof(IPT_tdstDevice) == 0x124) ? 1 : -1];
-#endif
 
 extern signed char INO_fn_cPreCreateConstantFFBEffect(INO_tdhDevice hDev, float xFadeInStartValue, float xFadeInTime, float xConstantValue, float xConstantTime, float xFadeOutStopValue, float xFadeOutTime);
 extern void INO_fn_vDeletePreCreatedConstantFFBEffect(INO_tdhDevice hDev, signed char cEffectNumber);

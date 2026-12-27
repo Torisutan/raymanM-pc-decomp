@@ -2,11 +2,6 @@
 
 
 
-
-
-
-
-
 #include <stdio.h>
 #include "AI.h"
 #include "AI/CFast.h"
@@ -35,13 +30,7 @@ tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(
     tdstNodeInterpret *p_stTree, tdstNodeInterpret *p_stTreeInit);
 
 char gcSimulateRelease = 1;
-
-
 char gcSimulateNotU64 = 0;
-
-
-
-
 
 
 

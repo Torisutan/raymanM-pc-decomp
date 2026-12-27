@@ -5,7 +5,6 @@
 #include "acp_base.h"
 #include "MTH/MTH_flt.h"
 #include "MTH/MTH3D.h"
-
 #include "GAM/PlayAnim/Interpol/a3x_glob.h"
 #define	A3X_INT_C
 #include "GAM/PlayAnim/Interpol/a3x_int.h"

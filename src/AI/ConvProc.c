@@ -3,10 +3,6 @@
 #include "AI/EnumProc.h"
 
 #include "AI/ProtProc.h"
-#if defined(RAYMAN2_ADVANCED_SETTINGS)
-#endif
-#if defined(RAYMAN2_DREAMCAST_LEVELS)
-#endif
 
 tdstProcedureEntry a_stProcedureTable[eNbProcedure] =
 {

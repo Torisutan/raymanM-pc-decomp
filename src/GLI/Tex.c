@@ -32,6 +32,7 @@ long g_lTextureMode = 6;
 #include "GEO/MMGGEO.h"
 #include "ERM/CpaError.h"
 #include "GEO/ErrGEO.h"
+
 extern int _stricmp(const char *szString1, const char *szString2);
 
 #include "GAM.h"
@@ -50,6 +51,7 @@ unsigned long         GLI_gsCurrentMemoryChannel;
 
 struct FIL_tdstConcatFile_ *GLI_g_hConcatTexturesFile = NULL;
 
+/* 0x0040E910 */
 void __cdecl GLI_PC_fn_vParseTexturesMemIni(char *szValue)
 {
     if (!_stricmp(szValue, "Vram"))
@@ -86,6 +88,7 @@ void __cdecl GLI_TEX_vKillMemoryChannel(unsigned char ucChannel)
     GLI_fn_vUnallocTextureInChannel(ucChannel);
 }
 
+/* 0x0040EA30 */
 long __cdecl GLI_lGetLog2n(long lSize)
 {
     if (lSize > 0x2000)

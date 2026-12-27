@@ -6,10 +6,6 @@
 
 
 
-
-
-
-
 #define M_SAIFatalError(ErrorNum) \
 { \
  if (ErrorNum>E_uwSAIFatalErr&&ErrorNum<E_uwSAIStartOfWarning) \

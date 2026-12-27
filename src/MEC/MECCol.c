@@ -742,7 +742,5 @@ void __cdecl MEC_fn_vCrashAnalysis (DNM_tdstDynamics *p_stDynamic, long lObstacl
 }
 
 #include "acp_base.h"
-#ifdef ACP_PC_RETAIL_LAYOUT
 typedef char DNM_ct_assert_Obstacle[(sizeof(DNM_tdstObstacle) == 0x28) ? 1 : -1];
 typedef char DNM_ct_assert_MecObstacle[(sizeof(DNM_tdstMecObstacle) == 0x68) ? 1 : -1];
-#endif

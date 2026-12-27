@@ -65,6 +65,7 @@ HIE_tdxHandleToSuperObject __cdecl PLA_fn_hFindNextFreeSupObj(void);
 
 void __cdecl fn_vImplementChannelUpdate(HIE_tdstSuperObject *p_stSO, short wChannelIndex, short wSourceObject, MTH_tdxReal xBaseCharX, MTH_tdxReal xBaseCharZ, MTH_tdxReal xCurCharWidth, MTH_tdxReal xRandomPosRadius, MTH_tdxReal xCurCharZoom);
 
+/* 0x0043B560 */
 void __cdecl TFMT_vSetDefaultValuesCharacter(
     MTH_tdxReal _xCharWidth, MTH_tdxReal _xLineHeight, MTH_tdxReal _xCharZoom)
 {
@@ -81,6 +82,7 @@ void __cdecl TFMT_vSetDefaultValuesCharacter(
     TFMT_vInitScapingTable(_xCharWidth);
 }
 
+/* 0x0043B5B0 */
 void __cdecl TFMT_vInitFormatterStatus(tdstTfmtStatus *_p_stStatus,
                                        HIE_tdstSuperObject *_hSuperObjPerso,
                                        MTH_tdxReal _xScreenWidth)
@@ -272,6 +274,7 @@ unsigned short __cdecl TFMT_uwGetNbCharsFillingALine(tdstTfmtStatus *_p_stStatus
     return wCharIndex;
 }
 
+/* 0x0043B9B0 */
 short __cdecl TFMT_wPositionModulesAccordingToText(
     tdstTfmtStatus *_p_stStatus, HIE_tdstSuperObject *_hSuperObjPerso,
     char *_pszText, long _lStart, long _lEnd, MTH_tdxReal _xScreenWidth,
@@ -692,6 +695,7 @@ char *TFMT_pszReadNextChar2(
     return _pszCurrentChar;
 }
 
+/* 0x0043C420 */
 void __cdecl fn_vImplementFirstTimeChannelCreation(MS_tdxHandleTo3dData h_Current3dData, unsigned short uwNbChannels)
 {
 
@@ -781,6 +785,7 @@ MTH_tdxReal xRandomPosRadius, MTH_tdxReal xCurCharZoom)
     }
 }
 
+/* 0x0043C650 */
 unsigned long TFMT_wPositionModulesAccordingToText2(
                                                      tdstTfmtStatus            *_p_stStatus,
                                                      HIE_tdstSuperObject        *_hSuperObjPerso,
@@ -880,6 +885,7 @@ unsigned long TFMT_wPositionModulesAccordingToText2(
     return ulEvent;
 }
 
+/* 0x0043C820 */
 void TFMT_vChangeLetter
 (
 	HIE_tdstSuperObject *hSuperObjPerso ,
@@ -924,6 +930,7 @@ void TFMT_vChangeLetter
 	}
 }
 
+/* 0x0043C8E0 */
 void __cdecl TFMT_vInitTextAfficheStructure(void)
 {
     register int iCpt = 0;
@@ -938,6 +945,7 @@ void __cdecl TFMT_vInitTextAfficheStructure(void)
     }
 }
 
+/* 0x0043C930 */
 unsigned char TFMT_ucNumberOfCurrentTextAffiche( HIE_tdstSuperObject *p_SuperObjPersoTreated )
 {
     register unsigned char i;
@@ -952,6 +960,7 @@ unsigned char TFMT_ucNumberOfCurrentTextAffiche( HIE_tdstSuperObject *p_SuperObj
     return i ;
 }
 
+/* 0x0043C960 */
 unsigned char __cdecl TFMT_ucSetNumber4CurrentTextAffiche(void)
 {
     register unsigned char i;
@@ -967,6 +976,7 @@ unsigned char __cdecl TFMT_ucSetNumber4CurrentTextAffiche(void)
     return i;
 }
 
+/* 0x0043C9A0 */
 void __cdecl TFMT_ucClearNumberOfCurrentTextAffiche(HIE_tdstSuperObject *p_SuperObjPersoTreated)
 {
     unsigned char i;
@@ -984,6 +994,7 @@ void __cdecl TFMT_ucClearNumberOfCurrentTextAffiche(HIE_tdstSuperObject *p_Super
     }
 }
 
+/* 0x0043CA10 */
 void __cdecl TFMT_vInitScapingTable(MTH_tdxReal _xValue)
 {
     long i;
@@ -992,6 +1003,7 @@ void __cdecl TFMT_vInitScapingTable(MTH_tdxReal _xValue)
         TFMT_ga_fLetterSpacing[i] = _xValue;
 }
 
+/* 0x0043CA30 */
 void TFMT_vUpdateSpacingTable ( char *szText ) {
   char *szCur ;
   int i ;
@@ -1012,6 +1024,7 @@ void TFMT_vUpdateSpacingTable ( char *szText ) {
   }
 }
 
+/* 0x0043CAB0 */
 void TFMT_vUpdateScaleTable ( char *szText ) {
   char *szCur ;
   int i ;

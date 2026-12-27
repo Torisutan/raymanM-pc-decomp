@@ -16,5 +16,5 @@ Commands
 - `python tools/match.py SYM --addr 0x... --src src/MOD/File.c` checks one function and prints an
   aligned instruction diff when it differs.
 
-Compiler flags: `/c /O2 /Gy /Dinline=__inline /DWIN32 /D_DLL_COMPILATION_MODE /DRAYMAN2_STANDALONE`,
-include path `include;tools/shim`.
+Compiler flags: `/c /O2 /Gy /Dinline=__inline /DWIN32 /D_DLL_COMPILATION_MODE /DD_USE_LIPSYNC`,
+include path `include`.

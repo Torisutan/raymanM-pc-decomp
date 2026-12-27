@@ -2,33 +2,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "SAI/SaiCPA.h"
 #include "SAI/MmgSai.h"
 #include "SAI/ErmSai.h"
@@ -36,22 +9,6 @@
 #include "SAI/SAI_Pub.h"
 #include "SAI/Sai_str.h"
 #include "SAI/Sai_Priv.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -148,9 +105,6 @@ SAI_tdeFlags __cdecl SAI_fn_eVerifyFlags(SAI_tdeFlags eFlags)
 }
 
 
-
-
-
 /* 0x0053BF70 */
 SAI_tdxHandleToListEntry __cdecl fn_hSearchAnElementInList(
     SAI_tdstInternalStructure *p_stInternalStructure,
@@ -169,10 +123,6 @@ SAI_tdxHandleToListEntry __cdecl fn_hSearchAnElementInList(
 
     return NULL;
 }
-
-
-
-
 
 
 
@@ -213,20 +163,6 @@ unsigned char __cdecl SAI_fn_bFreeAnElementFromList(
 
     return bFound;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -392,15 +328,10 @@ unsigned char __cdecl SAI_fn_bInitAllTableWhen(
     return SAI_TRUE;
 }
 
-
-
-
-
 /* 0x0053C3B0 */
 unsigned char __cdecl SAI_fn_ucComputeBitPosition(unsigned char _ucMask)
 {
     unsigned char ucPos = 0;
-
 
     for (ucPos = 0; ucPos < 8; ucPos++) {
         if (_ucMask & 1)

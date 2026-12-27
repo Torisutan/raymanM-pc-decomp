@@ -30,17 +30,16 @@ typedef struct {
 
 typedef struct {
     char     aucFourCc[4];
-    uint32_t ulPayloadSize;
+    unsigned long ulPayloadSize;
     char     aucType[4];
 } FIL_tdstRiffHeaderScratch;
 typedef struct {
     char     aucFourCc[4];
-    uint32_t ulChunkSize;
+    unsigned long ulChunkSize;
 } FIL_tdstRiffChunkScratch;
 typedef char FIL_RiffScratch_size_check[
     (sizeof(FIL_tdstRiffHeaderScratch) == 0x0C &&
      sizeof(FIL_tdstRiffChunkScratch)  == 0x08) ? 1 : -1];
-
 FIL_tdstRiffHeaderScratch FIL_g_stRiffHeaderScratch;
 FIL_tdstRiffChunkScratch  FIL_g_stRiffChunkScratch;
 #define FIL_g_aucRiffHeaderScratch ((char *)&FIL_g_stRiffHeaderScratch)
@@ -221,7 +220,6 @@ FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lO
     char *pcDot;
     FILE *pFile;
     long  lOffset;
-
     char szSection[260];
     char szFilePath[260];
     char szExtension[8];
@@ -237,7 +235,6 @@ FILE * __cdecl fn_p_stExtendedFopenForCNTinAVI(char *szSectionAtPath, long *p_lO
 
         pcDot = strrchr(szSection, '.');
         if (pcDot != NULL) {
-
             memset(szExtension, 0, 5);
             strncpy(szExtension, pcDot, 4);
             *pcDot = '\0';
@@ -522,7 +519,6 @@ long __cdecl FIL_fn_lReadFileInConcatFile(void *p_vBuffer, long lSize, long lNum
         ulBytesAsked = lSize * lNumber;
         if ((long)ulBytesAsked > 0)
         {
-
             ulBytesNeeded = FIL_M_ulMin(ulBytesAsked, hHandleToFile->ulFileEndSeek - hHandleToFile->ulFileActualSeek - hHandleToFile->ulCacheSeek + hHandleToFile->ulCacheSize);
             lItemsRead = (long)ulBytesNeeded / lSize;
             pOut = (unsigned char *)p_vBuffer;

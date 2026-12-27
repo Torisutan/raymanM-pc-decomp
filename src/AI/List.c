@@ -3,8 +3,6 @@
 
 
 
-
-
 #include <string.h>
 #include "AI.h"
 #include "AI/AI_Struc.h"

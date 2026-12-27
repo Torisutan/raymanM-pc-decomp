@@ -152,6 +152,7 @@ void __cdecl fn_vGetScrollSpeedMatCollided(HIE_tdstSuperObject *p_stSuperObj, MT
     }
 }
 
+/* 0x00441E80 */
 void __cdecl fn_vSuperObjectSetLastCollidedCharacter(HIE_tdstSuperObject *hCharacter,
                                                      HIE_tdstSuperObject *_h_LastCollidedCharacter)
 {
@@ -175,6 +176,7 @@ void __cdecl fn_vSuperObjectSetLastCollidedCharacter(HIE_tdstSuperObject *hChara
         DNM_M_ulReportSetSurfaceState (p_stDynamReport, (DNM_M_ulReportGetSurfaceState(p_stDynamReport) & ~C_WOT_ulMobile));
 }
 
+/* 0x00441EC0 */
 HIE_tdstSuperObject *fn_hSuperObjectGetLastCollidedCharacter(HIE_tdstSuperObject *hCharacter) {
 	DNM_tdstReport * p_stDynamReport;
 	MS_tdxHandleToDynam h_Dynam;
@@ -213,6 +215,7 @@ void InitArrayOfDynamicFunction(DNM_tdstDynamics* (**p_fnDynamicFunction)(DNM_td
     p_fnDynamicFunction[1] = MEC_p_stDynamicsBaseMechanics;
 }
 
+/* 0x00441F40 */
 void *__cdecl fn_h_GetCurrentDNMIdCard(HIE_tdstSuperObject *p_SuperObjPerso)
 {
     tdxHandleToState hCurrentState =
@@ -223,6 +226,7 @@ void *__cdecl fn_h_GetCurrentDNMIdCard(HIE_tdstSuperObject *p_SuperObjPerso)
     return fn_hGetStateMechanicsIdCard(hCurrentState);
 }
 
+/* 0x00441F60 */
 void __cdecl fn_vTransferSpeedInformationPLA_DNM(HIE_tdstSuperObject *p_SuperObjPerso, short sLastFrame)
 {
     MS_tdxHandleToDynam h_Dynam;
@@ -278,6 +282,7 @@ void __cdecl fn_vMakeCharacterThink(HIE_tdstSuperObject *p_stSuperObj)
     }
 }
 
+/* 0x00442050 */
 void __cdecl fn_vMakeCharacterMechanicallyReact(HIE_tdstSuperObject *p_stSuperObj)
 {
     MS_tdxHandleToDynam h_Dynam;

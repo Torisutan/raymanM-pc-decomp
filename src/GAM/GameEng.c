@@ -35,10 +35,8 @@
 #include "MEC/dnmcame.h"
 
 #include "GAM/PlayAnim/PlayAnim.h"
-
 #include "GAM/effect.h"
 #include "GAM/Actions/MSPrtSrc.h"
-
 #include "GAM/Actions/SectInfo.h"
 
 #include "GAM/Actions/cineinfo.h"

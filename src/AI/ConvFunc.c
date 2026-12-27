@@ -1,8 +1,6 @@
 #include "AI.h"
 #include "AI/CFast.h"
 #include "AI/EnumFunc.h"
-#if defined(RAYMAN2_DREAMCAST_LEVELS)
-#endif
 
 #include "AI/ProtFunc.h"
 

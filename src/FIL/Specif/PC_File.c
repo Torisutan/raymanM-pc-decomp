@@ -20,12 +20,12 @@
 
 typedef struct {
     char     aucFourCc[4];
-    uint32_t ulPayloadSize;
+    unsigned long ulPayloadSize;
     char     aucType[4];
 } FIL_tdstRiffHeaderScratch;
 typedef struct {
     char     aucFourCc[4];
-    uint32_t ulChunkSize;
+    unsigned long ulChunkSize;
 } FIL_tdstRiffChunkScratch;
 typedef char FIL_RiffScratch_size_check[
     (sizeof(FIL_tdstRiffHeaderScratch) == 0x0C &&
@@ -262,12 +262,6 @@ unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFile
         *strchr(_p_szFileName, '/') = '\\';
     }
 
-#if defined(RAYMAN2_USER_FOLDER)
-
-    if ((_p_szFileName[0] == '\\') || ((_p_szFileName[0] != '\0') && (_p_szFileName[1] == ':'))) {
-        strcpy(szFullPath, _p_szFileName);
-    } else
-#endif
     if ((_p_szStartPath[strlen(_p_szStartPath) - 1] == '\\') || (_p_szStartPath[0] == '\0')) {
         sprintf(szFullPath, "%s%s", _p_szStartPath, _p_szFileName);
     } else {
@@ -307,13 +301,7 @@ unsigned char __cdecl FIL_fn_bValidatePath(char *_p_szStartPath, char *_p_szFile
             pcPath += strlen(pcPath) + 1;
             *pcVar = '\\';
         } else {
-
             _chdir("\\");
-#if defined(RAYMAN2_USER_FOLDER)
-
-            *pcVar = '\\';
-            pcPath = pcVar + 1;
-#endif
         }
     }
 

@@ -41,6 +41,7 @@ tdxHandleToTransition fn_hIfExistTransitionalWithTargetState(tdxHandleToState  h
 	return NULL;
 }
 
+/* 0x00447FE0 */
 long __cdecl fn_hIfExistProhibitedState(tdxHandleToState h_State, tdxHandleToState h_TargetState)
 {
   struct tdstProhibit_ *p_stProhibit;

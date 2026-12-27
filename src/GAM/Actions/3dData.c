@@ -5,6 +5,7 @@
 
 
 
+
 #include "GAM.h"
 #include "GAM/PlayAnim.h"
 #include "acp_base.h"
@@ -18,11 +19,9 @@
 
 
 
-#ifdef ACP_PC_RETAIL_LAYOUT
 typedef char GAM_PC_ct_3dData_lDrawMask[(offsetof(tdst3dData, lDrawMask) == 0xF0) ? 1 : -1];
 typedef char GAM_PC_ct_3dData_xSHWHeight[(offsetof(tdst3dData, xSHWHeight) == 0x130) ? 1 : -1];
 typedef char GAM_PC_ct_3dData_sizeof[(sizeof(tdst3dData) == 0x158) ? 1 : -1];
-#endif
 #include <string.h>
 #include "TMP/Tmp_Ext.h"
 #include "GAM/InitEnum.h"
@@ -51,6 +50,7 @@ typedef char GAM_PC_ct_3dData_sizeof[(sizeof(tdst3dData) == 0x158) ? 1 : -1];
 
 float g_fGlobalAccelerationFactorForAnims = 1.0f;
 
+/* 0x00435D70 */
 void __cdecl fn_v3dDataAlloc(struct tdstEngineObject_ *p_stObject)
 {
     if (p_stObject == NULL)
@@ -346,6 +346,7 @@ void fn_v3dDataSetFrameRate(tdst3dData* h_3dData, unsigned char ucFrameRate)
     h_3dData->ucFrameRate = ucFrameRate2;
 }
 
+/* 0x00436690 */
 void __cdecl fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData, unsigned long _ulFactor100)
 {
     unsigned long ulNbFrames;
@@ -404,6 +405,7 @@ ACP_tdxBool __cdecl fn_b3dDataCanComputeBrain(HIE_tdstSuperObject *_hCharacter)
     return TRUE;
 }
 
+/* 0x004367A0 */
 void __cdecl fn_v3dDataSetLightComputationFrequency(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFrequency)
 {
     h_3dData->ucLightComputationFrequency = _ucFrequency;
@@ -412,6 +414,7 @@ void __cdecl fn_v3dDataSetLightComputationFrequency(MS_tdxHandleTo3dData h_3dDat
 }
 
 
+/* 0x004367D0 */
 void fn_v3dDataUpdateLightCounter(HIE_tdxHandleToSuperObject hSprObj)
 {
     MS_tdxHandleTo3dData h_3dData;
@@ -427,6 +430,7 @@ void fn_v3dDataUpdateLightCounter(HIE_tdxHandleToSuperObject hSprObj)
 }
 
 
+/* 0x00436810 */
 BOOL fn_b3dDataGetUserEventFlag(MS_tdxHandleTo3dData h_3dData, unsigned char _ucFlagIndex, MTH3D_tdstVector *_p_stPosition  )
 {
     unsigned char ucMask = (unsigned char) (1 << _ucFlagIndex);
@@ -436,6 +440,7 @@ BOOL fn_b3dDataGetUserEventFlag(MS_tdxHandleTo3dData h_3dData, unsigned char _uc
 }
 
 
+/* 0x00436860 */
 void fn_v3dDataSetUserEventFlag( MS_tdxHandleTo3dData h_3dData,unsigned char _ucFlagIndex, BOOL _bSet, MTH3D_tdstVector *_p_stPosition )
 {
     unsigned char ucMask = (unsigned char) (1 << _ucFlagIndex);
@@ -448,6 +453,7 @@ void fn_v3dDataSetUserEventFlag( MS_tdxHandleTo3dData h_3dData,unsigned char _uc
 }
 
 
+/* 0x004368B0 */
 void fn_vAllocArrayOfElts3d(MS_tdxHandleTo3dData h_3dData, unsigned short _wNumberOfElts3d)
 {
     unsigned short wCurrentSize = fn_w3dDataGetSizeOfArrayOfElts3d(h_3dData);
@@ -465,6 +471,8 @@ void fn_vAllocArrayOfElts3d(MS_tdxHandleTo3dData h_3dData, unsigned short _wNumb
 }
 
 
+
+/* 0x00436910 */
 void fn_vFreeArrayOfElts3d(struct tdst3dData_* h_3dData)
 {
     struct tdstElement3d_* p_stElts3d;

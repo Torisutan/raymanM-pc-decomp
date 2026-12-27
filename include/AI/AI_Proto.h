@@ -112,7 +112,6 @@ EXTERN_AI_DLL CPA_EXPORT void fn_vSetLinkTableForCRR ( SCR_tdst_Link_Value *p_st
 #endif
 
 void fn_vReinitAIComport(AI_tdxHandleToMind p_stMind);
-
 void __cdecl fn_vReInitAllDynamicActors(void);
 
 #define AI_C_ActionMalloc  0

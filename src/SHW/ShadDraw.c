@@ -107,6 +107,7 @@ void SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_ *_p_stVpt,
     HIE_fn_bPopMatrix();
 }
 
+/* 0x00408520 */
 MTH_tdxReal SHW_fn_vComputeZofShadowPoint (MTH3D_tdstVector	*_p_stPickedPoint,
 										   MTH3D_tdstVector	*_p_stGlobalNormalOfPickedFace,
 										   MTH_tdxReal		_xInvGlobalNormalxZ,

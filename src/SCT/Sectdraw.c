@@ -97,6 +97,7 @@ void SECT_fn_vSendDynamicLightsOfASector(struct GLD_tdstViewportAttributes_ *_p_
     }
 }
 
+/* 0x0053DF00 */
 void SECT_fn_vSendDynamicLightsFromWhereIAmToViewport(
 	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	HIE_tdstSuperObject *_hSprObjSector)

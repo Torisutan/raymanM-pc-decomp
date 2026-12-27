@@ -13,9 +13,6 @@
 #include "SND/SND.h"
 #include "SND/sndmem.h"
 
-#  define GAM_PC_SZ_WNDCLASS  "Rayman2"
-#  define GAM_PC_SZ_WNDTITLE  "Rayman II"
-
 #include "MMG/ErrMmg.h"
 #include "MMG/Specif/PC_Init.h"
 
@@ -26,10 +23,8 @@
 #include "GLI/Specif/PC_DisplayMode.h"
 #include "r2common.h"
 
-#ifndef USE_SDL
 #include <mmsystem.h>
 #pragma comment(lib, "winmm.lib")
-#endif
 
 #ifdef WIN32
 #include <io.h>
@@ -42,8 +37,6 @@ HINSTANCE GAM_PC_g_hInstance = (HINSTANCE)-1;
 
 HANDLE GAM_PC_g_hSemDraw, GAM_PC_g_hEventMsgBox, GAM_PC_g_hEventExeFrame,
        GAM_PC_g_hEventExit, GAM_PC_g_hEventIsDead, GAM_PC_g_hEventIsPaused;
-
-#define GAM_PC_SZ_PAUSE_TITLE    "Rayman2 - pause"
 
 HANDLE g_hWnd_storage = (HANDLE)-1;
 
@@ -511,7 +504,6 @@ void FUN_00401B70(void)
 
 void GAM_PC_fn_vResumeAfterFocusReturn(void)
 {
-
     int iInitialPoll;
     int iIdle;
 
@@ -603,6 +595,7 @@ int GAM_PC_fn_lDispatchAppMessage(MSG *p_msg)
 
 unsigned long GAM_PC_g_ulUnknown5C0064 = 0;
 
+/* 0x004023F0 */
 int GAM_fn_bCreateMainWindow(HINSTANCE hInstance, int iShowCmd)
 {
     WNDCLASSA wc;
@@ -883,6 +876,7 @@ static unsigned char GAM_PC_gs_ucErmChannelIdB = 0xFF;
 
 char GAM_g_aszCmdLine[256];
 
+/* 0x004010B0 */
 void GAM_PC_fn_vClearAndFlipDevice(void)
 {
 
@@ -890,6 +884,7 @@ void GAM_PC_fn_vClearAndFlipDevice(void)
     GLD_bFlipDeviceWithSynchro(g_hDeviceHandle, C_NoSynchro);
 }
 
+/* 0x004010F0 */
 void GAM_PC_fn_vEngineThreadExit(void)
 {
     GAM_PC_fn_vPostWindowCmd(0x20);
@@ -897,6 +892,7 @@ void GAM_PC_fn_vEngineThreadExit(void)
     Sleep(INFINITE);
 }
 
+/* 0x00401110 */
 void GAM_PC_fn_vChooseTheGoodInit(void)
 {
     GAM_PC_g_ulPendingCompan = 1;
@@ -913,6 +909,7 @@ void GAM_PC_fn_vChooseTheGoodInit(void)
     GAM_PC_g_ulPendingCompan = 0;
 }
 
+/* 0x00401160 */
 int GAM_PC_fn_bExitEventOrEndOfGame(void)
 {
 
@@ -923,6 +920,7 @@ int GAM_PC_fn_bExitEventOrEndOfGame(void)
     return fn_bEndOfGame() & 0xFF;
 }
 
+/* 0x00401190 */
 int GAM_PC_fn_bExitEventOrEndOfOneStep(void)
 {
 
@@ -942,6 +940,7 @@ GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
 
 GLD_tdhViewport fn_hGetGLDViewport(unsigned long _ulValue);
 
+/* 0x00401290 */
 void GAM_PC_fn_vOpenEngineEvents(void)
 {
     GAM_PC_g_hEngineEventExeFrame = OpenEventA(EVENT_ALL_ACCESS, TRUE, "EXEFRAMEEVT");
@@ -951,6 +950,7 @@ void GAM_PC_fn_vOpenEngineEvents(void)
     GAM_g_ulQuitFlag = 1;
 }
 
+/* 0x00401300 */
 int __cdecl GAM_PC_fn_bAreBothEventsIdle(void)
 {
     HANDLE h[2];
@@ -959,14 +959,17 @@ int __cdecl GAM_PC_fn_bAreBothEventsIdle(void)
     return WaitForMultipleObjects(2, h, FALSE, 0) == WAIT_TIMEOUT;
 }
 
+/* 0x00401340 */
 void __cdecl GAM_PC_fn_vWaitForEitherEngineEvent(void)
 {
+
     HANDLE h[2];
     h[0] = GAM_PC_g_hEngineEventExeFrame;
     h[1] = GAM_PC_g_hEngineEventExit;
     WaitForMultipleObjects(2, h, FALSE, INFINITE);
 }
 
+/* 0x00401390 */
 void __cdecl MAIN_fn_vSetDeviceWidth(unsigned long ulWidth,
                                         unsigned long ulHeight)
 {
@@ -974,6 +977,7 @@ void __cdecl MAIN_fn_vSetDeviceWidth(unsigned long ulWidth,
     g_ulDeviceHeight = ulHeight;
 }
 
+/* 0x004014E0 */
 void fn_vInitSoundStruct(unsigned long *p_aContext)
 {
     p_aContext[0] = (unsigned long)(GAM_PC_g_hInstance);
@@ -981,6 +985,7 @@ void fn_vInitSoundStruct(unsigned long *p_aContext)
     p_aContext[2] = 0;
 }
 
+/* 0x00401530 */
 void GAM_PC_fn_vCreateSyncObjects(void)
 {
     GAM_PC_g_hSemDraw       = CreateSemaphoreA(NULL, 1, 1, "DRAWSEM");
@@ -991,6 +996,7 @@ void GAM_PC_fn_vCreateSyncObjects(void)
     GAM_PC_g_hEventIsPaused = CreateEventA(NULL, TRUE, FALSE, "ISPAUSEDEVT");
 }
 
+/* 0x004015B0 */
 unsigned long GAM_PC_fn_vProbeDisplayBpp(void)
 {
     HDC hdc = GetDC(NULL);
@@ -1001,6 +1007,7 @@ unsigned long GAM_PC_fn_vProbeDisplayBpp(void)
     return 1;
 }
 
+/* 0x00401600 */
 int GAM_PC_fn_bInitDisplayAndSync(void)
 {
     if (GAM_PC_fn_vProbeDisplayBpp() == 0)
@@ -1011,6 +1018,7 @@ int GAM_PC_fn_bInitDisplayAndSync(void)
     return 1;
 }
 
+/* 0x00401620 */
 void GAM_PC_fn_vCreateEngineThread(void)
 {
     DWORD  ulThreadId;
@@ -1026,12 +1034,14 @@ void GAM_PC_fn_vCreateEngineThread(void)
     SetPriorityClass(hThread, HIGH_PRIORITY_CLASS);
 }
 
+/* 0x004016A0 */
 void GAM_PC_fn_vKillEngineThreadAfterExit(void)
 {
     WaitForSingleObject(GAM_PC_g_hEventIsDead, INFINITE);
     TerminateThread(GAM_PC_g_hEngineThread, 0);
 }
 
+/* 0x004016C0 */
 void GAM_PC_fn_vResumeEngineThread(void)
 {
     GAM_PC_fn_vEngineEventControl(2);
@@ -1039,6 +1049,7 @@ void GAM_PC_fn_vResumeEngineThread(void)
     WaitForSingleObject(GAM_PC_g_hEventIsPaused, 200);
 }
 
+/* 0x004016F0 */
 void GAM_PC_fn_vEngineEventControl(unsigned short uwCmd)
 {
     switch (uwCmd)
@@ -1059,6 +1070,7 @@ void GAM_PC_fn_vEngineEventControl(unsigned short uwCmd)
     }
 }
 
+/* 0x00401760 */
 void GAM_PC_fn_vPostWindowCmd(unsigned short uwCmd)
 {
 
@@ -1087,6 +1099,7 @@ unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
 
 long          __cdecl GLI_fn_lChooseDisplayMode(void);
 
+/* 0x00401CA0 */
 unsigned long GAM_PC_fn_ulStopEngineAndReleaseDisplay(void)
 {
 
@@ -1098,6 +1111,7 @@ unsigned long GAM_PC_fn_ulStopEngineAndReleaseDisplay(void)
     return 0;
 }
 
+/* 0x00401DB0 */
 int GAM_PC_fn_vHandleWmPowerBroadcast(WPARAM wParam, LPARAM lParam,
                                       LRESULT *p_lResult)
 {
@@ -1258,6 +1272,7 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCm
     return 0;
 }
 
+/* 0x00402570 */
 BOOL __cdecl fn_bCreateMainDisplayScreen(void)
 {
 

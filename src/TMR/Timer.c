@@ -4,8 +4,6 @@
 
 
 
-
-
 #include "acp_base.h"
 #include "ERM/CpaError.h"
 
@@ -15,10 +13,9 @@
 #include "TMR/TMR.h"
 #include "TMR/Specif/PC_Timer.h"
 
-
-#ifdef ACP_PC_RETAIL_LAYOUT
 typedef int _tmr_size_check[(sizeof(tdstTimer) == 0x24) ? 1 : -1];
-#endif
+
+
 
 #include "TMR/TimerPrv.h"
 
@@ -26,6 +23,7 @@ typedef int _tmr_size_check[(sizeof(tdstTimer) == 0x24) ? 1 : -1];
 
 
 #include "TMR/Timer.h"
+
 
 
 
@@ -46,6 +44,8 @@ short       TMR_g_wErmOK = 0;
 unsigned short TMR_PC_g_bTimerPeriodSet = 0;
 
 
+
+
 unsigned long  TMR_PC_g_ulTimerPeriod;
 
 unsigned char TMR_PC_g_aucCpuVendor[16];
@@ -56,13 +56,13 @@ long TMR_PC_g_ulCpuSignature;
 
 
 
-
-
 #include <string.h>
 #include "ERM/CpaError.h"
 #include "TMR/errTmr.h"
 
 #include <mmsystem.h>
+
+
 
 
 
@@ -99,13 +99,6 @@ long TMR_PC_g_ulCpuSignature;
 
 
 
-
-
-
-
-
-
-
 extern unsigned long TMR_PC_fn_ulCalibrateTscFreq(void);
 extern long TMR_PC_fn_bIsTscUsableForVendor(void);
 
@@ -114,6 +107,9 @@ extern long TMR_PC_fn_bIsTscUsableForVendor(void);
 
 
 
+
+
+/* 0x0053E570 */
 void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
 {
     unsigned long ulTmpValue;
@@ -125,6 +121,7 @@ void __cdecl fn_vAddTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
 
     stOp1->m_ulHighPart += stOp2->m_ulHighPart;
 }
+
 
 void fn_vSubTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
 {
@@ -146,6 +143,7 @@ void fn_vSubTimerValues(stTimerCount* stOp1, stTimerCount* stOp2)
     }
 }
 
+/* 0x0053E600 */
 short TMR_fn_wInitLibrary( void )
 {
 
@@ -184,6 +182,7 @@ short TMR_fn_wInitLibrary( void )
     return (0);
 }
 
+/* 0x0053E6A0 */
 short __stdcall TMR_fn_wCreateTimer( short wTimerType )
 {
     short   i;
@@ -224,6 +223,7 @@ short __stdcall TMR_fn_wCreateTimer( short wTimerType )
     return (i);
 }
 
+/* 0x0053E7D0 */
 short __stdcall TMR_fn_wStartTimer( short wTimerHandle )
 {
     short          wTimerType;
@@ -267,6 +267,7 @@ short __stdcall TMR_fn_wStartTimer( short wTimerHandle )
     return (0);
 }
 
+/* 0x0053E900 */
 short __stdcall TMR_fn_wStopTimer( short wTimerHandle )
 {
     short          wTimerType;
@@ -320,6 +321,7 @@ short __stdcall TMR_fn_wStopTimer( short wTimerHandle )
     return (0);
 }
 
+/* 0x0053EA50 */
 short __stdcall TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stValue )
 {
     short           wTimerType;
@@ -350,6 +352,7 @@ short __stdcall TMR_fn_wSetTimerValue( short wTimerHandle, stTimerCount *p_stVal
     return (0);
 }
 
+/* 0x0053EB20 */
 short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCount)
 {
     short           wTimerState;
@@ -417,6 +420,7 @@ short __stdcall TMR_fn_wReadTimer( short wTimerHandle, stTimerCount *p_stTimerCo
     return (0);
 }
 
+/* 0x0053ECC0 */
 short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
 {
     if ( TimerLibOk == 0 )
@@ -452,6 +456,7 @@ short __stdcall TMR_fn_wResetTimer( short wTimerHandle )
     return (0);
 }
 
+/* 0x0053EDB0 */
 short __stdcall TMR_fn_wGetTimerFrequency( short wTimerHandle , unsigned long *p_ulFrequency )
 {
     if ( TimerLibOk == 0 )
@@ -549,6 +554,7 @@ unsigned long __cdecl TMR_PC_fn_ulCalibrateTscFreq(void)
     return ulDelta;
 }
 
+/* 0x0053F070 */
 void __cdecl TMR_PC_fn_vSetupTimerPeriod(void)
 {
     typedef MMRESULT (__stdcall *pfn_timeGetDevCaps)(LPTIMECAPS, UINT);
@@ -604,6 +610,7 @@ unsigned long fn_ulTimerTickPerSecond(short xType)
     return 0;
 }
 
+/* 0x0053F140 */
 unsigned long __cdecl fn_ulTimerEventTickPerSecond(short channel)
 {
     unsigned long ulFreq;

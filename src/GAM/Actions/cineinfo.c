@@ -7,11 +7,6 @@
 
 
 
-
-
-
-
-
 #include "GAM.h"
 #include "GAM/Actions/cineinfo.h"
 #include "GAM/ToolCam.h"
@@ -28,7 +23,6 @@
 
 
 extern HIE_tdxHandleToSuperObject	g_hOldTargetedPerso;
-
 
 
 
@@ -295,7 +289,6 @@ struct HIE_tdstSuperObject_ *__cdecl CAM_fn_hCineInfoGetSuperObjectTargeted(
 
 
 
-
 /* 0x00443110 */
 unsigned char __cdecl CAM_fn_cCineInfoGetChannel(MS_tdxHandleToInternalCineinfo _hIntCineinfo)
 {
@@ -550,12 +543,8 @@ void CAM_fn_vAveragePosition(MS_tdxHandleToCineinfo _hCineinfo,MTH_tdxReal xTime
         MTH3D_M_vDivScalarVector( p_result, p_result, xCurrentTime);
 }
 
-
-
 #include "acp_base.h"
-#ifdef ACP_PC_RETAIL_LAYOUT
 typedef char CAM_ct_assert_constants_size[(sizeof(CAM_tdstCameraConstants) == 0x80) ? 1 : -1];
-#endif
 
 
 void CAM_fn_vCineinfoInit(struct tdstEngineObject_ *_p_stObject, enum tdeObjectTreeInit_ eObjectInit)

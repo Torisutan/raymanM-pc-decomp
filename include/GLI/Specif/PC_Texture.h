@@ -1,7 +1,6 @@
 #ifndef GLI_SPECIF_PC_TEXTURE_H
 #define GLI_SPECIF_PC_TEXTURE_H
 
-#include <stdint.h>
 #include "FIL/FIL_Pub.h"
 #include "GLI/Specif/PC_Globals.h"
 
@@ -14,50 +13,50 @@ void __cdecl GLI_vDivideBitmapSurfaceBy2(unsigned long *p_ulSrc,
                                         int lWidth,
                                         int lHeight);
 
-void __cdecl GLI_vDivideBitmapSurfaceBy2NonZero(uint32_t *pSrc,
-                                               uint32_t *pDst,
+void __cdecl GLI_vDivideBitmapSurfaceBy2NonZero(unsigned long *pSrc,
+                                               unsigned long *pDst,
                                                int lWidth,
                                                int lHeight,
-                                               uint32_t ulChroma);
+                                               unsigned long ulChroma);
 
-void __cdecl GLI_vDivideBitmapBy2InXNonZero(uint32_t *pSrc,
-                              uint32_t *pDst,
+void __cdecl GLI_vDivideBitmapBy2InXNonZero(unsigned long *pSrc,
+                              unsigned long *pDst,
                               int lWidth,
                               int lHeight,
-                              uint32_t ulChroma);
+                              unsigned long ulChroma);
 
-void __cdecl GLI_vDivideBitmapBy2InYNonZero(uint32_t *pSrc,
-                              uint32_t *pDst,
+void __cdecl GLI_vDivideBitmapBy2InYNonZero(unsigned long *pSrc,
+                              unsigned long *pDst,
                               int lWidth,
                               int lHeight,
-                              uint32_t ulChroma);
+                              unsigned long ulChroma);
 
-void __cdecl TEX_vMirrorX(uint32_t *pBuffer, int lHeight, int lWidth);
+void __cdecl TEX_vMirrorX(unsigned long *pBuffer, int lHeight, int lWidth);
 
-void __cdecl TEX_vMirrorY_WithInversion(uint32_t *pBuffer, int lHeight, int lWidth);
+void __cdecl TEX_vMirrorY_WithInversion(unsigned long *pBuffer, int lHeight, int lWidth);
 
-void __cdecl TEX_vMirrorY(uint32_t *pBuffer, int lHeight, int lWidth);
+void __cdecl TEX_vMirrorY(unsigned long *pBuffer, int lHeight, int lWidth);
 
-void __cdecl GLI_vResetNZProperties(uint32_t *pPixels,
+void __cdecl GLI_vResetNZProperties(unsigned long *pPixels,
                               int lHeight,
                               int lWidth,
-                              uint32_t ulReplacement);
+                              unsigned long ulReplacement);
 
-void __cdecl GLI_vComputeAlphaChannelForNZ(uint32_t *pPixels,
+void __cdecl GLI_vComputeAlphaChannelForNZ(unsigned long *pPixels,
                               int lHeight,
                               int lWidth,
-                              uint32_t ulKey);
+                              unsigned long ulKey);
 
-void __cdecl GLI_fn_vFilterNZForAlphaTest(uint32_t *pPixels,
-                              uint32_t  ulWidth,
+void __cdecl GLI_fn_vFilterNZForAlphaTest(unsigned long *pPixels,
+                              unsigned long  ulWidth,
                               int       lHeight,
-                              uint32_t  ulKey);
+                              unsigned long  ulKey);
 
-void __cdecl GLI_vComputeNZFiltering(struct GLI_tdstTexture_ *p_stTexture, uint32_t *p_ulBuffer);
+void __cdecl GLI_vComputeNZFiltering(struct GLI_tdstTexture_ *p_stTexture, unsigned long *p_ulBuffer);
 
-void __cdecl GLI_xLoadTextureTGA(struct GLI_tdstTexture_ *p_stTexture, char *p_szFileName, uint32_t *pBuffer);
+void __cdecl GLI_xLoadTextureTGA(struct GLI_tdstTexture_ *p_stTexture, char *p_szFileName, unsigned long *pBuffer);
 
-void __cdecl GLI_xLoadTextureBMP(struct GLI_tdstTexture_ *p_stTexture, char *p_szFileName, uint32_t *pBuffer);
+void __cdecl GLI_xLoadTextureBMP(struct GLI_tdstTexture_ *p_stTexture, char *p_szFileName, unsigned long *pBuffer);
 
 void __cdecl GLI_vDivideBitmapSurfaceBy2Palette(unsigned char *pIndexBuffer,
                                                unsigned char *pPalette,

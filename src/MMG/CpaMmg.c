@@ -4,7 +4,6 @@
 #ifdef WIN32
 #include <windows.h>
 #endif
-#include <stdint.h>
 
 #include "ERM/CpaError.h"
 
@@ -49,16 +48,11 @@ void fn_vSortMallocInfoTable	(tdstMallocInfo * p_stMyMallocInfo, unsigned long u
 
 
 
-
-
-
 #include <string.h>
-#include <stdint.h>
 
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
 #include "MMG/PrivMmg.h"
-
 
 #include "TMP/TmpMem.h"
 unsigned char TMP_g_ucMemoryBlock;
@@ -69,10 +63,7 @@ CRITICAL_SECTION g_csMmg;
 unsigned char Mmg_g_bAllocationError = 1;
 
 
-
-
 #include <string.h>
-#include <stdint.h>
 
 #include "ERM/CpaError.h"
 #include "MMG/CpaMmg.h"
@@ -85,6 +76,9 @@ unsigned char Mmg_g_bAllocationError = 1;
 
 
 
+
+
+
 #include <string.h>
 
 #include "ERM/CpaError.h"
@@ -94,10 +88,13 @@ unsigned char Mmg_g_bAllocationError = 1;
 
 
 
+/* 0x00407940 */
 void Mmg_fn_vWriteOverflowCheckKey (char * p_cTarget){
 		char * p_cScan;
 		char * p_cSource;
 		unsigned long ulOverflowCheckKey = C_ulOverflowCheckKey;
+
+
 		for (p_cScan = p_cTarget, p_cSource = (char*) (&ulOverflowCheckKey);
 				p_cScan < p_cTarget+sizeof (C_TypeOfOverflowCheckKeyForBlockWithoutFree);
 				p_cScan++, p_cSource++){
@@ -105,10 +102,13 @@ void Mmg_fn_vWriteOverflowCheckKey (char * p_cTarget){
 		}
 }
 
+
 char Mmg_fn_b_cIsItEqualToOverflowCheckKey (char * p_cTarget){
 		char * p_cScan;
 		char * p_cSource;
 		unsigned long ulOverflowCheckKey = C_ulOverflowCheckKey;
+
+
 		for (p_cScan = p_cTarget, p_cSource = (char*) (&ulOverflowCheckKey);
 				p_cScan < p_cTarget+sizeof (C_TypeOfOverflowCheckKeyForBlockWithoutFree);
 				p_cScan++, p_cSource++){
@@ -123,6 +123,7 @@ char Mmg_fn_b_cIsItEqualToOverflowCheckKey (char * p_cTarget){
 #ifndef M_CheckPointer
 #define M_CheckPointer(a)
 #endif
+
 
 
 
@@ -622,6 +623,8 @@ void fn_vDynFree (void *p_vMemBlock, unsigned char ucChannel){
 
 #ifdef __DEBUG_MALLOC_MODE__
 			(p_stMyDynInfo->ulNbTotalDynamicFree)++;
+
+
 			for (p_stMallocInfo ++;
 					  (p_stMallocInfo < (p_stMyDynInfo->d_stDynamicMallocInfo) + p_stMyDynInfo->ulNbDynamicMalloc);
 					   p_stMallocInfo ++){
@@ -1156,6 +1159,8 @@ void __cdecl fn_vStaFree (void *p_vMemBlock, unsigned char ucChannel){
 						*p_uaNextFree = C_uaCleanKey;
 				}
 
+
+
 				for (p_stMallocInfo ++;
 						  (p_stMallocInfo < p_stMyBlockInfo->d_stMallocInfo + (p_stMyBlockInfo->ulNbMalloc));
 						   p_stMallocInfo ++){
@@ -1285,6 +1290,7 @@ void fn_vGenFree (void *p_vMemBlock, unsigned char ucChannel){
                 fn_vDynFree (p_vMemBlock, ucChannel);
 }
 
+/* 0x00408010 */
 void Mmg_fn_vWhereIs (void * p_vPtr, unsigned short *p_uwModuleBlockId, void ** pp_vBeginAdr){
 	unsigned char ucModuleId, ucBlockId;
     tdstBlockInfoPriv *a_stMyBlockInfo;
@@ -1305,6 +1311,7 @@ void Mmg_fn_vWhereIs (void * p_vPtr, unsigned short *p_uwModuleBlockId, void ** 
 	}
 }
 
+/* 0x004080B0 */
 void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId)
 {
 	unsigned char ucModuleId = uwModuleBlockId>>8;
@@ -1313,6 +1320,7 @@ void *__cdecl Mmg_fn_p_vGiveTheBeginingAddress(unsigned short uwModuleBlockId)
 	return (((tdstBlockInfo *)g_a_p_stMmgModuleBlocksInfo[ucModuleId])[ucBlockId].p_cBeginBlock);
 }
 
+/* 0x004080E0 */
 unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
                                              unsigned char ucGroupId)
 {
@@ -1349,6 +1357,7 @@ unsigned char __cdecl Mmg_fn_ucGiveChannelId(unsigned long ulThreadId,
 }
 
 
+/* 0x00408170 */
 void __cdecl Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId,
                               unsigned char ucNewMode,
                               unsigned char ucChannel)
@@ -1361,6 +1370,7 @@ void __cdecl Mmg_fn_v_SetModeAlloc(unsigned char ucModuleId,
 }
 
 
+/* 0x004081C0 */
 void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
 {
     unsigned char ucI;
@@ -1379,7 +1389,6 @@ void __cdecl Mmg_fn_vFirstInitMmgModule(unsigned char ucMaxNbChannel)
 
     Mmg_MCreateCriticalSection();
 }
-
 
 
 

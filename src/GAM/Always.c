@@ -42,6 +42,7 @@ static int g_swAlwaysNumber = -1;
 #include "AI.h"
 
 
+
 #include "GAM/Family.h"
 
 #include "SND/SND.h"
@@ -69,6 +70,7 @@ static int g_swAlwaysNumber = -1;
 #include "GAM/Actions/MSUnk2C.h"
 ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
+/* 0x0043EA10 */
 void fn_vLastDesinitAlwaysStructure(void)
 {
     fn_vKillAllAlways();
@@ -101,6 +103,7 @@ void fn_vKillAllAlwaysModel(void)
     }
 }
 
+/* 0x0043EA90 */
 void __cdecl fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
 {
     unsigned long i;
@@ -112,6 +115,7 @@ void __cdecl fn_vInitAlwaysModel(enum tdeObjectTreeInit_ eObjIniType)
     }
 }
 
+/* 0x0043EAC0 */
 unsigned char __cdecl fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngineObject)
 {
 
@@ -119,6 +123,7 @@ unsigned char __cdecl fn_ucIsAnAlwaysObject(struct tdstEngineObject_ *p_stEngine
 	return (unsigned char)(p_stEngineObject->h_StandardGame->ucMiscFlags & GAM_C_Always ? TRUE : FALSE);
 }
 
+/* 0x0043EAE0 */
 unsigned char __cdecl fn_ucIsAnAlwaysModel(struct tdstEngineObject_ *p_stEngineObject)
 {
 
@@ -149,6 +154,7 @@ HIE_tdstSuperObject* fn_p_stDemoAllocateAlways(int otObjectModelType, HIE_tdstSu
     return fn_p_stAllocateAlways(otObjectModelType, p_stFatherSuperObject, _hGenerator, uwAction, p_stMatrix);
 }
 
+/* 0x0043EB50 */
 HIE_tdxHandleToSuperObject __cdecl fn_p_stAllocateAlways(
     tdObjectType                otObjectModelType,
     HIE_tdxHandleToSuperObject  p_stFatherSuperObject,
@@ -371,6 +377,7 @@ void __cdecl fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType)
     memset(p_stEngineObject,0,sizeof(struct tdstEngineObject_));
 }
 
+
 void fn_vKillAllAlways()
 {
 
@@ -427,6 +434,7 @@ unsigned long __cdecl fn_ulGetNumberOfAlwaysBelongingToMe(HIE_tdstSuperObject *_
 }
 
 
+/* 0x0043F150 */
 void fn_vKillAllAlwaysInNonActiveSectors(void)
 {
     struct tdstEngineObject_ *p_stAlwaysEngObj;

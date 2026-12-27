@@ -144,6 +144,7 @@ void HIE_fn_vSendStaticWorldToViewport(GLD_tdxHandleToViewportAttributes _hVpt,
     HIE_fn_bPopOnCameraMatrixStack();
 }
 
+/* 0x00409CE0 */
 void HIE_fn_vSendCharacterModulesToViewPort(void *hVpt,
                                              HIE_tdstSuperObject *hSprObj,
                                              long DrawMask)
@@ -623,6 +624,7 @@ void HIE_fn_vSendSPOToFixViewport
     HIE_fn_bPopOnCameraMatrixStack();
 }
 
+/* 0x0040B080 */
 void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsigned char ucIndex2, MTH_tdxReal xPercent)
 {
     g_ucNbRLIUse = ucNbRLI;

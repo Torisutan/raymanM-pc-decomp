@@ -102,6 +102,7 @@ unsigned char IPT_fn_bIsValidJoystick(long lJoystick);
 #include "AI/CAM_Tool.h"
 #include "MEC/DNMMth.h"
 
+/* 0x00502690 */
 ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGameMat,
                                                GMT_tdxMask xTestMask)
 {
@@ -117,6 +118,7 @@ ACP_tdxBool __cdecl fn_bTestTypeOfGameMaterial(GMT_tdxHandleToGameMaterial hGame
     return ((xCollMask & xTestMask) == xTestMask);
 }
 
+/* 0x005026E0 */
 ACP_tdxBool __cdecl fn_bIsTypeOfGMT(HIE_tdstSuperObject *p_SuperObjPerso, GMT_tdxMask xTestMask)
 {
     DNM_tdstReport *p_stDynamReport;
@@ -127,6 +129,7 @@ ACP_tdxBool __cdecl fn_bIsTypeOfGMT(HIE_tdstSuperObject *p_SuperObjPerso, GMT_td
     return fn_bTestTypeOfGameMaterial(DNM_M_hObstacleGetCollidedMaterial(DNM_M_p_stReportGetGround(p_stDynamReport)), xTestMask);
 }
 
+/* 0x005029F0 */
 tdstNodeInterpret *__cdecl fn_p_stBooleanCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -213,7 +216,6 @@ tdstNodeInterpret *__cdecl fn_p_stBooleanCondition(
 		break;
 
 	}
-
 	*p_lValue=(long) FALSE;
 	return(p_stTree);
 }
@@ -342,6 +344,7 @@ tdstNodeInterpret* fn_p_stZDDCondition(HIE_tdstSuperObject* p_SuperObjPerso, tds
     }
 }
 
+/* 0x00502FC0 */
 tdstNodeInterpret *__cdecl fn_p_stZDECondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -511,6 +514,7 @@ tdstNodeInterpret *__cdecl fn_p_stZDECondition(
     return p_stTree;
 }
 
+/* 0x005033B0 */
 tdstNodeInterpret *__cdecl fn_p_stReportOnSurfaceCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -564,11 +568,11 @@ tdstNodeInterpret *__cdecl fn_p_stReportOnSurfaceCondition(
 			break;
 		}
 	}
-
 	*p_lValue = (long)FALSE;
 	return p_stTree;
 }
 
+/* 0x005034B0 */
 tdstNodeInterpret *__cdecl fn_p_stReportThisPerso(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -607,6 +611,7 @@ tdstNodeInterpret *__cdecl fn_p_stReportThisPerso(
     return p_stTree;
 }
 
+/* 0x00503560 */
 tdstNodeInterpret *__cdecl fn_p_stReportOnZDMSurfaceCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -683,6 +688,7 @@ tdstNodeInterpret *__cdecl fn_p_stReportOnZDMSurfaceCondition(
     return p_stTree;
 }
 
+/* 0x00503730 */
 tdstNodeInterpret *__cdecl fn_p_stListCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -723,6 +729,7 @@ tdstNodeInterpret *__cdecl fn_p_stListCondition(
 	return(p_stTree);
 }
 
+/* 0x00503870 */
 tdstNodeInterpret *__cdecl fn_p_stTimeCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -814,6 +821,7 @@ tdstNodeInterpret *__cdecl fn_p_stValidityCondition(HIE_tdstSuperObject *p_Super
     return(p_stTree);
 }
 
+/* 0x00503990 */
 tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -952,7 +960,6 @@ tdstNodeInterpret *__cdecl fn_p_stMiscCondition(
 	default:
 		break;
   }
-
   *p_lValue=(long) FALSE;
   return(p_stTree);
 }
@@ -968,6 +975,7 @@ tdstNodeInterpret *fn_p_stLipsSynchroCondition(HIE_tdxHandleToSuperObject p_Supe
     return p_stTree;
 }
 
+/* 0x00503C40 */
 unsigned char fn_bPerso1Point1IntersectPerso2Point2(
     HIE_tdstSuperObject *hPerso1, MTH3D_tdstVector *p_stVertex1,
     HIE_tdstSuperObject *hPerso2, MTH3D_tdstVector *p_stVertex2)
@@ -1007,6 +1015,7 @@ unsigned char fn_bPerso1Point1IntersectPerso2Point2(
     return FALSE;
 }
 
+/* 0x00503D30 */
 tdstNodeInterpret *__cdecl fn_p_stSectorCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1041,10 +1050,10 @@ tdstNodeInterpret *__cdecl fn_p_stSectorCondition(
 		break;
 	}
 	*p_lValue = (long) FALSE;
-
 	return p_stTree;
 }
 
+/* 0x00503DD0 */
 tdstNodeInterpret *__cdecl fn_p_stLightCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1079,6 +1088,7 @@ tdstNodeInterpret *__cdecl fn_p_stLightCondition(
     return p_stTree;
 }
 
+/* 0x00503E50 */
 tdstNodeInterpret *__cdecl fn_p_st_ActivationCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1091,6 +1101,7 @@ tdstNodeInterpret *__cdecl fn_p_st_ActivationCondition(
     return p_stTree;
 }
 
+/* 0x00503EA0 */
 tdstNodeInterpret *__cdecl fn_p_st_HandledCondition(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1106,6 +1117,7 @@ tdstNodeInterpret *__cdecl fn_p_st_HandledCondition(
 	return (p_stTree);
 }
 
+/* 0x00503EE0 */
 tdstNodeInterpret *__cdecl fn_p_st_UserEvent_IsSet(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *_p_lValue)
 {
@@ -1151,6 +1163,7 @@ tdstNodeInterpret *__cdecl fn_p_st_UserEvent_IsSet(
     return p_stTree;
 }
 
+/* 0x00503FC0 */
 tdstNodeInterpret *__cdecl fn_p_stAlw_IsMine(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1389,6 +1402,7 @@ HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValu
     return p_stTree;
 }
 
+/* 0x005044A0 */
 tdstNodeInterpret *__cdecl fn_p_stCollisionWP(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1427,6 +1441,7 @@ tdstNodeInterpret *__cdecl fn_p_stCollisionWP(
     return(p_stTree);
 }
 
+/* 0x005045F0 */
 tdstNodeInterpret *__cdecl fn_p_stNullVector(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1442,6 +1457,7 @@ tdstNodeInterpret *__cdecl fn_p_stNullVector(
   return(p_stTree);
 }
 
+/* 0x005046A0 */
 tdstNodeInterpret *__cdecl fn_p_stMechanicOption(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1521,6 +1537,7 @@ tdstNodeInterpret *__cdecl fn_p_stMechanicOption(
     return p_stTree;
 }
 
+/* 0x00504940 */
 tdstNodeInterpret *__cdecl fn_p_stCheckAnimEnd(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1552,6 +1569,7 @@ tdstNodeInterpret *__cdecl fn_p_stCheckAnimEnd(
     }
 }
 
+/* 0x00504A60 */
 tdstNodeInterpret *__cdecl fn_p_stHierarchySon(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1595,6 +1613,7 @@ tdstNodeInterpret *__cdecl fn_p_stHierarchySon(
 	return(p_stTree);
 }
 
+/* 0x00504B10 */
 tdstNodeInterpret *__cdecl fn_p_stCheckCapabilities(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1679,6 +1698,7 @@ tdstNodeInterpret *__cdecl fn_p_stCheckCapabilities(
 	return(p_stTree);
 }
 
+/* 0x00504C90 */
 tdstNodeInterpret *__cdecl fn_p_stIsPersoActive(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1696,6 +1716,7 @@ tdstNodeInterpret *__cdecl fn_p_stIsPersoActive(
     return (p_stTree);
 }
 
+/* 0x00504CF0 */
 tdstNodeInterpret *__cdecl fn_p_stIsCollisionFlag(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {
@@ -1735,6 +1756,7 @@ tdstNodeInterpret *__cdecl fn_p_stIsCollisionFlag(
     return(p_stTree);
 }
 
+/* 0x00504DC0 */
 tdstNodeInterpret *__cdecl fn_p_stIsOf(
     HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, long *p_lValue)
 {

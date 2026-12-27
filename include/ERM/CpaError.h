@@ -10,13 +10,6 @@
 
 
 
-
-
-
-
-
-
-
 #pragma once
 
 
@@ -31,7 +24,6 @@
 #include "cpa_std.h"
 #include "ERM/PrivErm.h"
 #endif
-
 
 
 #define __MULTI_THREAD_ERROR_MANAGEMENT__
@@ -51,7 +43,6 @@
 #define C_ucSizeOfErrTxt            (512)
 
 #define C_ucSizeOfModuleInformation (200)
-
 #define C_ucErmNbOfErrorChannel     (3)
 
 #define C_ucErmOpenInfoWindow       (0xFF)
@@ -108,7 +99,6 @@ typedef struct tdstMsgBox_ {
 
 
 
-
 typedef struct tdstLastErrorInfo_{
         unsigned short uwLastErr;
         unsigned char ucLastFailedModuleId;
@@ -128,15 +118,10 @@ typedef struct tdstLastErrorInfo_{
 
 
 
-
-
 extern unsigned char g_ucErmNbOfModule;
 
 
-
-
 extern tdstLastErrorInfo g_stErmTheLastErrorInfo[C_ucErmNbOfErrorChannel];
-
 
 
 extern unsigned char g_ucErmModuleId  ;
@@ -178,9 +163,6 @@ extern unsigned char g_ucErmModuleId  ;
 }
 
 
-
-
-
 #define Erm_M_Error_Exit() \
 { \
     Erm_M_AnErrorWasRaised(); \
@@ -196,9 +178,6 @@ extern unsigned char g_ucErmModuleId  ;
 #define Erm_M_ClearLastError(ulMyChannelId) \
     Erm_fn_ClearLastError(ulMyChannelId)
 #endif
-
-
-
 
 #ifdef __ERROR_STRINGS__
 #define Erm_M_UpdateLastError(ModuleName, ulChannelId, uwErrNum, lDebugData, \

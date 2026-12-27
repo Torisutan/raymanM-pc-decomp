@@ -1,28 +1,5 @@
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #define __ERROR_STRINGS__
 #include <math.h>
 #include <stddef.h>
@@ -63,11 +40,8 @@ extern IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 
 
 
-
-
 #define IPT_PC_pfnPadReadDirs(pDev, n) \
     INO_PC_uwGetHistoricRecordSecondWord((pDev), (short)(n))
-
 #define IPT_PC_pfnPadReadButtons(pDev, n) \
     INO_PC_ulGetHistoricRecordFirstDword((pDev), (short)(n))
 
@@ -88,9 +62,6 @@ extern IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 
 #define IPT_PC_M_uwPadDirs(pState)      ((pState)->uwDirection)
 #define IPT_PC_M_ulPadButtons(pState)   ((pState)->ulButtons)
-
-
-
 
 
 
@@ -132,10 +103,7 @@ extern IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 #define IPT_PC_M_ulDevButtons(hDev)  IPT_PC_M_ulPadButtons((INO_PC_tdstJoyState *)(hDev)->m_p_stState)
 
 
-
 extern long __cdecl _ftol(void);
-
-
 
 float IPT_KW_a_xCorrectionTable[46] = {
     1.0f, 1.000247f, 1.000987f, 1.00222f, 1.003943f, 1.006154f, 1.00885f, 1.012026f,
@@ -149,9 +117,6 @@ unsigned long IPT_g_ulSequenceAnalyseNumber;
 
 
 unsigned long IPT_g_ulAnyDeviceInputFlag;
-
-
-
 
 
 

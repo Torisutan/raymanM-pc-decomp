@@ -1,7 +1,5 @@
 
 
-
-
 #ifndef SND_SNDERR_H
 #define SND_SNDERR_H
 

@@ -9,12 +9,6 @@
 
 
 
-
-
-
-
-
-
 #include <stddef.h>
 
 #include "GAM.h"
@@ -38,7 +32,6 @@
 #define C_TRANSPARENCY_ZONE_MIN     70
 #define C_TRANSPARENCY_ZONE_MAX     80
 #define C_TOOFARLIMIT_INIT          70
-
 
 
 
@@ -238,7 +231,6 @@ void __cdecl fn_vStdGameDesinit(struct tdstEngineObject_ *p_stObject, enum tdeOb
         break;
     }
 }
-
 
 
 

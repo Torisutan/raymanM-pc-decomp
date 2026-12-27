@@ -91,6 +91,7 @@ void fn_vChangeEngineMode(tdeEngineMode eNewMode)
 	g_stEngineStructure.eEngineMode = eNewMode;
 }
 
+/* 0x0042D310 */
 long __cdecl fn_lAToI(char *szString)
 {
 

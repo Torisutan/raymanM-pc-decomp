@@ -7,20 +7,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include "GAM.h"
 #include "MTH/MTH3D.h"
 #include "GAM/Actions/CollSet.h"
@@ -39,24 +25,7 @@
 #define C_ucCollSet_NO_COLLISION_ZDE_WITH_PROJECTILE       0x40
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #define C_ucCollSet_FORCE_COLLISION_WHEN_NOT_MOVING 0x10
-
-
 
 
 
@@ -64,49 +33,10 @@
 
 
 
-
-
-
-
-
-
-
 #define CS_M_SAIInitFlags            0x13u
 
 
-
-
-
-
-
-
-
-
 #include "GAM/ZeMem.h"
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
@@ -123,54 +53,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 unsigned long fn_ulCollSetSizeOf()
 {
     return sizeof(tdstCollSet);
@@ -179,7 +61,6 @@ unsigned long fn_ulCollSetSizeOf()
 /* 0x004444F0 */
 void __cdecl fn_vCollSetAlloc(struct tdstEngineObject_ *p_stObject)
 {
-
 
 
 
@@ -311,6 +192,10 @@ void __cdecl fn_vCollSetCopyClone(struct tdstEngineObject_ * _p_stObjectDest,
 
 
 
+
+
+
+
 /* 0x00444790 */
 unsigned char fn_ucCollSetGetColliderPriority(tdstCollSet* _hCollSet)
 {
@@ -429,48 +314,6 @@ unsigned char fn_bCollSetGetCharacterNoCollisionWithMap(tdstCollSet* _hCollSet)
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* 0x004447D0 */
 MTH3D_tdstVector fn_stCollSetGetColliderVector(MS_tdxHandleToCollSet _hCollSet, short _wIndex)
 {
@@ -504,13 +347,6 @@ void __cdecl fn_vCollSetSetColliderReal(MS_tdxHandleToCollSet _hCollSet, short _
     if (_wIndex >= 0 && _wIndex < C_wCollsetNbCollisionReals)
         _hCollSet->stColliderInfo.a_xColliderReals[_wIndex] = _xReal;
 }
-
-
-
-
-
-
-
 
 
 /* 0x00444900 */
@@ -649,10 +485,6 @@ unsigned char fn_ucCollSetGetCollComputeFrequencySO(HIE_tdxHandleToSuperObject h
 
     return (unsigned char)( h_CollSet ? fn_ucCollSetGetCollComputeFrequency( h_CollSet ) : 1 );
 }
-
-
-
-
 
 
 

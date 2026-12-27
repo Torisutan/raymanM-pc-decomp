@@ -1,5 +1,7 @@
 
 
+
+
 #include "GLI/GLD.h"
 #include "GLI/Camera.h"
 #include "GLI/Memory.h"
@@ -18,18 +20,14 @@
 #include "GAM/Specif/PC_DrawLock.h"
 #include "GLI/Specif/PC_DisplayMode.h"
 
+
 GLD_tdpstDevice g_pstGLDDevices[ C_NB_MAX_DEVICES ];
 
 
 
 unsigned char g_ucGLDModuleId = C_ucModuleNotInitialized;
 
-
 static unsigned short GLD_gs_wTimerForSmoothSyncro = 0xBEEFu;
-
-
-
-
 
 
 
@@ -55,7 +53,6 @@ tdstGliCaps GLI_g_stCaps;
 
 
 static unsigned char g_ucSynchroLowLimit = 70;
-
 
 
 
@@ -103,19 +100,27 @@ static unsigned char g_ucSynchroLowLimit = 70;
 
 
 
+
+
+
+
+
 static BOOL     fn_bGetVPHandle( GLD_tdhDevice, GLD_tdhViewport * );
 
 
 void __cdecl GLD_vCloseErr(void);
 
+
 extern void exit(int);
 
+/* 0x0040CD80 */
 void __cdecl GLD_vCloseErr(void)
 {
     GLD_bReleaseViewportAndDevice(0, 0);
     exit(-4);
 }
 
+/* 0x0040CDA0 */
 long __cdecl GLD_fn_bInitGLD(void)
 {
     int           iSlot;
@@ -167,6 +172,11 @@ long __cdecl GLD_fn_bInitGLD(void)
 
 
 
+
+
+
+
+/* 0x0040CE40 */
 BOOL GLD_bIsDeviceHandleValid(GLD_tdhDevice hDev)
 {
     if (hDev >= 0 && hDev < C_NB_MAX_DEVICES) {
@@ -175,6 +185,7 @@ BOOL GLD_bIsDeviceHandleValid(GLD_tdhDevice hDev)
     return FALSE;
 }
 
+/* 0x0040CE70 */
 GLD_tdstViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport hOldVP)
 {
     GLD_tdpstDevice p_stDevice = g_pstGLDDevices[hDev];
@@ -182,13 +193,13 @@ GLD_tdstViewport * __cdecl GLD_pGetViewport(GLD_tdhDevice hDev, GLD_tdhViewport 
 }
 
 
-
-
+/* 0x0040CE90 */
 GLD_tdstDevice * __cdecl GLD_pGetDevice(GLD_tdhDevice hDev)
 {
     return g_pstGLDDevices[hDev];
 }
 
+/* 0x0040CEA0 */
 BOOL GLD_bClearDevice(short hDev)
 {
     return GLD_bClearDeviceWithChoice(*(unsigned long *)&hDev, 3);
@@ -222,6 +233,7 @@ BOOL GLD_bClearDeviceWithChoice(GLD_tdhDevice hNotUsed, short choice)
     return TRUE;
 }
 
+/* 0x0040CF20 */
 BOOL GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib, short *p_hDev)
 {
     short          sScan;
@@ -243,9 +255,6 @@ BOOL GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib, short *p_hDev)
     }
 
 
-
-
-
     if (pstDevAttrib->bFullScreen != 0) {
         for (sScan = 0; sScan < C_NB_MAX_DEVICES; sScan++) {
             GLD_tdstDevice *p_stExistingDev = g_pstGLDDevices[sScan];
@@ -256,7 +265,6 @@ BOOL GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib, short *p_hDev)
             }
         }
     }
-
 
 
     Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));
@@ -277,6 +285,7 @@ BOOL GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib, short *p_hDev)
 
     g_pstGLDDevices[*p_hDev] = pDevice;
 
+
     pstDevAttrib->xInvPixelDimensionX = 0.0003125f;
     pstDevAttrib->xInvPixelDimensionY = 0.0003125f;
     pstDevAttrib->p_cVirtualScreen    = NULL;
@@ -292,6 +301,7 @@ BOOL GLD_bCreateDevice(GLD_tdstDeviceAttributes *pstDevAttrib, short *p_hDev)
     return 1;
 }
 
+/* 0x0040D020 */
 long __cdecl GLD_PC_lFindFreeDeviceHandle(short *p_hDev)
 {
     short sSlot;
@@ -559,6 +569,7 @@ static BOOL fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP )
     return 0;
 }
 
+/* 0x0040D510 */
 BOOL GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
 {
     GLD_tdhDevice   hDev;
@@ -573,6 +584,7 @@ BOOL GLD_bWriteToViewportFinished(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP)
 
 #include "GLD/GLD_Pu1.h"
 
+/* 0x0040D540 */
 void __cdecl GLD_PC_fn_vRestartFrameTimer(void)
 {
     if (GLD_gs_wTimerForSmoothSyncro == 0xBEEFu) {
@@ -659,6 +671,7 @@ BOOL GLD_bSetViewportPosition(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, GLD_t
     return 1;
 }
 
+/* 0x0040D750 */
 BOOL GLD_bDeleteDevice(short hDev)
 {
     GLD_tdpstDevice pDevice;
@@ -678,6 +691,7 @@ BOOL GLD_bDeleteDevice(short hDev)
 
 
     memset(pDevice, 0xCC, sizeof(GLD_tdstDevice));
+
 
 
     Mmg_fn_v_SetModeAlloc(g_ucGLDModuleId, E_ucDynamic, Mmg_fn_ucGiveChannelId(MMG_PC_M_ulGetCurrentThreadId(), 0));

@@ -35,12 +35,14 @@ void fn_vLastDesinitEngine(void)
 
 }
 
+/* 0x0043F380 */
 void __cdecl fnInvertPad(void)
 {
     AI_PAD_lCurXValue = -AI_PAD_lCurXValue;
     AI_PAD_lCurYValue = -AI_PAD_lCurYValue;
 }
 
+/* 0x0043F3A0 */
 void __cdecl fnRandomPad(void)
 {
     float Test;
@@ -55,6 +57,7 @@ void __cdecl fnRandomPad(void)
 #include "GAM.h"
 #include "GAM/PlayAnim.h"
 
+/* 0x0043F3E0 */
 void fnIncDeltaTime(void)
 {
 	stTimerCount stRealTimeCountTmp;

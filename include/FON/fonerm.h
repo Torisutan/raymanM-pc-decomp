@@ -6,8 +6,6 @@ extern "C" {
 #endif
 
 
-
-
 #define C_szFONVersion "FON V1.0.0"
 #define C_szFONFullName  "2D-FONT module"
 #define C_szFONDate "Nov 18 2001"

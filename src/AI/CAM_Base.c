@@ -31,6 +31,7 @@ char cJustBetterPos = 0;
 
 extern char cCanTestStatic;
 
+/* 0x004EDCD0 */
 void CAM_fn_vComputeRefAxis(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector	*_p_stRefAxis)
 {
 
@@ -121,6 +122,7 @@ MTH3D_tdstVector			*_p_stTargetedPersoRealPos)
     MTH3D_M_vAddVector(_p_stTargetedPersoRealPos, _p_stTargetedPersoRealPos, &stTempVector);
 }
 
+/* 0x004EE070 */
 void CAM_fn_vComputeReferencePoint(CAM_tdstUpdateCamera *_p_stStruct)
 {
 
@@ -151,6 +153,7 @@ void CAM_fn_vComputeReferencePoint(CAM_tdstUpdateCamera *_p_stStruct)
 	}
 }
 
+/* 0x004EE190 */
 void CAM_fn_vComputeTarget(CAM_tdstUpdateCamera *_p_stStruct)
 {
 
@@ -269,6 +272,7 @@ void CAM_fn_vBoundAngleWithTolerance
 	*_p_xAngleToBound = xNewAngle;
 }
 
+/* 0x004EE4F0 */
 void CAM_fn_vComputeCameraAxisAngles
 (
 	CAM_tdstUpdateCamera	*_p_stStruct,
@@ -317,6 +321,7 @@ void CAM_fn_vComputeCameraAxisAngles
 					xAngleTheta, xShiftTheta);
 }
 
+/* 0x004EE5D0 */
 void CAM_fn_vRotateCameraAxis(MTH3D_tdstVector *_p_stCameraAxis, MTH_tdxReal _xHorAngle, MTH_tdxReal _xVerAngle, MTH3D_tdstVector *_p_stRefAxisZ)
 {
 	MTH_tdstRotation	stRotation;
@@ -331,6 +336,7 @@ void CAM_fn_vRotateCameraAxis(MTH3D_tdstVector *_p_stCameraAxis, MTH_tdxReal _xH
 	MTH_p_stRotationMulVector(&stRotation, _p_stCameraAxis, _p_stCameraAxis);
 }
 
+/* 0x004EE6B0 */
 void CAM_fn_vComputeRealWantedPos(CAM_tdstUpdateCamera *_p_stStruct)
 {
     CAM_tdstUpdateCamera    stTempStruct;
@@ -353,6 +359,7 @@ void CAM_fn_vComputeRealWantedPos(CAM_tdstUpdateCamera *_p_stStruct)
     MTH3D_M_vCopyVector(&_p_stStruct->stRealWantedCameraPos, &stTempStruct.stWantedCameraPos);
 }
 
+/* 0x004EE750 */
 char CAM_fn_cDynChangeTheta(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector *_p_stTestedPos)
 {
 
@@ -401,6 +408,7 @@ char CAM_fn_cDynChangeTheta(CAM_tdstUpdateCamera *_p_stStruct, MTH3D_tdstVector 
 	return 1;
 }
 
+/* 0x004EE930 */
 void CAM_fn_vTakeCareOfCameraAltitude(MS_tdxHandleToCineinfo _hCineinfo, MTH3D_tdstVector *_p_stNewCameraPosition)
 {
 	struct tdstInternalStructurCineinfo_ *pWork = _hCineinfo->hWork;
@@ -497,6 +505,7 @@ void CAM_fn_vComputeMovePos(CAM_tdstUpdateCamera *_p_stStruct)
     }
 }
 
+/* 0x004EECD0 */
 void CAM_fn_vComputeMovePosWithDynTheta(CAM_tdstUpdateCamera *_p_stStruct)
 {
 	CAM_fn_vComputeMovePos(_p_stStruct);
@@ -510,6 +519,7 @@ void CAM_fn_vComputeMovePosWithDynTheta(CAM_tdstUpdateCamera *_p_stStruct)
 	}
 }
 
+/* 0x004EED20 */
 void CAM_fn_vComputeSpeed(CAM_tdstUpdateCamera *_p_stStruct)
 {
 
@@ -622,6 +632,7 @@ void CAM_fn_vComputeSpeed(CAM_tdstUpdateCamera *_p_stStruct)
 	}
 }
 
+/* 0x004EF460 */
 void CAM_fn_vConstraintMoveAfterVisFailure(CAM_tdstUpdateCamera *_p_stStruct)
 {
 
@@ -656,6 +667,7 @@ void CAM_fn_vConstraintMoveAfterVisFailure(CAM_tdstUpdateCamera *_p_stStruct)
 	MTH3D_M_vCopyVector(&_p_stStruct->hCineinfo->stLastFailedWanted, &_p_stStruct->stWantedCameraPos);
 }
 
+/* 0x004EF710 */
 char CAM_fn_cConstraintMoveCutTestAngle(CAM_tdstUpdateCamera *_p_stStruct, MTH_tdxReal _xAngle)
 {
 
@@ -698,6 +710,7 @@ char CAM_fn_cConstraintMoveCutTestAngle(CAM_tdstUpdateCamera *_p_stStruct, MTH_t
 	return 1;
 }
 
+/* 0x004EF8F0 */
 MTH_tdxReal CAM_fn_xOppositeAngle(CAM_tdstUpdateCamera *_p_stStruct)
 {
 
@@ -711,6 +724,7 @@ MTH_tdxReal CAM_fn_xOppositeAngle(CAM_tdstUpdateCamera *_p_stStruct)
 	return xNewAngle;
 }
 
+/* 0x004EF940 */
 void CAM_fn_vConstraintMoveCutAngles(CAM_tdstUpdateCamera *_p_stStruct)
 {
 
@@ -775,6 +789,7 @@ void CAM_fn_vConstraintMoveCutAngles(CAM_tdstUpdateCamera *_p_stStruct)
 	_p_stStruct->hCineinfo->cLastCutAngleSens = -2;
 }
 
+/* 0x004EFAD0 */
 void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct)
 {
     if ((_p_stStruct->hCineinfo->ucVolIAFlags & 2) || (_p_stStruct->hCineinfoWork->uwIAFlags & 0x2000) || _p_stStruct->hCineinfoWork->hSuperObjectTargeted == NULL)
@@ -791,6 +806,7 @@ void CAM_fn_vConstraintMove(struct CAM_tdstUpdateCamera_* _p_stStruct)
         _p_stStruct->hCineinfo->cLastCutAngleSens = 0;
 }
 
+/* 0x004EFB40 */
 void CAM_fn_vTakeCareOfFather(CAM_tdstUpdateCamera *_p_stStruct)
 {
 	HIE_tdstSuperObject			*hFather;
@@ -798,6 +814,7 @@ void CAM_fn_vTakeCareOfFather(CAM_tdstUpdateCamera *_p_stStruct)
 	hFather = CAM_fn_hGetFather(_p_stStruct->hCineinfoWork->hSuperObjectTargeted);
 }
 
+/* 0x004EFB60 */
 void CAM_fn_vUpdateGeneralCamera(CAM_tdstUpdateCamera *_p_stStruct)
 {
 

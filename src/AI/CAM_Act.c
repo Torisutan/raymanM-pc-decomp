@@ -19,6 +19,7 @@
 
 unsigned long       fn_ulDetermineUsefulDT(void);
 
+/* 0x00505160 */
 void fnv_MoveAToB
 (
     HIE_tdstSuperObject *p_SuperObjPerso,
@@ -62,6 +63,7 @@ void fnv_MoveAToB
     MTH3D_M_vAddVector(_p_stDest, &stTempVector, _p_stCurrent);
 }
 
+/* 0x00505330 */
 void fnv_TurnAWithB
 (
     HIE_tdstSuperObject *p_SuperObjPerso,

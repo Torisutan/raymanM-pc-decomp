@@ -145,6 +145,7 @@ unsigned char __cdecl fn_bDisplaySky(void *hCamSector, void *hCamera, void *p_st
     return 1;
 }
 
+/* 0x0041CCF0 */
 void GLI_vDisplayFrame(MTH3D_tdstVector *pPosition,
                        MTH3D_tdstVector *pDirection,
                        MTH_tdxReal Transparency,

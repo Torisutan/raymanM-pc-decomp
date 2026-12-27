@@ -1,26 +1,12 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 #include <string.h>
 #include "AI/WPgraphe.h"
 #define D_MSWay_StructureDefine
 #include "GAM/Actions/MSWay.h"
 #include "ERM/CpaError.h"
 #include "GAM.h"
-
-
-
 
 
 
@@ -114,12 +100,9 @@ void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeIni
 void __cdecl fn_vMSWayCopyClone(struct tdstEngineObject_ *_p_stObjectDest, struct tdstEngineObject_ *_p_stObjectSrc)
 {
     MSWay_fn_vDesinitPath(_p_stObjectDest->h_MSWay);
-
     memcpy(_p_stObjectDest->h_MSWay, _p_stObjectSrc->h_MSWay, fn_ulMSWaySizeOf());
     MSWay_fn_vInitPath(_p_stObjectDest->h_MSWay);
 }
-
-
 
 
 

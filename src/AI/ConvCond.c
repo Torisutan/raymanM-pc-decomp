@@ -2,24 +2,15 @@
 #include "AI/EnumCond.h"
 #include "AI/ConvCst.h"
 #include "AI/ProtCond.h"
-#if defined(RAYMAN2_DREAMCAST_LEVELS)
-#endif
 #include "AI/CFast.h"
 
-#if defined(RAYMAN2_DREAMCAST_LEVELS)
-tdstConditionEntry a_stConditionTable[eNbCond + 1]
-#else
 tdstConditionEntry a_stConditionTable[eNbCond]
-#endif
 =
 {
 
 		#define M_DEFINE_CONDITION(a,b,english,c,d,e,f) { d,f },
 	#include "AI/DefCond.h"
 	#undef M_DEFINE_CONDITION
-#if defined(RAYMAN2_DREAMCAST_LEVELS)
-	{ fn_p_stDummyCondition, NOT_ULTRA_ABLE }
-#endif
 }
 ;
 typedef char AI_PC_ac_CheckNbCond[(eNbCond == 182) ? 1 : -1];

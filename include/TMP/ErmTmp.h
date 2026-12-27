@@ -3,9 +3,6 @@
 
 
 
-
-
-
 #if !defined(__ErmTMP_h__)
 #define __ErmTMP_h__
 

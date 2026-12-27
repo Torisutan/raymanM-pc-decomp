@@ -42,11 +42,12 @@ void __cdecl FIL_PC_fn_vAddMatchToFileNameList(FIL_tdxHandleToFileNameList hFile
     }
 }
 
+/* 0x0044D6B0 */
 void __cdecl FIL_PC_fn_vSearchOneDirectory(FIL_tdxHandleToFileNameList hFileNameList,
                                             char *szPattern,
                                             unsigned long ulAttrib)
 {
-    intptr_t           _FindHandle;
+    long           _FindHandle;
     struct _finddata_t finddata;
 
     _FindHandle = _findfirst(szPattern, &finddata);

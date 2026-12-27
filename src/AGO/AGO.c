@@ -2458,6 +2458,7 @@ void CreateType1204AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDir
     }
 }
 
+/* 0x00514870 */
 int __cdecl AGO_CompareVector(MTH3D_tdstVector *v1, MTH3D_tdstVector *v2)
 {
 	int i;
@@ -2468,6 +2469,7 @@ int __cdecl AGO_CompareVector(MTH3D_tdstVector *v1, MTH3D_tdstVector *v2)
 	return 1;
 }
 
+/* 0x005148A0 */
 void AGO_vTransformHandVector(MTH_tdxReal *Position, MTH_tdxReal *Direction)
 {
 	MTH_tdxReal other[3];
@@ -4178,9 +4180,9 @@ void AGO_vAddLogoPart(MTH_tdxReal parameter, void *hVisualMaterial)
     LogoMaterials[MTH_M_xRealToLong(parameter)] = hVisualMaterial;
 }
 
+/* 0x00519810 */
 void AGO_vActivateLogoDisplay(MTH3D_tdstVector *pPosition, MTH3D_tdstVector *pDirection, MTH_tdxReal parameter)
 {
-
     g_LogoPosition[0] = pPosition->xX;
     g_LogoPosition[1] = pPosition->xY;
     g_LogoPosition[2] = pDirection->xX;
@@ -4239,6 +4241,7 @@ void AGO_vTrianglesInit(void)
     g_NbAGO_Triangles = 0;
 }
 
+/* 0x005199C0 */
 void AGO_vCreateTriangle(float c1[3], float c2[3], float c3[3], void *VisualMat,
                          float U1, float V1, float U2, float V2, float U3, float V3,
                          float DelayTime, unsigned long Parameter)
@@ -4286,6 +4289,7 @@ void GLI_vDisplayWorldTriangle(struct GLD_tdstViewportAttributes_ *_p_stViewport
                                float uvs[3][2],
                                void *pVisualMaterial);
 
+/* 0x00519AB0 */
 void AGO_vDisplayTriangles(GLD_tdstViewportAttributes *p_stVpt)
 {
     AGO_Triangles *p;

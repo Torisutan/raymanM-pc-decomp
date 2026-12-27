@@ -47,6 +47,7 @@ float GEO_xGetZFarTransparencyZone(void)
     return GEO_g_xZFarTransparencyZone;
 }
 
+/* 0x0050E120 */
 void GEO_vSetZFarTransparencyZone(MTH_tdxReal _xZ)
 {
     GEO_g_xZFarTransparencyZone = _xZ;
@@ -225,6 +226,7 @@ void GEO_fn_vComputeCameraParametersForCulling(GLD_tdstViewportAttributes* p_stV
     GEO_g_xZFar = _xZFar;
 }
 
+/* 0x0050E510 */
 long GEO_lCullingSphereNoMMM(
     GLD_tdstViewportAttributes *p_stVpt,
     MTH3D_tdstVector        *p_stShereCenter,
@@ -396,6 +398,7 @@ long						_lCullingResult)
     return _lCullingResult;
 }
 
+/* 0x0050ECC0 */
 long GEO_lCullingSphere(
     GLD_tdstViewportAttributes *p_stVpt,
     MTH3D_tdstVector        *p_stSphereCenter,

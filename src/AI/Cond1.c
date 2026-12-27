@@ -47,7 +47,6 @@ tdstNodeInterpret *__cdecl fn_p_stComparisonCondition(
                 break;
 
             default:
-
                 *p_lValue=(long) FALSE;
                 break;
             }

@@ -16,8 +16,6 @@
 	extern	BOOL a_lCheatCodeVariable[PRF_C_lMaxNbCheatCodeVariable];
 	extern	void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void);
 
-#if defined(RAYMAN2_USER_FOLDER)
-#endif
 #include "ERM/CpaError.h"
 #include "TMR/TMR.h"
 #include "GLI/Camera.h"
@@ -33,7 +31,6 @@
 #include "TMR/TimerPrv.h"
 
 #include "GAM/PlayAnim.h"
-
 #include "AI/AI_Proto.h"
 #include "GAM/Objinit.h"
 #include "MEC/MecBase.h"
@@ -59,6 +56,7 @@
 SYSTEMTIME g_stLocalTime;
 long g_lLocalTimeCounter = 0;
 char g_bSlowEngine = 0;
+/* 0x00437A80 */
 void fn_vFirstInitEngineClock(void)
 {
 
@@ -70,6 +68,7 @@ void fn_vFirstInitEngineClock(void)
     g_stEngineStructure.stEngineTimer.ulTickPerMS = ulTimerFreq / 1000;
 }
 
+/* 0x00437AB0 */
 void __cdecl fn_vInitFrameLenght(void)
 {
     MTH_tdxReal xTicks;
@@ -124,6 +123,7 @@ unsigned long fn_ulDetermineUsefulDT(void)
     return (unsigned long)xAverage;
 }
 
+/* 0x00437BF0 */
 void fn_vStartEngineClock(void)
 {
     stTimerCount stCurrent;
@@ -144,6 +144,7 @@ void fn_vStartEngineClock(void)
         g_stEngineStructure.stEngineTimer.a_ulCounter[i] = 0;
 }
 
+/* 0x00437C70 */
 void fn_vStopEngineClock(void)
 {
     TMR_fn_wStopTimer(g_stEngineStructure.stEngineTimer.sTimerHandle);
@@ -211,6 +212,7 @@ void fn_vActualizeEngineClock(void)
     }
 }
 
+/* 0x00437D80 */
 void fn_vSaveEngineClock(void)
 {
     stTimerCount stCurrent;
@@ -236,6 +238,7 @@ void fn_vSaveEngineClock(void)
     g_stEngineStructure.stEngineTimer.ulPauseTime = ulDelta / g_stEngineStructure.stEngineTimer.ulTickPerMS + g_stEngineStructure.stEngineTimer.ulCurrentTimerCount;
 }
 
+/* 0x00437DE0 */
 void fn_vLoadEngineClock(void)
 {
     g_stEngineStructure.stEngineTimer.stRealTimeCount.m_ulLowPart  = g_stEngineStructure.stEngineTimer.stPauseTime.m_ulLowPart;

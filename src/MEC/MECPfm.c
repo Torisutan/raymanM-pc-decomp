@@ -16,6 +16,7 @@
 
 #include "GAM/GameEng.h"
 
+/* 0x0052CF80 */
 void __cdecl MEC_fn_vUpdatePlatform (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, POS_tdxHandleToPosition hPreviousReferenceMatrix, POS_tdxHandleToPosition hInvPreviousReferenceMatrix )
 {
 	POS_tdxHandleToPosition hCurrentMatrix;
@@ -45,6 +46,7 @@ void __cdecl MEC_fn_vUpdatePlatform (DNM_tdstDynamics *p_stDynamic, HIE_tdstSupe
 	}
 }
 
+/* 0x0052CFF0 */
 ACP_tdxBool __cdecl MEC_fn_vBasePlatformManagement ( DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj )
 {
 	DNM_tdstMecObstacle* p_stObstacle;
@@ -100,6 +102,7 @@ ACP_tdxBool __cdecl MEC_fn_vBasePlatformManagement ( DNM_tdstDynamics *p_stDynam
 	return FALSE;
 }
 
+/* 0x0052D0F0 */
 void __cdecl MEC_fn_vSetPlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, HIE_tdstSuperObject *hFatherSupObj)
 {
 	if (DNM_M_bDynamicsIsLockPlatform (p_stDynamic)) return;
@@ -108,6 +111,7 @@ void __cdecl MEC_fn_vSetPlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSup
 	HIE_fn_vSuperObjectAddTail(hFatherSupObj, hSupObj);
 }
 
+/* 0x0052D1A0 */
 void __cdecl MEC_fn_vCutPlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj)
 {
 	if (DNM_M_bDynamicsIsLockPlatform (p_stDynamic)) return;
@@ -115,6 +119,7 @@ void __cdecl MEC_fn_vCutPlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSup
 	fn_vReputCharacterSuperObjectAtTheWorld (hSupObj);
 }
 
+/* 0x0052D1D0 */
 void __cdecl MEC_fn_vForcePlatformLink (DNM_tdstDynamics *p_stDynamic, HIE_tdstSuperObject *hSupObj, HIE_tdstSuperObject *hFatherSupObj)
 {
 	MEC_fn_vSetPlatformLink ( p_stDynamic, hSupObj, hFatherSupObj);

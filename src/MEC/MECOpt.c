@@ -341,6 +341,7 @@ void __cdecl MEC_fn_vProposeSpeed(DNM_tdstDynamics *p_stDynamic, MTH_tdxReal xDT
 	POS_fn_vSetTranslationVector ( hCurrentMatrix, &stProposeMove );
 }
 
+/* 0x00537420 */
 void __cdecl MEC_fn_vAddStream (
 	DNM_tdstDynamics *p_stDynamic,
 	MTH_tdxReal xDT,
@@ -368,6 +369,7 @@ void MEC_fn_vImposeRotation(DNM_tdstDynamics* p_stDynamic)
                               &p_stDynamic->m_tdstDynamicsBaseBlock.m_stImposeRotationMatrix);
 }
 
+/* 0x005374A0 */
 void __cdecl MEC_fn_vAdditionnalTranslation ( DNM_tdstDynamics *p_stDynamic )
 {
 	POS_tdxHandleToPosition hCurrentMatrix;

@@ -84,6 +84,7 @@ void FUN_0053B750(HIE_tdstSuperObject *p_stNode, long bLightMap)
         FUN_0053B750(p_stChild, bLightMap);
 }
 
+/* 0x0053B860 */
 void RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode, long bShadows)
 {
     void          *hVisualSet;
@@ -134,6 +135,7 @@ void RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode, long bShadows)
     HIE_fn_bPopMatrix();
 }
 
+/* 0x0053B9E0 */
 void RAY_vComputeAllSectorRec(HIE_tdstSuperObject *p_stSuperObj, long bShadows)
 {
     SECT_tdxHandleOfElementLstStaticLights hStaticLightsElement;
@@ -169,6 +171,7 @@ void RAY_vComputeAllSectorRec(HIE_tdstSuperObject *p_stSuperObj, long bShadows)
     HIE_fn_bPopMatrix();
 }
 
+/* 0x0053BAA0 */
 void RAY_vComputeAllSector(HIE_tdstSuperObject *p_stSuperObj, long bShadows)
 {
     HIE_fn_bLoadIdentity();

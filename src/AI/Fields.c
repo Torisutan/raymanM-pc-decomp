@@ -37,6 +37,7 @@ unsigned char fn_ucSetFieldDefaultFunction(void)
     return 0;
 }
 
+/* 0x00506CD0 */
 unsigned char __cdecl fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      tdstGetSetParam *p_stGetSetParam)
 {
@@ -47,6 +48,7 @@ unsigned char __cdecl fn_ucGetFieldPrevComportIntell(HIE_tdxHandleToSuperObject 
     return(C_VALID_GET);
 }
 
+/* 0x00506D00 */
 unsigned char __cdecl fn_ucGetFieldPrevComportReflex(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                      tdstGetSetParam *p_stGetSetParam)
 {
@@ -87,6 +89,7 @@ unsigned char fn_ucSetFieldShadowScaleY(HIE_tdstSuperObject *hSuperObjPerso, tds
     return(C_VALID_SET);
 }
 
+/* 0x00506DB0 */
 unsigned char __cdecl fn_ucGetFieldPosition(HIE_tdstSuperObject *hSuperObjPerso,
                                             tdstGetSetParam *p_stGetSetParam)
 {
@@ -121,6 +124,7 @@ unsigned char fn_ucGetFieldOrientation(HIE_tdstSuperObject *hSuperObjPerso, tdst
 	return(C_VALID_GET);
 }
 
+/* 0x00506EE0 */
 unsigned char __cdecl fn_ucGetFieldSpeed(HIE_tdstSuperObject *hSuperObjPerso,
                                          tdstGetSetParam *p_stGetSetParam)
 {
@@ -144,6 +148,7 @@ unsigned char __cdecl fn_ucGetFieldSpeed(HIE_tdstSuperObject *hSuperObjPerso,
 	return(C_VALID_GET);
 }
 
+/* 0x00506F40 */
 unsigned char __cdecl fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso,
                                              tdstGetSetParam *p_stGetSetParam)
 {
@@ -169,6 +174,7 @@ unsigned char __cdecl fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso
 	return(C_VALID_GET);
 }
 
+/* 0x00506FA0 */
 unsigned char __cdecl fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjPerso,
                                                  tdstGetSetParam *p_stGetSetParam)
 {

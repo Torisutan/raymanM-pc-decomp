@@ -64,6 +64,7 @@ float fn_xGetDistanceWaypointMax(void)
     return g_DistanceWaypointMax;
 }
 
+/* 0x004E8570 */
 void WP_fnv_WayPoint_GetVertex
 (
  WP_tdhWayPoint _hWayPoint,
@@ -96,6 +97,7 @@ unsigned char WP_fnb_WayPoint_IsDynamic(WP_tdstWayPoint* _hWayPoint)
     return _hWayPoint->m_hSuperObject != 0;
 }
 
+/* 0x004E85E0 */
 void WP_fnv_WayPoint_ComputeLocation( WP_tdhWayPoint _hWayPoint, MTH3D_tdstVector*_p_stVertex)
 {
 	MTH3D_tdstVector stWPVertex;

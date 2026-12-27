@@ -25,6 +25,7 @@ void __cdecl WPG_fn_vDestroy(WP_tdHandleOfGraph hGraph)
     HMU_fn_vFree((void **)&hGraph, 1);
 }
 
+/* 0x004D8F20 */
 long __cdecl WPG_fn_lAddWayPoint(WP_tdHandleOfGraph _hGraph, WP_tdhWayPoint _hWayPoint, long _lTypeOfWP)
 {
     WP_tdhGraphNode hNewNode;
@@ -37,6 +38,7 @@ long __cdecl WPG_fn_lAddWayPoint(WP_tdHandleOfGraph _hGraph, WP_tdhWayPoint _hWa
     return (-1);
 }
 
+/* 0x004D8FD0 */
 long __cdecl WPG_fn_lAddArcToWayPoint(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint hSrcWayPoint,
                                       WP_tdhWayPoint hDstWayPoint, long lWeight,
                                       unsigned long ulCapability)
@@ -65,6 +67,7 @@ long __cdecl WPG_fn_lAddArcToWayPoint(WP_tdHandleOfGraph hGraph, WP_tdhWayPoint 
 
 long WPG_fn_lChangeArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long ulCapability, long lValue);
 
+/* 0x004D9030 */
 long WPG_fn_lChangeLinkCapabilities (WP_tdHandleOfGraph hGraph,
 																     WP_tdhWayPoint hSrcWayPoint,
 																     WP_tdhWayPoint hDstWayPoint,
@@ -91,6 +94,7 @@ long WPG_fn_lChangeLinkCapabilities (WP_tdHandleOfGraph hGraph,
 	return (-1) ;
 }
 
+/* 0x004D9090 */
 long WPG_fn_lGetLinkCapabilities (WP_tdHandleOfGraph hGraph,
 															WP_tdhWayPoint hSrcWayPoint,
 															WP_tdhWayPoint hDstWayPoint,
@@ -176,6 +180,7 @@ long WPG_fn_lGetLinkWeight (WP_tdHandleOfGraph hGraph,
 
 }
 
+/* 0x004D91B0 */
 void WPG_fn_vReinitGraph (WP_tdHandleOfGraph hGraph) {
 	int i, j;
 	WP_tdhGraphNode hNode;
@@ -255,6 +260,7 @@ WP_tdHandleOfGraph WPG_fn_hGetNearestGraph(MTH3D_tdstVector *_p_stPos)
     return hCloserGraph;
 }
 
+/* 0x004D93A0 */
 WP_tdHandleOfGraph __cdecl WPG_fn_lShortestPath(WP_tdHandleOfGraph hGraph,
                                                 WP_tdhWayPoint hSrcWayPoint,
                                                 WP_tdhWayPoint hDstWayPoint,
@@ -720,6 +726,7 @@ WP_tdHandleOfGraph WPG_fn_lBuildRandomPath(WP_tdHandleOfGraph hGraph, WP_tdhWayP
     return WPG_fn_lBuildOrderedPath(hGraph, hStartWP, bIsCircular, 1);
 }
 
+/* 0x004D9F50 */
 WP_tdhWayPoint WPG_fn_hGetWaypointOfGraph (WP_tdHandleOfGraph hGraph, int iIndex, long* _plTypeOfWP)
 {
 	WP_tdhGraphNode hElement ;
@@ -757,6 +764,7 @@ void __cdecl WPG_fn_vDestroyNode(WP_tdhGraphNode hNode)
     }
 }
 
+/* 0x004D9FF0 */
 void __cdecl WPG_fn_vAddArc(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode,
                             unsigned long ulCapability, long lWeight)
 {
@@ -765,6 +773,7 @@ void __cdecl WPG_fn_vAddArc(WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode,
     }
 }
 
+/* 0x004D9A90 */
 long WPG_fn_lGetArcCapabilities (WP_tdhGraphNode hSrcNode, WP_tdhGraphNode hDstNode, unsigned long* p_ulCapability)
 {
 	if ( hSrcNode && hDstNode )
