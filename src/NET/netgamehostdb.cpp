@@ -1,17 +1,5 @@
 #include "NET/netgamehost.hpp"
 
-bool CUnknown0055BC50::FUN_0055D240(clAsyncDBQuery *po_Query)
-{
-    m_oQueries.push_back(po_Query);
-    return true;
-}
-
-bool CUnknown0055BC50::FUN_0055D280(clSimpleResultSet *po_Result)
-{
-    m_oResults.push_back(po_Result);
-    return true;
-}
-
 bool CUnknown0055BC50::FUN_0055F6D0(void)
 {
     if (m_poBases == NULL)

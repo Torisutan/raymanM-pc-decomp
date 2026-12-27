@@ -264,3 +264,75 @@ CUnknown0055BC50::~CUnknown0055BC50()
     }
     FUN_00567A70();
 }
+
+bool CUnknown0055BC50::FUN_0055CFE0(void)
+{
+    if (FUN_00567AC0() && m_iArenaEnd == 0 && !FUN_00567AF0())
+        m_iArenaEnd = time(NULL) + 5;
+    FUN_0055E520();
+    FUN_0055F6D0();
+    return FUN_0055D1C0() >= 0 ? true : false;
+}
+
+void CUnknown0055BC50::FUN_0055D030(unsigned char ucReason, const char *szReason)
+{
+    char szText[256];
+
+    if (ucReason == 39)
+    {
+        sprintf(szText, "Connection to arena refused: %s", szReason);
+        g_poUnknown0076621C->FUN_0056F8F0(0, m_a33_cName, "", "COMMENTS", szText);
+        m_iArenaEnd = time(NULL) + 5;
+    }
+}
+
+void CUnknown0055BC50::FUN_0055D0A0(void)
+{
+    m_iArenaEnd = time(NULL) + 5;
+}
+
+void CUnknown0055BC50::FUN_0055D0C0(const char *szMaster)
+{
+    m_uwMaster = 0;
+    strcpy(m_a18_cMaster, szMaster);
+    if (m_poPlayers->FUN_00560430(szMaster, &m_uwMaster))
+        FUN_0055F610(m_uwMaster);
+}
+
+void CUnknown0055BC50::FUN_0055D110(const char *szName)
+{
+    m_oExpected.push_back(new clExpectedPlayer(szName));
+    m_uwNbMax++;
+}
+
+bool CUnknown0055BC50::FUN_0055D1B0(const char *szName)
+{
+    return m_oExpected.FUN_00562BE0(szName);
+}
+
+int CUnknown0055BC50::FUN_0055D1C0(void)
+{
+    if (m_iPlayersEnd > 0 && m_iPlayersEnd < time(NULL))
+    {
+        g_poUnknown0076621C->FUN_0056F8F0(0, m_a33_cName, "", "COMMENTS", "No more players connected");
+        return -1;
+    }
+    if (m_iArenaEnd > 0 && m_iArenaEnd < time(NULL))
+    {
+        g_poUnknown0076621C->FUN_0056F8F0(0, m_a33_cName, "", "COMMENTS", "No more arena connected");
+        return -1;
+    }
+    return 0;
+}
+
+bool CUnknown0055BC50::FUN_0055D240(clAsyncDBQuery *po_Query)
+{
+    m_oQueries.push_back(po_Query);
+    return true;
+}
+
+bool CUnknown0055BC50::FUN_0055D280(clSimpleResultSet *po_Result)
+{
+    m_oResults.push_back(po_Result);
+    return true;
+}

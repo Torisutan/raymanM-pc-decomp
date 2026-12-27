@@ -29,7 +29,7 @@ RM_DEFS = ["/Dinline=__inline", "/DWIN32", "/D_DLL_COMPILATION_MODE", "/DRAYMAN2
 VC6 = LOCAL.get("vc6", "")  # Visual C++ 6.0 SP5 + Processor Pack root (holds VC98/ and Common/)
 STLPORT = LOCAL.get("stlport", "")  # STLport 4.1b6 `stlport/` headers: retail's C++ was built with them in front of VC6's
 JPEG6B = LOCAL.get("jpeg6b", "")  # IJG JPEG library 6b sources (statically linked): jpeglib.h for src/FIL/Specif/PC_PicJPG.c
-NO_EH = {"netgame.cpp", "netgameshareapi.cpp", "netgamelanapi.cpp"}
+NO_EH = {"netgame.cpp", "netgamehostapi.cpp", "netgameshareapi.cpp", "netgamelanapi.cpp"}
 VC6_STL = {"netgameshare.cpp", "netgameshareapi.cpp"}  # retail compiled these with the containers of VC6 itself (note N206)
 VC6_BIN = [os.path.join(VC6, "VC98", "Bin"), os.path.join(VC6, "Common", "MSDev98", "Bin")]
 CC_FLAGS = ["/nologo", "/c"] + os.environ.get("RM_CC_FLAGS", "/O2 /Gy /MD").split()  # see docs/toolchain.md
@@ -190,7 +190,7 @@ def compile_c(src, outdir, extra=(), include=(), flags=None, stlport=True):
     if cpp and os.path.basename(src).startswith("netgame"):
         # the game service library: its templates without _STLP_CALL are __stdcall, and it had a precompiled header
         pch = obj[:-4] + ".pch"
-        cxx += ["-Gz", "-YX", "-Fp" + pch]
+        cxx += ["-Gz", "-GR", "-YX", "-Fp" + pch]
     cmd = [os.path.join(VC6_BIN[0], "CL.EXE")] + (flags or CC_FLAGS) + cxx + list(extra) + ["/Fo" + obj, src]
     p = subprocess.run(cmd, env=env, capture_output=True, text=True, errors="replace")
     if "-YX" in cxx and p.returncode == 0:
