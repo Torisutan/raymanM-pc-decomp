@@ -87,21 +87,3 @@ int CUnknown004B0B90::FUN_004B0EA0(const char *p_cData, int iSize)
         return 0;
     return m_poBroadcast->FUN_00554F20(p_cData, iSize, 0, 0) ? 1 : 0;
 }
-
-char *CUnknown004AF1A0::FUN_004B0850(clDataList *po_List, int *p_iSize)
-{
-    clDataBin oData;
-    char     *p_cData;
-    int       iSize;
-
-    if (m_poSerialize == NULL)
-        return NULL;
-    m_poSerialize->FUN_00559020(po_List, &oData);
-    iSize = oData.size() + 3;
-    *p_iSize = iSize;
-    p_cData = (char *)FUN_0049CB30(iSize);
-    memset(p_cData, 0, 3);
-    FUN_00570030(p_cData, iSize);
-    _STL::copy(oData.begin(), oData.end(), p_cData + 3);
-    return p_cData;
-}

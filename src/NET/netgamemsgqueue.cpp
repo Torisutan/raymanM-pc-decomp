@@ -1,4 +1,5 @@
 #include "NET/netgamesocket.hpp"
+#include "NET/netgame.hpp"
 
 clRcvElement::clRcvElement(unsigned char ucUnknown4, unsigned char ucUnknown5, short wUnknown6, clMessage *po_Message)
 {
@@ -6,6 +7,11 @@ clRcvElement::clRcvElement(unsigned char ucUnknown4, unsigned char ucUnknown5, s
     m_ucUnknown5 = ucUnknown5;
     m_wUnknown6 = wUnknown6;
     m_poMessage = po_Message;
+}
+
+CCurMessage::~CCurMessage()
+{
+    delete m_poData;
 }
 
 clRcvMsgQueue::clRcvMsgQueue(void)

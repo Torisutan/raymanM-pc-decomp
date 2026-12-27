@@ -1598,7 +1598,8 @@ void AGO2_DisplayFFRing(AGO2_Part *p)
         p1b[2] = p->Position.xZ;
         p1h[0] = cos1 * p->Direction.xZ * 0.33000001f + p->Position.xX;
         p1h[1] = sin1 * p->Direction.xZ * 0.33000001f + p->Position.xY;
-        { float f = p->Position.xZ; p1h[2] = f + p->Direction.xX; }
+
+        p1h[2] = (p->Position.xZ) + p->Direction.xX;
         CurrentAngle += 0.52359879f;
         cos1 = (float)cos(CurrentAngle);
         sin1 = (float)sin(CurrentAngle);
@@ -1607,7 +1608,7 @@ void AGO2_DisplayFFRing(AGO2_Part *p)
         p2b[2] = p->Position.xZ;
         p2h[0] = cos1 * p->Direction.xZ * 0.33000001f + p->Position.xX;
         p2h[1] = sin1 * p->Direction.xZ * 0.33000001f + p->Position.xY;
-        { float f = p->Position.xZ; p2h[2] = f + p->Direction.xX; }
+        p2h[2] = (p->Position.xZ) + p->Direction.xX;
         GLI_vDrawWorldQuadOpt((GLD_tdstViewportAttributes *)g_AGO2_p_stViewport, p2b, p1b, p1h, p2h, (struct GLI_tdstMaterial_ *)p->pMaterial1);
     }
     CurrentHeight = -1.0f;
@@ -2286,9 +2287,10 @@ unsigned char AGO2_CreateForceField(unsigned int ulParticleType, AGO2_Part *p, A
                 pParticleArray->Points[3].xX = cos1 * SqrtOneMinusSquaredZ2 * xParam1 + p->Position.xX;
                 pParticleArray->Points[3].xY = sin1 * SqrtOneMinusSquaredZ2 * xParam1 + p->Position.xY;
                 pParticleArray->Points[3].xZ = z2 * xParam1 + p->Position.xZ;
-                { float f = pParticleArray->Points[0].xX; pParticleArray->CenterPosition.xX = (f + pParticleArray->Points[1].xX) * 0.5f; }
-                { float f = pParticleArray->Points[0].xY; pParticleArray->CenterPosition.xY = (f + pParticleArray->Points[1].xY) * 0.5f; }
-                { float f = pParticleArray->Points[0].xZ; pParticleArray->CenterPosition.xZ = (f + pParticleArray->Points[2].xZ) * 0.5f; }
+
+                pParticleArray->CenterPosition.xX = ((pParticleArray->Points[0].xX) + pParticleArray->Points[1].xX) * 0.5f;
+                pParticleArray->CenterPosition.xY = ((pParticleArray->Points[0].xY) + pParticleArray->Points[1].xY) * 0.5f;
+                pParticleArray->CenterPosition.xZ = ((pParticleArray->Points[0].xZ) + pParticleArray->Points[2].xZ) * 0.5f;
                 pParticleArray->VertexUVs[0][0] = (cos1 + 1.0f) * 0.5f;
                 pParticleArray->VertexUVs[0][1] = (z + 1.0f) * 0.5f;
                 pParticleArray->VertexUVs[1][0] = (cos2 + 1.0f) * 0.5f;

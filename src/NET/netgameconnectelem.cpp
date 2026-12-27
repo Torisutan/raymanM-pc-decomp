@@ -1,6 +1,30 @@
+#include <winsock2.h>
 #include "NET/netgamesocket.hpp"
 
-int g_iConnectId;
+static LARGE_INTEGER g_llClockStart;
+static LARGE_INTEGER g_llClockFrequency;
+static bool g_bClockToInit = true;
+int g_iConnectId = 1;
+
+bool FUN_0056C820(void)
+{
+    if (!QueryPerformanceCounter(&g_llClockStart))
+        return false;
+    if (!QueryPerformanceFrequency(&g_llClockFrequency))
+        return false;
+    g_bClockToInit = false;
+    return true;
+}
+
+int FUN_0056C850(void)
+{
+    LARGE_INTEGER llNow;
+
+    if (g_bClockToInit)
+        FUN_0056C820();
+    QueryPerformanceCounter(&llNow);
+    return (int)((llNow.QuadPart - g_llClockStart.QuadPart) * 1000 / g_llClockFrequency.QuadPart);
+}
 
 clConnectElem::clConnectElem(int iFlags, int iUnknown4, unsigned char ucUnknown8, unsigned char ucUnknown9, int iUnknownC)
 {
@@ -25,6 +49,29 @@ clConnectElem::clConnectElem(int iFlags, int iUnknown4, unsigned char ucUnknown8
     m_iUnknown90 = 0;
     m_poParent = NULL;
     m_poSocket = new CUnknown0056DC80(iFlags, iUnknown4, ucUnknown8, ucUnknown9, iUnknownC);
+}
+
+clConnectElem::clConnectElem(int iFlags, clTCPClient *po_Client, CUnknown0056DC80 *po_Parent, int iUnknown4, unsigned char ucUnknown8, unsigned char ucUnknown9, int iUnknownC, int iIdOffset)
+{
+    m_iId = g_iConnectId + iIdOffset;
+    g_iConnectId++;
+    m_poParent = po_Parent;
+    m_iUnknown4 = iUnknown4;
+    m_ucUnknown8 = ucUnknown8;
+    m_ucUnknown9 = ucUnknown9;
+    m_iUnknownC = iUnknownC;
+    m_iFlags = iFlags;
+    m_ulAddress = 0;
+    m_iUnknown2C = 0;
+    m_iUnknown30 = 0;
+    m_iUnknown34 = 0;
+    m_iUnknown38 = 99999;
+    m_iUnknown3C = 500;
+    m_iUnknown90 = 0;
+    m_poSocket = new CUnknown0056DC80(iFlags, po_Client, iUnknown4, ucUnknown8, ucUnknown9, iUnknownC);
+    m_poSocket->FUN_0056E9F0(m_a132_cAddress);
+    m_ulAddress = ntohl(inet_addr(m_a132_cAddress));
+    m_iPort = 0;
 }
 
 clConnectElem::~clConnectElem()

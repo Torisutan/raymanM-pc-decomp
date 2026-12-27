@@ -158,13 +158,13 @@ struct tdstUnknown00548100
 struct tdstUnknown00548240
 {
     tdstUnknown00548240(const CUnknown005480F0 &r_oType, class CUnknown00544A40 *po_Bits, const CUnknown005480F0 &r_oUnknown8, unsigned long ulUnknownC)
-        : m_oType(r_oType), m_po_Bits(po_Bits), m_oUnknown8(r_oUnknown8), m_ulUnknownC(ulUnknownC)
+        : m_oType(r_oType), m_po_Bits(po_Bits), m_oUnknown8(r_oUnknown8), m_oUnknownC(ulUnknownC)
     {
     }
     CUnknown005480F0        m_oType;
     class CUnknown00544A40 *m_po_Bits;
     CUnknown005480F0        m_oUnknown8;
-    unsigned long           m_ulUnknownC;
+    CUnknownInlinedBits<4>  m_oUnknownC;
     void FUN_0054EF70(void);
     void FUN_005422C0(void) { delete m_po_Bits; }
     void fn_vUnknownInlinedDelete(void) { FUN_005422C0(); }
@@ -185,6 +185,7 @@ public:
     unsigned long FUN_00541D90(void);
     void          FUN_00541DA0(void);
     void          FUN_00541EA0(void);
+    void          fn_vUnknownInlinedSent(class CUnknown00544A40 *po_Bits);
     void          fn_vUnknownInlinedReceived(CUnknownInlinedNumber oNumber);
     void          FUN_00542320(class CUnknown00544800 *po_Bits);
     unsigned long FUN_00542630(void);

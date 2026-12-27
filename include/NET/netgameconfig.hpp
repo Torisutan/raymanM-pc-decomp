@@ -20,6 +20,7 @@ public:
     int  FUN_00573040(const char *szKey, int iDefault);
     void FUN_00573110(const char *szKey, const char *szValue);
 
+    virtual ~clSection() {}
     int  m_iId;
     int  m_iNbElements;
     char m_a128_cName[128];

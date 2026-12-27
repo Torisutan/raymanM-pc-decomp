@@ -1,3 +1,4 @@
+#include <winsock2.h>
 #include "NET/netgamesocket.hpp"
 
 CUnknown0056DC80::CUnknown0056DC80(int iFlags, int iUnknown34, unsigned char ucUnknown38, unsigned char ucUnknown39, int iTimeout)
@@ -28,6 +29,19 @@ CUnknown0056DC80::CUnknown0056DC80(int iFlags, int iUnknown34, unsigned char ucU
     m_iUnknown34 = iUnknown34;
     m_ucUnknown38 = ucUnknown38;
     m_ucUnknown39 = ucUnknown39;
+}
+
+CUnknown0056DC80::CUnknown0056DC80(int iFlags, clTCPClient *po_Client, int iUnknown34, unsigned char ucUnknown38, unsigned char ucUnknown39, int iTimeout)
+{
+    m_iFlags = iFlags;
+    m_bUnknown40 = iUnknown34 > 0 ? true : false;
+    m_iTime = time(NULL);
+    m_iUnknown34 = iUnknown34;
+    m_ucUnknown38 = ucUnknown38;
+    m_ucUnknown39 = ucUnknown39;
+    m_poProtocol = po_Client;
+    m_poUDP = NULL;
+    m_poProtocol->FUN_005759A0(iTimeout);
 }
 
 CUnknown0056DC80::~CUnknown0056DC80()
@@ -233,6 +247,48 @@ clMessage *CUnknown0056DC80::FUN_0056E5C0(int *p_iUnknown0, int *p_iUnknown1, un
         }
     }
     return NULL;
+}
+
+bool CUnknown0056DC80::FUN_0056E690(void)
+{
+    if (m_poProtocol)
+    {
+        if (!m_poProtocol->m_bConnected)
+            return false;
+        if (!m_poProtocol->FUN_00575A60())
+            return false;
+        if (!m_poProtocol->FUN_005759B0())
+        {
+            FUN_0056E3F0();
+            return false;
+        }
+        if (!FUN_0056E890())
+            return false;
+        FUN_0056E930();
+
+        int iIdleTime = m_poProtocol->fn_iGetIdleTimeInlined();
+
+        if (iIdleTime > m_iUnknown34 && m_bUnknown40)
+        {
+            clDataList   oList;
+            clGSMessage *po_Message;
+
+            po_Message = new clGSMessage(0x3A, 0, m_ucUnknown38, m_ucUnknown39, &oList);
+            FUN_0056E410(po_Message);
+            delete po_Message;
+        }
+
+        int iError = fn_iGetErrorInlined();
+
+        if (iError)
+            return false;
+    }
+    if (m_poUDP)
+    {
+        if (m_poUDP->fn_iGetStateInlined() == 0)
+            return false;
+    }
+    return true;
 }
 
 bool CUnknown0056DC80::FUN_0056E890(void)

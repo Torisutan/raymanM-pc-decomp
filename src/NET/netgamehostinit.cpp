@@ -3,10 +3,10 @@
 #include "NET/netgamelobby.hpp"
 #include <stdio.h>
 #include <string.h>
+#include "NET/netgameplayers.hpp"
 #include <iostream>
 
 extern CUnknown0056EDA0 *g_poUnknown0076621C;
-
 bool __stdcall FUN_005679E0(const char *szName, int iId, CUnknown0056EDA0 *po_Log);
 bool __stdcall FUN_00567AD0(const char *szAddress, int iPort, int iUnknown);
 bool __stdcall FUN_00567B10(tdfnUnknown30 pfnUnknown);
@@ -187,6 +187,40 @@ CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, int i
     }
     else
         FUN_00576520("DO NOT NEED CONNECTION ON A ARENA\n");
+    strcpy(m_a18_cMaster, "");
+    m_uwMaster = 0;
+    m_uwNbMax = 0;
+    m_uwNb = 0;
+    m_iPlayersEnd = 0;
+    m_iArenaEnd = 0;
+    m_iUnknown130 = 0;
+}
+
+CUnknown0055BC50::CUnknown0055BC50(const char *szGame, const char *szName, const char *szUnknown2, int iPort, int iTimeout, const char *szLog, int iLevel, bool bMessages, int iUnknown8)
+{
+    char           szText[4096];
+    unsigned short uwPort;
+
+    strcpy(m_a33_cName, szName);
+    strcpy(m_a33_cGame, szGame);
+    m_bUnknownFC = bMessages;
+    m_iUnknown148 = iUnknown8;
+    m_iUnknown14C = 0;
+    g_poUnknown0076621C = new CUnknown0056EDA0(szLog, iLevel, 0);
+    sprintf(szText, "Name=%s  Game=%s", szName, szGame);
+    g_poUnknown0076621C->FUN_0056F8F0(0, szName, "", "START_PROCESS", szText);
+    if (iTimeout < 0)
+        iTimeout = 90;
+    m_iFlags = 4;
+    m_poPlayers = new clPlayerList(0x1A, 0, 0, 4, iTimeout);
+    uwPort = iPort;
+    m_uwPort = m_poPlayers->FUN_00560080(uwPort);
+    sprintf(szText, "Port %d reserved for players connections", m_uwPort);
+    g_poUnknown0076621C->FUN_0056F8F0(0, m_a33_cName, "", "COMMENTS", szText);
+    m_poValues = NULL;
+    m_poBases = NULL;
+    m_poScores = NULL;
+    m_poProcs = NULL;
     strcpy(m_a18_cMaster, "");
     m_uwMaster = 0;
     m_uwNbMax = 0;

@@ -1,6 +1,20 @@
+#include <string>
 #include "NET/netgamesocket.hpp"
 #include <math.h>
 #include <iostream>
+
+void FUN_0056FD60(struct timeval *p_stTime)
+{
+    int iTime = FUN_0056C850();
+
+    p_stTime->tv_sec = iTime / 1000;
+    p_stTime->tv_usec = iTime % 1000 * 1000;
+}
+
+int FUN_0056FD90(void)
+{
+    return FUN_0056C850();
+}
 
 unsigned char FUN_0056FDB0(const char *p_cHead)
 {
@@ -215,6 +229,24 @@ bool FUN_00570100(const char *p_cHead, int iSize)
     return true;
 }
 
+clGSMessage::clGSMessage(unsigned char ucType, unsigned char ucUnknownA, unsigned char ucUnknownC, unsigned char ucUnknownD, const clDataList *po_Data)
+{
+    m_ucUnknown8 = 0;
+    m_ucType = ucType;
+    m_ucUnknownA = ucUnknownA;
+    m_ucUnknownC = ucUnknownC;
+    m_ucUnknownD = ucUnknownD;
+    if (po_Data)
+        m_poData = new clDataList(po_Data);
+    else
+        m_poData = new clDataList;
+}
+
+clGSMessage::~clGSMessage()
+{
+    delete m_poData;
+}
+
 char *clGSMessage::fv_p_cUnknown1(int *p_iSize)
 {
     clDataBin       oBin;
@@ -238,9 +270,29 @@ char *clGSMessage::fv_p_cUnknown1(int *p_iSize)
     return p_cMessage;
 }
 
-clGSMessage::~clGSMessage()
+clGSMessage *FUN_00570440(char *p_cData)
 {
-    delete m_poData;
+    clDataBin       oBin;
+    clDataSerialize oSerialize;
+    clDataList      oList;
+    int             iSize;
+    unsigned char   ucUnknownA;
+    unsigned char   ucType;
+    unsigned char   ucUnknownC;
+    unsigned char   ucUnknownD;
+
+    iSize = FUN_004B0A70(p_cData);
+    ucUnknownA = FUN_0056FDC0(p_cData);
+    ucType = FUN_0056FDD0(p_cData);
+    ucUnknownC = FUN_0056FDE0(p_cData);
+    ucUnknownD = FUN_0056FDF0(p_cData);
+    p_cData += 6;
+    FUN_0056FF30(p_cData, iSize - 6);
+    iSize -= 3;
+    oBin.fv_vSet(p_cData, iSize - 3);
+    if (!oSerialize.FUN_00558A10(&oBin, &oList))
+        return NULL;
+    return new clGSMessage(ucType, ucUnknownA, ucUnknownC, ucUnknownD, &oList);
 }
 
 void clGSMessage::FUN_00570680(unsigned short uwType, char *szName)
@@ -810,6 +862,89 @@ void clGSMessage::fv_vUnknown3(void)
     }
 }
 
+void clGSMessage::fv_vUnknown2(_STL::ostream &r_oStream)
+{
+    char a128_cName[128];
+
+    FUN_00570A70(m_ucType, a128_cName);
+    r_oStream << "[";
+    r_oStream << a128_cName;
+    r_oStream << "] ";
+    if (m_ucType == 38 || m_ucType == 39)
+    {
+        clDataList    oList;
+        unsigned char ucType;
+        short         wType;
+
+        if (!m_poData->FUN_00558740(&ucType, 1, 0))
+        {
+            m_poData->FUN_00558520(&wType, 0);
+            ucType = (unsigned char)wType;
+        }
+        FUN_00570A70(ucType, a128_cName);
+        r_oStream << "[ ";
+        r_oStream << a128_cName;
+        r_oStream << " ";
+        if (m_poData->FUN_00558140(&oList, 1))
+            oList.fv_vPrintShort(r_oStream);
+        r_oStream << "]\n";
+    }
+    else
+    {
+        if (m_ucType == 209)
+        {
+            bool       bLobby = false;
+            clDataList oList;
+            short      wType;
+
+            m_poData->FUN_00558520(&wType, 0);
+            if (wType == 0)
+            {
+                clDataList oLobby;
+                char       a16_cLobby[16];
+
+                m_poData->FUN_005582D0(a16_cLobby, 0, sizeof(a16_cLobby));
+                m_poData->FUN_00558140(&oLobby, 1);
+                oLobby.FUN_00558520(&wType, 0);
+                oLobby.FUN_00558140(&oList, 1);
+                r_oStream << "[\"";
+                r_oStream << a16_cLobby;
+                r_oStream << "\" ";
+                bLobby = true;
+            }
+            else
+                m_poData->FUN_00558140(&oList, 1);
+            FUN_00570680(wType, a128_cName);
+            r_oStream << "[ ";
+            r_oStream << a128_cName;
+            r_oStream << " ";
+            if (wType != 38 && wType != 39)
+                oList.fv_vPrintShort(r_oStream);
+            else
+            {
+                clDataList oSub;
+                short      wSubType;
+
+                oList.FUN_00558520(&wSubType, 0);
+                FUN_00570680(wSubType, a128_cName);
+                r_oStream << "[ ";
+                r_oStream << a128_cName;
+                r_oStream << " ";
+                if (oList.FUN_00558140(&oSub, 1))
+                    oSub.fv_vPrintShort(r_oStream);
+            }
+            if (bLobby)
+                r_oStream << "] ";
+            r_oStream << "]\n";
+        }
+        else
+        {
+            fn_po_UnknownInlinedData()->fv_vPrintShort(r_oStream);
+            r_oStream << "\n";
+        }
+    }
+}
+
 clGameMessage::clGameMessage(short wSender, unsigned char ucType, unsigned char ucUnknownA, const char *p_cData, int iSize)
 {
     m_ucUnknown8 = 1;
@@ -962,46 +1097,4 @@ void clGameMessage::fv_vUnknown2(_STL::ostream &r_oStream)
     for (i = 0; i < m_iSize; i++)
         r_oStream << (int)m_p_ucData[i] << "-";
     r_oStream << "\n";
-}
-
-bool CUnknown0056DC80::FUN_0056E690(void)
-{
-    if (m_poProtocol)
-    {
-        if (!m_poProtocol->m_bConnected)
-            return false;
-        if (!m_poProtocol->FUN_00575A60())
-            return false;
-        if (!m_poProtocol->FUN_005759B0())
-        {
-            FUN_0056E3F0();
-            return false;
-        }
-        if (!FUN_0056E890())
-            return false;
-        FUN_0056E930();
-
-        int iIdleTime = m_poProtocol->fn_iGetIdleTimeInlined();
-
-        if (iIdleTime > m_iUnknown34 && m_bUnknown40)
-        {
-            clDataList   oList;
-            clGSMessage *po_Message;
-
-            po_Message = new clGSMessage(0x3A, 0, m_ucUnknown38, m_ucUnknown39, &oList);
-            FUN_0056E410(po_Message);
-            delete po_Message;
-        }
-
-        int iError = fn_iGetErrorInlined();
-
-        if (iError)
-            return false;
-    }
-    if (m_poUDP)
-    {
-        if (m_poUDP->fn_iGetStateInlined() == 0)
-            return false;
-    }
-    return true;
 }

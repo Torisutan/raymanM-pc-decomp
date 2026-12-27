@@ -73,20 +73,15 @@ struct tdstUnknown00543C20
 
 struct tdstUnknown00542B50
 {
-    bool operator()(const tdstUnknown00548240 &r_stMessage) { return r_stMessage.m_ulUnknownC == 0; }
+    bool operator()(const tdstUnknown00548240 &r_stMessage) { return r_stMessage.m_oUnknownC == 0; }
 };
-
-inline void fn_vUnknownInlinedLess(unsigned long &r_ulNb)
-{
-    r_ulNb = (r_ulNb - 1) & 15;
-}
 
 struct tdstUnknownInlinedCount
 {
     void operator()(tdstUnknown00548240 &r_stMessage)
     {
-        if (r_stMessage.m_ulUnknownC < 15)
-            fn_vUnknownInlinedLess(r_stMessage.m_ulUnknownC);
+        if (r_stMessage.m_oUnknownC < 15)
+            --r_stMessage.m_oUnknownC;
     }
 };
 
@@ -110,6 +105,15 @@ inline void fn_vUnknownInlinedEraseFirst(tdoUnknownMessages &r_oMessages, tdoUnk
 inline void fn_vUnknownInlinedType(CUnknown00544A40 *po_Bits, CUnknown005480F0 oType) { po_Bits->FUN_00542290(oType.m_ulFlag, 4); }
 
 inline void fn_vUnknownInlinedBits(CUnknown00544A40 *po_Bits, CUnknown00544A40 *po_From) { FUN_00544D60(po_Bits, po_From); }
+
+template <unsigned int N> inline void fn_vUnknownInlinedWrite(CUnknown00544A40 *po_Bits, CUnknownInlinedBits<N> oValue) { po_Bits->FUN_00542290(oValue, N); }
+
+inline void CUnknown005426B0::fn_vUnknownInlinedSent(CUnknown00544A40 *po_Bits)
+{
+    if (!m_ulStart2)
+        m_ulStart2 = FUN_005426A0();
+    m_ulNbUnknown70 += FUN_00544DA0(po_Bits);
+}
 
 void CUnknown005426B0::FUN_00541EA0(void)
 {
@@ -172,19 +176,17 @@ void CUnknown005426B0::FUN_00541EA0(void)
         }
         if (oBits.get())
         {
-            CUnknown00544A40 oMessage(FUN_00544DC0(oBits.get()) + 8);
+            CUnknown005451A0 oMessage(FUN_00544DC0(oBits.get()) + 8);
 
-            oMessage.FUN_00542290(FUN_005426A0(), 32);
-            oMessage.FUN_00542290(m_ulUnknown2C, 32);
-            oMessage.FUN_00542290(m_oUnknown28, 24);
-            oMessage.FUN_00542290(m_oUnknown24, 24);
+            fn_vUnknownInlinedWrite(&oMessage, CUnknownInlinedBits<32>(FUN_005426A0()));
+            fn_vUnknownInlinedWrite(&oMessage, CUnknownInlinedBits<32>(m_ulUnknown2C));
+            fn_vUnknownInlinedWrite(&oMessage, m_oUnknown28);
+            fn_vUnknownInlinedWrite(&oMessage, m_oUnknown24);
             fn_vUnknownInlinedPiecesOf(&oMessage, ulNbMessages, 6);
-            FUN_00544D60(&oMessage, oBits.get());
+            fn_vUnknownInlinedBits(&oMessage, oBits.get());
             FUN_00544DF0(&oMessage);
             fv_vUnknown4(&oMessage);
-            if (!m_ulStart2)
-                m_ulStart2 = FUN_005426A0();
-            m_ulNbUnknown70 += FUN_00544DA0(&oMessage);
+            fn_vUnknownInlinedSent(&oMessage);
         }
     }
 }

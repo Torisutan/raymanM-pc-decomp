@@ -1,6 +1,8 @@
 #ifndef SND_SNDC3DPARAM_HPP
 #define SND_SNDC3DPARAM_HPP
 
+#include <math.h>
+
 namespace usnd
 {
 
@@ -16,6 +18,10 @@ struct V3Ds : public CUnknown004857B0
     V3Ds(float f_X, float f_Y, float f_Z) : fX(f_X), fY(f_Y), fZ(f_Z) {}
     V3Ds &operator=(const V3Ds &ro_V) { fX = ro_V.fX; fY = ro_V.fY; fZ = ro_V.fZ; return *this; }
     V3Ds &operator-=(const V3Ds &ro_V) { fX -= ro_V.fX; fY -= ro_V.fY; fZ -= ro_V.fZ; return *this; }
+
+    V3Ds operator^(const V3Ds &ro_V) const { return V3Ds((fY * ro_V.fZ) - (fZ * ro_V.fY), (fZ * ro_V.fX) - (fX * ro_V.fZ), (fX * ro_V.fY) - (fY * ro_V.fX)); }
+    float operator*(const V3Ds &ro_V) const { return fX * ro_V.fX + fY * ro_V.fY + fZ * ro_V.fZ; }
+    float f_fUnknownNorm(void) const { return (float)sqrt(fX * fX + fY * fY + fZ * fZ); }
     float fX;
     float fY;
     float fZ;

@@ -176,13 +176,14 @@ def shingles(tokens, n=3):
 
 
 # ---------------------------------------------------------------- VC6 compile + compare
-def compile_c(src, outdir, extra=(), include=(), flags=None):
-    """Compile `src` with RaymanM's compiler; return (obj_path, stderr+stdout tail) - obj None on error."""
+def compile_c(src, outdir, extra=(), include=(), flags=None, stlport=True):
+    """Compile `src` with RaymanM's compiler; return (obj_path, stderr+stdout tail) - obj None on error.
+    stlport=False: C++ without the STLport headers, for library sources that are not Ubisoft's."""
     os.makedirs(outdir, exist_ok=True)
     env = dict(os.environ)
     env["PATH"] = os.pathsep.join(VC6_BIN + [env.get("PATH", "")])
     cpp = src.lower().endswith(".cpp")
-    env["INCLUDE"] = ";".join(list(include) + ([STLPORT] if cpp and STLPORT and os.path.basename(src).lower() not in VC6_STL else []) + [os.path.join(VC6, "VC98", "Include")] + ([JPEG6B] if JPEG6B else []))
+    env["INCLUDE"] = ";".join(list(include) + ([STLPORT] if cpp and stlport and STLPORT and os.path.basename(src).lower() not in VC6_STL else []) + [os.path.join(VC6, "VC98", "Include")] + ([JPEG6B] if JPEG6B else []))
     obj = os.path.join(outdir, os.path.splitext(os.path.basename(src))[0] + ".obj")
     # retail's C++ has exception frames, except the files with the C interfaces of the game service (docs/toolchain.md)
     cxx = ["-GX"] if cpp and os.path.basename(src).lower() not in NO_EH else []
