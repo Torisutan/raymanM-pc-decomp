@@ -26,8 +26,8 @@ tdeTextureCaps;
 typedef struct tdstGliCaps
 {
 	unsigned long ulSize;
-	tdeDriverCaps ulDriverCaps;
-	tdeTextureCaps ulTextureCaps;
+	unsigned long ulDriverCaps;
+	unsigned long ulTextureCaps;
 	unsigned long ulSurfaceCaps;
 	unsigned long ulMemoryCaps;
 	unsigned long ulTextureMaxSize;
@@ -36,6 +36,7 @@ typedef struct tdstGliCaps
 	unsigned long ulTotalAGPMemory;
 	unsigned char ucPrimarySurfacePixelFormat;
 	float xRefreshRate;
+	unsigned long ulUnknown2C;
 }
 tdstGliCaps;
 

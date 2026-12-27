@@ -236,10 +236,10 @@ void GEO_vSetUVOfIndexedTriangles(
     ACP_tdxIndex           xIndexOfUV,
     ACP_tdst2DUVValues    *p_stUV);
 
-void GEO_vSetGameMaterialOfIndexedTriangles(
+void GEO_vSetVisualMaterialOfIndexedTriangles(
     ACP_tdxHandleOfObject       hObject,
     ACP_tdxHandleOfElement      hElement,
-    GMT_tdxHandleToGameMaterial hMaterial);
+    ACP_tdxHandleOfMaterial     hVisualMaterial);
 
 void GEO_vGetGameMaterialOfIndexedTriangles(
     ACP_tdxHandleOfObject        hObject,

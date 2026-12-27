@@ -19,7 +19,6 @@
 
 GLD_tdstDeviceAttributes    g_stDevAttrib;
 ACP_tdxHandleOfMaterial     g_hShadowPolygonVisualMaterial;
-GMT_tdxHandleToGameMaterial g_hShadowPolygonGameMaterial;
 GMT_tdxHandleToGameMaterial g_hShadowPolygonGameMaterialInit;
 short                       g_xIndexOfShadow;
 
@@ -48,7 +47,7 @@ extern MTH3D_tdstVector	stSinEffectAmp;
 #include "GLI/mater_st.h"
 #include "SPO/HiePick.h"
 
-extern HIE_tdstSuperObject *p_hHandleOfShadowedSuperObject[10];
+HIE_tdstSuperObject *p_hHandleOfShadowedSuperObject[10];
 
 extern void FUN_00414C60(void *p_vBuffer);
 
@@ -81,8 +80,8 @@ void SHW_fn_vSentToViewPort(struct GLD_tdstViewportAttributes_ *_p_stVpt,
 	register long							lAdditionnalDrawMask = 0;
 	MTH_tdxReal					fGlobalAlphaTemp;
     MTH_tdxReal xTransparence;
-    g_hShadowPolygonGameMaterial = fn_x3dDataGetShadowMaterialFromSO(_hHandleOfCharacter);
-    GEO_vSetGameMaterialOfIndexedTriangles(_hHandleOfGeometricShadowObject, g_p_hHandleOfElementForShadow[g_xIndexOfShadow], g_hShadowPolygonGameMaterial);
+    g_hShadowPolygonVisualMaterial = fn_x3dDataGetShadowMaterialFromSO(_hHandleOfCharacter);
+    GEO_vSetVisualMaterialOfIndexedTriangles(_hHandleOfGeometricShadowObject, g_p_hHandleOfElementForShadow[g_xIndexOfShadow], g_hShadowPolygonVisualMaterial);
     HIE_fn_bLoadIdentity();
 
     if (fn_ulStandardGameGetCustomBitsSO(_hHandleOfCharacter) & GAM_C_CustBitUsesTransparencyZone) {
@@ -142,7 +141,7 @@ unsigned char SHW_bDidCharacterHaveAShadowLastFrame(HIE_tdstSuperObject* _hHandl
     return 0;
 }
 
-extern unsigned char SHW_g_bCurrentlyDrawingShadow;
+unsigned char SHW_g_bCurrentlyDrawingShadow = 0;
 extern void MAT_fn_vGetRotationVectors(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stI, MTH3D_tdstVector *_p_stJ, MTH3D_tdstVector *_p_stK);
 
 void SHW_fn_vDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,

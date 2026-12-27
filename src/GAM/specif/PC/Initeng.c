@@ -20,7 +20,6 @@ extern GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
 extern void *fn_hGetDrawSemaphore(void);
 extern void fn_vInitSoundStruct(void *p_vSndInit);
 extern void FUN_00402EA0();
-extern char gs_szApplicationName[];
 extern void __stdcall FUN_0056FD50(void *);
 extern void FUN_0045FD00(void *);
 extern void __stdcall FUN_00460430(char *);
@@ -34,12 +33,12 @@ extern char *FUN_0042DB40(void);
 extern void FUN_0050CB60(char *);
 extern long FUN_005411D0(char *, long, long, long, long);
 extern void FUN_00437F60(int, unsigned short, long);
-extern SYSTEMTIME DAT_00879BC0;
-extern long DAT_00879BE0;
-extern char DAT_00615528[];
+SYSTEMTIME DAT_00879BC0;
+long DAT_00879BE0;
+extern char g_szTrueExePath[];
 extern char DAT_0080F320[];
 extern void __stdcall SND_fn_vAddDataDirectory(const char *);
-extern unsigned char DAT_008784C0;
+extern unsigned char g_ucIsEdInGhostMode;
 extern struct GLI_tdstMaterial_ *g_hMaterialForText;
 extern void *FUN_004013E0(void);
 extern void FUN_00403A50(void *, void *, long);
@@ -87,7 +86,7 @@ extern void RND_fn_vFirstInitRandom(void);
 extern void FUN_005072A0(void);
 extern void SAI_fn_vFirstInit(void);
 extern void FIL_fn_vFirstInit(void);
-extern void FUN_00441B80(void);
+extern void FON_fn_vFirstInit(void);
 extern void AI_fn_vFirstInit(void);
 extern void FUN_00524360(void);
 extern void FUN_0053CB70(void);
@@ -103,17 +102,17 @@ extern void SECT_fnvInitGlobalsForActivity(void);
 extern void GAM_fn_vInitFamiliesToLoad(void);
 extern void GAM_fn_vInitActorsToLoad(void);
 extern long g_AlphabetCharacterPointer;
-extern unsigned char DAT_00847824;
-extern unsigned char DAT_00628660;
+extern unsigned char GLI_g_bSaveFog;
+extern unsigned char g_bInGameMenu;
 extern unsigned char g_bBeginMapSoundEventFlag;
 extern void GLI_vEndofGeometricLoad(void);
 extern void fn_vInitAllObjectsWhenMapJustLoaded(void);
 extern void CAM_fn_vInitCameras(void);
 extern long g_hLoadedSuperObjectRoot;
-extern long DAT_005AF790;
-extern long DAT_005BBD6C;
-extern unsigned long GLI_g_ulNumberOfVisualMaterials;
-extern long *DAT_0061529C;
+long DAT_005AF790 = 1;
+extern long AGO_g_iIndexOfClippedSprite;
+extern unsigned long GLI_g_ulNbUnknown6152A0;
+extern long *GLI_g_d_vUnknown61529C;
 extern void FUN_00417600(long);
 extern void SAI_fn_bInitAllWhen(long);
 extern void fn_vInitDeadLoop(void);
@@ -153,8 +152,8 @@ extern void fn_vReputGameViewportCamera(void);
 extern void FUN_004248B0(void);
 extern void fn_vFreeLevelAllowedMemory(void);
 extern void VID_fn_vPlayVideoIfAskedAfterLevel(void);
-extern long DAT_006152F0;
-extern long DAT_006152DC;
+extern float *GLI_g_d_xNoise;
+extern struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial;
 
 void FUN_0042BFD0(void)
 {
@@ -164,8 +163,8 @@ void FUN_0042BFD0(void)
 
     _getcwd(szDirectory, 260);
     sprintf(szSound, "%s%s\\World\\Sound", FIL_PATH_BUFFER(0), "BIN");
-    if (DAT_00615528[0])
-        SND_fn_vAddDataDirectory(DAT_00615528);
+    if (g_szTrueExePath[0])
+        SND_fn_vAddDataDirectory(g_szTrueExePath);
     else
         SND_fn_vAddDataDirectory(szDirectory);
     strcat(szSound, "\\");
@@ -197,7 +196,7 @@ void FUN_0042C180(void)
     fn_vInitSoundStruct(a3_lSndInit);
     FUN_0045FD00(a3_lSndInit);
     FUN_00402EA0(0);
-    FUN_00460430(gs_szApplicationName);
+    FUN_00460430("RaymanM");
 }
 
 void FUN_0042C1C0(void)
@@ -257,12 +256,12 @@ void FUN_0042C470(void)
 
     GetWindowsDirectoryA(szIniPath, sizeof(szIniPath));
     strcat(szIniPath, "/UbiSoft/Ubi.ini");
-    iVideo = GetPrivateProfileIntA(gs_szApplicationName, "YamakasiVideo", 1, szIniPath);
-    GetPrivateProfileStringA(gs_szApplicationName, "Language", "English", szLanguage, 255, szIniPath);
+    iVideo = GetPrivateProfileIntA("RaymanM", "YamakasiVideo", 1, szIniPath);
+    GetPrivateProfileStringA("RaymanM", "Language", "English", szLanguage, 255, szIniPath);
     if (iVideo && !_stricmp(szLanguage, "French"))
     {
         FUN_005411D0("Videos\\Yamakasi.bik", 0, 0, 0, 0x4000);
-        WritePrivateProfileStringA(gs_szApplicationName, "YamakasiVideo", "0", szIniPath);
+        WritePrivateProfileStringA("RaymanM", "YamakasiVideo", "0", szIniPath);
     }
     FUN_005411D0("Videos\\Ubi.bik", 0, 0, 0, 0x4000);
     FUN_005411D0("Videos\\Intro.bik", 1, 0, 0, 0x4000);
@@ -295,7 +294,7 @@ void fn_vFirstInitEngine(void)
     FUN_00440210();
     FUN_0042C3D0();
     MTH_fn_vInit();
-    DAT_008784C0 = 0;
+    g_ucIsEdInGhostMode = 0;
     fn_vFirstInitEngineClock();
     fn_vVerifySomeProgramVariables();
     fn_vInitFrameLenght();
@@ -352,7 +351,7 @@ void fn_vInitEngineWhenInitApplication(void)
     FUN_005072A0();
     SAI_fn_vFirstInit();
     FIL_fn_vFirstInit();
-    FUN_00441B80();
+    FON_fn_vFirstInit();
     AI_fn_vFirstInit();
     FUN_00524360();
     FUN_0053CB70();
@@ -420,18 +419,18 @@ void fn_vInitLevelLoop(void)
     FUN_0042C860();
     GAM_fn_vInitFamiliesToLoad();
     GAM_fn_vInitActorsToLoad();
-    DAT_00847824 = 0;
+    GLI_g_bSaveFog = 0;
     GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
     g_AlphabetCharacterPointer = 0;
-    DAT_00628660 = 0;
+    g_bInGameMenu = 0;
     fn_vSetDisplayFlag(0, 1);
     LST2_M_DynamicInitAnchor(&g_stEngineStructure.hCameraList);
     GLI_vEndofGeometricLoad();
     fn_vInitAllObjectsWhenMapJustLoaded();
     CAM_fn_vInitCameras();
     g_hLoadedSuperObjectRoot = SECT_hFatherSector;
-    for (i = 0; i < GLI_g_ulNumberOfVisualMaterials; i++)
-        FUN_00417600(DAT_0061529C[i]);
+    for (i = 0; i < GLI_g_ulNbUnknown6152A0; i++)
+        FUN_00417600(GLI_g_d_vUnknown61529C[i]);
     SAI_fn_bInitAllWhen(2);
     fn_vInitDeadLoop();
     GAM_fn_vActualizeAllGameViewportSize();
@@ -469,7 +468,7 @@ void fn_vInitLevelLoop(void)
     }
     GAM_MultiVP_fn_vInitMultiPlayerMode();
     GLD_PC_fn_vRestartFrameTimer();
-    DAT_005BBD6C = -1;
+    AGO_g_iIndexOfClippedSprite = -1;
     FUN_0042B910(0);
     FUN_0042BAC0(0);
     FUN_0042B910(1);
@@ -482,8 +481,8 @@ void fn_vDesInitLevelLoop(void)
 {
     FUN_00441a90();
     FUN_0040E4A0();
-    DAT_006152F0 = 0;
-    DAT_006152DC = 0;
+    GLI_g_d_xNoise = NULL;
+    GLI_g_hQuadMaterial = NULL;
     FUN_004600D0();
     FUN_00402EA0(0);
     fn_vDesInitDeadLoop();

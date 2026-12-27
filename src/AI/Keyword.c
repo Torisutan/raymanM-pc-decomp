@@ -27,8 +27,8 @@
 #include "AI/Keyword.h"
 
 
-extern tdst_WhileInfo a_stWhileInfo[50];
-extern int iNumWhile;
+tdst_WhileInfo a_stWhileInfo[50];
+int iNumWhile = 0;
 
 
 tdstNodeInterpret *__cdecl fn_p_stSkipThenElseParameter(

@@ -1,6 +1,6 @@
 #include "NET/netgamesocket.hpp"
 
-extern clPointerList<tdSocketClosed *> *g_poSocketsClosed;
+clPointerList<tdSocketClosed *> *g_poSocketsClosed = NULL;
 
 clInternetSocket::clInternetSocket(void)
 {

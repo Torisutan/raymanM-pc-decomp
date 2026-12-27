@@ -18,6 +18,10 @@ void usnd::CSndVarType::fv_vWriteVarDataToFlow(const CVarData &ro_Data, CDestFlo
     fv_vWriteToFlow(ro_Flow);
 }
 
+void usnd::CSndVarType::fv_vWriteVarValueToFlow(const CVar &ro_Var, CDestFlow &ro_Flow) const
+{
+}
+
 /* 0x004853F0 */
 void usnd::CSndVarType::fv_vWriteToFlow(CDestFlow &ro_Flow) const
 {

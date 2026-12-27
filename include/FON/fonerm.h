@@ -10,7 +10,7 @@ extern "C" {
 
 #define C_szFONVersion "FON V1.0.0"
 #define C_szFONFullName  "2D-FONT module"
-#define C_szFONDate "Oct 15 1999"
+#define C_szFONDate "Nov 18 2001"
 
 #include "ERM/CpaError.h"
 #include "cpa_expt.h"

@@ -137,10 +137,10 @@
 #include "GLI/mater_st.h"
 #include "AI/CAM_Shooter.h"
 
-extern CAM_Shooter_CV stCamShooter_CV;
-extern struct CAM_Shooter_ a_stCamShooter[4];
+CAM_Shooter_CV stCamShooter_CV;
+struct CAM_Shooter_ a_stCamShooter[4];
 
-extern struct tdstCineinfo_* hCineInfo;
+struct tdstCineinfo_ *hCineInfo;
 extern void fn_GetPersoBanking(MTH3D_tdstVector *p_stVector, HIE_tdstSuperObject *hSupObj);
 
 extern void fn_GetPersoSighting(MTH3D_tdstVector *p_stVector, HIE_tdstSuperObject *hSupObj);
@@ -155,20 +155,20 @@ extern struct GMT_tdstCollideMaterial_ *g_hColMatHit;
 extern struct HIE_tdstSuperObject_ *g_hSuperObjectHit;
 extern ACP_tdxBool INT_fn_bIntersectSemiAxeWithSphere(MTH3D_tdstVector *p_stOrigin, MTH3D_tdstVector *p_stDirection, MTH3D_tdstVector *p_stCenter, float xRadius, unsigned char *p_bBack, float *p_xT, MTH3D_tdstVector *p_stHit, MTH3D_tdstVector *p_stNormal);
 extern void AGO_vSetIcon(int NumeroVp, int Num, float *V1, float *V2, float xTransparency, void *Mat);
-extern int lInputAxisX;
-extern int lInputAxisY;
+int lInputAxisX;
+int lInputAxisY;
 
 extern void fn_InitCSH_Common(void);
-extern float xMouseSensitivityFactor[4];
+float xMouseSensitivityFactor[4] = { 160000.0f, 90000.0f, 50000.0f, 30000.0f };
 extern void CSH_fn_vReadInputs(struct CAM_Shooter_* pcs);
 extern int CSH_fn_bIsInComport(AI_tdstMind* p_stMind, tdstComport* p_stComport);
 extern float CSH_MTH_xAbs(float _v);
-extern int bMovedCameraX;
-extern int lInputAxisV;
-extern int bMovedCameraY;
-extern int lInputAxisZ;
-extern int bMovedX;
-extern int bMovedY;
+int bMovedCameraX;
+int lInputAxisV;
+int bMovedCameraY;
+int lInputAxisZ;
+int bMovedX;
+int bMovedY;
 extern MTH3D_tdstVector g_stCollideResultPoint;
 extern MTH3D_tdstVector vVectorZ;
 extern MTH3D_tdstVector g_stCollideResultVector;

@@ -66,7 +66,7 @@ typedef char GAM_PC_ct_3dData_sizeof[(sizeof(tdst3dData) == 0x158) ? 1 : -1];
 #include "GAM/PlayAnim/PlayEvts.h"
 #include "GAM/Actions/CollSet.h"
 
-extern float g_fGlobalAccelerationFactorForAnims;
+float g_fGlobalAccelerationFactorForAnims = 1.0f;
 
 /* 0x00435D70 */
 void __cdecl fn_v3dDataAlloc(struct tdstEngineObject_ *p_stObject)
@@ -381,11 +381,9 @@ void __cdecl fn_v3dDataFactorFrameRate(MS_tdxHandleTo3dData _h3dData, unsigned l
 
 
 
-
-extern MTH_tdxReal g_xGlobalAccelerationFactor;
 void fn_v3dDataSetGlobalAccelerationFactor(MTH_tdxReal xFactor)
 {
-    g_xGlobalAccelerationFactor = xFactor;
+    g_fGlobalAccelerationFactorForAnims = xFactor;
 }
 
 /* 0x00436710 */

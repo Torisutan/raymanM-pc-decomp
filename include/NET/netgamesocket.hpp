@@ -44,7 +44,7 @@ public:
     virtual bool FUN_00556360(void);
     virtual bool FUN_005563A0(void);
     virtual bool FUN_00556560(int iHow);
-    virtual int  FUN_00555300(void);
+    virtual int  FUN_00555300(void) { return m_iError; }
     bool FUN_00555480(SOCKET hSocket);
     bool FUN_00556590(unsigned int uiSeconds, int iWhat);
     SOCKET fn_hGetSocketInlined(void) { return m_hSocket; }

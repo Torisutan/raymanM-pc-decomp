@@ -282,13 +282,13 @@ public:
     virtual long fv_lUnknown4(unsigned long ulPlayer);
     virtual CUnknown005984E0 *fv_poUnknown8(unsigned long ulPlayer);
     virtual bool fv_bUnknownC(unsigned long ulPlayer);
-    virtual long fv_lUnknown10(void);
+    virtual long fv_lUnknown10(void) { return m_ulUnknown8; }
     virtual long fv_lUnknown14(void);
     virtual void fv_vUnknown18(unsigned long ulUnknown);
     virtual long fv_lUnknown1C(unsigned long ulPlayer);
     virtual long fv_lUnknown20(unsigned long ulUnknown);
-    virtual bool fv_bUnknown24(void);
-    virtual long fv_lUnknown28(void);
+    virtual bool fv_bUnknown24(void) { return m_bUnknown10; }
+    virtual long fv_lUnknown28(void) { return 0; }
     virtual int fv_iUnknown2C(void);
     virtual bool fv_bUnknown30(void);
     virtual void fv_vUnknown34(unsigned long ulTime, bool bUnknown);

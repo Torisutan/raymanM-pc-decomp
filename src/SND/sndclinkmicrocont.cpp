@@ -1,5 +1,7 @@
 #include "SND/sndclink.hpp"
 
+tdstAllRetMicroSound CLinkMicroCont::mstIMicro;
+
 /* 0x0046D3D0 */
 CLinkMicroCont::CLinkMicroCont()
 {

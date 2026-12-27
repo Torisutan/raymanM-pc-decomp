@@ -20,7 +20,7 @@ void GAM_fn_vCheckIfDebugCamera(HIE_tdstSuperObject** hCamera)
 extern void GLI_vUpdateEffectData(unsigned long);
 extern void FUN_0040E390(long, long, long, long);
 extern unsigned char CAM_fn_bCineInfoGetIsDebugCamera(struct tdstInternalStructurCineinfo_ *);
-extern unsigned char DAT_00628660;
+extern unsigned char g_bInGameMenu;
 extern void FUN_004176B0(void);
 extern void FUN_004141A0(void);
 extern void __cdecl GEO_fn_vMorphAddInMainLoop(void);
@@ -100,7 +100,7 @@ char GAM_MultiVP_fn_bWriteFrameToViewPort(unsigned char _ucIndex)
         SCT_fn_vSendSectorWhereIAmToViewportWithMirror(&stAbsolutePositionOfCamera, g_stEngineStructure.hGLDDevice, g_stEngineStructure.a_hGLDViewport[_ucIndex], &g_stEngineStructure.a_stViewportAttr[_ucIndex], hCamCurrentSector, g_stEngineStructure.ulDisplayMode);
         IPO_fn_vFrameEndForRLITables();
         CAM_fn_vRestoreTransparencyOnSuperObject(M_GetMSHandle(hSprObjCamera, Cineinfo));
-        if (DAT_00628660)
+        if (g_bInGameMenu)
             FUN_00402EA0(&g_stEngineStructure.a_stFixViewportAttr[_ucIndex]);
         else
             fn_bDisplaySky(hCamCurrentSector, hSprObjCamera, &g_stEngineStructure.a_stViewportAttr[_ucIndex]);

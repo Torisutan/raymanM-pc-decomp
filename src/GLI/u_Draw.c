@@ -237,7 +237,7 @@ long FUN_0041cd60(MTH3D_tdstVector *p_stPosition, struct GLI_tdstMaterial_ *hMat
     return g_bHasTextureAnimationFinished;
 }
 
-unsigned long GLI_g_ulUnknown611258;
+unsigned long GLI_g_ulUnknown611258 = 0;
 
 void FUN_0041D0D0(struct tdstFogParams_ *p_stFog)
 {
@@ -316,7 +316,7 @@ void FUN_0041D380(void)
     }
 }
 
-extern unsigned char GLI_g_ucUnknown5AE861;
+unsigned char GLI_g_ucUnknown5AE861 = 0xFF;
 
 void FUN_0041D3C0(void);
 

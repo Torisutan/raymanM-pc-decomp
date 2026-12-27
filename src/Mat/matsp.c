@@ -59,6 +59,8 @@ static __inline void MTH4D_vScaleVector(MTH4D_tdstVector* _p_stDest, MTH4D_tdstV
     _p_stDest->xW = 1.0f;
 }
 
+unsigned char g_ucMATModuleId = C_ucModuleNotInitialized;
+
 void MAT_fn_vApplyOnVertex(MTH3D_tdstVector* _p_stDest, MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_stSource)
 {
     switch (_hTransform->eType)

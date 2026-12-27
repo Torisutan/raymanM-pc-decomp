@@ -67,7 +67,7 @@ unsigned short VIG_g_hGLDViewport = 0;
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned char *VIG_g_p_ucTmpBuffer = NULL;
 struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile = NULL;
-static char VIG_gs_szVignettesPath[100];
+char VIG_gs_szVignettesPath[100];
 
 
 void FUN_0040F930(long lNumberOfFrames);
@@ -164,7 +164,9 @@ struct IDirect3DSurface8;
 
 struct IDirect3DSurface8;
 
-extern char g_szCDRomPath[];
+extern char g_szCdRomExePath[];
+
+char DAT_0080F320[256];
 
 
 void __cdecl VIG_fn_vFirstInit(void)
@@ -191,7 +193,7 @@ void __cdecl VIG_fn_vOpenBigFileVignette(char *path)
     if (VIG_g_hConcatVignetteFile == NULL)
     {
         strcpy(szSaved, path);
-        sprintf(path, "%s\\%s", g_szCDRomPath, szSaved);
+        sprintf(path, "%s\\%s", g_szCdRomExePath, szSaved);
         VIG_g_hConcatVignetteFile = FIL_fn_vOpenConcatFile(path);
         while (VIG_g_hConcatVignetteFile == NULL)
         {

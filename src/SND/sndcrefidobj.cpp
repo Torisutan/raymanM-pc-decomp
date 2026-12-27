@@ -37,3 +37,7 @@ void usnd::CRefIdObj::fv_vSetId(const CUUID &ro_Id)
     CIdObj::fv_vSetId(ro_Id);
     CIdObjPtrMgr::fs_roGetInst().f_vAddIdObj(*this);
 }
+
+void usnd::CRefIdObj::fv_vGetReferencedObjects(slist<CRefIdObj *> &ro_Objs)
+{
+}

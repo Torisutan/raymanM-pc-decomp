@@ -83,7 +83,8 @@ extern float IPT_fn_xGetTrueAnalogForceForPadNumber(unsigned char ucPadNumber);
 extern float IPT_fn_xGetRotationAngleForPadNumber(unsigned char ucPadNumber);
 extern int IPT_fn_xGetSectorForPadNumber(unsigned char ucPadNumber);
 
-extern unsigned long g_ulTypeMode;
+extern char g_szCdRomExePath[];
+unsigned long g_ulTypeMode = 0;
 static __inline void POS_fn_vGetTranslationVectorInlined(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector *_p_stTrs)
 {
 	MTH3D_tdstVector *p_stTrans = (MTH3D_tdstVector *)&_hMatrix->stTransformMatrix.stCol_3;
@@ -132,6 +133,7 @@ static __inline void MTH4D_fn_vMulMatrixVector(MTH3D_tdstVector *VectDest, MTH4D
 }
 
 extern void MAT_fn_vQuatToMatrix(MTH4D_tdstMatrix *p_stMatrix, MTH_tdxReal xX, MTH_tdxReal xY, MTH_tdxReal xZ, MTH_tdxReal xW);
+HIE_tdstSuperObject *g_hCharacterMaskedForResearch;
 
 HIE_tdstSuperObject *fn_hGetNearestActorInSectorWithAnyCustombit(
     HIE_tdstSuperObject *_hMe,
@@ -318,7 +320,7 @@ tdstNodeInterpret *__cdecl fn_p_stEvalAlpha( HIE_tdstSuperObject *p_SuperObjPers
 
 #include "GAM/Always.h"
 
-extern struct GMT_tdstCollideMaterial_ *g_hColMatHit;
+GMT_tdxHandleToGameMaterial g_hColMatHit;
 extern unsigned long g_ulSpoMask;
 extern ACP_tdxBool HIE_bIntersectSegmentWithFirstSuperObject(MTH3D_tdstVector *_p_stVertexA, MTH3D_tdstVector *_p_stVectAB, HIE_tdstSuperObject *hSprObj, MTH3D_tdstVector *_p_stHit, MTH3D_tdstVector *_p_stNormal, HIE_tdstSuperObject **_p_hSprObjHit, struct GMT_tdstCollideMaterial_ **_p_hColMat);
 
@@ -4151,7 +4153,7 @@ tdstNodeInterpret *__cdecl fn_p_ExecuteVariable(
             M_EvalNextParameter(p_stValue);
             if (M_ReturnParam_lValue(p_stValue) != 0)
             {
-                *v8 = (unsigned char)g_cCDROM;
+                *v8 = (unsigned char)g_szCdRomExePath[0];
             }
             v3 = v6(v8, v5);
         }

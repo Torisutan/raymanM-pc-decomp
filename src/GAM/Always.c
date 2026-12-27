@@ -13,7 +13,7 @@
 
 
 extern int g_bMinimalLoading;
-extern int g_swAlwaysNumber;
+static int g_swAlwaysNumber = -1;
 
 
 

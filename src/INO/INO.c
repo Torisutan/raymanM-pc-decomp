@@ -293,8 +293,8 @@ extern unsigned char g_ucGLDModuleId;
 void * __cdecl FUN_004C2E70(unsigned long ulSize);
 void __cdecl FUN_004C2ED0(void *p_vMem);
 
-static short INO_PC_g_bErmInited;
-static short INO_PC_g_bMmgInited;
+short INO_PC_g_bErmInited;
+short INO_PC_g_bMmgInited;
 
 DWORD INO_PC_g_a2_dwEffectAxes[2] = { DIJOFS_X, DIJOFS_Y };
 LONG  INO_PC_g_a2_lEffectDirection[2] = { 0, 0 };

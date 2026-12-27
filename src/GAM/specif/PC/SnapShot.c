@@ -7,7 +7,7 @@
 #include "FIL/Specif/PC_File.h"
 #include "FIL/Specif/PC_Picture.h"
 
-unsigned long g_ulUnknown006264F4;
+unsigned long g_ulUnknown006264F4 = 0;
 
 extern BOOL FUN_00424B50(GLD_tdhDevice, GLD_tdhViewport, unsigned long, unsigned long, unsigned char *);
 extern void FUN_0044B760(char *, FIL_tdstGF *);

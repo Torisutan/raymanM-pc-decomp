@@ -54,7 +54,7 @@ MTH_tdxReal      fWaterPlaneDistance;
 
 float a64_fSinTable[64];
 
-extern int a3_lSinEffectFreqRLI[3];
+int a3_lSinEffectFreqRLI[3];
 
 /* 0x00415DE0 */
 void GLI_fn_SinusEffect_vSetState(char _cState)

@@ -1,5 +1,4 @@
 #include "SPO.h"
-#include "HIE/Specif/PC_HieSpObj.h"
 #include "POS.h"
 #include <string.h>
 
@@ -12,7 +11,7 @@
 #include "SPO/HieMtStk.h"
 #include "GLI/Vpt3D.h"
 
-#define HIE_g_a_hMatrixStack (HIE_g_a_hMatrixStack_backing + 1)
+GEO_tdxHandleToMatrix HIE_g_a_hMatrixStack[HIE_C_lMaxMatrixInStack];
 
 GEO_tdxHandleToMatrix HIE_g_hCurrentMatrix;
 long HIE_g_lNbMatrixInStack = 0;

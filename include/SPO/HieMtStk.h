@@ -23,6 +23,7 @@ extern "C" {
 #define OK 1
 #define NOK 0
 
+extern GEO_tdxHandleToMatrix HIE_g_a_hMatrixStack[HIE_C_lMaxMatrixInStack];
 extern GEO_tdxHandleToMatrix HIE_g_hCurrentMatrix ;
 extern long HIE_g_lNbMatrixInStack ;
 

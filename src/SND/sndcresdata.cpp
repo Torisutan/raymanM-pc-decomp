@@ -1,8 +1,10 @@
 #include "SND/sndresdata.hpp"
+#include "SND/sndrestype.hpp"
 
 using namespace usnd;
 
 const CClassInfo &usnd::CResData::ms_oClassInfo = fs_roGetPrivateClassInfo();
+usnd::CUnknown006271E4 *DAT_006271E4 = NULL;
 
 /* 0x0047C220 */
 const CClassInfo &usnd::CResData::fs_roGetPrivateClassInfo(void)
@@ -40,4 +42,8 @@ void usnd::CResData::fv_vWriteToFlow(CDestFlow &ro_Flow)
 {
     CRefIdObj::fv_vWriteToFlow(ro_Flow);
     WriteToFlow(ro_Flow, fv_roGetClassInfo().m_uiVersion);
+}
+
+void usnd::CResData::fv_vUpdateData(unsigned int uiUnknown, CSrcFlow &ro_Flow)
+{
 }

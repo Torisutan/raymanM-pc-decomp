@@ -25,7 +25,13 @@
 #include "RND/RND_Main.h"
 #include "FIL/Specif/PC_File.h"
 
-extern char g_szCDRomPath[];
+char g_szCdRomExePath[260] = {0};
+
+char g_szTrueExePath[260] = {0};
+
+long g_iSoundOnHD = 0;
+
+long g_iComplete = 0;
 
 
 void GAM_fn_vCreateListOfLevel(void)
@@ -54,13 +60,13 @@ void GAM_fn_vCreateListOfLevel(void)
     {
 
         sprintf(szPath, "%s\\%s/*",
-                g_szCDRomPath, fn_szGetLevelsDataPath());
+                g_szCdRomExePath, fn_szGetLevelsDataPath());
         hFileNameList = FIL_fn_hSearchFile(szPath, FILE_ATTRIBUTE_DIRECTORY);
         g_stEngineStructure.hLevelNameList = hFileNameList;
         LST2_M_DynamicForEachMovingElementOf(&hFileNameList->hFileNameListAnchor, hFileNameListElement, hNextFileNameListElement, i)
         {
             sprintf(szPath, "%s\\%s/%s/%s.%s",
-                    g_szCDRomPath, fn_szGetLevelsDataPath(), hFileNameListElement->szFileName, hFileNameListElement->szFileName,
+                    g_szCdRomExePath, fn_szGetLevelsDataPath(), hFileNameListElement->szFileName, hFileNameListElement->szFileName,
                     "dsc");
             if (FIL_fn_bIsFileExist(szPath) == 0)
                 FIL_fn_vDestroyOnElementInFileNameList(hFileNameListElement);
@@ -280,7 +286,7 @@ void fn_vSetGLIDisplayFlag(unsigned int* p_DisplayMode, unsigned int ulFlag, uns
     }
 }
 
-extern long GAM_gs_tdeLoadingMode;
+static long GAM_gs_tdeLoadingMode = 0;
 extern void HMU_fn_vSetMemoriesInFixMode(void);
 extern void HMU_fn_vSetMemoriesInLevelMode(void);
 extern unsigned char HMU_fn_ucGetFixNormalMemoryBlock(void);
@@ -403,7 +409,7 @@ void GAM_fn_vSetEngineInLevelMode(void)
 
 
 stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
-extern unsigned short GAM_g_uwLoadingLevel;
+unsigned short GAM_g_uwLoadingLevel = 0;
 void GAM_fn_vSetLoadingLevel(char* _szLevelTag)
 {
     char cI;
@@ -452,10 +458,9 @@ void fn_vResetEngineFromPaused(void)
 }
 
 
-extern unsigned long GAM_g_ulEngineLoading;
 unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag)
 {
-    unsigned char bRet = ((unsigned short)GAM_g_ulEngineLoading & _uiLevelTag) != 0;
+    unsigned char bRet = (GAM_g_uwLoadingLevel & _uiLevelTag) != 0;
     return bRet;
 }
 
@@ -485,7 +490,7 @@ void FUN_0042DFE0(void)
 
     ulDrives = GetLogicalDrives();
     strcpy(szRoot, "A:\\");
-    g_szCDRomPath[0] = 0;
+    g_szCdRomExePath[0] = 0;
     for (;;)
     {
         for (i = 0; i < 32; i++)
@@ -498,7 +503,7 @@ void FUN_0042DFE0(void)
                     GetVolumeInformationA(szRoot, szVolumeName, 0x80, NULL, NULL, NULL, NULL, 0);
                     if (_stricmp(szVolumeName, "RaymanM2") == 0)
                     {
-                        sprintf(g_szCDRomPath, "%c:%s", 'A' + i, "");
+                        sprintf(g_szCdRomExePath, "%c:%s", 'A' + i, "");
                         return;
                     }
                 }

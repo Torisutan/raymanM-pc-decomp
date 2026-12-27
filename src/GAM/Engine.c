@@ -65,6 +65,8 @@
 #include "GAM/DspFix.h"
 #include "GLI/Texture.h"
 
+int g_bMinimalLoading = 0;
+
 /* 0x0042CCC0 */
 unsigned char fn_bEndOfGame(void)
 {
@@ -112,15 +114,15 @@ extern long FUN_0049B370(void);
 extern long FUN_0049CE10(void);
 extern void fn_vFirstInitEngine(void);
 extern void fn_vInitGameLoop(void);
-extern void (*p_fn_vEngine)(int);
-extern void (*p_fn_vDisplayAll)(unsigned char);
-extern void (*p_fn_vReadInput)(void);
+void (*p_fn_vEngine)(int) = (void (*)(int))FUN_00402EA0;
+void (*p_fn_vDisplayAll)(unsigned char) = (void (*)(unsigned char))FUN_00402EA0;
+void (*p_fn_vReadInput)(void) = fn_vEngineReadInput;
 extern void fn_vValidateAllOption(void);
 extern void fn_vStartEngineClock(void);
 extern void fn_vSaveEngineClock(void);
 extern void GLI_fn_vInitInstantFadeIn(unsigned int);
 extern unsigned char g_bFrozenWhenStart;
-extern int bChangedGamedataDirectory;
+int bChangedGamedataDirectory = 0;
 extern char szLastFixLoaded[];
 extern void IPT_fn_vDesinitInput(void);
 extern void PLD_fn_vUnLoadFix(void);
@@ -135,9 +137,9 @@ extern void FUN_00439D50(void);
 extern void HIE_fn_vInitMatrixStack(void);
 extern unsigned char HIE_fn_bInitCameraMatrixStack(GLD_tdstViewportAttributes *);
 extern void FUN_00436CB0(unsigned char);
-extern unsigned char g_bSectorDisplayPriorityFixed;
-extern unsigned char g_a4_ucSectorDisplayPriority[4];
-extern unsigned char g_ucCurrentViewport;
+unsigned char g_bSectorDisplayPriorityFixed = 0;
+unsigned char g_a4_ucSectorDisplayPriority[4];
+unsigned char g_ucCurrentViewport = 0;
 extern void fn_vDisplayAll(unsigned char _ucViewPortIndex);
 
 

@@ -347,42 +347,44 @@ void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstCol
     }
 }
 
+struct GLI_tdstLight_ GLI_g_stUnknown00847880;
+
+struct GLI_tdstLight_ GLI_g_stUnknown008479A0;
+
 void FUN_004176E0(struct GLD_tdstViewportAttributes_ *_p_stVpt, MTH3D_tdstVector *_p_stAmbientColor, MTH3D_tdstVector *_p_stDirection, MTH3D_tdstVector *_p_stColor)
 {
-    static struct GLI_tdstLight_ stAmbientLight;
-    static struct GLI_tdstLight_ stParallelLight;
 
-    stAmbientLight.lTypeOfLight = GLI_C_lAmbientLight;
-    MAT_fn_vSetIdentity(&stAmbientLight.stMatrix);
-    stAmbientLight.b_lOnOff = 1;
-    stAmbientLight.stColor.xR = _p_stAmbientColor->xX;
-    stAmbientLight.stColor.xG = _p_stAmbientColor->xY;
-    stAmbientLight.stColor.xB = _p_stAmbientColor->xZ;
-    stAmbientLight.stColor.xA = 0.0f;
-    stAmbientLight.stZBuffer.p_xZBufferMap = NULL;
-    stAmbientLight.bValid = 1;
-    stAmbientLight.bIsPainting = 0;
-    stAmbientLight.bCreatesShadows = 0;
-    GLI_vSetObjectLighted(&stAmbientLight, 2);
+    GLI_g_stUnknown008479A0.lTypeOfLight = GLI_C_lAmbientLight;
+    MAT_fn_vSetIdentity(&GLI_g_stUnknown008479A0.stMatrix);
+    GLI_g_stUnknown008479A0.b_lOnOff = 1;
+    GLI_g_stUnknown008479A0.stColor.xR = _p_stAmbientColor->xX;
+    GLI_g_stUnknown008479A0.stColor.xG = _p_stAmbientColor->xY;
+    GLI_g_stUnknown008479A0.stColor.xB = _p_stAmbientColor->xZ;
+    GLI_g_stUnknown008479A0.stColor.xA = 0.0f;
+    GLI_g_stUnknown008479A0.stZBuffer.p_xZBufferMap = NULL;
+    GLI_g_stUnknown008479A0.bValid = 1;
+    GLI_g_stUnknown008479A0.bIsPainting = 0;
+    GLI_g_stUnknown008479A0.bCreatesShadows = 0;
+    GLI_vSetObjectLighted(&GLI_g_stUnknown008479A0, 2);
     if (gs_CurrentNumberOfLightInViewport == C_lMaxLightInViewport)
         return;
-    gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &stAmbientLight;
-    stParallelLight.lTypeOfLight = GLI_C_lParallelLight;
-    MAT_fn_vSetIdentity(&stParallelLight.stMatrix);
-    stParallelLight.stMatrix.stTransformMatrix.stCol_2.xX = _p_stDirection->xX;
-    stParallelLight.stMatrix.stTransformMatrix.stCol_2.xY = _p_stDirection->xY;
-    stParallelLight.stMatrix.stTransformMatrix.stCol_2.xZ = _p_stDirection->xZ;
-    stParallelLight.b_lOnOff = 1;
-    stParallelLight.stColor.xR = _p_stColor->xX;
-    stParallelLight.stColor.xG = _p_stColor->xY;
-    stParallelLight.stColor.xB = _p_stColor->xZ;
-    stParallelLight.stColor.xA = 0.0f;
-    stParallelLight.stZBuffer.p_xZBufferMap = NULL;
-    stParallelLight.bValid = 1;
-    stParallelLight.bIsPainting = 0;
-    stParallelLight.bCreatesShadows = 0;
-    GLI_vSetObjectLighted(&stParallelLight, 2);
+    gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &GLI_g_stUnknown008479A0;
+    GLI_g_stUnknown00847880.lTypeOfLight = GLI_C_lParallelLight;
+    MAT_fn_vSetIdentity(&GLI_g_stUnknown00847880.stMatrix);
+    GLI_g_stUnknown00847880.stMatrix.stTransformMatrix.stCol_2.xX = _p_stDirection->xX;
+    GLI_g_stUnknown00847880.stMatrix.stTransformMatrix.stCol_2.xY = _p_stDirection->xY;
+    GLI_g_stUnknown00847880.stMatrix.stTransformMatrix.stCol_2.xZ = _p_stDirection->xZ;
+    GLI_g_stUnknown00847880.b_lOnOff = 1;
+    GLI_g_stUnknown00847880.stColor.xR = _p_stColor->xX;
+    GLI_g_stUnknown00847880.stColor.xG = _p_stColor->xY;
+    GLI_g_stUnknown00847880.stColor.xB = _p_stColor->xZ;
+    GLI_g_stUnknown00847880.stColor.xA = 0.0f;
+    GLI_g_stUnknown00847880.stZBuffer.p_xZBufferMap = NULL;
+    GLI_g_stUnknown00847880.bValid = 1;
+    GLI_g_stUnknown00847880.bIsPainting = 0;
+    GLI_g_stUnknown00847880.bCreatesShadows = 0;
+    GLI_vSetObjectLighted(&GLI_g_stUnknown00847880, 2);
     if (gs_CurrentNumberOfLightInViewport == C_lMaxLightInViewport)
         return;
-    gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &stParallelLight;
+    gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &GLI_g_stUnknown00847880;
 }

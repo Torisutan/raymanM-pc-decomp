@@ -78,6 +78,11 @@ void usnd::CMicroManager::fv_vConvertParams3Dto2D(C2DParams &ro_2D, const C3DPar
     ro_2D.m_fVol = fVol;
 }
 
+unsigned int usnd::CMicroManager::fv_uiGetNbMicrophones(void)
+{
+    return m_oMicrophones.m_oMicrophones.size();
+}
+
 /* 0x004708A0 */
 void usnd::CMicroManager::f_vConvertParams3Dto2DFor1Micro(C2DParams &ro_2D, const C3DParam &ro_3D, CRolloffParam &ro_Rolloff, CMicrophone *po_Microphone)
 {

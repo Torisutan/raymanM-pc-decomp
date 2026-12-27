@@ -9,6 +9,7 @@ ACP_tdxIndex COL_g_xSelectedDepth;
 long COL_g_lFacesTagCounter;
 
 long *COL_g_d_lTaggedFacesTable;
+long COL_g_lMaxNumberOfTaggedFaces;
 
 /* 0x0050C020 */
 void __cdecl

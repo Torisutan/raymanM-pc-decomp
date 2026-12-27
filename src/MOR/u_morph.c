@@ -11,7 +11,7 @@
 #include "GAM.h"
 #include "GAM/ChanList.h"
 
-MOR_tdstMorphStruct MorphList[MAX_MORPH_TASKS];
+MOR_tdstMorphStruct g_MorphTasksList[MAX_MORPH_TASKS];
 
 int MaxMorphTask = -1;
 
@@ -44,12 +44,12 @@ ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(HIE_tdxHandleToSuperObject _hActorSupe
         _axEndIndexInObjectTable[uc]--;
 
     xMorphListIndex = fn_hMorphListIndex(_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex);
-    if (xMorphListIndex != -1 && MorphList[xMorphListIndex].bInUse == TRUE)
+    if (xMorphListIndex != -1 && g_MorphTasksList[xMorphListIndex].bInUse == TRUE)
         return -1;
 
     for (j = 0; j < MAX_MORPH_TASKS; j++)
     {
-        if (MorphList[j].bInUse == FALSE)
+        if (g_MorphTasksList[j].bInUse == FALSE)
         {
             xFreePosition = j;
             break;
@@ -72,7 +72,7 @@ ACP_tdxIndex __cdecl MOR_fn_xPrepareMorph(HIE_tdxHandleToSuperObject _hActorSupe
         }
     }
 
-    mp = MorphList + xFreePosition;
+    mp = g_MorphTasksList + xFreePosition;
     mp->bInUse = TRUE;
     mp->xChannelIndex = _xChannelIndex;
     mp->hActorSuperObject = _hActorSuperObject;
@@ -148,12 +148,12 @@ ACP_tdxIndex __cdecl MOR_fn_xMorphing(HIE_tdxHandleToSuperObject _hActorSuperObj
         }
     }
     xMorphListIndex = fn_hMorphListIndex(_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex);
-    if (xMorphListIndex == -1 || MorphList[xMorphListIndex].bInUse == FALSE)
+    if (xMorphListIndex == -1 || g_MorphTasksList[xMorphListIndex].bInUse == FALSE)
     {
         xMorphListIndex = -1;
         for (j = 0; j < MAX_MORPH_TASKS; j++)
         {
-            if (MorphList[j].bInUse == FALSE)
+            if (g_MorphTasksList[j].bInUse == FALSE)
             {
                 xMorphListIndex = j;
                 break;
@@ -166,7 +166,7 @@ ACP_tdxIndex __cdecl MOR_fn_xMorphing(HIE_tdxHandleToSuperObject _hActorSuperObj
     else
         bCreateObject = FALSE;
 
-    mp = MorphList + xMorphListIndex;
+    mp = g_MorphTasksList + xMorphListIndex;
     mp->bInUse = TRUE;
     mp->xChannelIndex = _xChannelIndex;
     mp->hActorSuperObject = _hActorSuperObject;
@@ -242,12 +242,12 @@ ACP_tdxIndex __cdecl MOR_fn_xMorphing2(HIE_tdxHandleToSuperObject _hActorSuperOb
 
     pStartPhysicalObject = (PO_tdxHandleToPhysicalObject)_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->h_CurrentObjectsTable->d_stObjectsTable[_xStartIndexInObjectTable].h_Target;
     xMorphListIndex = fn_hMorphListIndex(_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex);
-    if (xMorphListIndex == -1 || MorphList[xMorphListIndex].bInUse == FALSE)
+    if (xMorphListIndex == -1 || g_MorphTasksList[xMorphListIndex].bInUse == FALSE)
     {
         xMorphListIndex = -1;
         for (j = 0; j < MAX_MORPH_TASKS; j++)
         {
-            if (MorphList[j].bInUse == FALSE)
+            if (g_MorphTasksList[j].bInUse == FALSE)
             {
                 xMorphListIndex = j;
                 break;
@@ -260,7 +260,7 @@ ACP_tdxIndex __cdecl MOR_fn_xMorphing2(HIE_tdxHandleToSuperObject _hActorSuperOb
     else
         bCreateObject = FALSE;
 
-    mp = MorphList + xMorphListIndex;
+    mp = g_MorphTasksList + xMorphListIndex;
     mp->bInUse = TRUE;
     mp->xChannelIndex = _xChannelIndex;
     mp->hActorSuperObject = _hActorSuperObject;
@@ -446,7 +446,7 @@ void __cdecl GEO_fn_vMorphAddInMainLoop(void)
 
     for (i = 0; i <= MaxMorphTask; i++)
     {
-        mp = MorphList + i;
+        mp = g_MorphTasksList + i;
 
         if (mp->bInUse == FALSE)
             continue;
@@ -507,9 +507,9 @@ void  fn_vLastDeinitMorphTaskList()
 	for(i=0 ; i<=MaxMorphTask ; i++)
 	{
 
-		if(MorphList[i] . bInUse != FALSE )
+		if(g_MorphTasksList[i] . bInUse != FALSE )
 		{
-			MOR_fn_vCleanMorph (MorphList + i);
+			MOR_fn_vCleanMorph (g_MorphTasksList + i);
 		}
 	}
 }
@@ -523,7 +523,7 @@ ACP_tdxBool MOR_fn_bIsChannelMorphed (HIE_tdxHandleToSuperObject _hActorSuperObj
 
     for (i = 0; i <= MaxMorphTask; i++)
     {
-        mp = MorphList + i;
+        mp = g_MorphTasksList + i;
         if (mp->bInUse && mp->hActorSuperObject == _hActorSuperObject && mp->xChannelIndex == (short)_xChannelIndex)
         {
             bEveryTargetIsFinishedMorphing = 1;
@@ -546,7 +546,7 @@ void MOR_fn_vRemoveAllMorphedObjects(void)
     MOR_tdstMorphStruct *mp;
 
     for (i = 0; (int)i <= MaxMorphTask; i++) {
-        mp = MorphList + i;
+        mp = g_MorphTasksList + i;
         if (mp->bInUse != 0) {
             MOR_fn_bRemoveMorphedObjectFromHierarchy(mp->hActorSuperObject, mp->pMorphedPhysicalObject, mp->pOriginalPhysicalObject);
             if (mp->hActorSuperObject->hLinkedObject.p_stCharacter->h_StandardGame) {
@@ -587,12 +587,12 @@ unsigned char __cdecl MOR_fn_bRemoveMorphedObjectFromHierarchy(
 
 void MOR_fn_vDoMorph(ACP_tdxIndex _xIndex)
 {
-    MOR_fn_vMorphTo(&MorphList[_xIndex]);
+    MOR_fn_vMorphTo(&g_MorphTasksList[_xIndex]);
 }
 
 void FUN_0053AD50(ACP_tdxIndex _xIndex)
 {
-    MOR_fn_vMorphTo2(&MorphList[_xIndex]);
+    MOR_fn_vMorphTo2(&g_MorphTasksList[_xIndex]);
 }
 
 #define MOR_M_CopyElement(_type) \
@@ -762,11 +762,11 @@ ACP_tdxIndex __cdecl MOR_fn_xStopMorph(HIE_tdxHandleToSuperObject _hActorSuperOb
     short                 j;
     MOR_tdstMorphStruct * mp = NULL;
     xMorphListIndex = fn_hMorphListIndex (_hActorSuperObject->hLinkedObject.p_stCharacter->h_3dData->hMorphChannelList, _xChannelIndex);
-    if (xMorphListIndex == -1 || MorphList[xMorphListIndex].bInUse == FALSE)
+    if (xMorphListIndex == -1 || g_MorphTasksList[xMorphListIndex].bInUse == FALSE)
         return -1;
     for (j = 0; j <= MaxMorphTask; j++)
     {
-        mp = MorphList + j;
+        mp = g_MorphTasksList + j;
 
         if ((mp->bInUse != FALSE) && mp->hActorSuperObject == _hActorSuperObject && mp->xChannelIndex == _xChannelIndex)
             break;

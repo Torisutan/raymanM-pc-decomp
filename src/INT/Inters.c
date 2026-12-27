@@ -20,7 +20,7 @@ static unsigned char ucPlaneCrossingdetect(MTH3D_tdstVector *p_stVertex1, MTH3D_
 #define M_GetCoord(p_stVect,Num) \
 	*( ((MTH_tdxReal*)p_stVect) + Num)
 
-extern unsigned char DAT_005BB9E4;
+unsigned char DAT_005BB9E4 = 0xFF;
 extern unsigned char Erm_fn_ucInitErrMsg(void);
 
 void FUN_005072A0(void)

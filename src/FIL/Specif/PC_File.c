@@ -155,17 +155,18 @@ void fn_vSetSaveGameDataPath(char *szDirectory)
     strcpy(FIL_PATH_BUFFER(2), szDirectory);
 }
 
+char g_szUnknown0078A8C0[260];
+
 char *FUN_0050cab0(void)
 {
-    static char szSaveDir[260];
     char szIniFile[260];
 
     if (FIL_PATH_BUFFER(2)[0] == 0)
         strcpy(FIL_PATH_BUFFER(2), "SaveGame");
     GetWindowsDirectory(szIniFile, sizeof(szIniFile));
     strcat(szIniFile, "/UbiSoft/Ubi.ini");
-    GetPrivateProfileString("RaymanM", "SaveDir", FIL_PATH_BUFFER(2), szSaveDir, sizeof(szSaveDir), szIniFile);
-    return szSaveDir;
+    GetPrivateProfileString("RaymanM", "SaveDir", FIL_PATH_BUFFER(2), g_szUnknown0078A8C0, sizeof(g_szUnknown0078A8C0), szIniFile);
+    return g_szUnknown0078A8C0;
 }
 
 void FUN_0050CB60(char *p_szPath)

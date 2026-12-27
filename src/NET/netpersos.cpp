@@ -8,6 +8,8 @@ extern "C"
 
 extern "C" void FUN_00402EA0(HIE_tdstSuperObject *hPerso, int iError);
 
+CUnknown004A1580 *DAT_006276B0 = NULL;
+
 inline CUnknown0049BC00::CUnknown0049BC00(CUnknown00595640 *po_Value, unsigned long ulVarId, CUnknown005480F0 oFlag, unsigned char ucNumber, int iUnknown14, int iTimeOut)
     : CUnknown004A2060(ulVarId, oFlag, ucNumber, iUnknown14, iTimeOut), m_poValue(po_Value)
 {

@@ -32,6 +32,12 @@
 #include "GAM/ZeMem.h"
 
 
+
+unsigned long fn_ulMSWaySizeOf()
+{
+  return(sizeof(struct tdstMSWay_));
+}
+
 /* 0x00443F20 */
 void fn_vMSWayAlloc(struct tdstEngineObject_ *p_stObject)
 {
@@ -73,6 +79,21 @@ void fn_vMSWayInit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ 
 }
 
 
+
+
+void fn_vMSWayFree(struct tdstEngineObject_ *p_stObject)
+{
+  MS_tdxHandleToMSWay hMSWay;
+
+  if (p_stObject==NULL)
+    M_GameFatalError(E_uwGameMiniStructObjectNull);
+
+  hMSWay = MSWAY_M_hGetMSWayFromEngineObject(p_stObject);
+  if (hMSWay==MSWAY_M_hInvalidMsWayHandle)
+    M_GameFatalError(E_uwGameMiniStructNull);
+
+  MSWay_fn_vDesinitPath(hMSWay);
+}
 
 /* 0x00444020 */
 void fn_vMSWayDesinit(struct tdstEngineObject_ *p_stObject,enum tdeObjectTreeInit_ eObjectInit)

@@ -144,7 +144,7 @@ extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation* _hMatrix, MTH
 
 extern void fn_vComputeCollideResult(HIE_tdstSuperObject* hSender);
 
-extern MTH3D_tdstVector vVectorZ;
+MTH3D_tdstVector vVectorZ = { 0.0f, 0.0f, 1.0f };
 extern MTH3D_tdstVector g_stCollideParameterPoint;
 extern MTH3D_tdstVector g_stCollideParameterVector;
 extern unsigned long g_ulMode;

@@ -16,21 +16,19 @@ char			GLI_cGlobalFogIsOn = 0;
 #include "GLI/light_st.h"
 #include <stdlib.h>
 
-extern unsigned char GLI_g_bRandomFog;
+extern unsigned char g_bForceWhiteFog;
 
 void GLI_vFogOn(void)
 {
     GLI_BIG_GLOBALS->xFogIsOn = 1;
 }
 
-extern unsigned char GLI_g_bRandomFog;
-
 void GLI_vSetFog2(MTH_tdxReal xBlendStart, MTH_tdxReal xDepthStart, MTH_tdxReal xBlendEnd,
                   MTH_tdxReal xDepthEnd, MTH_tdxReal xInfinite, GEO_tdstColor *p_stFogColor)
 {
     struct tdstFogParams_ *p_stSlot;
 
-    if (GLI_g_bRandomFog)
+    if (g_bForceWhiteFog)
     {
         GLI_gp_stCurrentFog->stColor.xR = 1.0f;
         GLI_gp_stCurrentFog->stColor.xG = 1.0f;

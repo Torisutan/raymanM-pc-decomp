@@ -14,7 +14,7 @@
 
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS;
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
-extern IDirect3DIndexBuffer8 *GLI_g_p_stSpriteIndexBuffer;
+IDirect3DIndexBuffer8 *GLI_g_p_stSpriteIndexBuffer = NULL;
 extern unsigned char FUN_0040E6D0(void);
 extern void FUN_0040E8E0(HRESULT hResult);
 extern void FUN_0041F900(void);
@@ -22,10 +22,10 @@ extern void FUN_00415150(struct GLI_tdstMaterial_ *hMaterial);
 extern void MAT_fn_vInvert(MAT_tdstTransformation *_hDest, MAT_tdstTransformation *_hSource);
 extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *_p_stDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stSource);
 
-IDirect3DVertexBuffer8   *GLI_g_p_stQuadVertexBuffer;
-struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial;
-extern long DAT_005AF0EC;
-extern unsigned long DAT_006152C8;
+IDirect3DVertexBuffer8   *GLI_g_p_stQuadVertexBuffer = NULL;
+struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial = NULL;
+long DAT_005AF0EC = 10000;
+unsigned long DAT_006152C8 = 0;
 GLI_tdstSpriteVertex     *GLI_g_p_stQuadPosition;
 GLI_tdstSpriteVertex     *GLI_g_p_stQuadVertex;
 unsigned long             GLI_g_ulNbQuadVertices;
@@ -50,12 +50,12 @@ typedef struct GLI_tdstQuadParticle_
     unsigned char    a18_ucUnknown22[18];
 } GLI_tdstQuadParticle;
 
-extern struct GLD_tdstViewportAttributes_ *GLI_g_p_stQuadViewport;
+struct GLD_tdstViewportAttributes_ *GLI_g_p_stQuadViewport;
 
 #define GLI_M_xRand(x, y) ((x) + ((((float)rand()) * ((y) - (x))) / (float)RAND_MAX))
 
-extern unsigned long DAT_006152B8;
-extern float DAT_00628860;
+unsigned long DAT_006152B8 = 0;
+extern float g_ffFrameTime;
 
 IDirect3DVertexBuffer8 *FUN_004273F0(long lNbQuads);
 IDirect3DIndexBuffer8 *FUN_00427450(long lNbQuads);
@@ -358,7 +358,7 @@ void FUN_00425750(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
     xStepV = 1.0f / (float)ulNbRows;
     if (ulNbParticles == 0)
         return;
-    ulFrame = (unsigned long)(DAT_00628860 * 20.0f) % ulNbFrames;
+    ulFrame = (unsigned long)(g_ffFrameTime * 20.0f) % ulNbFrames;
     xSizeX = p_stGenerator->xSizeX * 10.0f;
     xSizeY = p_stGenerator->xSizeY * 10.0f;
     if (xSizeX <= 0.0f)
@@ -560,7 +560,7 @@ void FUN_00426090(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_
     xStepV = 1.0f / (float)ulNbRows;
     if (ulNbParticles == 0)
         return;
-    ulFrame = (unsigned long)(DAT_00628860 * 20.0f) % ulNbFrames;
+    ulFrame = (unsigned long)(g_ffFrameTime * 20.0f) % ulNbFrames;
     xSizeX = p_stGenerator->xSizeX * 10.0f;
     xSizeY = p_stGenerator->xSizeY * 10.0f;
     if (xSizeX <= 0.0f)
@@ -676,8 +676,11 @@ extern unsigned long FUN_00429D60(GLI_tdstQuadParticle *d_stOut, unsigned long u
 extern void FUN_00429D00(GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
 extern float GLI_g_a512_fUnknown84B720[];
 extern unsigned char GLI_g_bDrawingSprites;
-extern long DAT_006152CC, DAT_006152D0, DAT_005AF0F0;
-extern unsigned long DAT_006152BC, DAT_006152E0;
+long DAT_006152D0 = 0;
+long DAT_006152CC = 0;
+long DAT_005AF0F0 = 1;
+unsigned long DAT_006152E0 = 0;
+unsigned long DAT_006152BC = 0;
 void FUN_00425540(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
 void FUN_00425750(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
 void FUN_00425C30(GLI_tdstQuadGenerator *p_stGenerator, GLI_tdstQuadParticle *d_stParticle, unsigned long ulNbParticles);
@@ -787,8 +790,8 @@ void FUN_004266C0(GEO_tdstElementIndexedTriangles *p_stElement)
         p_stIndex = p_stElement->d_stListOfFacesTripled;
         p_stIndexUV = p_stElement->d_stListOfFacesTripledIndexUV;
         d_stUV = p_stElement->d_stListOfElementUV;
-        xScrollU = DAT_00628860 * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] * 1000.0f;
-        xScrollV = DAT_00628860 * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] * 1000.0f;
+        xScrollU = g_ffFrameTime * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[0] * 1000.0f;
+        xScrollV = g_ffFrameTime * p_stElement->hVisualMaterial->a_stMultiMaterial[0].a2_fSpeedTrans[1] * 1000.0f;
         for (ulFace = 0; ulFace < p_stElement->xNbFaces; ulFace++)
         {
             lA = p_stIndex->a3_xIndex[0];

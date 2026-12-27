@@ -140,11 +140,11 @@ extern ACP_tdxHandleOfMaterial FUN_0050F180(ACP_tdxHandleOfObject hObject, ACP_t
 extern struct GLI_tdstTexture_ *FUN_00415490(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex);
 extern unsigned long FUN_00415550(ACP_tdxHandleOfMaterial _hVisualMat, long _lIndex);
 extern void GLI_vGetVisualSetLOD(GEO_tdxHandleToVisualSet p_stVisualSet, long lNumberOfLodToGet, MTH_tdxReal *p_xThreshold, GEO_tdstGeometricObject **h_stObject);
-extern unsigned char g_bMirrorOnly;
+unsigned char g_bMirrorOnly = 0;
 extern HIE_tdstSuperObject *CAM_fn_hGetActiveCamera(long _lViewportNumber);
 extern HIE_tdstSuperObject *GAM_fn_hGetCurrentSector(HIE_tdstSuperObject *_hCharacter);
 extern HIE_tdstSuperObject *fn_hGetPortalCamera(IPO_tdxHandleToInstanciatedPhysicalObject _hIPO);
-extern unsigned long SCT_g_ulDisplayingAgos;
+unsigned long SCT_g_ulDisplayingAgos = 0;
 extern unsigned char bViewingInMirror;
 
 void SCT_fn_vSendSectorWhereIAmToViewportWithMirror(MTH3D_tdstVector* _p_stAbsolutePositionOfCamera, GLD_tdhDevice _hDevice, GLD_tdhViewport _hViewport, struct GLD_tdstViewportAttributes_* _p_stVpt, HIE_tdstSuperObject* _hSprObjSector, long _lDrawMask)

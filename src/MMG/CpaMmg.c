@@ -95,7 +95,7 @@ CRITICAL_SECTION g_csMmg;
 
 
 
-extern unsigned char Mmg_g_bAllocationError;
+unsigned char Mmg_g_bAllocationError = 1;
 
 
 

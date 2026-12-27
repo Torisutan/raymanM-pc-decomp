@@ -30,6 +30,8 @@
 #include "GLI/Specif/PC_Object.h"
 #include "GLI/object.h"
 
+struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
+
 void __cdecl GLI_vSetGlobalAlpha(float xAlpha)
 {
     if (xAlpha > 255.0f)

@@ -116,6 +116,12 @@
 
 
 
+
+unsigned long fn_ulDynamSizeOf()
+{
+	return(sizeof(struct tdstDynam_));
+}
+
 /* 0x00445140 */
 void __cdecl fn_vDynamAlloc(struct tdstEngineObject_ *p_stObject)
 {

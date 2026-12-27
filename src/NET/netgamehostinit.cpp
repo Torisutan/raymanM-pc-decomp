@@ -6,7 +6,7 @@
 #include "NET/netgameplayers.hpp"
 #include <iostream>
 
-extern CUnknown0056EDA0 *g_poUnknown0076621C;
+CUnknown0056EDA0 *g_poUnknown0076621C = NULL;
 bool __stdcall FUN_005679E0(const char *szName, int iId, CUnknown0056EDA0 *po_Log);
 bool __stdcall FUN_00567AD0(const char *szAddress, int iPort, int iUnknown);
 bool __stdcall FUN_00567B10(tdfnUnknown30 pfnUnknown);

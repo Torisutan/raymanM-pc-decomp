@@ -16,12 +16,18 @@ typedef struct GLI_tdstParticle_
     unsigned char    a19_ucUnknown21[19];
 } GLI_tdstParticle;
 
-float *GLI_g_d_xNoise;
+float *GLI_g_d_xNoise = NULL;
 
 float FUN_00429C70(float xValue);
 long FUN_00429C90(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB);
 
-extern unsigned long AGO_g_ulNbLights;
+unsigned long AGO_g_ulNbLights = 0;
+
+void *GLI_g_AnimatedTextureToUse = NULL;
+
+unsigned char GLI_g_bUnknown6152EC = 0;
+
+unsigned char GLI_g_a3_ucUnknown80F4B0[3];
 
 void FUN_00429680(void)
 {
@@ -65,12 +71,12 @@ extern void ISI_ColISIToGEO(float *pfDst, const short *psSrc, long lCount);
 extern void FUN_0053B630(GEO_tdstColor *p_stColor, float *p_fLightMap, short xNbVertex);
 extern void FUN_00402EA0(short xElement, ACP_tdxHandleOfObject hObject, void *hRLI, long lParam);
 
-static ISI_tdstISI    gs_stISI;
-static ISI_tdstISILOD gs_stISILOD;
-static ISI_tdstColor  gs_a_stLightISIColor[5000];
-static GEO_tdstColor  gs_a_stLightColor[5000];
-static GEO_tdstColor  gs_a_stLightGEOColor[5000];
-static float          gs_a_xLightMapU[5000];
+ISI_tdstISI    gs_stISI;
+ISI_tdstISILOD gs_stISILOD;
+ISI_tdstColor  gs_a_stLightISIColor[5000];
+GEO_tdstColor  gs_a_stLightColor[5000];
+GEO_tdstColor  gs_a_stLightGEOColor[5000];
+float          gs_a_xLightMapU[5000];
 
 void FUN_00429700(ACP_tdxHandleOfObject hObject, GEO_tdstElementIndexedTriangles *p_stElement, void *hRLI, float **d_p_xLightMap, short xNbVertex)
 {
@@ -314,7 +320,7 @@ typedef struct GLI_tdstNoiseVertex_
     long lUnknown30;
 } GLI_tdstNoiseVertex;
 
-float DAT_006152F4;
+float DAT_006152F4 = 0;
 
 void FUN_0042A1C0(GLI_tdstNoiseVertex *p_stOut, GLI_tdstClipVertex *p_stA, GLI_tdstClipVertex *p_stB, float xV);
 void FUN_0042A2D0(GLI_tdstClipTriangle *p_stTri, GLI_tdstClipVertex *p_stOut, long lEdge, float xV);
@@ -491,7 +497,8 @@ void FUN_0042A2D0(GLI_tdstClipTriangle *p_stTri, GLI_tdstClipVertex *p_stOut, lo
 }
 
 extern MAT_tdstTransformation GLI_g_stInvertedCameraMatrix;
-extern MTH4D_tdstVector DAT_0080F490, DAT_0080F4A0;
+MTH4D_tdstVector DAT_0080F4A0;
+MTH4D_tdstVector DAT_0080F490;
 
 void GLI_vPrepareDisplayingAGOs(GLD_tdstViewportAttributes *_p_stViewport)
 {

@@ -11,9 +11,9 @@
 #include "AI/WPWayPt.h"
 
 extern void MAT_fn_vSetRotationVectors(MAT_tdstTransformation*, MTH3D_tdstVector*, MTH3D_tdstVector*, MTH3D_tdstVector*);
-extern unsigned char GAM_g_ucNbMovedOnes;
-extern int GAM_a_hSolTableOfMovedOnesInTrame[150];
-extern MTH3D_tdstVector GAM_a_stSolTableOfMoves[150];
+unsigned char GAM_g_ucNbMovedOnes;
+int GAM_a_hSolTableOfMovedOnesInTrame[50];
+MTH3D_tdstVector GAM_a_stSolTableOfMoves[50];
 extern void MAT_fn_vCompose(MAT_tdstTransformation*, MAT_tdstTransformation*, MAT_tdstTransformation*);
 extern void MAT_fn_vNormalize(MAT_tdstTransformation*);
 extern void fn_vReinitSOLTranslation(struct tdstSuperObjectLinks_* _hSOL);

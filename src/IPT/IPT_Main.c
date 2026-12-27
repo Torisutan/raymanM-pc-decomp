@@ -393,6 +393,8 @@ IPT_tdfn_bIsKeyWordValid *IPT_p_fn_bIsKeyWordValid[38] =
 extern void INO_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
 void IPT_fn_vDeleteAllPreCreatedConstantFFBEffectForAllDevices(void);
 
+unsigned long DAT_007C8FE0;
+
 
 
 CDAPFN_DECLARE_GLOBAL(IPT_fn_vResetInputEntry);

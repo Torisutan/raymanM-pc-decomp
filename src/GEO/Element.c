@@ -64,14 +64,14 @@ void GEO_vSetUVOfIndexedTriangles(
     p->d_stListOfElementUV[xIndexOfUV] = *p_stUV;
 }
 
-void GEO_vSetGameMaterialOfIndexedTriangles(
+void GEO_vSetVisualMaterialOfIndexedTriangles(
     ACP_tdxHandleOfObject       hObject,
     ACP_tdxHandleOfElement      hElement,
-    GMT_tdxHandleToGameMaterial hMaterial)
+    ACP_tdxHandleOfMaterial     hVisualMaterial)
 {
     GEO_tdstElementIndexedTriangles *p =
         (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[hElement];
-    p->hVisualMaterial = (ACP_tdxHandleOfMaterial)hMaterial;
+    p->hVisualMaterial = hVisualMaterial;
 }
 
 /* 0x0050CDF0 */

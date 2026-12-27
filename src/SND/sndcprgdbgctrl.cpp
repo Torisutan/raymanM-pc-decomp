@@ -22,8 +22,20 @@ usnd::CDefPrgDbgInterf::~CDefPrgDbgInterf()
 {
 }
 
+void usnd::CDefPrgDbgInterf::fv_vHdlrCall(CProgExecContext &ro_Context, const sstring &ro_Name)
+{
+}
+
 /* 0x0056FD50 */
 void usnd::CDefPrgDbgInterf::fv_vNewPrgObj(CResObj *po_ResObj)
+{
+}
+
+void usnd::CDefPrgDbgInterf::fv_vSetPrgDbgMode(unsigned int uiMode)
+{
+}
+
+void usnd::CDefPrgDbgInterf::fv_vOutput(CProgExecContext &ro_Context, const sstring &ro_Text)
 {
 }
 

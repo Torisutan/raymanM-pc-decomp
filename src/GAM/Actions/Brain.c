@@ -90,6 +90,17 @@ extern ACP_tdxBool  fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 void __cdecl fn_vFirstInitBrain(MS_tdxHandleToBrain h_Brain);
 
+
+unsigned long fn_ulBrainSizeOf()
+{
+    return(sizeof(struct tdstBrain_));
+}
+
+
+void fn_vBrainFree(struct tdstEngineObject_ *p_stObject)
+{
+}
+
 /* 0x00444EF0 */
 void __cdecl fn_vBrainAlloc(struct tdstEngineObject_ *p_stObject)
 {

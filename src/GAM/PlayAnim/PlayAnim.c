@@ -62,10 +62,10 @@ tdstMorphData *__cdecl GAM_fn_p_stGetMorphData(tdstAnim3d *_p_stAnim, unsigned l
 
 
 
-extern unsigned int gulSwapAllocationIndex;
-extern unsigned int gulVectorAllocationIndex;
+static unsigned int gulSwapAllocationIndex = 0;
+static unsigned int gulVectorAllocationIndex = 0;
 
-extern tdst3dData* gh_st3dData;
+tdst3dData *gh_st3dData = NULL;
 
 extern unsigned int RND_fn_ulGetUnsignedLongRandomValue(unsigned int lIndexNumber, unsigned int ulMin, unsigned int ulMax);
 
@@ -361,7 +361,6 @@ extern void MAT_fn_vSetScale(MAT_tdstTransformation* _hTransform, MTH3D_tdstVect
 extern void PLA_fn_vReleaseSupObjInHeap(HIE_tdstSuperObject* p_stSO);
 extern tdstMorphData* PLA_fn_p_stGetMorphData(tdstAnim3d* p_stAnim, int uwChannel, unsigned short uwFrame);
 extern void fn_vChangeStorageBank(unsigned char ucStorageBank);
-extern int gp_stMorphData;
 extern float PLA_fn_xGetFrame(float _xFrame);
 extern void fn_vPlayLastSubEventsBeforeRestart(HIE_tdstSuperObject* _hCharacter, tdstSubAnimInUse* hNewSubAnimInUse);
 extern unsigned char fn_bIsInFix(tdstEngineObject* p_stObject);
@@ -860,7 +859,7 @@ ACP_tdxBool PLA_fn_bDoAnimPlayerForCharacter(HIE_tdstSuperObject *p_stSuperObjec
     {
         p_stCurrentA3dGENERAL = fn_p_GetA3dGENERAL(p_stCurrentAnim->uwNumOfA3dGENERAL, 0);
         if (p_stCurrentA3dGENERAL->uwNumberOfMorphData > 0)
-            p_stCurrentAnim->d_stMorphDataArray = (tdstMorphData *)gp_stMorphData + p_stCurrentA3dGENERAL->uwNumOfFirstMorphData;
+            p_stCurrentAnim->d_stMorphDataArray = gp_stMorphData + p_stCurrentA3dGENERAL->uwNumOfFirstMorphData;
         else
             p_stCurrentAnim->d_stMorphDataArray = NULL;
     }
@@ -2131,7 +2130,7 @@ void FUN_004355F0(stSwapInfo* p_stSwapInfo, long lNbPoints)
 
 
 
-extern MTH3D_tdstVector gax_stVectorHeap[];
+MTH3D_tdstVector gax_stVectorHeap[10000];
 void FUN_00435640(long lNbVectors, MTH3D_tdstVector** pp_stVector, MTH3D_tdstVector** pp_stNormal)
 {
     *pp_stVector = &gax_stVectorHeap[gulVectorAllocationIndex];
@@ -2162,14 +2161,13 @@ void FUN_00435560(stSwapInfo* p_stSwapInfo, PO_tdstPhysicalObject** pp_stPhysica
 }
 
 
-extern stSwapInfo gax_stSwapInfo[];
+static stSwapInfo gax_stSwapInfo[256] = {0};
 stSwapInfo* FUN_00435670(void)
 {
     return &gax_stSwapInfo[gulSwapAllocationIndex++];
 }
 
 
-extern stSwapInfo gax_stSwapInfo[];
 void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void)
 {
     unsigned long ulCount;
@@ -2280,7 +2278,7 @@ typedef struct
     MAT_tdstTransformation stInverse;
     MAT_tdstTransformation stLocal;
 } tdstDeformationMatrices;
-extern tdstDeformationMatrices gax_stDeformationMatrices[];
+tdstDeformationMatrices gax_stDeformationMatrices[32] = {0};
 extern void FUN_00526b10(MAT_tdstTransformation* _hTransform, MTH3D_tdstMatrix* _p_stMatrix, MTH3D_tdstVector* _p_stTranslation);
 
 void FUN_004357f0(GEO_tdstGeometricObject *p_stGeoObj, unsigned long ulNbVertices, unsigned int ulChannelNumber, tdstPLA_Deformation *p_stDeformation, GEO_tdstElementDeformationSetInfo *p_stDeformationSetInfo)

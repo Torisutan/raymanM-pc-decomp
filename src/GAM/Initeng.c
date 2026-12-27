@@ -43,7 +43,6 @@
 #include "MMG/Specif/PC_Init.h"
 #include "AI.h"
 #include "SPO/HieExt.h"
-#include "HIE/Specif/PC_HieSpObj.h"
 #include "GAM/Specif/PC_Init.h"
 #include "GLI/Specif/PC_Globals.h"
 #include "VIG/Specif/PC_Vignette.h"
@@ -128,6 +127,14 @@ HIE_tdxHandleToSuperObject g_hLoadedSuperObjectRoot = NULL;
 
 CDAPFN_DECLARE_GLOBAL(fn_vInitDeadLoop);
 CDAPFN_DEFINE_RECORDS(fn_vInitDeadLoop);
+
+
+typedef struct _tdstFixInfo_
+{
+	unsigned long ulNbObject;
+	struct tdstEngineObject_ *a20_stObjects[20];
+} _tdstFixInfo;
+_tdstFixInfo g_stFixInfo;
 
 ACP_tdxBool g_bBeginMapSoundEventFlag=FALSE;
 
@@ -421,7 +428,7 @@ void GLI_fn_vInitInstantFadeIn(unsigned long ulNumberOfFrame);
 void fn_vReInitAllDynamicAlwaysActiveState(void);
 extern int iNumLoop;
 extern unsigned char g_ucDebugCamera;
-extern unsigned char g_bFrozenWhenStart;
+unsigned char g_bFrozenWhenStart = 0;
 
 
 void fn_vReinitTheMap(void)
@@ -432,7 +439,7 @@ void fn_vReinitTheMap(void)
     FUN_0049B370();
     GLD_bSetBackgroundColorForDevice(fn_hGetGLDDevice(0), 0);
     SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeAnim);
-    SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeLipsSynchro);
+    SND_fn_vKillAllObjectTypeSound(g_lSoundObjectTypeVoice);
     fn_vRemoveAllMicros();
     MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCharacterPosition);
     MAT_fn_vSetIdentity(&g_stEngineStructure.stMainCameraPosition);
@@ -690,7 +697,6 @@ extern tdstEngineObject *g_AlphabetCharacterPointer;
 
 extern ACP_tdxHandleOfMaterial     g_hShadowPolygonVisualMaterial;
 extern GMT_tdxHandleToGameMaterial g_hShadowPolygonGameMaterialInit;
-extern GMT_tdxHandleToGameMaterial g_hShadowPolygonGameMaterial;
 extern GLI_tdstTexture             *g_p_stTextureOfTextureShadow;
 
 extern ACP_tdxHandleOfElement      g_p_hHandleOfElementForShadow[SHW_C_xNbMaxOfShadows];

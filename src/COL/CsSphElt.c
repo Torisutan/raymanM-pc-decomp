@@ -20,8 +20,8 @@ ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_td
 ACP_tdxBool COL_fn_bCollideStaticElementSpheresWithStaticBoundingVolumes( COL_tdstGVForCollision *p_stGV , long *_aDEF_lBitsFieldInCollision, ACP_tdxBool _bPartialResult);
 #define C_xTwoEpsilon         (MTH_M_xConstFloatToReal (0.002f))
 #define C_xOneMinusTwoEpsilon (MTH_M_xConstFloatToReal (0.998f))
-MTH_tdxReal COL_g_xEdgeCoeffForNewComputations;
-MTH3D_tdstVector *COL_g_p_stEdgeNormalForNewComputations;
+MTH_tdxReal COL_g_xEdgeCoeffForNewComputations = 0;
+MTH3D_tdstVector *COL_g_p_stEdgeNormalForNewComputations = NULL;
 void COL_fn_vCollideStaticElementSpheresWithStaticElementAlignedBoxes( COL_tdstGVForCollision *p_stGV );
 void COL_fn_vCollideStaticSphereWithStaticAlignedBox( COL_tdstGVForCollision *p_stGV );
 #ifndef COL_C_ulDynamicSphWithStaticAlB

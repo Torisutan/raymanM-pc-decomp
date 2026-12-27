@@ -51,6 +51,8 @@ extern void MEC_fn_vSwimObstacleManagement(DNM_tdstDynamics *p_stDynamic, HIE_td
 extern void MAT_fn_vInitTransformationAndType(MAT_tdstTransformation* _hTransform, MAT_tdeTranformationType _eType, MTH3D_tdstVector* _p_stI, MTH3D_tdstVector* _p_stJ, MTH3D_tdstVector* _p_stK, MTH3D_tdstVector* _p_stTranslation);
 extern void MAT_fn_vCompose(MAT_tdstTransformation* _hDest, MAT_tdstTransformation* _hA, MAT_tdstTransformation* _hB);
 
+int g_iNewImpulseTribe = 1;
+
 long MEC_fn_lComputeCall(DNM_tdstDynamics *p_stDynamic,
 HIE_tdstSuperObject *hSupObj,
 MTH_tdxReal xDT, MTH_tdxReal xCoef)

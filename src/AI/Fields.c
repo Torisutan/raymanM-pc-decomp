@@ -98,6 +98,13 @@ unsigned char __cdecl fn_ucGetFieldPosition(HIE_tdstSuperObject *hSuperObjPerso,
 	return(C_VALID_GET);
 }
 
+unsigned char fn_ucSetFieldOrientation(HIE_tdxHandleToSuperObject hSuperObjPerso, tdstGetSetParam *p_stGetSetParam)
+{
+    hSuperObjPerso=hSuperObjPerso;
+    p_stGetSetParam=p_stGetSetParam;
+    return(C_INVALID_SET);
+}
+
 unsigned char fn_ucGetFieldOrientation(HIE_tdstSuperObject *hSuperObjPerso, tdstGetSetParam *p_stGetSetParam)
 {
 	MTH3D_tdstVector stVertexDirection, stVertex;
@@ -169,6 +176,32 @@ unsigned char __cdecl fn_ucGetFieldNormSpeed(HIE_tdstSuperObject *hSuperObjPerso
 
 /* 0x00506FA0 */
 unsigned char __cdecl fn_ucGetFieldAbsoluteAxisX(HIE_tdstSuperObject *hSuperObjPerso,
+                                                 tdstGetSetParam *p_stGetSetParam)
+{
+	POS_tdstCompletePosition *p_stAbsolutePosition = NULL;
+	MTH3D_tdstVector *p_stI = NULL,*p_stJ = NULL,*p_stK = NULL;
+
+	p_stAbsolutePosition  =  HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso);
+	POS_fn_vGetRotationMatrix(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
+	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,p_stI);
+
+    return(C_VALID_GET);
+}
+
+unsigned char __cdecl fn_ucGetFieldAbsoluteAxisY(HIE_tdxHandleToSuperObject hSuperObjPerso,
+                                                 tdstGetSetParam *p_stGetSetParam)
+{
+	POS_tdstCompletePosition *p_stAbsolutePosition = NULL;
+	MTH3D_tdstVector *p_stI = NULL,*p_stJ = NULL,*p_stK = NULL;
+
+	p_stAbsolutePosition  =  HIE_fn_hGetSuperObjectGlobalMatrix(hSuperObjPerso);
+	POS_fn_vGetRotationMatrix(p_stAbsolutePosition ,p_stI,p_stJ,p_stK);
+	M_Full_GetSetParam_p_stVertex(p_stGetSetParam,p_stI);
+
+    return(C_VALID_GET);
+}
+
+unsigned char __cdecl fn_ucGetFieldAbsoluteAxisZ(HIE_tdxHandleToSuperObject hSuperObjPerso,
                                                  tdstGetSetParam *p_stGetSetParam)
 {
 	POS_tdstCompletePosition *p_stAbsolutePosition = NULL;
@@ -317,6 +350,11 @@ unsigned char fn_ucGetFieldSystemTime(void* p_stContext, tdstGetSetParam* p_stGe
 }
 
 unsigned char fn_ucSetFieldSystemDate(void)
+{
+    return 1;
+}
+
+unsigned char fn_ucSetFieldSystemTime(void)
 {
     return 1;
 }

@@ -16,7 +16,7 @@ typedef struct GLI_tdstDisplayMode_
     long          lBpp;
 } GLI_tdstDisplayMode;
 
-GLI_tdstDisplayMode GLI_g_stDisplayMode = { 0 };
+GLI_tdstDisplayMode GLI_g_stDisplayMode;
 unsigned long GLI_g_ulFadeCurrentFrameOut;
 unsigned long GLI_g_ulFadeNumberOfFrameOut;
 unsigned long GLI_g_ulFadeCurrentFrameIn;
@@ -54,7 +54,7 @@ long GLI_fn_lGetBrightness(void)
 extern IDirect3D8       *GLI_g_p_stD3D;
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
-extern HWND              GLI_g_hWindow;
+extern HWND              GLI_g_hWnd;
 extern void FUN_00423F60(IDirect3DSurface8 *p_stDest, const RECT *p_stDestRect, IDirect3DSurface8 *p_stSource, const RECT *p_stSourceRect, long lParam5, long lParam6, long lParam7);
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS;
 void FUN_0040F7E0(unsigned long ulNumberOfFrame);
@@ -83,7 +83,7 @@ void GLI_fn_vDoCompleteFadeOut(unsigned long ulNumberOfFrame)
         GLI_g_p_stD3D->lpVtbl->GetAdapterDisplayMode(GLI_g_p_stD3D, 0, &stMode);
         FUN_00423F90(&p_stSurface, stMode.Width, stMode.Height, 32);
         GLI_g_p_stD3DDevice->lpVtbl->GetFrontBuffer(GLI_g_p_stD3DDevice, p_stSurface);
-        GetWindowRect(GLI_g_hWindow, &stSource);
+        GetWindowRect(GLI_g_hWnd, &stSource);
     }
     else
     {

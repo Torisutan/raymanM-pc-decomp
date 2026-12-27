@@ -3,9 +3,32 @@
 #include <string.h>
 #include "FIL/Specif/PC_File.h"
 
-extern char PLD_g_szAreaFileName[256];
-extern unsigned char bUseMultiPath;
-extern char *(*a_p_fn_szNameFunction[])(char *szName);
+char PLD_g_szAreaFileName[256];
+unsigned char bUseMultiPath = 1;
+extern char *PLD_szFixName(char *szName);
+extern char *PLD_szLevelName(char *szName);
+extern char *PLD_szTransitionName(char *szName);
+extern char *PLD_szVertexBufferName(char *szName);
+extern char *PLD_szAnimationName(char *szName);
+
+char *(*a_p_fn_szNameFunction[105])(char *szName) =
+{
+    PLD_szFixName,
+    PLD_szLevelName,
+    PLD_szTransitionName,
+    PLD_szTransitionName,
+    PLD_szVertexBufferName,
+    PLD_szAnimationName,
+    PLD_szAnimationName,
+    PLD_szAnimationName,
+    PLD_szAnimationName,
+    PLD_szAnimationName,
+    PLD_szAnimationName,
+    PLD_szAnimationName,
+    PLD_szAnimationName,
+    PLD_szAnimationName,
+    PLD_szAnimationName
+};
 extern unsigned char GAM_fn_vGetLoadingLevel(unsigned int _uiLevelTag);
 
 char *PLD_szFixName(char *szName)

@@ -9,9 +9,9 @@
 #include <stdlib.h>
 #include <math.h>
 
-extern unsigned int g_ulNumberOfAgos2;
-extern AGO2_Part g_pAGO2Parts[300];
-extern int g_AGO2_p_stViewport;
+unsigned int g_ulNumberOfAgos2 = 0;
+AGO2_Part g_pAGO2Parts[300];
+int g_AGO2_p_stViewport;
 extern int GLI_vDrawWorldSpriteOpt(MTH3D_tdstVector* pPosition, struct GLI_tdstMaterial_* pMaterial, float SizeX, float SizeY, GLD_tdstViewportAttributes* p_stViewport, unsigned int AnimTime);
 extern float g_fTimeDifference;
 extern void GLI_v_DisplayLightning(GLD_tdstViewportAttributes*, MTH3D_tdstVector*, MTH3D_tdstVector*, int, float);
@@ -53,22 +53,22 @@ extern void AGO2_ProcessSnowParticleGroupWithSpeedAndGravityAndKillWithLowerZLim
 extern void GLI_v_StartDrawingRain(GLD_tdstViewportAttributes *_p_stViewport);
 extern void GLI_v_StopDrawingRain(GLD_tdstViewportAttributes *_p_stViewport);
 extern void AGO2_MEM_Init(void);
-extern AGO2_Types g_pAGO2Types[50];
+AGO2_Types g_pAGO2Types[50];
 extern float g_ffFrameTime;
-extern unsigned char g_pAGO2TypesDisplayed[50];
+unsigned char g_pAGO2TypesDisplayed[50];
 extern void GLI_vEndWorldSprites(void);
 extern void AGO2_vDisplayAllWalls(void);
 extern void AGO2_vTestExploseWall(void);
 extern float g_AGO_AnimTimeScale;
 extern unsigned int AGO2_MEM_Alloc(unsigned int Size);
-extern AGO_V4D AGO_g_CameraCoordinatesForRain;
-extern AGO_V4D AGO_g_CameraDirectionForRain;
+AGO_V4D AGO_g_CameraCoordinatesForRain;
+AGO_V4D AGO_g_CameraDirectionForRain;
 extern void AGO2_vNormalizeV4D(AGO_V4D* p_stVector);
 extern float AGO2_xDotProduct(float ax, float bx, float ay, float by, float az, float bz);
 extern float AGO2_xSqrNormVector(MTH3D_tdstVector* p_stVector);
 extern void AGO2_vNormalizeVector(MTH3D_tdstVector* p_stVector);
 extern float AGO2_xSqrt(float xValue);
-extern AGO_V4D AGO_g_BeeTargetPosition;
+AGO_V4D AGO_g_BeeTargetPosition;
 extern float PS2_dl_cosf(float val);
 extern float PS2_dl_sinf(float val);
 extern float AGO2_g_pfCosTable[512];

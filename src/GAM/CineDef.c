@@ -136,7 +136,7 @@ void CINE_CheckEndCineActor(CINE_tdstCineActor *hCineActor)
         if (h_Current3dData->h_CurrentCineActor->bUseVoiceRequestEnd && h_Current3dData->h_CurrentCineActor->pVoiceRequestEnd != NULL)
         {
             stEvt.pstPtr = (SND_tdstBlockEvent *)h_Current3dData->h_CurrentCineActor->pVoiceRequestEnd;
-            SND_fn_s32SendRequestSound((long)hCharacter, -1, g_lSoundObjectTypeLipsSynchro, stEvt, 0, 0);
+            SND_fn_s32SendRequestSound((long)hCharacter, -1, g_lSoundObjectTypeVoice, stEvt, 0, 0);
         }
         if (h_Current3dData->h_CurrentCineActor->bUseAmbianceRequestEnd && h_Current3dData->h_CurrentCineActor->pAmbianceRequestEnd != NULL)
         {

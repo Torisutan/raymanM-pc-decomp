@@ -2,6 +2,8 @@
 
 static CResObjState *gs_d_poFinished[100];
 
+usnd::CUnknown00626EE0 *usnd::CActorProgramContext::ms_poNotifTarget = NULL;
+
 /* 0x00473FC0 */
 usnd::CActorProgramContext::CActorProgramContext(CActorObj *po_Actor) : m_poActor(po_Actor)
 {

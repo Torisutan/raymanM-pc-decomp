@@ -107,7 +107,7 @@ void FUN_00401480(void);
 void FUN_00401400(void);
 void *FUN_004013E0(void);
 unsigned long GAM_PC_fn_ulDispatchWmActivate(void);
-unsigned char GAM_PC_g_bClipCursor;
+unsigned char GAM_PC_g_bClipCursor = 0;
 char GAM_PC_g_szWindowTitle[256];
 char GAM_PC_g_szRestoreTitle[256];
 char GAM_PC_g_szPauseTitle[256];
@@ -1174,7 +1174,7 @@ int GAM_PC_fn_vHandleWmPowerBroadcast(WPARAM wParam, LPARAM lParam,
 }
 
 #include <direct.h>
-extern char DAT_00615528[];
+extern char g_szTrueExePath[];
 char DAT_00766280[256];
 void FUN_0042DFE0(void);
 
@@ -1218,10 +1218,10 @@ int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR p_szCm
         if (stricmp(szPath, "None"))
             _chdir(szPath);
     }
-    strcpy(DAT_00615528, szPath);
-    strlwr(DAT_00615528);
-    while (strlen(DAT_00615528) && DAT_00615528[strlen(DAT_00615528) - 1] == '\\')
-        DAT_00615528[strlen(DAT_00615528) - 1] = 0;
+    strcpy(g_szTrueExePath, szPath);
+    strlwr(g_szTrueExePath);
+    while (strlen(g_szTrueExePath) && g_szTrueExePath[strlen(g_szTrueExePath) - 1] == '\\')
+        g_szTrueExePath[strlen(g_szTrueExePath) - 1] = 0;
     CreateMutexA(NULL, TRUE, DAT_00766280);
     if (GetLastError() == ERROR_ALREADY_EXISTS)
         return -1;

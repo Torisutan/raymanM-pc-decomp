@@ -43,6 +43,10 @@ void usnd::CActorModifiers::fv_vVarDestroyed(CVar &ro_Var)
     fv_vRecomputeResult();
 }
 
+void usnd::CActorModifiers::fv_vVarAccessed(CVar &ro_Var)
+{
+}
+
 /* 0x00475DF0 */
 void usnd::CActorModifiers::f_vSetDirectValue(float fValue)
 {

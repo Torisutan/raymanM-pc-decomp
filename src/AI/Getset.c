@@ -59,6 +59,21 @@ void __cdecl fn_vSetFieldTypeInteger(struct tdstGetSetParam_ *p_stGetSetParam)
   fn_ucIsThereFloatIfYesConvertItToInteger(p_stGetSetParam);
 }
 
+void fn_vSetFieldTypeComport(struct tdstGetSetParam_ *p_stGetSetParam)
+{
+#if defined(__DEBUG_AI__)
+	M_VerifyTypeOfParamAction(p_stGetSetParam,E_vt_Comport);
+#endif
+}
+
+void fn_vSetFieldTypeVector(struct tdstGetSetParam_ *p_stGetSetParam)
+{
+#if defined(__DEBUG_AI__)
+	M_VerifyTypeOfParamAction(p_stGetSetParam,E_vt_Vector);
+#endif
+	p_stGetSetParam=p_stGetSetParam;
+}
+
 /* 0x004F1E60 */
 unsigned char fn_ucSetFieldValue(enum tdeFieldId_ eFieldId, HIE_tdstSuperObject *hSuperObjPerso, struct tdstGetSetParam_ *p_stGetSetParam)
 {
@@ -87,6 +102,21 @@ void __cdecl fn_vGetFieldTypeInteger(tdstGetSetParam *p_stGetSetParam)
   {
 	M_Full_GetSetParam_Integer(p_stGetSetParam,MTH_M_xRealToLong(M_GetSetParam_xValue(p_stGetSetParam)));
   }
+}
+
+void fn_vGetFieldTypeComport(struct tdstGetSetParam_ *p_stGetSetParam)
+{
+#if defined(__DEBUG_AI__)
+	M_VerifyTypeOfParamAction(p_stGetSetParam,E_vt_Comport);
+#endif
+}
+
+void fn_vGetFieldTypeVector(struct tdstGetSetParam_ *p_stGetSetParam)
+{
+#if defined(__DEBUG_AI__)
+	M_VerifyTypeOfParamAction(p_stGetSetParam,E_vt_Vector);
+#endif
+	p_stGetSetParam=p_stGetSetParam;
 }
 
 /* 0x004F1EE0 */

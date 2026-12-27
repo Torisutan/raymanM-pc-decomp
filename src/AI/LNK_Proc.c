@@ -136,30 +136,30 @@
 #include "GLI/Memory.h"
 #include "AI/LNK_Proc.h"
 
-extern LinkActorType linkStructure[8];
+LinkActorType linkStructure[8];
 
-extern MTH3D_tdstVector vNullVector;
+MTH3D_tdstVector vNullVector;
 extern LinkActorType* fn_p_SPO2Link(HIE_tdstSuperObject* hSPO);
 extern void fn_NetSendEvent(LinkActorType* p_link, enum LinkNetEventType_ LNEvent, unsigned char iV, MTH3D_tdstVector* vV, float fV);
 extern void fn_MoveCutPoint(LinkActorType* p_link, unsigned short k);
-extern int bSendStatus;
+int bSendStatus;
 
-extern unsigned short ui_BCPindexWrite;
-extern LNK_NetEvent a_NetBuffer[1000];
+unsigned short ui_BCPindexWrite;
+LNK_NetEvent a_NetBuffer[1000];
 extern MTH3D_tdstVector g_stCollideParameterPoint;
 extern MTH3D_tdstVector g_stCollideParameterVector;
 extern unsigned int g_ulMode;
 extern unsigned int g_ulCollideTimeCounter;
 extern struct HIE_tdstSuperObject_ *g_hSuperObjectHit;
 extern void fn_vComputeCollideResult(HIE_tdstSuperObject* hSender);
-extern int bSendData;
+int bSendData;
 
-extern unsigned short ui_BCPindexRead;
-extern int agoType;
+unsigned short ui_BCPindexRead;
+int agoType;
 
-extern float agoXParam;
+float agoXParam;
 
-extern void *hVisualMaterial[3];
+void *hVisualMaterial[3];
 extern MTH3D_tdstVector g_stCollideResultPoint;
 extern MTH3D_tdstVector g_stCollideResultVector;
 extern void FUN_004F5710(LinkActorType* p_link, LinkState eState, int bInit);

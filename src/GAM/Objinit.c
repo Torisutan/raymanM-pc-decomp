@@ -45,9 +45,9 @@ struct stListOfFamiliesToLoad_
     unsigned int  u32NbElements;
 };
 extern void GAM_vAddIdToLoad(struct stListOfFamiliesToLoad_* pList, unsigned char ucId);
-extern struct stListOfFamiliesToLoad_ GAM_g_stTheListOfFamiliesToLoad;
+struct stListOfFamiliesToLoad_ GAM_g_stTheListOfFamiliesToLoad;
 extern unsigned char fn_ucFindPersonalIdOfPersonalType(int otObjectPersonalType);
-extern struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
+struct stListOfFamiliesToLoad_ GAM_g_stTheListOfActorsToLoad;
 
 
 
@@ -180,7 +180,7 @@ extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector* VectDest, MAT_tdstTransforma
 extern tdstFrame3d* fn_p_stGetFrame3d(tdst3dData* h_3dData);
 extern unsigned short g_DEMO_KeybTest;
 extern void MAT_fn_vSetIdentity(MAT_tdstTransformation* _hTransform);
-extern int HIE_g_a_hMatrixStack[50];
+extern GEO_tdxHandleToMatrix HIE_g_a_hMatrixStack[];
 extern unsigned char fn_ucGetInitFlagWhenDeadOrTaken(struct tdstStandardGame_* h_StdGame);
 
 

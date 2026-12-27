@@ -8,14 +8,14 @@
 #include "SPO/HieDraw.h"
 #include "GLI/GLI_Defn.h"
 
-extern unsigned int GAM_g_dwClipping_Top;
-extern unsigned int GAM_g_dwClipping_Left;
-extern unsigned int GAM_g_dwClipping_Right;
-extern unsigned int GAM_g_dwClipping_Bottom;
-extern unsigned int GAM_g_dwOldTop;
-extern unsigned int GAM_g_dwOldLeft;
-extern unsigned int GAM_g_dwOldBottom;
-extern unsigned int GAM_g_dwOldRight;
+unsigned int GAM_g_dwClipping_Top = 0;
+unsigned int GAM_g_dwClipping_Left = 0;
+unsigned int GAM_g_dwClipping_Right = 0;
+unsigned int GAM_g_dwClipping_Bottom = 0;
+unsigned int GAM_g_dwOldTop;
+unsigned int GAM_g_dwOldLeft;
+unsigned int GAM_g_dwOldBottom;
+unsigned int GAM_g_dwOldRight;
 
 extern tdstDisplayVignetteDuringPlaying g_stDisplayVignetteDuringPlaying;
 extern void FUN_0040cd40(char *_szName);

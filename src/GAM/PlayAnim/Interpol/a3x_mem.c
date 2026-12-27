@@ -1,38 +1,38 @@
 #include "CPA_std.h"
-#include "GAM/PlayAnim/Interpol/a3x_glob.h"
+#include "GAM/PlayAnim/Interpol/a3x_mem.h"
 
 #include "GAM/PlayAnim/a3x_intn.h"
 
-extern unsigned long ulFreePlaceInMergeStack;
-extern tdstA3dGENERAL_ForTransitions a32_stA3dGENERALTransitionArray[32];
-extern tdstStackInfos g_tdstStackInfos[100][13];
-extern long g_ax_pA3dGENERAL[100];
-extern long g_ax_pVectors[100];
-extern long g_ax_pQuaternions[100];
-extern long g_ax_pHierarchies[100];
-extern long g_ax_pNTTO[100];
-extern long g_ax_pOnlyFrames[100];
-extern long g_ax_pChannels[100];
-extern long g_ax_pFramesNumOfNTTO[100];
-extern long g_ax_pFramesKFIndex[100];
-extern long g_ax_pKeyFrames[100];
-extern long g_ax_pEvents[100];
-extern long g_ax_pMorphData[100];
-extern long g_ax_pDeformations[100];
-extern int g_i_CurrentStorageBank;
-extern long gp_stA3dGENERAL;
-extern long gp_a3_xVectors;
-extern long gp_a4_xQuaternions;
-extern long gp_stHierarchies;
-extern long gp_stNTTO;
-extern long gp_stOnlyFrames;
-extern long gp_stChannels;
-extern long gp_FramesNumOfNTTO;
-extern long gp_FramesKFIndex;
-extern long gp_stKeyFrames;
-extern long gp_stEvents;
-extern long gp_stMorphData;
-extern long gp_stDeformations;
+unsigned long ulFreePlaceInMergeStack = 0;
+tdstA3dGENERAL_ForTransitions a32_stA3dGENERALTransitionArray[32];
+tdstStackInfos g_tdstStackInfos[100][13];
+long g_ax_pA3dGENERAL[100];
+long g_ax_pVectors[100];
+long g_ax_pQuaternions[100];
+long g_ax_pHierarchies[100];
+long g_ax_pNTTO[100];
+long g_ax_pOnlyFrames[100];
+long g_ax_pChannels[100];
+long g_ax_pFramesNumOfNTTO[100];
+long g_ax_pFramesKFIndex[100];
+long g_ax_pKeyFrames[100];
+long g_ax_pEvents[100];
+long g_ax_pMorphData[100];
+long g_ax_pDeformations[100];
+int g_i_CurrentStorageBank = 0;
+tdstA3dGENERAL *gp_stA3dGENERAL;
+MTH3D_tdstVector *gp_a3_xVectors;
+tdxSShortQuater4 *gp_a4_xQuaternions;
+tdstCouple *gp_stHierarchies;
+tdstNTTO *gp_stNTTO;
+tdstOnlyFrame *gp_stOnlyFrames;
+tdstChannel *gp_stChannels;
+unsigned short *gp_FramesNumOfNTTO;
+int *gp_FramesKFIndex;
+tdstKeyFrame *gp_stKeyFrames;
+tdstEvent *gp_stEvents;
+tdstMorphData *gp_stMorphData;
+tdstPLA_DeformationLink *gp_stDeformations;
 extern void fn_v_InitSinTab(void);
 
 void FUN_00437E60(void)
@@ -55,19 +55,19 @@ void FUN_00437E60(void)
 void fn_vChangeStorageBank(unsigned char ucBank)
 {
     g_i_CurrentStorageBank = ucBank;
-    gp_stA3dGENERAL = g_ax_pA3dGENERAL[g_i_CurrentStorageBank];
-    gp_a3_xVectors = g_ax_pVectors[g_i_CurrentStorageBank];
-    gp_a4_xQuaternions = g_ax_pQuaternions[g_i_CurrentStorageBank];
-    gp_stHierarchies = g_ax_pHierarchies[g_i_CurrentStorageBank];
-    gp_stNTTO = g_ax_pNTTO[g_i_CurrentStorageBank];
-    gp_stOnlyFrames = g_ax_pOnlyFrames[g_i_CurrentStorageBank];
-    gp_stChannels = g_ax_pChannels[g_i_CurrentStorageBank];
-    gp_FramesNumOfNTTO = g_ax_pFramesNumOfNTTO[g_i_CurrentStorageBank];
-    gp_FramesKFIndex = g_ax_pFramesKFIndex[g_i_CurrentStorageBank];
-    gp_stKeyFrames = g_ax_pKeyFrames[g_i_CurrentStorageBank];
-    gp_stEvents = g_ax_pEvents[g_i_CurrentStorageBank];
-    gp_stMorphData = g_ax_pMorphData[g_i_CurrentStorageBank];
-    gp_stDeformations = g_ax_pDeformations[g_i_CurrentStorageBank];
+    gp_stA3dGENERAL = (tdstA3dGENERAL *)g_ax_pA3dGENERAL[g_i_CurrentStorageBank];
+    gp_a3_xVectors = (MTH3D_tdstVector *)g_ax_pVectors[g_i_CurrentStorageBank];
+    gp_a4_xQuaternions = (tdxSShortQuater4 *)g_ax_pQuaternions[g_i_CurrentStorageBank];
+    gp_stHierarchies = (tdstCouple *)g_ax_pHierarchies[g_i_CurrentStorageBank];
+    gp_stNTTO = (tdstNTTO *)g_ax_pNTTO[g_i_CurrentStorageBank];
+    gp_stOnlyFrames = (tdstOnlyFrame *)g_ax_pOnlyFrames[g_i_CurrentStorageBank];
+    gp_stChannels = (tdstChannel *)g_ax_pChannels[g_i_CurrentStorageBank];
+    gp_FramesNumOfNTTO = (unsigned short *)g_ax_pFramesNumOfNTTO[g_i_CurrentStorageBank];
+    gp_FramesKFIndex = (int *)g_ax_pFramesKFIndex[g_i_CurrentStorageBank];
+    gp_stKeyFrames = (tdstKeyFrame *)g_ax_pKeyFrames[g_i_CurrentStorageBank];
+    gp_stEvents = (tdstEvent *)g_ax_pEvents[g_i_CurrentStorageBank];
+    gp_stMorphData = (tdstMorphData *)g_ax_pMorphData[g_i_CurrentStorageBank];
+    gp_stDeformations = (tdstPLA_DeformationLink *)g_ax_pDeformations[g_i_CurrentStorageBank];
 }
 
 void fn_v_InitInterpol(void)

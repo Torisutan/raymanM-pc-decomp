@@ -1,6 +1,8 @@
 #include "NET/netshared.hpp"
 #include <stdlib.h>
 
+CUnknown00598480 *DAT_007661E4 = NULL;
+
 bool CUnknown00598460::FUN_005479E0(unsigned long ulTime)
 {
     if (abs((long)(ulTime - m_ulUnknownC)) >= m_ulUnknown10)

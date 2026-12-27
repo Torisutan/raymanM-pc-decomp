@@ -60,7 +60,7 @@ void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat)
 	}
 }
 
-unsigned long GLI_g_ulNbTextureNames;
+unsigned long GLI_g_ulNbTextureNames = 0;
 char GLI_g_a50_szTextureName[50][255];
 
 void FUN_00415740(struct GLI_tdstMaterial_ *p_stMaterial)
@@ -402,7 +402,6 @@ void __cdecl GLI_vRefreshAllCyclingTextures(MTH_tdxReal fCoef)
     gs_lActualRefreshNumberForScolledTextures = gs_lActualRefreshNumberForScolledTextures + 1;
 }
 
-extern float GLI_g_fFrequency;
 extern float g_AGO_AnimTimeScale;
 
 void FUN_00415150(ACP_tdxHandleOfMaterial hMaterial)
@@ -473,7 +472,7 @@ void FUN_00415150(ACP_tdxHandleOfMaterial hMaterial)
             if (g_bTakeCareOfAnimationCoordination)
             {
                 hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
-                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_fFrequency * g_AGO_AnimTimeScale;
+                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_stCaps.xRefreshRate * g_AGO_AnimTimeScale;
                 while (gs_fCoefOfMultiplicationForAnimatedTexture - g_BaseTimeForParticleAnimation > xDisplayTime)
                 {
                     g_BaseTimeForParticleAnimation += xDisplayTime;
@@ -488,12 +487,12 @@ void FUN_00415150(ACP_tdxHandleOfMaterial hMaterial)
                         }
                         hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
                     }
-                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_fFrequency * g_AGO_AnimTimeScale * 0.75f;
+                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_stCaps.xRefreshRate * g_AGO_AnimTimeScale * 0.75f;
                 }
             }
             else if (MTH_M_bGreaterZero(hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime))
             {
-                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_fFrequency;
+                xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_stCaps.xRefreshRate;
                 while (gs_fCoefOfMultiplicationForAnimatedTexture - hMaterial->xActualDisplayTimeSinceStartOfLastTexture > xDisplayTime)
                 {
                     hMaterial->xActualDisplayTimeSinceStartOfLastTexture += xDisplayTime;
@@ -501,7 +500,7 @@ void FUN_00415150(ACP_tdxHandleOfMaterial hMaterial)
                         hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stActualAnimatedTExtureNode->p_stNextDisplayNode;
                     else
                         hMaterial->p_stActualAnimatedTExtureNode = hMaterial->p_stFistAnimatedTExtureNode;
-                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_fFrequency;
+                    xDisplayTime = hMaterial->p_stActualAnimatedTExtureNode->xDisplayTime * GLI_g_stCaps.xRefreshRate;
                 }
             }
 
@@ -583,7 +582,7 @@ void FUN_00415570(struct GLI_tdstMaterial_ *p_stMaterial)
         {
             if ((float)ulU != 0.0f)
             {
-                dSpeedU = (float)dSpeedU / GLI_g_fFrequency * 0.001f;
+                dSpeedU = (float)dSpeedU / GLI_g_stCaps.xRefreshRate * 0.001f;
                 p_stStage->a2_fSpeedTrans[0] = p_stStage->a2_fDynamicTrans[0] = dSpeedU;
                 p_stStage->c_Flags |= 2;
             }
@@ -597,7 +596,7 @@ void FUN_00415570(struct GLI_tdstMaterial_ *p_stMaterial)
         {
             if ((float)ulV != 0.0f)
             {
-                dSpeedV = (float)dSpeedV / GLI_g_fFrequency * 0.001f;
+                dSpeedV = (float)dSpeedV / GLI_g_stCaps.xRefreshRate * 0.001f;
                 p_stStage->a2_fSpeedTrans[1] = p_stStage->a2_fDynamicTrans[1] = dSpeedV;
                 p_stStage->c_Flags |= 4;
             }
@@ -615,7 +614,7 @@ void FUN_00415570(struct GLI_tdstMaterial_ *p_stMaterial)
             {
                 if ((float)ulR != 0.0f)
                 {
-                    fAngle = fAngle / GLI_g_fFrequency * 0.001f;
+                    fAngle = fAngle / GLI_g_stCaps.xRefreshRate * 0.001f;
                     p_stStage->a2_fDynamicRot[0] = 1.0f;
                     p_stStage->a2_fDynamicRot[1] = 0.0f;
                     p_stStage->c_Flags |= 8;

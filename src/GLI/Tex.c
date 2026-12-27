@@ -19,7 +19,7 @@
 
 void *HMU_fn_p_vMalloc(unsigned long ulSize, long lHeap);
 void HMU_fn_vFree(void **p_vPointer, long lHeap);
-extern char g_szCDRomPath[];
+extern char g_szCdRomExePath[];
 void __cdecl FUN_00424CC0(GLI_tdstTexture *p_stTexture, unsigned char ucValue);
 #include "GAM/Specif/PC_GameITF.h"
 
@@ -170,7 +170,7 @@ void __cdecl GLI_fn_vOpenBigFileTextures(char *p_szArchivePath)
     if (GLI_g_hConcatTexturesFile == NULL)
     {
         strcpy(szOriginalPath, p_szArchivePath);
-        sprintf(p_szArchivePath, "%s\\%s", g_szCDRomPath, szOriginalPath);
+        sprintf(p_szArchivePath, "%s\\%s", g_szCdRomExePath, szOriginalPath);
         GLI_g_hConcatTexturesFile = FIL_fn_vOpenConcatFile(p_szArchivePath);
         while (GLI_g_hConcatTexturesFile == NULL)
         {
@@ -461,8 +461,7 @@ void FUN_0040F1F0(GLI_tdstTexture *p_stTexture, long lError, char *szText)
         FUN_00402EA0(szMessage, "Unknown texture name");
 }
 
-extern long          gs_lNumberOfTextureToCreate;
-extern unsigned long GLI_g_ulUnknown847368;
+long gs_lNumberOfTextureToCreate;
 extern unsigned char GLI_g_ucUnknown84B6A5;
 extern unsigned char FUN_00424BD0(D3DFORMAT eFormat);
 extern void FUN_0040E8E0(HRESULT hr);
@@ -480,7 +479,7 @@ void FUN_0040F250(long lNumber, long lTextureMode, int bReload)
 
     lNext = gs_lNumberOfTextureToCreate / 10;
     eFormat = D3DFMT_UNKNOWN;
-    bLod = GLI_g_ulUnknown847368 & 4;
+    bLod = GLI_g_stCaps.ulTextureCaps & 4;
     for (i = 0; i < 1024; i++)
     {
         if (GLI_gs_aDEFTableOfTextureMemoryChannels[i] != GLI_TEXIsUnallocated && GLI_gs_aDEFTableOfTextureAlreadyRead[i])

@@ -3,14 +3,16 @@
 
 extern "C"
 {
+#include "GAM/Always.h"
 extern struct tdstEngineObject_ *fn_p_stFindObjectByItsPersonalType(tdObjectType otPersonalType, HIE_tdxHandleToSuperObject p_stSuperObject);
 extern void fn_vKillAlwaysByPersonalType(tdObjectType otPersonalType);
 extern void FUN_004403d0(const char *szName, const char *szText);
-extern long *DAT_0061567C;
 extern unsigned long FUN_004e3ee0(MS_tdxHandleToStandardGame h_StandardGame);
 extern struct HIE_tdstSuperObject_ *FUN_0043eb50(unsigned long ulType, HIE_tdxHandleToSuperObject hWorld, HIE_tdxHandleToSuperObject hGenerator, long lUnknown2, MAT_tdstTransformation *p_stMatrix);
 extern int FUN_0049B730(void);
 }
+
+CUnknown006276B4 *DAT_006276B4 = NULL;
 
 CUnknown00544A40 *FUN_004A2760(CUnknown00544A40 *po_Bits, const MTH4D_tdstVector &r_stVector)
 {
@@ -260,7 +262,7 @@ CUnknown004A2F40::CUnknown004A2F40(CUnknown004A1F30 *po_Vars, HIE_tdxHandleToSup
 
     m_lAlways = p_stObject->h_StandardGame->otObjectPersonalType - 0x10000;
 
-    HIE_tdxHandleToSuperObject hGenerator = (HIE_tdxHandleToSuperObject)DAT_0061567C[m_lAlways];
+    HIE_tdxHandleToSuperObject hGenerator = (HIE_tdxHandleToSuperObject)g_stAlways.d_hAlwaysGenerator[m_lAlways];
     CUnknown005451A0           oBits(512);
     unsigned long              ulNbBits = po_Vars->FUN_004A1F30();
     MAT_tdstTransformation    *p_stMatrix = hPerso->hLocalMatrix;
@@ -302,7 +304,7 @@ CUnknown004A2F40::CUnknown004A2F40(unsigned long ulType, unsigned long ulId, CUn
 CUnknown004A2F40::~CUnknown004A2F40()
 {
     if (m_lAlways != -1)
-        DAT_0061567C[m_lAlways] = 0;
+        g_stAlways.d_hAlwaysGenerator[m_lAlways] = 0;
     if (m_p_ucData)
         HMU_fn_vFree((void **)&m_p_ucData, 1);
 }
@@ -311,11 +313,11 @@ bool CUnknown004A2F40::fv_bUnknownC(bool bUnknown)
 {
     if (m_lAlways != -1)
     {
-        DAT_0061567C[m_lAlways] = 0;
+        g_stAlways.d_hAlwaysGenerator[m_lAlways] = 0;
         m_lAlways = -1;
     }
     else if (m_p_stObject)
-        DAT_0061567C[m_p_stObject->h_StandardGame->otObjectPersonalType - 0x10000] = 0;
+        g_stAlways.d_hAlwaysGenerator[m_p_stObject->h_StandardGame->otObjectPersonalType - 0x10000] = 0;
     if (!bUnknown && m_p_stObject)
     {
         if (m_p_stObject->h_Unknown_2C->lUnknown00 & 8)

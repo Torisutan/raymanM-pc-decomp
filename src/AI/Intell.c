@@ -288,6 +288,14 @@ tdstNodeInterpret *__cdecl fn_p_stEvalBeginMacro(
     return ++p_stTree;
 }
 
+tdstNodeInterpret *fn_p_stEvalEndMacro(HIE_tdxHandleToSuperObject p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
+{
+  p_SuperObjPerso=p_SuperObjPerso;
+  M_Full_GetSetParam_ActionReturn(p_stValue, C_ACTION_ENGINE_CONTINUE);
+
+  return(++p_stTree);
+}
+
 /* 0x004EAB80 */
 tdstNodeInterpret* fn_p_stEvalComportRef(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)
 {

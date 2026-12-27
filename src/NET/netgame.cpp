@@ -1,7 +1,7 @@
 #include "NET/netgame.hpp"
 #include <winsock2.h>
 
-static char      *gs_szText = NULL;
+char             *g_szLocalAddress = NULL;
 CUnknown00595908 *g_poClient = NULL;
 
 bool __stdcall FUN_004A3E60(char *szText)
@@ -10,8 +10,8 @@ bool __stdcall FUN_004A3E60(char *szText)
 
     if (szText)
     {
-        gs_szText = (char *)FUN_0049CB30(129);
-        strncpy(gs_szText, szText, 129);
+        g_szLocalAddress = (char *)FUN_0049CB30(129);
+        strncpy(g_szLocalAddress, szText, 129);
     }
     if (WSAStartup(2, &stData))
         return false;
@@ -20,8 +20,8 @@ bool __stdcall FUN_004A3E60(char *szText)
 
 bool __stdcall FUN_004A3EB0(void)
 {
-    FUN_0049CB70(gs_szText);
-    gs_szText = NULL;
+    FUN_0049CB70(g_szLocalAddress);
+    g_szLocalAddress = NULL;
     if (WSACleanup())
         return false;
     return true;

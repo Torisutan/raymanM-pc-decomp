@@ -72,7 +72,7 @@ void SECT_fn_vAddSectorInList(HIE_tdstSuperObject* _hSectorSO)
     }
 }
 
-extern long DAT_005BC500;
+long DAT_005BC500 = 1;
 
 void FUN_0053DE90(void)
 {

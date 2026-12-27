@@ -49,6 +49,12 @@
 ACP_tdxBool   __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 
 
+
+unsigned long fn_ulStdGameSizeOf()
+{
+    return(sizeof(struct tdstStandardGame_));
+}
+
 /* 0x0042F3F0 */
 void __cdecl fn_vStdGameAlloc(struct tdstEngineObject_ *p_stObject)
 {

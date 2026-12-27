@@ -28,18 +28,18 @@
 void *HMU_fn_p_vMalloc(unsigned long ulSize, long lHeap);
 void HMU_fn_vFree(void **p_vPointer, long lHeap);
 
-IDirect3DVertexBuffer8  *GLI_g_p_stDynamicVertexBuffer;
-unsigned char            GLI_g_a2_bVertexBufferLocked[2];
-long                     GLI_g_lCurrentVertexBuffer;
-long                     GLI_g_lUnknown611254;
+IDirect3DVertexBuffer8  *GLI_g_p_stDynamicVertexBuffer = NULL;
+unsigned char            GLI_g_a2_bVertexBufferLocked[2] = {0};
+long                     GLI_g_lCurrentVertexBuffer = 0;
+long                     GLI_g_lUnknown611254 = 0;
 ISI_tdstColor           *GLI_g_p_stRLIForNextObjectToDraw;
-long                     GLI_g_lUnknown845220;
+extern struct GLD_tdstViewportAttributes_ *GLI_g_p_stQuadViewport;
 ACP_tdxHandleOfMaterial  GLI_g_hShadowMaterial;
-long                     GLI_g_lUnknown6021F0;
-long                     GLI_g_lUnknown5C0300;
+long                     GLI_g_lUnknown6021F0 = 0;
+long                     GLI_g_lUnknown5C0300 = 0;
 long                     GLI_g_lUnknown847AB0;
-long                     GLI_g_lUnknown5C02FC;
-long                     GLI_g_lUnknown5C02F8;
+long                     GLI_g_lUnknown5C02FC = 0;
+long                     GLI_g_lUnknown5C02F8 = 0;
 extern unsigned char     GLI_g_bHasStencil;
 
 long FUN_00412020(ACP_tdxHandleOfObject hObject, void *p_v, short xElement, short *d_xIndex, long lNbPoints, unsigned char ucParam);
@@ -49,14 +49,14 @@ void FUN_00412C40(short xElement, ACP_tdxHandleOfObject hObject);
 void FUN_00412E10(short xElement, ACP_tdxHandleOfObject hObject, char bNormals);
 void FUN_00413280(short xElement);
 long __cdecl FUN_00415530(ACP_tdxHandleOfMaterial _hMaterial);
-extern long              GLI_g_lUnknown5AE7FC;
+long              GLI_g_lUnknown5AE7FC = 100;
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS;
 long FUN_00412810(ACP_tdxHandleOfObject hObject);
 long FUN_00412850(ACP_tdxHandleOfObject hObject, short xElement);
 
 extern void *HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char ucAlign);
-extern struct GLI_tdstMaterial_ *GLI_g_CurrentSkinMaterial;
-extern long GLI_g_CurrentSkinIndex;
+struct GLI_tdstMaterial_ *GLI_g_CurrentSkinMaterial;
+long GLI_g_CurrentSkinIndex;
 extern long GLI_g_lDrawPriority;
 void FUN_00414B70(void);
 void FUN_00414BB0(void);
@@ -68,20 +68,20 @@ __inline unsigned char GLI_fn_bIsScaledMatrix(MAT_tdstTransformation *p)
     return (unsigned char)((p->eType == 4 || p->eType == 3 || p->eType == 7 || p->eType == 6 || p->eType == 8) ? 1 : 0);
 }
 
-extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
-extern long GLI_g_lNbVertexBuffers;
-extern char GLI_g_cCurrentVertexBuffers;
+IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[5][2];
+long GLI_g_lNbVertexBuffers;
+char GLI_g_cCurrentVertexBuffers = 0;
 extern DWORD GLI_g_ulVertexShader;
-extern unsigned long DAT_0084B5F4;
-extern long DAT_0084B5F8;
-extern long DAT_0084B5FC;
-extern unsigned long DAT_0084B608[2];
-extern unsigned long DAT_0084B610;
-extern long DAT_0084B614;
-extern long DAT_0084B618;
-extern long DAT_0084B61C;
-extern IDirect3DVertexBuffer8 *DAT_0084B648[2];
-extern unsigned long GLI_g_ulUnknown84738C;
+unsigned long DAT_0084B5F4;
+long DAT_0084B5F8;
+long DAT_0084B5FC;
+unsigned long DAT_0084B608[2];
+unsigned long DAT_0084B610;
+long DAT_0084B614;
+long DAT_0084B618;
+long DAT_0084B61C;
+IDirect3DVertexBuffer8 *DAT_0084B648[2];
+#include "GLI/Specif/PC_DevInfo.h"
 extern float GLI_g_a512_fUnknown84B720[];
 extern unsigned char FUN_0040E6D0(void);
 extern short ISI_fn_xGetNbVertexRLI(ACP_tdxHandleToRadiosity hRLI);
@@ -134,9 +134,6 @@ unsigned long FUN_004106A0(GEO_tdstElementIndexedTriangles *p_stElement)
     return ulNbVertices;
 }
 
-extern IDirect3DVertexBuffer8 *GLI_g_a2_p_stVertexBuffers[][2];
-extern long GLI_g_lNbVertexBuffers;
-extern char GLI_g_cCurrentVertexBuffers;
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern void FUN_0040E8E0(HRESULT hResult);
 extern DWORD GLI_g_ulVertexShader;
@@ -200,15 +197,15 @@ long FUN_00410960(GEO_tdstGeometricObject *p_stObj)
 extern struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
 void FUN_00414200(void *p_vElement, long lType);
 extern POS_tdstCompletePosition *g_p_stCurrentMatrix;
-extern MAT_tdstTransformation GLI_g_stInvertedCameraMatrix;
+MAT_tdstTransformation GLI_g_stInvertedCameraMatrix;
 extern void MAT_fn_vInvert(MAT_tdstTransformation *_hDest, MAT_tdstTransformation *_hSource);
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 void FUN_00414520(void);
 void FUN_00414440(GLI_tdstDrawMatrix *p_stMatrix);
 void FUN_00418720(void);
 extern float MAT_fn_xGetXScale(MAT_tdstTransformation *_hTransform);
-extern struct GLI_tdstMultiMaterial_ *GLI_g_p_stCurrentMultiMaterial;
-extern struct GLI_tdstMaterial_ *GLI_g_hDefaultMaterial;
+struct GLI_tdstMultiMaterial_ *GLI_g_p_stCurrentMultiMaterial;
+extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
 extern void GEO_vGetGameMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject, ACP_tdxIndex xElement, struct GMT_tdstGameMaterial_ **p_hMaterial);
 extern void GLI_vSetCurrentAnimatedTextureNumber(struct GLI_tdstMaterial_ *hMaterial, long lTextureNumber);
 extern void GLI_vLockAnimatedTexture(struct GLI_tdstMaterial_ *hMaterial);
@@ -234,10 +231,16 @@ extern long gs_CurrentNumberOfLightInViewport;
 
 long FUN_004131A0(struct GLI_tdstCamera_ *p_stCam);
 void FUN_00413910(GLI_tdstDrawSpriteList *p_stList);
-extern float GLI_g_stIdentityMatrix[4][4];
-extern unsigned char GLI_g_bDrawWithEdges;
-extern long GLI_g_lUnknown5AE7F0;
-extern long GLI_g_lUnknown5AE7F4;
+float GLI_g_stIdentityMatrix[4][4] =
+{
+    { 1.0f, 0.0f, 0.0f, 0.0f },
+    { 0.0f, 1.0f, 0.0f, 0.0f },
+    { 0.0f, 0.0f, 1.0f, 0.0f },
+    { 0.0f, 0.0f, 0.0f, 1.0f }
+};
+unsigned char GLI_g_bDrawWithEdges = 0;
+unsigned long GLI_g_ulUnknown5AE7F0 = 0xFFFF0000;
+float GLI_g_xUnknown5AE7F4 = 1.5f;
 extern void FUN_00412F60(struct IPO_tdstInstanciatedPhysicalObject_ *hIPO);
 extern void FUN_00417460(void);
 extern IDirect3DIndexBuffer8 *GLI_g_p_stSpriteIndexBuffer;
@@ -245,11 +248,11 @@ extern void FUN_0041F900(void);
 extern void FUN_00417B20(void);
 extern void FUN_00402EA0();
 unsigned long GLI_g_ulNbSpriteVertices;
-unsigned long GLI_g_ulFirstSpriteVertex;
+unsigned long GLI_g_ulFirstSpriteVertex = 0;
 GLI_tdstSpriteVertex *GLI_g_d_stSpriteVertices;
-struct GLI_tdstMaterial_ *GLI_g_hSpriteMaterial;
+struct GLI_tdstMaterial_ *GLI_g_hSpriteMaterial = NULL;
 unsigned char GLI_g_bDrawingSprites;
-struct GLI_tdstTexture_ *GLI_g_hSpriteTexture;
+struct GLI_tdstTexture_ *GLI_g_hSpriteTexture = NULL;
 void FUN_00414200(void *p_vElement, long lType);
 void FUN_00414440(GLI_tdstDrawMatrix *p_stMatrix);
 
@@ -276,7 +279,7 @@ long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, 
     long bFound;
     long lNbStages;
 
-    if (!GLI_g_ulUnknown84738C || !FUN_00410960(hObject) || p_stElement->ulUnknown2C || FUN_00415530(p_stElement->hVisualMaterial)
+    if (!GLI_g_stCaps.ulUnknown2C || !FUN_00410960(hObject) || p_stElement->ulUnknown2C || FUN_00415530(p_stElement->hVisualMaterial)
         || p_stElement->hVisualMaterial->ulMultiTextureType == 2)
         return 0;
     xNbMax = p_stElement->xUnknown32 == 0 ? (short)FUN_004106A0(p_stElement) : p_stElement->xUnknown32;
@@ -726,8 +729,8 @@ long FUN_00412850(ACP_tdxHandleOfObject hObject, short xElement)
 
 extern void FUN_0041D400(void);
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
-extern unsigned char gs_a300_bLightIsUsed[300];
-extern float GLI_g_xAmbientAdd;
+extern unsigned char g_ucTableOfActiveLightsForChar[300];
+float GLI_g_xAmbientAdd = 0.0f;
 extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *_p_stDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stSource);
 extern float MAT_fn_xGetMaxScale(MAT_tdstTransformation *_hTransform);
 extern void FUN_004173C0(struct GLI_tdstLight_ *p_stLight, void *p_vUnused, GEO_tdstColor *p_stColor);
@@ -741,9 +744,9 @@ extern unsigned char g_bHasTextureAnimationFinished;
 extern unsigned char g_bTakeCareOfAnimationCoordination;
 extern unsigned char g_bOneShotAnim;
 extern float g_BaseTimeForParticleAnimation;
-extern IDirect3DVertexBuffer8 *GLI_g_p_stScreenVertexBuffer;
-extern GLI_tdstScreenVertex *GLI_g_d_stScreenVertices;
-extern unsigned long GLI_g_ulNbScreenVertices;
+IDirect3DVertexBuffer8 *GLI_g_p_stScreenVertexBuffer = NULL;
+GLI_tdstScreenVertex *GLI_g_d_stScreenVertices;
+unsigned long GLI_g_ulNbScreenVertices;
 
 void FUN_00412C40(short xElement, ACP_tdxHandleOfObject hObject)
 {
@@ -917,9 +920,9 @@ void FUN_00413240(void *p_v)
     GLI_BIG_GLOBALS->pvUnknown_5A588 = p_v;
 }
 
-void FUN_00413260(short xElement, long lParam2, long lParam3)
+void FUN_00413260(short xElement, long lParam2, struct GLD_tdstViewportAttributes_ *p_stVpt)
 {
-    GLI_g_lUnknown845220 = lParam3;
+    GLI_g_p_stQuadViewport = p_stVpt;
     FUN_00413280(xElement);
 }
 
@@ -1310,9 +1313,9 @@ void FUN_00414680(void)
             GLI_g_stDeviceMaterial.Diffuse.r = 0.2f;
             GLI_g_stDeviceMaterial.Diffuse.g = 0.2f;
             GLI_g_stDeviceMaterial.Diffuse.b = 0.2f;
-            GLI_g_stDeviceMaterial.Emissive.r = (((unsigned long)GLI_g_lUnknown5AE7F0 >> 16) & 0xff) * 0.0039f;
-            GLI_g_stDeviceMaterial.Emissive.g = (((unsigned long)GLI_g_lUnknown5AE7F0 >> 8) & 0xff) * 0.0039f;
-            GLI_g_stDeviceMaterial.Emissive.b = ((unsigned long)GLI_g_lUnknown5AE7F0 & 0xff) * 0.0039f;
+            GLI_g_stDeviceMaterial.Emissive.r = ((GLI_g_ulUnknown5AE7F0 >> 16) & 0xff) * 0.0039f;
+            GLI_g_stDeviceMaterial.Emissive.g = ((GLI_g_ulUnknown5AE7F0 >> 8) & 0xff) * 0.0039f;
+            GLI_g_stDeviceMaterial.Emissive.b = (GLI_g_ulUnknown5AE7F0 & 0xff) * 0.0039f;
         }
         else
         {
@@ -1463,7 +1466,6 @@ void FUN_00414B70(void)
     }
 }
 
-extern unsigned long GLI_g_ulUnknown84738C;
 extern unsigned long AGO_g_ulNbLights;
 extern void FUN_00413000(ACP_tdxHandleOfObject hObject, void *p_v);
 extern void FUN_00429700(ACP_tdxHandleOfObject hObject, GEO_tdstElementIndexedTriangles *p_stElement, void *hRLI, float **d_p_xLightMap, short xNbVertex);
@@ -1557,7 +1559,7 @@ void FUN_00413AB0(void *p_vElement)
     bUpdateColors = 1;
     do
     {
-        if (!GLI_g_ulUnknown84738C && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((ulFormat = p_stBuffers->ulVertexFormat) & 0x40))
+        if (!GLI_g_stCaps.ulUnknown2C && GLI_BIG_GLOBALS->p_stObj && GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency && ((ulFormat = p_stBuffers->ulVertexFormat) & 0x40))
         {
             if (bUpdateColors == 1 && (!((float **)GLI_BIG_GLOBALS->p_stObj->d_dfVertexTransparency)[p_stElement->hVisualMaterial->a_stMultiMaterial[lPass].ulSetMaterialFunction] || GLI_BIG_GLOBALS->pvUnknown_5A590))
             {
@@ -1763,7 +1765,7 @@ void FUN_00415A70(void)
     long bAlpha;
 
     if (!(p_stGlobals->lDrawModeMask & 0x100) || p_stGlobals->hCurrentMaterial == NULL)
-        p_stGlobals->hCurrentMaterial = GLI_g_hDefaultMaterial;
+        p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
     FUN_00415150(p_stGlobals->hCurrentMaterial);
     if (p_stGlobals->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture && p_stGlobals->hCurrentMaterial->a_stMultiMaterial[0].pst_Texture->ucIsLoaded)
@@ -1790,7 +1792,7 @@ void FUN_00415B20(void)
     float xTmp;
 
     if (!(p_stGlobals->lDrawModeMask & 0x100) || p_stGlobals->hCurrentMaterial == NULL)
-        p_stGlobals->hCurrentMaterial = GLI_g_hDefaultMaterial;
+        p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
     FUN_00415150(p_stGlobals->hCurrentMaterial);
     FUN_0041D400();
@@ -1850,11 +1852,11 @@ void FUN_00415B20(void)
     p_stGlobals->GLI_stColorsMul.xB += GLI_g_xAmbientAdd;
 }
 
-void FUN_00416990(unsigned char bDrawWithEdges, long lParam1, long lParam2)
+void FUN_00416990(unsigned char bDrawWithEdges, unsigned long ulColor, float xParam)
 {
     GLI_g_bDrawWithEdges = bDrawWithEdges;
-    GLI_g_lUnknown5AE7F0 = lParam1;
-    GLI_g_lUnknown5AE7F4 = lParam2;
+    GLI_g_ulUnknown5AE7F0 = ulColor;
+    GLI_g_xUnknown5AE7F4 = xParam;
 }
 
 void FUN_004169B0(void)
@@ -1877,15 +1879,10 @@ void FUN_004169B0(void)
 }
 
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
-extern unsigned char gs_a300_bLightIsUsed[300];
-extern float GLI_g_xAmbientAdd;
 extern unsigned char g_bHasTextureAnimationFinished;
 extern unsigned char g_bTakeCareOfAnimationCoordination;
 extern unsigned char g_bOneShotAnim;
 extern float g_BaseTimeForParticleAnimation;
-extern IDirect3DVertexBuffer8 *GLI_g_p_stScreenVertexBuffer;
-extern GLI_tdstScreenVertex *GLI_g_d_stScreenVertices;
-extern unsigned long GLI_g_ulNbScreenVertices;
 
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight)
 {
@@ -1902,15 +1899,10 @@ long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight)
 }
 
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
-extern unsigned char gs_a300_bLightIsUsed[300];
-extern float GLI_g_xAmbientAdd;
 extern unsigned char g_bHasTextureAnimationFinished;
 extern unsigned char g_bTakeCareOfAnimationCoordination;
 extern unsigned char g_bOneShotAnim;
 extern float g_BaseTimeForParticleAnimation;
-extern IDirect3DVertexBuffer8 *GLI_g_p_stScreenVertexBuffer;
-extern GLI_tdstScreenVertex *GLI_g_d_stScreenVertices;
-extern unsigned long GLI_g_ulNbScreenVertices;
 
 __inline long GLI_fn_bLightTouchesObject(struct GLI_tdstLight_ *p_stLight)
 {
@@ -1942,7 +1934,7 @@ void FUN_004170A0(struct GLI_tdstLight_ **d_p_stLight, ACP_tdxHandleOfObject hOb
     FUN_00414520();
     for (i = 0; i < lNbLights; i++, d_p_stLight++)
     {
-        if ((*d_p_stLight)->b_lOnOff && (*d_p_stLight)->bValid && gs_a300_bLightIsUsed[i])
+        if ((*d_p_stLight)->b_lOnOff && (*d_p_stLight)->bValid && g_ucTableOfActiveLightsForChar[i])
         {
             switch ((*d_p_stLight)->lTypeOfLight)
             {
@@ -2320,15 +2312,10 @@ void FUN_00417650(void)
 }
 
 long __fastcall FUN_00417300(struct GLI_tdstLight_ *p_stLight);
-extern unsigned char gs_a300_bLightIsUsed[300];
-extern float GLI_g_xAmbientAdd;
 extern unsigned char g_bHasTextureAnimationFinished;
 extern unsigned char g_bTakeCareOfAnimationCoordination;
 extern unsigned char g_bOneShotAnim;
 extern float g_BaseTimeForParticleAnimation;
-extern IDirect3DVertexBuffer8 *GLI_g_p_stScreenVertexBuffer;
-extern GLI_tdstScreenVertex *GLI_g_d_stScreenVertices;
-extern unsigned long GLI_g_ulNbScreenVertices;
 
 void FUN_00417B60(void)
 {
@@ -2398,7 +2385,7 @@ void FUN_00417C70(GLI_tdstDrawQuad *p_stQuad)
     p_stGlobals->hCurrentMaterial->ulMaterialType = ulMaterialType;
 }
 
-extern GLI_tdstDrawQuad GLI_g_a1024_stDrawQuads[1024];
+GLI_tdstDrawQuad GLI_g_a1024_stDrawQuads[1024] = {0};
 extern unsigned long SCT_g_ulDisplayingAgos;
 
 static __inline void GLI_fn_vAddWorldQuad(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, MTH3D_tdstVector *p_stC, MTH3D_tdstVector *p_stD, struct GLI_tdstMaterial_ *hMaterial, unsigned long ulColor)
@@ -2502,7 +2489,7 @@ void FUN_00418720(void)
 }
 
 extern void FUN_00418720(void);
-extern long GLI_g_bTextureTransformSet;
+long GLI_g_bTextureTransformSet = 0;
 
 #define GLI_M_vTestSpriteVertices(_lNb) \
     if (((GLI_g_ulNbSpriteVertices + (_lNb)) & ~3) >= 4000) \
@@ -3463,8 +3450,16 @@ extern void FUN_0041D0D0(struct tdstFogParams_ *p_stFog);
         GLI_g_p_stD3DDevice->lpVtbl->SetRenderState(GLI_g_p_stD3DDevice, 22, _lMode); \
         GLI_g_stRenderStates.xCullMode = (_xMode); \
     }
-extern unsigned char GLI_g_ucDepthTestIsEqual;
-extern GLI_tdstDrawMatrix GLI_g_stTextureMatrix;
+unsigned char GLI_g_ucDepthTestIsEqual = 0;
+GLI_tdstDrawMatrix GLI_g_stTextureMatrix =
+{
+    {
+        { 1.0f, 0.0f, 0.0f, 0.0f },
+        { 0.0f, 1.0f, 0.0f, 0.0f },
+        { 0.0f, 0.0f, 1.0f, 0.0f },
+        { 0.0f, 0.0f, 0.0f, 1.0f }
+    }
+};
 #define GLI_M_vSetTextureFilterOnce(_lStage, _lState, _lField, _lValue) \
     if (GLI_g_a_stTextureStages[_lStage].a_lUnknown0[_lField] != (_lValue)) \
     { \
@@ -4239,10 +4234,10 @@ void FUN_0041F900(void)
 }
 
 #define GLI_C_lMaxObjectsInList 512
-extern unsigned char DAT_00879BF4;
-extern ACP_tdxHandleOfObject DAT_0087AC00[GLI_C_lMaxObjectsInList];
-extern void *DAT_0087A400[GLI_C_lMaxObjectsInList];
-extern void *DAT_00879C00[GLI_C_lMaxObjectsInList];
+unsigned char DAT_00879BF4;
+ACP_tdxHandleOfObject DAT_0087AC00[GLI_C_lMaxObjectsInList];
+void *DAT_0087A400[GLI_C_lMaxObjectsInList];
+void *DAT_00879C00[GLI_C_lMaxObjectsInList];
 #include "SPO.h"
 #include "HIE/HieSpObj.h"
 extern HIE_tdstSuperObject *SECT_hFatherSector;
@@ -4670,7 +4665,7 @@ void FUN_004226A0(unsigned long ulParam)
     long lR, lG, lB;
 
     if (!(p_stGlobals->lDrawModeMask & 0x100) || p_stGlobals->hCurrentMaterial == NULL)
-        p_stGlobals->hCurrentMaterial = GLI_g_hDefaultMaterial;
+        p_stGlobals->hCurrentMaterial = gs_hDefaultMaterial;
     p_stGlobals->lCurrentDrawMask = p_stGlobals->lDrawModeMask & p_stGlobals->hCurrentMaterial->ulMaterialType;
     FUN_00415150(p_stGlobals->hCurrentMaterial);
     FUN_004223A0(ulParam);

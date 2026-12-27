@@ -20,7 +20,7 @@
 #include "GAM.h"
 #include "MMG/Specif/PC_DscFile.h"
 
-extern unsigned int RND_BaseSeed;
+unsigned int RND_BaseSeed = 0;
 
 void RND_fn_vFirstInitRandom(void)
 {

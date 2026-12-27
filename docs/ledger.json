@@ -4844,7 +4844,7 @@
   "diffs": 0
  },
  "0x00424CF0": {
-  "name": "FUN_00424CF0",
+  "name": "fn_hGetVisualMaterialFromIndex",
   "src": "src/GLI/Specif/PC_TextureFormat.c",
   "len": 19,
   "verdict": "EXACT",
@@ -5152,7 +5152,7 @@
   "diffs": 0
  },
  "0x0042A490": {
-  "name": "FUN_0042A490",
+  "name": "CDAPFN0506_X_PLD_fn_vLoadFix",
   "src": "src/PLD/pld_call.c",
   "len": 30,
   "verdict": "EXACT",
@@ -9163,7 +9163,7 @@
   "diffs": 0
  },
  "0x00441B80": {
-  "name": "FUN_00441B80",
+  "name": "FON_fn_vFirstInit",
   "src": "src/GAM/GamSave2.c",
   "len": 20,
   "verdict": "EXACT",
@@ -23052,7 +23052,7 @@
  },
  "0x004A0420": {
   "name": "?_M_allocate_block@?$_String_base@DV?$CUnknownAllocator@D@@@_STL@@QAEXI@Z",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netonline.cpp",
   "len": 62,
   "verdict": "EXACT",
   "diffs": 0
@@ -28211,49 +28211,49 @@
  },
  "0x004CA5C0": {
   "name": "fn_p_stBatchSetPersoAtModulePosition",
-  "src": "src/AI/Procedu1.c",
+  "src": "src/AI/Procedur.c",
   "len": 248,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x004CA6C0": {
   "name": "fn_p_stBatchSetPersoOrientation",
-  "src": "src/AI/Procedu1.c",
+  "src": "src/AI/Procedur.c",
   "len": 224,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x004CA7A0": {
   "name": "fn_p_stBatchSynchroPersoWithPerso",
-  "src": "src/AI/Procedu1.c",
+  "src": "src/AI/Procedur.c",
   "len": 148,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x004CA840": {
   "name": "AI_vBatchProccessOrder",
-  "src": "src/AI/Procedu1.c",
+  "src": "src/AI/Procedur.c",
   "len": 95,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x004CA8A0": {
   "name": "AI_vProcessSetPersoAtModulePosition",
-  "src": "src/AI/Procedu1.c",
+  "src": "src/AI/Procedur.c",
   "len": 416,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x004CAA40": {
   "name": "AI_vProcessSetPersoOrientation",
-  "src": "src/AI/Procedu1.c",
+  "src": "src/AI/Procedur.c",
   "len": 253,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x004CAB40": {
   "name": "AI_vProcessSetPersoWithPerso",
-  "src": "src/AI/Procedu1.c",
+  "src": "src/AI/Procedur.c",
   "len": 137,
   "verdict": "EXACT",
   "diffs": 0
@@ -35490,7 +35490,7 @@
   "diffs": 0
  },
  "0x0050CDD0": {
-  "name": "GEO_vSetGameMaterialOfIndexedTriangles",
+  "name": "GEO_vSetVisualMaterialOfIndexedTriangles",
   "src": "src/GEO/Element.c",
   "len": 22,
   "verdict": "EXACT",
@@ -40627,6 +40627,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00547AC0": {
+  "name": "CUnknown00598678::fv_bUnknown24",
+  "src": "src/NET/netclient.cpp",
+  "len": 4,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00547AD0": {
   "name": "CUnknown00598480::fv_lUnknown38",
   "src": "src/NET/netclient.cpp",
@@ -40853,28 +40860,28 @@
  },
  "0x005486C0": {
   "name": "CUnknown0059852C::~CUnknown0059852C",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlanway.cpp",
   "len": 35,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x005486F0": {
   "name": "CUnknown0059852C::fv_vUnknown4",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlanway.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00548700": {
   "name": "CUnknown0059852C::fv_vUnknown8",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlanway.cpp",
   "len": 8,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00548710": {
   "name": "??_GCUnknown0059852C@@UAEPAXI@Z",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlanway.cpp",
   "len": 44,
   "verdict": "EXACT",
   "diffs": 0
@@ -41411,6 +41418,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0054BED0": {
+  "name": "?erase@?$_Rb_tree@KU?$pair@$$CBKPAVCUnknown0054AC50@@@_STL@@U?$_Select1st@U?$pair@$$CBKPAVCUnknown0054AC50@@@_STL@@@2@U?$less@K@2@V?$CUnknownAllocator@U?$pair@$$CBKPAVCUnknown0054AC50@@@_STL@@@@@_STL@@QAEXU?$_Rb_tree_iterator@U?$pair@$$CBKPAVCUnknown0054AC50@@@_STL@@U?$_Nonconst_traits@U?$pair@$$CBKPAVCUnknown0054AC50@@@_STL@@@2@@2@@Z",
+  "src": "src/NET/netsharedserver.cpp",
+  "len": 65,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0054BF20": {
   "name": "??0?$_Rb_tree_base@KV?$CUnknownAllocator@K@@@_STL@@QAE@ABV?$CUnknownAllocator@K@@@Z",
   "src": "src/NET/netsharedserver.cpp",
@@ -41548,6 +41562,20 @@
   "name": "?_M_range_initialize@?$basic_string@DV?$char_traits@D@_STL@@V?$CUnknownAllocator@D@@@_STL@@AAEXPAD0Uforward_iterator_tag@2@@Z",
   "src": "src/NET/netsharedserver.cpp",
   "len": 102,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054C980": {
+  "name": "??RtdstUnknownDelete@@QAEXAAU?$pair@$$CBKPAUtdstUnknown00548C80@@@_STL@@@Z",
+  "src": "src/NET/netsharedserver.cpp",
+  "len": 42,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0054C9B0": {
+  "name": "tdstUnknown00548C80::~tdstUnknown00548C80",
+  "src": "src/NET/netsharedserver.cpp",
+  "len": 29,
   "verdict": "EXACT",
   "diffs": 0
  },
@@ -42316,28 +42344,28 @@
  },
  "0x0054F380": {
   "name": "CUnknown00598750::CUnknown00598750",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlocalway.cpp",
   "len": 108,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0054F3F0": {
   "name": "??_GCUnknown00598750@@UAEPAXI@Z",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlocalway.cpp",
   "len": 44,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0054F420": {
   "name": "CUnknown00598750::~CUnknown00598750",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlocalway.cpp",
   "len": 71,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0054F470": {
   "name": "CUnknown00598750::fv_vUnknown4",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlocalway.cpp",
   "len": 26,
   "verdict": "EXACT",
   "diffs": 0
@@ -42351,35 +42379,35 @@
  },
  "0x0054F4A0": {
   "name": "CUnknown00598750::fv_vUnknown14",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlocalway.cpp",
   "len": 98,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0054F510": {
   "name": "CUnknown00598750::fv_vUnknown20",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlocalway.cpp",
   "len": 45,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0054F540": {
   "name": "CUnknown00598750::fv_vUnknown28",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlocalway.cpp",
   "len": 45,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0054F570": {
   "name": "CUnknown00598750::FUN_0054F570",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlocalway.cpp",
   "len": 98,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0054F5E0": {
   "name": "?_M_fill_insert@?$vector@EV?$CUnknownAllocator@E@@@_STL@@QAEXPAEIABE@Z",
-  "src": "src/NET/netlocal.cpp",
+  "src": "src/NET/netlocalway.cpp",
   "len": 489,
   "verdict": "EXACT",
   "diffs": 0
@@ -43865,6 +43893,13 @@
   "name": "_STL::__copy_trivial",
   "src": "src/NET/netgamedata.cpp",
   "len": 45,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00555300": {
+  "name": "clInternetSocket::FUN_00555300",
+  "src": "src/NET/netgamesocket.cpp",
+  "len": 4,
   "verdict": "EXACT",
   "diffs": 0
  },

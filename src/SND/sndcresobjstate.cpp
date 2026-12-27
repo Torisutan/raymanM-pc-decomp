@@ -3,6 +3,8 @@
 
 using namespace usnd;
 
+unsigned int usnd::CResObjState::ms_uiNextInstanceId = 0;
+
 /* 0x00481EF0 */
 usnd::CResObjState::CResObjState(void) : m_poObj(0), m_bRes3D(true), m_bUnknown18(true), m_bParentCmds(false), m_poNext(0), m_poPrev(0), m_iNbRefs(0)
 {

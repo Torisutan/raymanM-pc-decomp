@@ -68,17 +68,19 @@ void __cdecl FUN_00424CD0(GLI_tdstTexture *p_stTexture, unsigned char ucValue)
     p_stTexture->ucUnknown6 = ucValue;
 }
 
-static char g_szUnknown00847240[260];
-extern void **DAT_006152A8;
+char g_szUnknown00847240[260];
+
+struct GLI_tdstMaterial_ **GLI_g_pArrayOfVisualMaterial = NULL;
+unsigned long GLI_g_ulNumberOfVisualMaterials = 0;
 
 char *FUN_00424CE0(void)
 {
     return g_szUnknown00847240;
 }
 
-void *FUN_00424CF0(unsigned short uwIndex)
+struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short uwIndex)
 {
-    return DAT_006152A8[uwIndex];
+    return GLI_g_pArrayOfVisualMaterial[uwIndex];
 }
 
 /* 0x00424D10 */

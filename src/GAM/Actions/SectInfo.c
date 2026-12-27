@@ -78,6 +78,12 @@ ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject);
 void __cdecl fn_vInsertLightInSectorList(HIE_tdstSuperObject *hSector, HIE_tdstSuperObject *hCharacter);
 
 
+void fn_vSectInfoCopyClone(struct tdstEngineObject_ * _p_stObjectDest,struct tdstEngineObject_ * _p_stObjectSrc)
+{
+
+
+}
+
 
 unsigned long fn_ulSectInfoSizeOf(void)
 {
@@ -116,19 +122,19 @@ void fn_vSectInfoFree(tdstEngineObject* p_stObject)
 
 
 
-typedef struct PLD_tdstFixInfo_
+typedef struct _tdstFixInfo_
 {
 	unsigned long ulNbObject;
-	struct tdstEngineObject_ *a_p_stObject[1];
-} PLD_tdstFixInfo;
-extern PLD_tdstFixInfo g_stFixInfo;
+	struct tdstEngineObject_ *a20_stObjects[20];
+} _tdstFixInfo;
+extern _tdstFixInfo g_stFixInfo;
 ACP_tdxBool __cdecl fn_bIsInFix(struct tdstEngineObject_ *p_stObject)
 {
 	unsigned long ulI;
 
 	for (ulI = 0; ulI < g_stFixInfo.ulNbObject; ulI++)
 	{
-		if (g_stFixInfo.a_p_stObject[ulI] == p_stObject)
+		if (g_stFixInfo.a20_stObjects[ulI] == p_stObject)
 			return TRUE;
 	}
 	return FALSE;

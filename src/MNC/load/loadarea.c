@@ -27,10 +27,10 @@ typedef struct MNC_tdstOldLinks_
     unsigned long u32NbLinks;
 } MNC_tdstOldLinks;
 
-extern MNC_tdstOldLinks g_a_stOldLinkPointers[];
-extern char *g_a_pcAreaBasePointers[];
-extern char *g_a_pcEndOfArea[];
-extern char g_szCDRomPath[];
+MNC_tdstOldLinks g_a_stOldLinkPointers[100];
+char *g_a_pcAreaBasePointers[100];
+char *g_a_pcEndOfArea[100];
+extern char g_szCdRomExePath[];
 
 typedef struct MNC_tdstPointer_
 {
@@ -75,7 +75,7 @@ char *MNC_fn_pcLoadArea(char *_szAreaName, long _u32AreaId)
         char szSaved[256];
 
         strcpy(szSaved, szFilename);
-        sprintf(szFilename, "%s\\%s", g_szCDRomPath, szSaved);
+        sprintf(szFilename, "%s\\%s", g_szCdRomExePath, szSaved);
         fh = open(szFilename, _O_BINARY);
         while (fh == -1)
         {
@@ -120,7 +120,7 @@ char *MNC_fn_pcLoadArea(char *_szAreaName, long _u32AreaId)
         char szSaved[256];
 
         strcpy(szSaved, szFilename);
-        sprintf(szFilename, "%s\\%s", g_szCDRomPath, szSaved);
+        sprintf(szFilename, "%s\\%s", g_szCdRomExePath, szSaved);
         fh = open(szFilename, _O_BINARY);
         while (fh == -1)
         {

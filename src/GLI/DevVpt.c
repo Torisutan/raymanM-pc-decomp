@@ -71,7 +71,7 @@ unsigned long        GLD_RenderingCounter = 0;
 static unsigned long g_bGLDSwapInProgress = 0;
 static unsigned long g_bGLDBlockSwaping = 0;
 unsigned long        GLI_g_ulFrameLength = 0;
-static unsigned long GLD_PC_s_ulBackgroundColor = 0;
+long                 GLI_gs_lBackGroundColor = 0;
 static unsigned char g_ucDftSynchro = 0;
 static float         GLD_g_fTimerRatio = 0;
 static unsigned long GLD_PC_s_bSmoothWaitArmed = 0;
@@ -81,6 +81,7 @@ static unsigned long GLD_PC_s_ulSmoothWaitFrames = 0;
 
 
 #include "GLI/Specif/PC_DevInfo.h"
+tdstGliCaps GLI_g_stCaps;
 
 
 
@@ -324,7 +325,7 @@ static BOOL fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP );
 
 BOOL GLD_bClearViewportWithChoice(GLD_tdhDevice hDev_unused, GLD_tdhViewport hViewport_unused, short choice)
 {
-    FUN_0040E320(choice & 2, choice & 1, GLD_PC_s_ulBackgroundColor);
+    FUN_0040E320(choice & 2, choice & 1, GLI_gs_lBackGroundColor);
     return 1;
 }
 
@@ -833,12 +834,11 @@ unsigned long __cdecl GLI_fn_lDisplayModeHeight(void);
 extern long FUN_0040E530(HWND hWnd);
 extern void FUN_0040E300(long lParam1, long lParam2);
 extern void FUN_00402EA0(long lParam);
-extern unsigned long GLI_g_ulUnknown847364;
 
 
 unsigned long FUN_0040D7F0(void)
 {
-    return (GLI_g_ulUnknown847364 >> 3) & 1;
+    return (GLI_g_stCaps.ulDriverCaps >> 3) & 1;
 }
 
 

@@ -17,7 +17,7 @@
 #include "AI/List.h"
 #include "GLI/Init_Gli.h"
 
-static MTH_tdxReal				        GEO_g_xZFar;
+MTH_tdxReal				        GEO_g_xZFar = MTH_C_ZERO;
 static MTH_tdxReal				        GEO_g_xZFarTransparencyZone = MTH_M_xLongToReal(10);
 static MTH_tdxReal                     GEO_g_xOoZFarTransparencyZone = MTH_M_xConstFloatToReal(0.1f);
 
@@ -416,7 +416,7 @@ long GEO_lCullingSphere(
         &stCombined, p_stMatrix, _lCullingresult);
 }
 
-extern struct GLI_tdstMaterial_ *DAT_0078A9F8;
+struct GLI_tdstMaterial_ *DAT_0078A9F8;
 extern void GLI_xCreateMaterial(struct GLI_tdstMaterial_ **);
 
 void FUN_0050ED10(void)

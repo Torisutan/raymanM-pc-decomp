@@ -31,8 +31,8 @@
 
 #include "GAM/Actions/cineinfo.h"
 
-extern float g_DistanceWaypointMin;
-extern float g_DistanceWaypointMax;
+float g_DistanceWaypointMin = 0.0f;
+float g_DistanceWaypointMax = 0.0f;
 
 void FUN_004E8510(void)
 {

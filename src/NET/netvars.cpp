@@ -64,6 +64,14 @@ bool CUnknown00595640::fv_bUnknown4(void)
     return false;
 }
 
+void CUnknown00595640::fv_vUnknown8(CUnknown00544A40 *po_Bits)
+{
+}
+
+void CUnknown00595640::fv_vUnknownC(CUnknown00544800 *po_Bits)
+{
+}
+
 CUnknown0049BB30::CUnknown0049BB30(CUnknown00595640 *po_Value, unsigned long ulVarId, CUnknown005480F0 oFlag, unsigned char ucNumber, int iUnknown14, int iTimeOut)
     : CUnknown004A2060(ulVarId, oFlag, ucNumber, iUnknown14, iTimeOut), m_poValue(po_Value)
 {
@@ -84,6 +92,11 @@ void CUnknown0049BB30::fv_vUnknown4(CUnknown00544A40 *po_Bits)
     m_poValue->fv_vUnknown8(po_Bits);
 }
 
+void CUnknown0049BB30::fv_vUnknown8(CUnknown00544800 *po_Bits)
+{
+    m_poValue->fv_vUnknownC(po_Bits);
+}
+
 CUnknown0049BB30::~CUnknown0049BB30()
 {
     if (m_poValue)
@@ -95,11 +108,21 @@ CUnknown0049BC00::CUnknown0049BC00(CUnknown00595640 *po_Value, unsigned long ulV
 {
 }
 
+int CUnknown0049BC00::fv_iUnknown10(void)
+{
+    return m_poValue->fv_iUnknown0();
+}
+
 bool CUnknown0049BC00::fv_bHasChanged(void)
 {
     if (m_bUnknown21)
         return m_poValue->fv_bUnknown4();
     return false;
+}
+
+void CUnknown0049BC00::fv_vUnknown4(CUnknown00544A40 *po_Bits)
+{
+    m_poValue->fv_vUnknown8(po_Bits);
 }
 
 void CUnknown0049BC00::fv_vUnknown8(CUnknown00544800 *po_Bits)

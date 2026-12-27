@@ -1,6 +1,8 @@
 #include "NET/netshared.hpp"
 #include <stdlib.h>
 
+CUnknown007661E0 *DAT_007661E0 = NULL;
+
 CUnknown007661E0::CUnknown007661E0(int iUnknown) : m_iUnknown48(iUnknown)
 {
     DAT_007661E0 = this;

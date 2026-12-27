@@ -3,6 +3,8 @@
 
 void __stdcall FUN_0049E310(char *szName, int iId, int, int iUnknown20, int iUnknown24, int iUnknown28, int iUnknown2C, char *szUnknown30, int iUnknown3C, char *szUnknown40, char *szUnknown4C, char *);
 
+CUnknown005956FC *DAT_006276AC = NULL;
+
 #define M_poOnline CUnknown0049E590::fn_poGetInlined()
 
 tdstUnknown0049DC80 *FUN_0049DC80(int iError)

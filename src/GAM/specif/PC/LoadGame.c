@@ -6,9 +6,9 @@
 #include "FIL/Specif/PC_File.h"
 
 extern unsigned char g_cIsLevelOk;
-extern long DAT_0061562C;
-extern long DAT_00615630;
-extern unsigned char DAT_00879BB0;
+extern long g_iSoundOnHD;
+extern long g_iComplete;
+unsigned char DAT_00879BB0;
 
 extern char *GAM_PC_fn_szGetCmdLine(void);
 extern void FUN_0049CDC0(void);
@@ -78,30 +78,32 @@ void FUN_0042DAC0(char *szSection, char *szKey, char *szValue)
     WritePrivateProfileStringA(szSection, szKey, szValue, szIniFile);
 }
 
+char g_szUnknown00879AA0[256];
+
 char *FUN_0042DB40(void)
 {
-    static char szTexturesFile[256];
     char szIniFile[260];
     char szSection[256];
 
     GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
     strcat(szIniFile, "/UbiSoft/Ubi.ini");
     strcpy(szSection, "RaymanM");
-    GetPrivateProfileStringA(szSection, "TexturesFile", "", szTexturesFile, 255, szIniFile);
-    return szTexturesFile;
+    GetPrivateProfileStringA(szSection, "TexturesFile", "", g_szUnknown00879AA0, 255, szIniFile);
+    return g_szUnknown00879AA0;
 }
+
+char g_szUnknown00879980[256];
 
 char *FUN_0042DBE0(void)
 {
-    static char szVignettesFile[256];
     char szIniFile[260];
     char szSection[256];
 
     GetWindowsDirectoryA(szIniFile, sizeof(szIniFile));
     strcat(szIniFile, "/UbiSoft/Ubi.ini");
     strcpy(szSection, "RaymanM");
-    GetPrivateProfileStringA(szSection, "VignettesFile", "", szVignettesFile, 255, szIniFile);
-    return szVignettesFile;
+    GetPrivateProfileStringA(szSection, "VignettesFile", "", g_szUnknown00879980, 255, szIniFile);
+    return g_szUnknown00879980;
 }
 
 void GAM_fn_vReadUbiIniFileForGame(void)
@@ -128,9 +130,9 @@ void GAM_fn_vReadUbiIniFileForGame(void)
     GetPrivateProfileStringA(szSection, "TexturesMem", "Agp", szValue, 255, szIniFile);
     GLI_PC_fn_vParseTexturesMemIni(szValue);
     GetPrivateProfileStringA(szSection, "SoundOnHD", "0", szValue, 260, szIniFile);
-    sscanf(szValue, "%d", &DAT_0061562C);
+    sscanf(szValue, "%d", &g_iSoundOnHD);
     GetPrivateProfileStringA(szSection, "Complete", "1", szValue, 260, szIniFile);
-    sscanf(szValue, "%d", &DAT_00615630);
+    sscanf(szValue, "%d", &g_iComplete);
     DAT_00879BB0 = 0;
     GetPrivateProfileStringA(szSection, "StartDirectory", "Gamedata", szValue, 260, szIniFile);
     fn_vSetGameDataPath(szValue);

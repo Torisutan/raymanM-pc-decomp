@@ -116,7 +116,7 @@ extern void CAM_fn_vSetMirrorFlag(struct tdstCineinfo_* _hCineinfo, unsigned cha
 extern unsigned char CAM_fn_bGetMirrorFlag(struct tdstCineinfo_* _hCineinfo);
 extern HIE_tdxHandleToSuperObject fn_hGetDebugCamera(long index);
 extern void CAM_fn_vAssignCameraToAViewport(long, HIE_tdxHandleToSuperObject);
-extern unsigned char DAT_008528CC;
+unsigned char DAT_008528CC;
 
 static char gs_a256_cUnknown00626368[256] = {0};
 unsigned char g_ucDebugCamera = 0;
@@ -188,6 +188,8 @@ void FUN_0043F440(void)
         g_ucDebugCamera = 0;
     }
 }
+
+void (*a_p_fnCheatCodeFonction[PRF_C_lMaxNbCheatCodeVariable])(void) = {NULL, fnIncDeltaTime, fnInvertPad, fnRandomPad};
 
 void FUN_004403a0(void);
 void fn_vEngineReadInput(void)

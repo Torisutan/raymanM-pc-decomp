@@ -14,13 +14,13 @@
 extern void SAV2_fn_vFreeAnElement(SAV2_tdstElement* p_stElement);
 extern void SAV2_fn_vSetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
 extern void SAV2_fn_xGetAValueAtIndex(char* p_szElementName, unsigned int ulElementNumber, void* p_stParam);
-extern FIL_tdxHandleToFileNameList SAV2_g_hExistSaveOnDisk;
-extern unsigned char SAV2_ExitCode;
+FIL_tdxHandleToFileNameList SAV2_g_hExistSaveOnDisk = NULL;
+unsigned char SAV2_ExitCode = 0;
 extern SAV2_tdeDataType SAV2_fn_eGiveElementTypeFromAIType(tdeVariableType _eIAType);
 extern void FUN_004406e0(void *p_vData);
 unsigned char g_ucSAV2ModuleId = 0xFF;
-extern unsigned char SAV2_g_ulSizeByType[7];
-extern SAV2_tdstList SAV2_g_stList;
+unsigned char SAV2_g_ulSizeByType[7];
+SAV2_tdstList SAV2_g_stList;
 extern void* SAV2_fn_p_vMalloc(unsigned int ulSize);
 extern void FUN_004408b0(SAV2_tdstElement *p_stElement, unsigned char bStatic, unsigned char bSave, unsigned char ucType);
 extern unsigned char FUN_004408d0(SAV2_tdstElement *p_stElement);
@@ -824,12 +824,12 @@ int SAV2_LastError(void)
     return !SAV2_ExitCode;
 }
 
-extern unsigned char DAT_005AFF38;
+extern unsigned char g_ucFONModuleId;
 
-void FUN_00441B80(void)
+void FON_fn_vFirstInit(void)
 {
-    if (DAT_005AFF38 == 0xFF)
-        DAT_005AFF38 = Erm_fn_ucInitErrMsg();
+    if (g_ucFONModuleId == 0xFF)
+        g_ucFONModuleId = Erm_fn_ucInitErrMsg();
 }
 
 void FUN_00441BA0(void)

@@ -25,7 +25,7 @@ long __cdecl GLI_xIsGliInit(void)
 }
 
 #undef _DLL
-extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS;
+GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS;
 extern IDirect3DDevice8 *GLI_g_p_stD3DDevice;
 extern void *HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char ucAlign);
 extern void FUN_00402EA0();
@@ -37,12 +37,11 @@ extern long FUN_0040DDB0(HWND hWnd, long bFullScreen, unsigned long ulWidth, uns
 extern unsigned long fn_ulTimerTickPerSecond(short xType);
 extern void fn_vInitFrameLenght(void);
 extern void GLI_vIniTextRead(void);
-extern struct GLI_tdstMaterial_ *GLI_g_hDefaultMaterial;
-extern float GLI_g_fFrequency;
-extern unsigned long GLI_g_ulUnknown847364;
-extern long GLI_g_lUnknown84BF20;
+extern struct GLI_tdstMaterial_ *gs_hDefaultMaterial;
+#include "GLI/Specif/PC_DevInfo.h"
+long GLI_g_lUnknown84BF20;
 long GLI_g_bFirstInit = 1;
-unsigned long GLI_g_ulTicksPerFrame = 0;
+extern unsigned long GLI_g_ulFrameLength;
 HWND GLI_g_hWnd = NULL;
 void FUN_0040DCC0(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned long ulHeight, unsigned long ulBPP);
 
@@ -66,8 +65,8 @@ void __cdecl GLI_xInitGli(void)
             GLI_BIG_GLOBALS->pvUnknown_5A664 = NULL;
             GLI_BIG_GLOBALS->pvUnknown_5A58C = NULL;
             GLI_g_lUnknown84BF20 = 0;
-            GLI_xCreateMaterial(&GLI_g_hDefaultMaterial);
-            GLI_Material_fn_lSetTextureOp(GLI_g_hDefaultMaterial, 0, 2);
+            GLI_xCreateMaterial(&gs_hDefaultMaterial);
+            GLI_Material_fn_lSetTextureOp(gs_hDefaultMaterial, 0, 2);
             GLI_vIniTextRead();
             GLI_vInitWaterplaneModule();
             FUN_00402EA0();
@@ -76,12 +75,12 @@ void __cdecl GLI_xInitGli(void)
         FUN_0040DCC0((HWND)FUN_004013E0(), GLI_fn_lIsFullScreenMode(), GLI_fn_lDisplayModeWidth(), GLI_fn_lDisplayModeHeight(), GLI_fn_lDisplayModeBPP());
         if (GLI_g_bFirstInit)
             GLI_g_bFirstInit = 0;
-        if (GLI_g_fFrequency < 40.0f || GLI_g_fFrequency >= 210.0f)
+        if (GLI_g_stCaps.xRefreshRate < 40.0f || GLI_g_stCaps.xRefreshRate >= 210.0f)
         {
-            GLI_g_fFrequency = 60.0f;
-            GLI_g_ulUnknown847364 |= 0x40;
+            GLI_g_stCaps.xRefreshRate = 60.0f;
+            GLI_g_stCaps.ulDriverCaps |= 0x40;
         }
-        GLI_g_ulTicksPerFrame = (unsigned long)(fn_ulTimerTickPerSecond(1) / GLI_g_fFrequency);
+        GLI_g_ulFrameLength = (unsigned long)(fn_ulTimerTickPerSecond(1) / GLI_g_stCaps.xRefreshRate);
         fn_vInitFrameLenght();
         g_lGliInit = 1;
         FUN_00424230();
@@ -99,7 +98,7 @@ void __cdecl GLI_vCloseGli(void)
     }
 }
 
-extern float GLI_g_a512_fUnknown84B720[];
+float GLI_g_a512_fUnknown84B720[512];
 extern long FUN_0040EC40(GLI_tdstTexture *p_stTexture, char *szFileName, void *pBuffer);
 extern void FUN_00424CD0(GLI_tdstTexture *p_stTexture, unsigned char ucValue);
 
@@ -187,7 +186,7 @@ typedef struct GLI_tdstDisplayMode_
     long          lBitsPerPixel;
 } GLI_tdstDisplayMode;
 
-GLI_tdstDeviceMode         GLI_g_stDeviceMode;
+GLI_tdstDeviceMode         GLI_g_stDeviceMode = {0};
 long                       GLI_g_bDeviceFullScreen = 1;
 D3DMATERIAL8               GLI_g_stDeviceMaterial;
 extern IDirect3D8         *GLI_g_p_stD3D;
@@ -304,7 +303,7 @@ long FUN_0040DDB0(HWND hWnd, long bFullScreen, unsigned long ulWidth, unsigned l
         D3DDISPLAYMODE stDeviceMode;
 
         GLI_g_p_stD3DDevice->lpVtbl->GetDisplayMode(GLI_g_p_stD3DDevice, &stDeviceMode);
-        GLI_g_fFrequency = (float)stDeviceMode.RefreshRate;
+        GLI_g_stCaps.xRefreshRate = (float)stDeviceMode.RefreshRate;
     }
     FUN_00424B70();
     return 0;

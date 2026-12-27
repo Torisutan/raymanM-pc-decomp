@@ -37,7 +37,7 @@ void fn_vStartLipsSynchro(HIE_tdxHandleToSuperObject hSOM,tdxHandleOfLipsSynchro
 	fn_v3dDataSetCurrentSynchroFrame(M_GetMSHandle(hSOM,3dData),0);
 
 	pEvt.pstPtr=hLipsTable->p_stSndEvent;
-	lSoundHandle=SND_fn_s32SendRequestSound((long)hSOM,-1,g_lSoundObjectTypeLipsSynchro,pEvt,0,NULL);
+	lSoundHandle=SND_fn_s32SendRequestSound((long)hSOM,-1,g_lSoundObjectTypeVoice,pEvt,0,NULL);
 	fn_vSetSoundHandle(hLipsTable,lSoundHandle);
 
 	hLipsTable->iIndex=-1;
@@ -100,9 +100,9 @@ short fn_vGetLipsSynchObject(HIE_tdxHandleToSuperObject hSOM,short wChannelNumbe
 
 	if ((uwLipsFrame>fn_lLSGetNumberOfFrame(hLipsTable))||(xSndTime==SND_C_POS_ENDED)||(xSndTime==SND_C_POS_UNKNOWN))
 	{
-		SND_fn_vKillObjectSound2((long)hSOM,g_lSoundObjectTypeLipsSynchro);
+		SND_fn_vKillObjectSound2((long)hSOM,g_lSoundObjectTypeVoice);
 		for (hChild=hSOM->hFirstElementDyn;hChild!=NULL;hChild=hChild->hNextBrotherDyn)
-			SND_fn_vKillObjectSound2((long)hChild,g_lSoundObjectTypeLipsSynchro);
+			SND_fn_vKillObjectSound2((long)hChild,g_lSoundObjectTypeVoice);
 
 		hLipsTable->iIndex=-1;
 		fn_v3dDataSetLipsTable(M_GetMSHandle(hSOM,3dData),NULL);
@@ -179,7 +179,7 @@ void fn_vStopLipsSynchro(HIE_tdxHandleToSuperObject hSOM)
 	if (hLipsTable)
 	{
 
-		SND_fn_vKillObjectSound2((long)hSOM,g_lSoundObjectTypeLipsSynchro);
+		SND_fn_vKillObjectSound2((long)hSOM,g_lSoundObjectTypeVoice);
 	}
 	fn_v3dDataSetLipsTable(M_GetMSHandle(hSOM,3dData),NULL);
 }

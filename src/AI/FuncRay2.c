@@ -28,8 +28,8 @@
 #include "SCT/SectExt.h"
 #include "AI/AI_Struc.h"
 
-extern float g_DistanceActMin;
-extern float g_DistanceActMax;
+float g_DistanceActMin = 0.0f;
+float g_DistanceActMax = 0.0f;
 
 extern HIE_tdstSuperObject* g_hCharacterMaskedForResearch;
 

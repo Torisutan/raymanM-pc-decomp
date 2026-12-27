@@ -4,6 +4,8 @@
 
 using namespace usnd;
 
+extern const long DAT_00583B40 = 0;
+
 usnd::CUnknown00468100::CUnknown00468100(void)
 {
 }

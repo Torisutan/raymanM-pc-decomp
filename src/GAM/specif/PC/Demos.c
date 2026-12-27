@@ -5,14 +5,14 @@
 #include "GAM/Actions/3dData.h"
 #include "GAM/PlayAnim.h"
 
-extern char *gp_DEMO_AllocatedMemory;
-extern char *gp_DEMO_CurrentPosInMemory;
-extern unsigned long g_ulDEMO_StartDEMO_EngineTimerCount;
-extern int g_iNbFramesToWaitBeforePlaying;
-extern unsigned short g_DEMO_KeybTest;
-extern unsigned short DAT_00626352;
-extern int g_bTestInputDuringDemo;
-extern char g_szMapNameToLoadWhenDemoFinished[20];
+char *gp_DEMO_AllocatedMemory = NULL;
+char *gp_DEMO_CurrentPosInMemory = NULL;
+unsigned long g_ulDEMO_StartDEMO_EngineTimerCount;
+int g_iNbFramesToWaitBeforePlaying = 0;
+unsigned short g_DEMO_KeybTest = 0;
+unsigned short g_DEMO_AutoPlay = 0;
+int g_bTestInputDuringDemo = 0;
+char g_szMapNameToLoadWhenDemoFinished[20];
 extern void fn_vChangeEngineMode(tdeEngineMode eNewMode);
 
 typedef struct tdstDemoCompressedTransform_
@@ -37,19 +37,19 @@ typedef struct tdstDemoSOList_
     unsigned char ucTransparence;
 } tdstDemoSOList;
 
-extern LST2_M_StaticAnchorDeclaration(DEMO_tdxHandleToDemoSOElement) *g_hDemoSOList;
+LST2_M_StaticAnchorDeclaration(DEMO_tdxHandleToDemoSOElement) *g_hDemoSOList = NULL;
 
 #include "GAM/Family.h"
 #include "TMR/TMR.h"
 #include "TMR/Timer.h"
 extern int g_bAnimConstantSpeed;
 extern HIE_tdstSuperObject* fn_p_stDemoAllocateAlways(int otObjectModelType, HIE_tdstSuperObject* p_stFatherSuperObject, HIE_tdstSuperObject* _hGenerator, unsigned short uwAction, MAT_tdstTransformation* p_stMatrix, short wAlwaysNumber);
-extern char *g_aRemindedMoveModule[];
-extern int g_iNbMoveModule;
-extern int gl_DEMO_ConstantSpeed;
-extern unsigned long gl_DEMO_NumberOfFrames;
-extern unsigned long gl_DEMO_CurrentFrame;
-extern unsigned long g_ulDEMO_ElapsedDemoTimerCount;
+char *g_aRemindedMoveModule[20];
+int g_iNbMoveModule = 0;
+int gl_DEMO_ConstantSpeed = 0;
+unsigned long gl_DEMO_NumberOfFrames = 0;
+unsigned long gl_DEMO_CurrentFrame = 0;
+unsigned long g_ulDEMO_ElapsedDemoTimerCount = 0;
 extern void fn_vDemoReadCompressedTransform(tdstDemoCompressedTransform *);
 extern void fn_vDecompressTransform(MAT_tdstTransformation *, tdstDemoCompressedTransform *);
 extern void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag);
@@ -75,7 +75,7 @@ extern void AGO_vAddParticle(unsigned long, MTH3D_tdstVector *, MTH3D_tdstVector
 extern void GLI_fn_SinusEffect_vSetFreqRLI(long, long, long);
 extern void GLI_vSetSinusEffectOnRLIAmp(float, float, float);
 extern void GLI_vSetSinusEffectOnRLIBase(float, float, float);
-extern void *FUN_00424CF0(unsigned short);
+extern struct GLI_tdstMaterial_ *fn_hGetVisualMaterialFromIndex(unsigned short);
 extern void fn_vChangeViewPortPercent(unsigned char _ucVPIndex, unsigned int _ulMode, unsigned int _ulWhat, unsigned int _ulWidth, unsigned int _ulHeight, unsigned int _ulClipTop, unsigned int _ulClipLeft, unsigned int _ulClipBottom, unsigned int _ulClipRight, int _iPosX, int _iPosY);
 extern char *FON_fn_szGetTextPointerForHandle(long);
 extern void JFFTXT_vAddText(int, MTH3D_tdstVector *, char *, float);
@@ -368,7 +368,7 @@ void DEMO_fn_vPrepareForRead(int _iNbFramesToWait)
         g_iNbFramesToWaitBeforePlaying = _iNbFramesToWait;
 }
 
-extern short DAT_00626350;
+short DAT_00626350 = 0;
 
 void FUN_00439D50(void)
 {
@@ -377,7 +377,7 @@ void FUN_00439D50(void)
 
 extern int Erm_fn_iMessageBox(char *_szText, char *_szTitle, unsigned int _uiStyle);
 extern void GLI_FatalExitOrSleep(void);
-extern char g_szCDRomPath[];
+extern char g_szCdRomExePath[];
 
 void DEMO_fn_vAskToLoadDemo(char *szDemoName)
 {
@@ -389,7 +389,7 @@ void DEMO_fn_vAskToLoadDemo(char *szDemoName)
     if (p_stFile == NULL)
     {
         strcpy(szName, szDemoName);
-        sprintf(szDemoName, "%s\\%s", g_szCDRomPath, szName);
+        sprintf(szDemoName, "%s\\%s", g_szCdRomExePath, szName);
         while ((p_stFile = fopen(szDemoName, "rb")) == NULL)
         {
             if (Erm_fn_iMessageBox("Please insert the CD", "Please insert the CD", 0x40035) == 2)
@@ -408,7 +408,7 @@ void DEMO_fn_vAskToLoadDemo(char *szDemoName)
 
 void FUN_00439E60(void)
 {
-    DAT_00626352 = 0;
+    g_DEMO_AutoPlay = 0;
     fn_vChangeEngineMode(2);
 }
 
@@ -558,7 +558,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         memcpy(&uwShort, gp_DEMO_CurrentPosInMemory, 2);
         gp_DEMO_CurrentPosInMemory += 2;
         xParameter = fn_fUncompressNumber(uwShort);
-        hVisualMaterial = FUN_00424CF0(uwMaterialIndex);
+        hVisualMaterial = fn_hGetVisualMaterialFromIndex(uwMaterialIndex);
         if (PartType != 110)
         {
             if (PartType == 125 && !(stPosition.xY < 50.0))
@@ -1323,13 +1323,13 @@ unsigned char DEMO_fn_bUpdateDynamicHierarchy(void)
 void FUN_0043B4F0(void)
 {
     g_DEMO_KeybTest = 0;
-    if (DAT_00626352 == 1)
+    if (g_DEMO_AutoPlay == 1)
         FUN_00439E60();
 }
 
 void FUN_0043B510(void)
 {
-    g_hDemoSOList = 0;
+    g_hDemoSOList = NULL;
 }
 
 void DEMO_fn_vDesInitGame(void)

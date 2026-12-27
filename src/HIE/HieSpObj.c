@@ -1,7 +1,6 @@
 #include "SPO.h"
 #include "GMT/GmtVProt.h"
 #include "SPO/HieExt.h"
-#include "HIE/Specif/PC_HieSpObj.h"
 #include "POS.h"
 
 #include <stdlib.h>
@@ -18,9 +17,6 @@ unsigned char gd_ucContextOfSPOSave[HIE_C_MaxNumberOfSPOInTheFix] ;
 unsigned char g_ucContext = 0 ;
 
 long HIE_gs_lCurrentFrame;
-
-void *HIE_g_a_hMatrixStack_backing[1 + HIE_C_lMaxMatrixInStack];
-#define HIE_g_a_hMatrixStack        (HIE_g_a_hMatrixStack_backing + 1)
 
 unsigned char __cdecl fn_ucStdGameCheckValidity(struct HIE_tdstSuperObject_ *_h_SprObj);
 
@@ -239,7 +235,7 @@ HIE_tdstSuperObject *HIE_fn_p_stCreateSuperObjectTab(long _lSize)
     return p_stNewSuperObjectTab;
 }
 
-extern MAT_tdstTransformation *g_pstMatrix;
+MAT_tdstTransformation *g_pstMatrix;
 void HIE_fn_vRecUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO)
 {
     HIE_tdxHandleToSuperObject hFather;
@@ -253,7 +249,6 @@ void HIE_fn_vRecUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO)
     }
 }
 
-extern MAT_tdstTransformation *g_pstMatrix;
 void HIE_fn_vRecUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO);
 void HIE_fn_vUpdateGlobalMatrix(HIE_tdxHandleToSuperObject hSO)
 {

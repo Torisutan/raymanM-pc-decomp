@@ -140,7 +140,7 @@ extern "C" void SND_fn_vResumeSound(void)
 }
 
 extern "C" void SND_fn_vSynchroSound(void);
-extern long DAT_00583B40;
+extern const long DAT_00583B40;
 
 /* 0x004600D0 */
 extern "C" void __stdcall SND_fn_vKillAllObjectSound(void)

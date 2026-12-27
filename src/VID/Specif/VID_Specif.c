@@ -17,7 +17,7 @@ struct IDirect3DTexture8;
 
 extern VID_tdstGeneral VID_g_stGeneralVideos;
 extern unsigned char g_ucVIDModuleId;
-extern char g_szCDRomPath[];
+extern char g_szCdRomExePath[];
 extern char *FUN_0050CB80(void);
 extern void FUN_004600D0(void);
 extern void GAM_PC_fn_vPauseHandshake(void);
@@ -210,7 +210,7 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
         gs_hBink = BinkOpen(szFileName, BINKFROMMEMORY_CD);
         if (gs_hBink == NULL)
         {
-            sprintf(szFileName, "%s\\%s\\%s", g_szCDRomPath, FUN_0050CB80(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
+            sprintf(szFileName, "%s\\%s\\%s", g_szCdRomExePath, FUN_0050CB80(), VID_g_stGeneralVideos.p_stVideos[ucVideoNumber].p_szVideoFileName);
             gs_hBink = BinkOpen(szFileName, BINKPRELOAD_CD);
             if (gs_hBink == NULL)
                 return;
@@ -219,9 +219,9 @@ void VIDSPE_fn_vPlayVideoNow(char *p_szDirectFileName, unsigned char bStopSound,
     else
     {
         gs_hBink = BinkOpen(p_szDirectFileName, BINKFROMMEMORY_CD);
-        if (gs_hBink == NULL && g_szCDRomPath[0])
+        if (gs_hBink == NULL && g_szCdRomExePath[0])
         {
-            sprintf(szFileName, "%s\\%s", g_szCDRomPath, p_szDirectFileName);
+            sprintf(szFileName, "%s\\%s", g_szCdRomExePath, p_szDirectFileName);
             gs_hBink = BinkOpen(szFileName, BINKPRELOAD_CD);
             if (gs_hBink == NULL)
                 return;

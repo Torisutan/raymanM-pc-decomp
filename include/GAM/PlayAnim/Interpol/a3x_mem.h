@@ -32,18 +32,19 @@ enum
 
 extern	tdstStackInfos				tdstStacks[];
 
-extern	tdstA3dGENERAL				*p_stA3dGENERAL;
-extern	tdxVector3					*p_a3_xVectors;
-extern	tdxSShortQuater4			*p_a4_xQuaternions;
-extern	tdstHierarchy				*p_stHierarchies;
-extern	tdstNTTO					*p_stNTTO;
-extern	tdstOnlyFrame				*p_stOnlyFrames;
-extern	tdstChannel					*p_stChannels;
-extern	tdstFrame					*p_stFrames;
-extern	tdstFrameKF					*p_stFramesKF;
-extern	tdstKeyFrame				*p_stKeyFrames;
-extern	tdstEvent					*p_stEvents;
-extern	tdstMorphData				*p_stMorphData;
+extern	tdstA3dGENERAL *gp_stA3dGENERAL;
+extern	MTH3D_tdstVector *gp_a3_xVectors;
+extern	tdxSShortQuater4 *gp_a4_xQuaternions;
+extern	tdstCouple *gp_stHierarchies;
+extern	tdstNTTO *gp_stNTTO;
+extern	tdstOnlyFrame *gp_stOnlyFrames;
+extern	tdstChannel *gp_stChannels;
+extern	unsigned short *gp_FramesNumOfNTTO;
+extern	int *gp_FramesKFIndex;
+extern	tdstKeyFrame *gp_stKeyFrames;
+extern	tdstEvent *gp_stEvents;
+extern	tdstMorphData *gp_stMorphData;
+extern	tdstPLA_DeformationLink *gp_stDeformations;
 
 extern	MTH3D_tdstMatrix			*p_stAngularSpeedMatrix;
 extern	tdstPLA_Hierarchy			*p_stHierarchy;

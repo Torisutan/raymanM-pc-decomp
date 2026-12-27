@@ -183,8 +183,6 @@ public:
 };
 
 extern CUnknown00598620 *DAT_007661F4;
-extern unsigned long     DAT_007661F0;
-extern unsigned long     DAT_00766204;
 
 CUnknown00544A40 *FUN_0054CED0(CUnknown00544A40 *po_Bits, const CUnknown0054CEA0 &r_oFlags);
 

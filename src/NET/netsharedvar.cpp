@@ -16,6 +16,10 @@ CUnknown004A2060::~CUnknown004A2060()
 {
 }
 
+void CUnknown004A2060::fv_vUnknown14(void)
+{
+}
+
 CUnknown004A20E0::CUnknown004A20E0(unsigned long ulVarId, CUnknown005480F0 oFlag, HIE_tdxHandleToSuperObject *p_hValue)
     : CUnknown004A2060(ulVarId, oFlag, 0, 0, 0), m_p_hValue(p_hValue), m_hOld(*p_hValue)
 {
@@ -65,6 +69,11 @@ void CUnknown004A21C0::fv_vUnknown4(CUnknown00544A40 *po_Bits)
 void CUnknown004A21C0::fv_vUnknown8(CUnknown00544800 *po_Bits)
 {
     *m_p_cValue = FUN_005448A0(po_Bits, 1) != 0;
+}
+
+int CUnknown004A21C0::fv_iUnknown10(void)
+{
+    return 1;
 }
 
 CUnknown004A2280::CUnknown004A2280(unsigned long ulVarId, HIE_tdxHandleToSuperObject hSuperObject, int iType)

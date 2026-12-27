@@ -12,6 +12,7 @@ extern "C" void FUN_0049CDA0(void);
 #define M_poGetShared(hPerso) ((CUnknown004A2C40 *)((hPerso)->hLinkedObject.p_stCharacter->h_Unknown_2C->hUnknown14))
 
 static tdstUnknown0049B360 DAT_00627578(255);
+CUnknown00598678 *DAT_0062757C = NULL;
 unsigned long DAT_00627580;
 
 extern "C" long FUN_0049B370(void)

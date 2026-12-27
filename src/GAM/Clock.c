@@ -85,8 +85,8 @@ unsigned long fn_ulDetermineUsefulDT(void);
 #include <math.h>
 
 float GAM_g_a_xMat[5];
-unsigned long GAM_g_ulMatc;
-unsigned long GAM_g_ulMai;
+unsigned long GAM_g_ulMatc = 0;
+unsigned long GAM_g_ulMai = 0;
 
 /* 0x00437B00 */
 unsigned long fn_ulDetermineUsefulDT(void)

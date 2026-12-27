@@ -16,7 +16,7 @@ typedef struct GLI_tdstDisplayMode_
     long          lBitsPerPixel;
 } GLI_tdstDisplayMode;
 
-IDirect3D8          *GLI_g_p_stD3D;
+IDirect3D8          *GLI_g_p_stD3D = NULL;
 IDirect3DDevice8    *GLI_g_p_stD3DDevice;
 GLI_tdstDisplayMode  GLI_g_stWantedDisplayMode;
 GLI_tdstDisplayMode  GLI_g_stDisplayMode;
@@ -26,16 +26,16 @@ unsigned char        GLI_g_ucUnknown84B6A5;
 unsigned char        GLI_g_bTrilinear;
 GUID                 GLI_g_stDeviceIdentifier;
 float                GLI_g_xUnknown84B6C0;
-unsigned long        GLI_g_ulVertexShader;
-unsigned long        GLI_g_ulLastFlipTime;
-unsigned long        GLI_g_ulCurrentFlipTime;
-unsigned char        GLI_g_bFlipHasWaited;
+unsigned long        GLI_g_ulVertexShader = 0;
+unsigned long        GLI_g_ulLastFlipTime = 0;
+unsigned long        GLI_g_ulCurrentFlipTime = 0;
+unsigned char        GLI_g_bFlipHasWaited = 0;
 unsigned char        GLI_g_bFirstFlip = 1;
 long                 GLI_g_lUnknown5AE6B4 = 1;
-unsigned char        GLI_g_bHasStencil;
-void               **GLI_g_d_vUnknown61529C;
-unsigned long        GLI_g_ulNbUnknown6152A0;
-void               **GLI_g_d_vUnknown6152A4;
+unsigned char        GLI_g_bHasStencil = 0;
+void               **GLI_g_d_vUnknown61529C = NULL;
+unsigned long        GLI_g_ulNbUnknown6152A0 = 0;
+void               **GLI_g_d_vUnknown6152A4 = NULL;
 
 extern GLI_tdstInternalGlobalValuesFor3dEngine *GLI_BIG_GLOBALS;
 
@@ -50,13 +50,15 @@ void FUN_00412C10(void *p_v);
 
 extern void FUN_0040E250(void);
 
+D3DFORMAT            GLI_g_eAdapterFormat = D3DFMT_X8R8G8B8;
+
 void FUN_0040E240(void)
 {
     GLI_g_ulVertexShader = 0;
     FUN_0040E250();
 }
 
-IDirect3DSurface8 *GLI_g_p_stBackBuffer;
+IDirect3DSurface8 *GLI_g_p_stBackBuffer = NULL;
 
 void FUN_0040E250(void)
 {

@@ -59,6 +59,11 @@ long CUnknown00598678::fv_lUnknown14(void)
     return m_ulUnknownC;
 }
 
+void CUnknown00598678::fv_vUnknown18(unsigned long ulUnknown)
+{
+    m_ulUnknownC = ulUnknown;
+}
+
 long CUnknown00598678::fv_lUnknown1C(unsigned long ulPlayer)
 {
     if (ulPlayer != 0xFF)
@@ -92,6 +97,10 @@ void CUnknown00598678::fv_vUnknown44(unsigned long ulPlayer)
         delete (*oIt).second;
         m_oPlayers.erase(oIt);
     }
+}
+
+void CUnknown00598678::fv_vUnknown48(void)
+{
 }
 
 CUnknown00598678::CUnknown00598678(CUnknown0059852C *po_Way) : m_iState(0), m_ulUnknown8(0), m_ulUnknownC(0), m_poWay(po_Way)

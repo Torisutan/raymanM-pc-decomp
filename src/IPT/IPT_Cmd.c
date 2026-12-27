@@ -11,10 +11,10 @@
 #define IPT_C_lCommandLineHistoric    10
 #define IPT_C_ucMaxCommandParameters  10
 
-static char          IPT_gs_szCommandLineAction[IPT_C_lCommandLineLength];
-static char          IPT_gs_szCommandLineAllParameters[IPT_C_lCommandLineLength];
-static char          IPT_gs_a_szCommandLineParameter[IPT_C_ucMaxCommandParameters][IPT_C_lCommandLineLength];
-static unsigned char IPT_gs_ucCommandLineNumberOfParameters;
+char          IPT_gs_szCommandLineAction[IPT_C_lCommandLineLength];
+char          IPT_gs_szCommandLineAllParameters[IPT_C_lCommandLineLength];
+char          IPT_gs_a_szCommandLineParameter[IPT_C_ucMaxCommandParameters][IPT_C_lCommandLineLength];
+unsigned char IPT_gs_ucCommandLineNumberOfParameters;
 
 static char *IPT_gs_szEmptyCommandLine = "";
 

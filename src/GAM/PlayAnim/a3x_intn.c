@@ -11,21 +11,11 @@
 #include "GAM/PlayAnim.h"
 
 extern void fn_vUpdateFrameForInterAnim(void* _p_stSuperObject, tdstFrame3d* _p_stFrame, tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame);
-extern tdstChannel* gp_stChannels;
-extern tdstOnlyFrame* gp_stOnlyFrames;
 extern void fn_vPushAllocModeAccordingToObject(void* _p_stSuperObject);
 extern void GAM_fn_vPopAllocMode(void);
-extern MTH3D_tdstVector* gp_a3_xVectors;
-extern signed short (*gp_a4_xQuaternions)[4];
-extern tdstCouple* gp_stHierarchies;
-extern tdstPLA_DeformationLink* gp_stDeformations;
 extern MTH3D_tdstVector* fn_p_stGetLinearSpeedVectorForInterAnim(tdstAnim3d* _p_stAnim3d, unsigned short _uwFrame);
-extern unsigned short* gp_FramesNumOfNTTO;
-extern tdstNTTO* gp_stNTTO;
 extern unsigned char g_bNoSpeedForIntermAnim;
 extern int fn_lGetFrame(unsigned short uwFrame);
-extern tdstKeyFrame* gp_stKeyFrames;
-extern int* gp_FramesKFIndex;
 extern tdstA3dGENERAL_ForTransitions *fn_p_GetA3dGENERALForTransitions(unsigned short uwIndex);
 extern void fn_v_InterpolBetweenKeys(tdstKeyFrame *, tdstKeyFrame *, tdstChannel *, POS_tdxHandleToPosition, unsigned short, float);
 extern void fn_vUpdateFrameMatrixForInterAnim(void *, tdstFrame3d *, tdstAnim3d *, float, unsigned char, tdstAChannel *);
@@ -195,8 +185,8 @@ void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d
     p_stCurrentA3dGENERAL = fn_p_GetA3dGENERAL(uwNumOfA3dGENERAL, _uwFrame);
     uwCorrectedFrame = (unsigned short)(_uwFrame - p_stCurrentA3dGENERAL->uwStartFrame);
 
-    p_stCurrentChannel = &p_stChannels[p_stCurrentA3dGENERAL->uwNumOfFirstChannel];
-    p_stCurrentOnlyFrame = &p_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + uwCorrectedFrame];
+    p_stCurrentChannel = &gp_stChannels[p_stCurrentA3dGENERAL->uwNumOfFirstChannel];
+    p_stCurrentOnlyFrame = &gp_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + uwCorrectedFrame];
     uwT_NTTO = p_stCurrentOnlyFrame->uwNumOfSavedFrame;
 
     if (p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat == SEB_Invalid)
@@ -211,17 +201,17 @@ void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d
         if (_p_stFrame->p_stAngularSpeedMatrix == NULL)
             _p_stFrame->p_stAngularSpeedMatrix = HMU_fn_p_vMalloc(sizeof(MTH3D_tdstMatrix), 1);
         fn_v_ExpandQuat(a4_xQuat,
-            p_a4_xQuaternions[p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat]);
+            gp_a4_xQuaternions[p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat]);
         fn_v_QuatToMatrix((float (*)[3])_p_stFrame->p_stAngularSpeedMatrix, a4_xQuat);
     }
 
     if (p_stCurrentOnlyFrame->uwNumOfSpeedVector == SEB_Invalid)
         _p_stFrame->p_stLinearSpeedVector = NULL;
     else
-        _p_stFrame->p_stLinearSpeedVector = (MTH3D_tdstVector *) &p_a3_xVectors[p_stCurrentOnlyFrame->uwNumOfSpeedVector];
+        _p_stFrame->p_stLinearSpeedVector = &gp_a3_xVectors[p_stCurrentOnlyFrame->uwNumOfSpeedVector];
 
     if (p_stCurrentOnlyFrame->uwHierarchyNbCouples)
-        _p_stFrame->stHierarchy.d_stCouples = (tdstCouple *)&p_stHierarchies[p_stCurrentOnlyFrame->uwNumOfFirstHierarchyCouple];
+        _p_stFrame->stHierarchy.d_stCouples = &gp_stHierarchies[p_stCurrentOnlyFrame->uwNumOfFirstHierarchyCouple];
     else
         _p_stFrame->stHierarchy.d_stCouples = NULL;
     _p_stFrame->stHierarchy.ulNbOfCouples = p_stCurrentOnlyFrame->uwHierarchyNbCouples;
@@ -235,16 +225,16 @@ void fn_vUpdateFrame(void * _p_stSuperObject,tdstFrame3d * _p_stFrame,tdstAnim3d
     p_stCurrentElement3d = _p_stFrame->p_stArrayOfElts3d;
     for (uwCnt1 = 0; uwCnt1 < p_stCurrentA3dGENERAL->uwNumberOfChannels; uwCnt1++)
     {
-        tdstFrame *p_stCurrentFrame = &p_stFrames[p_stCurrentChannel->uwNumOfFirstFrame + uwT_NTTO];
+        unsigned short *p_CurrentFrameNumOfNTTO = &gp_FramesNumOfNTTO[p_stCurrentChannel->uwNumOfFirstFrame + uwT_NTTO];
 
-        if (p_stCurrentFrame->uwNumOfNTTO != (unsigned short)0xFFFF)
+        if (*p_CurrentFrameNumOfNTTO != (unsigned short)0xFFFF)
         {
 
-            p_stCurrentElement3d->wElement = p_stNTTO[p_stCurrentFrame->uwNumOfNTTO].ucNumberInTable;
+            p_stCurrentElement3d->wElement = gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucNumberInTable;
             p_stCurrentElement3d->ucChannelNumber = (unsigned char)(p_stCurrentChannel->uwChannelNumber);
             p_stCurrentElement3d->bf1ActiveStatus = TRUE;
-            p_stCurrentElement3d->eTypeOfElement = (tdeTypeOfElement)(p_stNTTO[p_stCurrentFrame->uwNumOfNTTO].uwTypeOfObject & 0x00FF);
-            p_stCurrentElement3d->ucTransparency = p_stNTTO[p_stCurrentFrame->uwNumOfNTTO].ucTransparency;
+            p_stCurrentElement3d->eTypeOfElement = (tdeTypeOfElement)(gp_stNTTO[*p_CurrentFrameNumOfNTTO].uwTypeOfObject & 0x00FF);
+            p_stCurrentElement3d->ucTransparency = gp_stNTTO[*p_CurrentFrameNumOfNTTO].ucTransparency;
             p_stCurrentElement3d->ucAnimLevel = 0;
         }
         else
@@ -380,7 +370,7 @@ MTH3D_tdstMatrix *__cdecl fn_p_stGetAngularSpeedMatrix(tdstAnim3d *_p_stAnim3d, 
 
     _uwFrame -= p_stCurrentA3dGENERAL->uwStartFrame;
 
-    p_stCurrentOnlyFrame = &p_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + _uwFrame];
+    p_stCurrentOnlyFrame = &gp_stOnlyFrames[p_stCurrentA3dGENERAL->uwNumOfFirstOnlyFrame + _uwFrame];
 
     if (p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat == SEB_Invalid)
     {
@@ -390,7 +380,7 @@ MTH3D_tdstMatrix *__cdecl fn_p_stGetAngularSpeedMatrix(tdstAnim3d *_p_stAnim3d, 
     {
         float a4_xQuatOri[4];
 
-        fn_v_ExpandQuat(a4_xQuatOri,p_a4_xQuaternions[p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat]);
+        fn_v_ExpandQuat(a4_xQuatOri,gp_a4_xQuaternions[p_stCurrentOnlyFrame->uwNumOfAngularSpeedQuat]);
 
         fn_v_QuatToMatrix((float (*)[3])(p_stMatrix), a4_xQuatOri);
 

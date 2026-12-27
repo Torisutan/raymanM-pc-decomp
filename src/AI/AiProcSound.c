@@ -156,9 +156,9 @@ extern int SND_CALL SND_fn_bUnloadBank(char* pIdStr);
 extern int SND_CALL SND_fn_s32AddSemaphoreSound(int s32_SemaphoreId, int s32_SemaphoreSize);
 extern int SND_CALL SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 extern int g_lSoundObjectTypeMenu;
-extern SND_tduRefEvt g_uMenuSoundEvent;
-extern SND_tduRefEvt g_uSavedMusicEvent;
-extern int g_bMusicThemeSaved;
+SND_tduRefEvt g_uMenuSoundEvent = {0};
+SND_tduRefEvt g_uSavedMusicEvent = {0};
+int g_bMusicThemeSaved = 0;
 
 extern void fn_vMicroSetActivationFlag(tdstEngineObject* hEngObj, struct tdstMicro_* h_MS_Micro, unsigned char _bActive);
 extern int SND_CALL SND_fn_bRemoveSemaphoreSound(int s32_SemaphoreId);
@@ -167,9 +167,6 @@ extern int SND_CALL SND_fn_bUnloadBank(char* pIdStr);
 extern int SND_CALL SND_fn_s32AddSemaphoreSound(int s32_SemaphoreId, int s32_SemaphoreSize);
 extern int SND_CALL SND_fn_s32SendRequestSemaphoreSound(int s32_SemaphoreId, int s32_ObjectId, int s32_ChannelId, int s32_TypeId, SND_tduRefEvt u_RefEvt, int s32_Prio, void (*pfn_Proc)(int));
 extern int g_lSoundObjectTypeMenu;
-extern SND_tduRefEvt g_uMenuSoundEvent;
-extern SND_tduRefEvt g_uSavedMusicEvent;
-extern int g_bMusicThemeSaved;
 
 tdstNodeInterpret* fn_p_stSoundProcedureSendRequest(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree)
 {

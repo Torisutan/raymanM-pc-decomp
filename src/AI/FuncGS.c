@@ -47,7 +47,7 @@ extern long FUN_0049B470(long l1);
 extern long FUN_0049B5D0(long l1, char *szText, char *szResult);
 extern long FUN_0049B590(void);
 extern long __stdcall SND_fn_s32GetSoundHandleState(HIE_tdstSuperObject *hPerso, long lType, long l3);
-extern long DAT_005B012C, DAT_005B0130, DAT_005B0134, DAT_005B0138, DAT_005B013C;
+extern long g_lSoundObjectTypeAnim, g_lSoundObjectTypeVoice, g_lSoundObjectTypeMenu, g_lSoundObjectTypeMusic, g_lSoundObjectTypeAmbiance;
 
 tdstNodeInterpret *FUN_00500830(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeInterpret *p_stTree, tdstGetSetParam *p_stValue)
 {
@@ -184,19 +184,19 @@ tdstNodeInterpret *FUN_005005C0(HIE_tdstSuperObject *p_SuperObjPerso, tdstNodeIn
 	switch (eFuncId)
 	{
 	case eFunc_RM426:
-		lType = DAT_005B012C;
+		lType = g_lSoundObjectTypeAnim;
 		break;
 	case eFunc_RM427:
-		lType = DAT_005B0130;
+		lType = g_lSoundObjectTypeVoice;
 		break;
 	case eFunc_RM428:
-		lType = DAT_005B0138;
+		lType = g_lSoundObjectTypeMusic;
 		break;
 	case eFunc_RM429:
-		lType = DAT_005B013C;
+		lType = g_lSoundObjectTypeAmbiance;
 		break;
 	case eFunc_RM430:
-		lType = DAT_005B0134;
+		lType = g_lSoundObjectTypeMenu;
 		break;
 	default:
 		lType = -1;

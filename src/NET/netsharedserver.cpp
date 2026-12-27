@@ -277,6 +277,36 @@ void CUnknown0059857C::FUN_0054A6E0(CUnknownMap<unsigned long, tdstUnknown00548C
         p_stObject->m_bUnknown28 = true;
 }
 
+void CUnknown0059857C::fv_vUnknownC(unsigned long ulPlayer)
+{
+    for (CUnknownMap<unsigned long, tdstUnknown00548CA0 *>::iterator oIt = m_oObjects.begin(), oNext = oIt; oIt != m_oObjects.end(); oIt = oNext)
+    {
+        ++oNext;
+
+        unsigned long        ulSlot = (*oIt).first;
+        tdstUnknown00548CA0 *p_stObject = (*oIt).second;
+
+        p_stObject->m_oPlayers.erase(ulPlayer);
+        if (ulPlayer == p_stObject->FUN_0054B6F0())
+        {
+            if (p_stObject->m_oUnknown4.m_ulFlag & 2)
+                FUN_0054A6E0(oIt);
+            else
+                FUN_0054B040(ulSlot, p_stObject, 0, ulPlayer);
+        }
+    }
+    CUnknown0059859C<CUnknown0054AC50>::fv_vUnknownC(ulPlayer);
+    if (m_oPlayers.size() == 0)
+    {
+        fn_vUnknownInlined(m_oObjects);
+        m_oObjects.clear();
+        fn_vUnknownInlined(m_oTypes);
+        m_oTypes.clear();
+        m_oNames.clear();
+        DAT_00766200->fn_vUnknownInlinedClear();
+    }
+}
+
 void CUnknown0059857C::fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New)
 {
     CUnknown0054CEA0 oNew = *po_New;

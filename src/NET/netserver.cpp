@@ -2,6 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
+CUnknown005986F0 *DAT_00766200 = NULL;
+
 bool CUnknown005956C0::FUN_0054E610(unsigned long ulTime)
 {
     if (abs((long)(ulTime - m_ulUnknown8)) >= m_ulUnknownC)

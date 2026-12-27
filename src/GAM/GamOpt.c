@@ -15,6 +15,8 @@ void GAM_fn_vSetVolumeVoice(long s32_Value);
 void GAM_fn_vSetVolumeAmbiance(long s32_Value);
 void GAM_fn_vSetVolumeMenu(long s32_Value);
 
+tdstGameOptions g_stGameOptions;
+
 void fn_vValidateAllOption(void)
 {
     fn_vChangeDetailsValue(g_stGameOptions.ulDetails);

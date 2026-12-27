@@ -16,12 +16,12 @@ extern unsigned long      GLI_g_ulAdapter;
 extern D3DFORMAT          GLI_g_eAdapterFormat;
 
 IDirect3DSurface8        *GLI_g_p_stBackBuffer;
-GLI_tdstTexture          *GLI_g_p_stBlitTexture;
-ACP_tdxHandleOfMaterial   GLI_g_hBlitMaterial;
-GLI_tdstTexture          *GLI_g_p_stRenderTexture;
-IDirect3DSurface8        *GLI_g_p_stRenderSurface;
-IDirect3DSurface8        *GLI_g_p_stDepthStencil;
-IDirect3DSurface8        *GLI_g_p_stRenderDepthStencil;
+GLI_tdstTexture          *GLI_g_p_stBlitTexture = NULL;
+ACP_tdxHandleOfMaterial   GLI_g_hBlitMaterial = 0;
+GLI_tdstTexture          *GLI_g_p_stRenderTexture = NULL;
+IDirect3DSurface8        *GLI_g_p_stRenderSurface = NULL;
+IDirect3DSurface8        *GLI_g_p_stDepthStencil = NULL;
+IDirect3DSurface8        *GLI_g_p_stRenderDepthStencil = NULL;
 
 void __cdecl FUN_00424CC0(GLI_tdstTexture *p_stTexture, unsigned char ucValue);
 GLI_tdstTexture *__cdecl FUN_0040EBE0(unsigned short uwHeight, unsigned short uwWidth);
@@ -330,8 +330,7 @@ BOOL FUN_00424B50(GLD_tdhDevice hDevice, GLD_tdhViewport hViewport, unsigned lon
     return FUN_0040E6F0(ulWidth, ulHeight, p_ucBuffer);
 }
 
-unsigned long GLI_g_ulUnknown84738C;
-unsigned long GLI_g_ulUnknown847368;
+#include "GLI/Specif/PC_DevInfo.h"
 
 long FUN_00424B70(void)
 {
@@ -339,9 +338,9 @@ long FUN_00424B70(void)
 
     memset(&stCaps, 0, sizeof(stCaps));
     GLI_g_p_stD3D->lpVtbl->GetDeviceCaps(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, &stCaps);
-    GLI_g_ulUnknown84738C = stCaps.MaxStreams;
+    GLI_g_stCaps.ulUnknown2C = stCaps.MaxStreams;
     if (stCaps.TextureCaps & 1)
-        GLI_g_ulUnknown847368 |= 4;
+        GLI_g_stCaps.ulTextureCaps |= 4;
     return 0;
 }
 

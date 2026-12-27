@@ -19,6 +19,20 @@
 #include "SND/sndspace.h"
 #include "HIE/HieSpObj.h"
 
+SND_tdstBlockEvent *ga_pstBlockEventSlotMemory[GAM_C_NBLOCKEVENTSLOTNUMBER];
+
+long g_lSoundObjectTypeAnim = -1;
+long g_lSoundObjectTypeVoice = -1;
+long g_lSoundObjectTypeMenu = -1;
+long g_lSoundObjectTypeMusic = -1;
+long g_lSoundObjectTypeAmbiance = -1;
+
+long g_lSoundVolumeLineVoices = -1;
+long g_lSoundVolumeLineSound = -1;
+long g_lSoundVolumeLineMusic = -1;
+long g_lSoundVolumeLineAmbiance = -1;
+long g_lSoundVolumeLineMenu = -1;
+
 extern unsigned char fn_u8RetObjectReverbNull(int s32_ObjectId);
 extern int fn_bObjectTypeAnimationLink(int objet, int micro);
 int fn_bObjectTypeAnimationLinkBis(int s32_Unused, int s32_ObjectId, int s32_MicroId);
@@ -517,11 +531,6 @@ extern int fn_bRetObjectLinkNull(int s32_ObjectId, int s32_MicroId);
 extern int fn_bObjectPositionNull(int s32_ObjectId, int s32_ChannelId, _stVector* pst_Vector);
 extern int fn_bRetObjectRollOffNull(int s32_ObjectId, int s32_Unused, RollOffParam* pst_RollOff);
 extern long __stdcall SND_fn_s32AddVolumeLineSound(void);
-extern long g_lSoundVolumeLineAmbiance;
-extern long g_lSoundVolumeLineVoices;
-extern long g_lSoundVolumeLineMenu;
-extern long g_lSoundObjectTypeVoice;
-extern long g_lSoundObjectTypeAmbiance;
 
 int GAM_fn_bInitSoundTypes(void)
 {

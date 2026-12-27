@@ -72,8 +72,8 @@ extern float COL_fn_xGetRadiusOfBoundingSphere(void *_hSphere);
 extern void FUN_00416990(long a, unsigned long b, float c);
 extern float VoidReal;
 extern ACP_tdxHandleOfObject GeoHandle;
-extern struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
-extern long GLI_g_lDrawPriority;
+struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
+long GLI_g_lDrawPriority = 0;
 
 extern POS_tdstCompletePosition *FUN_00409000(void);
 
@@ -222,13 +222,11 @@ extern float COL_fn_xGetRadiusOfBoundingSphere(void *_hSphere);
 extern void FUN_00416990(long a, unsigned long b, float c);
 extern float VoidReal;
 extern ACP_tdxHandleOfObject GeoHandle;
-extern struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
-extern long GLI_g_lDrawPriority;
 
 extern unsigned char g_ucCurrentViewport;
 extern struct GLI_tdstMaterial_ *GLI_g_CurrentSkinMaterial;
 extern long GLI_g_CurrentSkinIndex;
-extern long GLI_g_lUnknown5C0250;
+long GLI_g_lUnknown5C0250 = 0;
 extern void FUN_004176E0(void *_hVpt, MTH3D_tdstVector *_p_stAmbientColor, MTH3D_tdstVector *_p_stDirection, MTH3D_tdstVector *_p_stColor);
 extern void fn_vComputeGeometricJobs(HIE_tdstSuperObject *p_stActorSO);
 extern void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void);
@@ -638,7 +636,6 @@ void HIE_vSetCharactereRLI ( unsigned char ucNbRLI, unsigned char ucIndex1, unsi
 extern unsigned char g_ucCurrentViewport;
 extern struct GLI_tdstMaterial_ *GLI_g_CurrentSkinMaterial;
 extern long GLI_g_CurrentSkinIndex;
-extern long GLI_g_lUnknown5C0250;
 extern void FUN_004176E0(void *_hVpt, MTH3D_tdstVector *_p_stAmbientColor, MTH3D_tdstVector *_p_stDirection, MTH3D_tdstVector *_p_stColor);
 extern void fn_vComputeGeometricJobs(HIE_tdstSuperObject *p_stActorSO);
 extern void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void);
@@ -672,7 +669,6 @@ void FUN_0040B0B0(HIE_tdstSuperObject *_hSprObj)
 extern unsigned char g_ucCurrentViewport;
 extern struct GLI_tdstMaterial_ *GLI_g_CurrentSkinMaterial;
 extern long GLI_g_CurrentSkinIndex;
-extern long GLI_g_lUnknown5C0250;
 extern void FUN_004176E0(void *_hVpt, MTH3D_tdstVector *_p_stAmbientColor, MTH3D_tdstVector *_p_stDirection, MTH3D_tdstVector *_p_stColor);
 extern void fn_vComputeGeometricJobs(HIE_tdstSuperObject *p_stActorSO);
 extern void fn_vPutBackOldGeometricObjectsBeforeAnimPlayer(void);

@@ -2,10 +2,10 @@
 #include "HIE/HieSpObj.h"
 #include "SCT/Sector.h"
 
-extern HIE_tdstSuperObject* SECT_g_hActiveSectorList_Head;
-extern HIE_tdstSuperObject* SECT_g_hActiveSectorList_Tail;
+HIE_tdstSuperObject *SECT_g_hActiveSectorList_Head = NULL;
+HIE_tdstSuperObject *SECT_g_hActiveSectorList_Tail = NULL;
 
-extern unsigned short SECT_g_uwActiveSectorList_NumberOfElements;
+unsigned short SECT_g_uwActiveSectorList_NumberOfElements = 0;
 
 /* 0x0053DD80 */
 void SECT_fn_vActivateSector(HIE_tdstSuperObject* _hSectorSO)

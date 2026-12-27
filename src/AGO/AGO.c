@@ -98,7 +98,7 @@ extern void GLI_vDraw2DSpriteWithPercent(	GLD_tdstViewportAttributes *p_stVpt,
 						MTH_tdxReal YMax,
 						ACP_tdxHandleOfMaterial hMaterial );
 
-extern char AGO_bPrevAGOWasExtraParam;
+char AGO_bPrevAGOWasExtraParam = 0;
 
 typedef struct AGO_Gauge_
 {
@@ -289,14 +289,14 @@ extern float gs_fCoefOfMultiplicationForAnimatedTexture;
 
 extern ACP_tdxBool g_bInGameMenu;
 
-extern unsigned long AGO_g_CurrentFrame;
-extern unsigned long AGO_g_PreviousCurrentFrame;
+unsigned long AGO_g_CurrentFrame;
+unsigned long AGO_g_PreviousCurrentFrame;
 
 extern int g_NumberOfZeldaAgos;
 extern float g_ffLastFrameTime;
 extern unsigned char g_bUsingMapMondeAGOs;
 extern float g_LogoTransparency;
-extern void *g_pHeatSFXMaterial;
+void *g_pHeatSFXMaterial = NULL;
 extern unsigned long g_AGO_MustReinitStaticVars;
 extern void FUN_00519c00(void);
 extern void InitGauges(void);
@@ -306,6 +306,8 @@ extern void AGO_vTrianglesInit(void);
 extern void LUM_vInit(void);
 extern void FUN_0051a230(void);
 extern void FUN_00510650(void);
+
+float AGO2_g_pfCosTable[512];
 
 void AGO_vInit(void)
 {
@@ -364,9 +366,8 @@ int AGO_ulGetElderOne(void)
     return ulOldestIndex;
 }
 
-extern unsigned long AGO_g_CurrentFrame;
-extern float g_AGO_AnimTimeLag;
-extern void *AGO_g_pCurrentMaterial;
+float g_AGO_AnimTimeLag;
+void *AGO_g_pCurrentMaterial = NULL;
 extern unsigned char g_bHasTextureAnimationFinished;
 extern unsigned char g_bOneShotAnim;
 extern unsigned char g_bTakeCareOfAnimationCoordination;
@@ -554,7 +555,7 @@ void __cdecl InitIcones(void)
     }
 }
 
-extern AGO_Bitmap g_stTheBitmaps[20];
+AGO_Bitmap g_stTheBitmaps[20];
 extern void GLI_fn_vFreeSurfaceForBlit(void **p_vSurface);
 extern MTH_tdxReal INT_fn_xDistancePointToLine(MTH3D_tdstVector *p_stPoint, MTH3D_tdstVector *p_stLine, MTH3D_tdstVector *p_stDir, MTH_tdxReal *p_xT, MTH3D_tdstVector *p_stHit);
 
@@ -593,16 +594,14 @@ void AGO_vSetGauge(int NumeroVp, int NumeroGauge, float* V1, float* V2, float xN
     }
 }
 
-extern unsigned long AGO_g_CurrentFrame;
-extern float g_AGO_AnimTimeLag;
 extern float g_AGO_AnimTimeScale;
 extern float g_ffFrameTime;
 extern float AGO_fGetTimeInSeconds(void);
 extern void AGO_Define_OrthogonalVectors(MTH3D_tdstVector *p_stDirection, MTH3D_tdstVector *p_stV1, MTH3D_tdstVector *p_stV2);
 extern unsigned char g_ucCurrentViewport;
-extern AGO_Bitmap g_stTheBitmaps[20];
-extern long AGO_g_iIndexOfClippedSprite;
-extern unsigned long AGO_g_b_DisplayingAGOs;
+int AGO_g_iIndexOfClippedSprite = -1;
+char g_bCanResize2DSpriteWithPercentAccordingToViewportRatio = 1;
+unsigned long AGO_g_b_DisplayingAGOs = 0;
 extern float g_fTimeDifference;
 extern void *GLI_g_AnimatedTextureToUse;
 extern void *GLI_xRefreshAnimatedTextureIfNeeded(void *hMaterial);
@@ -905,9 +904,6 @@ void AGO_vReDisplayAllParts(GLD_tdstViewportAttributes *_p_stViewport)
     g_AGO_MustReinitStaticVars = 0;
 }
 
-extern unsigned long AGO_g_CurrentFrame;
-extern float g_AGO_AnimTimeLag;
-extern void *AGO_g_pCurrentMaterial;
 extern unsigned char g_bHasTextureAnimationFinished;
 extern unsigned char g_bOneShotAnim;
 extern unsigned char g_bTakeCareOfAnimationCoordination;
@@ -1110,7 +1106,7 @@ void AGO_vProcessAllParts(GLD_tdstViewportAttributes *_p_stViewport)
     g_AGO_MustReinitStaticVars = 0;
 }
 
-extern float g_a3f_WindDirection[3];
+float g_a3f_WindDirection[3] = { -0.5f, 0.5f, 0.0f };
 extern int GLI_vDrawWorldSpriteOpt(MTH3D_tdstVector *p_stPosition, void *hMaterial, float fScaleX, float fScaleY, GLD_tdstViewportAttributes *_p_stViewport, unsigned long ulFlags);
 extern int GLI_vDrawWorldSpriteWithUVAnimation(void *hMaterial, MTH3D_tdstVector *p_stPosition, float fScaleX, float fScaleY, float fAnimTime);
 extern void GLI_vDrawWorldQuadOpt(GLD_tdstViewportAttributes *p_stViewport, float *x1, float *x2, float *x3, float *x4, void *pMaterial);
@@ -2260,9 +2256,8 @@ extern void __stdcall FUN_00461FF0(long lValue);
 extern void TestAddAGOLight(void *p_stObject, MTH3D_tdstVector *p_stPosition, float *p_fColor, float xRadius);
 extern void GLI_fn_vDoCompleteFadeOut(long lNbFrames);
 extern unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void);
-extern void *g_pHeatSFXMaterial;
-extern void *AGO_g_VisualMaterialForAuras;
-extern void *AGO_g_SuperObjectForAuras;
+void *AGO_g_VisualMaterialForAuras = NULL;
+void *AGO_g_SuperObjectForAuras;
 extern void *AGO_g_SuperObjectForAGOs;
 
 void FUN_00513d40(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter)
@@ -2371,7 +2366,6 @@ void CreateType104AGO(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDire
 	}
 }
 
-extern unsigned char AGO_bPrevAGOWasExtraParam;
 extern float AGO_gExtraParameter1[3];
 extern float AGO_gExtraParameter2[3];
 extern float AGO_gExtraFloatParameter;
@@ -2636,12 +2630,12 @@ void CreateType13AGO(MTH3D_tdstVector* p_stPosition, MTH3D_tdstVector* p_stDirec
     }
 }
 
-extern float LUM_g_fSquaredDistance;
-extern unsigned long LUM_g_NumberOfActiveLums;
-extern unsigned long LUM_g_NumberOfLums;
-extern void *LUM_g_pMaterial;
-extern float LUM_g_LumPositions[150][4];
-extern unsigned char LUM_g_LumActivity[150];
+float LUM_g_fSquaredDistance;
+unsigned long LUM_g_NumberOfActiveLums;
+unsigned long LUM_g_NumberOfLums;
+void *LUM_g_pMaterial;
+float LUM_g_LumPositions[150][4];
+unsigned char LUM_g_LumActivity[150];
 extern int GLI_vDrawWorldSpriteOpt(MTH3D_tdstVector *p_stPosition, void *hMaterial, float fScaleX, float fScaleY, GLD_tdstViewportAttributes *_p_stViewport, unsigned long ulFlags);
 
 typedef struct tdstRibbon_
@@ -2652,7 +2646,7 @@ typedef struct tdstRibbon_
     void *hMaterial;
     float fSize;
 } tdstRibbon;
-extern tdstRibbon g_a_stRibbon[50];
+tdstRibbon g_a_stRibbon[50];
 
 typedef struct tdstCirclingSprites_
 {
@@ -2660,18 +2654,25 @@ typedef struct tdstCirclingSprites_
     long lNb;
     void *hMaterial;
 } tdstCirclingSprites;
-extern tdstCirclingSprites g_a_stCirclingSprites[8];
-extern long g_lNbCirclingSprites;
-extern float g_a_fCirclingAngle[16];
-extern float g_a_fCirclingScale[16];
+tdstCirclingSprites g_a_stCirclingSprites[8];
+long g_lNbCirclingSprites = 0;
+float g_a_fCirclingAngle[16] =
+{
+    0.0f, 3.1415927f, 1.5707964f, 4.712389f, 0.7853982f, 3.926991f, 2.3561945f, 5.4977875f,
+    0.3926991f, 3.5342917f, 2.7488937f, 1.1780972f, 1.9634955f, 5.8904862f, 4.31969f, 5.105088f
+};
+float g_a_fCirclingScale[16] =
+{
+    0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f, 0.25f,
+    0.125f, 0.135f, 0.115f, 0.145f, 0.125f, 0.133f, 0.115f, 0.115f
+};
 extern void FUN_0051a0c0(GLD_tdstViewportAttributes *_p_stViewport, tdstCirclingSprites *p_stGroup);
 extern void FUN_0041AA40(MTH3D_tdstVector *p_stA, MTH3D_tdstVector *p_stB, void *hMaterial, float xSize, GLD_tdstViewportAttributes *p_stVpt, float xAnimTime, long bFading, float xAlphaA, float xAlphaB);
 extern long FUN_0041cd60(MTH3D_tdstVector *p_stPosition, void *hMaterial, float fScaleX, float fScaleY, float fU0, float fV0, float fU1, float fV1, GLD_tdstViewportAttributes *_p_stViewport, long lFlag);
 
-extern int g_bAGO2TypesRegistered;
+int g_bAGO2TypesRegistered = 0;
 extern void AGO2_vFirstInitAndRegisterAGO2Types(void);
 extern void *g_AGO_PloufMaterial;
-extern unsigned char AGO_bPrevAGOWasExtraParam;
 extern float AGO_gExtraParameter1[3];
 extern float AGO_gExtraParameter2[3];
 extern float AGO_gExtraFloatParameter;

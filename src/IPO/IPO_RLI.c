@@ -90,7 +90,7 @@ char* IPO_g_a_szAdditionnalRLITables[10];
 #include <string.h>
 extern void IPO_fn_vUpdateAllIPOAfterTransition(HIE_tdstSuperObject* _hSO);
 extern int ISI_fn_dGetVertexRLILODLightMapU(void*, short);
-ISI_tdstColor IPO_g_tdstBlack;
+ISI_tdstColor IPO_g_tdstBlack = {0};
 
 void IPO_fn_vReInitIPO(HIE_tdstSuperObject* _hSO)
 {
