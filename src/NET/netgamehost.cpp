@@ -368,6 +368,79 @@ bool CUnknown0055BC50::FUN_0055ED60(int iPlayer)
     return false;
 }
 
+bool CUnknown0055BC50::FUN_0055EEA0(unsigned short uwPlayer, const char *p_cData, int iSize)
+{
+    char           szName[16];
+    char           szOther[16];
+    char           szText[256];
+    unsigned short uwId;
+    unsigned char  ucInvisible;
+    bool           bExpected;
+
+    if (iSize == 16)
+        ucInvisible = 0;
+    else if (iSize == 17)
+        ucInvisible = p_cData[16];
+    else
+        return false;
+    memcpy(szName, p_cData, sizeof(szName));
+    bExpected = FUN_0055D1B0(szName);
+    if (!FUN_00567AC0())
+        bExpected = true;
+    sprintf(szText, "bExpected=%d bInvisible=%d", bExpected, ucInvisible);
+    g_poUnknown0076621C->FUN_0056F8F0(0, szName, "PLAYER", "COMMENTS", szText);
+    if (bExpected)
+        m_uwNb++;
+    FUN_0055F340(uwPlayer);
+    m_iPlayersEnd = 0;
+    if (bExpected)
+    {
+        if (FUN_00567AC0() && !FUN_00567B90(szName))
+            g_poUnknown0076621C->FUN_0056F8F0(0, "DEBUG", "DEBUG", "LOBBY", "Could not send PlayerJoin");
+        FUN_0055EA70(0, 0xF3, (char *)&uwPlayer, sizeof(uwPlayer));
+        if (!ucInvisible)
+        {
+            FUN_0055F540(uwPlayer, szName);
+            for (int iPlayer = 1; m_poPlayers->FUN_00560370(iPlayer, szOther, &uwId); iPlayer++)
+            {
+                if (uwId > 0 && !m_poPlayers->FUN_00560480(uwId))
+                    FUN_0055F390(uwPlayer, uwId, szOther);
+            }
+        }
+        m_poPlayers->FUN_005602B0(szName, uwPlayer, ucInvisible ? true : false);
+    }
+    else
+        m_poPlayers->FUN_005602B0(szName, -uwPlayer, true);
+    if (bExpected)
+    {
+        if (m_poScores)
+            m_poScores->FUN_005614A0(uwPlayer, szName);
+        if (m_poBases)
+            FUN_0055D240(m_poValues->FUN_00560EF0(m_poBases, uwPlayer, szName));
+        if (!ucInvisible)
+        {
+            if (FUN_00567AC0())
+            {
+                if (strcmp(szName, m_a18_cMaster) == 0)
+                {
+                    m_uwMaster = uwPlayer;
+                    FUN_0055F610(uwPlayer);
+                }
+                else if (m_uwMaster)
+                    FUN_0055F470(uwPlayer, m_uwMaster);
+            }
+            else if (!m_uwMaster)
+            {
+                m_uwMaster = uwPlayer;
+                FUN_0055F610(uwPlayer);
+            }
+            else
+                FUN_0055F470(uwPlayer, m_uwMaster);
+        }
+    }
+    return true;
+}
+
 bool CUnknown0055BC50::FUN_0055F1D0(unsigned short uwPlayer, const unsigned char *p_ucData, int iSize)
 {
     if (iSize != 1)

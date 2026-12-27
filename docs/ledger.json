@@ -16890,6 +16890,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x0047B1D0": {
+  "name": "CLinkMicro::mfn_bApplyPositionAndVelocity",
+  "src": "src/SND/sndclinkmicro.cpp",
+  "len": 337,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x0047B330": {
   "name": "CLinkCallbackResObj::CLinkCallbackResObj",
   "src": "src/SND/sndclinkcallbackresobj.cpp",
@@ -40193,6 +40200,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x005451A0": {
+  "name": "CUnknown005450F0::FUN_005451A0",
+  "src": "src/NET/netobject.cpp",
+  "len": 148,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00545240": {
   "name": "CUnknown005450F0::FUN_00545240",
   "src": "src/NET/netobject.cpp",
@@ -45860,6 +45874,13 @@
   "name": "CUnknown0055BC50::FUN_0055ED60",
   "src": "src/NET/netgamehost.cpp",
   "len": 319,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x0055EEA0": {
+  "name": "CUnknown0055BC50::FUN_0055EEA0",
+  "src": "src/NET/netgamehost.cpp",
+  "len": 811,
   "verdict": "EXACT",
   "diffs": 0
  },

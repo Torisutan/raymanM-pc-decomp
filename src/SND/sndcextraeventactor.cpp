@@ -129,23 +129,18 @@ unsigned char CExtraEventActor::mfn_bApplyPositionAndVelocity(void)
     if (!b_Answer && mpoActorType->mstIActor.pfnPosition(ms32ACPObjectId, ms32ACPChannelId, &stPos))
     {
         C3DParam &ro_Params = mpoActorObj->f_roGet3DParams();
-        V3Ds o_Pos;
+        V3Ds o_Pos(stPos.f32x, stPos.f32y, stPos.f32z);
 
-        o_Pos.fX = (float)(stPos.f32x * 1.0);
-        o_Pos.fY = (float)(stPos.f32y * 1.0);
-        o_Pos.fZ = (float)(stPos.f32z * 1.0);
         b_Answer = 1;
         if (o_Pos.fX != ro_Params.m_oPos.fX || o_Pos.fY != ro_Params.m_oPos.fY || o_Pos.fZ != ro_Params.m_oPos.fZ)
             mpoActorObj->fv_vSetPos(o_Pos.fX, o_Pos.fY, o_Pos.fZ);
         if (meExtraCoeff && mpoActorType->mstIActor.pfnVelocity(ms32ACPObjectId, ms32ACPChannelId, &stVelocity))
         {
-            float f_X = (float)(stVelocity.f32x * 1.0);
-            float f_Y = (float)(stVelocity.f32y * 1.0);
-            float f_Z = (float)(stVelocity.f32z * 1.0);
+            V3Ds o_Speed(stVelocity.f32x, stVelocity.f32y, stVelocity.f32z);
 
-            if (f_X != ro_Params.m_oSpeed.fX || f_Y != ro_Params.m_oSpeed.fY || f_Z != ro_Params.m_oSpeed.fZ)
+            if (o_Speed.fX != ro_Params.m_oSpeed.fX || o_Speed.fY != ro_Params.m_oSpeed.fY || o_Speed.fZ != ro_Params.m_oSpeed.fZ)
             {
-                float fDist = (float)sqrt(f_X * f_X + f_Y * f_Y + f_Z * f_Z);
+                float fDist = (float)sqrt(o_Speed.fX * o_Speed.fX + o_Speed.fY * o_Speed.fY + o_Speed.fZ * o_Speed.fZ);
                 float f32_Value = fDist * mfCoeffA + mfCoeffB;
 
                 switch (meExtraCoeff)

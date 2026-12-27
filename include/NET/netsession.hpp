@@ -536,7 +536,7 @@ public:
     virtual ~CUnknown007661E0();
     void                 FUN_00545F30(unsigned long ulId, CUnknown005450F0 *po_Object);
     CUnknown005480F0     FUN_00545F80(CUnknown005450F0 *po_Object);
-    void                 FUN_00546010(unsigned long ulId);
+    void                 FUN_00546010(CUnknownInlinedBits<16> oId);
     CUnknownMap<unsigned long, CUnknown005450F0 *>::iterator fn_oUnknownInlined14(const CUnknown005480F0 &r_oId) { return m_oObjects.find(r_oId.m_ulFlag); }
     CUnknownMap<unsigned long, CUnknown0059574C *>::iterator fn_oUnknownInlined20(const CUnknown005480F0 &r_oId) { return m_oFactories.find(r_oId.m_ulFlag); }
     CUnknownMap<CUnknown005480F0, CUnknown005450F0 *>::iterator fn_oUnknownInlined2C(const CUnknown005480F0 &r_oId) { return m_oWaiting.find(r_oId); }

@@ -45,9 +45,9 @@ CUnknown005480F0 CUnknown007661E0::FUN_00545F80(CUnknown005450F0 *po_Object)
     return oNumber;
 }
 
-void CUnknown007661E0::FUN_00546010(unsigned long ulId)
+void CUnknown007661E0::FUN_00546010(CUnknownInlinedBits<16> oId)
 {
-    m_oObjects.erase(ulId);
+    m_oObjects.erase(oId.m_ulValue);
 }
 
 void CUnknown007661E0::fv_vUnknown4(CUnknown00544800 *po_Bits)

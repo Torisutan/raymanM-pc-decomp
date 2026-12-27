@@ -27,6 +27,17 @@ void CUnknown005450F0::FUN_00545160(void)
     }
 }
 
+void CUnknown005450F0::FUN_005451A0(void)
+{
+    CUnknown00544A40 *po_Bits = new CUnknown005451A0(19);
+    unsigned long     ulId = m_ulId;
+
+    FUN_00544B60(po_Bits, 4, 3);
+    FUN_00544B60(po_Bits, ulId, 16);
+    DAT_007661E0->FUN_00548080(po_Bits);
+    DAT_007661E0->FUN_00546010(CUnknownInlinedBits<16>(m_ulId));
+}
+
 void CUnknown005450F0::FUN_00545240(CUnknown005480F0 oType, CUnknown005480F0 oUnknown, CUnknown0054CEA0 &r_oFlags, const char *szName)
 {
     m_ulType = oType.m_ulFlag;
