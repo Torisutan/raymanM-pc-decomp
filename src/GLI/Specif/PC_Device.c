@@ -31,7 +31,7 @@ unsigned long        GLI_g_ulLastFlipTime;
 unsigned long        GLI_g_ulCurrentFlipTime;
 unsigned char        GLI_g_bFlipHasWaited;
 unsigned char        GLI_g_bFirstFlip = 1;
-long                 GLI_g_lUnknown5AE6B4;
+long                 GLI_g_lUnknown5AE6B4 = 1;
 unsigned char        GLI_g_bHasStencil;
 void               **GLI_g_d_vUnknown61529C;
 unsigned long        GLI_g_ulNbUnknown6152A0;

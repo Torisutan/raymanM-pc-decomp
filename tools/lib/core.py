@@ -545,12 +545,13 @@ def ref_name(sym, statics=(), unit=""):
     return name + "@" + unit if sym in statics else name
 
 
-def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None, bodies=None):
+def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None, bodies=None, objects=None):
     """Compile `src` once and byte-check each {name: va} in `want` against RaymanM.exe.
 
     Returns ({name: (verdict, diffs, length)}, compiler_log). verdict: EXACT | DIFF | NOSYM | CCERR.
     `hints` (a dict) receives diff_hint() for each DIFF, `refs` (a list) (symbol, address, name) of the EXACT ones,
-    `bodies` (a dict) {symbol: {(code, relocations)}} of every function in the object, listed or not.
+    `bodies` (a dict) {symbol: {(code, relocations)}} of every function in the object, listed or not,
+    `objects` (a dict) {src: (coff, {symbol: function}, [(symbol, address, name)] of the EXACT ones)} for initial.check.
     """
     import tempfile
     pe = pe or PE(RM_EXE)
@@ -565,9 +566,10 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None, bodie
     if bodies is not None:
         for sym, f in fns.items():
             bodies.setdefault(ref_name(sym, statics, unit), set()).add((bytes(f[0]), tuple(f[1])))
-    out = {}
+    out, exact = {}, []
     for name, va in want.items():
-        f = fns.get(name) or fns.get(fn_name(name))
+        sym = name if name in fns else fn_name(name)
+        f = fns.get(sym)
         if not f:
             out[name] = ("NOSYM", None, None)
             continue
@@ -575,16 +577,20 @@ def measure_tu(src, want, pe=None, defs=(), inc=(), hints=None, refs=None, bodie
         wrong = ["constant " + x for x in constant_diffs(f[0], f[2], consts, pe, va)] if d == 0 else []
         if d == 0:
             wrong += ["import " + x for x in import_diffs(f[0], f[2], pe, va)]
-            wrong += ["label " + x for x in label_diffs(coff, syms[name if name in fns else fn_name(name)], len(f[0]), pe, va)]
+            wrong += ["label " + x for x in label_diffs(coff, syms[sym], len(f[0]), pe, va)]
         out[name] = ("EXACT" if d == 0 and not wrong else "DIFF", d + len(wrong), len(f[0]))
         if wrong:
             if hints is not None:
                 hints[name] = "; ".join(wrong[:3])
             continue
+        if d == 0:
+            exact.append((syms[sym]["name"], va, name))
         if d == 0 and refs is not None:
             refs += [(s, a, name) for s, a in symbol_refs(f[0], f[2], pe, va, statics, unit)]
         if d and hints is not None:
             hints[name] = diff_hint(f[0], f[1], pe, va)
+    if objects is not None:
+        objects[os.path.relpath(src, ROOT).replace("\\", "/")] = (coff, {syms[n]["name"]: f for n, f in fns.items()}, exact)
     return out, log
 
 

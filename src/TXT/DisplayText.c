@@ -10,9 +10,9 @@
 #include "GLI/Material.h"
 #include <stdlib.h>
 
-unsigned char TXT_g_EndCode[2];
-float TXT_g_CurrentHeightRatio;
-float TXT_g_CurrentWidthRatio;
+unsigned char TXT_g_EndCode[2] = ":";
+float TXT_g_CurrentHeightRatio = 1.0f;
+float TXT_g_CurrentWidthRatio = 1.0f;
 long TXT_g_GettingExtents;
 float g_fInterLetterRatio;
 float g_fOOTexWidth;

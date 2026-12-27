@@ -1,5 +1,4 @@
 #include "SCT/Sector.h"
-#include "SCT/Specif/PC_Sector.h"
 #include "GAM/GameEng.h"
 #include "GLI/watrplan.h"
 #include "POS.h"
@@ -11,8 +10,6 @@
 #include "GLI/GLI_Defn.h"
 
 #include "SCT/SectExt.h"
-
-float SCT_PC_g_xMirrorHeightOffset;
 
 extern int SECT_fn_bIsSectorNewlyActive(HIE_tdstSuperObject* _hSectorObject);
 extern int SECT_fn_bIsSectorNewlyInactive(HIE_tdstSuperObject* _hSectorObject);

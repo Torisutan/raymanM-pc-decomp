@@ -124,7 +124,7 @@ typedef struct COL_tdstGVForCollision_
 	struct MTH3D_tdstVector_ a8_stStatic8VBox[8];
 } COL_tdstGVForCollision;
 
-extern COL_tdstCollisionCase COL_g_stCollisionCase [COL_C_xMaxNumberOfCollisions + 1];
+extern COL_tdstCollisionCase COL_g_stCollisionCase [COL_C_xMaxNumberOfCollisions];
 
 extern COL_tdstGVForCollision COL_g_stGVForCol;
 extern long COL_g_lNbElementsInTable;

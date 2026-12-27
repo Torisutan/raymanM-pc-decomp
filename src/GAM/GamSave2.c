@@ -4,6 +4,7 @@
 #include "AI/GSParam.h"
 #include "FIL/FIL_Pub.h"
 #include "GAM/GamSave2.h"
+#include "GAM/Specif/PC_Basic.h"
 #include "MMG/CpaMmg.h"
 #include "AI/AITools.h"
 #include <windows.h>
@@ -831,12 +832,10 @@ void FUN_00441B80(void)
         DAT_005AFF38 = Erm_fn_ucInitErrMsg();
 }
 
-extern short DAT_00879BE8, DAT_00879BEA, DAT_00879BEC, DAT_00879BEE, DAT_005ADB48, DAT_005ADB28;
-
 void FUN_00441BA0(void)
 {
-    DAT_00879BE8 = 1;
-    DAT_00879BEA = DAT_005ADB48;
-    DAT_00879BEC = 2;
-    DAT_00879BEE = DAT_005ADB28;
+    GAM_g_a_stLoadingLevel_Properties[0].uwMaskValue = 1;
+    strcpy(GAM_g_a_stLoadingLevel_Properties[0].szScriptTag, "S");
+    GAM_g_a_stLoadingLevel_Properties[1].uwMaskValue = 2;
+    strcpy(GAM_g_a_stLoadingLevel_Properties[1].szScriptTag, "M");
 }

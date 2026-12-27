@@ -9,9 +9,9 @@ clRcvElement::clRcvElement(unsigned char ucUnknown4, unsigned char ucUnknown5, s
     m_poMessage = po_Message;
 }
 
-CCurMessage::~CCurMessage()
+clRcvElement::~clRcvElement()
 {
-    delete m_poData;
+    delete m_poMessage;
 }
 
 clRcvMsgQueue::clRcvMsgQueue(void)

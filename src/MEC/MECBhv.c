@@ -24,7 +24,7 @@ extern void MEC_fn_vCollideBaseMechanic(DNM_tdstDynamics *p_stDynamic, HIE_tdxHa
 extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stVecJ);
 
 long g_lCallCounter = 0;
-DNM_tdstMecObstacle *g_a_stObstacle;
+DNM_tdstMecObstacle *g_a_stObstacle = (DNM_tdstMecObstacle *) COL_g_stCollisionCase;
 MTH3D_tdstVector g_stFirstMove;
 long NoTest = 1;
 

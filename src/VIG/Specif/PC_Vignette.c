@@ -67,7 +67,7 @@ unsigned short VIG_g_hGLDViewport = 0;
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned char *VIG_g_p_ucTmpBuffer = NULL;
 struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile = NULL;
-static char VIG_gs_szVignettesPath[260];
+static char VIG_gs_szVignettesPath[100];
 
 
 void FUN_0040F930(long lNumberOfFrames);

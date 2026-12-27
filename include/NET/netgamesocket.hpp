@@ -158,7 +158,7 @@ class clRcvElement : public virtual ExtAlloc::OverrideAllocOperators
 {
 public:
     clRcvElement(unsigned char ucUnknown4, unsigned char ucUnknown5, short wUnknown6, clMessage *po_Message);
-    ~clRcvElement() { delete m_poMessage; }
+    ~clRcvElement();
     unsigned char m_ucUnknown4;
     unsigned char m_ucUnknown5;
     short         m_wUnknown6;

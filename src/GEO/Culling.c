@@ -21,7 +21,7 @@ static MTH_tdxReal				        GEO_g_xZFar;
 static MTH_tdxReal				        GEO_g_xZFarTransparencyZone = MTH_M_xLongToReal(10);
 static MTH_tdxReal                     GEO_g_xOoZFarTransparencyZone = MTH_M_xConstFloatToReal(0.1f);
 
-float GEO_g_xZFarTransparencyLevel;
+MTH_tdxReal                     GEO_g_xZFarTransparencyLevel = MTH_M_xLongToReal(1);
 
 static MTH3D_tdstVector gs_stGlobalNormPlaneLeft;
 static MTH3D_tdstVector gs_stGlobalNormPlaneRight;

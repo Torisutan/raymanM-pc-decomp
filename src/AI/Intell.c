@@ -244,21 +244,11 @@ tdstNodeInterpret *__cdecl fn_p_stEvalLipsSynchroRef(
 #include "AI/DefType.h"
 #undef M_DEFINE_TYPE_INTERPRET
 
-#define AI_M_TY(f)  { (tdp_fn_p_stEvalTypePtr)(f) }
-
-tdstTypeEntry a_stTypeTable[41] =
+tdstTypeEntry a_stTypeTable[] =
 {
-      AI_M_TY(fn_p_stEvalKeyWord), AI_M_TY(fn_p_stEvalCondition), AI_M_TY(fn_p_stEvalOperator), AI_M_TY(fn_p_stEvalFunction),
-      AI_M_TY(fn_p_stEvalProcedure), AI_M_TY(fn_p_stEvalMetaAction), AI_M_TY(fn_p_stEvalBeginMacro), AI_M_TY(fn_p_stEvalBeginMacro),
-      AI_M_TY(fn_p_stEvalEndOfTree), AI_M_TY(fn_p_stEvalField), AI_M_TY(fn_p_stEvalDsgVarRef), AI_M_TY(fn_p_stEvalDsgVarRef),
-      AI_M_TY(fn_p_stEvalConstant), AI_M_TY(fn_p_stEvalReal), AI_M_TY(fn_p_stEvalButton), AI_M_TY(fn_p_stEvalConstantVector),
-      AI_M_TY(fn_p_stEvalVector), AI_M_TY(fn_p_stEvalMask), AI_M_TY(fn_p_stEvalModuleRef), AI_M_TY(fn_p_stEvalDsgVarId),
-      AI_M_TY(fn_p_stEvalString), AI_M_TY(fn_p_stEvalLipsSynchroRef), AI_M_TY(fn_p_stEvalFamilyRef), AI_M_TY(fn_p_stEvalPersoRef),
-      AI_M_TY(fn_p_stEvalActionRef), AI_M_TY(fn_p_stEvalSuperObjectRef), AI_M_TY(fn_p_stEvalWayPointRef), AI_M_TY(fn_p_stEvalTextRef),
-      AI_M_TY(fn_p_stEvalComportRef), AI_M_TY(fn_p_stEvalModuleRef), AI_M_TY(fn_p_stEvalSoundEventRef), AI_M_TY(fn_p_stEvalObjectTableRef),
-      AI_M_TY(fn_p_stEvalGameMaterialRef), AI_M_TY(fn_p_stEvalParticleGenerator), AI_M_TY(fn_p_stEvalColor), AI_M_TY(fn_p_stEvalModelRef),
-      AI_M_TY(fn_p_stEvalLight), AI_M_TY(fn_p_stEvalCaps), AI_M_TY(fn_p_stEvalGraph), AI_M_TY(fn_p_stEvalMacro),
-      AI_M_TY(fn_p_stEvalNULL)
+#define M_DEFINE_TYPE_INTERPRET(a,b,c,d) { (tdp_fn_p_stEvalTypePtr)b },
+#include "AI/DefType.h"
+#undef M_DEFINE_TYPE_INTERPRET
 };
 
 /* 0x004EAB00 */

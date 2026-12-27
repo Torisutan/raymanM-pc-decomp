@@ -143,7 +143,6 @@ AGO_Gauge g_TheGauges[MAX_GAUGES];
 AGO_Icone g_TheIcones[MAX_ICONES];
 
 #include "AGO/AGO_pub.h"
-tdst_JFFTXT g_JFFTXT[MAX_JFFTXT];
 
 #define M_vSetZValueForSprites(Z) (GLI_g_fZValueForSprite = (Z))
 
@@ -617,8 +616,8 @@ extern void AGO_vDisplayLogo(GLD_tdstViewportAttributes *p_stVpt);
 extern float g_LogoTransparency;
 extern void GLI_fn_vFreeSurfaceForBlit(void *p_vSurface);
 extern void GLI_fn_vBlitSurfaceForBlitInBackBuffer(void *p_vSurface, unsigned long ulWidth, unsigned long ulHeight, long lX1, long lY1, long lX2, long lY2, long lUnused);
-extern void FUN_0040e890(void);
-extern void FUN_0040e8b0(void);
+extern void FUN_0040E890(void);
+extern void FUN_0040E8B0(void);
 extern void FUN_0051a230(void);
 
 void AddGauge(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *EmptyMat, void *FullMat)
@@ -745,7 +744,7 @@ void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
 {
     int i;
 
-    FUN_0040e890();
+    FUN_0040E890();
     for (i = MAX_ICONES - 1; i >= 0; i--)
     {
         if (i == AGO_g_iIndexOfClippedSprite)
@@ -766,7 +765,7 @@ void AGO_vDisplayIcones(GLD_tdstViewportAttributes *p_stVpt)
         if (i == AGO_g_iIndexOfClippedSprite)
             GAM_fn_vResetClipFixObject(p_stVpt);
     }
-    FUN_0040e8b0();
+    FUN_0040E8B0();
     GLI_g_AnimatedTextureToUse = 0;
 }
 
@@ -2257,7 +2256,7 @@ extern void FUN_0051a060(MTH3D_tdstVector *p_stPosition, void *hMaterial, long l
 extern void AddIconeWithUVs(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Mat, MTH_tdxReal *UV1, MTH_tdxReal *UV2);
 extern void LUM_vInit(void);
 extern void FUN_00513d40(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void __stdcall FUN_00461ff0(long lValue);
+extern void __stdcall FUN_00461FF0(long lValue);
 extern void TestAddAGOLight(void *p_stObject, MTH3D_tdstVector *p_stPosition, float *p_fColor, float xRadius);
 extern void GLI_fn_vDoCompleteFadeOut(long lNbFrames);
 extern unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void);
@@ -3646,7 +3645,7 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
         CreateType1204AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
         break;
     case 1205:
-        FUN_00461ff0((int)parameter);
+        FUN_00461FF0((int)parameter);
         break;
     case 2021:
         FUN_00513d40(p_stPosition, p_stDirection, hVisualMaterial, parameter);

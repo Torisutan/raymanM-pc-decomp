@@ -25,7 +25,7 @@
 	M_DEFINE_DSGVAR_TYPE(eDsgVarType_Graph			,"TypeReseau"			,"Graph"			,E_vt_Graph			,C_ADDR_GRAPH_PARAM		,C_NO_PARAM				,fn_ucGetDsgVarGraph			,fn_ucSetDsgVarGraph			,fn_p_cBinaryLoadDsgVarGraph			,fn_p_cBinarySaveDsgVarGraph)
 	M_DEFINE_DSGVAR_TYPE(eDsgVarType_Text     ,"Texte"        ,"Text"       ,E_vt_Text      ,C_ADDR_TEXT_PARAM  ,C_NO_PARAM    ,fn_ucGetDsgVarText    ,fn_ucSetDsgVarText    ,fn_p_cBinaryLoadDsgVarText    ,fn_p_cBinarySaveDsgVarText)
 	M_DEFINE_DSGVAR_TYPE(eDsgVarType_SuperObject	,"TypeSuperObjet"		,"SuperObject"		,E_vt_SuperObject	,C_SUPEROBJECT_PARAM	,C_NO_PARAM				,fn_ucGetDsgVarSuperObject		,fn_ucSetDsgVarSuperObject		,fn_p_cBinaryLoadDsgVarSuperObject		,fn_p_cBinarySaveDsgVarSuperObject)
-	M_DEFINE_DSGVAR_TYPE(eDsgVarType_SOLinks, "", "", E_vt_SOLinks, C_NO_PARAM, C_NO_PARAM, fn_ucGetDsgVarSOLinks, FUN_004eba60, NULL, NULL)
+	M_DEFINE_DSGVAR_TYPE(eDsgVarType_SOLinks, "", "", E_vt_SOLinks, C_NO_PARAM, C_NO_PARAM, fn_ucGetDsgVarSOLinks, FUN_004EBA60, NULL, NULL)
 	M_DEFINE_DSGVAR_TYPE(eDsgVarType_IntegerArray	,"TypeTableauEntier"	,"IntegerArray"		,E_vt_Array			,C_ADDR_ARRAY_PARAM		,C_ADDR_LONG_PARAM		,fn_ucGetDsgVarArray			,fn_ucSetDsgVarArray			,fn_p_cBinaryLoadDsgVarArray			,fn_p_cBinarySaveDsgVarArray)
 	M_DEFINE_DSGVAR_TYPE(eDsgVarType_FloatArray		,"TypeTableauReel"		,"FloatArray"		,E_vt_Array			,C_ADDR_ARRAY_PARAM		,C_ADDR_REAL_PARAM		,fn_ucGetDsgVarArray			,fn_ucSetDsgVarArray			,fn_p_cBinaryLoadDsgVarArray			,fn_p_cBinarySaveDsgVarArray)
 	M_DEFINE_DSGVAR_TYPE(eDsgVarType_VectorArray	,"TypeTableauVecteur"	,"VectorArray"		,E_vt_Array			,C_ADDR_ARRAY_PARAM		,C_ADDR_VECTOR_PARAM	,fn_ucGetDsgVarArray			,fn_ucSetDsgVarArray			,fn_p_cBinaryLoadDsgVarArray			,fn_p_cBinarySaveDsgVarArray)

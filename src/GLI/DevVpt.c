@@ -317,8 +317,8 @@ BOOL GLD_bClearDevice(short hDev)
 }
 
 
-extern BOOL FUN_0041d3f0(void);
-extern BOOL FUN_0040e530(void);
+extern BOOL FUN_0041D3F0(void);
+extern BOOL FUN_0040E530(void);
 static BOOL fn_bGetVPHandle( GLD_tdhDevice hDev, GLD_tdhViewport *phVP );
 
 
@@ -571,13 +571,13 @@ BOOL GLD_bGetViewportAttributes(GLD_tdhDevice hNotUsed, GLD_tdhViewport hVP, GLD
 
 BOOL GLD_bBeginWriteToDevice(void)
 {
-    return FUN_0041d3f0();
+    return FUN_0041D3F0();
 }
 
 
 BOOL GLD_bEndWriteToDevice(void)
 {
-    return FUN_0040e530();
+    return FUN_0040E530();
 }
 
 

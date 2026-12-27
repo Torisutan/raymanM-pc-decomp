@@ -402,12 +402,6 @@ void GAM_fn_vSetEngineInLevelMode(void)
 }
 
 
-
-typedef struct stLoadingLevelProperty_
-{
-    unsigned short uwMaskValue;
-    char szScriptTag[2];
-} stLoadingLevelProperty;
 stLoadingLevelProperty GAM_g_a_stLoadingLevel_Properties[2];
 extern unsigned short GAM_g_uwLoadingLevel;
 void GAM_fn_vSetLoadingLevel(char* _szLevelTag)

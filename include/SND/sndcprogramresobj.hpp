@@ -40,7 +40,6 @@ class CHandler : public CNotifTarget
 public:
     SND_M_UsndNewDelete
     CHandler(CResObj *po_ResObj);
-    virtual void fv_vUnknown1(void *pv_Sender, void *pv_Param) = 0;
     virtual ~CHandler();
     CResObj        *f_poGetResObj(void) const;
     CResObj        *m_poResObj;

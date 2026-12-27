@@ -3,7 +3,7 @@
 
 #define FIL_PATH_BUFFER_SIZE  0x104
 
-#define FIL_PATH_BUFFER_COUNT 11
+#define FIL_PATH_BUFFER_COUNT 14
 
 extern char FIL_g_aaszPathRegistry[FIL_PATH_BUFFER_COUNT][FIL_PATH_BUFFER_SIZE];
 

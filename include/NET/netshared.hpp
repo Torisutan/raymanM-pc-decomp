@@ -71,7 +71,7 @@ class CUnknown004A2060
 public:
     NET_M_UnknownNewDelete
     CUnknown004A2060(unsigned long ulVarId, CUnknown005480F0 oFlag, unsigned char ucNumber, int iUnknown14, int iTimeOut);
-    virtual bool fv_bHasChanged(void) = 0;
+    virtual bool fv_bHasChanged(void) { return true; }
     virtual void fv_vUnknown4(CUnknown00544A40 *po_Bits) = 0;
     virtual void fv_vUnknown8(CUnknown00544800 *po_Bits) = 0;
     virtual ~CUnknown004A2060();

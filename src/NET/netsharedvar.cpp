@@ -73,7 +73,7 @@ CUnknown004A2280::CUnknown004A2280(unsigned long ulVarId, HIE_tdxHandleToSuperOb
     m_stOld = *m_hSuperObject->hGlobalMatrix;
 }
 
-static const int gs_a_iUnknown005B50DC[4] = { 48, 56, 104, 1 };
+static const int gs_a_iUnknown005B50DC[3] = { 48, 56, 104 };
 
 int CUnknown004A2280::fv_iUnknown10(void)
 {

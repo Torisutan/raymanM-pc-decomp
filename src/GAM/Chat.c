@@ -12,7 +12,7 @@ typedef struct tdstChatLine_
 } tdstChatLine;
 
 tdstChatLine g_a_stChatLine[CHAT_C_NbLines];
-char g_szChatInput[0x24];
+char g_szChatInput[0x20];
 unsigned char g_bChatInputActive = 0;
 unsigned char g_bChatInputJustChanged = 0;
 

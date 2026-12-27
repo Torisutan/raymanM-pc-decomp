@@ -17,6 +17,6 @@ int __cdecl GAM_PC_fn_bAreBothEventsIdle(void);
 
 #define GAM_g_szCmdLine (GAM_g_aszCmdLine)
 
-extern char GAM_g_aszCmdLine[260];
+extern char GAM_g_aszCmdLine[256];
 
 #endif

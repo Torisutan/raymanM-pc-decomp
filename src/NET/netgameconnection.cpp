@@ -19,6 +19,11 @@ CCurMessage::CCurMessage(const CCurMessage &r_oMessage)
     m_iUnknown14 = r_oMessage.m_iUnknown14;
 }
 
+CCurMessage::~CCurMessage()
+{
+    delete m_poData;
+}
+
 CConnection::CConnection(void)
 {
     m_poUnknown4 = NULL;

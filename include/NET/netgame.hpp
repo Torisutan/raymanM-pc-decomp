@@ -250,7 +250,7 @@ public:
     clData(int iType) : m_iType(iType) {}
     virtual ~clData() {}
     virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent) const = 0;
-    virtual void fv_vPrintAll(_STL::ostream &r_oStream, int iIndent) const { fv_vPrintLong(r_oStream, iIndent); }
+    virtual void fv_vPrintAll(_STL::ostream &r_oStream, int iIndent) const = 0;
     virtual void fv_vPrintShort(_STL::ostream &r_oStream) const = 0;
     virtual void fv_vPrint(void) = 0;
     virtual int  fv_iGetSize(void) = 0;
@@ -282,6 +282,7 @@ public:
             fn_vSet(*(const tString *)po_Text);
     }
     virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent) const;
+    virtual void fv_vPrintAll(_STL::ostream &r_oStream, int iIndent) const { fv_vPrintLong(r_oStream, iIndent); }
     virtual void fv_vPrintShort(_STL::ostream &r_oStream) const;
     virtual void fv_vPrint(void);
     virtual int  fv_iGetSize(void);
@@ -294,6 +295,7 @@ public:
     clDataBin(const clDataBin *po_Data) : clData(C_iBytes) { insert(begin(), po_Data->begin(), po_Data->end()); }
     virtual ~clDataBin();
     virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent) const;
+    virtual void fv_vPrintAll(_STL::ostream &r_oStream, int iIndent) const { fv_vPrintLong(r_oStream, iIndent); }
     virtual void fv_vPrintShort(_STL::ostream &r_oStream) const;
     virtual void fv_vPrint(void);
     virtual int  fv_iGetSize(void);
@@ -323,6 +325,7 @@ public:
         m_ulNetValue = ulNetValue;
     }
     virtual void fv_vPrintLong(_STL::ostream &r_oStream, int iIndent) const;
+    virtual void fv_vPrintAll(_STL::ostream &r_oStream, int iIndent) const { fv_vPrintLong(r_oStream, iIndent); }
     virtual void fv_vPrintShort(_STL::ostream &r_oStream) const;
     virtual void fv_vPrint(void);
     virtual int  fv_iGetSize(void);

@@ -156,7 +156,6 @@ public:
         delete (*oIt).second;
         m_oPlayers.erase(oIt);
     }
-    virtual void fv_vUnknown14(unsigned long ulPlayer) { fv_vUnknownC(ulPlayer); }
     virtual void fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New) { fn_poUnknownInlinedPlayer(ulPlayer)->fn_vUnknownInlinedSet(po_Old, po_New); }
     T *fn_poUnknownInlinedPlayer(unsigned long ulPlayer) { return (*m_oPlayers.find(ulPlayer)).second; }
     CUnknownMap<unsigned long, T *> m_oPlayers;
@@ -169,6 +168,7 @@ public:
     virtual void fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
     virtual void fv_vUnknown8(unsigned long ulPlayer, unsigned long ulUnknown);
     virtual void fv_vUnknown10(unsigned long ulPlayer);
+    virtual void fv_vUnknown14(unsigned long ulPlayer) { fv_vUnknownC(ulPlayer); }
 };
 
 class CUnknown0059855C : public CUnknown005956C0

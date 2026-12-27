@@ -56,7 +56,7 @@ extern void MAT_fn_vSetScale(POS_tdxHandleToPosition _hMatrix, MTH3D_tdstVector 
 
 #include "GAM/Actions/3dData.h"
 
-MTH_tdxReal TFMT_ga_fLetterScale[TFMT_MAX_WIDTHTABLEELMENT] ;
+MTH_tdxReal TFMT_ga_fLetterScale[TFMT_MAX_SCALEDPATTERN] ;
 unsigned long TFMT_ga_ulNbScale = 0 ;
 
 #define GetLetterSpacing(n) (TFMT_ga_fLetterSpacing[(n)])

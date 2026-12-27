@@ -1,6 +1,6 @@
 #include "SND/sndceventactormap.hpp"
 
-void CUnknown00476020::fv_vVarChanged(CVar &ro_Var)
+void CUnknown00476020::fv_vVarAccessed(CVar &ro_Var)
 {
     CEventActorMap   &ro_Actors = FUN_00476180();
     CExtraEventActor *po_Actor = ro_Actors.FUN_004763A0(&ro_Var);

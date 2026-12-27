@@ -15,9 +15,9 @@ extern CEventActorMap &FUN_00476180(void);
 class CUnknown00476020 : public CVarNotifTarget
 {
 public:
-    virtual void fv_vVarChanged(CVar &ro_Var);
+    virtual void fv_vVarChanged(CVar &ro_Var) {}
     virtual void fv_vVarDestroyed(CVar &ro_Var) {}
-    virtual void fv_vVarAccessed(CVar &ro_Var) {}
+    virtual void fv_vVarAccessed(CVar &ro_Var);
 };
 
 extern CUnknown00476020 &FUN_00476130(void);

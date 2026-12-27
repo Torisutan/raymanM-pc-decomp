@@ -45,6 +45,7 @@
   M_DEFINE_TYPE_INTERPRET(E_ti_Caps       ,fn_p_stEvalCaps        ,fn_p_cLoadBinaryNodeCaps     ,fn_p_cSaveBinaryNodeCaps )
   M_DEFINE_TYPE_INTERPRET(E_ti_Graph      ,fn_p_stEvalGraph       ,fn_p_cLoadBinaryNodeGraph    ,fn_p_cSaveBinaryNodeGraph)
   M_DEFINE_TYPE_INTERPRET(E_ti_MacroRef   ,fn_p_stEvalMacro       ,fn_p_cLoadBinaryNodeNULL    ,fn_p_cSaveBinaryNodeNULL)
+  M_DEFINE_TYPE_INTERPRET(E_ti_UnknownRM42	,fn_p_stEvalNULL			,fn_p_cLoadBinaryNodeNULL		,fn_p_cSaveBinaryNodeNULL)
   M_DEFINE_TYPE_INTERPRET(E_ti_Unknown	,fn_p_stEvalNULL			,fn_p_cLoadBinaryNodeNULL		,fn_p_cSaveBinaryNodeNULL)
 
 #if defined(M_DEFINE_TYPE_INTERPRET)

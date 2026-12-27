@@ -203,6 +203,7 @@ public:
     virtual void fv_vUnknown4(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
     virtual void fv_vUnknownC(unsigned long ulPlayer);
     virtual void fv_vUnknown10(unsigned long ulPlayer);
+    virtual void fv_vUnknown14(unsigned long ulPlayer) { fv_vUnknownC(ulPlayer); }
     virtual void fv_vUnknown18(unsigned long ulPlayer, CUnknown00547710 *po_Old, CUnknown0054CEA0 *po_New);
     void FUN_005499B0(unsigned long ulPlayer, CUnknown00544800 *po_Bits);
     void FUN_00549C60(unsigned long ulPlayer, CUnknown00544800 *po_Bits);

@@ -1,6 +1,5 @@
 #include "GAM.h"
 #include "MMG/Specif/PC_DscFile.h"
-#include "SCT/Specif/PC_Sector.h"
 #include "SHW/ShwFunct.h"
 #include "GLI/Material.h"
 #include "GEO/color.h"
@@ -32,6 +31,7 @@ GLI_tdstTexture             *g_p_stTextureOfTextureShadow;
 #include "SCT/Sector.h"
 #include "SCT/SectExt.h"
 #include "GLI/watrplan.h"
+extern MTH3D_tdstVector	stSinEffectAmp;
 #include "POS.h"
 #include "MTH/MTH3D.h"
 #include "HIE/HieSpObj.h"
@@ -321,7 +321,7 @@ void SHW_fn_vDrawShadow (	struct GLD_tdstViewportAttributes_ *_p_stVpt,
 				((g_cSinusEffectState == 2) && ((HIE_fn_lGetSuperObjectDrawMask(hTest) & GLI_C_lHasNotSinusEffect) != 0)) ||
 				(g_cSinusEffectState == 3))
 			{
-				stPickedPoint.xZ = MTH_M_xAdd(stPickedPoint.xZ, SCT_PC_g_xMirrorHeightOffset);
+				stPickedPoint.xZ = MTH_M_xAdd(stPickedPoint.xZ, stSinEffectAmp.xY);
 				if ((stStartPicking.xZ - stPickedPoint.xZ) < MTH_M_xConstFloatToReal(0.3f))
 					stPickedPoint.xZ = MTH_M_xSub(stStartPicking.xZ, MTH_M_xConstFloatToReal(0.3f));
 			}

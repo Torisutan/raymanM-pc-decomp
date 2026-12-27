@@ -369,9 +369,9 @@ void FUN_004176E0(struct GLD_tdstViewportAttributes_ *_p_stVpt, MTH3D_tdstVector
     gs_aDEF_p_CurrentListOfLight[gs_CurrentNumberOfLightInViewport++] = &stAmbientLight;
     stParallelLight.lTypeOfLight = GLI_C_lParallelLight;
     MAT_fn_vSetIdentity(&stParallelLight.stMatrix);
-    stParallelLight.stMatrix.stTransformMatrix.stCol_1.xX = _p_stDirection->xX;
-    stParallelLight.stMatrix.stTransformMatrix.stCol_1.xY = _p_stDirection->xY;
-    stParallelLight.stMatrix.stTransformMatrix.stCol_1.xZ = _p_stDirection->xZ;
+    stParallelLight.stMatrix.stTransformMatrix.stCol_2.xX = _p_stDirection->xX;
+    stParallelLight.stMatrix.stTransformMatrix.stCol_2.xY = _p_stDirection->xY;
+    stParallelLight.stMatrix.stTransformMatrix.stCol_2.xZ = _p_stDirection->xZ;
     stParallelLight.b_lOnOff = 1;
     stParallelLight.stColor.xR = _p_stColor->xX;
     stParallelLight.stColor.xG = _p_stColor->xY;

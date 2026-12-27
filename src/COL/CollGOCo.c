@@ -6,7 +6,7 @@
 #include "MTH/MTH3D.h"
 #include "MTH/MTH_flt.h"
 
-COL_tdstCollisionCase COL_g_stCollisionCase[COL_C_xMaxNumberOfCollisions + 1];
+COL_tdstCollisionCase COL_g_stCollisionCase[COL_C_xMaxNumberOfCollisions];
 COL_tdstCollisionCase *COL_g_stCollisionCaseReal = COL_g_stCollisionCase;
 COL_tdstGVForCollision COL_g_stGVForCol;
 long COL_g_lNbElementsInTable = 75;

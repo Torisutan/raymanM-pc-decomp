@@ -157,28 +157,25 @@ void fn_vSetSaveGameDataPath(char *szDirectory)
 
 char *FUN_0050cab0(void)
 {
-    static char szDefaultSaveDir[260];
     static char szSaveDir[260];
     char szIniFile[260];
 
-    if (szDefaultSaveDir[0] == 0)
-        strcpy(szDefaultSaveDir, "SaveGame");
+    if (FIL_PATH_BUFFER(2)[0] == 0)
+        strcpy(FIL_PATH_BUFFER(2), "SaveGame");
     GetWindowsDirectory(szIniFile, sizeof(szIniFile));
     strcat(szIniFile, "/UbiSoft/Ubi.ini");
-    GetPrivateProfileString("RaymanM", "SaveDir", szDefaultSaveDir, szSaveDir, sizeof(szSaveDir), szIniFile);
+    GetPrivateProfileString("RaymanM", "SaveDir", FIL_PATH_BUFFER(2), szSaveDir, sizeof(szSaveDir), szIniFile);
     return szSaveDir;
 }
 
-char FIL_g_szVideosPath[260];
-
 void FUN_0050CB60(char *p_szPath)
 {
-    strcpy(FIL_g_szVideosPath, p_szPath);
+    strcpy(FIL_PATH_BUFFER(13), p_szPath);
 }
 
 char *FUN_0050CB80(void)
 {
-    return FIL_g_szVideosPath;
+    return FIL_PATH_BUFFER(13);
 }
 
 void fn_vSetWorldDataPath(char *szDirectory)

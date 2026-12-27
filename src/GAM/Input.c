@@ -189,7 +189,7 @@ void FUN_0043F440(void)
     }
 }
 
-void FUN_004403A0(void);
+void FUN_004403a0(void);
 void fn_vEngineReadInput(void)
 {
     if (g_stEngineStructure.eInputMode == 0)
@@ -197,5 +197,5 @@ void fn_vEngineReadInput(void)
         IPT_fn_vReadInput(g_stEngineStructure.stEngineTimer.ulCurrentTimerCount);
         FUN_0043F440();
     }
-    FUN_004403A0();
+    FUN_004403a0();
 }

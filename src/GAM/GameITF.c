@@ -92,7 +92,7 @@ void *GAM_PC_g_a4_pfnEngineCallback[4];
 extern void FUN_00402EA0();
 extern unsigned char g_ucErmModuleId, g_ucMmgModuleId;
 extern unsigned long FUN_0040D7F0(void);
-void FUN_004083f0(GLD_tdhDevice hDevice);
+void FUN_004083F0(GLD_tdhDevice hDevice);
 void FUN_0040BFA0(void);
 void FUN_0040BFD0(void);
 void FUN_0040F560(void);
@@ -108,14 +108,14 @@ void FUN_00401400(void);
 void *FUN_004013E0(void);
 unsigned long GAM_PC_fn_ulDispatchWmActivate(void);
 unsigned char GAM_PC_g_bClipCursor;
-char GAM_PC_g_szWindowTitle[260];
+char GAM_PC_g_szWindowTitle[256];
 char GAM_PC_g_szRestoreTitle[256];
 char GAM_PC_g_szPauseTitle[256];
 
 extern void FUN_00402EA0();
 extern unsigned char g_ucErmModuleId, g_ucMmgModuleId;
 extern unsigned long FUN_0040D7F0(void);
-void FUN_004083f0(GLD_tdhDevice hDevice);
+void FUN_004083F0(GLD_tdhDevice hDevice);
 void FUN_0040BFA0(void);
 void FUN_0040BFD0(void);
 void FUN_0040F560(void);
@@ -133,7 +133,7 @@ GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
 void *FUN_004013E0(void);
 unsigned long GAM_PC_fn_ulDispatchWmActivate(void);
 unsigned char GAM_PC_g_bClipCursor;
-char GAM_PC_g_szWindowTitle[260];
+char GAM_PC_g_szWindowTitle[256];
 char GAM_PC_g_szRestoreTitle[256];
 char GAM_PC_g_szPauseTitle[256];
 
@@ -349,7 +349,7 @@ unsigned long __cdecl GAM_PC_fn_vEnterPauseOnDeactivate(int iReDispatch)
 extern void FUN_00402EA0();
 extern unsigned char g_ucErmModuleId, g_ucMmgModuleId;
 extern unsigned long FUN_0040D7F0(void);
-void FUN_004083f0(GLD_tdhDevice hDevice);
+void FUN_004083F0(GLD_tdhDevice hDevice);
 void FUN_0040BFA0(void);
 void FUN_0040BFD0(void);
 void FUN_0040F560(void);
@@ -368,7 +368,7 @@ GLD_tdhDevice fn_hGetGLDDevice(unsigned long _ulValue);
 void *FUN_004013E0(void);
 unsigned long GAM_PC_fn_ulDispatchWmActivate(void);
 unsigned char GAM_PC_g_bClipCursor;
-char GAM_PC_g_szWindowTitle[260];
+char GAM_PC_g_szWindowTitle[256];
 char GAM_PC_g_szRestoreTitle[256];
 char GAM_PC_g_szPauseTitle[256];
 
@@ -388,7 +388,7 @@ int GAM_PC_fn_vRestoreEngineOnActivate(void)
                 if (WaitForSingleObject(GAM_PC_g_hSemDraw, 500) == WAIT_TIMEOUT)
                     return 0;
                 FUN_0040E4A0();
-                FUN_004083f0(g_stEngineStructure.hGLDDevice);
+                FUN_004083F0(g_stEngineStructure.hGLDDevice);
                 VIG_fn_vFreeVignette();
                 FUN_0040F560();
                 GLI_vCloseGli();
@@ -883,7 +883,7 @@ LRESULT CALLBACK GAM_fn_WndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 
 static unsigned char GAM_PC_gs_ucErmChannelIdB = 0xFF;
 
-char GAM_g_aszCmdLine[260];
+char GAM_g_aszCmdLine[256];
 
 /* 0x004010B0 */
 void GAM_PC_fn_vClearAndFlipDevice(void)
