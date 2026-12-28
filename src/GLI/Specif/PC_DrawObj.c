@@ -3467,16 +3467,8 @@ GLI_tdstDrawMatrix GLI_g_stTextureMatrix =
         GLI_g_a_stTextureStages[_lStage].a_lUnknown0[_lField] = (_lValue); \
     }
 
-static __inline void GLI_vSetTextureMatrix(long _lStage)
+static __inline void GLI_vSetTextureTransform(long _lStage, GLI_tdstMultiMaterial *p_stMulti)
 {
-    GLI_tdstMultiMaterial *p_stMulti;
-
-    if (GLI_g_a_stTextureStages[_lStage].p_stTexture != (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam)
-    {
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, _lStage, (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam);
-        GLI_g_a_stTextureStages[_lStage].p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam;
-    }
-    p_stMulti = GLI_g_p_stCurrentMultiMaterial;
     if (p_stMulti->c_UVSource < 4)
     {
         if (GLI_g_a_stTextureStages[_lStage].xUnknown24 != (float)p_stMulti->c_UVSource)
@@ -3527,56 +3519,14 @@ static __inline void GLI_vSetTextureMatrix(long _lStage)
     }
 }
 
-static __inline void GLI_vSetTextureTransform(long _lStage, GLI_tdstMultiMaterial *p_stMulti)
+static __inline void GLI_vSetTextureMatrix(long _lStage)
 {
-    if (p_stMulti->c_UVSource < 4)
+    if (GLI_g_a_stTextureStages[_lStage].p_stTexture != (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam)
     {
-        if (GLI_g_a_stTextureStages[_lStage].xUnknown24 != (float)p_stMulti->c_UVSource)
-        {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, _lStage, 11, p_stMulti->c_UVSource);
-            GLI_g_a_stTextureStages[_lStage].xUnknown24 = (float)p_stMulti->c_UVSource;
-        }
+        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, _lStage, (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam);
+        GLI_g_a_stTextureStages[_lStage].p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stCurrentMultiMaterial->pst_Texture->p_stSpecParam;
     }
-    else if (p_stMulti->c_UVSource == 4)
-    {
-        if (GLI_g_a_stTextureStages[_lStage].xUnknown24 != 65536.0f)
-        {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, _lStage, 11, 0x10000);
-            GLI_g_a_stTextureStages[_lStage].xUnknown24 = 65536.0f;
-        }
-    }
-    if (p_stMulti->c_UVSource == 4)
-    {
-        GLI_g_stTextureMatrix.a4_a4_f[0][0] = 0.5f;
-        GLI_g_stTextureMatrix.a4_a4_f[1][0] = 0.0f;
-        GLI_g_stTextureMatrix.a4_a4_f[0][1] = 0.0f;
-        GLI_g_stTextureMatrix.a4_a4_f[1][1] = -0.5f;
-        GLI_g_stTextureMatrix.a4_a4_f[2][0] = 0.0f;
-        GLI_g_stTextureMatrix.a4_a4_f[2][1] = 0.0f;
-        GLI_g_stTextureMatrix.a4_a4_f[3][0] = 0.5f;
-        GLI_g_stTextureMatrix.a4_a4_f[3][1] = 0.5f;
-        if (GLI_g_a_stTextureStages[_lStage].xTransform != 2.0f)
-        {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, _lStage, 24, 2);
-            GLI_g_a_stTextureStages[_lStage].xTransform = 2.0f;
-        }
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, 16 + _lStage, &GLI_g_stTextureMatrix);
-    }
-    else
-    {
-        GLI_g_stTextureMatrix.a4_a4_f[0][0] = p_stMulti->a2_fDynamicRot[0] * p_stMulti->fScaleU;
-        GLI_g_stTextureMatrix.a4_a4_f[1][0] = p_stMulti->a2_fDynamicRot[1] * p_stMulti->fScaleU;
-        GLI_g_stTextureMatrix.a4_a4_f[0][1] = -(p_stMulti->a2_fDynamicRot[1] * p_stMulti->fScaleV);
-        GLI_g_stTextureMatrix.a4_a4_f[1][1] = p_stMulti->a2_fDynamicRot[0] * p_stMulti->fScaleV;
-        GLI_g_stTextureMatrix.a4_a4_f[2][0] = p_stMulti->a2_fDynamicTrans[0];
-        GLI_g_stTextureMatrix.a4_a4_f[2][1] = p_stMulti->a2_fDynamicTrans[1];
-        if (GLI_g_a_stTextureStages[_lStage].xTransform != 2.0f)
-        {
-            GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, _lStage, 24, 2);
-            GLI_g_a_stTextureStages[_lStage].xTransform = 2.0f;
-        }
-        GLI_g_p_stD3DDevice->lpVtbl->SetTransform(GLI_g_p_stD3DDevice, 16 + _lStage, &GLI_g_stTextureMatrix);
-    }
+    GLI_vSetTextureTransform(_lStage, GLI_g_p_stCurrentMultiMaterial);
 }
 
 void FUN_0041D400(void)

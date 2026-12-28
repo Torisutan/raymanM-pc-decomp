@@ -2,6 +2,10 @@
 
 using namespace usnd;
 
+usnd::CFloatPtr::CFloatPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_p_fValue(0)
+{
+}
+
 /* 0x00492910 */
 bool usnd::CFloatPtr::f_bWriteAccess(void)
 {

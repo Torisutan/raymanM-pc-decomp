@@ -239,6 +239,15 @@ extern "C" long FUN_0049C7F0(HIE_tdstSuperObject *hPerso)
     return 0;
 }
 
+extern "C" void FUN_0049C820(CUnknown004A2F40 *po_Shared, unsigned long ulRank)
+{
+    if (po_Shared)
+    {
+        po_Shared->m_lAlways = ulRank;
+        po_Shared->FUN_004A2F20();
+    }
+}
+
 extern "C" long FUN_0049C840(HIE_tdstSuperObject *hPerso)
 {
     CUnknown004A2C40 *po_Shared = M_poGetShared(hPerso);

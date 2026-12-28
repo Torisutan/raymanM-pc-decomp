@@ -2,6 +2,10 @@
 
 using namespace usnd;
 
+usnd::CResObjStatePool::CResObjStatePool(void) : m_poFirst(0)
+{
+}
+
 /* 0x00482430 */
 usnd::CResObjStatePool::~CResObjStatePool()
 {

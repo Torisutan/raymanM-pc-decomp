@@ -2,6 +2,10 @@
 
 using namespace usnd;
 
+usnd::CStringPtr::CStringPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_ppoValue(0)
+{
+}
+
 bool usnd::CStringPtr::f_bWriteAccess(void)
 {
     int         iOffset;

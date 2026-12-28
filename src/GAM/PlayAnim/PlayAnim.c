@@ -2049,28 +2049,6 @@ unsigned char FUN_00435540(HIE_tdxHandleToSuperObject p_stSuperObject)
 }
 
 
-void FUN_004355F0(stSwapInfo* p_stSwapInfo, long lNbPoints)
-{
-    memcpy(p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->d_stListOfPoints, lNbPoints * sizeof(MTH3D_tdstVector));
-    p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals = p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->d_stListOfPointsNormals;
-}
-
-
-
-MTH3D_tdstVector gax_stVectorHeap[10000];
-void FUN_00435640(long lNbVectors, MTH3D_tdstVector** pp_stVector, MTH3D_tdstVector** pp_stNormal)
-{
-    *pp_stVector = &gax_stVectorHeap[gulVectorAllocationIndex];
-    gulVectorAllocationIndex += lNbVectors;
-}
-
-
-void FUN_00435690(stSwapInfo* p_stSwapInfo, PO_tdstPhysicalObject** pp_stPhysicalObject)
-{
-    *pp_stPhysicalObject = &p_stSwapInfo->stPhysicalObject;
-}
-
-
 void FUN_00435560(stSwapInfo* p_stSwapInfo, PO_tdstPhysicalObject** pp_stPhysicalObject, HIE_tdxHandleToSuperObject p_stSuperObject)
 {
     p_stSwapInfo->pp_stPhysicalObject = pp_stPhysicalObject;
@@ -2088,10 +2066,32 @@ void FUN_00435560(stSwapInfo* p_stSwapInfo, PO_tdstPhysicalObject** pp_stPhysica
 }
 
 
+void FUN_004355F0(stSwapInfo* p_stSwapInfo, long lNbPoints)
+{
+    memcpy(p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->d_stListOfPoints, lNbPoints * sizeof(MTH3D_tdstVector));
+    p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals = p_stSwapInfo->p_stPhysicalObject->_hVisualSet->d_p_stLodDefinitions[0]->d_stListOfPointsNormals;
+}
+
+
+
+MTH3D_tdstVector gax_stVectorHeap[10000];
+void FUN_00435640(long lNbVectors, MTH3D_tdstVector** pp_stVector, MTH3D_tdstVector** pp_stNormal)
+{
+    *pp_stVector = &gax_stVectorHeap[gulVectorAllocationIndex];
+    gulVectorAllocationIndex += lNbVectors;
+}
+
+
 static stSwapInfo gax_stSwapInfo[256] = {0};
 stSwapInfo* FUN_00435670(void)
 {
     return &gax_stSwapInfo[gulSwapAllocationIndex++];
+}
+
+
+void FUN_00435690(stSwapInfo* p_stSwapInfo, PO_tdstPhysicalObject** pp_stPhysicalObject)
+{
+    *pp_stPhysicalObject = &p_stSwapInfo->stPhysicalObject;
 }
 
 

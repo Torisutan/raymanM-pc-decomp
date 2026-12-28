@@ -239,17 +239,18 @@ def obj_functions(obj, where=None):
             if where is not None:
                 where[name] = s
     names = {}
-    out.update(init_functions(obj, coff, names))
+    out.update(init_functions(obj, coff, names, out))
     if where is not None:
         where.update({names[s["name"]]: s for s in coff[2] if s["name"] in names})
     return out
 
 
-def init_functions(obj, coff, names=None):
+def init_functions(obj, coff, names=None, functions=()):
     """The `_$E<n>` helpers VC6 writes for a global that is set up at run time, as in obj_functions.
     <n> changes with every edit of the file, so they are named after the global (a static one also after the file):
     X$init (listed in .CRT$XCU), X$construct, X$atexit (registers the destructor), X$destruct.
-    names, a dict, gets {_$E<n>: that name}."""
+    names, a dict, gets {_$E<n>: that name}. functions: the other functions of the object, as obj_functions returns them;
+    an empty destructor names no variable, so it takes the static variable of the one function that registers it."""
     _data, sections, symbols = coff
     kinds = {s["name"]: s for s in symbols}
     helpers = {s["name"] for s in symbols if s["sclass"] == 3 and s["secnum"] > 0 and s["name"].startswith("_$E")}
@@ -270,6 +271,12 @@ def init_functions(obj, coff, names=None):
         if not parts:
             # destroys a static variable of a function, which registers it at run time
             data = [t for _off, t in code[init][2] if t.startswith("?") and "@?" in t and kinds[t]["typ"] != 0x20]
+            if not code[init][2]:
+                users = [f for f in dict(functions).values() if any(t == init for _off, t in f[2])]
+                data = [t for f in users for _off, t in f[2]
+                        if t.startswith("?") and not t.startswith(("?$S", "??")) and "@?" in t and kinds[t]["typ"] != 0x20]
+                if len(users) != 1:
+                    continue
             if len(set(data)) == 1:
                 out[data[0] + "$destruct"] = code[init]
                 names[init] = data[0] + "$destruct"

@@ -2,6 +2,10 @@
 
 using namespace usnd;
 
+usnd::CCharPtr::CCharPtr(CProgExecContext &ro_Context) : CUnknownPtr(ro_Context), m_p_ucValue(0)
+{
+}
+
 /* 0x00492590 */
 bool usnd::CCharPtr::f_bWriteAccess(void)
 {
