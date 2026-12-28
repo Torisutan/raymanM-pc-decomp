@@ -232,7 +232,7 @@ void MAT_fn_vGetScale(MAT_tdstTransformation* _hTransform, MTH3D_tdstVector* _p_
     }
 }
 
-float MAT_fn_xGetMaxScale(MAT_tdstTransformation* _hTransform)
+float FUN_00527EB0(MAT_tdstTransformation* _hTransform)
 {
     float xMax;
 

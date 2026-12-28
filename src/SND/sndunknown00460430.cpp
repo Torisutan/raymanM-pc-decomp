@@ -24,7 +24,7 @@ struct tdoIds : public sset<CUUID, CUnknown004609B0>
 static CUnknown0046A600 &gs_roBanks = CUnknown0046A600::fs_roGetInst();
 static CUnknown00468100 &gs_roSource = gs_roBanks.m_oUnknownC;
 static CIdObjPtrMgr     &gs_roIdObjPtrMgr = CIdObjPtrMgr::fs_roGetInst();
-static tdoIds            gs_oIds;
+static tdoIds            DAT_00626500;
 static char              gs_szUnknown00626510[0x400];
 static char              gs_szUnknown00626910[0x100];
 
@@ -96,7 +96,7 @@ extern "C" int __stdcall SND_fn_bLoadBank(const char *szName)
             sstring     o_Low(szLine + 21);
             sstring     o_High(szLine + 9);
 
-            gs_oIds.insert(CUUID(FUN_00460560(o_High), FUN_00460560(o_Low)));
+            DAT_00626500.insert(CUUID(FUN_00460560(o_High), FUN_00460560(o_Low)));
         }
     }
     return 0;
@@ -119,9 +119,9 @@ extern "C" void __stdcall SND_fn_vFinishLoad(const char *szName)
 
     if (po_Bank)
     {
-        for (tdoIds::iterator o_It = gs_oIds.begin(); o_It != gs_oIds.end(); o_It++)
+        for (tdoIds::iterator o_It = DAT_00626500.begin(); o_It != DAT_00626500.end(); o_It++)
             po_Bank->FUN_0046BF00(*o_It);
-        gs_oIds.clear();
+        DAT_00626500.clear();
         gs_roSource.FUN_004694A0();
         gs_roSource.FUN_004695B0();
     }

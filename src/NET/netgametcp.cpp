@@ -1,6 +1,6 @@
 #include "NET/netgamesocket.hpp"
 
-extern char *g_szLocalAddress;
+extern char *DAT_006276C8;
 
 clTCPProtocol::clTCPProtocol(void)
 {
@@ -183,9 +183,9 @@ bool clTCPServer::FUN_00575E50(unsigned short uwPort)
     if (bOk)
         m_oSocket.FUN_005562D0(SOL_SOCKET, SO_REUSEADDR, (const char *)&iValue, sizeof(iValue));
     iValue = 0;
-    if (bOk && g_szLocalAddress == NULL)
+    if (bOk && DAT_006276C8 == NULL)
     {
-        g_szLocalAddress = (char *)FUN_0049CB30(0x81);
+        DAT_006276C8 = (char *)FUN_0049CB30(0x81);
         if (gethostname(a256_cHost, 255) == 0)
         {
             if (strcmp(a256_cHost, "") != 0)
@@ -197,12 +197,12 @@ bool clTCPServer::FUN_00575E50(unsigned short uwPort)
                         ;
                     ulAddress = ntohl(*(unsigned long *)p_stHost->h_addr_list[0]);
                     sprintf(a16_cAddress, "%d.%d.%d.%d", ((unsigned char *)&ulAddress)[3], ((unsigned char *)&ulAddress)[2], ((unsigned char *)&ulAddress)[1], ((unsigned char *)&ulAddress)[0]);
-                    sprintf(g_szLocalAddress, "%s", a16_cAddress);
+                    sprintf(DAT_006276C8, "%s", a16_cAddress);
                 }
             }
         }
     }
-    oAddress = g_szLocalAddress;
+    oAddress = DAT_006276C8;
     if (bOk)
         bOk &= m_oSocket.FUN_00555520(uwPort, oAddress);
     if (bOk)

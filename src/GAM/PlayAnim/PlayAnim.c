@@ -2074,10 +2074,10 @@ void FUN_004355F0(stSwapInfo* p_stSwapInfo, long lNbPoints)
 
 
 
-MTH3D_tdstVector gax_stVectorHeap[10000];
+MTH3D_tdstVector DAT_0085AF00[10000];
 void FUN_00435640(long lNbVectors, MTH3D_tdstVector** pp_stVector, MTH3D_tdstVector** pp_stNormal)
 {
-    *pp_stVector = &gax_stVectorHeap[gulVectorAllocationIndex];
+    *pp_stVector = &DAT_0085AF00[gulVectorAllocationIndex];
     gulVectorAllocationIndex += lNbVectors;
 }
 
@@ -2205,7 +2205,7 @@ typedef struct
     MAT_tdstTransformation stInverse;
     MAT_tdstTransformation stLocal;
 } tdstDeformationMatrices;
-tdstDeformationMatrices gax_stDeformationMatrices[32] = {0};
+tdstDeformationMatrices DAT_00615698[32] = {0};
 extern void FUN_00526b10(MAT_tdstTransformation* _hTransform, MTH3D_tdstMatrix* _p_stMatrix, MTH3D_tdstVector* _p_stTranslation);
 
 void FUN_004357f0(GEO_tdstGeometricObject *p_stGeoObj, unsigned long ulNbVertices, unsigned int ulChannelNumber, tdstPLA_Deformation *p_stDeformation, GEO_tdstElementDeformationSetInfo *p_stDeformationSetInfo)
@@ -2237,14 +2237,14 @@ void FUN_004357f0(GEO_tdstGeometricObject *p_stGeoObj, unsigned long ulNbVertice
     ulIndex2 = 0;
     for (ulIndex = 0; ulIndex < p_stDeformationSetInfo->ucNumberOfLinks; ulIndex++)
     {
-        MAT_fn_vSetIdentity(&gax_stDeformationMatrices[ulIndex].stDeformation);
+        MAT_fn_vSetIdentity(&DAT_00615698[ulIndex].stDeformation);
         if (p_stDeformation->d_stDeformationLinks[p_stDeformation->ulNbOfDeformationLinks - 1].wBorder1 < ulIndex)
         {
-            gax_stDeformationMatrices[ulIndex].bValid = 0;
+            DAT_00615698[ulIndex].bValid = 0;
         }
         else if (p_stDeformation->d_stDeformationLinks[ulIndex2].wBorder1 != ulIndex)
         {
-            gax_stDeformationMatrices[ulIndex].bValid = 0;
+            DAT_00615698[ulIndex].bValid = 0;
         }
         else
         {
@@ -2253,12 +2253,12 @@ void FUN_004357f0(GEO_tdstGeometricObject *p_stGeoObj, unsigned long ulNbVertice
                 p_stGlobalMatrix = p_stChannel->hZoomSupObject->hGlobalMatrix;
             else
                 p_stGlobalMatrix = p_stChannel->hSupObject->hGlobalMatrix;
-            MAT_fn_vCompose(&gax_stDeformationMatrices[ulIndex].stLocal, &stInverse, p_stGlobalMatrix);
+            MAT_fn_vCompose(&DAT_00615698[ulIndex].stLocal, &stInverse, p_stGlobalMatrix);
             if (p_stDeformationSetInfo->p_stBorderTable[ulIndex].uwNumberOfVertices > 0)
-                MAT_fn_vFastInvert(&gax_stDeformationMatrices[ulIndex].stInverse, &gax_stDeformationMatrices[ulIndex].stLocal);
+                MAT_fn_vFastInvert(&DAT_00615698[ulIndex].stInverse, &DAT_00615698[ulIndex].stLocal);
             FUN_00526b10(&stBorderMatrix, &p_stDeformationSetInfo->p_stBorderTable[ulIndex].stLinkNeutralOrientation, &p_stDeformationSetInfo->p_stBorderTable[ulIndex].stLinkNeutralPosition);
-            MAT_fn_vCompose(&gax_stDeformationMatrices[ulIndex].stDeformation, &gax_stDeformationMatrices[ulIndex].stLocal, &stBorderMatrix);
-            gax_stDeformationMatrices[ulIndex].bValid = 1;
+            MAT_fn_vCompose(&DAT_00615698[ulIndex].stDeformation, &DAT_00615698[ulIndex].stLocal, &stBorderMatrix);
+            DAT_00615698[ulIndex].bValid = 1;
             ulIndex2++;
         }
     }
@@ -2275,10 +2275,10 @@ void FUN_004357f0(GEO_tdstGeometricObject *p_stGeoObj, unsigned long ulNbVertice
         {
             p_stDeformationInfluence = &p_stDeformationVertex->p_stInfluenceTable[ulIndex2];
             ulLink = p_stDeformationInfluence->ucLinkNumber - 1;
-            if (gax_stDeformationMatrices[ulLink].bValid)
+            if (DAT_00615698[ulLink].bValid)
             {
                 lInfluence -= p_stDeformationInfluence->uwInfluence;
-                MAT_fn_vApplyOnVertex(&stVector, &gax_stDeformationMatrices[ulLink].stDeformation, p_stVectorInObject);
+                MAT_fn_vApplyOnVertex(&stVector, &DAT_00615698[ulLink].stDeformation, p_stVectorInObject);
                 xInfluence = p_stDeformationInfluence->uwInfluence * (1.0f / 65535.0f);
                 MTH3D_M_vMulAddVector(p_stResult, xInfluence, p_stVector, p_stResult);
             }

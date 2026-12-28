@@ -240,7 +240,7 @@ void COL_fn_vAddObjectToSphere(
 
     p_stVertex = _hGeometricObject->d_stListOfPoints;
     for (i = 0; i < _hGeometricObject->xNbPoints; i++, p_stVertex++)
-        GEO_xGrowSphereWithPoint(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter, *_p_xSphereRadius, p_stVertex);
+        FUN_0050ED20(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter, *_p_xSphereRadius, p_stVertex);
 
     for (lElementCounter = 0; lElementCounter < _hGeometricObject->xNbElements; lElementCounter++)
     {
@@ -253,7 +253,7 @@ void COL_fn_vAddObjectToSphere(
                 {
                     stSphereCenterLocal = _hGeometricObject->d_stListOfPoints[p_stLocalElementSphere->d_stListOfSpheres[i].xCenterPoint];
                     xSphereRadiusLocal = p_stLocalElementSphere->d_stListOfSpheres[i].xRadius;
-                    GEO_xMergeSpheres(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter, *_p_xSphereRadius, &stSphereCenterLocal, xSphereRadiusLocal);
+                    FUN_0050A020(_p_stSphereCenter, _p_xSphereRadius, _p_stSphereCenter, *_p_xSphereRadius, &stSphereCenterLocal, xSphereRadiusLocal);
                 }
             }
             break;

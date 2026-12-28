@@ -1,6 +1,6 @@
 #include "SND/sndclink.hpp"
 
-static CResObjState *gs_d_poFinished[100];
+static CResObjState *DAT_00626D48[100];
 
 usnd::CUnknown00626EE0 *usnd::CActorProgramContext::ms_poNotifTarget = NULL;
 
@@ -84,7 +84,7 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
     for (po_State = m_oHead.m_poNext; po_State; po_State = po_State->m_poNext)
     {
         if (po_State->m_iNbRefs == 0 && !po_State->FUN_00482290())
-            gs_d_poFinished[uiNb++] = po_State;
+            DAT_00626D48[uiNb++] = po_State;
     }
     m_oCritSect.f_vEnter();
 
@@ -92,7 +92,7 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
 
     for (ui = 0; ui < uiNb; ui++)
     {
-        po_State = gs_d_poFinished[ui];
+        po_State = DAT_00626D48[ui];
         po_State->f_vIsolate();
         po_State->m_poNext = po_Last;
         po_Last = po_State;
@@ -107,7 +107,7 @@ void usnd::CActorProgramContext::f_vUpdateRunningObjs(void)
     m_oCritSect.f_vLeave();
     for (ui = 0; ui < uiNb; ui++)
     {
-        po_State = gs_d_poFinished[ui];
+        po_State = DAT_00626D48[ui];
         po_State->f_vInvalidate();
         CResObjStatePool::fs_roGetInst().f_vSalvageState(po_State);
     }

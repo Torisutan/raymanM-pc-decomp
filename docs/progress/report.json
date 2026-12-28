@@ -4487,7 +4487,7 @@
 "address": "5135904"
 },
 {
-"name": "MTH4D_vMulMatrix3DVectorWithoutBuffer",
+"name": "FUN_004E6390",
 "size": "83",
 "fuzzyMatchPercent": 100.0,
 "address": "5137296"
@@ -8387,7 +8387,7 @@
 "address": "4499632"
 },
 {
-"name": "FIL_vFillCacheFromFile",
+"name": "FUN_0044AB00",
 "size": "170",
 "fuzzyMatchPercent": 100.0,
 "address": "4500224"
@@ -8426,7 +8426,7 @@
 "address": "4511088"
 },
 {
-"name": "FIL_PC_fn_vSearchOneDirectory",
+"name": "FUN_0044D6B0",
 "size": "143",
 "fuzzyMatchPercent": 100.0,
 "address": "4511408"
@@ -11012,7 +11012,7 @@
 "address": "4452816"
 },
 {
-"name": "fn_hGetAlwaysGenerator",
+"name": "FUN_0043F200",
 "size": "44",
 "fuzzyMatchPercent": 100.0,
 "address": "4452864"
@@ -12299,7 +12299,7 @@
 "address": "4199552"
 },
 {
-"name": "GAM_PC_fn_vPauseHandshake",
+"name": "FUN_004014A0",
 "size": "50",
 "fuzzyMatchPercent": 100.0,
 "address": "4199584"
@@ -15440,19 +15440,19 @@
 },
 "functions": [
 {
-"name": "GEO_xMergeSpheres",
+"name": "FUN_0050A020",
 "size": "321",
 "fuzzyMatchPercent": 100.0,
 "address": "5283872"
 },
 {
-"name": "GEO_xGrowSphereWithPoint",
+"name": "FUN_0050ED20",
 "size": "251",
 "fuzzyMatchPercent": 100.0,
 "address": "5303584"
 },
 {
-"name": "GEO_xComputeSpriteRadius",
+"name": "FUN_0050EE20",
 "size": "51",
 "fuzzyMatchPercent": 100.0,
 "address": "5303840"
@@ -16673,7 +16673,7 @@
 "address": "4257792"
 },
 {
-"name": "GLI_fn_vDoCompleteFadeIn",
+"name": "FUN_0040F930",
 "size": "333",
 "fuzzyMatchPercent": 100.0,
 "address": "4258096"
@@ -20936,7 +20936,7 @@
 "address": "5383264"
 },
 {
-"name": "ISI_fn_xGetNbVertexRLI",
+"name": "FUN_00522480",
 "size": "11",
 "fuzzyMatchPercent": 100.0,
 "address": "5383296"
@@ -22457,7 +22457,7 @@
 "address": "5406288"
 },
 {
-"name": "MAT_fn_xGetMaxScale",
+"name": "FUN_00527EB0",
 "size": "388",
 "fuzzyMatchPercent": 100.0,
 "address": "5406384"
@@ -48218,25 +48218,25 @@
 "address": "4588368"
 },
 {
-"name": "gs_oIds@sndunknown00460430$init",
+"name": "DAT_00626500@sndunknown00460430$init",
 "size": "10",
 "fuzzyMatchPercent": 100.0,
 "address": "4588384"
 },
 {
-"name": "gs_oIds@sndunknown00460430$construct",
+"name": "DAT_00626500@sndunknown00460430$construct",
 "size": "10",
 "fuzzyMatchPercent": 100.0,
 "address": "4588400"
 },
 {
-"name": "gs_oIds@sndunknown00460430$atexit",
+"name": "DAT_00626500@sndunknown00460430$atexit",
 "size": "12",
 "fuzzyMatchPercent": 100.0,
 "address": "4588416"
 },
 {
-"name": "gs_oIds@sndunknown00460430$destruct",
+"name": "DAT_00626500@sndunknown00460430$destruct",
 "size": "10",
 "fuzzyMatchPercent": 100.0,
 "address": "4588432"
@@ -48413,25 +48413,25 @@
 },
 "functions": [
 {
-"name": "gs_oDirectories@sndunknown004621d0$init",
+"name": "DAT_00626A70@sndunknown004621d0$init",
 "size": "10",
 "fuzzyMatchPercent": 100.0,
 "address": "4596176"
 },
 {
-"name": "gs_oDirectories@sndunknown004621d0$construct",
+"name": "DAT_00626A70@sndunknown004621d0$construct",
 "size": "10",
 "fuzzyMatchPercent": 100.0,
 "address": "4596192"
 },
 {
-"name": "gs_oDirectories@sndunknown004621d0$atexit",
+"name": "DAT_00626A70@sndunknown004621d0$atexit",
 "size": "12",
 "fuzzyMatchPercent": 100.0,
 "address": "4596208"
 },
 {
-"name": "gs_oDirectories@sndunknown004621d0$destruct",
+"name": "DAT_00626A70@sndunknown004621d0$destruct",
 "size": "10",
 "fuzzyMatchPercent": 100.0,
 "address": "4596224"

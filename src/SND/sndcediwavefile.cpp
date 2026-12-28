@@ -101,7 +101,7 @@ void usnd::CEdiWaveFile::f_vReinit(void)
     fv_vUnknown10();
 }
 
-static char gs_cText[256];
+static char DAT_00627310[256];
 
 bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
 {
@@ -178,8 +178,8 @@ bool usnd::CEdiWaveFile::fv_bReadFromFlow(CSrcFlow &ro_Flow, bool bLoad)
 
             if (st_Chunk.m_iSize % 2)
                 st_Chunk.m_iSize++;
-            uiPos += ro_Flow.fv_uiRead(gs_cText, 1, st_Chunk.m_iSize - 4);
-            ro_Cue.m_oLabel = gs_cText;
+            uiPos += ro_Flow.fv_uiRead(DAT_00627310, 1, st_Chunk.m_iSize - 4);
+            ro_Cue.m_oLabel = DAT_00627310;
             m_oMarkers.insert(spair<const unsigned int, sstring>(ro_Cue.m_stCue.m_uiSampleOffset, ro_Cue.m_oLabel));
             break;
         }

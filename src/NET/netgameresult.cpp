@@ -1,13 +1,13 @@
 #include "NET/netgame.hpp"
 
-int                          g_iNbPlayerResults = 0;
+int                          DAT_006276D0 = 0;
 ExtAlloc::map<tString, int> *g_poPlayerResultNames = NULL;
 
 clPlayerResult::~clPlayerResult()
 {
     delete m_poUnknown1C;
-    g_iNbPlayerResults--;
-    if (g_iNbPlayerResults == 0)
+    DAT_006276D0--;
+    if (DAT_006276D0 == 0)
     {
         if (g_poPlayerResultNames)
         {

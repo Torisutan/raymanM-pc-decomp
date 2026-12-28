@@ -11,12 +11,12 @@
 #define IPT_C_lCommandLineHistoric    10
 #define IPT_C_ucMaxCommandParameters  10
 
-char          IPT_gs_szCommandLineAction[IPT_C_lCommandLineLength];
-char          IPT_gs_szCommandLineAllParameters[IPT_C_lCommandLineLength];
-char          IPT_gs_a_szCommandLineParameter[IPT_C_ucMaxCommandParameters][IPT_C_lCommandLineLength];
-unsigned char IPT_gs_ucCommandLineNumberOfParameters;
+char          DAT_007C7140[IPT_C_lCommandLineLength];
+char          DAT_007C718E[IPT_C_lCommandLineLength];
+char          DAT_007C71DC[IPT_C_ucMaxCommandParameters][IPT_C_lCommandLineLength];
+unsigned char DAT_007C74E8;
 
-static char *IPT_gs_szEmptyCommandLine = "";
+static char *DAT_005ADFB8 = "";
 
 void IPT_fn_vClearCommandLines(void)
 {
@@ -52,33 +52,33 @@ void IPT_fn_vDecomposeCommandLine(void)
     char *szSource;
     char *szDest;
     char c;
-    char (*d_szParameter)[IPT_C_lCommandLineLength] = IPT_gs_a_szCommandLineParameter;
+    char (*d_szParameter)[IPT_C_lCommandLineLength] = DAT_007C71DC;
 
     szLine = IPT_g_hInputStructure.szLineCommand;
     IPT_fn_vCleanString(szLine);
 
-    strcpy(IPT_gs_szCommandLineAction, IPT_g_hInputStructure.szLineCommand);
-    if (strchr(IPT_gs_szCommandLineAction, ' '))
-        *strchr(IPT_gs_szCommandLineAction, ' ') = 0;
+    strcpy(DAT_007C7140, IPT_g_hInputStructure.szLineCommand);
+    if (strchr(DAT_007C7140, ' '))
+        *strchr(DAT_007C7140, ' ') = 0;
 
     if (strchr(IPT_g_hInputStructure.szLineCommand, ' '))
-        strcpy(IPT_gs_szCommandLineAllParameters, strchr(IPT_g_hInputStructure.szLineCommand, ' ') + 1);
+        strcpy(DAT_007C718E, strchr(IPT_g_hInputStructure.szLineCommand, ' ') + 1);
 
-    for (IPT_gs_ucCommandLineNumberOfParameters = 0; IPT_gs_ucCommandLineNumberOfParameters < IPT_C_ucMaxCommandParameters; IPT_gs_ucCommandLineNumberOfParameters++)
+    for (DAT_007C74E8 = 0; DAT_007C74E8 < IPT_C_ucMaxCommandParameters; DAT_007C74E8++)
     {
         szLine = strchr(szLine, ' ');
         if (szLine == NULL)
             break;
         szLine++;
         szSource = szLine;
-        szDest = d_szParameter[IPT_gs_ucCommandLineNumberOfParameters];
+        szDest = d_szParameter[DAT_007C74E8];
         do
         {
             c = *szSource++;
             *szDest++ = c;
         } while (c);
-        if (strchr(IPT_gs_a_szCommandLineParameter[IPT_gs_ucCommandLineNumberOfParameters], ' '))
-            *strchr(IPT_gs_a_szCommandLineParameter[IPT_gs_ucCommandLineNumberOfParameters], ' ') = 0;
+        if (strchr(DAT_007C71DC[DAT_007C74E8], ' '))
+            *strchr(DAT_007C71DC[DAT_007C74E8], ' ') = 0;
     }
 }
 
@@ -93,17 +93,17 @@ unsigned char IPT_fn_bIsCommandValid(struct IPT_tdstCommandElement_ *hCommand)
 
 char *IPT_fn_szCommandLineAction(void)
 {
-    return IPT_gs_szCommandLineAction;
+    return DAT_007C7140;
 }
 
 char *IPT_fn_szCommandLineAllParameters(void)
 {
-    return IPT_gs_szCommandLineAllParameters;
+    return DAT_007C718E;
 }
 
 char *IPT_fn_szCommandLineAllParametersFrom(unsigned long ulParameter)
 {
-    char         *szParameters = IPT_gs_szCommandLineAllParameters;
+    char         *szParameters = DAT_007C718E;
     unsigned long i;
 
     for (i = 0; i < ulParameter; i++)
@@ -113,12 +113,12 @@ char *IPT_fn_szCommandLineAllParametersFrom(unsigned long ulParameter)
 
 char *IPT_fn_szCommandLineParameter(long lParameter)
 {
-    return IPT_gs_a_szCommandLineParameter[lParameter];
+    return DAT_007C71DC[lParameter];
 }
 
 unsigned char IPT_fn_ucCommandLineNumberOfParameters(void)
 {
-    return IPT_gs_ucCommandLineNumberOfParameters;
+    return DAT_007C74E8;
 }
 
 void IPT_fn_vCleanString(char *szString)
@@ -146,8 +146,8 @@ char IPT_fn_cSearchCommandInCommandList(void)
     for (i = 0; i < IPT_g_hInputStructure.ulNumberOfCommandElement; i++)
         if (strcmp(IPT_fn_szCommandLineAction(), IPT_g_hInputStructure.d_stCommandElementArray[i].p_szCommand) == 0)
         {
-            if (IPT_gs_ucCommandLineNumberOfParameters >= IPT_g_hInputStructure.d_stCommandElementArray[i].ucNumberOfParamMin
-                && IPT_gs_ucCommandLineNumberOfParameters <= IPT_g_hInputStructure.d_stCommandElementArray[i].ucNumberOfParamMax)
+            if (DAT_007C74E8 >= IPT_g_hInputStructure.d_stCommandElementArray[i].ucNumberOfParamMin
+                && DAT_007C74E8 <= IPT_g_hInputStructure.d_stCommandElementArray[i].ucNumberOfParamMax)
             {
                 cReturn = 1;
                 IPT_g_hInputStructure.d_stCommandElementArray[i].ucState = 1;
@@ -221,7 +221,7 @@ void IPT_fn_vInitCommandLines(void)
 
 char *IPT_fn_szFindPreviousCommandInHistoric(void)
 {
-    char *szCommand = IPT_gs_szEmptyCommandLine;
+    char *szCommand = DAT_005ADFB8;
 
     if (IPT_g_hInputStructure.lIndexInHistoricCommand == IPT_C_lCommandLineHistoric)
         IPT_g_hInputStructure.lIndexInHistoricCommand = 0;
@@ -240,7 +240,7 @@ char *IPT_fn_szFindPreviousCommandInHistoric(void)
 
 char *IPT_fn_szFindNextCommandInHistoric(void)
 {
-    char *szCommand = IPT_gs_szEmptyCommandLine;
+    char *szCommand = DAT_005ADFB8;
 
     if (IPT_g_hInputStructure.lIndexInHistoricCommand == -1)
         IPT_g_hInputStructure.lIndexInHistoricCommand = IPT_C_lCommandLineHistoric - 1;

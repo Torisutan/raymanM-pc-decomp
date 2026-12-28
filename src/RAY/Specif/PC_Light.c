@@ -19,7 +19,7 @@ extern unsigned char FUN_005202f0(IPO_tdxHandleToInstanciatedPhysicalObject _hIP
 extern float *FUN_005219b0(void *_hISI, short _xNumISILOD, short _xNbVertexRLI);
 extern void *ISI_fn_dGetVertexRLILODLightMapU(ACP_tdxHandleToRadiosity hRLI, short xLOD);
 
-static GEO_tdstColor gs_a_stTabColor[10000];
+static GEO_tdstColor DAT_0073F098[10000];
 
 void FUN_0053B630(GEO_tdstColor *p_stColor, float *p_fLightMap, short xNbVertex)
 {
@@ -72,11 +72,11 @@ void FUN_0053B750(HIE_tdstSuperObject *p_stNode, long bLightMap)
             if (bLightMap && hObject->bUsedForShadowDrawing)
             {
                 d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
-                ISI_ColISIToGEO(&gs_a_stTabColor[0].xR, (short *)d_stVertexColor, xNbVertex);
-                FUN_0053B630(gs_a_stTabColor, (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, sLOD), xNbVertex);
+                ISI_ColISIToGEO(&DAT_0073F098[0].xR, (short *)d_stVertexColor, xNbVertex);
+                FUN_0053B630(DAT_0073F098, (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, sLOD), xNbVertex);
             }
             d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
-            ISI_ColGEOToISI((short *)d_stVertexColor, &gs_a_stTabColor[0].xR, xNbVertex);
+            ISI_ColGEOToISI((short *)d_stVertexColor, &DAT_0073F098[0].xR, xNbVertex);
         }
         FUN_005202f0(HIE_fn_hGetSuperObjectObject(p_stNode), 0);
     }
@@ -120,13 +120,13 @@ void RAY_vComputeAllIPOInSector(HIE_tdstSuperObject *p_stNode, long bShadows)
         for (sLOD = 0; sLOD < lNbLOD; sLOD++)
         {
             GLI_vGetVisualSetLOD(hVisualSet, sLOD, &xThreshold, &hObject);
-            GLI_xComputeLightForObject(hObject, gs_a_stTabColor, bShadows);
+            GLI_xComputeLightForObject(hObject, DAT_0073F098, bShadows);
             xNbVertex = ISI_fn_xGetNbVertexRLILOD(hRLI, sLOD);
             p_fLightMap = (float *)ISI_fn_dGetVertexRLILODLightMapU(hRLI, sLOD);
             for (i = 0; i < xNbVertex; i++)
                 p_fLightMap[i] = 0.5f;
             d_stVertexColor = ISI_fn_dGetVertexRLILOD(hRLI, sLOD);
-            ISI_ColGEOToISI((short *)d_stVertexColor, &gs_a_stTabColor[0].xR, xNbVertex);
+            ISI_ColGEOToISI((short *)d_stVertexColor, &DAT_0073F098[0].xR, xNbVertex);
         }
         FUN_005202f0(HIE_fn_hGetSuperObjectObject(p_stNode), 0);
     }

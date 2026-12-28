@@ -284,7 +284,7 @@ float fn_xAngleVectorVertical(MTH3D_tdstVector* stVectorU, MTH3D_tdstVector* stV
     return xAngle;
 }
 
-__inline void MTH4D_vMulMatrix3DVectorWithoutBuffer(MTH3D_tdstVector *VectDest, MTH4D_tdstMatrix *MatA, MTH3D_tdstVector *VectA)
+__inline void FUN_004E6390(MTH3D_tdstVector *VectDest, MTH4D_tdstMatrix *MatA, MTH3D_tdstVector *VectA)
 {
     VectDest->xX = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xX,VectA->xX),MTH_M_xMul(MatA->stCol_1.xX,VectA->xY),MTH_M_xMul(MatA->stCol_2.xX,VectA->xZ));
     VectDest->xY = MTH_M_xAdd3(MTH_M_xMul(MatA->stCol_0.xY,VectA->xX),MTH_M_xMul(MatA->stCol_1.xY,VectA->xY),MTH_M_xMul(MatA->stCol_2.xY,VectA->xZ));
@@ -298,11 +298,11 @@ static __inline void MTH4D_fn_vMulMatrixVector(MTH3D_tdstVector *VectDest, MTH4D
     if (VectA == VectDest)
     {
         MTH3D_M_vCopyVector(&VectTmp, VectA);
-        MTH4D_vMulMatrix3DVectorWithoutBuffer(VectDest, MatA, &VectTmp);
+        FUN_004E6390(VectDest, MatA, &VectTmp);
     }
     else
     {
-        MTH4D_vMulMatrix3DVectorWithoutBuffer(VectDest, MatA, VectA);
+        FUN_004E6390(VectDest, MatA, VectA);
     }
 }
 

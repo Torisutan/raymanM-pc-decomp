@@ -64,7 +64,7 @@ ACP_tdxBool bViewingInMirror;
 
 extern unsigned char g_ucCurrentViewport;
 extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *VectDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *VectA);
-extern float MAT_fn_xGetMaxScale(MAT_tdstTransformation *_hTransform);
+extern float FUN_00527EB0(MAT_tdstTransformation *_hTransform);
 extern void MAT_fn_vSetIdentity(MAT_tdstTransformation *_hTransform);
 extern MTH3D_tdstVector *COL_fn_pGetMinPointOfParallelBox(void *_hBox);
 extern MTH3D_tdstVector *COL_fn_pGetMaxPointOfParallelBox(void *_hBox);
@@ -72,8 +72,8 @@ extern float COL_fn_xGetRadiusOfBoundingSphere(void *_hSphere);
 extern void FUN_00416990(long a, unsigned long b, float c);
 extern float VoidReal;
 extern ACP_tdxHandleOfObject GeoHandle;
-struct IPO_tdstInstanciatedPhysicalObject_ *GLI_g_hCurrentIPO;
-long GLI_g_lDrawPriority = 0;
+struct IPO_tdstInstanciatedPhysicalObject_ *DAT_007D1168;
+long DAT_005C0248 = 0;
 
 extern POS_tdstCompletePosition *FUN_00409000(void);
 
@@ -214,7 +214,7 @@ extern HIE_tdxHandleToSuperObject	gd_hFixSPO[HIE_C_MaxNumberOfSPOInTheFix] ;
 
 extern unsigned char g_ucCurrentViewport;
 extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *VectDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *VectA);
-extern float MAT_fn_xGetMaxScale(MAT_tdstTransformation *_hTransform);
+extern float FUN_00527EB0(MAT_tdstTransformation *_hTransform);
 extern void MAT_fn_vSetIdentity(MAT_tdstTransformation *_hTransform);
 extern MTH3D_tdstVector *COL_fn_pGetMinPointOfParallelBox(void *_hBox);
 extern MTH3D_tdstVector *COL_fn_pGetMaxPointOfParallelBox(void *_hBox);
@@ -385,7 +385,7 @@ void HIE_fn_vSendCharacterToViewport
         {
         if (hBoundingSphere) {
             hMatrix = HIE_fn_hGetSuperObjectGlobalMatrix(_hSprObj);
-            xSphereRadius = MTH_M_xMul(MAT_fn_xGetMaxScale(hMatrix), xSphereRadius);
+            xSphereRadius = MTH_M_xMul(FUN_00527EB0(hMatrix), xSphereRadius);
             MAT_fn_vApplyOnVertex(&stTransformedCenter, hMatrix, p_stSphereCenter);
             for (iLight = 0; iLight < gs_CurrentNumberOfLightInViewport; iLight++) {
                 if (GLI_bDoesLightAffectBV(gs_aDEF_p_CurrentListOfLight[iLight], &stTransformedCenter, xSphereRadius))
@@ -693,8 +693,8 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
     ACP_tdxHandleToRadiosity hRLI;
 
     GLI_vSetLensFlareRef(_hSprObj);
-    GLI_g_hCurrentIPO = NULL;
-    GLI_g_lDrawPriority = 0;
+    DAT_007D1168 = NULL;
+    DAT_005C0248 = 0;
     fGlobalAlphaTemp = GLI_vGetGlobalAlpha();
     fCullingTransparency = GEO_xGetZFarTransparencyLevel();
     GLI_vSetGlobalAlpha( fCullingTransparency * HIE_fn_fGetSuperObjectTransparenceLevel(_hSprObj) );
@@ -751,8 +751,8 @@ void fn_vSendOneModuleToViewPort(GLD_tdxHandleToViewportAttributes _hVpt,
         MTH3D_M_vCopyVector(&stCenter, COL_fn_pGetMinPointOfParallelBox(hBV));
         xRadius = COL_fn_xGetRadiusOfBoundingSphere(hBV);
         hIPO = HIE_fn_hGetSuperObjectObject(_hSprObj);
-        GLI_g_hCurrentIPO = hIPO;
-        GLI_g_lDrawPriority = _hSprObj->lDisplayPrioriry;
+        DAT_007D1168 = hIPO;
+        DAT_005C0248 = _hSprObj->lDisplayPrioriry;
         hRLI = IPO_fn_hGetRadiosity(hIPO);
         IPO_fn_vComputeRadiosity(hIPO);
         GLI_lSendVisualSetToViewportWithRLI2(_hVpt, PO_fn_hGetVisualSet(IPO_fn_hGetPhysicalObject(HIE_fn_hGetSuperObjectObject(_hSprObj))), &stCenter, _lDrawMask, hRLI);

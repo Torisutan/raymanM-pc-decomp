@@ -127,7 +127,7 @@ extern void GAM_fn_vAskToChangeLevelWithTransition(char *szNewLevelName, ACP_tdx
 extern void fn_v3dDataSetGlobalAccelerationFactor(MTH_tdxReal xFactor);
 extern void fn_vChangeDynamicAlwaysActiveState(HIE_tdxHandleToSuperObject hCharacter, unsigned char bNewState);
 
-HIE_tdstSuperObject *g_hSPOChangeFlag = NULL;
+HIE_tdstSuperObject *DAT_006286B8 = NULL;
 
 extern BOOL a_lCheatCodeVariable[];
 #define MMG_PC_C_lTamperIntelligenceShift 0x60
@@ -189,9 +189,9 @@ extern unsigned long g_ulOverRideRayTraceSpoMask;
 #include "GAM/PlayAnim/PlayAnim.h"
 #include "MEC.h"
 
-tdstNodeInterpret *AI_g_a_p_stLoopInit[50];
-long                  AI_g_a_lLoopCpt[50];
-tdstNodeInterpret *AI_g_a_p_stLoopTree[50];
+tdstNodeInterpret *GlobalLoopInit[50];
+int                   GlobalLoopCpt[50];
+tdstNodeInterpret *GlobalLoopTree[50];
 
 #include "GAM/Objinit.h"
 
@@ -3333,7 +3333,7 @@ tdstNodeInterpret *fn_p_stChangeActorSpoFlag(HIE_tdstSuperObject *p_SuperObjPers
 	M_EvalNextParameter(&stValue);
 	lSet = M_GetSetParam_lValue(&stValue);
 
-	g_hSPOChangeFlag = hNewSuperObjPerso;
+	DAT_006286B8 = hNewSuperObjPerso;
 	ulFlags = hNewSuperObjPerso->ulFlags;
 	ulMask = 1 << lFlag;
 	if (lSet)
@@ -5363,14 +5363,14 @@ tdstNodeInterpret *__cdecl fn_p_stLoopKeyWord(
     tdstNodeInterpret *p_stTreeInit = p_stTree - 1;
     tdstGetSetParam    stValue;
 
-    AI_g_a_p_stLoopInit[iNumLoop] = p_stTreeInit;
+    GlobalLoopInit[iNumLoop] = p_stTreeInit;
 
     M_EvalNextParameter(&stValue);
-    AI_g_a_lLoopCpt[iNumLoop] = M_GetSetParam_lValue(&stValue);
-    if (AI_g_a_lLoopCpt[iNumLoop] == 0)
+    GlobalLoopCpt[iNumLoop] = M_GetSetParam_lValue(&stValue);
+    if (GlobalLoopCpt[iNumLoop] == 0)
         return fn_p_stSkipLoop(p_stTreeInit);
 
-    AI_g_a_p_stLoopTree[iNumLoop] = p_stTree;
+    GlobalLoopTree[iNumLoop] = p_stTree;
     iNumLoop++;
     return p_stTree;
 }
@@ -5384,9 +5384,9 @@ tdstNodeInterpret *__cdecl fn_p_stEndLoopKeyWord(
     if (iNumLoop == 0)
         return p_stTree;
 
-    AI_g_a_lLoopCpt[iNumLoop - 1]--;
-    if (AI_g_a_lLoopCpt[iNumLoop - 1] > 0)
-        return AI_g_a_p_stLoopTree[iNumLoop - 1];
+    GlobalLoopCpt[iNumLoop - 1]--;
+    if (GlobalLoopCpt[iNumLoop - 1] > 0)
+        return GlobalLoopTree[iNumLoop - 1];
 
     iNumLoop--;
     return p_stTree;
@@ -5405,7 +5405,7 @@ tdstNodeInterpret * __cdecl fn_p_stBreakKeyword(HIE_tdstSuperObject * p_SuperObj
         {
             lValue = iNumLoop - 1;
         }
-        p_stTree = fn_p_stSkipLoop(AI_g_a_p_stLoopInit[iNumLoop - lValue - 1]);
+        p_stTree = fn_p_stSkipLoop(GlobalLoopInit[iNumLoop - lValue - 1]);
         iNumLoop -= (lValue + 1);
     }
     return p_stTree;

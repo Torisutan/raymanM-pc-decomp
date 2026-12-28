@@ -7,6 +7,6 @@ long __cdecl fn_lCheckForFileinAVI(FILE *pFile,
                               const char *szSectionName,
                               const char *szExtension);
 
-unsigned long __cdecl FIL_vFillCacheFromFile(struct FIL_tdstFileInConcatFile_ *hHandleToFile);
+unsigned long __cdecl FUN_0044AB00(struct FIL_tdstFileInConcatFile_ *hHandleToFile);
 
 #endif

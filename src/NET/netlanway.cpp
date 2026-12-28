@@ -1,7 +1,7 @@
 #include "NET/netlanway.hpp"
 #include <fstream>
 
-static CUnknown005984E8 *gs_poWay;
+static CUnknown005984E8 *DAT_007661E8;
 
 void FUN_00548500(int iError)
 {
@@ -10,39 +10,39 @@ void FUN_00548500(int iError)
 
 CUnknown005984E8::CUnknown005984E8(const char *szAddress, unsigned long ulPort, const char *szName) : m_ulOwn(0), m_ulPort(ulPort)
 {
-    gs_poWay = this;
+    DAT_007661E8 = this;
     m_oAddress = szAddress;
     m_oName = szName;
 }
 
 CUnknown005984E8::~CUnknown005984E8()
 {
-    gs_poWay = NULL;
+    DAT_007661E8 = NULL;
 }
 
 void __stdcall FUN_005488A0(unsigned short uwPlayer, unsigned char ucUnknown, bool bUnknown)
 {
-    gs_poWay->fv_vUnknown30(uwPlayer, ucUnknown, bUnknown);
+    DAT_007661E8->fv_vUnknown30(uwPlayer, ucUnknown, bUnknown);
 }
 
 void __stdcall FUN_005488D0(unsigned short uwPlayer, const char *szName)
 {
-    gs_poWay->fv_vUnknown34(uwPlayer, szName);
+    DAT_007661E8->fv_vUnknown34(uwPlayer, szName);
 }
 
 void __stdcall FUN_005488F0(unsigned short uwPlayer)
 {
-    gs_poWay->fv_vUnknown38(uwPlayer);
+    DAT_007661E8->fv_vUnknown38(uwPlayer);
 }
 
 void __stdcall FUN_00548910(void)
 {
-    gs_poWay->fv_vUnknown3C();
+    DAT_007661E8->fv_vUnknown3C();
 }
 
 void __stdcall FUN_00548920(unsigned short uwPlayer, unsigned char *p_ucData, unsigned long ulNbBytes)
 {
-    gs_poWay->fv_vUnknown40(uwPlayer, p_ucData, ulNbBytes);
+    DAT_007661E8->fv_vUnknown40(uwPlayer, p_ucData, ulNbBytes);
 }
 
 void CUnknown005984E8::fv_vUnknown4(CUnknown00598678 *po_Session)

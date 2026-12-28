@@ -8,7 +8,7 @@
 #include "GAM.h"
 #include "ERM/CpaError.h"
 
-IPT_tdstEntryElement   *IPT_g_h_ActualEntryInput;
+IPT_tdstEntryElement   *DAT_007C7130;
 IPT_tdstKeyWordElement *IPT_g_hNextParameter;
 
 #include "INO/INO.h"

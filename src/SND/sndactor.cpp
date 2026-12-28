@@ -9,7 +9,7 @@
 
 extern "C" int __stdcall SND_fn_bResolveFileName(const char *szFileName, char *szPath);
 
-static const char gs_szNone[] = "None";
+static const char DAT_005B1778[] = "None";
 static bool gs_bUnknown006264F8 = false;
 
 extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *p_stInit)
@@ -29,14 +29,14 @@ extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *p_stInit)
         stRollOff.rDistBackGround = 64 * 0x10000;
         if (SND_fn_bResolveFileName("dll\\SND_CPA.INI", szPath))
         {
-            GetPrivateProfileString("Options", "SXD_DIST_SATUR", gs_szNone, szValue, 0x3FF, szPath);
-            if (strcmp(szValue, gs_szNone))
+            GetPrivateProfileString("Options", "SXD_DIST_SATUR", DAT_005B1778, szValue, 0x3FF, szPath);
+            if (strcmp(szValue, DAT_005B1778))
             {
                 sscanf(szValue, "%f", &f_Value);
                 stRollOff.rDistSatur = (long)(f_Value * 65536.0f);
             }
-            GetPrivateProfileString("Options", "SXD_DIST_BACK", gs_szNone, szValue, 0x3FF, szPath);
-            if (strcmp(szValue, gs_szNone))
+            GetPrivateProfileString("Options", "SXD_DIST_BACK", DAT_005B1778, szValue, 0x3FF, szPath);
+            if (strcmp(szValue, DAT_005B1778))
             {
                 sscanf(szValue, "%f", &f_Value);
                 stRollOff.rDistBackGround = (long)(f_Value * 65536.0f);

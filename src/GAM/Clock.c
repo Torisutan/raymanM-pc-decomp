@@ -53,9 +53,9 @@
 #include "FIL/Specif/PC_Ini.h"
 #include "FIL/Specif/PC_Ini.h"
 
-SYSTEMTIME g_stLocalTime;
-long g_lLocalTimeCounter = 0;
-char g_bSlowEngine = 0;
+SYSTEMTIME DAT_00879BD0;
+long DAT_00626310 = 0;
+char DAT_0062647C = 0;
 /* 0x00437A80 */
 void fn_vFirstInitEngineClock(void)
 {
@@ -157,14 +157,14 @@ void fn_vActualizeEngineClock(void)
     struct _stTimerCount stCurrentTimerCount;
     unsigned long ulDeltaTime;
 
-    g_lLocalTimeCounter++;
-    if (g_lLocalTimeCounter >= 60)
+    DAT_00626310++;
+    if (DAT_00626310 >= 60)
     {
-        GetLocalTime(&g_stLocalTime);
-        g_lLocalTimeCounter = 0;
+        GetLocalTime(&DAT_00879BD0);
+        DAT_00626310 = 0;
     }
 
-    if (g_bSlowEngine)
+    if (DAT_0062647C)
     {
         fn_vLoadEngineClock();
         Sleep(33);

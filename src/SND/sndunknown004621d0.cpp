@@ -5,13 +5,13 @@
 
 using namespace usnd;
 
-static CUnknown0046DB60 gs_oDirectories;
+static CUnknown0046DB60 DAT_00626A70;
 
 extern "C" SndBool SND_CALL SND_fn_bAddDataDirectory(const char *czDir)
 {
     SndBool bResult = 0;
 
-    if (gs_oDirectories.FUN_004622D0(czDir))
+    if (DAT_00626A70.FUN_004622D0(czDir))
         bResult = 1;
     return bResult;
 }
@@ -20,7 +20,7 @@ extern "C" SndBool SND_CALL SND_fn_bRemoveDataDirectory(const char *czDir)
 {
     SndBool bResult = 0;
 
-    if (gs_oDirectories.FUN_004623F0(czDir))
+    if (DAT_00626A70.FUN_004623F0(czDir))
         bResult = 1;
     return bResult;
 }
@@ -29,7 +29,7 @@ extern "C" SndBool SND_CALL SND_fn_bResolveFileName(const char *szName, char *sz
 {
     SndBool bResult = 0;
 
-    if (gs_oDirectories.FUN_00462510(szPath, szName))
+    if (DAT_00626A70.FUN_00462510(szPath, szName))
         bResult = 1;
     return bResult;
 }
@@ -43,9 +43,9 @@ extern "C" void SND_CALL SND_fn_vPurgeDataDirectory(void)
 {
     char szDirectory[0x100];
 
-    gs_oDirectories.FUN_0046E000();
+    DAT_00626A70.FUN_0046E000();
     if (SND_fn_bGetCurrentDirectory(szDirectory, sizeof(szDirectory)))
-        gs_oDirectories.FUN_004622D0(szDirectory);
+        DAT_00626A70.FUN_004622D0(szDirectory);
 }
 
 extern "C" SndBool SND_CALL SND_fn_bGetOneDataDirectory(int id, char *czDir, int iMaxChar)
@@ -55,7 +55,7 @@ extern "C" SndBool SND_CALL SND_fn_bGetOneDataDirectory(int id, char *czDir, int
 
 extern "C" int SND_CALL SND_fn_iGetNumberOfDataDirectory(void)
 {
-    return gs_oDirectories.m_oDirectories.size();
+    return DAT_00626A70.m_oDirectories.size();
 }
 
 extern "C" int SND_CALL SND_fn_iGetIdDataDirectory(const char *szDir)
@@ -67,7 +67,7 @@ extern "C" SndBool SND_CALL SND_fn_bIsDataDirectory(const char *szDir)
 {
     SndBool bResult = 0;
 
-    if (gs_oDirectories.FUN_004628C0(szDir))
+    if (DAT_00626A70.FUN_004628C0(szDir))
         bResult = 1;
     return bResult;
 }

@@ -3,45 +3,45 @@
 #include "NET/netgamehost.hpp"
 
 extern CUnknown0056EDA0 *g_poUnknown0076621C;
-CUnknown0055A290 *g_poPlayers;
+CUnknown0055A290 *DAT_00766210;
 
 int __stdcall FUN_0055A020(void)
 {
     WSADATA stData;
 
-    g_poPlayers = NULL;
+    DAT_00766210 = NULL;
     if (WSAStartup(2, &stData) != 0)
         return -1;
-    g_poPlayers = new CUnknown0055A290;
+    DAT_00766210 = new CUnknown0055A290;
     return 1;
 }
 
 int __stdcall FUN_0055A0C0(void)
 {
-    delete g_poPlayers;
-    g_poPlayers = NULL;
+    delete DAT_00766210;
+    DAT_00766210 = NULL;
     WSACleanup();
     return 1;
 }
 
 int __stdcall FUN_0055A0F0(const char *szAddress, unsigned int uiPort)
 {
-    return g_poPlayers->FUN_0055A860(szAddress, uiPort);
+    return DAT_00766210->FUN_0055A860(szAddress, uiPort);
 }
 
 int __stdcall FUN_0055A100(void)
 {
-    return g_poPlayers->FUN_0055A8F0();
+    return DAT_00766210->FUN_0055A8F0();
 }
 
 int __stdcall FUN_0055A110(void)
 {
-    return g_poPlayers->FUN_0055AB60();
+    return DAT_00766210->FUN_0055AB60();
 }
 
 int __stdcall FUN_0055A120(const char *szName, unsigned char ucUnknown)
 {
-    return g_poPlayers->FUN_0055AEC0(szName, ucUnknown);
+    return DAT_00766210->FUN_0055AEC0(szName, ucUnknown);
 }
 
 int __stdcall FUN_0055A140(unsigned char ucType, unsigned char ucMode, const void *p_vData, int iSize)
@@ -51,50 +51,50 @@ int __stdcall FUN_0055A140(unsigned char ucType, unsigned char ucMode, const voi
     switch (ucMode)
     {
     case 1:
-        return g_poPlayers->FUN_0055A930(ucType, 0, false, p_vData, iSize);
+        return DAT_00766210->FUN_0055A930(ucType, 0, false, p_vData, iSize);
     case 2:
-        return g_poPlayers->FUN_0055A930(ucType, 0, true, p_vData, iSize);
+        return DAT_00766210->FUN_0055A930(ucType, 0, true, p_vData, iSize);
     case 3:
-        return g_poPlayers->FUN_0055A930(ucType, 1, true, p_vData, iSize);
+        return DAT_00766210->FUN_0055A930(ucType, 1, true, p_vData, iSize);
     case 4:
-        return g_poPlayers->FUN_0055A930(ucType, 2, true, p_vData, iSize);
+        return DAT_00766210->FUN_0055A930(ucType, 2, true, p_vData, iSize);
     }
     return -11;
 }
 
 int __stdcall FUN_0055A200(tdfnConnected pfnConnected)
 {
-    return g_poPlayers->FUN_0055B020(pfnConnected);
+    return DAT_00766210->FUN_0055B020(pfnConnected);
 }
 
 int __stdcall FUN_0055A210(tdfnPlayer pfnPlayer)
 {
-    return g_poPlayers->FUN_0055B040(pfnPlayer);
+    return DAT_00766210->FUN_0055B040(pfnPlayer);
 }
 
 int __stdcall FUN_0055A220(tdfnPlayerId pfnPlayer)
 {
-    return g_poPlayers->FUN_0055B060(pfnPlayer);
+    return DAT_00766210->FUN_0055B060(pfnPlayer);
 }
 
 int __stdcall FUN_0055A230(tdfnVoid pfnDisconnected)
 {
-    return g_poPlayers->FUN_0055B0C0(pfnDisconnected);
+    return DAT_00766210->FUN_0055B0C0(pfnDisconnected);
 }
 
 int __stdcall FUN_0055A240(tdfnData pfnData, unsigned char ucType)
 {
-    return g_poPlayers->FUN_0055B080(pfnData, ucType);
+    return DAT_00766210->FUN_0055B080(pfnData, ucType);
 }
 
 int __stdcall FUN_0055A260(unsigned char ucType)
 {
-    return g_poPlayers->FUN_0055B0E0(ucType);
+    return DAT_00766210->FUN_0055B0E0(ucType);
 }
 
 int __stdcall FUN_0055A280(void)
 {
-    return g_poPlayers->FUN_0055AFC0();
+    return DAT_00766210->FUN_0055AFC0();
 }
 
 CUnknown0055A290::CUnknown0055A290(void)

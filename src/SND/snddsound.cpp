@@ -2,7 +2,7 @@
 
 using namespace usnd;
 
-static const long gs_a128_lVolume[128] =
+static const long DAT_00583F90[128] =
 {
     -10000, -4216, -3632, -3284, -3035, -2841, -2682, -2547, -2431, -2327, -2235, -2152,
     -2075, -2005, -1940, -1880, -1823, -1770, -1720, -1672, -1627, -1584, -1543, -1504,
@@ -16,7 +16,7 @@ static const long gs_a128_lVolume[128] =
     -143, -135, -127, -119, -111, -103, -95, -87, -80, -72, -65, -57,
     -50, -43, -35, -28, -21, -14, -7, 0
 };
-static const long gs_a129_lPan[129] =
+static const long DAT_00584190[129] =
 {
     -9999, -8801, -7414, -6603, -6027, -5580, -5214, -4904, -4636, -4398, -4186, -3993,
     -3817, -3654, -3503, -3362, -3230, -3105, -2987, -2875, -2769, -2667, -2569, -2476,
@@ -31,51 +31,51 @@ static const long gs_a129_lPan[129] =
     4636, 4904, 5214, 5580, 6027, 6603, 7414, 8801, 9999
 };
 
-static IDirectSound8      *gs_p_stDirectSound = NULL;
-static IDirectSoundBuffer *gs_p_stPrimaryBuffer = NULL;
-static DSCAPS              gs_stCaps;
-static HANDLE              gs_hThreadEnd;
-unsigned int               g_uiFrequency = 44100;
+static IDirectSound8      *DAT_00626C98 = NULL;
+static IDirectSoundBuffer *DAT_00626C9C = NULL;
+static DSCAPS              DAT_00626C38;
+static HANDLE              DAT_00626CAC;
+unsigned int               DAT_005B1DFC = 44100;
 
 long usnd::FUN_0046E4A0(float f_Volume)
 {
-    return gs_a128_lVolume[-(int)(f_Volume * -127.0f)];
+    return DAT_00583F90[-(int)(f_Volume * -127.0f)];
 }
 
 long usnd::FUN_0046E4C0(float f_Pan)
 {
-    return gs_a129_lPan[-(int)(f_Pan * -128.0f)];
+    return DAT_00584190[-(int)(f_Pan * -128.0f)];
 }
 
 bool usnd::FUN_0046E4E0(HWND hWnd, WAVEFORMATEX *p_stFormat)
 {
     DWORD ulCertified;
 
-    if (gs_p_stDirectSound)
+    if (DAT_00626C98)
     {
-        gs_p_stDirectSound->Release();
-        gs_p_stDirectSound = NULL;
+        DAT_00626C98->Release();
+        DAT_00626C98 = NULL;
     }
-    if (DirectSoundCreate8(NULL, &gs_p_stDirectSound, NULL) < 0)
+    if (DirectSoundCreate8(NULL, &DAT_00626C98, NULL) < 0)
         return false;
-    if (gs_p_stDirectSound->VerifyCertification(&ulCertified) < 0)
+    if (DAT_00626C98->VerifyCertification(&ulCertified) < 0)
         return false;
-    if (gs_p_stDirectSound->SetCooperativeLevel(hWnd, DSSCL_PRIORITY) < 0)
+    if (DAT_00626C98->SetCooperativeLevel(hWnd, DSSCL_PRIORITY) < 0)
         return false;
-    if (!gs_p_stPrimaryBuffer)
-        gs_p_stPrimaryBuffer = FUN_0046E5B0(p_stFormat, DSBCAPS_PRIMARYBUFFER | DSBCAPS_CTRL3D);
-    g_uiFrequency = p_stFormat->nSamplesPerSec;
-    gs_stCaps.dwSize = sizeof(gs_stCaps);
-    gs_p_stDirectSound->GetCaps(&gs_stCaps);
-    return gs_p_stPrimaryBuffer ? true : false;
+    if (!DAT_00626C9C)
+        DAT_00626C9C = FUN_0046E5B0(p_stFormat, DSBCAPS_PRIMARYBUFFER | DSBCAPS_CTRL3D);
+    DAT_005B1DFC = p_stFormat->nSamplesPerSec;
+    DAT_00626C38.dwSize = sizeof(DAT_00626C38);
+    DAT_00626C98->GetCaps(&DAT_00626C38);
+    return DAT_00626C9C ? true : false;
 }
 
 void usnd::FUN_0046E590(void)
 {
-    if (gs_p_stDirectSound)
+    if (DAT_00626C98)
     {
-        gs_p_stDirectSound->Release();
-        gs_p_stDirectSound = NULL;
+        DAT_00626C98->Release();
+        DAT_00626C98 = NULL;
     }
 }
 
@@ -90,7 +90,7 @@ IDirectSoundBuffer *usnd::FUN_0046E5B0(WAVEFORMATEX *p_stFormat, unsigned int ui
     st_Desc.dwBufferBytes = 0;
     st_Desc.dwReserved = 0;
     st_Desc.lpwfxFormat = NULL;
-    if (gs_p_stDirectSound->CreateSoundBuffer((LPCDSBUFFERDESC)&st_Desc, &p_stBuffer, NULL) < 0)
+    if (DAT_00626C98->CreateSoundBuffer((LPCDSBUFFERDESC)&st_Desc, &p_stBuffer, NULL) < 0)
         return NULL;
     return p_stBuffer->SetFormat(p_stFormat) < 0 ? NULL : p_stBuffer;
 }
@@ -111,7 +111,7 @@ IDirectSoundBuffer *usnd::FUN_0046E630(WAVEFORMATEX *p_stFormat, unsigned int ui
         st_Desc.guid3DAlgorithm = DS3DALG_NO_VIRTUALIZATION;
     else
         st_Desc.guid3DAlgorithm = GUID_NULL;
-    if (gs_p_stDirectSound->CreateSoundBuffer((LPCDSBUFFERDESC)&st_Desc, &p_stBuffer, NULL) < 0)
+    if (DAT_00626C98->CreateSoundBuffer((LPCDSBUFFERDESC)&st_Desc, &p_stBuffer, NULL) < 0)
         return NULL;
     p_stBuffer->QueryInterface(IID_IDirectSoundBuffer8, (void **)&p_stBuffer8);
     if (p_stBuffer)
@@ -148,17 +148,17 @@ const int usnd::CUnknown0047DFF0::ms_iUnknown005843A8 = 4;
 const int usnd::CUnknown0047DFF0::ms_iUnknown005843AC = 5;
 const int usnd::CUnknown0047DFF0::ms_iUnknown005843B0 = 6;
 
-static volatile bool     gs_bStopThread = false;
-static CUnknown0047DFF0 *gs_poToStart = NULL;
-static CUnknown0047DFF0 *gs_poToStop = NULL;
-static CUnknown0047DFF0 *gs_poToPause = NULL;
-static CUnknown0047DFF0 *gs_poToUpdate = NULL;
+static volatile bool     DAT_00626CB0 = false;
+static CUnknown0047DFF0 *DAT_00626CB4 = NULL;
+static CUnknown0047DFF0 *DAT_00626CB8 = NULL;
+static CUnknown0047DFF0 *DAT_00626CBC = NULL;
+static CUnknown0047DFF0 *DAT_00626CC0 = NULL;
 
 void FUN_0046E950(unsigned int uiPeriod)
 {
     while (true)
     {
-        if (!gs_bStopThread)
+        if (!DAT_00626CB0)
         {
             CUnknown0047DFF0::ms_oUnknown00626CA8.f_vEnter();
 
@@ -185,69 +185,69 @@ void FUN_0046E950(unsigned int uiPeriod)
                 {
                     if (po_Sound->FUN_0047DD40(CUnknown0047DFF0::ms_iUnknown005843A0, CUnknown0047DFF0::ms_iUnknown005843A0))
                     {
-                        po_Sound->m_poNext = gs_poToUpdate;
-                        gs_poToUpdate = po_Sound;
+                        po_Sound->m_poNext = DAT_00626CC0;
+                        DAT_00626CC0 = po_Sound;
                     }
                     else if (po_Sound->FUN_0047DD40(CUnknown0047DFF0::ms_iUnknown0058439C, CUnknown0047DFF0::ms_iUnknown005843A0))
                     {
-                        po_Sound->m_poNext = gs_poToStart;
-                        gs_poToStart = po_Sound;
+                        po_Sound->m_poNext = DAT_00626CB4;
+                        DAT_00626CB4 = po_Sound;
                     }
                     else if (po_Sound->FUN_0047DD40(CUnknown0047DFF0::ms_iUnknown005843AC, CUnknown0047DFF0::ms_iUnknown005843B0))
                     {
-                        po_Sound->m_poNext = gs_poToStop;
-                        gs_poToStop = po_Sound;
+                        po_Sound->m_poNext = DAT_00626CB8;
+                        DAT_00626CB8 = po_Sound;
                     }
                     else if (po_Sound->FUN_0047DD40(CUnknown0047DFF0::ms_iUnknown005843A4, CUnknown0047DFF0::ms_iUnknown005843A8))
                     {
-                        po_Sound->m_poNext = gs_poToPause;
-                        gs_poToPause = po_Sound;
+                        po_Sound->m_poNext = DAT_00626CBC;
+                        DAT_00626CBC = po_Sound;
                     }
                     ++o_It;
                 }
             }
             CUnknown0047DFF0::ms_oUnknown00626CA8.f_vLeave();
-            while (gs_poToStop)
+            while (DAT_00626CB8)
             {
-                gs_poToStop->f_vReleaseBuffer();
-                gs_poToStop->m_uiPos = 0;
-                gs_poToStop->f_vCallProc();
-                gs_poToStop = gs_poToStop->m_poNext;
+                DAT_00626CB8->f_vReleaseBuffer();
+                DAT_00626CB8->m_uiPos = 0;
+                DAT_00626CB8->f_vCallProc();
+                DAT_00626CB8 = DAT_00626CB8->m_poNext;
             }
-            while (gs_poToPause)
+            while (DAT_00626CBC)
             {
-                gs_poToPause->f_vReleaseBuffer();
-                gs_poToPause = gs_poToPause->m_poNext;
+                DAT_00626CBC->f_vReleaseBuffer();
+                DAT_00626CBC = DAT_00626CBC->m_poNext;
             }
-            while (gs_poToStart)
+            while (DAT_00626CB4)
             {
-                if (!gs_poToStart->fv_bUnknown4())
+                if (!DAT_00626CB4->fv_bUnknown4())
                 {
-                    if (gs_poToStart->m_p_stBuffer)
+                    if (DAT_00626CB4->m_p_stBuffer)
                     {
-                        InterlockedExchange(&gs_poToStart->m_lState, CUnknown0047DFF0::ms_iUnknown005843B0);
-                        gs_poToStart->f_vReleaseBuffer();
+                        InterlockedExchange(&DAT_00626CB4->m_lState, CUnknown0047DFF0::ms_iUnknown005843B0);
+                        DAT_00626CB4->f_vReleaseBuffer();
                     }
-                    gs_poToStart->f_vCallProc();
+                    DAT_00626CB4->f_vCallProc();
                 }
-                gs_poToStart = gs_poToStart->m_poNext;
+                DAT_00626CB4 = DAT_00626CB4->m_poNext;
             }
-            while (gs_poToUpdate)
+            while (DAT_00626CC0)
             {
-                if (!gs_poToUpdate->fv_bUnknown8(false))
+                if (!DAT_00626CC0->fv_bUnknown8(false))
                 {
-                    InterlockedExchange(&gs_poToUpdate->m_lState, CUnknown0047DFF0::ms_iUnknown005843B0);
-                    gs_poToUpdate->f_vReleaseBuffer();
-                    gs_poToUpdate->f_vCallProc();
+                    InterlockedExchange(&DAT_00626CC0->m_lState, CUnknown0047DFF0::ms_iUnknown005843B0);
+                    DAT_00626CC0->f_vReleaseBuffer();
+                    DAT_00626CC0->f_vCallProc();
                 }
-                gs_poToUpdate = gs_poToUpdate->m_poNext;
+                DAT_00626CC0 = DAT_00626CC0->m_poNext;
             }
             Sleep(uiPeriod);
             continue;
         }
         break;
     }
-    SetEvent(gs_hThreadEnd);
+    SetEvent(DAT_00626CAC);
 }
 
 DWORD WINAPI FUN_0046E7E0(void *pv_Param)
@@ -261,7 +261,7 @@ void usnd::FUN_0046E8D0(int iPeriod)
     DWORD ulId;
     HANDLE hThread;
 
-    gs_hThreadEnd = CreateEvent(NULL, FALSE, FALSE, NULL);
+    DAT_00626CAC = CreateEvent(NULL, FALSE, FALSE, NULL);
     hThread = CreateThread(NULL, 4000, FUN_0046E7E0, (void *)4, 0, &ulId);
     SetThreadPriority(hThread, THREAD_PRIORITY_HIGHEST);
     ResumeThread(hThread);
@@ -269,7 +269,7 @@ void usnd::FUN_0046E8D0(int iPeriod)
 
 void usnd::FUN_0046E920(void)
 {
-    gs_bStopThread = true;
-    WaitForSingleObject(gs_hThreadEnd, INFINITE);
-    CloseHandle(gs_hThreadEnd);
+    DAT_00626CB0 = true;
+    WaitForSingleObject(DAT_00626CAC, INFINITE);
+    CloseHandle(DAT_00626CAC);
 }

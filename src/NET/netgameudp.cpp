@@ -1,6 +1,6 @@
 #include "NET/netgamesocket.hpp"
 
-extern char *g_szLocalAddress;
+extern char *DAT_006276C8;
 
 CUnknown005545F0::CUnknown005545F0(void)
 {
@@ -30,9 +30,9 @@ bool CUnknown005545F0::FUN_005546B0(unsigned short uwPort)
 
     tString oAddress;
 
-    if (g_szLocalAddress == NULL)
+    if (DAT_006276C8 == NULL)
     {
-        g_szLocalAddress = (char *)FUN_0049CB30(0x81);
+        DAT_006276C8 = (char *)FUN_0049CB30(0x81);
         if (gethostname(a256_cHost, 255) == 0)
         {
             if (strcmp(a256_cHost, "") != 0)
@@ -46,13 +46,13 @@ bool CUnknown005545F0::FUN_005546B0(unsigned short uwPort)
                     sprintf(a16_cAddress, "%d.%d.%d.%d", ((unsigned char *)&ulAddress)[3], ((unsigned char *)&ulAddress)[2], ((unsigned char *)&ulAddress)[1], ((unsigned char *)&ulAddress)[0]);
                     if (i > 1)
                         FUN_00576520("\n\n ** Beware: multiple local IP addresses were found but none was specified. Using: %s ** \n\n", a16_cAddress);
-                    sprintf(g_szLocalAddress, "%s", a16_cAddress);
+                    sprintf(DAT_006276C8, "%s", a16_cAddress);
                 }
             }
         }
     }
-    oAddress = g_szLocalAddress;
-    ulLocal = inet_addr(g_szLocalAddress);
+    oAddress = DAT_006276C8;
+    ulLocal = inet_addr(DAT_006276C8);
     if (ulLocal == INADDR_NONE)
         ulLocal = 0;
     memset(&m_stLocal, 0, sizeof(m_stLocal));
@@ -132,9 +132,9 @@ bool CUnknown005545F0::FUN_00554A60(const char *szAddress, unsigned short uwPort
     m_stRemote.sin_family = AF_INET;
     m_stRemote.sin_addr.s_addr = ulAddress;
     m_stRemote.sin_port = htons(uwPort);
-    if (!g_szLocalAddress)
+    if (!DAT_006276C8)
     {
-        g_szLocalAddress = (char *)FUN_0049CB30(129);
+        DAT_006276C8 = (char *)FUN_0049CB30(129);
         if (gethostname(a256_cName, 255) == 0 && strcmp(a256_cName, "") != 0)
         {
             p_stHost = gethostbyname(a256_cName);
@@ -143,13 +143,13 @@ bool CUnknown005545F0::FUN_00554A60(const char *szAddress, unsigned short uwPort
                 for (i = 0; p_stHost->h_addr_list[i]; i++)
                     ;
                 ulAddress = ntohl(*(unsigned long *)p_stHost->h_addr_list[0]);
-                sprintf(g_szLocalAddress, "%d.%d.%d.%d", ((unsigned char *)&ulAddress)[3], ((unsigned char *)&ulAddress)[2], ((unsigned char *)&ulAddress)[1], ((unsigned char *)&ulAddress)[0]);
+                sprintf(DAT_006276C8, "%d.%d.%d.%d", ((unsigned char *)&ulAddress)[3], ((unsigned char *)&ulAddress)[2], ((unsigned char *)&ulAddress)[1], ((unsigned char *)&ulAddress)[0]);
                 if (i > 1)
-                    FUN_00576520("\n\n ** Beware: multiple local IP addresses were found but none was specified. Using: %s ** \n\n", g_szLocalAddress);
+                    FUN_00576520("\n\n ** Beware: multiple local IP addresses were found but none was specified. Using: %s ** \n\n", DAT_006276C8);
             }
         }
     }
-    ulLocal = inet_addr(g_szLocalAddress);
+    ulLocal = inet_addr(DAT_006276C8);
     if (ulLocal == INADDR_NONE)
         ulLocal = 0;
     memset(&m_stLocal, 0, sizeof(m_stLocal));

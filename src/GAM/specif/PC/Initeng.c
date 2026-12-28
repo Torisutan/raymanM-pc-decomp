@@ -152,8 +152,8 @@ extern void fn_vReputGameViewportCamera(void);
 extern void FUN_004248B0(void);
 extern void fn_vFreeLevelAllowedMemory(void);
 extern void VID_fn_vPlayVideoIfAskedAfterLevel(void);
-extern float *GLI_g_d_xNoise;
-extern struct GLI_tdstMaterial_ *GLI_g_hQuadMaterial;
+extern float *DAT_006152F0;
+extern struct GLI_tdstMaterial_ *DAT_006152DC;
 
 void FUN_0042BFD0(void)
 {
@@ -481,8 +481,8 @@ void fn_vDesInitLevelLoop(void)
 {
     FUN_00441a90();
     FUN_0040E4A0();
-    GLI_g_d_xNoise = NULL;
-    GLI_g_hQuadMaterial = NULL;
+    DAT_006152F0 = NULL;
+    DAT_006152DC = NULL;
     SND_fn_vKillAllObjectSound();
     FUN_00402EA0(0);
     fn_vDesInitDeadLoop();

@@ -10,18 +10,18 @@
 #include <stdio.h>
 #include <string.h>
 
-extern IDirect3D8        *GLI_g_p_stD3D;
-extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;
-extern unsigned long      GLI_g_ulAdapter;
-extern D3DFORMAT          GLI_g_eAdapterFormat;
+extern IDirect3D8        *DAT_005C02A8;
+extern IDirect3DDevice8  *DAT_0084B678;
+extern unsigned long      DAT_0084B6A0;
+extern D3DFORMAT          DAT_005AE6B0;
 
-IDirect3DSurface8        *GLI_g_p_stBackBuffer;
-GLI_tdstTexture          *GLI_g_p_stBlitTexture = NULL;
-ACP_tdxHandleOfMaterial   GLI_g_hBlitMaterial = 0;
-GLI_tdstTexture          *GLI_g_p_stRenderTexture = NULL;
-IDirect3DSurface8        *GLI_g_p_stRenderSurface = NULL;
-IDirect3DSurface8        *GLI_g_p_stDepthStencil = NULL;
-IDirect3DSurface8        *GLI_g_p_stRenderDepthStencil = NULL;
+IDirect3DSurface8        *DAT_00611260;
+GLI_tdstTexture          *DAT_00611268 = NULL;
+ACP_tdxHandleOfMaterial   DAT_0061126C = 0;
+GLI_tdstTexture          *DAT_00611270 = NULL;
+IDirect3DSurface8        *DAT_00611274 = NULL;
+IDirect3DSurface8        *DAT_00611278 = NULL;
+IDirect3DSurface8        *DAT_0061127C = NULL;
 
 void __cdecl FUN_00424CC0(GLI_tdstTexture *p_stTexture, unsigned char ucValue);
 GLI_tdstTexture *__cdecl FUN_0040EBE0(unsigned short uwHeight, unsigned short uwWidth);
@@ -125,7 +125,7 @@ void __cdecl GLI_fn_vBlitSurfaceForBlitInBackBuffer(IDirect3DSurface8 *p_stSurfa
     stDstRect.top = lTop;
     stDstRect.right = lRight;
     stDstRect.bottom = lBottom;
-    FUN_00423F60(GLI_g_p_stBackBuffer, &stDstRect, p_stSurface, &stSrcRect, 0x8000000, 0, lParam);
+    FUN_00423F60(DAT_00611260, &stDstRect, p_stSurface, &stSrcRect, 0x8000000, 0, lParam);
 }
 
 void __cdecl FUN_00424230(void)
@@ -134,30 +134,30 @@ void __cdecl FUN_00424230(void)
     GEO_tdstColor      stColor = { 1.0f, 1.0f, 1.0f, 1.0f };
     D3DSURFACE_DESC    stDesc;
 
-    if (GLI_g_p_stBlitTexture == NULL || GLI_g_p_stBlitTexture->p_stSpecParam == NULL)
+    if (DAT_00611268 == NULL || DAT_00611268->p_stSpecParam == NULL)
     {
-        GLI_g_p_stBackBuffer->lpVtbl->GetDesc(GLI_g_p_stBackBuffer, &stDesc);
-        D3DXCreateTexture(GLI_g_p_stD3DDevice, 512, 512, 1, 0, stDesc.Format, D3DPOOL_MANAGED, &p_stTexture);
-        if (GLI_g_p_stBlitTexture == NULL)
+        DAT_00611260->lpVtbl->GetDesc(DAT_00611260, &stDesc);
+        D3DXCreateTexture(DAT_0084B678, 512, 512, 1, 0, stDesc.Format, D3DPOOL_MANAGED, &p_stTexture);
+        if (DAT_00611268 == NULL)
         {
-            GLI_xCreateTexture(&GLI_g_p_stBlitTexture);
-            TEX_vSetTextureCyclingMode(GLI_g_p_stBlitTexture, 0);
-            FUN_00424CC0(GLI_g_p_stBlitTexture, 30);
-            TEX_vSetTextureTilingMode(GLI_g_p_stBlitTexture, FALSE, FALSE);
-            strcpy(GLI_g_p_stBlitTexture->szFileName, "BlitTexture");
-            GLI_g_p_stBlitTexture->lNumberOfLod = 1;
-            GLI_g_p_stBlitTexture->uwWidth = 512;
-            GLI_g_p_stBlitTexture->uwRealWidth = 512;
-            GLI_g_p_stBlitTexture->uwHeight = 512;
-            GLI_g_p_stBlitTexture->uwRealHeight = 512;
-            GLI_xCreateMaterial(&GLI_g_hBlitMaterial);
-            GLI_xSetMaterialType(GLI_g_hBlitMaterial, 0xFFFFFFF7);
-            GLI_xSetMaterialTexture(GLI_g_hBlitMaterial, GLI_g_p_stBlitTexture);
-            GLI_Material_fn_lSetTextureOp(GLI_g_hBlitMaterial, 0, 2);
-            GLI_xSetMaterialAmbientCoef(GLI_g_hBlitMaterial, &stColor);
+            GLI_xCreateTexture(&DAT_00611268);
+            TEX_vSetTextureCyclingMode(DAT_00611268, 0);
+            FUN_00424CC0(DAT_00611268, 30);
+            TEX_vSetTextureTilingMode(DAT_00611268, FALSE, FALSE);
+            strcpy(DAT_00611268->szFileName, "BlitTexture");
+            DAT_00611268->lNumberOfLod = 1;
+            DAT_00611268->uwWidth = 512;
+            DAT_00611268->uwRealWidth = 512;
+            DAT_00611268->uwHeight = 512;
+            DAT_00611268->uwRealHeight = 512;
+            GLI_xCreateMaterial(&DAT_0061126C);
+            GLI_xSetMaterialType(DAT_0061126C, 0xFFFFFFF7);
+            GLI_xSetMaterialTexture(DAT_0061126C, DAT_00611268);
+            GLI_Material_fn_lSetTextureOp(DAT_0061126C, 0, 2);
+            GLI_xSetMaterialAmbientCoef(DAT_0061126C, &stColor);
         }
-        GLI_g_p_stBlitTexture->p_stSpecParam = p_stTexture;
-        GLI_g_p_stBlitTexture->ucIsLoaded = 1;
+        DAT_00611268->p_stSpecParam = p_stTexture;
+        DAT_00611268->ucIsLoaded = 1;
     }
 }
 
@@ -168,8 +168,8 @@ unsigned char __cdecl FUN_004243D0(IDirect3DTexture8 **pp_stTexture, unsigned lo
 
     if (ulWidth > 512 || ulHeight > 512)
         return 0;
-    *pp_stTexture = (IDirect3DTexture8 *)GLI_g_p_stBlitTexture->p_stSpecParam;
-    ((IDirect3DTexture8 *)GLI_g_p_stBlitTexture->p_stSpecParam)->lpVtbl->GetLevelDesc((IDirect3DTexture8 *)GLI_g_p_stBlitTexture->p_stSpecParam, 0, &stDesc);
+    *pp_stTexture = (IDirect3DTexture8 *)DAT_00611268->p_stSpecParam;
+    ((IDirect3DTexture8 *)DAT_00611268->p_stSpecParam)->lpVtbl->GetLevelDesc((IDirect3DTexture8 *)DAT_00611268->p_stSpecParam, 0, &stDesc);
     if (stDesc.Format == D3DFMT_X8R8G8B8 || stDesc.Format == D3DFMT_A8R8G8B8)
         ucBitsPerPixel = 32;
     else if (stDesc.Format == D3DFMT_R5G6B5)
@@ -248,7 +248,7 @@ void __cdecl FUN_004245A0(IDirect3DTexture8 *p_stTexture, unsigned long ulWidth,
     GLD_tdstViewportAttributes stViewAttrib;
 
     GLD_bGetViewportAttributes(0, 0, &stViewAttrib);
-    GLI_vDraw2DSpriteWithUVWithOptimization(&stViewAttrib, (float)ulLeft, (float)ulRight, (float)ulTop, (float)ulBottom, ulWidth * (1.0f / 512.0f), 0.0f, ulHeight * (1.0f / 512.0f), 0.0f, GLI_g_hBlitMaterial);
+    GLI_vDraw2DSpriteWithUVWithOptimization(&stViewAttrib, (float)ulLeft, (float)ulRight, (float)ulTop, (float)ulBottom, ulWidth * (1.0f / 512.0f), 0.0f, ulHeight * (1.0f / 512.0f), 0.0f, DAT_0061126C);
 }
 
 void __cdecl FUN_00424670(void)
@@ -258,13 +258,13 @@ void __cdecl FUN_00424670(void)
     char               szError[512];
     HRESULT            hr;
 
-    if (GLI_g_p_stRenderTexture == NULL || GLI_g_p_stRenderTexture->p_stSpecParam == NULL)
+    if (DAT_00611270 == NULL || DAT_00611270->p_stSpecParam == NULL)
     {
-        GLI_g_p_stBackBuffer->lpVtbl->GetDesc(GLI_g_p_stBackBuffer, &stDesc);
-        hr = D3DXCreateTexture(GLI_g_p_stD3DDevice, 512, 512, 1, D3DUSAGE_RENDERTARGET, stDesc.Format, D3DPOOL_DEFAULT, &p_stTexture);
+        DAT_00611260->lpVtbl->GetDesc(DAT_00611260, &stDesc);
+        hr = D3DXCreateTexture(DAT_0084B678, 512, 512, 1, D3DUSAGE_RENDERTARGET, stDesc.Format, D3DPOOL_DEFAULT, &p_stTexture);
         if (hr < 0)
         {
-            hr = D3DXCreateTexture(GLI_g_p_stD3DDevice, 512, 512, 1, 0, stDesc.Format, D3DPOOL_DEFAULT, &p_stTexture);
+            hr = D3DXCreateTexture(DAT_0084B678, 512, 512, 1, 0, stDesc.Format, D3DPOOL_DEFAULT, &p_stTexture);
             if (hr < 0)
             {
                 D3DXGetErrorStringA(hr, szError, sizeof(szError));
@@ -272,42 +272,42 @@ void __cdecl FUN_00424670(void)
                 return;
             }
         }
-        hr = GLI_g_p_stD3DDevice->lpVtbl->CreateDepthStencilSurface(GLI_g_p_stD3DDevice, 512, 512, D3DFMT_D16, 0, &GLI_g_p_stRenderDepthStencil);
+        hr = DAT_0084B678->lpVtbl->CreateDepthStencilSurface(DAT_0084B678, 512, 512, D3DFMT_D16, 0, &DAT_0061127C);
         if (hr < 0)
         {
             FUN_0040E8E0(hr);
             return;
         }
-        if (GLI_g_p_stRenderTexture == NULL)
+        if (DAT_00611270 == NULL)
         {
-            GLI_g_p_stRenderTexture = FUN_0040EBE0(512, 512);
-            TEX_vSetTextureCyclingMode(GLI_g_p_stRenderTexture, 0);
-            FUN_00424CC0(GLI_g_p_stRenderTexture, 30);
-            TEX_vSetTextureTilingMode(GLI_g_p_stRenderTexture, FALSE, FALSE);
-            strcpy(GLI_g_p_stRenderTexture->szFileName, "RenderingTexture");
-            GLI_g_p_stRenderTexture->lNumberOfLod = 1;
+            DAT_00611270 = FUN_0040EBE0(512, 512);
+            TEX_vSetTextureCyclingMode(DAT_00611270, 0);
+            FUN_00424CC0(DAT_00611270, 30);
+            TEX_vSetTextureTilingMode(DAT_00611270, FALSE, FALSE);
+            strcpy(DAT_00611270->szFileName, "RenderingTexture");
+            DAT_00611270->lNumberOfLod = 1;
         }
-        GLI_g_p_stRenderTexture->p_stSpecParam = p_stTexture;
-        GLI_g_p_stRenderTexture->ucIsLoaded = 1;
-        p_stTexture->lpVtbl->GetSurfaceLevel(p_stTexture, 0, &GLI_g_p_stRenderSurface);
+        DAT_00611270->p_stSpecParam = p_stTexture;
+        DAT_00611270->ucIsLoaded = 1;
+        p_stTexture->lpVtbl->GetSurfaceLevel(p_stTexture, 0, &DAT_00611274);
     }
-    GLI_g_p_stD3DDevice->lpVtbl->GetDepthStencilSurface(GLI_g_p_stD3DDevice, &GLI_g_p_stDepthStencil);
-    GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderTarget(GLI_g_p_stD3DDevice, GLI_g_p_stRenderSurface, GLI_g_p_stRenderDepthStencil);
+    DAT_0084B678->lpVtbl->GetDepthStencilSurface(DAT_0084B678, &DAT_00611278);
+    DAT_0084B678->lpVtbl->EndScene(DAT_0084B678);
+    DAT_0084B678->lpVtbl->SetRenderTarget(DAT_0084B678, DAT_00611274, DAT_0061127C);
     FUN_0040E390(0, 0, 0, 0);
-    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
+    DAT_0084B678->lpVtbl->BeginScene(DAT_0084B678);
 }
 
 void __cdecl FUN_00424860(void)
 {
-    GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
-    GLI_g_p_stD3DDevice->lpVtbl->SetRenderTarget(GLI_g_p_stD3DDevice, GLI_g_p_stBackBuffer, GLI_g_p_stDepthStencil);
-    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
+    DAT_0084B678->lpVtbl->EndScene(DAT_0084B678);
+    DAT_0084B678->lpVtbl->SetRenderTarget(DAT_0084B678, DAT_00611260, DAT_00611278);
+    DAT_0084B678->lpVtbl->BeginScene(DAT_0084B678);
 }
 
 GLI_tdstTexture *__cdecl FUN_004248A0(void)
 {
-    return GLI_g_p_stRenderTexture;
+    return DAT_00611270;
 }
 
 void __cdecl FUN_00424AA0(unsigned char *p_ucDst, unsigned char *p_ucSrc, long lWidth, long lHeight)
@@ -337,7 +337,7 @@ long FUN_00424B70(void)
     D3DCAPS8 stCaps;
 
     memset(&stCaps, 0, sizeof(stCaps));
-    GLI_g_p_stD3D->lpVtbl->GetDeviceCaps(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, &stCaps);
+    DAT_005C02A8->lpVtbl->GetDeviceCaps(DAT_005C02A8, DAT_0084B6A0, D3DDEVTYPE_HAL, &stCaps);
     GLI_g_stCaps.ulUnknown2C = stCaps.MaxStreams;
     if (stCaps.TextureCaps & 1)
         GLI_g_stCaps.ulTextureCaps |= 4;
@@ -346,53 +346,53 @@ long FUN_00424B70(void)
 
 unsigned char __cdecl FUN_00424BD0(D3DFORMAT eFormat)
 {
-    return GLI_g_p_stD3D->lpVtbl->CheckDeviceFormat(GLI_g_p_stD3D, GLI_g_ulAdapter, D3DDEVTYPE_HAL, GLI_g_eAdapterFormat, 0, D3DRTYPE_TEXTURE, eFormat) == 0;
+    return DAT_005C02A8->lpVtbl->CheckDeviceFormat(DAT_005C02A8, DAT_0084B6A0, D3DDEVTYPE_HAL, DAT_005AE6B0, 0, D3DRTYPE_TEXTURE, eFormat) == 0;
 }
 
 void __cdecl GLI_fn_vFreeSurfaceForBlit(IDirect3DSurface8 **pp_stSurface)
 {
     IDirect3DSurface8 *p_stSurface = *pp_stSurface;
 
-    GLI_g_stObjectCounters.lNbSurfacesReleased++;
+    DAT_0084B6E0.lNbSurfacesReleased++;
     p_stSurface->lpVtbl->Release(p_stSurface);
     *pp_stSurface = NULL;
 }
 
 void __cdecl FUN_004243A0(void)
 {
-    IDirect3DTexture8 *p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stBlitTexture->p_stSpecParam;
+    IDirect3DTexture8 *p_stTexture = (IDirect3DTexture8 *)DAT_00611268->p_stSpecParam;
 
-    GLI_g_stObjectCounters.lNbTexturesReleased++;
+    DAT_0084B6E0.lNbTexturesReleased++;
     p_stTexture->lpVtbl->Release(p_stTexture);
-    GLI_g_p_stBlitTexture->p_stSpecParam = NULL;
-    GLI_g_p_stBlitTexture->ucIsLoaded = 0;
+    DAT_00611268->p_stSpecParam = NULL;
+    DAT_00611268->ucIsLoaded = 0;
 }
 
 void __cdecl FUN_004248B0(void)
 {
-    if (GLI_g_p_stRenderDepthStencil != NULL)
+    if (DAT_0061127C != NULL)
     {
-        GLI_g_stObjectCounters.lNbSurfacesReleased++;
-        GLI_g_p_stRenderDepthStencil->lpVtbl->Release(GLI_g_p_stRenderDepthStencil);
-        GLI_g_p_stRenderDepthStencil = NULL;
+        DAT_0084B6E0.lNbSurfacesReleased++;
+        DAT_0061127C->lpVtbl->Release(DAT_0061127C);
+        DAT_0061127C = NULL;
     }
-    if (GLI_g_p_stRenderSurface != NULL)
+    if (DAT_00611274 != NULL)
     {
-        GLI_g_stObjectCounters.lNbSurfacesReleased++;
-        GLI_g_p_stRenderSurface->lpVtbl->Release(GLI_g_p_stRenderSurface);
-        GLI_g_p_stRenderSurface = NULL;
+        DAT_0084B6E0.lNbSurfacesReleased++;
+        DAT_00611274->lpVtbl->Release(DAT_00611274);
+        DAT_00611274 = NULL;
     }
-    if (GLI_g_p_stRenderTexture != NULL)
+    if (DAT_00611270 != NULL)
     {
-        IDirect3DTexture8 *p_stTexture = (IDirect3DTexture8 *)GLI_g_p_stRenderTexture->p_stSpecParam;
+        IDirect3DTexture8 *p_stTexture = (IDirect3DTexture8 *)DAT_00611270->p_stSpecParam;
 
         if (p_stTexture != NULL)
         {
-            GLI_g_stObjectCounters.lNbTexturesReleased++;
+            DAT_0084B6E0.lNbTexturesReleased++;
             p_stTexture->lpVtbl->Release(p_stTexture);
         }
-        FUN_0040EC30(GLI_g_p_stRenderTexture);
-        GLI_g_p_stRenderTexture = NULL;
+        FUN_0040EC30(DAT_00611270);
+        DAT_00611270 = NULL;
     }
 }
 
@@ -404,13 +404,13 @@ unsigned char __cdecl FUN_00423F90(IDirect3DSurface8 **pp_stSurface, long lWidth
     HRESULT            hr;
     D3DFORMAT          eFormat;
 
-    GLI_g_p_stBackBuffer->lpVtbl->GetDesc(GLI_g_p_stBackBuffer, &stDesc);
+    DAT_00611260->lpVtbl->GetDesc(DAT_00611260, &stDesc);
     if (ucBitsPerPixelWanted == 16)
         eFormat = D3DFMT_R5G6B5;
     else
         eFormat = D3DFMT_A8R8G8B8;
-    GLI_g_stObjectCounters.lNbSurfacesCreated++;
-    hr = GLI_g_p_stD3DDevice->lpVtbl->CreateImageSurface(GLI_g_p_stD3DDevice, lWidth, lHeight, eFormat, &p_stSurface);
+    DAT_0084B6E0.lNbSurfacesCreated++;
+    hr = DAT_0084B678->lpVtbl->CreateImageSurface(DAT_0084B678, lWidth, lHeight, eFormat, &p_stSurface);
     if (hr < 0)
         FUN_0040E8E0(hr);
     hr = p_stSurface->lpVtbl->GetDesc(p_stSurface, &stDesc);

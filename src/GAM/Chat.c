@@ -11,10 +11,10 @@ typedef struct tdstChatLine_
     float xTime;
 } tdstChatLine;
 
-tdstChatLine g_a_stChatLine[CHAT_C_NbLines];
-char g_szChatInput[0x20];
-unsigned char g_bChatInputActive = 0;
-unsigned char g_bChatInputJustChanged = 0;
+tdstChatLine DAT_00852780[CHAT_C_NbLines];
+char DAT_008528A0[0x20];
+unsigned char DAT_00626480 = 0;
+unsigned char DAT_00626481 = 0;
 
 extern void IPT_fn_vEnableInput(unsigned char bEnable);
 extern unsigned char IPT_fn_ucGetLastKeyPressedForChat(void);
@@ -29,46 +29,46 @@ void FUN_00440210(void)
     char i;
 
     FUN_004402a0();
-    g_bChatInputActive = 0;
+    DAT_00626480 = 0;
     for (i = 0; i < CHAT_C_NbLines; i++)
     {
-        strcpy(g_a_stChatLine[i].szText, "");
-        strcpy(g_a_stChatLine[i].szName, "");
-        g_a_stChatLine[i].xTime = 0.0f;
+        strcpy(DAT_00852780[i].szText, "");
+        strcpy(DAT_00852780[i].szName, "");
+        DAT_00852780[i].xTime = 0.0f;
     }
-    g_bChatInputJustChanged = 0;
+    DAT_00626481 = 0;
 }
 
 void FUN_00440250(unsigned char _bActive)
 {
-    if (_bActive != g_bChatInputActive)
+    if (_bActive != DAT_00626480)
     {
         IPT_fn_vEnableInput((unsigned char)(_bActive == 0));
-        g_bChatInputJustChanged = 1;
-        g_bChatInputActive = _bActive;
+        DAT_00626481 = 1;
+        DAT_00626480 = _bActive;
     }
 }
 
 unsigned char FUN_00440280(void)
 {
-    return g_bChatInputActive;
+    return DAT_00626480;
 }
 
 char *FUN_00440290(void)
 {
-    return g_szChatInput;
+    return DAT_008528A0;
 }
 
 void FUN_004402a0(void)
 {
-    strcpy(g_szChatInput, "");
+    strcpy(DAT_008528A0, "");
 }
 
 unsigned char FUN_004402b0(char _cKey)
 {
-    if (g_bChatInputJustChanged)
+    if (DAT_00626481)
     {
-        g_bChatInputJustChanged = 0;
+        DAT_00626481 = 0;
         return 0;
     }
     if (!FUN_00440280())
@@ -93,16 +93,16 @@ unsigned char FUN_004402b0(char _cKey)
         FUN_00440370();
         return 1;
     }
-    if (strlen(g_szChatInput) >= 0x20)
+    if (strlen(DAT_008528A0) >= 0x20)
         return 0;
-    strcat(g_szChatInput, &_cKey);
+    strcat(DAT_008528A0, &_cKey);
     return 1;
 }
 
 void FUN_00440370(void)
 {
-    if (FUN_00440280() && strlen(g_szChatInput) != 0)
-        g_szChatInput[strlen(g_szChatInput) - 1] = 0;
+    if (FUN_00440280() && strlen(DAT_008528A0) != 0)
+        DAT_008528A0[strlen(DAT_008528A0) - 1] = 0;
 }
 
 void FUN_004403a0(void)
@@ -125,7 +125,7 @@ void FUN_004403d0(char *_szName, char *_szText)
 
     for (i = 0; i < CHAT_C_NbLines && !bFound; i++)
     {
-        if (g_a_stChatLine[i].xTime == 0.0)
+        if (DAT_00852780[i].xTime == 0.0)
         {
             cLine = i;
             bFound = 1;
@@ -133,10 +133,10 @@ void FUN_004403d0(char *_szName, char *_szText)
     }
     if (!bFound)
     {
-        memcpy(&g_a_stChatLine[0], &g_a_stChatLine[1], sizeof(tdstChatLine) * (CHAT_C_NbLines - 1));
+        memcpy(&DAT_00852780[0], &DAT_00852780[1], sizeof(tdstChatLine) * (CHAT_C_NbLines - 1));
         cLine = CHAT_C_NbLines - 1;
     }
-    strcpy(g_a_stChatLine[cLine].szText, _szText);
-    strcpy(g_a_stChatLine[cLine].szName, _szName);
-    g_a_stChatLine[cLine].xTime = CHAT_C_xLineDuration;
+    strcpy(DAT_00852780[cLine].szText, _szText);
+    strcpy(DAT_00852780[cLine].szName, _szName);
+    DAT_00852780[cLine].xTime = CHAT_C_xLineDuration;
 }

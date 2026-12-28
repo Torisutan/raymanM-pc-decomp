@@ -19,7 +19,7 @@
 GMT_tdxHandleToGameMaterial gs_hMaterial = NULL;
 
 /* 0x0050A020 */
-void GEO_xMergeSpheres(
+void FUN_0050A020(
     MTH3D_tdstVector *p_stOutCenter, MTH_tdxReal *p_xOutRadius,
     MTH3D_tdstVector *p_stCenterA,   MTH_tdxReal  xRadiusA,
     MTH3D_tdstVector *p_stCenterB,   MTH_tdxReal  xRadiusB)
@@ -47,7 +47,7 @@ void GEO_xMergeSpheres(
 }
 
 /* 0x0050ED20 */
-void GEO_xGrowSphereWithPoint(
+void FUN_0050ED20(
     MTH3D_tdstVector *p_stOutCenter, MTH_tdxReal *p_xOutRadius,
     MTH3D_tdstVector *p_stInCenter,  MTH_tdxReal  xInRadius,
     MTH3D_tdstVector *p_stPoint)
@@ -69,7 +69,7 @@ void GEO_xGrowSphereWithPoint(
     *p_xOutRadius = (xDist + xInRadius) * 0.5f;
 }
 
-void GEO_xComputeSpriteRadius(GEO_tdstIndexedSprite *p_stSprite, MTH_tdxReal *p_xOutRadius)
+void FUN_0050EE20(GEO_tdstIndexedSprite *p_stSprite, MTH_tdxReal *p_xOutRadius)
 {
     MTH2D_tdstVector *p_xDimB = p_stSprite->hSprite->d_xDisplacementOfSprite;
     MTH2D_tdstVector *p_xDimA = p_stSprite->hSprite->d_xSizeOfSprite;
@@ -92,7 +92,7 @@ void GEO_fn_vAddObjectToSphere(
 
     p_stPoint = p_stObj->d_stListOfPoints;
     for (i = 0; i < p_stObj->xNbPoints; i++, p_stPoint++)
-        GEO_xGrowSphereWithPoint(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, p_stPoint);
+        FUN_0050ED20(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, p_stPoint);
 
     for (lElement = 0; lElement < p_stObj->xNbElements; lElement++)
     {
@@ -103,9 +103,9 @@ void GEO_fn_vAddObjectToSphere(
                 GEO_tdstElementSprite *p_stEl = (GEO_tdstElementSprite *)p_stObj->d_stListOfElements[lElement];
                 for (i = 0; i < p_stEl->xNbSprites; i++)
                 {
-                    GEO_xComputeSpriteRadius(&p_stEl->d_stListOfSprites[i], &xElRadius);
+                    FUN_0050EE20(&p_stEl->d_stListOfSprites[i], &xElRadius);
                     stElCenter = p_stObj->d_stListOfPoints[p_stEl->d_stListOfSprites[i].xCenterPoint];
-                    GEO_xMergeSpheres(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
+                    FUN_0050A020(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
                 }
             }
             break;
@@ -116,7 +116,7 @@ void GEO_fn_vAddObjectToSphere(
                 {
                     stElCenter = p_stObj->d_stListOfPoints[p_stEl->d_stListOfSpheres[i].xCenterPoint];
                     xElRadius  = p_stEl->d_stListOfSpheres[i].xRadius;
-                    GEO_xMergeSpheres(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
+                    FUN_0050A020(p_stCenter, p_xRadius, p_stCenter, *p_xRadius, &stElCenter, xElRadius);
                 }
             }
             break;

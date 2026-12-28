@@ -48,10 +48,10 @@ unsigned short VIG_g_hGLDViewport = 0;
 void          *GLI_PC_g_hOverlaySemaphore = NULL;
 unsigned char *VIG_g_p_ucTmpBuffer = NULL;
 struct FIL_tdstConcatFile_ *VIG_g_hConcatVignetteFile = NULL;
-char VIG_gs_szVignettesPath[100];
+char DAT_0080F420[100];
 
 
-void GLI_fn_vDoCompleteFadeIn(unsigned long ulNumberOfFrame);
+void FUN_0040F930(unsigned long ulNumberOfFrame);
 void FUN_0044C300(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
 void FUN_0044C090(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
 void FUN_0044BC10(char *p_szPath, char *p_szFileName, FIL_tdstGF *p_stGF);
@@ -226,7 +226,7 @@ void __cdecl VIG_fn_vDisplayVignette(unsigned char bFade)
     GLD_bGetViewportAttributes(VIG_g_hGLDDevice, VIG_g_hGLDViewport, &stViewAttrib);
     GLI_fn_vBlitSurfaceForBlitInBackBuffer(VIG_g_stActualVignette.p_stSurface, VIG_g_stActualVignette.lBufferDimC, VIG_g_stActualVignette.lBufferDim8, stViewAttrib.dwClipLeftInPix, stViewAttrib.dwClipTopInPix, stViewAttrib.dwClipRightInPix, stViewAttrib.dwClipBottomInPix, 0);
     if (bFade)
-        GLI_fn_vDoCompleteFadeIn(4);
+        FUN_0040F930(4);
     else
         GLD_bFlipDeviceWithSynchro(VIG_g_hGLDDevice, C_NoSynchro);
     GAM_PC_M_bReleaseDrawSemaphore((HANDLE)GLI_PC_g_hOverlaySemaphore);
@@ -332,25 +332,25 @@ void __cdecl VIG_fn_vLoadBMPVignette(char *p_szName)
     unsigned char       ucBitsPerPixel;
 
     strcpy(szFile, p_szName);
-    strcpy(VIG_gs_szVignettesPath, fn_szGetVignettesDataPath());
+    strcpy(DAT_0080F420, fn_szGetVignettesDataPath());
     strcpy(strrchr(szFile, '.'), ".gf");
-    FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(VIG_g_hConcatVignetteFile, VIG_gs_szVignettesPath, szFile, &stGF);
+    FIL_fn_vLoadGFFromConcatFileWithoutInvertPicture(VIG_g_hConcatVignetteFile, DAT_0080F420, szFile, &stGF);
     if (stGF.p_ucBitMap == NULL)
     {
         strcpy(strrchr(szFile, '.'), ".tga");
-        FUN_0044C300(VIG_gs_szVignettesPath, szFile, &stGF);
+        FUN_0044C300(DAT_0080F420, szFile, &stGF);
         if (stGF.p_ucBitMap == NULL)
         {
             strcpy(strrchr(szFile, '.'), ".jpg");
-            FUN_0044C090(VIG_gs_szVignettesPath, szFile, &stGF);
+            FUN_0044C090(DAT_0080F420, szFile, &stGF);
             if (stGF.p_ucBitMap == NULL)
             {
                 strcpy(strrchr(szFile, '.'), ".png");
-                FUN_0044BC10(VIG_gs_szVignettesPath, szFile, &stGF);
+                FUN_0044BC10(DAT_0080F420, szFile, &stGF);
                 if (stGF.p_ucBitMap == NULL)
                 {
                     strcpy(strrchr(szFile, '.'), ".bmp");
-                    FUN_0044B880(VIG_gs_szVignettesPath, szFile, &stGF);
+                    FUN_0044B880(DAT_0080F420, szFile, &stGF);
                     if (stGF.p_ucBitMap == NULL)
                     {
                         Erm_fn_ClearLastError(0);

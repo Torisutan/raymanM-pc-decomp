@@ -294,7 +294,7 @@ extern void MAT_fn_vGetRotationVectorBaseI(MAT_tdstTransformation *_hTransform, 
 extern void MAT_fn_vGetRotationVectorBaseJ(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stVecJ);
 extern void MAT_fn_vGetRotationVectorBaseK(MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *_p_stVecK);
 
-extern CPA_EXPORT MTH_tdxReal MAT_fn_xGetMaxScale(MAT_tdstTransformation *_hTransform);
+extern CPA_EXPORT MTH_tdxReal FUN_00527EB0(MAT_tdstTransformation *_hTransform);
 
 extern CPA_EXPORT void
 POS_fn_vUpdateMatrixType(POS_tdxHandleToPosition _hMatrix);

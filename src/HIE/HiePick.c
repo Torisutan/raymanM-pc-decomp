@@ -57,7 +57,7 @@ extern void GEO_vGetGameMaterialOfIndexedTriangles(ACP_tdxHandleOfObject hObject
 extern void MAT_fn_vApplyOnVertex(MTH3D_tdstVector *VectDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *VectA);
 extern void MAT_fn_vApplyOnVector(MTH3D_tdstVector *VectDest, MAT_tdstTransformation *_hTransform, MTH3D_tdstVector *VectA);
 extern void MAT_fn_vInvert(MAT_tdstTransformation *_hDest, MAT_tdstTransformation *_hSource);
-extern float MAT_fn_xGetMaxScale(MAT_tdstTransformation *_hTransform);
+extern float FUN_00527EB0(MAT_tdstTransformation *_hTransform);
 extern MTH3D_tdstVector *COL_fn_pGetMinPointOfParallelBox(void *_hBox);
 extern MTH3D_tdstVector *COL_fn_pGetMaxPointOfParallelBox(void *_hBox);
 extern float COL_fn_xGetRadiusOfBoundingSphere(void *_hSphere);
@@ -71,7 +71,7 @@ unsigned char fn_bDetectIntersectSegmentWithBoundingSphere(MAT_tdstTransformatio
 
     MAT_fn_vApplyOnVertex(&stGlobalSphereCenter, _p_stCurrentMatrix, COL_fn_pGetMinPointOfParallelBox(_hBoundingSphere));
     xScaledRadius = COL_fn_xGetRadiusOfBoundingSphere(_hBoundingSphere);
-    xScaledRadius *= MAT_fn_xGetMaxScale(_p_stCurrentMatrix);
+    xScaledRadius *= FUN_00527EB0(_p_stCurrentMatrix);
     return INT_fn_bDetectIntersectSegmentWithSphere(_p_stVertexA, _p_stVectAB, &stGlobalSphereCenter, xScaledRadius);
 }
 

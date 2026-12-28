@@ -60,8 +60,8 @@ void GLI_Material_fn_vInitMultiTexturePart(ACP_tdxHandleOfMaterial _hVisualMat)
 	}
 }
 
-unsigned long GLI_g_ulNbTextureNames = 0;
-char GLI_g_a50_szTextureName[50][255];
+unsigned long DAT_005C02E4 = 0;
+char DAT_008483C0[50][255];
 
 void FUN_00415740(struct GLI_tdstMaterial_ *p_stMaterial)
 {
@@ -71,15 +71,15 @@ void FUN_00415740(struct GLI_tdstMaterial_ *p_stMaterial)
 
     for (i = 0; i < 4; i++)
     {
-        if (p_stMaterial->a_stMultiMaterial[i].pst_Texture && p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName[0] && GLI_g_ulNbTextureNames < 50)
+        if (p_stMaterial->a_stMultiMaterial[i].pst_Texture && p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName[0] && DAT_005C02E4 < 50)
         {
-            for (j = 0, bFound = 0; j < GLI_g_ulNbTextureNames && !bFound; j++)
+            for (j = 0, bFound = 0; j < DAT_005C02E4 && !bFound; j++)
             {
-                if (strcmp(GLI_g_a50_szTextureName[j], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName) == 0)
+                if (strcmp(DAT_008483C0[j], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName) == 0)
                     bFound = 1;
             }
             if (!bFound)
-                strcpy(GLI_g_a50_szTextureName[GLI_g_ulNbTextureNames++], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName);
+                strcpy(DAT_008483C0[DAT_005C02E4++], p_stMaterial->a_stMultiMaterial[i].pst_Texture->szFileName);
         }
     }
 }

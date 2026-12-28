@@ -3,7 +3,7 @@
 #include "Mat/MatPriv.h"
 #undef OPTIMIZED_FOR_PC_FLOATS_WITH_ASM
 
-extern void MTH4D_vMulMatrix3DVectorWithoutBuffer(MTH3D_tdstVector* _p_stDest, MTH4D_tdstMatrix* _p_stMatrix, MTH3D_tdstVector* _p_stVector);
+extern void FUN_004E6390(MTH3D_tdstVector* _p_stDest, MTH4D_tdstMatrix* _p_stMatrix, MTH3D_tdstVector* _p_stVector);
 
 static __inline void MTH4D_vMulMatrix3DVector(MTH3D_tdstVector* _p_stDest, MTH4D_tdstMatrix* _p_stMatrix, MTH3D_tdstVector* _p_stVector)
 {
@@ -12,10 +12,10 @@ static __inline void MTH4D_vMulMatrix3DVector(MTH3D_tdstVector* _p_stDest, MTH4D
         MTH3D_tdstVector stBuffer;
 
         MTH3D_M_vCopyVector(&stBuffer, _p_stVector);
-        MTH4D_vMulMatrix3DVectorWithoutBuffer(_p_stDest, _p_stMatrix, &stBuffer);
+        FUN_004E6390(_p_stDest, _p_stMatrix, &stBuffer);
     }
     else
-        MTH4D_vMulMatrix3DVectorWithoutBuffer(_p_stDest, _p_stMatrix, _p_stVector);
+        FUN_004E6390(_p_stDest, _p_stMatrix, _p_stVector);
 }
 
 static __inline void MTH4D_vMulMatrix3DVectorInline(MTH3D_tdstVector* _p_stDest, MTH4D_tdstMatrix* _p_stMatrix, MTH3D_tdstVector* _p_stVector)

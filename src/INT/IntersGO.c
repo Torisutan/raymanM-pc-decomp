@@ -1011,8 +1011,8 @@ ACP_tdxBool INT_fn_bDetectIntersectGeomObjWithGeomObj ( COL_tdstCollideObject *p
   ACP_tdxIndex xVertexIndex;
   ACP_tdxIndex xEdgeIndex;
 
-  xScale1 = MAT_fn_xGetMaxScale ( _p_stMatrix1 );
-  xScale2 = MAT_fn_xGetMaxScale ( _p_stMatrix2 );
+  xScale1 = FUN_00527EB0 ( _p_stMatrix1 );
+  xScale2 = FUN_00527EB0 ( _p_stMatrix2 );
 
   for ( xElementIndex1 = 0 ; xElementIndex1 < p_stGeomObj1->xNbElements ; xElementIndex1++ )
   {

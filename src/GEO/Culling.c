@@ -86,7 +86,7 @@ long _lCullingResult
     if (p_stMatrix->eType == MAT_eTransform_Scale || p_stMatrix->eType == MAT_eTransform_Zoom || p_stMatrix->eType == MAT_eTransform_RotationScale || p_stMatrix->eType == MAT_eTransform_RotationZoom || p_stMatrix->eType == MAT_eTransform_ComplexRotationScale)
     {
 
-        xRadius = MTH_M_xMul(xRadius,MAT_fn_xGetMaxScale(p_stMatrix));
+        xRadius = MTH_M_xMul(xRadius,FUN_00527EB0(p_stMatrix));
     }
 
     p_stSpecifAttrib3D = (GLI_tdstSpecificAttributesFor3D *) p_stVpt -> p_vSpecificToXD;

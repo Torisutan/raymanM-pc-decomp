@@ -175,7 +175,7 @@
   "diffs": 0
  },
  "0x004014A0": {
-  "name": "GAM_PC_fn_vPauseHandshake",
+  "name": "FUN_004014A0",
   "src": "src/GAM/GameITF.c",
   "len": 50,
   "verdict": "EXACT",
@@ -3094,7 +3094,7 @@
   "diffs": 0
  },
  "0x0040F930": {
-  "name": "GLI_fn_vDoCompleteFadeIn",
+  "name": "FUN_0040F930",
   "src": "src/GLI/Specif/PC_DisplayMode.c",
   "len": 333,
   "verdict": "EXACT",
@@ -8512,7 +8512,7 @@
   "diffs": 0
  },
  "0x0043F200": {
-  "name": "fn_hGetAlwaysGenerator",
+  "name": "FUN_0043F200",
   "src": "src/GAM/Always.c",
   "len": 44,
   "verdict": "EXACT",
@@ -11221,7 +11221,7 @@
   "diffs": 0
  },
  "0x0044AB00": {
-  "name": "FIL_vFillCacheFromFile",
+  "name": "FUN_0044AB00",
   "src": "src/FIL/Specif/PC_ConcatFile.c",
   "len": 170,
   "verdict": "EXACT",
@@ -11494,7 +11494,7 @@
   "diffs": 0
  },
  "0x0044D6B0": {
-  "name": "FIL_PC_fn_vSearchOneDirectory",
+  "name": "FUN_0044D6B0",
   "src": "src/FIL/Specif/PC_Directory.c",
   "len": 143,
   "verdict": "EXACT",
@@ -11732,28 +11732,28 @@
   "diffs": 0
  },
  "0x00460360": {
-  "name": "gs_oIds@sndunknown00460430$init",
+  "name": "DAT_00626500@sndunknown00460430$init",
   "src": "src/SND/sndunknown00460430.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00460370": {
-  "name": "gs_oIds@sndunknown00460430$construct",
+  "name": "DAT_00626500@sndunknown00460430$construct",
   "src": "src/SND/sndunknown00460430.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00460380": {
-  "name": "gs_oIds@sndunknown00460430$atexit",
+  "name": "DAT_00626500@sndunknown00460430$atexit",
   "src": "src/SND/sndunknown00460430.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00460390": {
-  "name": "gs_oIds@sndunknown00460430$destruct",
+  "name": "DAT_00626500@sndunknown00460430$destruct",
   "src": "src/SND/sndunknown00460430.cpp",
   "len": 10,
   "verdict": "EXACT",
@@ -12159,28 +12159,28 @@
   "diffs": 0
  },
  "0x004621D0": {
-  "name": "gs_oDirectories@sndunknown004621d0$init",
+  "name": "DAT_00626A70@sndunknown004621d0$init",
   "src": "src/SND/sndunknown004621d0.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x004621E0": {
-  "name": "gs_oDirectories@sndunknown004621d0$construct",
+  "name": "DAT_00626A70@sndunknown004621d0$construct",
   "src": "src/SND/sndunknown004621d0.cpp",
   "len": 10,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x004621F0": {
-  "name": "gs_oDirectories@sndunknown004621d0$atexit",
+  "name": "DAT_00626A70@sndunknown004621d0$atexit",
   "src": "src/SND/sndunknown004621d0.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00462200": {
-  "name": "gs_oDirectories@sndunknown004621d0$destruct",
+  "name": "DAT_00626A70@sndunknown004621d0$destruct",
   "src": "src/SND/sndunknown004621d0.cpp",
   "len": 10,
   "verdict": "EXACT",
@@ -30436,7 +30436,7 @@
   "diffs": 0
  },
  "0x004E6390": {
-  "name": "MTH4D_vMulMatrix3DVectorWithoutBuffer",
+  "name": "FUN_004E6390",
   "src": "src/AI/Function.c",
   "len": 83,
   "verdict": "EXACT",
@@ -35238,7 +35238,7 @@
   "diffs": 0
  },
  "0x0050A020": {
-  "name": "GEO_xMergeSpheres",
+  "name": "FUN_0050A020",
   "src": "src/GEO/GeoBdVol.c",
   "len": 321,
   "verdict": "EXACT",
@@ -35854,14 +35854,14 @@
   "diffs": 0
  },
  "0x0050ED20": {
-  "name": "GEO_xGrowSphereWithPoint",
+  "name": "FUN_0050ED20",
   "src": "src/GEO/GeoBdVol.c",
   "len": 251,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x0050EE20": {
-  "name": "GEO_xComputeSpriteRadius",
+  "name": "FUN_0050EE20",
   "src": "src/GEO/GeoBdVol.c",
   "len": 51,
   "verdict": "EXACT",
@@ -37394,7 +37394,7 @@
   "diffs": 0
  },
  "0x00522480": {
-  "name": "ISI_fn_xGetNbVertexRLI",
+  "name": "FUN_00522480",
   "src": "src/ISI/ISI.c",
   "len": 11,
   "verdict": "EXACT",
@@ -37695,7 +37695,7 @@
   "diffs": 0
  },
  "0x00527EB0": {
-  "name": "MAT_fn_xGetMaxScale",
+  "name": "FUN_00527EB0",
   "src": "src/Mat/matspscl.c",
   "len": 388,
   "verdict": "EXACT",

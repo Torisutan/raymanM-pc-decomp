@@ -10,7 +10,7 @@
 
 extern CUnknown0056EDA0 *g_poUnknown0076621C;
 
-static bool gs_bConnect = true;
+static bool DAT_005BE62C = true;
 
 clDBInfo::clDBInfo(const char *szName, const char *szAddress, int iPort, int iType, const char *szUnknown24)
 {
@@ -28,7 +28,7 @@ CUnknown005619D0::CUnknown005619D0(const char *szName, const char *szAddress, in
     strncpy(m_a33_cUnknown144, szUnknown144, sizeof(m_a33_cUnknown144));
     m_iDBPort = iPort;
     m_bConnected = false;
-    if (gs_bConnect)
+    if (DAT_005BE62C)
         FUN_00561B10();
     m_iDBPort = iPort;
 }

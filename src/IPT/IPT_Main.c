@@ -375,7 +375,7 @@ CDAPFN_DEFINE_RECORDS(IPT_fn_vResetInputEntry);
 
 
 char *IPT_g_p_szValidKey = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-char *IPT_g_p_szValidKeyForChat = " ,.;:?/-+&!";
+char *DAT_005AD300 = " ,.;:?/-+&!";
 
 void * __cdecl HMU_fn_p_vMalloc(unsigned long ulSize, unsigned char bTempMalloc);
 
@@ -1187,7 +1187,7 @@ unsigned char IPT_fn_ucGetLastKeyPressedForChat(void)
     ucKey = INO_PC_M_pKeyboardState(IPT_g_hInputStructure.a_stDevice[IPT_E_KeyboardDeviceEvent].hDeviceHandle)->wLastASCII;
     if (ucKey == 27 || ucKey == 13 || ucKey == 8 || (ucKey >= 'a' && ucKey <= 'z') || ucKey <= 9 || (ucKey >= 'A' && ucKey <= 'Z'))
         return ucKey;
-    if (strchr(IPT_g_p_szValidKeyForChat, ucKey) == NULL)
+    if (strchr(DAT_005AD300, ucKey) == NULL)
         return -1;
     return ucKey;
 }

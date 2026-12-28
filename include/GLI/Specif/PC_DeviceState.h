@@ -55,8 +55,8 @@ typedef struct GLI_tdstElementBuffers_
     short                   a_xIndex[1];
 } GLI_tdstElementBuffers;
 
-extern GLI_tdstObjectCounters GLI_g_stObjectCounters;
-extern GLI_tdstRenderStates   GLI_g_stRenderStates;
-extern GLI_tdstTextureStage   GLI_g_a_stTextureStages[8];
+extern GLI_tdstObjectCounters DAT_0084B6E0;
+extern GLI_tdstRenderStates   DAT_008473A0;
+extern GLI_tdstTextureStage   DAT_00847440[8];
 
 #endif

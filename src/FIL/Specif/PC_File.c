@@ -87,7 +87,7 @@ FIL_tdxHandleToFileNameList FIL_fn_hSearchFile(char *_szFileName, unsigned long 
     hFileNameList = (FIL_tdxHandleToFileNameList)HMU_fn_p_vMalloc(sizeof(struct FIL_tdstFileNameList_), 1);
     LST2_M_DynamicInitAnchor(&hFileNameList->hFileNameListAnchor);
 
-    FIL_PC_fn_vSearchOneDirectory(hFileNameList, _szFileName, ulAttrib);
+    FUN_0044D6B0(hFileNameList, _szFileName, ulAttrib);
     return hFileNameList;
 }
 

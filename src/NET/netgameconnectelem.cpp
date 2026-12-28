@@ -1,18 +1,18 @@
 #include <winsock2.h>
 #include "NET/netgamesocket.hpp"
 
-static LARGE_INTEGER g_llClockStart;
-static LARGE_INTEGER g_llClockFrequency;
-static bool g_bClockToInit = true;
-int g_iConnectId = 1;
+static LARGE_INTEGER DAT_00766250;
+static LARGE_INTEGER DAT_00766258;
+static bool DAT_005BEC54 = true;
+int DAT_005BEC58 = 1;
 
 bool FUN_0056C820(void)
 {
-    if (!QueryPerformanceCounter(&g_llClockStart))
+    if (!QueryPerformanceCounter(&DAT_00766250))
         return false;
-    if (!QueryPerformanceFrequency(&g_llClockFrequency))
+    if (!QueryPerformanceFrequency(&DAT_00766258))
         return false;
-    g_bClockToInit = false;
+    DAT_005BEC54 = false;
     return true;
 }
 
@@ -20,18 +20,18 @@ int FUN_0056C850(void)
 {
     LARGE_INTEGER llNow;
 
-    if (g_bClockToInit)
+    if (DAT_005BEC54)
         FUN_0056C820();
     QueryPerformanceCounter(&llNow);
-    return (int)((llNow.QuadPart - g_llClockStart.QuadPart) * 1000 / g_llClockFrequency.QuadPart);
+    return (int)((llNow.QuadPart - DAT_00766250.QuadPart) * 1000 / DAT_00766258.QuadPart);
 }
 
 clConnectElem::clConnectElem(int iFlags, int iUnknown4, unsigned char ucUnknown8, unsigned char ucUnknown9, int iUnknownC)
 {
     int i;
 
-    m_iId = g_iConnectId;
-    g_iConnectId++;
+    m_iId = DAT_005BEC58;
+    DAT_005BEC58++;
     strcpy(m_a132_cAddress, "");
     m_iUnknown4 = iUnknown4;
     m_ucUnknown8 = ucUnknown8;
@@ -53,8 +53,8 @@ clConnectElem::clConnectElem(int iFlags, int iUnknown4, unsigned char ucUnknown8
 
 clConnectElem::clConnectElem(int iFlags, clTCPClient *po_Client, CUnknown0056DC80 *po_Parent, int iUnknown4, unsigned char ucUnknown8, unsigned char ucUnknown9, int iUnknownC, int iIdOffset)
 {
-    m_iId = g_iConnectId + iIdOffset;
-    g_iConnectId++;
+    m_iId = DAT_005BEC58 + iIdOffset;
+    DAT_005BEC58++;
     m_poParent = po_Parent;
     m_iUnknown4 = iUnknown4;
     m_ucUnknown8 = ucUnknown8;

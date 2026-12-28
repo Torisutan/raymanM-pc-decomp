@@ -29,7 +29,7 @@ BOOL WINAPI IcmpCloseHandle(HANDLE hIcmp);
 DWORD WINAPI IcmpSendEcho(HANDLE hIcmp, unsigned long ulAddress, void *p_vData, WORD uwSize, IP_OPTION_INFORMATION *p_stOptions, void *p_vReply, DWORD ulReplySize, DWORD ulTimeout);
 }
 
-static HANDLE gs_hMutex = NULL;
+static HANDLE DAT_0076623C = NULL;
 
 unsigned int __stdcall FUN_00566D20(void *p_vThread);
 
@@ -43,8 +43,8 @@ CServerPingEx::~CServerPingEx()
 
 void CServerPingEx::FUN_00565D60(void)
 {
-    gs_hMutex = CreateMutex(NULL, FALSE, NULL);
-    ReleaseMutex(gs_hMutex);
+    DAT_0076623C = CreateMutex(NULL, FALSE, NULL);
+    ReleaseMutex(DAT_0076623C);
 }
 
 int CServerPingEx::FUN_00565D80(unsigned long ulAddress, unsigned long ulTimeout, HANDLE hStop)
@@ -53,15 +53,15 @@ int CServerPingEx::FUN_00565D80(unsigned long ulAddress, unsigned long ulTimeout
     int                   iResult;
     int                   iSum;
 
-    if (gs_hMutex == NULL)
+    if (DAT_0076623C == NULL)
         FUN_00565D60();
     if (ulAddress == INADDR_NONE)
         return -2;
-    if (WaitForSingleObject(gs_hMutex, 300) == WAIT_OBJECT_0)
+    if (WaitForSingleObject(DAT_0076623C, 300) == WAIT_OBJECT_0)
     {
         HANDLE hIcmp = IcmpCreateFile();
 
-        ReleaseMutex(gs_hMutex);
+        ReleaseMutex(DAT_0076623C);
         if (hIcmp != INVALID_HANDLE_VALUE)
         {
             iSum = 0;
@@ -89,9 +89,9 @@ int CServerPingEx::FUN_00565D80(unsigned long ulAddress, unsigned long ulTimeout
             }
             else
                 iResult = -4;
-            if (WaitForSingleObject(gs_hMutex, INFINITE) == WAIT_OBJECT_0)
+            if (WaitForSingleObject(DAT_0076623C, INFINITE) == WAIT_OBJECT_0)
                 IcmpCloseHandle(hIcmp);
-            ReleaseMutex(gs_hMutex);
+            ReleaseMutex(DAT_0076623C);
             return iResult;
         }
     }
@@ -241,8 +241,8 @@ CUnknown00566430::CUnknown00566430(void)
 CUnknown00566430::~CUnknown00566430()
 {
     FUN_00566A70();
-    CloseHandle(gs_hMutex);
-    gs_hMutex = NULL;
+    CloseHandle(DAT_0076623C);
+    DAT_0076623C = NULL;
 }
 
 bool CUnknown00566430::FUN_00566720(char *szUnknown0, char *szUnknown1, int iId)

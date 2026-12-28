@@ -392,8 +392,8 @@ void __cdecl GLI_vReloadTextures(void)
     GLI_vDownLoadTexture(1);
 }
 
-extern IDirect3DDevice8  *GLI_g_p_stD3DDevice;
-extern IDirect3DSurface8 *GLI_g_p_stBackBuffer;
+extern IDirect3DDevice8  *DAT_0084B678;
+extern IDirect3DSurface8 *DAT_00611260;
 extern void FUN_00402EA0();
 
 long FUN_0040F0C0(void *p_vBitMap, IDirect3DTexture8 *p_stTexture, long lFormat, long lLevel)
@@ -442,9 +442,9 @@ long FUN_0040F0C0(void *p_vBitMap, IDirect3DTexture8 *p_stTexture, long lFormat,
     else
         return 0;
     p_stTexture->lpVtbl->GetSurfaceLevel(p_stTexture, lLevel, &p_stSurface);
-    GLI_g_stObjectCounters.lNbSurfacesCreated++;
+    DAT_0084B6E0.lNbSurfacesCreated++;
     D3DXLoadSurfaceFromMemory(p_stSurface, NULL, NULL, p_vBitMap, eFormat, p_stDesc->Width * lNbBytes, NULL, &stRect, D3DX_FILTER_POINT, 0);
-    GLI_g_stObjectCounters.lNbSurfacesReleased++;
+    DAT_0084B6E0.lNbSurfacesReleased++;
     hr = p_stSurface->lpVtbl->Release(p_stSurface);
     D3DXGetErrorStringA(hr, szError, 1024);
     return 1;
@@ -517,8 +517,8 @@ void FUN_0040F250(long lNumber, long lTextureMode, int bReload)
                 eFormat = D3DFMT_R5G6B5;
             else
                 FUN_0040F1F0(NULL, 0, "GLI_fn_vGetPixelFormat : Invalid format");
-            GLI_g_stObjectCounters.lUnknown28++;
-            hr = GLI_g_p_stD3DDevice->lpVtbl->CreateTexture(GLI_g_p_stD3DDevice, p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod, 0, eFormat, D3DPOOL_MANAGED, &p_stD3DTexture);
+            DAT_0084B6E0.lUnknown28++;
+            hr = DAT_0084B678->lpVtbl->CreateTexture(DAT_0084B678, p_stTexture->uwWidth, p_stTexture->uwHeight, p_stTexture->lNumberOfLod, 0, eFormat, D3DPOOL_MANAGED, &p_stD3DTexture);
             if (hr < 0)
                 FUN_0040E8E0(hr);
             p_ucBitMap = (unsigned char *)p_stTexture->p_vBitMap;
@@ -557,12 +557,12 @@ void FUN_0040F560(void)
     struct IDirect3DTexture8Vtbl *p_stVtbl;
     long i;
 
-    if (GLI_g_p_stD3DDevice)
+    if (DAT_0084B678)
     {
-        GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 0, NULL);
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 1, NULL);
-        GLI_g_p_stD3DDevice->lpVtbl->SetTexture(GLI_g_p_stD3DDevice, 2, NULL);
+        DAT_0084B678->lpVtbl->EndScene(DAT_0084B678);
+        DAT_0084B678->lpVtbl->SetTexture(DAT_0084B678, 0, NULL);
+        DAT_0084B678->lpVtbl->SetTexture(DAT_0084B678, 1, NULL);
+        DAT_0084B678->lpVtbl->SetTexture(DAT_0084B678, 2, NULL);
     }
     for (i = 0; i < 1024; i++)
     {
@@ -576,7 +576,7 @@ void FUN_0040F560(void)
                 {
                     do
                     {
-                        GLI_g_stObjectCounters.lNbTexturesReleased++;
+                        DAT_0084B6E0.lNbTexturesReleased++;
                         p_stVtbl = p_stD3DTexture->lpVtbl;
                     } while (p_stVtbl->Release(p_stD3DTexture));
                     p_stTexture->p_stSpecParam = NULL;
@@ -585,8 +585,8 @@ void FUN_0040F560(void)
             }
         }
     }
-    GLI_g_p_stD3DDevice->lpVtbl->GetBackBuffer(GLI_g_p_stD3DDevice, 0, 0, &GLI_g_p_stBackBuffer);
-    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
+    DAT_0084B678->lpVtbl->GetBackBuffer(DAT_0084B678, 0, 0, &DAT_00611260);
+    DAT_0084B678->lpVtbl->BeginScene(DAT_0084B678);
 }
 
 int TEX_fn_lGetTextureCaps(GLI_tdstTexture *p_stTexture)

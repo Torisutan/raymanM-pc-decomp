@@ -125,11 +125,11 @@ extern unsigned char g_ucGLDModuleId;
 void * __cdecl FUN_004C2E70(unsigned long ulSize);
 void __cdecl FUN_004C2ED0(void *p_vMem);
 
-short INO_PC_g_bErmInited;
-short INO_PC_g_bMmgInited;
+short DAT_007737D0;
+short DAT_00773832;
 
-DWORD INO_PC_g_a2_dwEffectAxes[2] = { DIJOFS_X, DIJOFS_Y };
-LONG  INO_PC_g_a2_lEffectDirection[2] = { 0, 0 };
+DWORD DAT_005B8050[2] = { DIJOFS_X, DIJOFS_Y };
+LONG  DAT_006282EC[2] = { 0, 0 };
 
 long __cdecl INO_PC_wAcquireDeviceAndGetCaps(INO_tdstDevice *pDevice);
 void __cdecl FUN_004C3AD0(INO_stForceFeedBack *_p_stFFB);
@@ -211,16 +211,16 @@ short __cdecl INO_fn_wInit(HINSTANCE hInstance, HWND hWindow)
 
     if (INO_PC_g_bInited == 0)
     {
-        if (!INO_PC_g_bErmInited)
+        if (!DAT_007737D0)
         {
 #line 192 "X:\\CPA\\tempgrp\\Ino\\InoMain.c"
             Erm_M_InitErrMsg(INO)
-            INO_PC_g_bErmInited = 1;
+            DAT_007737D0 = 1;
         }
-        if (!INO_PC_g_bMmgInited)
+        if (!DAT_00773832)
         {
             Mmg_fn_v_InitMmg(g_ucINOModuleId, 4, C_ulDefaultMaxNbDynamicMalloc);
-            INO_PC_g_bMmgInited = 1;
+            DAT_00773832 = 1;
         }
         for (i = 0; i < INO_C_wNbMaxDevice; i++)
             INO_PC_g_a_hDevices[i] = (INO_tdhDevice)0;
@@ -667,8 +667,8 @@ void __cdecl FUN_004C3AD0(INO_stForceFeedBack *_p_stFFB)
     _p_stFFB->m_stEffect.dwTriggerButton = DIEB_NOTRIGGER;
     _p_stFFB->m_stEffect.dwTriggerRepeatInterval = 0;
     _p_stFFB->m_stEffect.cAxes = 2;
-    _p_stFFB->m_stEffect.rgdwAxes = INO_PC_g_a2_dwEffectAxes;
-    _p_stFFB->m_stEffect.rglDirection = INO_PC_g_a2_lEffectDirection;
+    _p_stFFB->m_stEffect.rgdwAxes = DAT_005B8050;
+    _p_stFFB->m_stEffect.rglDirection = DAT_006282EC;
     _p_stFFB->m_stEffect.cbTypeSpecificParams = sizeof(DICONSTANTFORCE);
     _p_stFFB->m_stEffect.lpvTypeSpecificParams = &_p_stFFB->m_stConstantForce;
     _p_stFFB->m_stEffect.dwStartDelay = 0;
