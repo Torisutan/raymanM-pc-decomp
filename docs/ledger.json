@@ -38541,6 +38541,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00539470": {
+  "name": "FUN_00539470",
+  "src": "src/MNC/load/loadarea.c",
+  "len": 57,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x005394B0": {
   "name": "MNC_fn_pcLoadArea",
   "src": "src/MNC/load/loadarea.c",

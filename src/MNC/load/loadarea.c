@@ -50,6 +50,22 @@ extern long Erm_fn_iMessageBox(char *szText, char *szTitle, long lType);
 extern void GLI_FatalExitOrSleep(void);
 extern void FUN_00539470(char *_pcBuffer, unsigned long _u32Size);
 
+unsigned long DAT_0073F090 = 0;
+
+void FUN_00539470(char *_pcBuffer, unsigned long _u32Size)
+{
+    unsigned long u32Checksum;
+    unsigned long *pu32Buffer;
+    unsigned long i;
+
+    u32Checksum = 0;
+    for (i = 0, pu32Buffer = (unsigned long *)_pcBuffer; i < (_u32Size >> 2); i++)
+        u32Checksum += *pu32Buffer++;
+    for (i = 0; i < (_u32Size & 3); i++)
+        u32Checksum += ((unsigned char *)pu32Buffer)[i];
+    DAT_0073F090 = u32Checksum;
+}
+
 char *MNC_fn_pcLoadArea(char *_szAreaName, long _u32AreaId)
 {
     MNC_tdstOldLink *pstOldLinkPointers;

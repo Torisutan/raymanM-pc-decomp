@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 98.5932,
+"fuzzyMatchPercent": 98.5976,
 "totalCode": "1293456",
-"matchedCode": "1275260",
-"matchedCodePercent": 98.5932,
+"matchedCode": "1275317",
+"matchedCodePercent": 98.5976,
 "totalFunctions": 7151,
-"matchedFunctions": 7112,
-"matchedFunctionsPercent": 99.4546,
+"matchedFunctions": 7113,
+"matchedFunctionsPercent": 99.4686,
 "completeCode": "0",
 "totalUnits": 456,
 "completeUnits": 456
@@ -21943,13 +21943,13 @@
 "name": "src/MNC/load/loadarea.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "1026",
-"matchedCode": "1026",
+"totalCode": "1083",
+"matchedCode": "1083",
 "matchedCodePercent": 100.0,
-"totalFunctions": 4,
-"matchedFunctions": 4,
+"totalFunctions": 5,
+"matchedFunctions": 5,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "1026"
+"completeCode": "1083"
 },
 "functions": [
 {
@@ -21963,6 +21963,12 @@
 "size": "16",
 "fuzzyMatchPercent": 100.0,
 "address": "4533680"
+},
+{
+"name": "FUN_00539470",
+"size": "57",
+"fuzzyMatchPercent": 100.0,
+"address": "5477488"
 },
 {
 "name": "MNC_fn_pcLoadArea",
@@ -49528,10 +49534,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "18196",
+"totalCode": "18139",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 39,
+"totalFunctions": 38,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -49698,12 +49704,6 @@
 "size": "35",
 "fuzzyMatchPercent": 0.0,
 "address": "5390576"
-},
-{
-"name": "FUN_00539470",
-"size": "57",
-"fuzzyMatchPercent": 0.0,
-"address": "5477488"
 },
 {
 "name": "FUN_00541ea0",
