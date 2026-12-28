@@ -7,7 +7,7 @@ using namespace usnd;
 
 static CUnknown0046DB60 gs_oDirectories;
 
-extern "C" SndBool SND_CALL SND_fn_vAddDataDirectory(const char *czDir)
+extern "C" SndBool SND_CALL SND_fn_bAddDataDirectory(const char *czDir)
 {
     SndBool bResult = 0;
 
@@ -16,7 +16,7 @@ extern "C" SndBool SND_CALL SND_fn_vAddDataDirectory(const char *czDir)
     return bResult;
 }
 
-extern "C" SndBool SND_CALL SND_fn_vRemoveDataDirectory(const char *czDir)
+extern "C" SndBool SND_CALL SND_fn_bRemoveDataDirectory(const char *czDir)
 {
     SndBool bResult = 0;
 
@@ -25,7 +25,7 @@ extern "C" SndBool SND_CALL SND_fn_vRemoveDataDirectory(const char *czDir)
     return bResult;
 }
 
-extern "C" SndBool SND_CALL FUN_004624E0(const char *szName, char *szPath)
+extern "C" SndBool SND_CALL SND_fn_bResolveFileName(const char *szName, char *szPath)
 {
     SndBool bResult = 0;
 
@@ -36,7 +36,7 @@ extern "C" SndBool SND_CALL FUN_004624E0(const char *szName, char *szPath)
 
 extern "C" SndBool SND_CALL SND_fn_vResolveFileName(char *RelativeName, char *AbsoluteName)
 {
-    return FUN_004624E0(RelativeName, AbsoluteName);
+    return SND_fn_bResolveFileName(RelativeName, AbsoluteName);
 }
 
 extern "C" void SND_CALL SND_fn_vPurgeDataDirectory(void)
@@ -70,4 +70,47 @@ extern "C" SndBool SND_CALL SND_fn_bIsDataDirectory(const char *szDir)
     if (gs_oDirectories.FUN_004628C0(szDir))
         bResult = 1;
     return bResult;
+}
+
+extern "C" SndBool SND_CALL SND_fn_bSetCurrentDirectory(char *czDir)
+{
+    return 0;
+}
+
+extern "C" void SND_CALL SND_fn_vSetSoftDirectory(char *czDir)
+{
+}
+
+extern "C" char * SND_CALL SND_fn_szGetSoftDirectory(void)
+{
+    return 0;
+}
+
+extern "C" tdhSndFile SND_CALL SND_fn_hOpenFileReadSnd(char *czFileName)
+{
+    return 0;
+}
+
+extern "C" unsigned long SND_CALL SND_fn_dwReadFileSnd(tdhSndFile hSndFile, unsigned long dwNbBytes, void *ptr)
+{
+    return 0;
+}
+
+extern "C" unsigned long SND_CALL SND_fn_dwSeekFileSnd(tdhSndFile hSndFile, unsigned long dwOffset, unsigned long dwOrigin)
+{
+    return 0;
+}
+
+extern "C" void SND_CALL SND_fn_vCloseFileSnd(tdhSndFile hSndFile)
+{
+}
+
+extern "C" unsigned long SND_CALL SND_fn_dwFileSndLength(tdhSndFile hSndFile)
+{
+    return 0;
+}
+
+extern "C" unsigned long SND_CALL SND_fn_dwWriteFileSnd(tdhSndFile hSndFile, unsigned long dwNbBytes, void *ptr)
+{
+    return 0;
 }

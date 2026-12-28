@@ -7,12 +7,12 @@
 #include "SND/sndcunknown00464330.hpp"
 #include "SND/snddef.h"
 
-extern "C" int __stdcall FUN_004624E0(const char *szFileName, char *szPath);
+extern "C" int __stdcall SND_fn_bResolveFileName(const char *szFileName, char *szPath);
 
 static const char gs_szNone[] = "None";
 static bool gs_bUnknown006264F8 = false;
 
-extern "C" long FUN_0045FD00(SND_tdstInitStruct *p_stInit)
+extern "C" int SND_fn_iInitSound(SND_tdstInitStruct *p_stInit)
 {
     CUnknown00464330::FUN_00464340().FUN_00464390();
     if (!gs_bUnknown006264F8)
@@ -27,7 +27,7 @@ extern "C" long FUN_0045FD00(SND_tdstInitStruct *p_stInit)
         FUN_00463870(&o_Init);
         stRollOff.rDistSatur = 8 * 0x10000;
         stRollOff.rDistBackGround = 64 * 0x10000;
-        if (FUN_004624E0("dll\\SND_CPA.INI", szPath))
+        if (SND_fn_bResolveFileName("dll\\SND_CPA.INI", szPath))
         {
             GetPrivateProfileString("Options", "SXD_DIST_SATUR", gs_szNone, szValue, 0x3FF, szPath);
             if (strcmp(szValue, gs_szNone))

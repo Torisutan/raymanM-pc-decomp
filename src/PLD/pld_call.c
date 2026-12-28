@@ -150,8 +150,8 @@ extern FIL_tdstFoundFile *FUN_0044D1F0(char *szMask, long lAttributes);
 extern void FUN_0044D230(char *szMask, long lAttributes, FIL_tdstFoundFile *p_stList);
 extern void PLD_fn_vReadAnimationsBanks(char **_ppcCMBAddress, int iStartBank, int iNumberOfBanks);
 extern int __stdcall SND_fn_bLoadBank(char *szBank);
-extern void __stdcall FUN_00460A20(char *szBank);
-extern unsigned long __stdcall FUN_00460B30(unsigned long ulId);
+extern void __stdcall SND_fn_vFinishLoad(char *szBank);
+extern unsigned long __stdcall SND_fn_pstGetBlockEventFromId(unsigned long ulId);
 extern void SHW_fn_vInitShadow(GLD_tdhDevice hDevice, short xParam);
 __declspec(dllimport) int __stdcall MessageBoxA(void *hWnd, char *szText, char *szCaption, unsigned int uiType);
 
@@ -179,7 +179,7 @@ extern void VIG_fn_vDisplayVignette(long);
 extern void VIG_fn_vAddBarToVignette(void);
 extern void VIG_fn_vAddToProgressBar(long);
 extern void VIG_fn_vRefreshActualVignette(void);
-extern void __stdcall FUN_00460430(char *);
+extern void __stdcall SND_fn_bInitDataLoadSnd(char *);
 extern char *fn_p_szGetLevelName(void);
 extern unsigned char GAM_fn_bIsFamilyToLoad(unsigned char);
 extern void GAM_fn_vInitFamiliesToLoad(void);
@@ -289,14 +289,14 @@ void PLD_fn_vLoadFix(void)
     FUN_0042A3A0(0xD7, 1, &p_cAddress, &RND_g_stRandomStructure);
     RND_g_stRandomStructure.a_ulIndex[0] = ulRandomIndex;
     SND_fn_bLoadBank("fixe");
-    FUN_00460A20("fixe");
+    SND_fn_vFinishLoad("fixe");
     PLD_M_vRead(unsigned long, g_ulSoundEventTableIndexInFix);
     PLD_M_vRead(unsigned long *, g_a_u32SoundEventTable);
     for (i = 0; i < g_ulSoundEventTableIndexInFix; i++)
     {
         p_ulEvent = (unsigned long *)(p_cStart + g_a_u32SoundEventTable[i]);
         if (DAT_0084E280 != -1)
-            *p_ulEvent = FUN_00460B30(*p_ulEvent);
+            *p_ulEvent = SND_fn_pstGetBlockEventFromId(*p_ulEvent);
         else
             *p_ulEvent = 0;
     }
@@ -541,11 +541,11 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
     p_cAnimAddress = *(char **)p_cAddress;
     PLD_fn_vReadAnimationsBanks(&p_cAnimAddress, 1, 4);
     if (stricmp(FIL_g_aaszPathRegistry[0], "tribe") == 0 || stricmp(FIL_g_aaszPathRegistry[0], "gametrib") == 0)
-        FUN_00460430("Tribe");
+        SND_fn_bInitDataLoadSnd("Tribe");
     else if (stricmp(FIL_g_aaszPathRegistry[0], "menu") == 0 || stricmp(FIL_g_aaszPathRegistry[0], "gamemenu") == 0)
-        FUN_00460430("MenuBank");
+        SND_fn_bInitDataLoadSnd("MenuBank");
     else if (stricmp(FIL_g_aaszPathRegistry[0], "fish") == 0 || stricmp(FIL_g_aaszPathRegistry[0], "gamefish") == 0)
-        FUN_00460430("RaymanSF");
+        SND_fn_bInitDataLoadSnd("RaymanSF");
     strcpy(szBankName, fn_p_szGetLevelName());
     strrchr(szBankName, 0);
     SND_fn_bLoadBank(szBankName);
@@ -590,12 +590,12 @@ void PLD_fn_vLoadLevel(char *_szLevelName)
             }
         }
     }
-    FUN_00460A20("GAME");
-    g_stBeginMapSoundEvent.Id = FUN_00460B30(ulMapSoundEventId);
+    SND_fn_vFinishLoad("GAME");
+    g_stBeginMapSoundEvent.Id = SND_fn_pstGetBlockEventFromId(ulMapSoundEventId);
     g_bBeginMapSoundEventFlag = g_stBeginMapSoundEvent.Id != 0;
     for (i = 0; i < ulNbSoundEvents; i++)
     {
-        *(unsigned long *)(p_cStart + d_ulSoundEvents[i]) = FUN_00460B30(*(unsigned long *)(p_cStart + d_ulSoundEvents[i]));
+        *(unsigned long *)(p_cStart + d_ulSoundEvents[i]) = SND_fn_pstGetBlockEventFromId(*(unsigned long *)(p_cStart + d_ulSoundEvents[i]));
     }
     VIG_fn_vAddToProgressBar(1);
     HMU_fn_vSetMemoriesInLevelMode();

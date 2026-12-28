@@ -70,7 +70,7 @@ tdstDemoSOList *DEMO_p_stFindSO(HIE_tdstSuperObject *hSO);
 #include "GLI/watrplan.h"
 #include "SND/SND.h"
 #include "SCT/SectExt.h"
-extern unsigned long __stdcall FUN_00460B30(unsigned long ulId);
+extern unsigned long __stdcall SND_fn_pstGetBlockEventFromId(unsigned long ulId);
 extern void AGO_vAddParticle(unsigned long, MTH3D_tdstVector *, MTH3D_tdstVector *, void *, float);
 extern void GLI_fn_SinusEffect_vSetFreqRLI(long, long, long);
 extern void GLI_vSetSinusEffectOnRLIAmp(float, float, float);
@@ -586,7 +586,7 @@ void DEMO_fn_vReadAndTreatAllExtendedFlag(unsigned short Demo_Flag)
         gp_DEMO_CurrentPosInMemory += 4;
         memcpy(&uRefEvt, gp_DEMO_CurrentPosInMemory, 4);
         gp_DEMO_CurrentPosInMemory += 4;
-        uRefEvt.Id = FUN_00460B30(uRefEvt.Id);
+        uRefEvt.Id = SND_fn_pstGetBlockEventFromId(uRefEvt.Id);
         if (wSO_Number == -1)
             SND_fn_s32SendRequestSound(-1, -1, lSoundObjetType, uRefEvt, 0, NULL);
         else

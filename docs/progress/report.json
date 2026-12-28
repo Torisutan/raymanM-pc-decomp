@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 98.4902,
+"fuzzyMatchPercent": 98.5932,
 "totalCode": "1293456",
-"matchedCode": "1273928",
-"matchedCodePercent": 98.4902,
+"matchedCode": "1275260",
+"matchedCodePercent": 98.5932,
 "totalFunctions": 7151,
-"matchedFunctions": 7111,
-"matchedFunctionsPercent": 99.4406,
+"matchedFunctions": 7112,
+"matchedFunctionsPercent": 99.4546,
 "completeCode": "0",
 "totalUnits": 456,
 "completeUnits": 456
@@ -9985,13 +9985,13 @@
 "name": "src/GAM/Actions/MSlight.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2932",
-"matchedCode": "2932",
+"totalCode": "4264",
+"matchedCode": "4264",
 "matchedCodePercent": 100.0,
-"totalFunctions": 51,
-"matchedFunctions": 51,
+"totalFunctions": 52,
+"matchedFunctions": 52,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2932"
+"completeCode": "4264"
 },
 "functions": [
 {
@@ -10265,7 +10265,13 @@
 "address": "4398592"
 },
 {
-"name": "FUN_004323a0",
+"name": "fn_vUpdateLight",
+"size": "1332",
+"fuzzyMatchPercent": 100.0,
+"address": "4398688"
+},
+{
+"name": "MTH4D_fn_vCopy3DTo4DVector",
 "size": "32",
 "fuzzyMatchPercent": 100.0,
 "address": "4400032"
@@ -37931,19 +37937,19 @@
 "address": "4595680"
 },
 {
-"name": "FUN_00461FF0",
+"name": "SND_fn_vSetNearestMicro",
 "size": "12",
 "fuzzyMatchPercent": 100.0,
 "address": "4595696"
 },
 {
-"name": "FUN_00462000",
+"name": "SND_fn_bGetNearestMicro",
 "size": "6",
 "fuzzyMatchPercent": 100.0,
 "address": "4595712"
 },
 {
-"name": "FUN_00462010",
+"name": "SND_fn_vGetTargetLabelSound",
 "size": "24",
 "fuzzyMatchPercent": 100.0,
 "address": "4595728"
@@ -38000,7 +38006,7 @@
 },
 "functions": [
 {
-"name": "FUN_0045FD00",
+"name": "SND_fn_iInitSound",
 "size": "436",
 "fuzzyMatchPercent": 100.0,
 "address": "4586752"
@@ -48242,7 +48248,7 @@
 "address": "4588448"
 },
 {
-"name": "FUN_00460430",
+"name": "SND_fn_bInitDataLoadSnd",
 "size": "244",
 "fuzzyMatchPercent": 100.0,
 "address": "4588592"
@@ -48278,13 +48284,13 @@
 "address": "4590048"
 },
 {
-"name": "FUN_00460A20",
+"name": "SND_fn_vFinishLoad",
 "size": "226",
 "fuzzyMatchPercent": 100.0,
 "address": "4590112"
 },
 {
-"name": "FUN_00460B10",
+"name": "SND_fn_czGetProjectTitle",
 "size": "6",
 "fuzzyMatchPercent": 100.0,
 "address": "4590352"
@@ -48296,13 +48302,13 @@
 "address": "4590368"
 },
 {
-"name": "FUN_00460B30",
+"name": "SND_fn_pstGetBlockEventFromId",
 "size": "41",
 "fuzzyMatchPercent": 100.0,
 "address": "4590384"
 },
 {
-"name": "FUN_00460B60",
+"name": "SND_fn_bLoadBinaryBank",
 "size": "5",
 "fuzzyMatchPercent": 100.0,
 "address": "4590432"
@@ -48437,7 +48443,7 @@
 "address": "4596240"
 },
 {
-"name": "SND_fn_vAddDataDirectory",
+"name": "SND_fn_bAddDataDirectory",
 "size": "33",
 "fuzzyMatchPercent": 100.0,
 "address": "4596384"
@@ -48449,7 +48455,7 @@
 "address": "4596432"
 },
 {
-"name": "SND_fn_vRemoveDataDirectory",
+"name": "SND_fn_bRemoveDataDirectory",
 "size": "33",
 "fuzzyMatchPercent": 100.0,
 "address": "4596672"
@@ -48461,7 +48467,7 @@
 "address": "4596720"
 },
 {
-"name": "FUN_004624E0",
+"name": "SND_fn_bResolveFileName",
 "size": "38",
 "fuzzyMatchPercent": 100.0,
 "address": "4596960"
@@ -49522,10 +49528,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "19528",
+"totalCode": "18196",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 40,
+"totalFunctions": 39,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -49560,12 +49566,6 @@
 "size": "99",
 "fuzzyMatchPercent": 0.0,
 "address": "4271968"
-},
-{
-"name": "FUN_00431e60",
-"size": "1332",
-"fuzzyMatchPercent": 0.0,
-"address": "4398688"
 },
 {
 "name": "FUN_00435af0",

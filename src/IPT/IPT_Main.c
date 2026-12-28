@@ -819,6 +819,20 @@ void IPT_fn_vActiveJoystickControl(void)
 	}
 }
 
+
+void IPT_fn_vActivePaddleControl(void)
+{
+	unsigned long i;
+	for (i=IPT_E_Pad00DeviceEvent;i<=IPT_E_Pad15DeviceEvent;i++)
+	{
+		if (IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice==IPT_C_ValideDevice)
+		{
+			IPT_g_hInputStructure.a_stDevice[i].ucValideAndActiveDevice=IPT_C_ActivateDevice;
+			INO_fn_wActivateDevice((INO_tdhDevice)IPT_g_hInputStructure.a_stDevice[i].hDeviceHandle);
+		}
+	}
+}
+
 /* 0x00403F90 */
 IPT_tdxHandleToEntryElement __cdecl IPT_fn_hSearchElementInOptionWithKeyWord(signed short _swEntryType, signed short swPadNumber, signed short _swKeyValue)
 {

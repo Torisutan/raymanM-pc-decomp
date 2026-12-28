@@ -30,6 +30,7 @@ class clConfigFile : public clPointerMap<tString, clSection *>
 {
 public:
     clConfigFile(const char *szFile);
+    virtual ~clConfigFile() {}
     void FUN_005735E0(const char *szSection, const char *szKey, const char *szDefault, char *p_cValue, int iSize);
     int  FUN_005736E0(const char *szSection, const char *szKey, int iDefault);
     void FUN_005737B0(const char *szSection, const char *szKey, const char *szValue);

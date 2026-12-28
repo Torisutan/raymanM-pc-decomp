@@ -2252,7 +2252,7 @@ extern void FUN_0051a060(MTH3D_tdstVector *p_stPosition, void *hMaterial, long l
 extern void AddIconeWithUVs(MTH_tdxReal *V1, MTH_tdxReal *V2, MTH_tdxReal Num, void *Mat, MTH_tdxReal *UV1, MTH_tdxReal *UV2);
 extern void LUM_vInit(void);
 extern void FUN_00513d40(MTH3D_tdstVector *p_stPosition, MTH3D_tdstVector *p_stDirection, void *hVisualMaterial, float parameter);
-extern void __stdcall FUN_00461FF0(long lValue);
+extern void __stdcall SND_fn_vSetNearestMicro(long lValue);
 extern void TestAddAGOLight(void *p_stObject, MTH3D_tdstVector *p_stPosition, float *p_fColor, float xRadius);
 extern void GLI_fn_vDoCompleteFadeOut(long lNbFrames);
 extern unsigned char GAM_MultiVP_fn_ucGetNumberOfPlayers(void);
@@ -3646,7 +3646,7 @@ void AGO_vAddParticleContd(unsigned long PartType, MTH3D_tdstVector *p_stPositio
         CreateType1204AGO(p_stPosition, p_stDirection, hVisualMaterial, parameter);
         break;
     case 1205:
-        FUN_00461FF0((int)parameter);
+        SND_fn_vSetNearestMicro((int)parameter);
         break;
     case 2021:
         FUN_00513d40(p_stPosition, p_stDirection, hVisualMaterial, parameter);

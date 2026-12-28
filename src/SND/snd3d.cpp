@@ -13,7 +13,7 @@ long FUN_00461690(long bSet, long lHandle)
 }
 
 /* 0x004616B0 */
-extern "C" long SND_fn_hGetCurrentSoundHandle(void)
+extern "C" long __stdcall SND_fn_hGetCurrentSoundHandle(void)
 {
     return FUN_00461690(0, 0);
 }
@@ -339,21 +339,21 @@ extern "C" SndReal SND_fn_rGetPosSound(long handle)
 static long gs_lUnknown005B1860 = 1;
 
 
-extern "C" void __stdcall FUN_00461FF0(long lValue)
+extern "C" void __stdcall SND_fn_vSetNearestMicro(long lValue)
 {
     gs_lUnknown005B1860 = lValue;
 }
 
 
-extern "C" long __stdcall FUN_00462000(void)
+extern "C" long __stdcall SND_fn_bGetNearestMicro(void)
 {
     return gs_lUnknown005B1860;
 }
 
 
-extern "C" void FUN_00462010(char *szName, unsigned int uiMaxSize)
+extern "C" void SND_fn_vGetTargetLabelSound(char *name, int nb_char)
 {
-    strncpy(szName, "SNDHARMONX", uiMaxSize);
+    strncpy(name, "SNDHARMONX", nb_char);
 }
 
 extern "C" void FUN_00467FA0(char *szMessage, const char *szFile, int iLine);
@@ -378,6 +378,10 @@ extern "C" void SND_fn_vSetStereoSound(SndBool active)
 {
 }
 
+extern "C" void SND_fn_vSetReverseStereoSound(SndBool active)
+{
+}
+
 extern "C" void SND_PrintUsedStaticMemory(void)
 {
 }
@@ -390,6 +394,11 @@ extern "C" SndBool SND_fn_bGetStereoSound(void)
 
 
 extern "C" SndBool SND_fn_bIsMusicPlayingSound(void)
+{
+    return 0;
+}
+
+extern "C" SndBool SND_fn_bGetReverseStereoSound(void)
 {
     return 0;
 }

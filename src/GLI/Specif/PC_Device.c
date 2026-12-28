@@ -104,6 +104,37 @@ void __cdecl FUN_0040E390(long lParam1, long lParam2, long lParam3, long lParam4
     FUN_0040E320(TRUE, FALSE, 0);
 }
 
+void __cdecl FUN_0040E3A0(void)
+{
+    if (!GLI_xIsGliInit())
+        return;
+    if (GLI_g_bFirstFlip)
+    {
+        GLI_g_bFirstFlip = 0;
+        GLI_g_ulCurrentFlipTime = GLI_g_ulLastFlipTime = GetTickCount();
+    }
+    else
+    {
+        unsigned long ulTime = GetTickCount();
+
+        GLI_g_bFlipHasWaited = 0;
+        while (1)
+        {
+            GLI_g_ulCurrentFlipTime = ulTime;
+            if ((GLI_g_ulCurrentFlipTime - GLI_g_ulLastFlipTime) != 0 && 1000 / (GLI_g_ulCurrentFlipTime - GLI_g_ulLastFlipTime) <= 70)
+                break;
+            ulTime = GetTickCount();
+            GLI_g_bFlipHasWaited = 1;
+        }
+        GLI_g_ulLastFlipTime = GLI_g_ulCurrentFlipTime;
+    }
+    GLI_BIG_GLOBALS->lAMirrorIsDetected = 0;
+    GLI_BIG_GLOBALS->lDisplayMenuIsDetected = 0;
+    GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
+    GLI_g_p_stD3DDevice->lpVtbl->Present(GLI_g_p_stD3DDevice, NULL, NULL, NULL, NULL);
+    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
+}
+
 void __cdecl FUN_0040E460(void)
 {
     void **p_v1 = GLI_g_d_vUnknown61529C;
@@ -134,6 +165,24 @@ void __cdecl FUN_0040E4A0(void)
 long FUN_0040E530(HWND hWnd)
 {
     return 1;
+}
+
+void __cdecl FUN_0040E540(char *p_szMode)
+{
+    char *p_cParse;
+
+    GLI_g_stDisplayMode.bFullScreen = GLI_g_stWantedDisplayMode.bFullScreen = (*p_szMode == '1');
+    GLI_g_xUnknown84B6C0 = 1.0f;
+    if ((p_cParse = strchr(p_szMode, '-')) != NULL)
+    {
+        GLI_g_stDisplayMode.lWidth = GLI_g_stWantedDisplayMode.lWidth = atoi(p_cParse + 1);
+        if ((p_cParse = strchr(p_cParse + 1, 'x')) != NULL)
+        {
+            GLI_g_stDisplayMode.lHeight = GLI_g_stWantedDisplayMode.lHeight = atoi(p_cParse + 1);
+            if ((p_cParse = strchr(p_cParse + 1, 'x')) != NULL)
+                GLI_g_stDisplayMode.lBitsPerPixel = GLI_g_stWantedDisplayMode.lBitsPerPixel = atoi(p_cParse + 1);
+        }
+    }
 }
 
 void __cdecl FUN_0040E5D0(char *p_szIdentifier)
@@ -191,59 +240,10 @@ void __cdecl FUN_0040E890(void)
     GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, D3DTEXF_NONE);
 }
 
-void __cdecl FUN_0040E3A0(void)
-{
-    if (!GLI_xIsGliInit())
-        return;
-    if (GLI_g_bFirstFlip)
-    {
-        GLI_g_bFirstFlip = 0;
-        GLI_g_ulCurrentFlipTime = GLI_g_ulLastFlipTime = GetTickCount();
-    }
-    else
-    {
-        unsigned long ulTime = GetTickCount();
-
-        GLI_g_bFlipHasWaited = 0;
-        while (1)
-        {
-            GLI_g_ulCurrentFlipTime = ulTime;
-            if ((GLI_g_ulCurrentFlipTime - GLI_g_ulLastFlipTime) != 0 && 1000 / (GLI_g_ulCurrentFlipTime - GLI_g_ulLastFlipTime) <= 70)
-                break;
-            ulTime = GetTickCount();
-            GLI_g_bFlipHasWaited = 1;
-        }
-        GLI_g_ulLastFlipTime = GLI_g_ulCurrentFlipTime;
-    }
-    GLI_BIG_GLOBALS->lAMirrorIsDetected = 0;
-    GLI_BIG_GLOBALS->lDisplayMenuIsDetected = 0;
-    GLI_g_p_stD3DDevice->lpVtbl->EndScene(GLI_g_p_stD3DDevice);
-    GLI_g_p_stD3DDevice->lpVtbl->Present(GLI_g_p_stD3DDevice, NULL, NULL, NULL, NULL);
-    GLI_g_p_stD3DDevice->lpVtbl->BeginScene(GLI_g_p_stD3DDevice);
-}
-
 void __cdecl FUN_0040E8B0(void)
 {
     if (!GLI_g_bTrilinear)
         GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, D3DTEXF_POINT);
     else
         GLI_g_p_stD3DDevice->lpVtbl->SetTextureStageState(GLI_g_p_stD3DDevice, 0, D3DTSS_MIPFILTER, D3DTEXF_LINEAR);
-}
-
-void __cdecl FUN_0040E540(char *p_szMode)
-{
-    char *p_cParse;
-
-    GLI_g_stDisplayMode.bFullScreen = GLI_g_stWantedDisplayMode.bFullScreen = (*p_szMode == '1');
-    GLI_g_xUnknown84B6C0 = 1.0f;
-    if ((p_cParse = strchr(p_szMode, '-')) != NULL)
-    {
-        GLI_g_stDisplayMode.lWidth = GLI_g_stWantedDisplayMode.lWidth = atoi(p_cParse + 1);
-        if ((p_cParse = strchr(p_cParse + 1, 'x')) != NULL)
-        {
-            GLI_g_stDisplayMode.lHeight = GLI_g_stWantedDisplayMode.lHeight = atoi(p_cParse + 1);
-            if ((p_cParse = strchr(p_cParse + 1, 'x')) != NULL)
-                GLI_g_stDisplayMode.lBitsPerPixel = GLI_g_stWantedDisplayMode.lBitsPerPixel = atoi(p_cParse + 1);
-        }
-    }
 }

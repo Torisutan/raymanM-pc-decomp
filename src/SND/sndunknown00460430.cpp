@@ -28,15 +28,15 @@ static tdoIds            gs_oIds;
 static char              gs_szUnknown00626510[0x400];
 static char              gs_szUnknown00626910[0x100];
 
-extern "C" int __stdcall FUN_004624E0(const char *szFileName, char *szPath);
+extern "C" int __stdcall SND_fn_bResolveFileName(const char *szFileName, char *szPath);
 
-extern "C" int __stdcall FUN_00460430(const char *szName)
+extern "C" int __stdcall SND_fn_bInitDataLoadSnd(const char *szName)
 {
     char szPath[0x400];
 
     strcpy(gs_szUnknown00626910, szName);
     sprintf(szPath, "%s.def", szName);
-    if (FUN_004624E0(szPath, gs_szUnknown00626510))
+    if (SND_fn_bResolveFileName(szPath, gs_szUnknown00626510))
     {
         CUnknown0046BC90 o_File(gs_szUnknown00626510);
 
@@ -44,7 +44,7 @@ extern "C" int __stdcall FUN_00460430(const char *szName)
 
         sstring o_Line("");
 
-        while (o_File.FUN_0046BDE0(o_Line) && FUN_004624E0(o_Line.c_str(), szPath) && gs_roSource.fv_bUnknown4(szPath))
+        while (o_File.FUN_0046BDE0(o_Line) && SND_fn_bResolveFileName(o_Line.c_str(), szPath) && gs_roSource.fv_bUnknown4(szPath))
             ;
     }
     return 0;
@@ -82,7 +82,7 @@ extern "C" int __stdcall SND_fn_bLoadBank(const char *szName)
     char szPath[0x400];
 
     sprintf(szFile, "%s.bnh", szName);
-    if (FUN_004624E0(szFile, szPath))
+    if (SND_fn_bResolveFileName(szFile, szPath))
     {
         CUnknown0046BC90 o_File(szPath);
         sstring          o_Line("");
@@ -113,7 +113,7 @@ extern "C" int __stdcall SND_fn_bUnloadBank(const char *szName)
     return bAnswer;
 }
 
-extern "C" void __stdcall FUN_00460A20(const char *szName)
+extern "C" void __stdcall SND_fn_vFinishLoad(const char *szName)
 {
     CUnknown0046BF00 *po_Bank = gs_roBanks.FUN_0046A6C0(szName);
 
@@ -127,7 +127,7 @@ extern "C" void __stdcall FUN_00460A20(const char *szName)
     }
 }
 
-extern "C" char *FUN_00460B10(void)
+extern "C" const char *__stdcall SND_fn_czGetProjectTitle(void)
 {
     return gs_szUnknown00626910;
 }
@@ -137,12 +137,32 @@ extern "C" char *FUN_00460B20(void)
     return gs_szUnknown00626510;
 }
 
-extern "C" CIdObj *__stdcall FUN_00460B30(unsigned int uiId)
+extern "C" CIdObj *__stdcall SND_fn_pstGetBlockEventFromId(unsigned int uiId)
 {
     return gs_roIdObjPtrMgr.f_poGetIdObj(CUUID(1, uiId));
 }
 
-extern "C" int __stdcall FUN_00460B60(int iUnknown)
+extern "C" int __stdcall SND_fn_bLoadBinaryBank(int _iBankNum)
 {
     return 0;
+}
+
+extern "C" int __stdcall SND_fn_bUnLoadBinaryBank(int _iBankNum)
+{
+    return 0;
+}
+
+extern "C" int __stdcall SND_fn_iGetNumberOfEventInBank(int bank)
+{
+    return 0;
+}
+
+extern "C" int __stdcall SND_fn_iGetNumberOfBanks(void)
+{
+    return 0;
+}
+
+extern "C" int __stdcall SND_fn_bDesInitDataLoadSnd(void)
+{
+    return 1;
 }

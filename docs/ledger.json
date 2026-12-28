@@ -6621,8 +6621,15 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00431E60": {
+  "name": "fn_vUpdateLight",
+  "src": "src/GAM/Actions/MSlight.c",
+  "len": 1332,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x004323A0": {
-  "name": "FUN_004323a0",
+  "name": "MTH4D_fn_vCopy3DTo4DVector",
   "src": "src/GAM/Actions/MSlight.c",
   "len": 32,
   "verdict": "EXACT",
@@ -11550,7 +11557,7 @@
   "diffs": 0
  },
  "0x0045FD00": {
-  "name": "FUN_0045FD00",
+  "name": "SND_fn_iInitSound",
   "src": "src/SND/sndactor.cpp",
   "len": 436,
   "verdict": "EXACT",
@@ -11760,7 +11767,7 @@
   "diffs": 0
  },
  "0x00460430": {
-  "name": "FUN_00460430",
+  "name": "SND_fn_bInitDataLoadSnd",
   "src": "src/SND/sndunknown00460430.cpp",
   "len": 244,
   "verdict": "EXACT",
@@ -11809,14 +11816,14 @@
   "diffs": 0
  },
  "0x00460A20": {
-  "name": "FUN_00460A20",
+  "name": "SND_fn_vFinishLoad",
   "src": "src/SND/sndunknown00460430.cpp",
   "len": 226,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00460B10": {
-  "name": "FUN_00460B10",
+  "name": "SND_fn_czGetProjectTitle",
   "src": "src/SND/sndunknown00460430.cpp",
   "len": 6,
   "verdict": "EXACT",
@@ -11830,14 +11837,14 @@
   "diffs": 0
  },
  "0x00460B30": {
-  "name": "FUN_00460B30",
+  "name": "SND_fn_pstGetBlockEventFromId",
   "src": "src/SND/sndunknown00460430.cpp",
   "len": 41,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00460B60": {
-  "name": "FUN_00460B60",
+  "name": "SND_fn_bLoadBinaryBank",
   "src": "src/SND/sndunknown00460430.cpp",
   "len": 5,
   "verdict": "EXACT",
@@ -12103,21 +12110,21 @@
   "diffs": 0
  },
  "0x00461FF0": {
-  "name": "FUN_00461FF0",
+  "name": "SND_fn_vSetNearestMicro",
   "src": "src/SND/snd3d.cpp",
   "len": 12,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00462000": {
-  "name": "FUN_00462000",
+  "name": "SND_fn_bGetNearestMicro",
   "src": "src/SND/snd3d.cpp",
   "len": 6,
   "verdict": "EXACT",
   "diffs": 0
  },
  "0x00462010": {
-  "name": "FUN_00462010",
+  "name": "SND_fn_vGetTargetLabelSound",
   "src": "src/SND/snd3d.cpp",
   "len": 24,
   "verdict": "EXACT",
@@ -12187,7 +12194,7 @@
   "diffs": 0
  },
  "0x004622A0": {
-  "name": "SND_fn_vAddDataDirectory",
+  "name": "SND_fn_bAddDataDirectory",
   "src": "src/SND/sndunknown004621d0.cpp",
   "len": 33,
   "verdict": "EXACT",
@@ -12201,7 +12208,7 @@
   "diffs": 0
  },
  "0x004623C0": {
-  "name": "SND_fn_vRemoveDataDirectory",
+  "name": "SND_fn_bRemoveDataDirectory",
   "src": "src/SND/sndunknown004621d0.cpp",
   "len": 33,
   "verdict": "EXACT",
@@ -12215,7 +12222,7 @@
   "diffs": 0
  },
  "0x004624E0": {
-  "name": "FUN_004624E0",
+  "name": "SND_fn_bResolveFileName",
   "src": "src/SND/sndunknown004621d0.cpp",
   "len": 38,
   "verdict": "EXACT",

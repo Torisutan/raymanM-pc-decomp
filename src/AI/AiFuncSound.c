@@ -140,6 +140,7 @@ extern int g_lSoundVolumeLineAmbiance;
 extern int SND_fn_s32GetVolumeLineSound(int s32_LineId);
 
 extern int SND_CALL SND_fn_bIsSoundPlaying(SND_tduRefEvt u_RefEvt);
+extern int SND_CALL SND_fn_hGetCurrentSoundHandle(void);
 
 /* 0x005005A0 */
 tdstNodeInterpret* fn_p_stOptionGetHandle(HIE_tdstSuperObject* p_SuperObjPerso, tdstNodeInterpret* p_stTree, tdstGetSetParam* p_stValue)

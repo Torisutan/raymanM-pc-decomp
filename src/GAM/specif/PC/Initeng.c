@@ -21,8 +21,8 @@ extern void *fn_hGetDrawSemaphore(void);
 extern void fn_vInitSoundStruct(void *p_vSndInit);
 extern void FUN_00402EA0();
 extern void __stdcall FUN_0056FD50(void *);
-extern void FUN_0045FD00(void *);
-extern void __stdcall FUN_00460430(char *);
+extern void SND_fn_iInitSound(void *);
+extern void __stdcall SND_fn_bInitDataLoadSnd(char *);
 extern void FUN_0042BFD0(void);
 extern void VIG_fn_vCloseBigFileVignette(void);
 extern void VIG_fn_vOpenBigFileVignette(char *);
@@ -37,7 +37,7 @@ SYSTEMTIME DAT_00879BC0;
 long DAT_00879BE0;
 extern char g_szTrueExePath[];
 extern char DAT_0080F320[];
-extern void __stdcall SND_fn_vAddDataDirectory(const char *);
+extern void __stdcall SND_fn_bAddDataDirectory(const char *);
 extern unsigned char g_ucIsEdInGhostMode;
 extern struct GLI_tdstMaterial_ *g_hMaterialForText;
 extern void *FUN_004013E0(void);
@@ -164,27 +164,27 @@ void FUN_0042BFD0(void)
     _getcwd(szDirectory, 260);
     sprintf(szSound, "%s%s\\World\\Sound", FIL_PATH_BUFFER(0), "BIN");
     if (g_szTrueExePath[0])
-        SND_fn_vAddDataDirectory(g_szTrueExePath);
+        SND_fn_bAddDataDirectory(g_szTrueExePath);
     else
-        SND_fn_vAddDataDirectory(szDirectory);
+        SND_fn_bAddDataDirectory(szDirectory);
     strcat(szSound, "\\");
-    SND_fn_vAddDataDirectory(szSound);
+    SND_fn_bAddDataDirectory(szSound);
     sprintf(szPath, "%s%s\\", szSound, "ambiances");
-    SND_fn_vAddDataDirectory(szPath);
+    SND_fn_bAddDataDirectory(szPath);
     sprintf(szPath, "%s%s\\", szSound, "ambiance");
-    SND_fn_vAddDataDirectory(szPath);
+    SND_fn_bAddDataDirectory(szPath);
     sprintf(szPath, "%s%s\\", szSound, "bruitages");
-    SND_fn_vAddDataDirectory(szPath);
+    SND_fn_bAddDataDirectory(szPath);
     sprintf(szPath, "%s%s\\", szSound, "bruitage");
-    SND_fn_vAddDataDirectory(szPath);
+    SND_fn_bAddDataDirectory(szPath);
     sprintf(szPath, "%s%s\\", szSound, "musiques");
-    SND_fn_vAddDataDirectory(szPath);
+    SND_fn_bAddDataDirectory(szPath);
     sprintf(szPath, "%s%s\\", szSound, "musique");
-    SND_fn_vAddDataDirectory(szPath);
+    SND_fn_bAddDataDirectory(szPath);
     if (strcmp(DAT_0080F320, ""))
     {
         sprintf(szPath, "%s%s\\", szSound, DAT_0080F320);
-        SND_fn_vAddDataDirectory(szPath);
+        SND_fn_bAddDataDirectory(szPath);
     }
 }
 
@@ -194,9 +194,9 @@ void FUN_0042C180(void)
 
     FUN_0056FD50(fn_szGetEngineDLLPath());
     fn_vInitSoundStruct(a3_lSndInit);
-    FUN_0045FD00(a3_lSndInit);
+    SND_fn_iInitSound(a3_lSndInit);
     FUN_00402EA0(0);
-    FUN_00460430("RaymanM");
+    SND_fn_bInitDataLoadSnd("RaymanM");
 }
 
 void FUN_0042C1C0(void)
