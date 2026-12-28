@@ -23,7 +23,6 @@ public:
     virtual unsigned char fv_bAreThereRunningObjs(void) = 0;
     CVarAccess *f_poGetVarAccess04(void);
     CVarAccess *f_poGetVarAccess08(void);
-    CVarAccess &FUN_0046D3C0(void);
     CVarAccess *m_poVarAccess04;
     CVarAccess *m_poVarAccess08;
 };

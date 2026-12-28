@@ -342,7 +342,7 @@ void fn_vAddList (tdstList *p_ListA, tdstList *p_ListB)
 }
 
 /* 0x004ED4F0 */
-HIE_tdxHandleToSuperObject g_a_hPersoInZone[C_ucSizeOfMaximalList];
+HIE_tdxHandleToSuperObject g_a_hPersoInZone[256];
 void fn_vAffectZddInList(tdstList *p_List, HIE_tdxHandleToSuperObject p_stPerso,
 						 unsigned char ucModulOrCharact, ACP_tdxIndex xZoneId)
 {

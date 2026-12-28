@@ -52,7 +52,7 @@ typedef struct _JFFTXT_
 } _JFFTXT_;
 
 extern _JFFTXT_ g_JFFTXT[200];
-extern _tdstFont g_ListOfFonts[2];
+extern _tdstFont g_ListOfFonts[50];
 extern _tdstBitmapFont g_TabBitmapFont[50];
 extern unsigned char g_NbFont;
 extern unsigned char g_ucNbFontBitmap;

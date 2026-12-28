@@ -34,7 +34,7 @@ unsigned char g_ucCurrentNumTextureFont;
 unsigned long TXT_g_ulDefaultColor;
 _JFFTXT_ g_JFFTXT[200];
 float TXT_g_StringExtents[4];
-_tdstFont g_ListOfFonts[2];
+_tdstFont g_ListOfFonts[50];
 _tdstBitmapFont g_TabBitmapFont[50];
 unsigned char g_NbFont = 0;
 unsigned char g_ucNbFontBitmap = 0;
