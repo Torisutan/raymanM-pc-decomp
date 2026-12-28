@@ -379,8 +379,8 @@ public:
     bool FUN_00558C70(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
     bool FUN_00558E20(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
     bool FUN_00558ED0(const clDataBin *po_Source, const char *&r_p_cPos, clDataList *po_List);
-    bool FUN_00559020(clDataList *po_List, clDataBin *po_Dest);
-    bool FUN_00559050(clDataList *po_List, clDataBin *po_Dest);
+    bool FUN_00559020(const clDataList *po_List, clDataBin *po_Dest);
+    bool FUN_00559050(const clDataList *po_List, clDataBin *po_Dest);
     bool FUN_00559150(const clDataStr *po_Text, clDataBin *po_Dest);
     bool FUN_00559230(const clDataLong *po_Long, clDataBin *po_Dest);
     bool FUN_00559370(const clDataBin *po_Data, clDataBin *po_Dest);

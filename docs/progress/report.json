@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 98.3741,
+"fuzzyMatchPercent": 98.4902,
 "totalCode": "1293456",
-"matchedCode": "1272426",
-"matchedCodePercent": 98.3741,
+"matchedCode": "1273928",
+"matchedCodePercent": 98.4902,
 "totalFunctions": 7151,
-"matchedFunctions": 7107,
-"matchedFunctionsPercent": 99.3847,
+"matchedFunctions": 7111,
+"matchedFunctionsPercent": 99.4406,
 "completeCode": "0",
 "totalUnits": 456,
 "completeUnits": 456
@@ -24991,13 +24991,13 @@
 "name": "src/NET/netgamedata.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "13679",
-"matchedCode": "13679",
+"totalCode": "13925",
+"matchedCode": "13925",
 "matchedCodePercent": 100.0,
-"totalFunctions": 78,
-"matchedFunctions": 78,
+"totalFunctions": 79,
+"matchedFunctions": 79,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "13679"
+"completeCode": "13925"
 },
 "functions": [
 {
@@ -25293,6 +25293,12 @@
 "size": "33",
 "fuzzyMatchPercent": 100.0,
 "address": "5607456"
+},
+{
+"name": "?FUN_00559050@clDataSerialize@@QAE_NPBVclDataList@@PAVclDataBin@@@Z",
+"size": "246",
+"fuzzyMatchPercent": 100.0,
+"address": "5607504"
 },
 {
 "name": "clDataSerialize::FUN_00559150",
@@ -28756,13 +28762,13 @@
 "name": "src/NET/netgamemsgqueue.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "2101",
-"matchedCode": "2101",
+"totalCode": "2326",
+"matchedCode": "2326",
 "matchedCodePercent": 100.0,
-"totalFunctions": 17,
-"matchedFunctions": 17,
+"totalFunctions": 18,
+"matchedFunctions": 18,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "2101"
+"completeCode": "2326"
 },
 "functions": [
 {
@@ -28860,6 +28866,12 @@
 "size": "498",
 "fuzzyMatchPercent": 100.0,
 "address": "5712816"
+},
+{
+"name": "?FUN_00572DB0@clSendMsgQueue@@QAEPADHPAH@Z",
+"size": "225",
+"fuzzyMatchPercent": 100.0,
+"address": "5713328"
 },
 {
 "name": "clSendMsgQueue::FUN_00572EA0",
@@ -29650,13 +29662,13 @@
 "name": "src/NET/netgamequeue.cpp",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "349",
-"matchedCode": "349",
+"totalCode": "1380",
+"matchedCode": "1380",
 "matchedCodePercent": 100.0,
-"totalFunctions": 4,
-"matchedFunctions": 4,
+"totalFunctions": 6,
+"matchedFunctions": 6,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "349"
+"completeCode": "1380"
 },
 "functions": [
 {
@@ -29676,6 +29688,18 @@
 "size": "155",
 "fuzzyMatchPercent": 100.0,
 "address": "5655776"
+},
+{
+"name": "?FUN_00564D90@CMsgQueue@@QAEPAVCCurMessage@@E@Z",
+"size": "566",
+"fuzzyMatchPercent": 100.0,
+"address": "5655952"
+},
+{
+"name": "?FUN_00564FD0@CMsgQueue@@QAEEXZ",
+"size": "465",
+"fuzzyMatchPercent": 100.0,
+"address": "5656528"
 },
 {
 "name": "CMsgQueue::FUN_005651B0",
@@ -49498,10 +49522,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "21030",
+"totalCode": "19528",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 44,
+"totalFunctions": 40,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -49736,34 +49760,10 @@
 "address": "5596992"
 },
 {
-"name": "FUN_00559050",
-"size": "246",
-"fuzzyMatchPercent": 0.0,
-"address": "5607504"
-},
-{
 "name": "FUN_0055e7f0",
 "size": "443",
 "fuzzyMatchPercent": 0.0,
 "address": "5629936"
-},
-{
-"name": "FUN_00564d90",
-"size": "566",
-"fuzzyMatchPercent": 0.0,
-"address": "5655952"
-},
-{
-"name": "FUN_00564fd0",
-"size": "465",
-"fuzzyMatchPercent": 0.0,
-"address": "5656528"
-},
-{
-"name": "FUN_00572db0",
-"size": "225",
-"fuzzyMatchPercent": 0.0,
-"address": "5713328"
 },
 {
 "name": "FUN_00574350",

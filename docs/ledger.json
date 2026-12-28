@@ -44582,6 +44582,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00559050": {
+  "name": "?FUN_00559050@clDataSerialize@@QAE_NPBVclDataList@@PAVclDataBin@@@Z",
+  "src": "src/NET/netgamedata.cpp",
+  "len": 246,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00559150": {
   "name": "clDataSerialize::FUN_00559150",
   "src": "src/NET/netgamedata.cpp",
@@ -47697,6 +47704,20 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00564D90": {
+  "name": "?FUN_00564D90@CMsgQueue@@QAEPAVCCurMessage@@E@Z",
+  "src": "src/NET/netgamequeue.cpp",
+  "len": 566,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00564FD0": {
+  "name": "?FUN_00564FD0@CMsgQueue@@QAEEXZ",
+  "src": "src/NET/netgamequeue.cpp",
+  "len": 465,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x005651B0": {
   "name": "CMsgQueue::FUN_005651B0",
   "src": "src/NET/netgamequeue.cpp",
@@ -49640,6 +49661,13 @@
   "name": "clSendMsgQueue::FUN_00572BB0",
   "src": "src/NET/netgamemsgqueue.cpp",
   "len": 498,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
+ "0x00572DB0": {
+  "name": "?FUN_00572DB0@clSendMsgQueue@@QAEPADHPAH@Z",
+  "src": "src/NET/netgamemsgqueue.cpp",
+  "len": 225,
   "verdict": "EXACT",
   "diffs": 0
  },

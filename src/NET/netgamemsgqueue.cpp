@@ -203,6 +203,50 @@ bool clSendMsgQueue::FUN_00572BB0(short wSender, clMessage *po_Message)
     return true;
 }
 
+char *clSendMsgQueue::FUN_00572DB0(int iMaxSize, int *p_iSize)
+{
+    char    *p_cData = NULL;
+    int      iTotal = 0;
+    short    wNb = 0;
+    bool     bDone = false;
+    iterator oIt;
+
+    for (oIt = begin(); oIt != end() && !bDone; ++oIt)
+    {
+        if (iTotal + (*oIt)->m_iSize >= iMaxSize)
+        {
+            if (iTotal == 0)
+            {
+                iTotal = (*oIt)->m_iSize;
+                wNb++;
+            }
+            bDone = true;
+        }
+        else
+        {
+            iTotal += (*oIt)->m_iSize;
+            wNb++;
+        }
+    }
+    if (iTotal != 0)
+    {
+        p_cData = (char *)FUN_0049CB30(iTotal);
+        int   iPos = 0;
+        short wIndex = 0;
+
+        for (oIt = begin(); oIt != end() && wIndex < wNb; ++oIt)
+        {
+            memcpy(p_cData + iPos, (*oIt)->m_p_cData, (*oIt)->m_iSize);
+            iPos += (*oIt)->m_iSize;
+            wIndex++;
+        }
+        *p_iSize = iTotal;
+    }
+    else
+        *p_iSize = 0;
+    return p_cData;
+}
+
 bool clSendMsgQueue::FUN_00572EA0(int iSize)
 {
     int      iDone = 0;
