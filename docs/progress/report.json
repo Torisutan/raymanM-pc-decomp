@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 98.7077,
+"fuzzyMatchPercent": 98.7377,
 "totalCode": "1293476",
-"matchedCode": "1276761",
-"matchedCodePercent": 98.7077,
+"matchedCode": "1277149",
+"matchedCodePercent": 98.7377,
 "totalFunctions": 7151,
-"matchedFunctions": 7114,
-"matchedFunctionsPercent": 99.4826,
+"matchedFunctions": 7115,
+"matchedFunctionsPercent": 99.4966,
 "completeCode": "0",
 "totalUnits": 456,
 "completeUnits": 456
@@ -13435,13 +13435,13 @@
 "name": "src/GAM/PlayAnim/PlayAnim.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "13741",
-"matchedCode": "13741",
+"totalCode": "14129",
+"matchedCode": "14129",
 "matchedCodePercent": 100.0,
-"totalFunctions": 50,
-"matchedFunctions": 50,
+"totalFunctions": 51,
+"matchedFunctions": 51,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "13741"
+"completeCode": "14129"
 },
 "functions": [
 {
@@ -13737,6 +13737,12 @@
 "size": "767",
 "fuzzyMatchPercent": 100.0,
 "address": "4413424"
+},
+{
+"name": "fn_vComputeGeometricJobs",
+"size": "388",
+"fuzzyMatchPercent": 100.0,
+"address": "4414192"
 },
 {
 "name": "fn_hMergeAnimForInterpolation",
@@ -49540,10 +49546,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "16715",
+"totalCode": "16327",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 37,
+"totalFunctions": 36,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -49572,12 +49578,6 @@
 "size": "99",
 "fuzzyMatchPercent": 0.0,
 "address": "4271968"
-},
-{
-"name": "FUN_00435af0",
-"size": "388",
-"fuzzyMatchPercent": 0.0,
-"address": "4414192"
 },
 {
 "name": "FUN_00466ee0",

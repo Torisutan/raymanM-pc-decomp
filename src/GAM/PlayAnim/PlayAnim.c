@@ -42,6 +42,8 @@ tdstMorphData *__cdecl GAM_fn_p_stGetMorphData(tdstAnim3d *_p_stAnim, unsigned l
 static unsigned int gulSwapAllocationIndex = 0;
 static unsigned int gulVectorAllocationIndex = 0;
 
+HIE_tdstSuperObject *gp_stActorSO = NULL;
+unsigned int gulNumberOfChannels = 0;
 tdst3dData *gh_st3dData = NULL;
 
 extern unsigned int RND_fn_ulGetUnsignedLongRandomValue(unsigned int lIndexNumber, unsigned int ulMin, unsigned int ulMax);
@@ -2285,6 +2287,84 @@ void FUN_004357f0(GEO_tdstGeometricObject *p_stGeoObj, unsigned long ulNbVertice
         }
         xInfluence = lInfluence * (1.0f / 65535.0f);
         MTH3D_M_vMulAddVector(p_stVectorInObject, xInfluence, p_stVectorInObject, p_stResult);
+    }
+}
+
+extern void FUN_00413000(ACP_tdxHandleOfObject hObject, void *p_v);
+/* 0x00435AF0 */
+void fn_vComputeGeometricJobs(HIE_tdstSuperObject *p_stActorSO)
+{
+    GEO_tdstElementDeformationSetInfo *p_stDeformationSetInfo;
+    HIE_tdstSuperObject *p_stWorkSO;
+    PO_tdstPhysicalObject **pp_stPhysicalObject;
+    long lNbVertices;
+    unsigned short uwCurrentChannel;
+    unsigned int index;
+    unsigned int Found;
+    tdstPLA_Deformation stDeformation;
+    stSwapInfo *p_stSwapInfo;
+    GEO_tdstGeometricObject **d_p_stLodDefinitions;
+
+    gp_stActorSO = p_stActorSO;
+    gh_st3dData = M_GetMSHandle(p_stActorSO, 3dData);
+    gulNumberOfChannels = gh_st3dData->ulNumberOfChannels;
+    uwCurrentChannel = 0;
+    if (gh_st3dData->stFrame3d.stDeformation.ulNbOfDeformationLinks && PLA_bCheckDistForDEnv(p_stActorSO))
+    {
+        while (1)
+        {
+            if (uwCurrentChannel >= gulNumberOfChannels)
+                break;
+            if (gh_st3dData->hArrayOfChannels[uwCurrentChannel].hZoomSupObject)
+                p_stWorkSO = gh_st3dData->hArrayOfChannels[uwCurrentChannel].hZoomSupObject;
+            else if (gh_st3dData->hArrayOfChannels[uwCurrentChannel].hSupObject)
+                p_stWorkSO = gh_st3dData->hArrayOfChannels[uwCurrentChannel].hSupObject;
+            else
+            {
+                uwCurrentChannel++;
+                continue;
+            }
+            if (p_stWorkSO->ulTypeOfLinkedObject != 8)
+            {
+                uwCurrentChannel++;
+                continue;
+            }
+            pp_stPhysicalObject = &p_stWorkSO->hLinkedObject.p_stPhysicalObject;
+            Found = 0;
+            index = 0;
+            while (!Found && index < gulSwapAllocationIndex)
+            {
+                if (gax_stSwapInfo[index].p_stSuperObject == p_stActorSO && gax_stSwapInfo[index].pp_stPhysicalObject == pp_stPhysicalObject)
+                    Found++;
+                else
+                    index++;
+            }
+            if (Found)
+            {
+                p_stSwapInfo = &gax_stSwapInfo[index];
+                FUN_00435690(p_stSwapInfo, pp_stPhysicalObject);
+                FUN_00413000(&p_stSwapInfo->stGeoObjTemp, 0);
+                uwCurrentChannel++;
+                continue;
+            }
+            d_p_stLodDefinitions = (*pp_stPhysicalObject)->_hVisualSet->d_p_stLodDefinitions;
+            lNbVertices = d_p_stLodDefinitions[0]->xNbPoints;
+            p_stDeformationSetInfo = FUN_00435730(d_p_stLodDefinitions[0]);
+            if (p_stDeformationSetInfo)
+            {
+                fn_vGetDeformationInfoForChannel(uwCurrentChannel, &stDeformation);
+                if (stDeformation.ulNbOfDeformationLinks)
+                {
+                    p_stSwapInfo = FUN_00435670();
+                    FUN_00435560(p_stSwapInfo, pp_stPhysicalObject, p_stActorSO);
+                    FUN_00435640(lNbVertices, &p_stSwapInfo->stGeoObjTemp.d_stListOfPoints, &p_stSwapInfo->stGeoObjTemp.d_stListOfPointsNormals);
+                    FUN_004355F0(p_stSwapInfo, lNbVertices);
+                    FUN_004357f0(&p_stSwapInfo->stGeoObjTemp, lNbVertices, uwCurrentChannel, &stDeformation, p_stDeformationSetInfo);
+                    FUN_00413000(&p_stSwapInfo->stGeoObjTemp, 0);
+                }
+            }
+            uwCurrentChannel++;
+        }
     }
 }
 

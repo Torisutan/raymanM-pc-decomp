@@ -7020,6 +7020,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x00435AF0": {
+  "name": "fn_vComputeGeometricJobs",
+  "src": "src/GAM/PlayAnim/PlayAnim.c",
+  "len": 388,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00435C80": {
   "name": "fn_hMergeAnimForInterpolation",
   "src": "src/GAM/PlayAnim/PlayAnim.c",
