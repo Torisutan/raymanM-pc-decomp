@@ -1,12 +1,12 @@
 {
 "measures": {
-"fuzzyMatchPercent": 98.5976,
-"totalCode": "1293456",
-"matchedCode": "1275317",
-"matchedCodePercent": 98.5976,
+"fuzzyMatchPercent": 98.7077,
+"totalCode": "1293476",
+"matchedCode": "1276761",
+"matchedCodePercent": 98.7077,
 "totalFunctions": 7151,
-"matchedFunctions": 7113,
-"matchedFunctionsPercent": 99.4686,
+"matchedFunctions": 7114,
+"matchedFunctionsPercent": 99.4826,
 "completeCode": "0",
 "totalUnits": 456,
 "completeUnits": 456
@@ -16723,13 +16723,13 @@
 "name": "src/GLI/Specif/PC_DrawObj.c",
 "measures": {
 "fuzzyMatchPercent": 100.0,
-"totalCode": "65424",
-"matchedCode": "65424",
+"totalCode": "66868",
+"matchedCode": "66868",
 "matchedCodePercent": 100.0,
-"totalFunctions": 97,
-"matchedFunctions": 97,
+"totalFunctions": 98,
+"matchedFunctions": 98,
 "matchedFunctionsPercent": 100.0,
-"completeCode": "65424"
+"completeCode": "66868"
 },
 "functions": [
 {
@@ -16761,6 +16761,12 @@
 "size": "52",
 "fuzzyMatchPercent": 100.0,
 "address": "4262240"
+},
+{
+"name": "FUN_004109A0",
+"size": "1444",
+"fuzzyMatchPercent": 100.0,
+"address": "4262304"
 },
 {
 "name": "FUN_00410F50",
@@ -49534,10 +49540,10 @@
 "name": "unplaced",
 "measures": {
 "fuzzyMatchPercent": 0.0,
-"totalCode": "18139",
+"totalCode": "16715",
 "matchedCode": "0",
 "matchedCodePercent": 0.0,
-"totalFunctions": 38,
+"totalFunctions": 37,
 "matchedFunctions": 0,
 "matchedFunctionsPercent": 0.0,
 "completeCode": "0"
@@ -49554,12 +49560,6 @@
 "size": "406",
 "fuzzyMatchPercent": 0.0,
 "address": "4253424"
-},
-{
-"name": "FUN_004109a0",
-"size": "1424",
-"fuzzyMatchPercent": 0.0,
-"address": "4262304"
 },
 {
 "name": "FUN_00412020",

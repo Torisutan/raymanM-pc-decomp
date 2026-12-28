@@ -256,6 +256,229 @@ struct GLI_tdstTexture_ *DAT_00611240 = NULL;
 void FUN_00414200(void *p_vElement, long lType);
 void FUN_00414440(GLI_tdstDrawMatrix *p_stMatrix);
 
+extern unsigned char DAT_00879BF4;
+void FUN_004205E0(GEO_tdstElementIndexedTriangles *p_stElement, long *d_lUnknown);
+extern IDirect3DVertexBuffer8 *DAT_0084B648[2];
+
+long FUN_004109A0(ACP_tdxHandleOfObject *d_hObjects, void **d_hRadiosities, void **d_pvUnknown, long lNbObjects, long lPass)
+{
+    long lNbBuffers = 1;
+    long lNbUV = 1;
+    long lNbStages = 1;
+    unsigned long a2_ulNbVertices[2] = { 0, 0 };
+    long bColors = 0;
+    long lMaxFloats = 0;
+    long lNbDeclarations = 0;
+    D3DVERTEXBUFFER_DESC stDesc, stColorDesc;
+    DWORD a7_ulDeclaration[7];
+    HRESULT hResult;
+    long lFloats;
+    long i, lSize, lObject, lBuffer, lStage, lUnusedStage;
+    short k;
+
+    if (!GLI_g_stCaps.ulUnknown2C)
+        return 0;
+    DAT_0084B61C = 0;
+    stDesc.Pool = D3DPOOL_DEFAULT;
+    stDesc.Usage = 0x200;
+    if (!FUN_0040E6D0())
+        stDesc.Usage |= 0x10;
+    stColorDesc.Pool = D3DPOOL_DEFAULT;
+    stColorDesc.Usage = 0x200;
+    if (!FUN_0040E6D0())
+        stColorDesc.Usage |= 0x10;
+    stColorDesc.Size = 0;
+    stColorDesc.FVF = 0;
+    stDesc.FVF = 0x12;
+    DAT_0084B61C += 6;
+    if (DAT_00879BF4)
+        DAT_0084B5F8 = 0;
+    else
+    {
+        DAT_0084B5F8 = FUN_00410840((GLI_tdstElementBuffers **)d_hObjects, lNbObjects);
+        if (DAT_0084B5F8)
+        {
+            a7_ulDeclaration[lNbDeclarations++] = 0x40020000;
+            a7_ulDeclaration[lNbDeclarations++] = 0x40020003;
+        }
+    }
+    for (i = 0; i < lNbObjects; i++)
+    {
+        ACP_tdxHandleOfObject hObject;
+        GEO_tdstElementIndexedTriangles *p_stElement;
+        void *hRLI;
+        long j, l, bUVSource, lStages;
+
+        hRLI = d_hRadiosities[i];
+        if (hRLI && !bColors)
+            bColors = 1;
+        if ((long)d_pvUnknown[i] == lPass)
+        {
+            hObject = d_hObjects[i];
+            if (FUN_00410960(hObject))
+            {
+                for (j = 0; j < hObject->xNbElements; j++)
+                {
+                    switch (hObject->d_xListOfElementsTypes[j])
+                    {
+                    case GEO_C_xElementIndexedTriangles:
+                        p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[j];
+                        if (!FUN_00415530(p_stElement->hVisualMaterial))
+                        {
+                            if (hRLI)
+                                FUN_004205E0(p_stElement, (long *)hObject->d_dfVertexTransparency);
+                            else
+                                p_stElement->ulUnknown48 = 0;
+                            l = -1;
+                            bUVSource = 0;
+                            do
+                            {
+                                l++;
+                                if (p_stElement->hVisualMaterial->a_stMultiMaterial[l].c_UVSource == 4)
+                                    bUVSource = 1;
+                            } while (p_stElement->hVisualMaterial->a_stMultiMaterial[l].c_Flags & 0x40);
+                            if (bUVSource)
+                                p_stElement->xNbUVStages++;
+                            if (hRLI && p_stElement->ulUnknown48 != 6)
+                                p_stElement->xNbUVStages++;
+                            if (lNbUV < p_stElement->xNbUVStages)
+                                lNbUV = p_stElement->xNbUVStages;
+                            if (bUVSource)
+                                p_stElement->xNbUVStages--;
+                            if (hRLI && p_stElement->ulUnknown48 != 6)
+                                p_stElement->xNbUVStages--;
+                            lStages = p_stElement->hVisualMaterial->ulNbTextureStages ? p_stElement->hVisualMaterial->ulNbTextureStages : 1;
+                            if (bUVSource)
+                                lStages++;
+                            if (hRLI && p_stElement->ulUnknown48 != 6)
+                                lStages++;
+                            if (lNbStages < lStages)
+                                lNbStages = lStages;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    DAT_0084B5FC = lNbStages;
+    DAT_0084B600 = lNbUV;
+    switch (lNbUV)
+    {
+    case 0:
+        lFloats = 0;
+        break;
+    case 1:
+        stDesc.FVF |= 0x100;
+        a7_ulDeclaration[lNbDeclarations++] = 0x40010007;
+        break;
+    case 2:
+        stDesc.FVF |= 0x200;
+        a7_ulDeclaration[lNbDeclarations++] = 0x40010007;
+        a7_ulDeclaration[lNbDeclarations++] = 0x40010008;
+        break;
+    case 3:
+        stDesc.FVF |= 0x300;
+        a7_ulDeclaration[lNbDeclarations++] = 0x40010007;
+        a7_ulDeclaration[lNbDeclarations++] = 0x40010008;
+        a7_ulDeclaration[lNbDeclarations++] = 0x40010009;
+        break;
+    case 4:
+        stDesc.FVF |= 0x400;
+        a7_ulDeclaration[lNbDeclarations++] = 0x40010007;
+        a7_ulDeclaration[lNbDeclarations++] = 0x40010008;
+        a7_ulDeclaration[lNbDeclarations++] = 0x40010009;
+        a7_ulDeclaration[lNbDeclarations++] = 0x4001000A;
+        break;
+    }
+    lFloats = 0;
+    for (k = 0; k < lNbUV; k++)
+        lFloats += 2;
+    if (lFloats > lMaxFloats)
+        lMaxFloats = lFloats;
+    if (!DAT_0084B5F8)
+    {
+        if (bColors)
+            stDesc.FVF |= 0x40;
+        lMaxFloats += bColors;
+        DAT_0084B61C += lMaxFloats;
+    }
+    else
+        DAT_0084B61C += lMaxFloats;
+    for (lObject = 0; lObject < lNbObjects; lObject++)
+    {
+        ACP_tdxHandleOfObject hObject;
+        GEO_tdstElementIndexedTriangles *p_stElement;
+        unsigned long ulNbVertices;
+        long j;
+
+        hObject = d_hObjects[lObject];
+        for (j = 0; j < hObject->xNbElements; j++)
+        {
+            switch (hObject->d_xListOfElementsTypes[j])
+            {
+            case GEO_C_xElementIndexedTriangles:
+                p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[j];
+                if (!FUN_00415530(p_stElement->hVisualMaterial) && p_stElement->hVisualMaterial->ulMultiTextureType != 2)
+                {
+                    if (p_stElement->xNumberOfIndexsUsed == 0)
+                        p_stElement->xNumberOfIndexsUsed = hObject->xNbPoints;
+                    ulNbVertices = p_stElement->xUnknown32 ? p_stElement->xUnknown32 : FUN_004106A0(p_stElement);
+                    a2_ulNbVertices[lNbBuffers - 1] += ulNbVertices;
+                    if (a2_ulNbVertices[lNbBuffers - 1] > 0xFFFF)
+                    {
+                        a2_ulNbVertices[lNbBuffers - 1] -= ulNbVertices;
+                        lNbBuffers++;
+                        if (lNbBuffers > 2)
+                        {
+                            __asm int 3
+                        }
+                        a2_ulNbVertices[lNbBuffers - 1] += ulNbVertices;
+                    }
+                }
+            }
+        }
+    }
+    for (lBuffer = 0; lBuffer < lNbBuffers; lBuffer++)
+    {
+        lSize = a2_ulNbVertices[lBuffer] * DAT_0084B61C * sizeof(float);
+        if (lSize == 0)
+            break;
+        DAT_0084B608[lBuffer] = a2_ulNbVertices[lBuffer];
+        if (DAT_0084B5F8)
+            stColorDesc.Size = a2_ulNbVertices[lBuffer] * sizeof(unsigned long);
+        DAT_0084B6E0.lNbVertexBuffersCreated++;
+        DAT_0084B6E0.lUnknown18++;
+        hResult = DAT_0084B678->lpVtbl->CreateVertexBuffer(DAT_0084B678, lSize, stDesc.Usage, stDesc.FVF, stDesc.Pool, &DAT_0084B648[lBuffer]);
+        if (hResult < 0)
+        {
+            FUN_0040E8E0(hResult);
+            return 0;
+        }
+        if (DAT_0084B5F8)
+        {
+            for (lStage = 0; lStage < DAT_0084B5FC; lStage++)
+            {
+                HRESULT hColorResult;
+
+                DAT_0084B6E0.lNbVertexBuffersCreated++;
+                hColorResult = DAT_0084B678->lpVtbl->CreateVertexBuffer(DAT_0084B678, stColorDesc.Size, stColorDesc.Usage, stColorDesc.FVF, stColorDesc.Pool, &DAT_0084B620[lStage][lBuffer]);
+                if (hColorResult < 0)
+                {
+                    FUN_0040E8E0(hColorResult);
+                    return 0;
+                }
+            }
+            for (lUnusedStage = DAT_0084B5FC; lUnusedStage < 5; lUnusedStage++)
+                DAT_0084B620[lUnusedStage][lBuffer] = NULL;
+        }
+    }
+    DAT_0084B5F4 = stDesc.FVF;
+    DAT_0084B614 = DAT_005C02C4 = DAT_0084B610 = DAT_0084B618 = 0;
+    if (DAT_0084B5F8)
+        FUN_004108C0(a7_ulDeclaration, lNbDeclarations);
+    return 1;
+}
+
 long FUN_00410F50(ACP_tdxHandleOfObject hObject, ACP_tdxHandleToRadiosity hRLI, short xElement, void *p_vUnknown)
 {
     GEO_tdstElementIndexedTriangles *p_stElement = (GEO_tdstElementIndexedTriangles *)hObject->d_stListOfElements[xElement];

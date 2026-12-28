@@ -3261,6 +3261,13 @@
   "verdict": "EXACT",
   "diffs": 0
  },
+ "0x004109A0": {
+  "name": "FUN_004109A0",
+  "src": "src/GLI/Specif/PC_DrawObj.c",
+  "len": 1444,
+  "verdict": "EXACT",
+  "diffs": 0
+ },
  "0x00410F50": {
   "name": "FUN_00410F50",
   "src": "src/GLI/Specif/PC_DrawObj.c",
