@@ -5,6 +5,8 @@ A decompilation of the PC version of **Rayman M** (released as *Rayman Arena* in
 **byte-identical** `RaymanM.exe` with the original toolchain (Visual C++ 6.0 SP5 + Processor Pack,
 LINK 6.00.8447, `-O2 -Gy`).
 
+**SDL port:** [raymanm-pc-sdl](https://github.com/Torisutan/raymanm-pc-sdl), the platform independent port based on this decompilation.
+
 ## Status
 
 **`RaymanM.exe`**: 7151 game functions (1,293,476 bytes; C++ unwind funclets and handler stubs, import thunks and the statically linked libraries D3DX8, IJG JPEG, maplay and the VC6 runtime excluded). **7115 are byte-exact** (98.74% of the code) and 0 more are written but not yet exact.
